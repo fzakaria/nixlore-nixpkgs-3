@@ -1,83 +1,70 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] pythonPackages.flask-babelex: init at 0.9.3
-Date: Thu, 18 Jul 2019 13:22:58 +0000
-Message-ID: <65026.patch.1d9fb8730363@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] pythonPackages.sqlalchemy-citext: init at 1.3.0
+Date: Thu, 18 Jul 2019 13:22:59 +0000
+Message-ID: <65026.patch.c4448c6f46a3@nixpkgs.nixlore.dev>
 In-Reply-To: <65026@nixpkgs.nixlore.dev>
 References: <65026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/1d9fb87303636aecd1d2b72a7e2e986520609a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/c4448c6f46a39d3a960cced37929adca1d43c200
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-babelex/default.nix  | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-babelex/default.nix
+ .../sqlalchemy-citext/default.nix             | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sqlalchemy-citext/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-babelex/default.nix b/pkgs/development/python-modules/flask-babelex/default.nix
+diff --git a/pkgs/development/python-modules/sqlalchemy-citext/default.nix b/pkgs/development/python-modules/sqlalchemy-citext/default.nix
 new file mode 100644
-index 000000000000..c94cbaf891c1
+index 000000000000..b91e33854043
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-babelex/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/sqlalchemy-citext/default.nix
+@@ -0,0 +1,31 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, flask
-+, Babel
-+, speaklater
-+, jinja2
-+, pytest
++, sqlalchemy
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flask-babelex";
-+  version = "0.9.3";
++  pname = "sqlalchemy-citext";
++  version = "1.3-0";
 +
 +  src = fetchPypi {
-+    inherit version;
-+    pname = "Flask-BabelEx";
-+    sha256 = "cf79cdedb5ce860166120136b0e059e9d97b8df07a3bc2411f6243de04b754b4";
++    inherit pname version;
++    sha256 = "7d7343037a35153d6f94c3c2f6baf391f88a57651c3bde5d6749d216859ae4c5";
 +  };
 +
 +  propagatedBuildInputs = [
-+    flask
-+    Babel
-+    speaklater
-+    jinja2
-+  ];
-+
-+  checkInputs = [
-+    pytest
++    sqlalchemy
 +  ];
 +
 +  checkPhase = ''
-+    pytest tests/tests.py -k "not test_init_app \
-+                              and not test_custom_locale_selector \
-+                              and not test_basics"
++    ${python.interpreter} tests/test_citext.py
 +  '';
 +
 +  meta = with lib; {
-+    description = "Adds i18n/l10n support to Flask applications";
-+    homepage = http://github.com/mrjoes/flask-babelex;
-+    license = licenses.bsd3;
++    description = "A sqlalchemy plugin that allows postgres use of CITEXT";
++    homepage = https://github.com/mahmoudimus/sqlalchemy-citext;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a6711686a523..5bb0bc2c0d7a 100644
+index 5bb0bc2c0d7a..64655c211bb6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3047,6 +3047,8 @@ in {
+@@ -4910,6 +4910,8 @@ in {
  
-   flask-babel = callPackage ../development/python-modules/flask-babel { };
+   sqlalchemy = callPackage ../development/python-modules/sqlalchemy { };
  
-+  flask-babelex = callPackage ../development/python-modules/flask-babelex { };
++  sqlalchemy-citext = callPackage ../development/python-modules/sqlalchemy-citext { };
 +
-   flask-bootstrap = callPackage ../development/python-modules/flask-bootstrap { };
+   sqlalchemy_migrate = callPackage ../development/python-modules/sqlalchemy-migrate { };
  
-   flask-caching = callPackage ../development/python-modules/flask-caching { };
+   sqlalchemy-utils = callPackage ../development/python-modules/sqlalchemy-utils { };
