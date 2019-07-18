@@ -1,72 +1,86 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] pythonPackages.wtf-peewee: init at 3.0.0
-Date: Thu, 18 Jul 2019 13:22:56 +0000
-Message-ID: <65026.patch.b5c0ad838e0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] pythonPackages.flask-mongoengine: init at 0.9.5
+Date: Thu, 18 Jul 2019 13:22:57 +0000
+Message-ID: <65026.patch.b4123c7e5895@nixpkgs.nixlore.dev>
 In-Reply-To: <65026@nixpkgs.nixlore.dev>
 References: <65026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/b5c0ad838e0b1e5dfb80a76c1243d9064df7c7cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/b4123c7e58959d50707a3965061633dcefa2dc06
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wtf-peewee/default.nix     | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/wtf-peewee/default.nix
+ .../flask-mongoengine/default.nix             | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-mongoengine/default.nix
 
-diff --git a/pkgs/development/python-modules/wtf-peewee/default.nix b/pkgs/development/python-modules/wtf-peewee/default.nix
+diff --git a/pkgs/development/python-modules/flask-mongoengine/default.nix b/pkgs/development/python-modules/flask-mongoengine/default.nix
 new file mode 100644
-index 000000000000..a01aaa4631af
+index 000000000000..5e61a2415b7c
 --- /dev/null
-+++ b/pkgs/development/python-modules/wtf-peewee/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/flask-mongoengine/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, peewee
-+, wtforms
-+, python
++, fetchFromGitHub
++, flask
++, flask_wtf
++, mongoengine
++, six
++, nose
++, rednose
++, coverage
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wtf-peewee";
-+  version = "3.0.0";
++  pname = "flask-mongoengine";
++  version = "0.9.5";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "acd05d136c8595da3327fcf9176fa85fdcec1f2aac51d235e46e6fc7a0871283";
++  src = fetchFromGitHub {
++    owner = "MongoEngine";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "05hfddf1dm594wnjyqhj0zmjfsf1kpmx1frjwhypgzx4hf62qcmr";
 +  };
 +
 +  propagatedBuildInputs = [
-+    peewee
-+    wtforms
++    flask
++    flask_wtf
++    mongoengine
++    six
 +  ];
 +
-+  checkPhase = ''
-+    ${python.interpreter} runtests.py
-+  '';
++  # they set test requirements to setup_requirements...
++  buildInputs = [
++    nose
++    rednose
++    coverage
++  ];
++
++  # tests require working mongodb connection
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "WTForms integration for peewee models";
-+    homepage = https://github.com/coleifer/wtf-peewee/;
-+    license = licenses.mit;
++    description = "Flask-MongoEngine is a Flask extension that provides integration with MongoEngine and WTF model forms";
++    homepage = https://github.com/mongoengine/flask-mongoengine;
++    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ddb1a47a5b2a..7ae651f57387 100644
+index 7ae651f57387..a6711686a523 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3101,6 +3101,8 @@ in {
+@@ -3073,6 +3073,8 @@ in {
  
-   wtforms = callPackage ../development/python-modules/wtforms { };
+   flask_migrate = callPackage ../development/python-modules/flask-migrate { };
  
-+  wtf-peewee = callPackage ../development/python-modules/wtf-peewee { };
++  flask-mongoengine = callPackage ../development/python-modules/flask-mongoengine { };
 +
-   graph-tool = callPackage ../development/python-modules/graph-tool/2.x.x.nix {
-     inherit (pkgs) pkgconfig;
-   };
+   flask_oauthlib = callPackage ../development/python-modules/flask-oauthlib { };
+ 
+   flask-paginate = callPackage ../development/python-modules/flask-paginate { };
