@@ -1,72 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] pythonPackages.prison: init at 0.1.2
-Date: Thu, 18 Jul 2019 13:23:01 +0000
-Message-ID: <65026.patch.8c8f59e838e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] pythonPackages.marshmallow-enum: init at 1.4.1
+Date: Thu, 18 Jul 2019 13:23:02 +0000
+Message-ID: <65026.patch.4c1c1ac9387d@nixpkgs.nixlore.dev>
 In-Reply-To: <65026@nixpkgs.nixlore.dev>
 References: <65026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/8c8f59e838e5f1fcc4e4f9434c26068c8b137e71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/4c1c1ac9387d60e9bad5056efe04c76918b11769
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/prison/default.nix         | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/prison/default.nix
+ .../marshmallow-enum/default.nix              | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/marshmallow-enum/default.nix
 
-diff --git a/pkgs/development/python-modules/prison/default.nix b/pkgs/development/python-modules/prison/default.nix
+diff --git a/pkgs/development/python-modules/marshmallow-enum/default.nix b/pkgs/development/python-modules/marshmallow-enum/default.nix
 new file mode 100644
-index 000000000000..4993976b51df
+index 000000000000..0188ba6d3677
 --- /dev/null
-+++ b/pkgs/development/python-modules/prison/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/marshmallow-enum/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, six
-+, nose
++, marshmallow
++, pytest
++, isPy27
++, enum34
++, pytest-flake8
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "prison";
-+  version = "0.1.2";
++  pname = "marshmallow-enum";
++  version = "1.4.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "betodealmeida";
-+    repo = "python-rison";
-+    rev = version;
-+    sha256 = "14vb468iznf9416z993bbqihywp9ibyslw5vp67wfr200zyxjwak";
++    owner = "justanr";
++    repo = "marshmallow_enum";
++    rev = "v${version}";
++    sha256 = "0ll65y8p0np6ayy8h8g5psf9xm7s0nclarxsh21fdsm72zscx356";
 +  };
 +
 +  propagatedBuildInputs = [
-+    six
-+  ];
++    marshmallow
++  ] ++ lib.optionals isPy27 [ enum34 ];
 +
 +  checkInputs = [
-+    nose
++    pytest
++    pytest-flake8
 +  ];
 +
++  checkPhase = ''
++    pytest tests
++  '';
++
 +  meta = with lib; {
-+    description = "Rison encoder/decoder";
-+    homepage = https://github.com/betodealmeida/python-rison;
++    description = "Enum field for Marshmallow";
++    homepage = https://github.com/justanr/marshmallow_enum;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 210a3797354a..cb1ef45ca190 100644
+index cb1ef45ca190..17bcdae57b71 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5965,6 +5965,8 @@ in {
+@@ -3672,6 +3672,8 @@ in {
  
-   preggy = callPackage ../development/python-modules/preggy { };
+   marshmallow = callPackage ../development/python-modules/marshmallow { };
  
-+  prison = callPackage ../development/python-modules/prison { };
++  marshmallow-enum = callPackage ../development/python-modules/marshmallow-enum { };
 +
-   pytoml = callPackage ../development/python-modules/pytoml { };
+   marshmallow-sqlalchemy = callPackage ../development/python-modules/marshmallow-sqlalchemy { };
  
-   pypandoc = callPackage ../development/python-modules/pypandoc { };
+   manuel = callPackage ../development/python-modules/manuel { };
