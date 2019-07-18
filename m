@@ -1,26 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Thu, 18 Jul 2019 19:34:00 +0000
-Message-ID: <65035.rc305081514@nixpkgs.nixlore.dev>
-In-Reply-To: <65035.rc305071974@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev> <65035.rc305071974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video2midi: 0.3.7 -> 0.3.9.1
+Date: Thu, 18 Jul 2019 19:34:30 +0000
+Message-ID: <64993.rc305081710@nixpkgs.nixlore.dev>
+In-Reply-To: <64993@nixpkgs.nixlore.dev>
+References: <64993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r305081514
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64993#discussion_r305081710
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4044,6 +4046,10 @@ in {
->  
->    pyspread = callPackage ../development/python-modules/pyspread { };
->  
-> +  pysparse = callPackage ../development/python-modules/pysparse {
-> +    blas = pkgs.openblas;
+> diff --git a/pkgs/development/python-modules/video2midi/default.nix b/pkgs/development/python-modules/video2midi/default.nix
+> @@ -1,24 +1,24 @@
+> [...]
+> -  opencv3_ = python2Packages.toPythonModule (opencv3.override {
+> +  opencv3_ = pythonPackages.toPythonModule (opencv3.override {
+>      enablePython = true;
+> -    pythonPackages = python2Packages;
+> +    pythonPackages = pythonPackages;
+>      enableFfmpeg = true;
+>    });
+>  in stdenv.mkDerivation rec {
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/tensorflow/default.nix
-is a good example as it conditionally enables CudaSupport. And does an "intelligent" look-up of what instruction sets are available for a given architecture.
+This shouldn't use `stdenv.mkDerivation` but `buildPythonApplication`.
 
-I'm not sure if you're trying to set a framework to use, or choose between many.
+see https://github.com/NixOS/nixpkgs/pull/64993#issuecomment-512955928.
