@@ -1,15 +1,15 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.16.1.1291 -> 1.16.2.1321
-Date: Thu, 18 Jul 2019 19:59:16 +0000
-Message-ID: <65028.c512964924@nixpkgs.nixlore.dev>
-In-Reply-To: <65028@nixpkgs.nixlore.dev>
-References: <65028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: build iris
+Date: Thu, 18 Jul 2019 19:59:44 +0000
+Message-ID: <65017.c512965081@nixpkgs.nixlore.dev>
+In-Reply-To: <65017@nixpkgs.nixlore.dev>
+References: <65017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65028#issuecomment-512964924
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65017#issuecomment-512965081
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @fpletz
+cc: @eadwu
