@@ -1,17 +1,18 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update issue templates
-Date: Thu, 18 Jul 2019 16:36:45 +0000
-Message-ID: <64983.c512892795@nixpkgs.nixlore.dev>
-In-Reply-To: <64983@nixpkgs.nixlore.dev>
-References: <64983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmw-tes3mp: 0.7.0-alpha -> 2019-06-09
+Date: Thu, 18 Jul 2019 16:39:24 +0000
+Message-ID: <64587.c512893872@nixpkgs.nixlore.dev>
+In-Reply-To: <64587@nixpkgs.nixlore.dev>
+References: <64587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64983#issuecomment-512892795
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64587#issuecomment-512893872
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After doing a bit of experimentation on my own repo, there is a limit of 3 templates available. + a generic one in small.
+@abbradar
+> Let's document update process more; other than that, nice work!
 
-![image](https://user-images.githubusercontent.com/3248/61475348-1d0ce780-a97a-11e9-84b9-742b1d273da4.png)
+Basically I've stopped to build with tes3mp-deploy.sh and that made expression simpler. Also installation is now made by official cmake scripts
