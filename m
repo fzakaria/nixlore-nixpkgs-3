@@ -1,23 +1,15 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Thu, 18 Jul 2019 19:09:34 +0000
-Message-ID: <65035.rc305072766@nixpkgs.nixlore.dev>
-In-Reply-To: <65035.rc305071974@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev> <65035.rc305071974@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2019 19:10:31 +0000
+Message-ID: <65035.c512948360@nixpkgs.nixlore.dev>
+In-Reply-To: <65035@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r305072766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#issuecomment-512948360
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4044,6 +4046,10 @@ in {
->  
->    pyspread = callPackage ../development/python-modules/pyspread { };
->  
-> +  pysparse = callPackage ../development/python-modules/pysparse {
-> +    blas = pkgs.openblas;
-
-I mentioned this in a previous comment. What if we would like to use mkl in the future? blas is more consistent. (also atlas and blas are options as well)
+@wd15 please change the title of the PR to `pythonPackages.fipy: init at 3.3`
