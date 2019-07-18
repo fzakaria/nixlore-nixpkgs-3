@@ -1,123 +1,141 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] pythonPackages.flask-appbuilder: init at 2.1.6
-Date: Thu, 18 Jul 2019 13:23:07 +0000
-Message-ID: <65026.patch.2d35ce16f4c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] apache-airflow: refactor add as python application
+Date: Thu, 18 Jul 2019 13:23:08 +0000
+Message-ID: <65026.patch.92d1266dfc3b@nixpkgs.nixlore.dev>
 In-Reply-To: <65026@nixpkgs.nixlore.dev>
 References: <65026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/2d35ce16f4c57c4239ef60a2b90c67f47c331dff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026/commits/92d1266dfc3b7c8baa5a4a7ef1485c356247d972
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flask-appbuilder/default.nix              | 84 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-appbuilder/default.nix
+ .../python-modules/apache-airflow/default.nix | 32 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-appbuilder/default.nix b/pkgs/development/python-modules/flask-appbuilder/default.nix
-new file mode 100644
-index 000000000000..4cb1fed7108a
---- /dev/null
-+++ b/pkgs/development/python-modules/flask-appbuilder/default.nix
-@@ -0,0 +1,84 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, nose
-+, apispec
-+, colorama
-+, click
-+, flask
-+, flask-babel
-+, flask_login
-+, flask-openid
-+, flask_sqlalchemy
-+, flask_wtf
-+, flask-jwt-extended
-+, jsonschema
-+, marshmallow
-+, marshmallow-enum
-+, marshmallow-sqlalchemy
-+, python-dateutil
-+, prison
-+, pyjwt
-+, pyyaml
-+, sqlalchemy-utils
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "flask-appbuilder";
-+  version = "2.1.6";
-+
-+  src = fetchPypi {
-+    pname = "Flask-AppBuilder";
-+    inherit version;
-+    sha256 = "a37d7d6a62407a2e0975af5305c795f2fb5c06ecc34e3cf64659d083b1b2dd5f";
-+  };
-+
-+  checkInputs = [
-+    nose
-+  ];
-+
-+  propagatedBuildInputs = [
-+    apispec
-+    colorama
-+    click
-+    flask
-+    flask-babel
-+    flask_login
-+    flask-openid
-+    flask_sqlalchemy
-+    flask_wtf
-+    flask-jwt-extended
-+    jsonschema
-+    marshmallow
-+    marshmallow-enum
-+    marshmallow-sqlalchemy
-+    python-dateutil
-+    prison
-+    pyjwt
-+    sqlalchemy-utils
-+    pyyaml
-+  ];
-+
-+  postPatch = ''
-+   substituteInPlace setup.py \
-+     --replace "jsonschema>=3.0.1<4" "jsonschema" \
-+     --replace "Flask-SQLAlchemy>=2.4,<3" "Flask-SQLAlchemy" \
-+     --replace "Flask-JWT-Extended>=3.18,<4" "Flask-JWT-Extended"
-+  '';
-+
-+  checkPhase = ''
-+    # remove mockldap requirement
-+    rm flask_appbuilder/tests/_test_ldapsearch.py
-+    nosetests flask_appbuilder.api flask_appbuilder.tests.test_api
-+  '';
-+
-+  # majority of tests require network access or mongo
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Simple and rapid application development framework, built on top of Flask";
-+    homepage = https://github.com/dpgaspar/flask-appbuilder/;
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d617781ae0cc..73c6496ca7ae 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3045,6 +3045,8 @@ in {
+diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+index a0f2673b1fcc..40f0952d17c0 100644
+--- a/pkgs/development/python-modules/apache-airflow/default.nix
++++ b/pkgs/development/python-modules/apache-airflow/default.nix
+@@ -1,6 +1,8 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , fetchPypi
++, fetchFromGitHub
+ , alembic
+ , configparser
+ , croniter
+@@ -12,6 +14,7 @@
+ , flask_login
+ , flask-swagger
+ , flask_wtf
++, flask-bcrypt
+ , funcsigs
+ , future
+ , GitPython
+@@ -19,6 +22,7 @@
+ , iso8601
+ , json-merge-patch
+ , jinja2
++, ldap3
+ , lxml
+ , markdown
+ , pandas
+@@ -29,6 +33,7 @@
+ , python-dateutil
+ , requests
+ , setproctitle
++, snakebite
+ , sqlalchemy
+ , tabulate
+ , tenacity
+@@ -78,9 +83,11 @@ buildPythonPackage rec {
+   version = "1.10.3";
  
-   flask-admin = callPackage ../development/python-modules/flask-admin { };
  
-+  flask-appbuilder = callPackage ../development/python-modules/flask-appbuilder { };
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "73840fa3d2f3a523010ce685aa15714d01a4cf42bd6bd77716c4321f82bab140";
++  src = fetchFromGitHub {
++    owner = "apache";
++    repo = "airflow";
++    rev = version;
++    sha256 = "040d1wbkcapkgb220yzk2dicnghhynj24m2xlbmqg6j54f007j94";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -91,6 +98,7 @@ buildPythonPackage rec {
+     flask
+     flask-appbuilder1
+     flask-admin
++    flask-bcrypt
+     flask-caching
+     flask_login
+     flask-swagger
+@@ -102,6 +110,7 @@ buildPythonPackage rec {
+     iso8601
+     json-merge-patch
+     jinja2
++    ldap3
+     lxml
+     markdown
+     pandas
+@@ -124,6 +133,7 @@ buildPythonPackage rec {
+   ] ++ lib.optionals isPy27 [ enum34 typing ];
+ 
+   checkInputs = [
++    snakebite
+     nose
+   ];
+ 
+@@ -142,6 +152,9 @@ buildPythonPackage rec {
+      --replace "future>=0.16.0, <0.17" "future" \
+      --replace "tenacity==4.12.0" "tenacity" \
+      --replace "werkzeug>=0.14.1, <0.15.0" "werkzeug"
 +
-   flask-api = callPackage ../development/python-modules/flask-api { };
++   substituteInPlace tests/core.py \
++     --replace "/bin/bash" "${stdenv.shell}"
+   '';
  
-   flask_assets = callPackage ../development/python-modules/flask-assets { };
+   checkPhase = ''
+@@ -149,15 +162,16 @@ buildPythonPackage rec {
+    export AIRFLOW_HOME=$HOME
+    export AIRFLOW__CORE__UNIT_TEST_MODE=True
+    export AIRFLOW_DB="$HOME/airflow.db"
++   export PATH=$PATH:$out/bin
+ 
+-   $out/bin/airflow initdb
+-   $out/bin/airflow resetdb
+-   nosetests --cover-package=airflow
++   airflow version
++   airflow initdb
++   airflow resetdb -y
++   nosetests tests.core.CoreTest
++   ## all tests
++   # nosetests --cover-package=airflow
+   '';
+ 
+-  # tests are extremely complex to run
+-  doCheck = false;
+-
+   meta = with lib; {
+     description = "Programmatically author, schedule and monitor data pipelines";
+     homepage = http://airflow.apache.org/;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 782994be6c75..843c2a98a5db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -537,6 +537,8 @@ in
+ 
+   airfield = callPackage ../tools/networking/airfield { };
+ 
++  apache-airflow = with python3.pkgs; toPythonApplication apache-airflow;
++
+   airsonic = callPackage ../servers/misc/airsonic { };
+ 
+   airspy = callPackage ../applications/radio/airspy { };
