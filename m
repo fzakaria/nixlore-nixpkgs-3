@@ -1,26 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video2midi: 0.3.7 -> 0.3.9.1
-Date: Thu, 18 Jul 2019 17:35:35 +0000
-Message-ID: <64993.rc305035655@nixpkgs.nixlore.dev>
-In-Reply-To: <64993.rc304579087@nixpkgs.nixlore.dev>
-References: <64993@nixpkgs.nixlore.dev> <64993.rc304579087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pythonPackages.fipy: init at 3.3
+Date: Thu, 18 Jul 2019 17:53:56 +0000
+Message-ID: <65035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64993#discussion_r305035655
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/video2midi/default.nix b/pkgs/development/python-modules/video2midi/default.nix
-> @@ -1,24 +1,24 @@
-> -{ stdenv, fetchFromGitHub, python2Packages, opencv3 }:
-> +{ stdenv, fetchFromGitHub, pythonPackages, opencv3 }:
->  
->  let
-> -  opencv3_ = python2Packages.toPythonModule (opencv3.override {
-> +  opencv3_ = pythonPackages.toPythonModule (opencv3.override {
+###### Motivation for this change
 
-Try doing `python3Packages`, this will use python3.7 and related packages.
+Add the FiPy PDE solver, see https://www.ctcms.nist.gov/fipy/
 
-I'm all for ripping out python2, please do so :)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65035
+base-commit: b9412f4fdb58858717e2a9755763c37f2bd63e65
