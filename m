@@ -1,26 +1,29 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Thu, 18 Jul 2019 19:11:22 +0000
-Message-ID: <65035.c512948636@nixpkgs.nixlore.dev>
-In-Reply-To: <65035@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
+Date: Thu, 18 Jul 2019 19:13:56 +0000
+Message-ID: <65026.rc305074348@nixpkgs.nixlore.dev>
+In-Reply-To: <65026.patch.907fe9c6eb76@nixpkgs.nixlore.dev>
+References: <65026@nixpkgs.nixlore.dev> <65026.patch.907fe9c6eb76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#issuecomment-512948636
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#discussion_r305074348
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR builds for me
+> diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+> @@ -0,0 +1,528 @@
+> [...]
+> +, typing
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "apache-airflow";
+> +  version = "1.10.3";
+> +
+> +  disabled = ; # requires python version >=2.7,!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*
 
-Result of `nix-review pr 65035` [1](https://github.com/Mic92/nix-review)
-
-  7 package were build:
-- python27Packages.fipy
-  - python27Packages.pyamg
-  - python27Packages.pysparse
-  - python27Packages.scikit-fmm
-  - python37Packages.fipy
-  - python37Packages.pyamg
-  - python37Packages.scikit-fmm
+only python27,35,36,37 are on nix, which are the exact bounds.
+```suggestion
+```
