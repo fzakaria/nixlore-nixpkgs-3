@@ -1,75 +1,33 @@
-From: "feijoas" <feijoas@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: warning: unable to download: HTTP error 200 (curl error: Timeout was reached);
-Date: Thu, 18 Jul 2019 07:29:43 +0000
-Message-ID: <65015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make mpv mpris plugin install script not as $out
+Date: Thu, 18 Jul 2019 08:01:37 +0000
+Message-ID: <64976.c512709688@nixpkgs.nixlore.dev>
+In-Reply-To: <64976@nixpkgs.nixlore.dev>
+References: <64976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65015
-X-GitHub-Login: feijoas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64976#issuecomment-512709688
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> linking the way you've suggested here is impractical
 
-Since a few days I am getting a curl timeout when installing the dependencies mono and a few others:
+I'm not sure I agree. As I said in my first comment, **only now**, users can install this package to their environment and link: `~/.nix-profile/etc/mpv/scripts/mpris.so` to `~/.config/mpv/scripts/`. Without this change, the resulting `mpris.so` file resides somewhere on the store as the file itself (`/nix/store/pn63s7zds9sj58qzc0wm2xq5gg7913j9-mpv-mpris-0.2.so`) and it's impossible to predict it's path through updates (and garbage collections) if you want to link it to `~/.config/mpv/scripts/`.
+
+> apparently you can load a plugin if you just pass --script $path_to_so on the command line. Can we use that feature somehow within nix?
+
+However, after some investigation, it seems it is possible to use this plugin as is using [mpv's wrapper a.k.a the derivation named `mpv-with-scripts`](https://github.com/NixOS/nixpkgs/blob/db858b4d3032aec35be7e98a65eb9b91b63671ef/pkgs/applications/video/mpv/wrapper.nix) but I couldn't figure that out until now. In any case this is lack of documentation. I've managed to do it by adding the following to my `~/.config/nixpkgs/config.nix`:
+
+```nix
+    mpv-with-scripts = pkgs.mpv-with-scripts.override {
+      scripts = [pkgs.mpvScripts.mpris];
+    };
 ```
 
-nix-shell -p mono
-these paths will be fetched (195.30 MiB download, 771.40 MiB unpacked):
-  /nix/store/0qqk6rlh0nrxvwhnxjqij0f71hwg0p3h-mesa-19.1.1-dev
-  /nix/store/1bsdnvj90a6akngbi0lqqqdlv3h1pkqh-libgdiplus-5.6.1
-  /nix/store/2acc44zvbm4j9dbw2l302sqp8mramda1-mono-5.20.1.27
-  /nix/store/dadshmwrrxqsirphbry7n456hhxd8ras-ncurses-6.1-20190112-dev
-  /nix/store/jkvs9bvqpg5gfb7xg48l4adx6ylvbnnv-mesa-19.1.1-drivers
-  /nix/store/s4gx744wnfripgai2vn463lbqzbrbjwa-libGL-1.0.0-dev
-  /nix/store/y0yh686dqiwq4m32vfc495ikr64ja48y-cairo-1.16.0-dev
-copying path '/nix/store/dadshmwrrxqsirphbry7n456hhxd8ras-ncurses-6.1-20190112-dev' from 'https://cache.nix
-os.org'...
-copying path '/nix/store/jkvs9bvqpg5gfb7xg48l4adx6ylvbnnv-mesa-19.1.1-drivers' from 'https://cache.nixos.or
-g'...
-ncopying path '/nix/store/0qqk6rlh0nrxvwhnxjqij0f71hwg0p3h-mesa-19.1.1-dev' from 'https://cache.nixos.org'.
-..
-copying path '/nix/store/s4gx744wnfripgai2vn463lbqzbrbjwa-libGL-1.0.0-dev' from 'https://cache.nixos.org'..
-.
-copying path '/nix/store/y0yh686dqiwq4m32vfc495ikr64ja48y-cairo-1.16.0-dev' from 'https://cache.nixos.org'.
-..
-copying path '/nix/store/1bsdnvj90a6akngbi0lqqqdlv3h1pkqh-libgdiplus-5.6.1' from 'https://cache.nixos.org'.
-..
-copying path '/nix/store/2acc44zvbm4j9dbw2l302sqp8mramda1-mono-5.20.1.27' from 'https://cache.nixos.org'...
-warning: unable to download 'https://cache.nixos.org/nar/0n3l6bnhv6r2r452szsv6xgqrmfyrf87yj0ma3a79bb37mf49cj6.nar.xz': HTTP error 200 (curl error: Timeout was reached); retrying in 308 ms
-error 9 while decompressing xz file
-error: build of '/nix/store/rnnlz1rgvqaq5bavcaix6gphf1dkxz4h-mono-5.20.1.27.drv' failed
-```
+Feel free to close this as merging it would break users who have used this method until now. As for the documentation, I think this is the kind of stuff that should enter the WiKi. I'll add a page for MPV when I'll find time.
 
-I tried switching the cache from 151.101.194.217 to 151.101.66.217, but without any effect.
+EDIT:
 
-
-### Steps to reproduce
-
-`nix-shell -p mono`
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.57, NixOS, 19.09pre184803.d567c486ca5 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(user): `"home-manager"`
- - channels(root): `"nixos-19.09pre185176.1036dc66416, nixpkgs-19.09pre185562.00ef72610c8"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-```
-sudo nix-channel --list
-nixos https://nixos.org/channels/nixos-unstable
-nixpkgs https://nixos.org/channels/nixpkgs-unstable
-```
-
-Here the output of the cloudfront.sh script from https://cache.nixos.org:
-http://ix.io/1OOI
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/65015
+I've documented what I learned in the WiKi: https://nixos.wiki/wiki/MPV
