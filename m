@@ -1,17 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_5: fix crash when using file chooser dialog
-Date: Thu, 18 Jul 2019 19:06:58 +0000
-Message-ID: <65036.c512947146@nixpkgs.nixlore.dev>
-In-Reply-To: <65036@nixpkgs.nixlore.dev>
-References: <65036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
+Date: Thu, 18 Jul 2019 19:07:23 +0000
+Message-ID: <65035.rc305071974@nixpkgs.nixlore.dev>
+In-Reply-To: <65035.patch.b444004d63bb@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev> <65035.patch.b444004d63bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65036#issuecomment-512947146
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r305071974
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @svalaskevicius, this looks perfect.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4044,6 +4046,10 @@ in {
+>  
+>    pyspread = callPackage ../development/python-modules/pyspread { };
+>  
+> +  pysparse = callPackage ../development/python-modules/pysparse {
+> +    blas = pkgs.openblas;
 
-How can I test it? I don't see anything using `electron_5` in nixpkgs.
+not familiar with this package, but i would at the very least keep the aliasing consistent
+```suggestion
+    openblas = pkgs.openblas;
+```
