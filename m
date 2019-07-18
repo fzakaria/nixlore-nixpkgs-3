@@ -1,12 +1,12 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
-Date: Thu, 18 Jul 2019 19:31:39 +0000
-Message-ID: <65026.rc305080713@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2019 19:31:49 +0000
+Message-ID: <65026.rc305080769@nixpkgs.nixlore.dev>
 In-Reply-To: <65026.rc305075160@nixpkgs.nixlore.dev>
 References: <65026@nixpkgs.nixlore.dev> <65026.rc305075160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#discussion_r305080713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#discussion_r305080769
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # hdfs[avro,dataframe,kerberos] (>=2.0.4) ; extra == 'webhdfs'
 > +  # pywinrm (==0.2.2) ; extra == 'winrm'
 
-Yeup I'm not going to package any of the extras currently the commits are just the output from `nixpkgs-pytools`
+I will clean up these commits
