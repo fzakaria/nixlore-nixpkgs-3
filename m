@@ -1,27 +1,27 @@
-From: "matthias-t" <matthias-t@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redshift-wlroots: init at 1.12
-Date: Thu, 18 Jul 2019 07:54:36 +0000
-Message-ID: <63926.rc304780242@nixpkgs.nixlore.dev>
-In-Reply-To: <63926.rc298808516@nixpkgs.nixlore.dev>
-References: <63926@nixpkgs.nixlore.dev> <63926.rc298808516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elisa: 0.3.0 -> 0.4.1
+Date: Thu, 18 Jul 2019 09:14:30 +0000
+Message-ID: <63889.c512734589@nixpkgs.nixlore.dev>
+In-Reply-To: <63889@nixpkgs.nixlore.dev>
+References: <63889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63926#discussion_r304780242
-X-GitHub-Login: matthias-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63889#issuecomment-512734589
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
-> @@ -9,18 +9,25 @@
-> [...]
->  
->  stdenv.mkDerivation rec {
-> -  name = "redshift-${version}";
-> +  name = "redshift${stdenv.lib.optionalString wlrootsSupport "-wlroots"}-${version}";
->    version = "1.12";
->  
-> -  src = fetchFromGitHub {
-> +  src = fetchFromGitHub (if wlrootsSupport then {
+Thanks, @JohnAZoidberg, that helped a huge deal :D
 
-@JohnAZoidberg here you go, anyway
+@peterhoeg, I apologise for the late reply.
+
+The window does not open, and this is what I get:
+
+```
+[nix-shell:~/.cache/nix-review/pr-63889]$ ./results/elisa/bin/elisa
+Invalid Context= "panel" line for icon theme:  "/home/hook/.local/share/icons/Oranchelo/panel/22/"
+Icon theme "gnome" not found.
+QQmlApplicationEngine failed to load component
+qrc:/qml/ElisaMainWindow.qml:23 plugin cannot be loaded for module "org.kde.elisa": Cannot load library /nix/store/9z77qrxnlzqak94f39phb69vag6b8gn1-elisa-0.3.0/lib/qt-5.12/qml/org/kde/elisa/libelisaqmlplugin.so: (/nix/store/9z77qrxnlzqak94f39phb69vag6b8gn1-elisa-0.3.0/lib/qt-5.12/qml/org/kde/elisa/libelisaqmlplugin.so: undefined symbol: _ZTI19AllAlbumsProxyModel)
+```
