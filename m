@@ -1,75 +1,94 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.pyamg: init at 4.0.0
-Date: Thu, 18 Jul 2019 17:54:00 +0000
-Message-ID: <65035.patch.4d007a417af6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.fipy: init at 3.3
+Date: Thu, 18 Jul 2019 17:54:01 +0000
+Message-ID: <65035.patch.b444004d63bb@nixpkgs.nixlore.dev>
 In-Reply-To: <65035@nixpkgs.nixlore.dev>
 References: <65035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035/commits/4d007a417af6111981e7ce3d782625a825bb8080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035/commits/b444004d63bbf1802878d29b64a1bbead35e77f7
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyamg/default.nix          | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyamg/default.nix
+ .../python-modules/fipy/default.nix           | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fipy/default.nix
 
-diff --git a/pkgs/development/python-modules/pyamg/default.nix b/pkgs/development/python-modules/pyamg/default.nix
+diff --git a/pkgs/development/python-modules/fipy/default.nix b/pkgs/development/python-modules/fipy/default.nix
 new file mode 100644
-index 000000000000..b299e44f3e34
+index 000000000000..7fbf14cf7de0
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyamg/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/fipy/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, numpy
 +, scipy
-+, pytest
-+, pybind11
++, pyamg
++, pysparse
++, future
++, matplotlib
++, tkinter
++, mpi4py
++, scikit-fmm
++, isPy27
++, gmsh
++, python
++, stdenv
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pyamg";
-+  version = "4.0.0";
++let
++  not_darwin_inputs = lib.optionals (! stdenv.isDarwin) [ gmsh ];
++in
++  buildPythonPackage rec {
++    pname = "fipy";
++    version = "3.3";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "3ceb38ffd86e29774e759486f2961599c8ed847459c68727493cadeaf115a38a";
-+  };
++    src = fetchPypi {
++      pname = "FiPy";
++      inherit version;
++      sha256 = "11agpg3d6yrns8igkpml1mxy3mkqkjq2yrw1mw12y07dkk12ii19";
++    };
 +
-+  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+    pytest
-+    pybind11
-+  ];
++    propagatedBuildInputs = [
++      numpy
++      scipy
++      pyamg
++      matplotlib
++      tkinter
++      mpi4py
++      future
++      scikit-fmm
++    ] ++ lib.optionals isPy27 [ pysparse ] ++ not_darwin_inputs;
 +
-+  preBuild = ''
-+    export HOME=$(mktemp -d)
-+  '';
++    checkInputs = not_darwin_inputs;
 +
-+  meta = with lib; {
-+    description = "Algebraic Multigrid Solvers in Python";
-+    homepage = https://github.com/pyamg/pyamg;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
++    checkPhase = ''
++      ${python.interpreter} setup.py test --modules
++    '';
++
++    meta = with lib; {
++      homepage = https://www.ctcms.nist.gov/fipy/;
++      description = "A Finite Volume PDE Solver Using Python";
++      license = licenses.free;
++      maintainers = with maintainers; [ costrouc wd15 ];
++    };
++  }
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45dba8070106..5635dcc70d6b 100644
+index 5635dcc70d6b..fb0d2ea27e37 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4420,6 +4420,8 @@ in {
+@@ -3979,6 +3979,8 @@ in {
  
-   pyxattr = callPackage ../development/python-modules/pyxattr { };
+   fixtures = callPackage ../development/python-modules/fixtures { };
  
-+  pyamg = callPackage ../development/python-modules/pyamg { };
++  fipy = callPackage ../development/python-modules/fipy { };
 +
-   pyaml = callPackage ../development/python-modules/pyaml { };
- 
-   pyyaml = callPackage ../development/python-modules/pyyaml { };
+   pelican = callPackage ../development/python-modules/pelican {
+     inherit (pkgs) glibcLocales git;
+   };
