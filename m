@@ -1,37 +1,65 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Python fix 9 broken packages
-Date: Thu, 18 Jul 2019 12:42:49 +0000
-Message-ID: <65023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] pythonPackages.glob2: init at 0.7
+Date: Thu, 18 Jul 2019 12:42:50 +0000
+Message-ID: <65023.patch.582670f722fd@nixpkgs.nixlore.dev>
+In-Reply-To: <65023@nixpkgs.nixlore.dev>
+References: <65023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65023/commits/582670f722fd57ba95fc581853491df8df7e675c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes PR #65003 and adds the packages that were merged into python-unstable into master. I will merge into staging if this is too large of a change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/glob2/default.nix          | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/glob2/default.nix
 
-cc: @FRidh
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65023
-base-commit: 2d575e31b8d39bf694268b1e640751d6101fcc13
+diff --git a/pkgs/development/python-modules/glob2/default.nix b/pkgs/development/python-modules/glob2/default.nix
+new file mode 100644
+index 000000000000..bce69bffff2f
+--- /dev/null
++++ b/pkgs/development/python-modules/glob2/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "glob2";
++  version = "0.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "135bj8gm6vn45vv0phrvhyir36kfm17y7kmasxinv8lagk8dphw5";
++  };
++
++  checkPhase = ''
++    ${python.interpreter} test.py
++  '';
++
++  meta = with lib; {
++    description = "Version of the glob module that can capture patterns and supports recursive wildcards";
++    homepage = https://github.com/miracle2k/python-glob2/;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 43d76a7fa4ef..63d84cf59ff9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -584,6 +584,8 @@ in {
+ 
+   glymur = callPackage ../development/python-modules/glymur { };
+ 
++  glob2 = callPackage ../development/python-modules/glob2 { };
++
+   glom = callPackage ../development/python-modules/glom { };
+ 
+   goocalendar = callPackage ../development/python-modules/goocalendar { };
