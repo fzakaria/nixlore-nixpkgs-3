@@ -1,35 +1,32 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "Daniel Wheeler" <daniel.wheeler2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Thu, 18 Jul 2019 17:53:56 +0000
-Message-ID: <65035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Add wd15 to maintainers.nix
+Date: Thu, 18 Jul 2019 17:53:57 +0000
+Message-ID: <65035.patch.df808ca9fe0f@nixpkgs.nixlore.dev>
+In-Reply-To: <65035@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035/commits/df808ca9fe0f349b85fc24f143ab2ae2e7a67adf
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the FiPy PDE solver, see https://www.ctcms.nist.gov/fipy/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65035
-base-commit: b9412f4fdb58858717e2a9755763c37f2bd63e65
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 787365b08cd4..064cdfbb7703 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5846,4 +5846,9 @@
+     github = "mattmelling";
+     name = "Matt Melling";
+   };
++  wd15 = {
++    email = "daniel.wheeler2@gmail.com";
++    github = "wd15";
++    name = "Daniel Wheeler";
++  };
+ }
