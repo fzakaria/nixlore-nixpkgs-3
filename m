@@ -1,47 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.102.0 -> 0.103.0
-Date: Fri, 19 Jul 2019 00:42:37 +0000
-Message-ID: <65045.patch.2f56bec54ffc@nixpkgs.nixlore.dev>
-In-Reply-To: <65045@nixpkgs.nixlore.dev>
-References: <65045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: fix build
+Date: Fri, 19 Jul 2019 00:45:11 +0000
+Message-ID: <65046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65045/commits/2f56bec54ffca5c5976a7dde462a3683b5f5c2a5
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65046
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adjusts to options renamed in 90b1197301eb714e64a508c3be2dd073b24caed3
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 80cfd6231bf8..e7ec4cb66fbf 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.102.0";
-+  version = "0.103.0";
- 
-   src = fetchFromGitHub {
-     owner  = "facebook";
-     repo   = "flow";
-     rev    = "refs/tags/v${version}";
--    sha256 = "1c49pjzrpcymkvs8vcmb16wd9h1mm62k6w82mibywvhhy8hva1gf";
-+    sha256 = "09hv483ika2h2jrix4wxb82i4lby6kkqk20yk70vb6xarqb267i7";
-   };
- 
-   installPhase = ''
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     install -Dm644 resources/shell/bash-completion $out/share/bash-completion/completions/flow
-   '';
- 
--  buildInputs = (with ocamlPackages; [ ocaml findlib ocamlbuild dtoa core_kernel sedlex ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec ppx_tools_versioned visitors wtf8 ])
-+  buildInputs = (with ocamlPackages; [ ocaml findlib ocamlbuild dtoa core_kernel sedlex ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec ppx_tools_versioned visitors wtf8 ocaml-migrate-parsetree ])
-     ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
- 
-   meta = with stdenv.lib; {
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65046
+base-commit: 3531a229d1d9b67305bcf9f0441365f2e89cc361
