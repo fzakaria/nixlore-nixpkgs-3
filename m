@@ -1,12 +1,12 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] sourcehut: git
-Date: Fri, 19 Jul 2019 22:17:22 +0000
-Message-ID: <65109.patch.6783593bcd8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] sourcehut: paste
+Date: Fri, 19 Jul 2019 22:17:23 +0000
+Message-ID: <65109.patch.262b8d097c6f@nixpkgs.nixlore.dev>
 In-Reply-To: <65109@nixpkgs.nixlore.dev>
 References: <65109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109/commits/6783593bcd8d768c7a65abd095b424b6475d1a83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109/commits/262b8d097c6fa96a9cc0fdd6f6fded02b99febf7
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,97 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../services/misc/sourcehut/default.nix       |   1 +
- nixos/modules/services/misc/sourcehut/git.nix | 168 ++++++++++++++++++
- 2 files changed, 169 insertions(+)
- create mode 100644 nixos/modules/services/misc/sourcehut/git.nix
+ .../modules/services/misc/sourcehut/paste.nix | 119 ++++++++++++++++++
+ 2 files changed, 120 insertions(+)
+ create mode 100644 nixos/modules/services/misc/sourcehut/paste.nix
 
 diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index 3099561edff8..4831219a3885 100644
+index 4831219a3885..d13f752d7056 100644
 --- a/nixos/modules/services/misc/sourcehut/default.nix
 +++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -16,6 +16,7 @@ let
- in {
-   imports =
+@@ -18,6 +18,7 @@ in {
      [
-+      ./git.nix
+       ./git.nix
        ./meta.nix
++      ./paste.nix
      ];
  
-diff --git a/nixos/modules/services/misc/sourcehut/git.nix b/nixos/modules/services/misc/sourcehut/git.nix
+   options.services.sourcehut = {
+diff --git a/nixos/modules/services/misc/sourcehut/paste.nix b/nixos/modules/services/misc/sourcehut/paste.nix
 new file mode 100644
-index 000000000000..547b5ef4a11b
+index 000000000000..2270d9619e4d
 --- /dev/null
-+++ b/nixos/modules/services/misc/sourcehut/git.nix
-@@ -0,0 +1,168 @@
++++ b/nixos/modules/services/misc/sourcehut/paste.nix
+@@ -0,0 +1,119 @@
 +{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
 +  cfg = config.services.sourcehut;
-+  scfg = cfg.git;
-+  iniKey = "git.sr.ht";
++  cfgIni = cfg.settings;
++  scfg = cfg.paste;
++  iniKey = "paste.sr.ht";
 +
-+  rcfg = config.services.redis;
-+  drv = pkgs.sourcehut.gitsrht;
++  drv = pkgs.sourcehut.pastesrht;
 +in {
-+  options.services.sourcehut.git = {
++  options.services.sourcehut.paste = {
 +    user = mkOption {
 +      type = types.str;
-+      visible = false;
-+      internal = true;
-+      readOnly = true;
-+      default = "git";
++      default = "pastesrht";
 +      description = ''
-+        User for git.sr.ht.
++        User for paste.sr.ht.
 +      '';
 +    };
 +
 +    port = mkOption {
 +      type = types.int;
-+      default = 5001;
++      default = 5011;
 +      description = ''
 +      '';
 +    };
 +
 +    database = mkOption {
 +      type = types.str;
-+      default = "git.sr.ht";
++      default = "paste.sr.ht";
 +      description = ''
-+        PostgreSQL database name for git.sr.ht.
++        PostgreSQL database name for paste.sr.ht.
 +      '';
 +    };
 +
 +    statePath = mkOption {
 +      type = types.path;
-+      default = "${cfg.statePath}/gitsrht";
++      default = "${cfg.statePath}/pastesrht";
 +      description = ''
-+        State path for git.sr.ht.
++        State path for pastesrht.sr.ht.
 +      '';
 +    };
 +  };
 +
-+  config = with scfg; lib.mkIf (cfg.enable && elem "git" cfg.services) {
-+    # sshd refuses to run with `Unsafe AuthorizedKeysCommand ... bad ownership or modes for directory /nix/store`
-+    environment.etc."ssh/gitsrht-dispatch" = {
-+      mode = "0755";
-+      text = ''
-+        #! ${pkgs.stdenv.shell}
-+        ${cfg.python}/bin/gitsrht-dispatch $@
-+      '';
-+    };
-+
-+    # Needs this in the $PATH when sshing into the server
-+    environment.systemPackages = [ pkgs.git ];
-+
++  config = with scfg; lib.mkIf (cfg.enable && elem "paste" cfg.services) {
 +    users = {
 +      users = [
 +        { name = user;
 +          group = user;
-+          # https://stackoverflow.com/questions/22314298/git-push-results-in-fatal-protocol-error-bad-line-length-character-this
-+          # Probably could use gitsrht-shell if output is restricted to just parameters...
-+          shell = "${pkgs.bash}/bin/bash";
-+          description = "git.sr.ht user"; }
++          description = "paste.sr.ht user"; }
 +      ];
 +
 +      groups = [
@@ -112,56 +94,39 @@ index 000000000000..547b5ef4a11b
 +      ];
 +    };
 +
-+    services = {
-+      cron.systemCronJobs = [ "*/20 * * * * ${cfg.python}/bin/gitsrht-periodic" ];
-+      fcgiwrap.enable = true;
-+
-+      openssh.extraConfig = ''
-+        AuthorizedKeysCommand /etc/ssh/gitsrht-dispatch "%u" "%h" "%t" "%k"
-+        AuthorizedKeysCommandUser root
-+        PermitUserEnvironment SRHT_*
++    services.postgresql = {
++      authentication = ''
++        local ${database} ${user} trust
 +      '';
-+
-+      postgresql = {
-+        authentication = ''
-+          local ${database} ${user} trust
-+        '';
-+        ensureDatabases = [ database ];
-+        ensureUsers = [
-+          { name = user;
-+            ensurePermissions = { "DATABASE \"${database}\"" = "ALL PRIVILEGES"; }; }
-+        ];
-+      };
++      ensureDatabases = [ database ];
++      ensureUsers = [
++        { name = user;
++          ensurePermissions = { "DATABASE \"${database}\"" = "ALL PRIVILEGES"; }; }
++      ];
 +    };
 +
 +    systemd = {
 +      tmpfiles.rules = [
-+        # /var/log is owned by root
-+        "f /var/log/git-srht-shell 0644 ${user} ${user} -"
-+
 +        "d ${statePath} 0750 ${user} ${user} -"
-+        "d ${cfg.settings."${iniKey}".repos} 2755 ${user} ${user} -"
 +      ];
 +
 +      services = {
-+        gitsrht = import ./service.nix { inherit config pkgs lib; } scfg drv iniKey {
-+          after = [ "redis.service" "postgresql.service" "network.target" ];
-+          requires = [ "redis.service" "postgresql.service" ];
-+          wantedBy = [ "multi-user.target" ];
-+
-+          # Needs internally to create repos at the very least
-+          path = [ pkgs.git ];
-+          description = "git.sr.ht website service";
-+
-+          serviceConfig.ExecStart = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
-+        };
-+
-+        gitsrht-webhooks = {
++        pastesrht = import ./service.nix { inherit config pkgs lib; } scfg drv iniKey {
 +          after = [ "postgresql.service" "network.target" ];
 +          requires = [ "postgresql.service" ];
 +          wantedBy = [ "multi-user.target" ];
 +
-+          description = "git.sr.ht webhooks service";
++          description = "paste.sr.ht website service";
++
++          serviceConfig.ExecStart = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
++        };
++
++        pastesrht-webhooks = {
++          after = [ "postgresql.service" "network.target" ];
++          requires = [ "postgresql.service" ];
++          wantedBy = [ "multi-user.target" ];
++
++          description = "paste.sr.ht webhooks service";
 +          serviceConfig = {
 +            Type = "simple";
 +            User = user;
@@ -174,33 +139,19 @@ index 000000000000..547b5ef4a11b
 +    };
 +
 +    services.sourcehut.settings = {
-+      # URL git.sr.ht is being served at (protocol://domain)
-+      "git.sr.ht".origin = mkDefault "http://git.sr.ht.local";
++      # URL paste.sr.ht is being served at (protocol://domain)
++      "paste.sr.ht".origin = mkDefault "http://paste.sr.ht.local";
 +      # Address and port to bind the debug server to
-+      "git.sr.ht".debug-host = mkDefault "0.0.0.0";
-+      "git.sr.ht".debug-port = mkDefault port;
++      "paste.sr.ht".debug-host = mkDefault "0.0.0.0";
++      "paste.sr.ht".debug-port = mkDefault port;
 +      # Configures the SQLAlchemy connection string for the database.
-+      "git.sr.ht".connection-string = mkDefault "postgresql:///${database}?user=${user}&host=/var/run/postgresql";
++      "paste.sr.ht".connection-string = mkDefault "postgresql:///${database}?user=${user}&host=/var/run/postgresql";
 +      # Set to "yes" to automatically run migrations on package upgrade.
-+      "git.sr.ht".migrate-on-upgrade = mkDefault "yes";
-+      # The redis connection used for the webhooks worker
-+      "git.sr.ht".webhooks = mkDefault "redis://${rcfg.bind}:${toString rcfg.port}/1";
-+      # A post-update script which is installed in every git repo.
-+      "git.sr.ht".post-update-script = mkDefault "${cfg.python}/bin/gitsrht-update-hook";
-+      # git.sr.ht's OAuth client ID and secret for meta.sr.ht
++      "paste.sr.ht".migrate-on-upgrade = mkDefault "yes";
++      # paste.sr.ht's OAuth client ID and secret for meta.sr.ht
 +      # Register your client at meta.example.org/oauth
-+      "git.sr.ht".oauth-client-id = mkDefault null;
-+      "git.sr.ht".oauth-client-secret = mkDefault null;
-+      # Path to git repositories on disk
-+      "git.sr.ht".repos = mkDefault "/var/lib/git";
-+
-+      # The authorized keys hook uses this to dispatch to various handlers
-+      # The format is a program to exec into as the key, and the user to match as the
-+      # value. When someone tries to log in as this user, this program is executed
-+      # and is expected to omit an AuthorizedKeys file.
-+      #
-+      # Uncomment the relevant lines to enable the various sr.ht dispatchers.
-+      "git.sr.ht::dispatch"."/run/current-system/sw/bin/gitsrht-keys" = mkDefault "${user}:${user}";
++      "paste.sr.ht".oauth-client-id = mkDefault null;
++      "paste.sr.ht".oauth-client-secret = mkDefault null;
 +    };
 +  };
 +}
