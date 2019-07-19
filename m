@@ -1,13 +1,13 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] prometheus-nginx-exporter: switch to official version & general prometheus-exporters cleanup
-Date: Fri, 19 Jul 2019 19:15:52 +0000
-Message-ID: <65088.rc305491424@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2019 19:21:47 +0000
+Message-ID: <65088.rc305493200@nixpkgs.nixlore.dev>
 In-Reply-To: <65088.rc305485344@nixpkgs.nixlore.dev>
 References: <65088@nixpkgs.nixlore.dev> <65088.rc305485344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65088#discussion_r305491424
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65088#discussion_r305493200
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    license = licenses.mit;
 > +    description = " NGINX Prometheus Exporter for NGINX and NGINX Plus ";
 
-Fair enough.  Maybe just trim the surrounding whitespace?
+Yes, sounds good :+1:
