@@ -1,40 +1,75 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cocoapods: 1.7.4 -> 1.7.5
-Date: Fri, 19 Jul 2019 18:47:40 +0000
-Message-ID: <65099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cocoapods: 1.7.4 -> 1.7.5
+Date: Fri, 19 Jul 2019 18:47:41 +0000
+Message-ID: <65099.patch.107583bdfa81@nixpkgs.nixlore.dev>
+In-Reply-To: <65099@nixpkgs.nixlore.dev>
+References: <65099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65099/commits/107583bdfa811b5247bf0da0f5464bab523d6bc5
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/CocoaPods/CocoaPods/releases/tag/1.7.5
-
-This update is necessary for using CocoaPods with Xcode 11 beta 4.
-
-Also update `cocoapods-beta` to match.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/mobile/cocoapods/Gemfile.lock | 6 +++---
+ pkgs/development/mobile/cocoapods/gemset.nix   | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Just a simple gem update.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65099
-base-commit: 6c0ed987eeda0e5ea0891878988d652f4b7b3ef0
+diff --git a/pkgs/development/mobile/cocoapods/Gemfile.lock b/pkgs/development/mobile/cocoapods/Gemfile.lock
+index 758383455e0c..b8ce7131b9fa 100644
+--- a/pkgs/development/mobile/cocoapods/Gemfile.lock
++++ b/pkgs/development/mobile/cocoapods/Gemfile.lock
+@@ -9,10 +9,10 @@ GEM
+       tzinfo (~> 1.1)
+     atomos (0.1.3)
+     claide (1.0.2)
+-    cocoapods (1.7.4)
++    cocoapods (1.7.5)
+       activesupport (>= 4.0.2, < 5)
+       claide (>= 1.0.2, < 2.0)
+-      cocoapods-core (= 1.7.4)
++      cocoapods-core (= 1.7.5)
+       cocoapods-deintegrate (>= 1.0.3, < 2.0)
+       cocoapods-downloader (>= 1.2.2, < 2.0)
+       cocoapods-plugins (>= 1.0.0, < 2.0)
+@@ -28,7 +28,7 @@ GEM
+       nap (~> 1.0)
+       ruby-macho (~> 1.4)
+       xcodeproj (>= 1.10.0, < 2.0)
+-    cocoapods-core (1.7.4)
++    cocoapods-core (1.7.5)
+       activesupport (>= 4.0.2, < 6)
+       fuzzy_match (~> 2.0.4)
+       nap (~> 1.0)
+diff --git a/pkgs/development/mobile/cocoapods/gemset.nix b/pkgs/development/mobile/cocoapods/gemset.nix
+index bb4ea396c09c..003c3a1bc13e 100644
+--- a/pkgs/development/mobile/cocoapods/gemset.nix
++++ b/pkgs/development/mobile/cocoapods/gemset.nix
+@@ -40,10 +40,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1h0cnrxh5k61yfh3f3kdx67gwfkvnvaqgsmwbmqpl7ffbpsg5gsc";
++      sha256 = "02gnm6l7f3pxmy7bqns0dhxmanlqp01hkpvng5cxryww17zrq2qz";
+       type = "gem";
+     };
+-    version = "1.7.4";
++    version = "1.7.5";
+   };
+   cocoapods-core = {
+     dependencies = ["activesupport" "fuzzy_match" "nap"];
+@@ -51,10 +51,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0xbpaisml77q9k5bk5f7hfkzmnjymzczinvhgim34nvwd00rd30c";
++      sha256 = "1i53x5lhlvyirls2ch45x9wsrfqk7s3zp85lbnwps9abimxj4nh4";
+       type = "gem";
+     };
+-    version = "1.7.4";
++    version = "1.7.5";
+   };
+   cocoapods-deintegrate = {
+     groups = ["default"];
