@@ -1,17 +1,22 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP python37Packages.textacy: fixing broken package
-Date: Fri, 19 Jul 2019 07:17:29 +0000
-Message-ID: <65022.c513121423@nixpkgs.nixlore.dev>
-In-Reply-To: <65022@nixpkgs.nixlore.dev>
-References: <65022@nixpkgs.nixlore.dev>
+Subject: Re: warning: unable to download: HTTP error 200 (curl error: Timeout was reached);
+Date: Fri, 19 Jul 2019 07:19:41 +0000
+Message-ID: <65015.c513121991@nixpkgs.nixlore.dev>
+In-Reply-To: <65015@nixpkgs.nixlore.dev>
+References: <65015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65022#issuecomment-513121423
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65015#issuecomment-513121991
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Thanks for the feedback.
+I have had this for a while in France. This seemed to be linked to a problem in my not fully ipv6 capable router. The simplest workaround I had was to only rely on ipv4 when needed.
 
-I was poking around in the awscli package recently and noticed that it overrides some python dependencies such as [pyyaml](https://github.com/NixOS/nixpkgs/blob/483d50e2cc1e4fe6c4b997c90e1c875e237a25ae/pkgs/tools/admin/awscli/default.nix#L24) which is a couple of minor versions behind. Does anyone have any comments on whether that would be an appropriate solution in this case to pin scitkit-learn to <0.21?
+Something like
+
+```bash
+$ sudo ip -6 route delete default
+```
+makes sure that you do not use IPv6 (non permanent), which is quite sad I have to admit.
