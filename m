@@ -1,23 +1,29 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] prometheus-nginx-exporter: switch to official version & general prometheus-exporters cleanup
-Date: Fri, 19 Jul 2019 18:56:23 +0000
-Message-ID: <65088.rc305485147@nixpkgs.nixlore.dev>
-In-Reply-To: <65088.rc305484725@nixpkgs.nixlore.dev>
-References: <65088@nixpkgs.nixlore.dev> <65088.rc305484725@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2019 18:57:04 +0000
+Message-ID: <65088.rc305485344@nixpkgs.nixlore.dev>
+In-Reply-To: <65088.patch.86c884fb5bd5@nixpkgs.nixlore.dev>
+References: <65088@nixpkgs.nixlore.dev> <65088.patch.86c884fb5bd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65088#discussion_r305485147
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65088#discussion_r305485344
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-> @@ -73,7 +74,7 @@ let
->        exporterTest = ''
->          waitForUnit("prometheus-bind-exporter.service");
->          waitForOpenPort(9119);
-> -        succeed("curl -sSf http://localhost:9119/metrics" | grep -q 'bind_query_recursions_total 0');
-> +        succeed("curl -sSf http://localhost:9119/metrics | grep -q 'bind_query_recursions_total 0'");
+> diff --git a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+> @@ -2,23 +2,25 @@
+> [...]
+>  
+> -  goDeps = ./nginx-exporter_deps.nix;
+> -
+>    meta = with stdenv.lib; {
+> -    description = "Metrics relay from nginx stats to Prometheus";
+> -    homepage = https://github.com/discordianfish/nginx_exporter;
+> -    license = licenses.mit;
+> +    description = " NGINX Prometheus Exporter for NGINX and NGINX Plus ";
 
-yep :)
+```suggestion
+    description = "Prometheus Exporter for NGINX and NGINX Plus";
+```
