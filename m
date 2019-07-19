@@ -1,35 +1,41 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxkbcommon: fix build on darwin with upstream patch
-Date: Fri, 19 Jul 2019 14:58:22 +0000
-Message-ID: <65086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxkbcommon: fix build on darwin with upstream patch
+Date: Fri, 19 Jul 2019 14:58:23 +0000
+Message-ID: <65086.patch.b7222d882969@nixpkgs.nixlore.dev>
+In-Reply-To: <65086@nixpkgs.nixlore.dev>
+References: <65086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65086/commits/b7222d8829699cbb905b7e19897f64fd3d427cf1
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/xkbcommon/libxkbcommon/pull/101 got accepted upstream.
-Made more sense to just fix the portability issue in the test program.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libxkbcommon/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65086
-base-commit: 3b24d6e187f6c59cd33003aeeea54cdadc16f180
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index ec4c904795f5..44530b381505 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -20,11 +20,13 @@ stdenv.mkDerivation rec {
+     "-Dx-locale-root=${libX11.out}/share/X11/locale"
+   ];
+ 
+-  # Remove example program which fail on Darwin
+-  postPatch = if stdenv.isDarwin then ''
+-    substituteInPlace meson.build \
+-      --replace "executable('rmlvo-to-keymap', 'test/rmlvo-to-keymap.c', dependencies: test_dep)" ""
+-  '' else null;
++  patches = stdenv.lib.optionals stdenv.isDarwin [
++    # Fix build on darwin
++    (fetchpatch {
++      url = "https://github.com/xkbcommon/libxkbcommon/commit/32d178b50fe0da05e51e4fe8903c84371d133331.patch";
++      sha256 = "1wqdjla8hmgdqr8xc2manw363sxrqqsn3s8bd397h3cd7fj3hh1v";
++    })
++  ];
+ 
+   doCheck = false; # fails, needs unicode locale
+ 
