@@ -1,120 +1,96 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] sourcehut: somewhat tested hg
-Date: Fri, 19 Jul 2019 22:17:24 +0000
-Message-ID: <65109.patch.6c61706e2de1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] sourcehut: somewhat tested todo
+Date: Fri, 19 Jul 2019 22:17:25 +0000
+Message-ID: <65109.patch.6dd27650bbe1@nixpkgs.nixlore.dev>
 In-Reply-To: <65109@nixpkgs.nixlore.dev>
 References: <65109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109/commits/6c61706e2de11d53c52d3504dd74ab0ba954c8fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109/commits/6dd27650bbe1ba4b371ec1da468bc087b490b5ee
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically a port from git
-
 TESTED
-Creating a repo through the web interface
-Cloning through https `hg clone --insecure`
+Creating a ticket through the web interface
+Responding, resolving, blah, blah through the web interface
 ---
  .../services/misc/sourcehut/default.nix       |   1 +
- nixos/modules/services/misc/sourcehut/hg.nix  | 160 ++++++++++++++++++
- 2 files changed, 161 insertions(+)
- create mode 100644 nixos/modules/services/misc/sourcehut/hg.nix
+ .../modules/services/misc/sourcehut/todo.nix  | 133 ++++++++++++++++++
+ 2 files changed, 134 insertions(+)
+ create mode 100644 nixos/modules/services/misc/sourcehut/todo.nix
 
 diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index d13f752d7056..ed4a2ee173aa 100644
+index ed4a2ee173aa..8509a028afc6 100644
 --- a/nixos/modules/services/misc/sourcehut/default.nix
 +++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -17,6 +17,7 @@ in {
-   imports =
+@@ -18,6 +18,7 @@ in {
      [
        ./git.nix
-+      ./hg.nix
+       ./hg.nix
++      ./todo.nix
        ./meta.nix
        ./paste.nix
      ];
-diff --git a/nixos/modules/services/misc/sourcehut/hg.nix b/nixos/modules/services/misc/sourcehut/hg.nix
+diff --git a/nixos/modules/services/misc/sourcehut/todo.nix b/nixos/modules/services/misc/sourcehut/todo.nix
 new file mode 100644
-index 000000000000..6a1d1d686012
+index 000000000000..bd638bbacd1a
 --- /dev/null
-+++ b/nixos/modules/services/misc/sourcehut/hg.nix
-@@ -0,0 +1,160 @@
++++ b/nixos/modules/services/misc/sourcehut/todo.nix
+@@ -0,0 +1,133 @@
 +{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
 +  cfg = config.services.sourcehut;
-+  scfg = cfg.hg;
-+  iniKey = "hg.sr.ht";
++  cfgIni = cfg.settings;
++  scfg = cfg.todo;
++  iniKey = "todo.sr.ht";
 +
 +  rcfg = config.services.redis;
-+  drv = pkgs.sourcehut.hgsrht;
++  drv = pkgs.sourcehut.todosrht;
 +in {
-+  options.services.sourcehut.hg = {
++  options.services.sourcehut.todo = {
 +    user = mkOption {
 +      type = types.str;
-+      internal = true;
-+      readOnly = true;
-+      default = "hg";
++      default = "todosrht";
 +      description = ''
-+        User for hg.sr.ht.
++        User for todo.sr.ht.
 +      '';
 +    };
 +
 +    port = mkOption {
 +      type = types.int;
-+      default = 5010;
++      default = 5003;
 +      description = ''
 +      '';
 +    };
 +
 +    database = mkOption {
 +      type = types.str;
-+      default = "hg.sr.ht";
++      default = "todo.sr.ht";
 +      description = ''
-+        PostgreSQL database name for hg.sr.ht.
++        PostgreSQL database name for todo.sr.ht.
 +      '';
 +    };
 +
 +    statePath = mkOption {
 +      type = types.path;
-+      default = "${cfg.statePath}/hgsrht";
++      default = "${cfg.statePath}/todosrht";
 +      description = ''
-+        State path for hg.sr.ht.
-+      '';
-+    };
-+
-+    cloneBundles = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        generate clonebundles (which require more disk space but dramatically speed up cloning large repositories)
++        State path for todo.sr.ht.
 +      '';
 +    };
 +  };
 +
-+  config = with scfg; lib.mkIf (cfg.enable && elem "hg" cfg.services) {
-+    # In case it ever comes into being
-+    environment.etc."ssh/hgsrht-dispatch" = {
-+      mode = "0755";
-+      text = ''
-+        #! ${pkgs.stdenv.shell}
-+        ${cfg.python}/bin/gitsrht-dispatch $@
-+      '';
-+    };
-+
-+    environment.systemPackages = [ pkgs.mercurial ];
-+
++  config = with scfg; lib.mkIf (cfg.enable && elem "todo" cfg.services) {
 +    users = {
 +      users = [
 +        { name = user;
 +          group = user;
-+          # Assuming hg.sr.ht needs this too
-+          shell = "${pkgs.bash}/bin/bash";
-+          description = "hg.sr.ht user"; }
++          description = "todo.sr.ht user"; }
 +      ];
 +
 +      groups = [
@@ -122,82 +98,77 @@ index 000000000000..6a1d1d686012
 +      ];
 +    };
 +
-+    services = {
-+      cron.systemCronJobs = [ "*/20 * * * * ${cfg.python}/bin/hgsrht-periodic" ]
-+        ++ optional cloneBundles "0 * * * * ${cfg.python}/bin/hgsrht-clonebundles";
-+
-+      openssh.extraConfig = ''
-+        AuthorizedKeysCommand /etc/ssh/hgsrht-dispatch "%u" "%h" "%t" "%k"
-+        AuthorizedKeysCommandUser root
-+        PermitUserEnvironment SRHT_*
++    services.postgresql = {
++      authentication = ''
++        local ${database} ${user} trust
 +      '';
-+
-+      postgresql = {
-+        authentication = ''
-+          local ${database} ${user} trust
-+        '';
-+        ensureDatabases = [ database ];
-+        ensureUsers = [
-+          { name = user;
-+            ensurePermissions = { "DATABASE \"${database}\"" = "ALL PRIVILEGES"; }; }
-+        ];
-+      };
++      ensureDatabases = [ database ];
++      ensureUsers = [
++        { name = user;
++          ensurePermissions = { "DATABASE \"${database}\"" = "ALL PRIVILEGES"; }; }
++      ];
 +    };
 +
 +    systemd = {
 +      tmpfiles.rules = [
-+        # /var/log is owned by root
-+        "f /var/log/hg-srht-shell 0644 ${user} ${user} -"
-+
 +        "d ${statePath} 0750 ${user} ${user} -"
-+        "d ${cfg.settings."${iniKey}".repos} 2755 ${user} ${user} -"
 +      ];
 +
-+      services.hgsrht = import ./service.nix { inherit config pkgs lib; } scfg drv iniKey {
-+        after = [ "redis.service" "postgresql.service" "network.target" ];
-+        requires = [ "redis.service" "postgresql.service" ];
-+        wantedBy = [ "multi-user.target" ];
++      services = {
++        todosrht = import ./service.nix { inherit config pkgs lib; } scfg drv iniKey {
++          after = [ "postgresql.service" "network.target" ];
++          requires = [ "postgresql.service" ];
++          wantedBy = [ "multi-user.target" ];
 +
-+        path = [ pkgs.mercurial ];
-+        description = "hg.sr.ht website service";
++          description = "todo.sr.ht website service";
 +
-+        serviceConfig.ExecStart = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
++          script = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
++        };
++
++        todosrht-webhooks = {
++          after = [ "postgresql.service" "network.target" ];
++          requires = [ "postgresql.service" ];
++          wantedBy = [ "multi-user.target" ];
++
++          description = "todo.sr.ht webhooks service";
++          serviceConfig = {
++            Type = "simple";
++            User = user;
++            Restart = "always";
++          };
++
++          script = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
++        };
 +      };
 +    };
 +
 +    services.sourcehut.settings = {
-+      # URL hg.sr.ht is being served at (protocol://domain)
-+      "hg.sr.ht".origin = mkDefault "http://hg.sr.ht.local";
++      # URL todo.sr.ht is being served at (protocol://domain)
++      "todo.sr.ht".origin = mkDefault "http://todo.sr.ht.local";
 +      # Address and port to bind the debug server to
-+      "hg.sr.ht".debug-host = mkDefault "0.0.0.0";
-+      "hg.sr.ht".debug-port = mkDefault port;
++      "todo.sr.ht".debug-host = mkDefault "0.0.0.0";
++      "todo.sr.ht".debug-port = mkDefault port;
 +      # Configures the SQLAlchemy connection string for the database.
-+      "hg.sr.ht".connection-string = mkDefault "postgresql:///${database}?user=${user}&host=/var/run/postgresql";
-+      # The redis connection used for the webhooks worker
-+      "hg.sr.ht".webhooks = mkDefault "redis://${rcfg.bind}:${toString rcfg.port}/1";
-+      # A post-update script which is installed in every mercurial repo.
-+      "hg.sr.ht".changegroup-script = mkDefault "${cfg.python}/bin/hgsrht-hook-changegroup";
-+      # hg.sr.ht's OAuth client ID and secret for meta.sr.ht
++      "todo.sr.ht".connection-string = mkDefault "postgresql:///${database}?user=${user}&host=/var/run/postgresql";
++      # Set to "yes" to automatically run migrations on package upgrade.
++      "todo.sr.ht".migrate-on-upgrade = mkDefault "yes";
++      # todo.sr.ht's OAuth client ID and secret for meta.sr.ht
 +      # Register your client at meta.example.org/oauth
-+      "hg.sr.ht".oauth-client-id = mkDefault null;
-+      "hg.sr.ht".oauth-client-secret = mkDefault null;
-+      # Path to mercurial repositories on disk
-+      "hg.sr.ht".repos = mkDefault "/var/lib/hg";
-+      # Path to the srht mercurial extension
-+      # (defaults to where the hgsrht code is)
-+      # "hg.sr.ht".srhtext = mkDefault null;
-+      # .hg/store size (in MB) past which the nightly job generates clone bundles.
-+      # "hg.sr.ht".clone_bundle_threshold = mkDefault 50;
-+      # Path to hg-ssh (if not in $PATH)
-+      # "hg.sr.ht".hg_ssh = mkDefault /path/to/hg-ssh;
++      "todo.sr.ht".oauth-client-id = mkDefault null;
++      "todo.sr.ht".oauth-client-secret = mkDefault null;
++      # Outgoing email for notifications generated by users
++      "todo.sr.ht".notify-from = mkDefault "CHANGEME@example.org";
++      # The redis connection used for the webhooks worker
++      "todo.sr.ht".webhooks = mkDefault "redis://${rcfg.bind}:${toString rcfg.port}/1";
 +
-+      # The authorized keys hook uses this to dispatch to various handlers
-+      # The format is a program to exec into as the key, and the user to match as the
-+      # value. When someone tries to log in as this user, this program is executed
-+      # and is expected to omit an AuthorizedKeys file.
-+      #
-+      # Uncomment the relevant lines to enable the various sr.ht dispatchers.
-+      "hg.sr.ht::dispatch"."/run/current-system/sw/bin/hgsrht-keys" = mkDefault "${user}:${user}";
++      # Path for the lmtp daemon's unix socket. Direct incoming mail to this socket.
++      # Alternatively, specify IP:PORT and an SMTP server will be run instead.
++      "todo.sr.ht::mail".sock = mkDefault "/tmp/todo.sr.ht-lmtp.sock";
++      # The lmtp daemon will make the unix socket group-read/write for users in this
++      # group.
++      "todo.sr.ht::mail".sock-group = mkDefault "postfix";
++
++      "todo.sr.ht::mail".posting-domain = mkDefault "example.org";
 +    };
 +  };
 +}
