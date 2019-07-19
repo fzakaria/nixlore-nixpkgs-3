@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
-Date: Fri, 19 Jul 2019 03:31:41 +0000
-Message-ID: <65026.c513077264@nixpkgs.nixlore.dev>
-In-Reply-To: <65026@nixpkgs.nixlore.dev>
-References: <65026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add/Update python packages
+Date: Fri, 19 Jul 2019 04:22:08 +0000
+Message-ID: <64962.c513084804@nixpkgs.nixlore.dev>
+In-Reply-To: <64962@nixpkgs.nixlore.dev>
+References: <64962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#issuecomment-513077264
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64962#issuecomment-513084804
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not. In all honesty, I prefer not to touch python code. I'm forced to because of work ;(
+@LnL7 thank you for your help, much appreciated!
+
+@GrahamcOfBorg build h3 python3Packages.area python3Packages.azure-common python3Packages.azure-storage-blob python3Packages.azure-storage-common python3Packages.geographiclib python3Packages.h3 python3Packages.pycryptodomex python3Packages.requests python3Packages.s3transfer python3Packages.simple-salesforce python3Packages.snowflake-connector-python python3Packages.snowflake-sqlalchemy python3Packages.sqlalchemy python3Packages.timezonefinder python3Packages.urllib3 python3Packages.area python3Packages.azure-common python3Packages.azure-storage-blob python3Packages.azure-storage-common python3Packages.geographiclib python3Packages.h3 python3Packages.pycryptodomex python3Packages.requests python3Packages.s3transfer python3Packages.simple-salesforce python3Packages.snowflake-connector-python python3Packages.snowflake-sqlalchemy python3Packages.sqlalchemy python3Packages.timezonefinder python3Packages.urllib3
