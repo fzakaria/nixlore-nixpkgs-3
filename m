@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/19]_Remove_maintainer_with_no_commits:_@fresheyeball?= =?utf-8?q?=C3=83?=
-Date: Fri, 19 Jul 2019 05:47:07 +0000
-Message-ID: <65054.patch.4322678b63c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] Remove maintainer with no commits: @gavinrogers
+Date: Fri, 19 Jul 2019 05:47:08 +0000
+Message-ID: <65054.patch.46547106bb10@nixpkgs.nixlore.dev>
 In-Reply-To: <65054@nixpkgs.nixlore.dev>
 References: <65054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65054/commits/4322678b63c1c13b186a53fe59bca2e193071621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65054/commits/46547106bb105975a716c62d7280a394d0920c80
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
  1 file changed, 5 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 510bb7886f66..63fa18030329 100644
+index 63fa18030329..8b4b686f2733 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -1797,11 +1797,6 @@
-     github = "freezeboy";
-     name = "freezeboy";
+@@ -1875,11 +1875,6 @@
+     github = "garrison";
+     name = "Jim Garrison";
    };
--  Fresheyeball = {
--    email = "fresheyeball@gmail.com";
--    github = "fresheyeball";
--    name = "Isaac Shapira";
+-  gavin = {
+-    email = "gavin.rogers@holo.host";
+-    github = "gavinrogers";
+-    name = "Gavin Rogers";
 -  };
-   fridh = {
-     email = "fridh@fridh.nl";
-     github = "fridh";
+   gebner = {
+     email = "gebner@gebner.org";
+     github = "gebner";
