@@ -1,17 +1,22 @@
-From: "cdyson37" <cdyson37@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv cannot be built with keepDebugInfo
-Date: Fri, 19 Jul 2019 10:56:16 +0000
-Message-ID: <64980.c513186769@nixpkgs.nixlore.dev>
-In-Reply-To: <64980@nixpkgs.nixlore.dev>
-References: <64980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telega-server: init at 0.4.0
+Date: Fri, 19 Jul 2019 10:58:06 +0000
+Message-ID: <64977.rc305307528@nixpkgs.nixlore.dev>
+In-Reply-To: <64977.rc304291528@nixpkgs.nixlore.dev>
+References: <64977@nixpkgs.nixlore.dev> <64977.rc304291528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64980#issuecomment-513186769
-X-GitHub-Login: cdyson37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64977#discussion_r305307528
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've git bisected to find the culprit. It's apparently 505e94256ef247dc5425068304583f8dc1b2064a by @vcunat.
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telega-server/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telega-server/default.nix
+> @@ -0,0 +1,31 @@
+> +{ fetchFromGitHub, stdenv, tdlib }:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "2019-07-10";
 
-I don't have a very good understanding of what's going on here. Presumably either the fix is to add more stuff to `allowedRequisites` if not stripping, or there's a deeper problem with inappropriate dependencies being retained somehow.
+https://github.com/zevlg/telega.el/issues/66#issuecomment-513186551
