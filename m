@@ -1,47 +1,61 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firmwareLinuxNonfree: 2019-04-16 -> 2019-07-17
-Date: Fri, 19 Jul 2019 17:06:06 +0000
-Message-ID: <65091.patch.05570075d7a3@nixpkgs.nixlore.dev>
-In-Reply-To: <65091@nixpkgs.nixlore.dev>
-References: <65091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add spotifyd package and service
+Date: Fri, 19 Jul 2019 17:06:34 +0000
+Message-ID: <65092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65091/commits/05570075d7a3f9b6ccb9d0358a646477781045bb
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65092
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/firmware-linux-nonfree/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-index a1a15bab0fea..c251e3963e7b 100644
---- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-+++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "firmware-linux-nonfree-${version}";
--  version = "2019-04-16";
-+  version = "2019-07-17";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
--    rev = "20190416";
--    sha256 = "1grsxch5x65piqm8zswa7za3zccwxk0sxdm5qpgidmmq729xq3py";
-+    rev = "20190717";
-+    sha256 = "1dcaqdqyffxiadx420pg20157wqidz0c0ca5mrgyfxgrbh6a4mdj";
-   };
- 
-   installFlags = [ "DESTDIR=$(out)" ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   outputHashMode = "recursive";
-   outputHashAlgo = "sha256";
--  outputHash = "1fh6gwdx4paswhpyx8z43kf41l9svicp6ji06pdfhsnbx2l859zi";
-+  outputHash = "1q3zqa3xxg4679p893xzwpa43afvdnnkg5xb0qs6mac75sizngid";
- 
-   meta = with stdenv.lib; {
-     description = "Binary firmware collection packaged by kernel.org";
+Spotifyd is a nice spotify connect server. This adds a spotifyd package and a spotifyd service.
+
+I took over the abandoned #55923, addressing the comments to the best of my ability. I am not very experienced with adding packages or services to NixOS, so likely there are still things to address.
+
+###### Additional comments
+
+Here are the differences between this pull request and #55923:
+
+- In the package:
+
+  - Version bumped to 0.2.11, which also eliminates the need for the `noavxcrypto.patch` patch.
+
+  - `platforms.unix` instead of `platforms.all`.
+
+- In the service module:
+
+  - As suggested by a comment, removed the `dataDir` option. As far as I can see, this option does indeed seem unnecessary.
+
+  - As suggested by a comment, use command line option `--cache_path /var/lib/spotifyd` instead of setting `Environment = "HOME=/var/lib/spotifyd"`.
+
+  - Added `spotifyd` user belonging to the `audio` group. (Did not work for me without this.)
+
+Unresolved #55923 comments not addressed by the above changes:
+
+- Using `lib.generators.toINI` to generate the config line from the `config` service option. I did not feel I had the competence to make such a change (and it is not clear to me why such a change would be preferable).
+
+- Dropping the `--no-daemon` from the service start. I tried this which resulted in the service crashing.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65092
+base-commit: f5945fcf0ed8191e3a8f7e2b43a2a3997dd9f9db
