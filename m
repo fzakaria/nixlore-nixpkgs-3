@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] foliate: init at 1.5.3
-Date: Fri, 19 Jul 2019 03:25:02 +0000
-Message-ID: <64536.rc305189440@nixpkgs.nixlore.dev>
-In-Reply-To: <64536.patch.90e2e171e506@nixpkgs.nixlore.dev>
-References: <64536@nixpkgs.nixlore.dev> <64536.patch.90e2e171e506@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2019 03:25:20 +0000
+Message-ID: <64536.rc305189492@nixpkgs.nixlore.dev>
+In-Reply-To: <64536.rc305189440@nixpkgs.nixlore.dev>
+References: <64536@nixpkgs.nixlore.dev> <64536.rc305189440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536#discussion_r305189440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536#discussion_r305189492
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +  buildInputs = [
 
-```suggestion
+Please add gdk_pixbuf
+* https://github.com/johnfactotum/foliate/blob/master/src/main.js#L30
 
-  buildInputs = [
-```
-
-whitespace
+glib as well.
