@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] Remove maintainer with no commits: @MtP76
-Date: Fri, 19 Jul 2019 05:47:15 +0000
-Message-ID: <65054.patch.3a0f795df960@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] Remove maintainer with no commits: @pcarrier
+Date: Fri, 19 Jul 2019 05:47:16 +0000
+Message-ID: <65054.patch.b21bb68dc638@nixpkgs.nixlore.dev>
 In-Reply-To: <65054@nixpkgs.nixlore.dev>
 References: <65054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65054/commits/3a0f795df9601292b1750d2021f109580bde17fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65054/commits/b21bb68dc6388dae903f68238a5c052bf20717f7
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
  1 file changed, 5 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 94de12cbef8c..8390914b6393 100644
+index 8390914b6393..70285040df07 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -3494,11 +3494,6 @@
-     github = "mt-caret";
-     name = "Masayuki Takeda";
+@@ -3875,11 +3875,6 @@
+     github = "pbogdan";
+     name = "Piotr Bogdan";
    };
--  MtP = {
--    email = "marko.nixos@poikonen.de";
--    github = "MtP76";
--    name = "Marko Poikonen";
+-  pcarrier = {
+-    email = "pc@rrier.ca";
+-    github = "pcarrier";
+-    name = "Pierre Carrier";
 -  };
-   mtreskin = {
-     email = "zerthurd@gmail.com";
-     github = "Zert";
+   periklis = {
+     email = "theopompos@gmail.com";
+     github = "periklis";
