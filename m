@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tt-rss: remove deprecated usage of PermissionsStartOnly, specify a group to run service as, and fix local pgsql database creation
-Date: Fri, 19 Jul 2019 10:16:23 +0000
-Message-ID: <64365.rc305293537@nixpkgs.nixlore.dev>
-In-Reply-To: <64365.rc304697217@nixpkgs.nixlore.dev>
-References: <64365@nixpkgs.nixlore.dev> <64365.rc304697217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cling: init at 0.7.0
+Date: Fri, 19 Jul 2019 11:36:00 +0000
+Message-ID: <64319.c513196814@nixpkgs.nixlore.dev>
+In-Reply-To: <64319@nixpkgs.nixlore.dev>
+References: <64319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64365#discussion_r305293537
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-513196814
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-> @@ -562,14 +575,14 @@ let
-> [...]
->                      -U ${cfg.database.user} \
->                      ${optionalString (cfg.database.host != null) "-h ${cfg.database.host} --port ${toString dbPort}"} \
->                      -c '${e}' \
->                      ${cfg.database.name}''
->  
->                else if cfg.database.type == "mysql" then ''
-> -                  echo '${e}' | ${pkgs.sudo}/bin/sudo -u ${cfg.user} ${config.services.mysql.package}/bin/mysql \
-> +                  echo '${e}' | ${config.services.mysql.package}/bin/mysql \
+> I'm a little nervous about linking libraries over to cling in an ad-hoc way, since we might miss one that's only `dlopen`-ed in unusual circumstances. But if we think it's safe then cool!
 
-Ah yes I see what you're saying. I hadn't thought of that. Good idea. I should really get around to #62073 at some point...
+I don't see a problem here.
