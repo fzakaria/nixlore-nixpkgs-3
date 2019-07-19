@@ -1,27 +1,32 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openrazer: init at 2.6.0
-Date: Fri, 19 Jul 2019 01:43:17 +0000
-Message-ID: <64552.rc305175085@nixpkgs.nixlore.dev>
-In-Reply-To: <64552.patch.bcbadc5ba238@nixpkgs.nixlore.dev>
-References: <64552@nixpkgs.nixlore.dev> <64552.patch.bcbadc5ba238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] foliate: init at 1.5.3
+Date: Fri, 19 Jul 2019 03:25:02 +0000
+Message-ID: <64536.rc305189440@nixpkgs.nixlore.dev>
+In-Reply-To: <64536.patch.90e2e171e506@nixpkgs.nixlore.dev>
+References: <64536@nixpkgs.nixlore.dev> <64536.patch.90e2e171e506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64552#discussion_r305175085
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536#discussion_r305189440
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/openrazer/driver.nix b/pkgs/os-specific/linux/openrazer/driver.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/applications/office/foliate/default.nix b/pkgs/applications/office/foliate/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +, fetchFromGitHub
-> +, kernel
-> +, stdenv
-> +, utillinux
-> +}:
-> +
-> +let
-> +  common = import ../../../development/python-modules/openrazer/common.nix { inherit stdenv fetchFromGitHub; };
+> +    meson ninja
+> +    pkgconfig
+> +    gettext
+> +    python3
+> +    desktop-file-utils
+> +    wrapGAppsHook
+> +  ];
+> +  buildInputs = [
 
-Yeah this feels wrong.  Any better way to share common.nix between `os-specific` and `python-modules`?
+```suggestion
+
+  buildInputs = [
+```
+
+whitespace
