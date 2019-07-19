@@ -1,35 +1,55 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zmq: enable drafts api
-Date: Fri, 19 Jul 2019 03:12:29 +0000
-Message-ID: <65049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zmq: add enableDrafts option
+Date: Fri, 19 Jul 2019 03:12:30 +0000
+Message-ID: <65049.patch.3b8e595810fc@nixpkgs.nixlore.dev>
+In-Reply-To: <65049@nixpkgs.nixlore.dev>
+References: <65049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65049/commits/3b8e595810fc8faa89a81d4a4c4064bb5cf24e8a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed by emacs-zmq, and appears to be harmless to enable.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is needed by emacs-zmq, and will be used by it.
 ---
+ pkgs/development/libraries/zeromq/4.x.nix | 4 +++-
+ pkgs/top-level/emacs-packages.nix         | 5 ++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65049
-base-commit: 5806e71834c636b57f7e5f7b84f52d162f158cf3
+diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
+index 9fc0c4ac2306..506db644142d 100644
+--- a/pkgs/development/libraries/zeromq/4.x.nix
++++ b/pkgs/development/libraries/zeromq/4.x.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, asciidoc }:
++{ stdenv, fetchFromGitHub, cmake, asciidoc, enableDrafts ? false }:
+ 
+ stdenv.mkDerivation rec {
+   name = "zeromq-${version}";
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # fails all the tests (ctest)
+ 
++  cmakeFlags = if enableDrafts then [ "-DENABLE_DRAFTS=ON" ] else null;
++
+   meta = with stdenv.lib; {
+     branch = "4";
+     homepage = http://www.zeromq.org;
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 29600670f61b..6696520c33eb 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -434,7 +434,10 @@ let
+     };
+     stripDebugList = [ "share" ];
+     packageRequires = [ emacs ];
+-    nativeBuildInputs = [ external.autoconf external.automake external.pkgconfig external.libtool external.zeromq ];
++    nativeBuildInputs = [
++      external.autoconf external.automake external.pkgconfig external.libtool
++      (external.zeromq.override { enableDrafts = true; })
++    ];
+     preBuild = ''
+       make
+     '';
