@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix Handbrake build on Darwin by turning off GUI support
-Date: Fri, 19 Jul 2019 12:21:40 +0000
-Message-ID: <63643.rc305332093@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2019 13:21:44 +0000
+Message-ID: <63643.rc305353724@nixpkgs.nixlore.dev>
 In-Reply-To: <63643.rc296444393@nixpkgs.nixlore.dev>
 References: <63643@nixpkgs.nixlore.dev> <63643.rc296444393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63643#discussion_r305332093
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63643#discussion_r305353724
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # supported there.
 > +  useGtk ? !stdenv.isDarwin, wrapGAppsHook ? null,
 
-I had picked the ffmpeg and mp4v2 stuff around a week ago.
+Situation of dependency on `systemd` is covered in 3 comments here https://github.com/NixOS/nixpkgs/issues/62421#issuecomment-497988202
