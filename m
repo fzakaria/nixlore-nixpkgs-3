@@ -1,17 +1,18 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Handbrake build on Darwin by turning off GUI support
-Date: Fri, 19 Jul 2019 15:34:35 +0000
-Message-ID: <63643.r264285268@nixpkgs.nixlore.dev>
-In-Reply-To: <63643@nixpkgs.nixlore.dev>
-References: <63643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gtk3: 3.24.8 -> 3.24.10, meson!
+Date: Fri, 19 Jul 2019 16:15:13 +0000
+Message-ID: <63874.c513288337@nixpkgs.nixlore.dev>
+In-Reply-To: <63874@nixpkgs.nixlore.dev>
+References: <63874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63643#pullrequestreview-264285268
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63874#issuecomment-513288337
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-cairo has worked on x86_64-darwin for [a long time](https://hydra.nixos.org/job/nixpkgs/trunk/cairo.x86_64-darwin/all). You shouldn't need to make any changes to this
+There are quite some gtk failures on staging-next. Could you have a look?
+- gssdp https://hydra.nixos.org/build/96456663
+- plymouth https://hydra.nixos.org/build/96461096
+- qtbase https://hydra.nixos.org/build/96454519
