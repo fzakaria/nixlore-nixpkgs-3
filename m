@@ -1,17 +1,24 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Handbrake build on Darwin by turning off GUI support
-Date: Fri, 19 Jul 2019 13:55:33 +0000
-Message-ID: <63643.r264226819@nixpkgs.nixlore.dev>
-In-Reply-To: <63643@nixpkgs.nixlore.dev>
-References: <63643@nixpkgs.nixlore.dev>
+Subject: Re: On unstable channel GRUB failed with ZFS root/boot
+Date: Fri, 19 Jul 2019 14:03:53 +0000
+Message-ID: <63765.c513240700@nixpkgs.nixlore.dev>
+In-Reply-To: <63765@nixpkgs.nixlore.dev>
+References: <63765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63643#pullrequestreview-264226819
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63765#issuecomment-513240700
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For me this problem was caused by a hack I did ages ago to get nixos booting after some other upgrade.
 
-Reviewed-by: Anton-Latukha <Anton-Latukha@users.noreply.github.com>
+I had commented out the following lines from `hardware-configuration.nix`, and I just had to uncomment them (and delete the contents of the directory `/boot/`, which had been created)
+
+```
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/E8FE-BC22";
+      fsType = "vfat";
+    };
+```
