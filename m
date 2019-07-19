@@ -1,83 +1,80 @@
 From: "Anders Lundstedt" <git@anderslundstedt.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] spotifyd: init at 0.2.11
-Date: Fri, 19 Jul 2019 17:06:36 +0000
-Message-ID: <65092.patch.e6dd87c438ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/spotifyd: init
+Date: Fri, 19 Jul 2019 17:06:37 +0000
+Message-ID: <65092.patch.53841fcea9cb@nixpkgs.nixlore.dev>
 In-Reply-To: <65092@nixpkgs.nixlore.dev>
 References: <65092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65092/commits/e6dd87c438ede050a78b7eeb1539be1af03f4479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65092/commits/53841fcea9cbd639dfd30714e48959a9752c5818
 X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/spotifyd/default.nix | 40 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  6 +++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/applications/audio/spotifyd/default.nix
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/services/audio/spotifyd.nix | 42 +++++++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 nixos/modules/services/audio/spotifyd.nix
 
-diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e07fabb348c0..add9483f4a5f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -198,6 +198,7 @@
+   ./services/audio/slimserver.nix
+   ./services/audio/snapserver.nix
+   ./services/audio/squeezelite.nix
++  ./services/audio/spotifyd.nix
+   ./services/audio/ympd.nix
+   ./services/backup/automysqlbackup.nix
+   ./services/backup/bacula.nix
+diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
 new file mode 100644
-index 000000000000..5f064cf4e885
+index 000000000000..e3556b2559c2
 --- /dev/null
-+++ b/pkgs/applications/audio/spotifyd/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchFromGitHub, rustPlatform, pkgconfig, openssl
-+, withALSA ? true, alsaLib ? null
-+, withPulseAudio ? false, libpulseaudio ? null
-+, withPortAudio ? false, portaudio ? null
-+}:
++++ b/nixos/modules/services/audio/spotifyd.nix
+@@ -0,0 +1,42 @@
++{ config, lib, pkgs, ... }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "spotifyd";
-+  version = "0.2.11";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "Spotifyd";
-+    repo = "spotifyd";
-+    rev = "${version}";
-+    sha256 = "1iybk9xrrvhrcl2xl5r2xhyn1ydhrgwnnb8ldhsw5c16b32z03q1";
++let
++  cfg = config.services.spotifyd;
++  spotifydConf = pkgs.writeText "spotifyd.conf" cfg.config;
++in
++{
++  options = {
++    services.spotifyd = {
++      enable = mkEnableOption "spotifyd, a Spotify playing daemon";
++
++      config = mkOption {
++        default = "";
++        type = types.lines;
++        description = ''
++          Configuration for Spotifyd. For syntax and directives, see
++          https://github.com/Spotifyd/spotifyd#Configuration.
++        '';
++      };
++    };
 +  };
 +
-+  cargoSha256 = "0879p1h32259schmy8j3xnwpw3sw80f8mrj8s6b5aihi3yyzz521";
-+
-+  cargoBuildFlags = [
-+    "--no-default-features"
-+    "--features"
-+    "${stdenv.lib.optionalString withALSA "alsa_backend,"}${stdenv.lib.optionalString withPulseAudio "pulseaudio_backend,"}${stdenv.lib.optionalString withPortAudio "portaudio_backend,"}"
-+  ];
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+
-+  buildInputs = [ openssl ]
-+    ++ stdenv.lib.optional withALSA alsaLib
-+    ++ stdenv.lib.optional withPulseAudio libpulseaudio
-+    ++ stdenv.lib.optional withPortAudio portaudio;
-+
-+  meta = with stdenv.lib; {
-+    description = "An open source Spotify client running as a UNIX daemon";
-+    homepage = "https://github.com/Spotifyd/spotifyd";
-+    license = with licenses; [ gpl3 ];
-+    maintainers = [ maintainers.anderslundstedt ];
-+    platforms = platforms.unix;
++  config = mkIf cfg.enable {
++    systemd.services.spotifyd = {
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network-online.target" "sound.target" ];
++      description = "spotifyd, a Spotify playing daemon";
++      serviceConfig = {
++        ExecStart = "${pkgs.spotifyd}/bin/spotifyd --no-daemon --cache_path /var/cache/spotifyd --config ${spotifydConf}";
++        Restart = "always";
++        RestartSec = 12;
++        DynamicUser = true;
++        CacheDirectory = "spotifyd";
++        SupplementaryGroups = ["audio"];
++      };
++    };
 +  };
++
++  meta.maintainers = [ maintainers.anderslundstedt ];
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03ae106c481a..55ae0f3fa67b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18496,6 +18496,12 @@ in
- 
-   spectral = qt5.callPackage ../applications/networking/instant-messengers/spectral { };
- 
-+  spotifyd = callPackage ../applications/audio/spotifyd {
-+    withALSA = stdenv.isLinux;
-+    withPulseAudio = config.pulseaudio or true;
-+    withPortAudio = stdenv.isDarwin;
-+  };
-+
-   super-productivity = callPackage ../applications/networking/super-productivity { };
- 
-   wlc = callPackage ../development/libraries/wlc { };
