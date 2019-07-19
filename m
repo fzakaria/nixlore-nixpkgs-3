@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv cannot be built with keepDebugInfo
-Date: Fri, 19 Jul 2019 11:49:19 +0000
-Message-ID: <64980.c513200051@nixpkgs.nixlore.dev>
-In-Reply-To: <64980@nixpkgs.nixlore.dev>
-References: <64980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.102.0 -> 0.103.0
+Date: Fri, 19 Jul 2019 12:13:00 +0000
+Message-ID: <65045.merged.1563538380@nixpkgs.nixlore.dev>
+In-Reply-To: <65045@nixpkgs.nixlore.dev>
+References: <65045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64980#issuecomment-513200051
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65045
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'd say it's more like that commit ended a short period in history where `allowedRequisites` was omitted by (my) mistake.
-
-BTW, `keepDebugInfo stdenv` seems to "build" just fine, but the way you created the overlay apparently caused it to try yet another iteration of stdenv bootstrapping (or something like that), and I wouldn't even expect you to want that.  I'm not aware of suitability of overlays to replace stdenv (I just don't know this.).
+Merged into master as 3f880f187d0bdf1f1c98bb3cfee3b1b092508c45.
