@@ -1,31 +1,2074 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] use `pkg-config` for CFLAGS
-Date: Fri, 19 Jul 2019 10:12:27 +0000
-Message-ID: <65069.patch.2e2202b5e86b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] use live source
+Date: Fri, 19 Jul 2019 10:12:28 +0000
+Message-ID: <65069.patch.1b7b489638d7@nixpkgs.nixlore.dev>
 In-Reply-To: <65069@nixpkgs.nixlore.dev>
 References: <65069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65069/commits/2e2202b5e86b81c81109690cbb1aa970ad6ec85a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65069/commits/1b7b489638d744f6dbde189e9296aeaeb6005891
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- capt.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ 0001-patch-missing-include.patch              |   24 +
+ Doc/LICENSE-EN.txt                            |  459 -
+ Doc/README-capt-2.71UK.txt                    | 1140 ---
+ Doc/guide-capt-2.7xUK.tar.gz                  |  Bin 627860 -> 0 bytes
+ TODO.md                                       |   10 +-
+ capt.nix                                      |   19 +-
+ cndrvcups-capt-2.71/COPYING                   |  340 -
+ cndrvcups-capt-2.71/LICENSE-EN.txt            |  459 -
+ cndrvcups-capt-2.71/LICENSE-JP.txt            |  464 -
+ cndrvcups-capt-2.71/Makefile                  |   59 -
+ cndrvcups-capt-2.71/README                    |   77 -
+ cndrvcups-capt-2.71/README-capt-2.71J.txt     | 1016 ---
+ cndrvcups-capt-2.71/README-capt-2.71UK.txt    | 1140 ---
+ cndrvcups-capt-2.71/README-capt-2.71US.txt    |  980 --
+ cndrvcups-capt-2.71/allgen.sh                 |   65 -
+ cndrvcups-capt-2.71/backend/AUTHORS           |    1 -
+ cndrvcups-capt-2.71/backend/ChangeLog         |   54 -
+ cndrvcups-capt-2.71/backend/LICENSE.canon.txt |    4 -
+ cndrvcups-capt-2.71/backend/LICENSE.txt       |  812 --
+ cndrvcups-capt-2.71/backend/Makefile.am       |    9 -
+ cndrvcups-capt-2.71/backend/NEWS              |   54 -
+ cndrvcups-capt-2.71/backend/README            |    2 -
+ cndrvcups-capt-2.71/backend/acconfig.h        |    1 -
+ cndrvcups-capt-2.71/backend/autogen.sh        |  150 -
+ cndrvcups-capt-2.71/backend/ccp.c             |  677 --
+ cndrvcups-capt-2.71/backend/configure.in      |   30 -
+ cndrvcups-capt-2.71/cndrvcups-capt.spec       |  347 -
+ cndrvcups-capt-2.71/cngplp/AUTHORS            |    1 -
+ cndrvcups-capt-2.71/cngplp/ChangeLog          |   24 -
+ cndrvcups-capt-2.71/cngplp/Makefile.am        |   41 -
+ cndrvcups-capt-2.71/cngplp/NEWS               |   23 -
+ cndrvcups-capt-2.71/cngplp/README             |   43 -
+ cndrvcups-capt-2.71/cngplp/autogen.sh         |  150 -
+ .../cngplp/cngplpmod/Makefile.am              |    8 -
+ .../cngplp/cngplpmod/cngplpdef.h              |  560 --
+ .../cngplp/cngplpmod/cngplpmod.c              | 1026 ---
+ .../cngplp/cngplpmod/cngplpmod.h              |  434 -
+ .../cngplp/cngplpmod/cupsoption.c             |  392 -
+ .../cngplp/cngplpmod/cupsoption.h             |   76 -
+ .../cngplp/cngplpmod/execjob.c                | 2165 -----
+ .../cngplp/cngplpmod/execjob.h                |   35 -
+ .../cngplp/cngplpmod/getdata.c                | 1583 ----
+ .../cngplp/cngplpmod/getdata.h                |   41 -
+ .../cngplp/cngplpmod/ppdkeys.h                |  560 --
+ .../cngplp/cngplpmod/ppdoptions.c             | 7121 ---------------
+ .../cngplp/cngplpmod/ppdoptions.h             |  116 -
+ .../cngplp/cngplpmod/ppdtables.h              |  522 --
+ .../cngplp/cngplpmod/setdata.c                | 2809 ------
+ .../cngplp/cngplpmod/setdata.h                |   41 -
+ cndrvcups-capt-2.71/cngplp/cngplpmodIF.c      |  533 --
+ cndrvcups-capt-2.71/cngplp/cngplpmodIF.h      |   37 -
+ cndrvcups-capt-2.71/cngplp/config.h           |   74 -
+ cndrvcups-capt-2.71/cngplp/config.h.in        |   73 -
+ cndrvcups-capt-2.71/cngplp/configure.in       |   52 -
+ cndrvcups-capt-2.71/cngplp/configurefile.c    |  919 --
+ cndrvcups-capt-2.71/cngplp/configurefile.h    |  140 -
+ cndrvcups-capt-2.71/cngplp/controller.c       |  989 --
+ cndrvcups-capt-2.71/cngplp/controller.h       |   96 -
+ .../cngplp/controls/Makefile.am               |    2 -
+ .../cngplp/controls/button/Makefile.am        |   11 -
+ .../cngplp/controls/button/button.c           |   86 -
+ .../cngplp/controls/button/button.h           |   44 -
+ .../cngplp/controls/checkbutton/Makefile.am   |   12 -
+ .../cngplp/controls/checkbutton/checkbutton.c |  160 -
+ .../cngplp/controls/checkbutton/checkbutton.h |   46 -
+ .../cngplp/controls/combo/Makefile.am         |   11 -
+ .../cngplp/controls/combo/combo.c             |  145 -
+ .../cngplp/controls/combo/combo.h             |   45 -
+ .../cngplp/controls/dialog/Makefile.am        |   11 -
+ .../cngplp/controls/dialog/dialog.c           |  113 -
+ .../cngplp/controls/dialog/dialog.h           |   38 -
+ .../cngplp/controls/entry/Makefile.am         |   11 -
+ .../cngplp/controls/entry/entry.c             |  258 -
+ .../cngplp/controls/entry/entry.h             |   47 -
+ .../cngplp/controls/label/Makefile.am         |   11 -
+ .../cngplp/controls/label/label.c             |  177 -
+ .../cngplp/controls/label/label.h             |   38 -
+ .../cngplp/controls/radiobutton/Makefile.am   |   11 -
+ .../cngplp/controls/radiobutton/radiobutton.c |  127 -
+ .../cngplp/controls/radiobutton/radiobutton.h |   45 -
+ .../cngplp/controls/spinbutton/Makefile.am    |   11 -
+ .../cngplp/controls/spinbutton/spinbutton.c   |  190 -
+ .../cngplp/controls/spinbutton/spinbutton.h   |   45 -
+ .../cngplp/controls/textview/Makefile.am      |   11 -
+ .../cngplp/controls/textview/textview.c       |  196 -
+ .../cngplp/controls/textview/textview.h       |   45 -
+ cndrvcups-capt-2.71/cngplp/files/AUTHORS      |    1 -
+ cndrvcups-capt-2.71/cngplp/files/CNL112CJ.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL112CK.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL121CJ.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL121CK.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL290CK.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL300CJ.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL300CK.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL305CK.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL310CJ.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL315CK.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL320CJ.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL320CK.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL321CJ.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL321CK.res |    8 -
+ cndrvcups-capt-2.71/cngplp/files/CNL325CK.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL330CJ.res |    9 -
+ cndrvcups-capt-2.71/cngplp/files/CNL330CK.res |    9 -
+ cndrvcups-capt-2.71/cngplp/files/CNL331CJ.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL331CK.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL350CJ.res |   10 -
+ cndrvcups-capt-2.71/cngplp/files/CNL350CK.res |   10 -
+ cndrvcups-capt-2.71/cngplp/files/CNL360CJ.res |    9 -
+ cndrvcups-capt-2.71/cngplp/files/CNL500CJ.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL500CK.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL505CJ.res |   10 -
+ cndrvcups-capt-2.71/cngplp/files/CNL505CK.res |   10 -
+ cndrvcups-capt-2.71/cngplp/files/CNL510CJ.res |    5 -
+ cndrvcups-capt-2.71/cngplp/files/CNL510CK.res |    5 -
+ cndrvcups-capt-2.71/cngplp/files/CNL530AJ.res |    7 -
+ cndrvcups-capt-2.71/cngplp/files/CNL530AK.res |    7 -
+ cndrvcups-capt-2.71/cngplp/files/CNL602CK.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL618CK.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL618CS.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL620CJ.res |    5 -
+ cndrvcups-capt-2.71/cngplp/files/CNL620CK.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL620CS.res |    6 -
+ cndrvcups-capt-2.71/cngplp/files/CNL630CJ.res |   10 -
+ cndrvcups-capt-2.71/cngplp/files/CNL630CK.res |   11 -
+ cndrvcups-capt-2.71/cngplp/files/CNL630CS.res |   11 -
+ cndrvcups-capt-2.71/cngplp/files/CNL631CK.res |   13 -
+ cndrvcups-capt-2.71/cngplp/files/CNL634CJ.res |   12 -
+ cndrvcups-capt-2.71/cngplp/files/CNL63nCK.res |   11 -
+ cndrvcups-capt-2.71/cngplp/files/CNL701CJ.res |   94 -
+ cndrvcups-capt-2.71/cngplp/files/CNL701CK.res |   95 -
+ cndrvcups-capt-2.71/cngplp/files/CNL720CJ.res |   10 -
+ cndrvcups-capt-2.71/cngplp/files/CNL720CK.res |   10 -
+ cndrvcups-capt-2.71/cngplp/files/CNL720CS.res |   10 -
+ cndrvcups-capt-2.71/cngplp/files/CNL721CK.res |   16 -
+ cndrvcups-capt-2.71/cngplp/files/CNL910CJ.res |   30 -
+ cndrvcups-capt-2.71/cngplp/files/CNL910CK.res |   30 -
+ cndrvcups-capt-2.71/cngplp/files/CNL920CJ.res |  103 -
+ cndrvcups-capt-2.71/cngplp/files/CNL920CK.res |  104 -
+ cndrvcups-capt-2.71/cngplp/files/ChangeLog    |   24 -
+ cndrvcups-capt-2.71/cngplp/files/Makefile.am  |   59 -
+ cndrvcups-capt-2.71/cngplp/files/NEWS         |   24 -
+ cndrvcups-capt-2.71/cngplp/files/README       |    2 -
+ cndrvcups-capt-2.71/cngplp/files/autogen.sh   |  149 -
+ .../cngplp/files/cngplp_capt.glade            | 3935 --------
+ .../cngplp/files/common_capt.res              |  282 -
+ cndrvcups-capt-2.71/cngplp/files/configure.in |    5 -
+ .../cngplp/files/func_config_capt.xml         |  696 --
+ cndrvcups-capt-2.71/cngplp/gladestr.h         |   73 -
+ cndrvcups-capt-2.71/cngplp/keystr.h           |  219 -
+ cndrvcups-capt-2.71/cngplp/keytext.pl         |   81 -
+ cndrvcups-capt-2.71/cngplp/keytext.sh         |   17 -
+ cndrvcups-capt-2.71/cngplp/localize.c         |  675 --
+ cndrvcups-capt-2.71/cngplp/localize.h         |   83 -
+ cndrvcups-capt-2.71/cngplp/ltmain.sh          | 6426 -------------
+ cndrvcups-capt-2.71/cngplp/po/POTFILES.in     |    2 -
+ cndrvcups-capt-2.71/cngplp/po/de.po           | 2470 -----
+ cndrvcups-capt-2.71/cngplp/po/es.po           | 2492 -----
+ cndrvcups-capt-2.71/cngplp/po/fr.po           | 2480 -----
+ cndrvcups-capt-2.71/cngplp/po/it.po           | 2472 -----
+ cndrvcups-capt-2.71/cngplp/po/ja.po           | 2399 -----
+ cndrvcups-capt-2.71/cngplp/widgets.c          | 1873 ----
+ cndrvcups-capt-2.71/cngplp/widgets.h          |   90 -
+ cndrvcups-capt-2.71/data/CnAC076D.DAT         |  Bin 7704 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC0999.DAT         |  Bin 7616 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC25C8.DAT         |  Bin 7456 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC2849.DAT         |  Bin 3280 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC29A9.DAT         |  Bin 10336 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC4739.DAT         |  Bin 9072 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC7AA5.DAT         |  Bin 7456 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnACB5C9.DAT         |  Bin 7456 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnACB81B.DAT         |  Bin 1304 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnACB848.DAT         |  Bin 3328 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnACD891.DAT         |  Bin 7512 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnACE599.DAT         |  Bin 1712 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnACE8E8.DAT         |  Bin 7600 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnACF0F1.DAT         |  Bin 7616 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC_04A.DAT         |  Bin 752792 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC_09A.DAT         |  Bin 470192 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC_14A.DAT         |  Bin 533672 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC_17A.DAT         |  Bin 471244 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC_20A.DAT         |  Bin 280408 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC_22A.DAT         |  Bin 286004 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC_23A.DAT         |  Bin 607908 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC_31A.DAT         |  Bin 543036 -> 0 bytes
+ cndrvcups-capt-2.71/data/CnAC_33A.DAT         |  Bin 1995856 -> 0 bytes
+ cndrvcups-capt-2.71/debian/changelog          |   90 -
+ cndrvcups-capt-2.71/debian/compat             |    1 -
+ cndrvcups-capt-2.71/debian/control            |   16 -
+ cndrvcups-capt-2.71/debian/copyright          |    8 -
+ cndrvcups-capt-2.71/debian/docs               |    2 -
+ cndrvcups-capt-2.71/debian/postinst           |   27 -
+ cndrvcups-capt-2.71/debian/postrm             |   10 -
+ cndrvcups-capt-2.71/debian/preinst            |   10 -
+ cndrvcups-capt-2.71/debian/prerm              |   10 -
+ cndrvcups-capt-2.71/debian/rules              |  184 -
+ cndrvcups-capt-2.71/driver/AUTHORS            |    1 -
+ cndrvcups-capt-2.71/driver/ChangeLog          |   54 -
+ cndrvcups-capt-2.71/driver/LICENSE.txt        |    3 -
+ cndrvcups-capt-2.71/driver/Makefile.am        |   17 -
+ cndrvcups-capt-2.71/driver/NEWS               |   54 -
+ cndrvcups-capt-2.71/driver/README             |    1 -
+ cndrvcups-capt-2.71/driver/acconfig.h         |    1 -
+ cndrvcups-capt-2.71/driver/autogen.sh         |  150 -
+ cndrvcups-capt-2.71/driver/configure.in       |   29 -
+ cndrvcups-capt-2.71/driver/opvp.h             |  272 -
+ cndrvcups-capt-2.71/driver/opvp_02.h          |  277 -
+ cndrvcups-capt-2.71/driver/opvp_common.h      |  298 -
+ cndrvcups-capt-2.71/driver/opvp_driver.h      |   76 -
+ cndrvcups-capt-2.71/driver/opvp_rpc_client.c  | 1852 ----
+ cndrvcups-capt-2.71/driver/opvp_rpc_client.h  |  166 -
+ .../driver/opvp_rpc_client_02.c               | 2149 -----
+ .../driver/opvp_rpc_client_02.h               |  133 -
+ cndrvcups-capt-2.71/driver/opvp_rpc_core.c    |  609 --
+ cndrvcups-capt-2.71/driver/opvp_rpc_core.h    |   62 -
+ cndrvcups-capt-2.71/driver/opvp_rpc_reqno.h   |  108 -
+ .../driver/opvp_rpc_reqno_02.h                |  184 -
+ cndrvcups-capt-2.71/libs/CnABFINK.DAT         |   34 -
+ cndrvcups-capt-2.71/libs/CnAC8INK.DAT         |   38 -
+ cndrvcups-capt-2.71/libs/CnAC9INK.DAT         |   40 -
+ cndrvcups-capt-2.71/libs/CnACAINK.DAT         |   40 -
+ cndrvcups-capt-2.71/libs/CnACBINK.DAT         |  106 -
+ cndrvcups-capt-2.71/libs/CnACCINK.DAT         |  248 -
+ cndrvcups-capt-2.71/libs/CnACDINK.DAT         |   40 -
+ cndrvcups-capt-2.71/libs/captdrv              |  Bin 70740 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNAC8CR.BIN |  Bin 1128692 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNAC8DH.BIN |  Bin 137820 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNAC9CR.BIN |  Bin 1295780 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNAC9DH.BIN |  Bin 586696 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNACACR.BIN |  Bin 1512260 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNACADH.BIN |  Bin 591456 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNACCCR.BIN |  Bin 1512260 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNACCDH.BIN |  Bin 591456 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNACDCR.BIN |  Bin 1295780 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captemon/CNACDDH.BIN |  Bin 690996 -> 0 bytes
+ .../libs/captemon/captmoncnab6                |  Bin 308244 -> 0 bytes
+ .../libs/captemon/captmoncnab7                |  Bin 737268 -> 0 bytes
+ .../libs/captemon/captmoncnab8                |  Bin 737332 -> 0 bytes
+ .../libs/captemon/captmoncnab9                |  Bin 737332 -> 0 bytes
+ .../libs/captemon/captmoncnaba                |  Bin 737332 -> 0 bytes
+ .../libs/captemon/captmoncnabb                |  Bin 737284 -> 0 bytes
+ .../libs/captemon/captmoncnabc                |  Bin 737332 -> 0 bytes
+ .../libs/captemon/captmoncnabd                |  Bin 737236 -> 0 bytes
+ .../libs/captemon/captmoncnabe                |  Bin 737284 -> 0 bytes
+ .../libs/captemon/captmoncnabf                |  Bin 737332 -> 0 bytes
+ .../libs/captemon/captmoncnabg                |  Bin 737284 -> 0 bytes
+ .../libs/captemon/captmoncnac5                |  Bin 308276 -> 0 bytes
+ .../libs/captemon/captmoncnac6                |  Bin 308724 -> 0 bytes
+ .../libs/captemon/captmoncnac8                |  Bin 737220 -> 0 bytes
+ .../libs/captemon/captmoncnac9                |  Bin 737188 -> 0 bytes
+ .../libs/captemon/captmoncnaca                |  Bin 741380 -> 0 bytes
+ .../libs/captemon/captmoncnacb                |  Bin 737188 -> 0 bytes
+ .../libs/captemon/captmoncnacc                |  Bin 741380 -> 0 bytes
+ .../libs/captemon/captmoncnacd                |  Bin 737188 -> 0 bytes
+ .../libs/captemon/captmonlbp3300              |  Bin 202588 -> 0 bytes
+ .../libs/captemon/captmonlbp5000              |  Bin 201468 -> 0 bytes
+ .../libs/captemon/msgtablecnab6.xml           |  300 -
+ .../libs/captemon/msgtablecnab7.xml           |  224 -
+ .../libs/captemon/msgtablecnab8.xml           |  179 -
+ .../libs/captemon/msgtablecnab9.xml           |  179 -
+ .../libs/captemon/msgtablecnaba.xml           |  179 -
+ .../libs/captemon/msgtablecnabb.xml           |  261 -
+ .../libs/captemon/msgtablecnabc.xml           |  142 -
+ .../libs/captemon/msgtablecnabd.xml           |  204 -
+ .../libs/captemon/msgtablecnabe.xml           |  253 -
+ .../libs/captemon/msgtablecnabf.xml           |  142 -
+ .../libs/captemon/msgtablecnabg.xml           |  277 -
+ .../libs/captemon/msgtablecnac5.xml           |  438 -
+ .../libs/captemon/msgtablecnac6.xml           |  489 -
+ .../libs/captemon/msgtablecnac8.xml           |  366 -
+ .../libs/captemon/msgtablecnac9.xml           |  390 -
+ .../libs/captemon/msgtablecnaca.xml           |  498 -
+ .../libs/captemon/msgtablecnacb.xml           |  427 -
+ .../libs/captemon/msgtablecnacc.xml           |  565 --
+ .../libs/captemon/msgtablecnacd.xml           |  379 -
+ .../libs/captemon/msgtablelbp3300.xml         |  299 -
+ .../libs/captemon/msgtablelbp5000.xml         |  266 -
+ cndrvcups-capt-2.71/libs/captfilter           |  Bin 57680 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captmon/captmon      |  Bin 41756 -> 0 bytes
+ cndrvcups-capt-2.71/libs/captmon/msgtable.xml |   93 -
+ cndrvcups-capt-2.71/libs/captmon2/captmon2    |  Bin 67136 -> 0 bytes
+ .../libs/captmon2/msgtable2.xml               |  163 -
+ cndrvcups-capt-2.71/libs/ccpd                 |  Bin 49156 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpdadmin            |  Bin 14216 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNAB1CL.BIN |  Bin 66794 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNAB7CL.BIN |  Bin 85356 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNABBCL.BIN |  Bin 159232 -> 0 bytes
+ .../libs/ccpddata/CNABBCLS.BIN                |  Bin 92616 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNABECL.BIN |  Bin 159232 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNABGCL.BIN |  Bin 159232 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNAC4CL.BIN |  Bin 122588 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNAC5CL.BIN |  Bin 73892 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNAC6CL.BIN |  Bin 72188 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNAC8CL.BIN |  Bin 24356 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNAC9CL.BIN |  Bin 126424 -> 0 bytes
+ .../libs/ccpddata/CNAC9CLS.BIN                |  Bin 191084 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNACACL.BIN |  Bin 443140 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNACBCL.BIN |  Bin 976140 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNACCCL.BIN |  Bin 443140 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/CNACDCL.BIN |  Bin 193716 -> 0 bytes
+ cndrvcups-capt-2.71/libs/ccpddata/cnab6cl.bin |  Bin 78356 -> 0 bytes
+ cndrvcups-capt-2.71/libs/libcaiocaptnet.so.1  |  Bin 4448 -> 0 bytes
+ .../libs/libcaiocaptnet.so.1.0.0              |  Bin 5176 -> 0 bytes
+ cndrvcups-capt-2.71/libs/libcaptfilter.la     |   35 -
+ .../libs/libcaptfilter.so.1.0.0               |  Bin 201732 -> 0 bytes
+ cndrvcups-capt-2.71/libs/libcnaccm.so.1.0     |  Bin 348528 -> 0 bytes
+ cndrvcups-capt-2.71/libs/libcncaptnpm.so.2    |  Bin 56108 -> 0 bytes
+ .../libs/libcncaptnpm.so.2.0.1                |  Bin 56016 -> 0 bytes
+ cndrvcups-capt-2.71/libs64/ccpd               |  Bin 54656 -> 0 bytes
+ cndrvcups-capt-2.71/libs64/ccpdadmin          |  Bin 16600 -> 0 bytes
+ cndrvcups-capt-2.71/ppd/AUTHORS               |    1 -
+ .../ppd/CNCUPSLBP1120CAPTJ.ppd                |  209 -
+ .../ppd/CNCUPSLBP1120CAPTK.ppd                |  213 -
+ .../ppd/CNCUPSLBP1210CAPTJ.ppd                |  206 -
+ .../ppd/CNCUPSLBP1210CAPTK.ppd                |  210 -
+ .../ppd/CNCUPSLBP2900CAPTK.ppd                |  289 -
+ .../ppd/CNCUPSLBP3000CAPTJ.ppd                |  317 -
+ .../ppd/CNCUPSLBP3000CAPTK.ppd                |  290 -
+ .../ppd/CNCUPSLBP3050CAPTK.ppd                |  375 -
+ .../ppd/CNCUPSLBP3100CAPTJ.ppd                |  391 -
+ .../ppd/CNCUPSLBP3150CAPTK.ppd                |  376 -
+ .../ppd/CNCUPSLBP3200CAPTJ.ppd                |  214 -
+ .../ppd/CNCUPSLBP3200CAPTK.ppd                |  214 -
+ .../ppd/CNCUPSLBP3210CAPTJ.ppd                |  297 -
+ .../ppd/CNCUPSLBP3210CAPTK.ppd                |  276 -
+ .../ppd/CNCUPSLBP3250CAPTK.ppd                |  379 -
+ .../ppd/CNCUPSLBP3300CAPTJ.ppd                |  462 -
+ .../ppd/CNCUPSLBP3300CAPTK.ppd                |  456 -
+ .../ppd/CNCUPSLBP3310CAPTJ.ppd                |  481 -
+ .../ppd/CNCUPSLBP3310CAPTK.ppd                |  456 -
+ .../ppd/CNCUPSLBP3500CAPTJ.ppd                |  568 --
+ .../ppd/CNCUPSLBP3500CAPTK.ppd                |  566 --
+ .../ppd/CNCUPSLBP3600CAPTJ.ppd                |  557 --
+ .../ppd/CNCUPSLBP5000CAPTJ.ppd                |  440 -
+ .../ppd/CNCUPSLBP5000CAPTK.ppd                |  447 -
+ .../ppd/CNCUPSLBP5050CAPTJ.ppd                |  536 --
+ .../ppd/CNCUPSLBP5050CAPTK.ppd                |  583 --
+ .../ppd/CNCUPSLBP5100CAPTJ.ppd                |  542 --
+ .../ppd/CNCUPSLBP5100CAPTK.ppd                |  586 --
+ .../ppd/CNCUPSLBP5300CAPTJ.ppd                |  662 --
+ .../ppd/CNCUPSLBP5300CAPTK.ppd                |  709 --
+ .../ppd/CNCUPSLBP6018CAPTK.ppd                |  393 -
+ .../ppd/CNCUPSLBP6018CAPTS.ppd                |  393 -
+ .../ppd/CNCUPSLBP6020CAPTK.ppd                |  388 -
+ .../ppd/CNCUPSLBP6200CAPTJ.ppd                |  482 -
+ .../ppd/CNCUPSLBP6200CAPTK.ppd                |  477 -
+ .../ppd/CNCUPSLBP6200CAPTS.ppd                |  478 -
+ .../ppd/CNCUPSLBP6300CAPTJ.ppd                |  510 --
+ .../ppd/CNCUPSLBP6300CAPTK.ppd                |  525 --
+ .../ppd/CNCUPSLBP6300CAPTS.ppd                |  524 --
+ .../ppd/CNCUPSLBP6300nCAPTK.ppd               |  448 -
+ .../ppd/CNCUPSLBP6310CAPTK.ppd                |  525 --
+ .../ppd/CNCUPSLBP6340CAPTJ.ppd                |  507 --
+ .../ppd/CNCUPSLBP7010CCAPTJ.ppd               |  569 --
+ .../ppd/CNCUPSLBP7018CCAPTK.ppd               |  629 --
+ .../ppd/CNCUPSLBP7200CCAPTJ.ppd               |  616 --
+ .../ppd/CNCUPSLBP7200CCAPTK.ppd               |  674 --
+ .../ppd/CNCUPSLBP7200CCAPTS.ppd               |  674 --
+ .../ppd/CNCUPSLBP7210CCAPTK.ppd               |  746 --
+ .../ppd/CNCUPSLBP9100CCAPTJ.ppd               |  871 --
+ .../ppd/CNCUPSLBP9100CCAPTK.ppd               |  826 --
+ .../ppd/CNCUPSLBP9200CCAPTJ.ppd               |  873 --
+ .../ppd/CNCUPSLBP9200CCAPTK.ppd               |  811 --
+ cndrvcups-capt-2.71/ppd/ChangeLog             |   54 -
+ cndrvcups-capt-2.71/ppd/LICENSE.canon.txt     |    4 -
+ cndrvcups-capt-2.71/ppd/Makefile.am           |   56 -
+ cndrvcups-capt-2.71/ppd/NEWS                  |   54 -
+ cndrvcups-capt-2.71/ppd/README                |    2 -
+ cndrvcups-capt-2.71/ppd/autogen.sh            |  149 -
+ cndrvcups-capt-2.71/ppd/configure.in          |    5 -
+ cndrvcups-capt-2.71/pstocapt/AUTHORS          |    1 -
+ cndrvcups-capt-2.71/pstocapt/ChangeLog        |   54 -
+ .../pstocapt/LICENSE.canon.txt                |    4 -
+ cndrvcups-capt-2.71/pstocapt/Makefile.am      |    2 -
+ cndrvcups-capt-2.71/pstocapt/NEWS             |   54 -
+ cndrvcups-capt-2.71/pstocapt/README           |    2 -
+ cndrvcups-capt-2.71/pstocapt/acconfig.h       |    1 -
+ cndrvcups-capt-2.71/pstocapt/autogen.sh       |  150 -
+ cndrvcups-capt-2.71/pstocapt/configure.in     |   39 -
+ .../pstocapt/filter/Makefile.am               |   10 -
+ .../pstocapt/filter/paramlist.c               |  122 -
+ .../pstocapt/filter/paramlist.h               |   46 -
+ .../pstocapt/filter/pstocapt.c                |  796 --
+ cndrvcups-capt-2.71/pstocapt2/AUTHORS         |    1 -
+ cndrvcups-capt-2.71/pstocapt2/ChangeLog       |   54 -
+ .../pstocapt2/LICENSE.canon.txt               |    4 -
+ cndrvcups-capt-2.71/pstocapt2/Makefile.am     |    2 -
+ cndrvcups-capt-2.71/pstocapt2/NEWS            |   54 -
+ cndrvcups-capt-2.71/pstocapt2/README          |    2 -
+ cndrvcups-capt-2.71/pstocapt2/acconfig.h      |    1 -
+ cndrvcups-capt-2.71/pstocapt2/autogen.sh      |  150 -
+ cndrvcups-capt-2.71/pstocapt2/configure.in    |   39 -
+ .../pstocapt2/filter/Makefile.am              |   10 -
+ .../pstocapt2/filter/paramlist.c              |  122 -
+ .../pstocapt2/filter/paramlist.h              |   46 -
+ .../pstocapt2/filter/pstocapt2.c              | 1173 ---
+ cndrvcups-capt-2.71/pstocapt3/AUTHORS         |    1 -
+ cndrvcups-capt-2.71/pstocapt3/ChangeLog       |   54 -
+ .../pstocapt3/LICENSE.canon.txt               |    4 -
+ cndrvcups-capt-2.71/pstocapt3/Makefile.am     |    2 -
+ cndrvcups-capt-2.71/pstocapt3/NEWS            |   54 -
+ cndrvcups-capt-2.71/pstocapt3/README          |    3 -
+ cndrvcups-capt-2.71/pstocapt3/acconfig.h      |    1 -
+ cndrvcups-capt-2.71/pstocapt3/autogen.sh      |  150 -
+ cndrvcups-capt-2.71/pstocapt3/configure.in    |   39 -
+ .../pstocapt3/filter/Makefile.am              |   10 -
+ .../pstocapt3/filter/paramlist.c              |  127 -
+ .../pstocapt3/filter/paramlist.h              |   46 -
+ .../pstocapt3/filter/pstocapt3.c              | 1648 ----
+ cndrvcups-capt-2.71/samples/ccpd              |   92 -
+ cndrvcups-capt-2.71/samples/ccpd.conf         |   31 -
+ cndrvcups-capt-2.71/statusui/AUTHORS          |    1 -
+ cndrvcups-capt-2.71/statusui/COPYING          |  340 -
+ cndrvcups-capt-2.71/statusui/ChangeLog        |   54 -
+ cndrvcups-capt-2.71/statusui/INSTALL          |   16 -
+ .../statusui/LICENSE.canon.txt                |    5 -
+ cndrvcups-capt-2.71/statusui/Makefile.am      |   30 -
+ cndrvcups-capt-2.71/statusui/NEWS             |   54 -
+ cndrvcups-capt-2.71/statusui/README           |   39 -
+ cndrvcups-capt-2.71/statusui/acconfig.h       |    9 -
+ cndrvcups-capt-2.71/statusui/autogen-old.sh   |  149 -
+ cndrvcups-capt-2.71/statusui/autogen.sh       |  159 -
+ .../statusui/captstatusui.glade               | 8058 -----------------
+ .../statusui/captstatusui.gladep              |    8 -
+ .../statusui/cnsktmodule/LICENSE.txt          |   21 -
+ .../statusui/cnsktmodule/Makefile.am          |   12 -
+ .../statusui/cnsktmodule/cnsktdef.h           |  374 -
+ .../statusui/cnsktmodule/cnsktmodule.c        |  502 -
+ .../statusui/cnsktmodule/cnsktmodule.h        |   84 -
+ cndrvcups-capt-2.71/statusui/configure.in     |   35 -
+ .../statusui/configures/configure.in.new      |   84 -
+ .../statusui/configures/configure.in.old      |   59 -
+ cndrvcups-capt-2.71/statusui/po/ChangeLog     |    0
+ cndrvcups-capt-2.71/statusui/po/POTFILES.in   |   24 -
+ .../statusui/po/captstatusui.pot              | 1372 ---
+ cndrvcups-capt-2.71/statusui/po/ja.po         | 1421 ---
+ cndrvcups-capt-2.71/statusui/src/Makefile.am  |   46 -
+ .../statusui/src/asstprtsdlg.c                | 1021 ---
+ .../statusui/src/asstprtsdlg.h                |   36 -
+ .../statusui/src/calibrationsettingsdlg.c     |  303 -
+ .../statusui/src/calibrationsettingsdlg.h     |   40 -
+ cndrvcups-capt-2.71/statusui/src/callbacks.c  | 2635 ------
+ cndrvcups-capt-2.71/statusui/src/callbacks.h  | 1020 ---
+ .../statusui/src/cancelkeydlg.c               |  247 -
+ .../statusui/src/cancelkeydlg.h               |   34 -
+ .../statusui/src/cassetteset2dlg.c            |  290 -
+ .../statusui/src/cassetteset2dlg.h            |   35 -
+ cndrvcups-capt-2.71/statusui/src/ccinfodlg.c  | 1222 ---
+ cndrvcups-capt-2.71/statusui/src/ccinfodlg.h  |   50 -
+ .../statusui/src/cleaningdlg.c                |  117 -
+ .../statusui/src/cleaningdlg.h                |   39 -
+ .../statusui/src/data_process.c               |  811 --
+ .../statusui/src/data_process.h               |   28 -
+ cndrvcups-capt-2.71/statusui/src/devdlg.c     |  208 -
+ cndrvcups-capt-2.71/statusui/src/devdlg.h     |   46 -
+ cndrvcups-capt-2.71/statusui/src/dialog.c     |   80 -
+ cndrvcups-capt-2.71/statusui/src/dialog.h     |   39 -
+ cndrvcups-capt-2.71/statusui/src/interface.c  | 4262 ---------
+ cndrvcups-capt-2.71/statusui/src/interface.h  |   42 -
+ cndrvcups-capt-2.71/statusui/src/main.c       |  182 -
+ cndrvcups-capt-2.71/statusui/src/msgdlg.c     |  478 -
+ cndrvcups-capt-2.71/statusui/src/msgdlg.h     |   76 -
+ .../statusui/src/multitraydlg.c               |  139 -
+ .../statusui/src/multitraydlg.h               |   35 -
+ .../statusui/src/networksdlg.c                |  734 --
+ .../statusui/src/networksdlg.h                |   47 -
+ cndrvcups-capt-2.71/statusui/src/ppapdata.c   |  363 -
+ cndrvcups-capt-2.71/statusui/src/ppapdata.h   |   29 -
+ cndrvcups-capt-2.71/statusui/src/ppapdlg.c    |  390 -
+ cndrvcups-capt-2.71/statusui/src/ppapdlg.h    |   41 -
+ cndrvcups-capt-2.71/statusui/src/ppavhdlg.c   |  700 --
+ cndrvcups-capt-2.71/statusui/src/ppavhdlg.h   |   45 -
+ .../statusui/src/regipaperdlg.c               | 1418 ---
+ .../statusui/src/regipaperdlg.h               |   39 -
+ .../statusui/src/resetunitdlg.c               |  288 -
+ .../statusui/src/resetunitdlg.h               |   36 -
+ cndrvcups-capt-2.71/statusui/src/sleepsdlg.c  |  352 -
+ cndrvcups-capt-2.71/statusui/src/sleepsdlg.h  |   32 -
+ .../statusui/src/startupsettingsdlg.c         |  367 -
+ .../statusui/src/startupsettingsdlg.h         |   32 -
+ cndrvcups-capt-2.71/statusui/src/support.c    |  164 -
+ cndrvcups-capt-2.71/statusui/src/support.h    |   89 -
+ .../statusui/src/tonerreplacementdlg.c        |  722 --
+ .../statusui/src/tonerreplacementdlg.h        |   45 -
+ cndrvcups-capt-2.71/statusui/src/uimain.c     |  676 --
+ cndrvcups-capt-2.71/statusui/src/uimain.h     |  379 -
+ cndrvcups-capt-2.71/statusui/src/widgets.c    | 1887 ----
+ cndrvcups-capt-2.71/statusui/src/widgets.h    |   58 -
+ cndrvcups-common-3.21/LICENSE-DE.txt          |  460 -
+ cndrvcups-common-3.21/LICENSE-EN.txt          |  459 -
+ cndrvcups-common-3.21/LICENSE-ES.txt          |  451 -
+ cndrvcups-common-3.21/LICENSE-FR.txt          |  445 -
+ cndrvcups-common-3.21/LICENSE-IT.txt          |  451 -
+ cndrvcups-common-3.21/LICENSE-JP.txt          |  464 -
+ cndrvcups-common-3.21/Makefile                |   28 -
+ cndrvcups-common-3.21/README                  |   53 -
+ cndrvcups-common-3.21/backend/AUTHORS         |    1 -
+ cndrvcups-common-3.21/backend/ChangeLog       |   41 -
+ .../backend/LICENSE.canon.txt                 |    4 -
+ cndrvcups-common-3.21/backend/LICENSE.txt     |  961 --
+ cndrvcups-common-3.21/backend/Makefile.am     |   11 -
+ cndrvcups-common-3.21/backend/Makefile.in     |  417 -
+ cndrvcups-common-3.21/backend/NEWS            |   42 -
+ cndrvcups-common-3.21/backend/README          |    2 -
+ cndrvcups-common-3.21/backend/acconfig.h      |    1 -
+ cndrvcups-common-3.21/backend/autogen.sh      |  150 -
+ cndrvcups-common-3.21/backend/cnusb.c         | 1029 ---
+ cndrvcups-common-3.21/backend/config.h        |  102 -
+ cndrvcups-common-3.21/backend/config.h.in     |  101 -
+ cndrvcups-common-3.21/backend/configure       | 5181 -----------
+ cndrvcups-common-3.21/backend/configure.in    |   33 -
+ cndrvcups-common-3.21/buftool/AUTHORS         |    1 -
+ cndrvcups-common-3.21/buftool/ChangeLog       |   72 -
+ cndrvcups-common-3.21/buftool/LICENSE.txt     |   21 -
+ cndrvcups-common-3.21/buftool/Makefile.am     |    9 -
+ cndrvcups-common-3.21/buftool/NEWS            |   72 -
+ cndrvcups-common-3.21/buftool/README          |    2 -
+ cndrvcups-common-3.21/buftool/acconfig.h      |    1 -
+ cndrvcups-common-3.21/buftool/autogen.sh      |  150 -
+ cndrvcups-common-3.21/buftool/buflist.c       |  173 -
+ cndrvcups-common-3.21/buftool/buflist.h       |   51 -
+ cndrvcups-common-3.21/buftool/buftool.c       |  259 -
+ cndrvcups-common-3.21/buftool/buftool.h       |   62 -
+ cndrvcups-common-3.21/buftool/configure.in    |   34 -
+ cndrvcups-common-3.21/c3plmod_ipc/AUTHORS     |    1 -
+ cndrvcups-common-3.21/c3plmod_ipc/ChangeLog   |   72 -
+ cndrvcups-common-3.21/c3plmod_ipc/LICENSE.txt |   21 -
+ cndrvcups-common-3.21/c3plmod_ipc/Makefile    |  107 -
+ cndrvcups-common-3.21/c3plmod_ipc/NEWS        |   72 -
+ cndrvcups-common-3.21/c3plmod_ipc/README      |    1 -
+ .../c3plmod_ipc/ipclib/opvp.h                 |  272 -
+ .../c3plmod_ipc/ipclib/opvp_02.h              |  277 -
+ .../c3plmod_ipc/ipclib/opvp_common.h          |  298 -
+ .../c3plmod_ipc/ipclib/opvp_driver.h          |   76 -
+ .../c3plmod_ipc/ipclib/opvp_rpc_client.c      | 1853 ----
+ .../c3plmod_ipc/ipclib/opvp_rpc_client.h      |  166 -
+ .../c3plmod_ipc/ipclib/opvp_rpc_client_02.c   | 2149 -----
+ .../c3plmod_ipc/ipclib/opvp_rpc_client_02.h   |  133 -
+ .../c3plmod_ipc/ipclib/opvp_rpc_core.c        |  609 --
+ .../c3plmod_ipc/ipclib/opvp_rpc_core.h        |   62 -
+ .../c3plmod_ipc/ipclib/opvp_rpc_reqno.h       |  108 -
+ .../c3plmod_ipc/ipclib/opvp_rpc_reqno_02.h    |  184 -
+ cndrvcups-common-3.21/cndrvcups-common.spec   |  175 -
+ cndrvcups-common-3.21/cngplp/AUTHORS          |    2 -
+ cndrvcups-common-3.21/cngplp/COPYING          |  340 -
+ cndrvcups-common-3.21/cngplp/ChangeLog        |   72 -
+ cndrvcups-common-3.21/cngplp/INSTALL          |   17 -
+ .../cngplp/LICENSE.canon.txt                  |    4 -
+ cndrvcups-common-3.21/cngplp/Makefile.am      |   34 -
+ cndrvcups-common-3.21/cngplp/NEWS             |   72 -
+ cndrvcups-common-3.21/cngplp/README           |   36 -
+ cndrvcups-common-3.21/cngplp/autogen-old.sh   |  149 -
+ cndrvcups-common-3.21/cngplp/autogen.sh       |  161 -
+ .../cngplp/cnjatool/Makefile.am               |    9 -
+ cndrvcups-common-3.21/cngplp/cnjatool/main.c  |  706 --
+ cndrvcups-common-3.21/cngplp/config.h.in      |   76 -
+ cndrvcups-common-3.21/cngplp/configure.in     |   40 -
+ .../cngplp/configures/configure.in.new        |   85 -
+ .../cngplp/configures/configure.in.old        |   60 -
+ cndrvcups-common-3.21/cngplp/gladestr.h       |   19 -
+ cndrvcups-common-3.21/cngplp/keytext.pl       |   80 -
+ cndrvcups-common-3.21/cngplp/keytext.sh       |   12 -
+ cndrvcups-common-3.21/cngplp/ltmain.sh        | 6426 -------------
+ cndrvcups-common-3.21/cngplp/po/ChangeLog     |    0
+ cndrvcups-common-3.21/cngplp/po/Makevars      |   25 -
+ cndrvcups-common-3.21/cngplp/po/POTFILES      |    2 -
+ cndrvcups-common-3.21/cngplp/po/POTFILES.in   |    2 -
+ cndrvcups-common-3.21/cngplp/po/de.po         |   99 -
+ cndrvcups-common-3.21/cngplp/po/es.po         |   99 -
+ cndrvcups-common-3.21/cngplp/po/fr.po         |   99 -
+ cndrvcups-common-3.21/cngplp/po/it.po         |   99 -
+ cndrvcups-common-3.21/cngplp/po/ja.po         |   99 -
+ cndrvcups-common-3.21/cngplp/src/Makefile.am  |   16 -
+ cndrvcups-common-3.21/cngplp/src/cngplp.glade |  658 --
+ cndrvcups-common-3.21/cngplp/src/config.h     |   77 -
+ cndrvcups-common-3.21/cngplp/src/load.c       |  100 -
+ cndrvcups-common-3.21/cngplp/src/load.h       |   42 -
+ cndrvcups-common-3.21/cngplp/src/main.c       |   70 -
+ cndrvcups-common-3.21/cngplp/src/mainwnd.c    |  691 --
+ cndrvcups-common-3.21/cngplp/src/mainwnd.h    |   89 -
+ .../cngplp/src/printerinfo.c                  |  331 -
+ .../cngplp/src/printerinfo.h                  |   53 -
+ cndrvcups-common-3.21/data/CANSRGBA.ICC       |  Bin 3140 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC610A.ICC        |  Bin 132708 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC610B.ICC        |  Bin 132708 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC710A.ICC        |  Bin 132620 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC710B.ICC        |  Bin 132620 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC711A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC711B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC810A.ICC        |  Bin 133496 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC810B.ICC        |  Bin 133496 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC910A.ICC        |  Bin 133508 -> 0 bytes
+ cndrvcups-common-3.21/data/CNC910B.ICC        |  Bin 133504 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCA10A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCA10B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCB10A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCB10B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCC10A.ICC        |  Bin 332048 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCC10B.ICC        |  Bin 332044 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCD11A.ICC        |  Bin 331456 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCD11B.ICC        |  Bin 331452 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCE10A.ICC        |  Bin 133412 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCE10B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCF10A.ICC        |  Bin 753900 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCF10B.ICC        |  Bin 753896 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCG10A.ICC        |  Bin 754160 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCG10B.ICC        |  Bin 754156 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCH10A.ICC        |  Bin 137264 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCH10B.ICC        |  Bin 137260 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCI10A.ICC        |  Bin 753988 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCI11B.ICC        |  Bin 555912 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCJ10A.ICC        |  Bin 335752 -> 0 bytes
+ cndrvcups-common-3.21/data/CNCJ10B.ICC        |  Bin 335752 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL610A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL610B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL611A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL611B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL760A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL760B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL810A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL810B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL820A.ICC        |  Bin 133544 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL820B.ICC        |  Bin 133540 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL821A.ICC        |  Bin 133544 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL821B.ICC        |  Bin 133540 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL960A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL960B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL980A.ICC        |  Bin 133416 -> 0 bytes
+ cndrvcups-common-3.21/data/CNL980B.ICC        |  Bin 133448 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLA60A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLA60B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLA80A.ICC        |  Bin 133448 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLA80B.ICC        |  Bin 133448 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLB10A.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLB10B.ICC        |  Bin 133408 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLC10A.ICC        |  Bin 133376 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLC10B.ICC        |  Bin 133376 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLD10A.ICC        |  Bin 133372 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLD10B.ICC        |  Bin 133368 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLD80A.ICC        |  Bin 555848 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLD80B.ICC        |  Bin 555844 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLE60A.ICC        |  Bin 133340 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLE60B.ICC        |  Bin 133340 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLF10A.ICC        |  Bin 555816 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLF10B.ICC        |  Bin 555812 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLG10A.ICC        |  Bin 555832 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLG10B.ICC        |  Bin 555828 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLH60A.ICC        |  Bin 555800 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLH60B.ICC        |  Bin 555800 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLH80A.ICC        |  Bin 555816 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLH80B.ICC        |  Bin 555816 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLI10A.ICC        |  Bin 137364 -> 0 bytes
+ cndrvcups-common-3.21/data/CNLI10B.ICC        |  Bin 137364 -> 0 bytes
+ cndrvcups-common-3.21/data/CNZ005.ICC         |  Bin 1012 -> 0 bytes
+ cndrvcups-common-3.21/data/CNZ006.ICC         |  Bin 1012 -> 0 bytes
+ cndrvcups-common-3.21/data/CNZ007.ICC         |  Bin 1012 -> 0 bytes
+ cndrvcups-common-3.21/data/CNZ008.ICC         |  Bin 1012 -> 0 bytes
+ cndrvcups-common-3.21/data/CNZ055.ICC         |  Bin 1012 -> 0 bytes
+ cndrvcups-common-3.21/debian/changelog        |  127 -
+ cndrvcups-common-3.21/debian/compat           |    1 -
+ cndrvcups-common-3.21/debian/control          |   13 -
+ cndrvcups-common-3.21/debian/copyright        |    8 -
+ cndrvcups-common-3.21/debian/docs             |    7 -
+ cndrvcups-common-3.21/debian/postinst         |    7 -
+ cndrvcups-common-3.21/debian/postrm           |    7 -
+ cndrvcups-common-3.21/debian/preinst          |   10 -
+ cndrvcups-common-3.21/debian/rules            |  172 -
+ cndrvcups-common-3.21/libs/c3pldrv            |  Bin 83664 -> 0 bytes
+ .../libs/libColorGear.so.0.0.0                |  Bin 721048 -> 0 bytes
+ .../libs/libColorGearC.so.0.0.0               |  Bin 792996 -> 0 bytes
+ cndrvcups-common-3.21/libs/libc3pl.so         |  Bin 1169576 -> 0 bytes
+ cndrvcups-common-3.21/libs/libc3pl.so.0       |  Bin 1169576 -> 0 bytes
+ cndrvcups-common-3.21/libs/libc3pl.so.0.0.1   |  Bin 1480368 -> 0 bytes
+ cndrvcups-common-3.21/libs/libcaepcm.so       |  Bin 1049388 -> 0 bytes
+ cndrvcups-common-3.21/libs/libcaepcm.so.1     |  Bin 1041408 -> 0 bytes
+ cndrvcups-common-3.21/libs/libcaepcm.so.1.0   |  Bin 515008 -> 0 bytes
+ cndrvcups-common-3.21/libs/libcaiousb.so      |  Bin 4444 -> 0 bytes
+ cndrvcups-common-3.21/libs/libcaiousb.so.1    |  Bin 4444 -> 0 bytes
+ .../libs/libcaiousb.so.1.0.0                  |  Bin 4700 -> 0 bytes
+ cndrvcups-common-3.21/libs/libcaiowrap.so     |  Bin 5212 -> 0 bytes
+ cndrvcups-common-3.21/libs/libcaiowrap.so.1   |  Bin 5212 -> 0 bytes
+ .../libs/libcaiowrap.so.1.0.0                 |  Bin 5272 -> 0 bytes
+ .../libs/libcanon_slim.so.1.0.0               |  Bin 28348 -> 0 bytes
+ common.nix                                    |   17 +-
+ default.nix                                   |  105 +-
+ doc.nix                                       |    9 +-
+ 686 files changed, 121 insertions(+), 169052 deletions(-)
+ create mode 100644 0001-patch-missing-include.patch
+ delete mode 100644 Doc/LICENSE-EN.txt
+ delete mode 100644 Doc/README-capt-2.71UK.txt
+ delete mode 100644 Doc/guide-capt-2.7xUK.tar.gz
+ delete mode 100644 cndrvcups-capt-2.71/COPYING
+ delete mode 100644 cndrvcups-capt-2.71/LICENSE-EN.txt
+ delete mode 100644 cndrvcups-capt-2.71/LICENSE-JP.txt
+ delete mode 100644 cndrvcups-capt-2.71/Makefile
+ delete mode 100644 cndrvcups-capt-2.71/README
+ delete mode 100644 cndrvcups-capt-2.71/README-capt-2.71J.txt
+ delete mode 100644 cndrvcups-capt-2.71/README-capt-2.71UK.txt
+ delete mode 100644 cndrvcups-capt-2.71/README-capt-2.71US.txt
+ delete mode 100755 cndrvcups-capt-2.71/allgen.sh
+ delete mode 100644 cndrvcups-capt-2.71/backend/AUTHORS
+ delete mode 100644 cndrvcups-capt-2.71/backend/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/backend/LICENSE.canon.txt
+ delete mode 100644 cndrvcups-capt-2.71/backend/LICENSE.txt
+ delete mode 100644 cndrvcups-capt-2.71/backend/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/backend/NEWS
+ delete mode 100644 cndrvcups-capt-2.71/backend/README
+ delete mode 100644 cndrvcups-capt-2.71/backend/acconfig.h
+ delete mode 100755 cndrvcups-capt-2.71/backend/autogen.sh
+ delete mode 100644 cndrvcups-capt-2.71/backend/ccp.c
+ delete mode 100644 cndrvcups-capt-2.71/backend/configure.in
+ delete mode 100644 cndrvcups-capt-2.71/cndrvcups-capt.spec
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/AUTHORS
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/NEWS
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/README
+ delete mode 100755 cndrvcups-capt-2.71/cngplp/autogen.sh
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/cngplpdef.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/cngplpmod.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/cngplpmod.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/cupsoption.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/cupsoption.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/execjob.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/execjob.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/getdata.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/getdata.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/ppdkeys.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/ppdoptions.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/ppdoptions.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/ppdtables.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/setdata.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmod/setdata.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmodIF.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/cngplpmodIF.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/config.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/config.h.in
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/configure.in
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/configurefile.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/configurefile.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controller.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controller.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/button/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/button/button.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/button/button.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/checkbutton/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/checkbutton/checkbutton.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/checkbutton/checkbutton.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/combo/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/combo/combo.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/combo/combo.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/dialog/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/dialog/dialog.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/dialog/dialog.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/entry/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/entry/entry.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/entry/entry.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/label/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/label/label.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/label/label.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/radiobutton/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/radiobutton/radiobutton.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/radiobutton/radiobutton.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/spinbutton/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/spinbutton/spinbutton.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/spinbutton/spinbutton.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/textview/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/textview/textview.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/controls/textview/textview.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/AUTHORS
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL112CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL112CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL121CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL121CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL290CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL300CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL300CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL305CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL310CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL315CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL320CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL320CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL321CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL321CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL325CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL330CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL330CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL331CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL331CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL350CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL350CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL360CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL500CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL500CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL505CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL505CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL510CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL510CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL530AJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL530AK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL602CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL618CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL618CS.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL620CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL620CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL620CS.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL630CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL630CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL630CS.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL631CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL634CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL63nCK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL701CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL701CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL720CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL720CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL720CS.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL721CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL910CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL910CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL920CJ.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/CNL920CK.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/NEWS
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/README
+ delete mode 100755 cndrvcups-capt-2.71/cngplp/files/autogen.sh
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/cngplp_capt.glade
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/common_capt.res
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/configure.in
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/files/func_config_capt.xml
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/gladestr.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/keystr.h
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/keytext.pl
+ delete mode 100755 cndrvcups-capt-2.71/cngplp/keytext.sh
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/localize.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/localize.h
+ delete mode 100755 cndrvcups-capt-2.71/cngplp/ltmain.sh
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/po/POTFILES.in
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/po/de.po
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/po/es.po
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/po/fr.po
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/po/it.po
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/po/ja.po
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/widgets.c
+ delete mode 100644 cndrvcups-capt-2.71/cngplp/widgets.h
+ delete mode 100755 cndrvcups-capt-2.71/data/CnAC076D.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC0999.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC25C8.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC2849.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC29A9.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC4739.DAT
+ delete mode 100755 cndrvcups-capt-2.71/data/CnAC7AA5.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnACB5C9.DAT
+ delete mode 100755 cndrvcups-capt-2.71/data/CnACB81B.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnACB848.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnACD891.DAT
+ delete mode 100755 cndrvcups-capt-2.71/data/CnACE599.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnACE8E8.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnACF0F1.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC_04A.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC_09A.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC_14A.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC_17A.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC_20A.DAT
+ delete mode 100644 cndrvcups-capt-2.71/data/CnAC_22A.DAT
+ delete mode 100755 cndrvcups-capt-2.71/data/CnAC_23A.DAT
+ delete mode 100755 cndrvcups-capt-2.71/data/CnAC_31A.DAT
+ delete mode 100755 cndrvcups-capt-2.71/data/CnAC_33A.DAT
+ delete mode 100644 cndrvcups-capt-2.71/debian/changelog
+ delete mode 100644 cndrvcups-capt-2.71/debian/compat
+ delete mode 100644 cndrvcups-capt-2.71/debian/control
+ delete mode 100644 cndrvcups-capt-2.71/debian/copyright
+ delete mode 100644 cndrvcups-capt-2.71/debian/docs
+ delete mode 100755 cndrvcups-capt-2.71/debian/postinst
+ delete mode 100755 cndrvcups-capt-2.71/debian/postrm
+ delete mode 100755 cndrvcups-capt-2.71/debian/preinst
+ delete mode 100755 cndrvcups-capt-2.71/debian/prerm
+ delete mode 100755 cndrvcups-capt-2.71/debian/rules
+ delete mode 100644 cndrvcups-capt-2.71/driver/AUTHORS
+ delete mode 100644 cndrvcups-capt-2.71/driver/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/driver/LICENSE.txt
+ delete mode 100644 cndrvcups-capt-2.71/driver/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/driver/NEWS
+ delete mode 100644 cndrvcups-capt-2.71/driver/README
+ delete mode 100644 cndrvcups-capt-2.71/driver/acconfig.h
+ delete mode 100755 cndrvcups-capt-2.71/driver/autogen.sh
+ delete mode 100644 cndrvcups-capt-2.71/driver/configure.in
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp.h
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_02.h
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_common.h
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_driver.h
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_rpc_client.c
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_rpc_client.h
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_rpc_client_02.c
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_rpc_client_02.h
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_rpc_core.c
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_rpc_core.h
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_rpc_reqno.h
+ delete mode 100644 cndrvcups-capt-2.71/driver/opvp_rpc_reqno_02.h
+ delete mode 100644 cndrvcups-capt-2.71/libs/CnABFINK.DAT
+ delete mode 100644 cndrvcups-capt-2.71/libs/CnAC8INK.DAT
+ delete mode 100644 cndrvcups-capt-2.71/libs/CnAC9INK.DAT
+ delete mode 100644 cndrvcups-capt-2.71/libs/CnACAINK.DAT
+ delete mode 100644 cndrvcups-capt-2.71/libs/CnACBINK.DAT
+ delete mode 100644 cndrvcups-capt-2.71/libs/CnACCINK.DAT
+ delete mode 100644 cndrvcups-capt-2.71/libs/CnACDINK.DAT
+ delete mode 100644 cndrvcups-capt-2.71/libs/captdrv
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNAC8CR.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNAC8DH.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNAC9CR.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNAC9DH.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNACACR.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNACADH.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNACCCR.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNACCDH.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNACDCR.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/CNACDDH.BIN
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnab6
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnab7
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnab8
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnab9
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnaba
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnabb
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnabc
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnabd
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnabe
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnabf
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnabg
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnac5
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnac6
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnac8
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnac9
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnaca
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnacb
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnacc
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmoncnacd
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmonlbp3300
+ delete mode 100755 cndrvcups-capt-2.71/libs/captemon/captmonlbp5000
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnab6.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnab7.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnab8.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnab9.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnaba.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnabb.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnabc.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnabd.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnabe.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnabf.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnabg.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnac5.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnac6.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnac8.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnac9.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnaca.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnacb.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnacc.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablecnacd.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablelbp3300.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captemon/msgtablelbp5000.xml
+ delete mode 100644 cndrvcups-capt-2.71/libs/captfilter
+ delete mode 100755 cndrvcups-capt-2.71/libs/captmon/captmon
+ delete mode 100644 cndrvcups-capt-2.71/libs/captmon/msgtable.xml
+ delete mode 100755 cndrvcups-capt-2.71/libs/captmon2/captmon2
+ delete mode 100644 cndrvcups-capt-2.71/libs/captmon2/msgtable2.xml
+ delete mode 100755 cndrvcups-capt-2.71/libs/ccpd
+ delete mode 100755 cndrvcups-capt-2.71/libs/ccpdadmin
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNAB1CL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNAB7CL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNABBCL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNABBCLS.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNABECL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNABGCL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNAC4CL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNAC5CL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNAC6CL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNAC8CL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNAC9CL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNAC9CLS.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNACACL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNACBCL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNACCCL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/CNACDCL.BIN
+ delete mode 100644 cndrvcups-capt-2.71/libs/ccpddata/cnab6cl.bin
+ delete mode 100644 cndrvcups-capt-2.71/libs/libcaiocaptnet.so.1
+ delete mode 100644 cndrvcups-capt-2.71/libs/libcaiocaptnet.so.1.0.0
+ delete mode 100644 cndrvcups-capt-2.71/libs/libcaptfilter.la
+ delete mode 100755 cndrvcups-capt-2.71/libs/libcaptfilter.so.1.0.0
+ delete mode 100755 cndrvcups-capt-2.71/libs/libcnaccm.so.1.0
+ delete mode 100644 cndrvcups-capt-2.71/libs/libcncaptnpm.so.2
+ delete mode 100644 cndrvcups-capt-2.71/libs/libcncaptnpm.so.2.0.1
+ delete mode 100755 cndrvcups-capt-2.71/libs64/ccpd
+ delete mode 100755 cndrvcups-capt-2.71/libs64/ccpdadmin
+ delete mode 100644 cndrvcups-capt-2.71/ppd/AUTHORS
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP1120CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP1120CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP1210CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP1210CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP2900CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3000CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3000CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3050CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3100CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3150CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3200CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3200CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3210CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3210CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3250CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3300CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3300CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3310CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3310CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3500CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3500CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP3600CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP5000CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP5000CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP5050CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP5050CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP5100CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP5100CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP5300CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP5300CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6018CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6018CAPTS.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6020CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6200CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6200CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6200CAPTS.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6300CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6300CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6300CAPTS.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6300nCAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6310CAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP6340CAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP7010CCAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP7018CCAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP7200CCAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP7200CCAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP7200CCAPTS.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP7210CCAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP9100CCAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP9100CCAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP9200CCAPTJ.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/CNCUPSLBP9200CCAPTK.ppd
+ delete mode 100644 cndrvcups-capt-2.71/ppd/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/ppd/LICENSE.canon.txt
+ delete mode 100644 cndrvcups-capt-2.71/ppd/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/ppd/NEWS
+ delete mode 100644 cndrvcups-capt-2.71/ppd/README
+ delete mode 100755 cndrvcups-capt-2.71/ppd/autogen.sh
+ delete mode 100644 cndrvcups-capt-2.71/ppd/configure.in
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/AUTHORS
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/LICENSE.canon.txt
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/NEWS
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/README
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/acconfig.h
+ delete mode 100755 cndrvcups-capt-2.71/pstocapt/autogen.sh
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/configure.in
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/filter/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/filter/paramlist.c
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/filter/paramlist.h
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt/filter/pstocapt.c
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/AUTHORS
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/LICENSE.canon.txt
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/NEWS
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/README
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/acconfig.h
+ delete mode 100755 cndrvcups-capt-2.71/pstocapt2/autogen.sh
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/configure.in
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/filter/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/filter/paramlist.c
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/filter/paramlist.h
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt2/filter/pstocapt2.c
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/AUTHORS
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/LICENSE.canon.txt
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/NEWS
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/README
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/acconfig.h
+ delete mode 100755 cndrvcups-capt-2.71/pstocapt3/autogen.sh
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/configure.in
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/filter/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/filter/paramlist.c
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/filter/paramlist.h
+ delete mode 100644 cndrvcups-capt-2.71/pstocapt3/filter/pstocapt3.c
+ delete mode 100644 cndrvcups-capt-2.71/samples/ccpd
+ delete mode 100644 cndrvcups-capt-2.71/samples/ccpd.conf
+ delete mode 100644 cndrvcups-capt-2.71/statusui/AUTHORS
+ delete mode 100644 cndrvcups-capt-2.71/statusui/COPYING
+ delete mode 100644 cndrvcups-capt-2.71/statusui/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/statusui/INSTALL
+ delete mode 100644 cndrvcups-capt-2.71/statusui/LICENSE.canon.txt
+ delete mode 100644 cndrvcups-capt-2.71/statusui/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/statusui/NEWS
+ delete mode 100644 cndrvcups-capt-2.71/statusui/README
+ delete mode 100644 cndrvcups-capt-2.71/statusui/acconfig.h
+ delete mode 100755 cndrvcups-capt-2.71/statusui/autogen-old.sh
+ delete mode 100755 cndrvcups-capt-2.71/statusui/autogen.sh
+ delete mode 100644 cndrvcups-capt-2.71/statusui/captstatusui.glade
+ delete mode 100644 cndrvcups-capt-2.71/statusui/captstatusui.gladep
+ delete mode 100644 cndrvcups-capt-2.71/statusui/cnsktmodule/LICENSE.txt
+ delete mode 100644 cndrvcups-capt-2.71/statusui/cnsktmodule/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/statusui/cnsktmodule/cnsktdef.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/cnsktmodule/cnsktmodule.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/cnsktmodule/cnsktmodule.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/configure.in
+ delete mode 100644 cndrvcups-capt-2.71/statusui/configures/configure.in.new
+ delete mode 100644 cndrvcups-capt-2.71/statusui/configures/configure.in.old
+ delete mode 100644 cndrvcups-capt-2.71/statusui/po/ChangeLog
+ delete mode 100644 cndrvcups-capt-2.71/statusui/po/POTFILES.in
+ delete mode 100644 cndrvcups-capt-2.71/statusui/po/captstatusui.pot
+ delete mode 100644 cndrvcups-capt-2.71/statusui/po/ja.po
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/Makefile.am
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/asstprtsdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/asstprtsdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/calibrationsettingsdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/calibrationsettingsdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/callbacks.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/callbacks.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/cancelkeydlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/cancelkeydlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/cassetteset2dlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/cassetteset2dlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/ccinfodlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/ccinfodlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/cleaningdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/cleaningdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/data_process.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/data_process.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/devdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/devdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/dialog.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/dialog.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/interface.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/interface.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/main.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/msgdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/msgdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/multitraydlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/multitraydlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/networksdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/networksdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/ppapdata.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/ppapdata.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/ppapdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/ppapdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/ppavhdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/ppavhdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/regipaperdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/regipaperdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/resetunitdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/resetunitdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/sleepsdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/sleepsdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/startupsettingsdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/startupsettingsdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/support.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/support.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/tonerreplacementdlg.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/tonerreplacementdlg.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/uimain.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/uimain.h
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/widgets.c
+ delete mode 100644 cndrvcups-capt-2.71/statusui/src/widgets.h
+ delete mode 100644 cndrvcups-common-3.21/LICENSE-DE.txt
+ delete mode 100644 cndrvcups-common-3.21/LICENSE-EN.txt
+ delete mode 100644 cndrvcups-common-3.21/LICENSE-ES.txt
+ delete mode 100644 cndrvcups-common-3.21/LICENSE-FR.txt
+ delete mode 100644 cndrvcups-common-3.21/LICENSE-IT.txt
+ delete mode 100644 cndrvcups-common-3.21/LICENSE-JP.txt
+ delete mode 100644 cndrvcups-common-3.21/Makefile
+ delete mode 100644 cndrvcups-common-3.21/README
+ delete mode 100644 cndrvcups-common-3.21/backend/AUTHORS
+ delete mode 100644 cndrvcups-common-3.21/backend/ChangeLog
+ delete mode 100644 cndrvcups-common-3.21/backend/LICENSE.canon.txt
+ delete mode 100644 cndrvcups-common-3.21/backend/LICENSE.txt
+ delete mode 100644 cndrvcups-common-3.21/backend/Makefile.am
+ delete mode 100644 cndrvcups-common-3.21/backend/Makefile.in
+ delete mode 100644 cndrvcups-common-3.21/backend/NEWS
+ delete mode 100644 cndrvcups-common-3.21/backend/README
+ delete mode 100644 cndrvcups-common-3.21/backend/acconfig.h
+ delete mode 100755 cndrvcups-common-3.21/backend/autogen.sh
+ delete mode 100644 cndrvcups-common-3.21/backend/cnusb.c
+ delete mode 100644 cndrvcups-common-3.21/backend/config.h
+ delete mode 100644 cndrvcups-common-3.21/backend/config.h.in
+ delete mode 100755 cndrvcups-common-3.21/backend/configure
+ delete mode 100644 cndrvcups-common-3.21/backend/configure.in
+ delete mode 100644 cndrvcups-common-3.21/buftool/AUTHORS
+ delete mode 100644 cndrvcups-common-3.21/buftool/ChangeLog
+ delete mode 100644 cndrvcups-common-3.21/buftool/LICENSE.txt
+ delete mode 100644 cndrvcups-common-3.21/buftool/Makefile.am
+ delete mode 100644 cndrvcups-common-3.21/buftool/NEWS
+ delete mode 100644 cndrvcups-common-3.21/buftool/README
+ delete mode 100644 cndrvcups-common-3.21/buftool/acconfig.h
+ delete mode 100755 cndrvcups-common-3.21/buftool/autogen.sh
+ delete mode 100644 cndrvcups-common-3.21/buftool/buflist.c
+ delete mode 100644 cndrvcups-common-3.21/buftool/buflist.h
+ delete mode 100644 cndrvcups-common-3.21/buftool/buftool.c
+ delete mode 100644 cndrvcups-common-3.21/buftool/buftool.h
+ delete mode 100644 cndrvcups-common-3.21/buftool/configure.in
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/AUTHORS
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ChangeLog
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/LICENSE.txt
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/Makefile
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/NEWS
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/README
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp.h
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_02.h
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_common.h
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_driver.h
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client.c
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client.h
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client_02.c
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client_02.h
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_core.c
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_core.h
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_reqno.h
+ delete mode 100644 cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_reqno_02.h
+ delete mode 100644 cndrvcups-common-3.21/cndrvcups-common.spec
+ delete mode 100644 cndrvcups-common-3.21/cngplp/AUTHORS
+ delete mode 100644 cndrvcups-common-3.21/cngplp/COPYING
+ delete mode 100644 cndrvcups-common-3.21/cngplp/ChangeLog
+ delete mode 100644 cndrvcups-common-3.21/cngplp/INSTALL
+ delete mode 100644 cndrvcups-common-3.21/cngplp/LICENSE.canon.txt
+ delete mode 100644 cndrvcups-common-3.21/cngplp/Makefile.am
+ delete mode 100644 cndrvcups-common-3.21/cngplp/NEWS
+ delete mode 100644 cndrvcups-common-3.21/cngplp/README
+ delete mode 100755 cndrvcups-common-3.21/cngplp/autogen-old.sh
+ delete mode 100755 cndrvcups-common-3.21/cngplp/autogen.sh
+ delete mode 100644 cndrvcups-common-3.21/cngplp/cnjatool/Makefile.am
+ delete mode 100644 cndrvcups-common-3.21/cngplp/cnjatool/main.c
+ delete mode 100644 cndrvcups-common-3.21/cngplp/config.h.in
+ delete mode 100644 cndrvcups-common-3.21/cngplp/configure.in
+ delete mode 100644 cndrvcups-common-3.21/cngplp/configures/configure.in.new
+ delete mode 100644 cndrvcups-common-3.21/cngplp/configures/configure.in.old
+ delete mode 100644 cndrvcups-common-3.21/cngplp/gladestr.h
+ delete mode 100644 cndrvcups-common-3.21/cngplp/keytext.pl
+ delete mode 100755 cndrvcups-common-3.21/cngplp/keytext.sh
+ delete mode 100755 cndrvcups-common-3.21/cngplp/ltmain.sh
+ delete mode 100644 cndrvcups-common-3.21/cngplp/po/ChangeLog
+ delete mode 100644 cndrvcups-common-3.21/cngplp/po/Makevars
+ delete mode 100644 cndrvcups-common-3.21/cngplp/po/POTFILES
+ delete mode 100644 cndrvcups-common-3.21/cngplp/po/POTFILES.in
+ delete mode 100644 cndrvcups-common-3.21/cngplp/po/de.po
+ delete mode 100644 cndrvcups-common-3.21/cngplp/po/es.po
+ delete mode 100644 cndrvcups-common-3.21/cngplp/po/fr.po
+ delete mode 100644 cndrvcups-common-3.21/cngplp/po/it.po
+ delete mode 100644 cndrvcups-common-3.21/cngplp/po/ja.po
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/Makefile.am
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/cngplp.glade
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/config.h
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/load.c
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/load.h
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/main.c
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/mainwnd.c
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/mainwnd.h
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/printerinfo.c
+ delete mode 100644 cndrvcups-common-3.21/cngplp/src/printerinfo.h
+ delete mode 100644 cndrvcups-common-3.21/data/CANSRGBA.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNC610A.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNC610B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNC710A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNC710B.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNC711A.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNC711B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNC810A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNC810B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNC910A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNC910B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCA10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCA10B.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNCB10A.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNCB10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCC10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCC10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCD11A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCD11B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCE10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCE10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCF10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCF10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCG10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCG10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCH10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCH10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCI10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCI11B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCJ10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNCJ10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL610A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL610B.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNL611A.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNL611B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL760A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL760B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL810A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL810B.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNL820A.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNL820B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL821A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL821B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL960A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL960B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL980A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNL980B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLA60A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLA60B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLA80A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLA80B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLB10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLB10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLC10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLC10B.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNLD10A.ICC
+ delete mode 100755 cndrvcups-common-3.21/data/CNLD10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLD80A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLD80B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLE60A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLE60B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLF10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLF10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLG10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLG10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLH60A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLH60B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLH80A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLH80B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLI10A.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNLI10B.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNZ005.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNZ006.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNZ007.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNZ008.ICC
+ delete mode 100644 cndrvcups-common-3.21/data/CNZ055.ICC
+ delete mode 100644 cndrvcups-common-3.21/debian/changelog
+ delete mode 100644 cndrvcups-common-3.21/debian/compat
+ delete mode 100644 cndrvcups-common-3.21/debian/control
+ delete mode 100644 cndrvcups-common-3.21/debian/copyright
+ delete mode 100644 cndrvcups-common-3.21/debian/docs
+ delete mode 100755 cndrvcups-common-3.21/debian/postinst
+ delete mode 100755 cndrvcups-common-3.21/debian/postrm
+ delete mode 100755 cndrvcups-common-3.21/debian/preinst
+ delete mode 100755 cndrvcups-common-3.21/debian/rules
+ delete mode 100644 cndrvcups-common-3.21/libs/c3pldrv
+ delete mode 100644 cndrvcups-common-3.21/libs/libColorGear.so.0.0.0
+ delete mode 100644 cndrvcups-common-3.21/libs/libColorGearC.so.0.0.0
+ delete mode 100644 cndrvcups-common-3.21/libs/libc3pl.so
+ delete mode 100644 cndrvcups-common-3.21/libs/libc3pl.so.0
+ delete mode 100644 cndrvcups-common-3.21/libs/libc3pl.so.0.0.1
+ delete mode 100644 cndrvcups-common-3.21/libs/libcaepcm.so
+ delete mode 100644 cndrvcups-common-3.21/libs/libcaepcm.so.1
+ delete mode 100755 cndrvcups-common-3.21/libs/libcaepcm.so.1.0
+ delete mode 100644 cndrvcups-common-3.21/libs/libcaiousb.so
+ delete mode 100644 cndrvcups-common-3.21/libs/libcaiousb.so.1
+ delete mode 100755 cndrvcups-common-3.21/libs/libcaiousb.so.1.0.0
+ delete mode 100644 cndrvcups-common-3.21/libs/libcaiowrap.so
+ delete mode 100644 cndrvcups-common-3.21/libs/libcaiowrap.so.1
+ delete mode 100755 cndrvcups-common-3.21/libs/libcaiowrap.so.1.0.0
+ delete mode 100644 cndrvcups-common-3.21/libs/libcanon_slim.so.1.0.0
 
+[nixlore: this patch is 48057728 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/0001-patch-missing-include.patch b/0001-patch-missing-include.patch
+diff --git a/Doc/LICENSE-EN.txt b/Doc/LICENSE-EN.txt
+diff --git a/Doc/README-capt-2.71UK.txt b/Doc/README-capt-2.71UK.txt
+diff --git a/Doc/guide-capt-2.7xUK.tar.gz b/Doc/guide-capt-2.7xUK.tar.gz
+diff --git a/TODO.md b/TODO.md
 diff --git a/capt.nix b/capt.nix
-index cd0d0efea299..50c18ca3200e 100644
---- a/capt.nix
-+++ b/capt.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
- 
-     pushd statusui
-       autoreconf -fi
--      CPPFLAGS=-I${libxml2.dev}/include/libxml2 \
-+      CPPFLAGS=$(pkg-config --cflags libxml-2.0) \
-         LIBS='-lpthread -lgdk-x11-2.0 -lgobject-2.0 -lglib-2.0 -latk-1.0 -lgdk_pixbuf-2.0' \
-         ./autogen.sh --prefix=$out --disable-static
-     popd
+diff --git a/cndrvcups-capt-2.71/COPYING b/cndrvcups-capt-2.71/COPYING
+diff --git a/cndrvcups-capt-2.71/LICENSE-EN.txt b/cndrvcups-capt-2.71/LICENSE-EN.txt
+diff --git a/cndrvcups-capt-2.71/LICENSE-JP.txt b/cndrvcups-capt-2.71/LICENSE-JP.txt
+diff --git a/cndrvcups-capt-2.71/Makefile b/cndrvcups-capt-2.71/Makefile
+diff --git a/cndrvcups-capt-2.71/README b/cndrvcups-capt-2.71/README
+diff --git a/cndrvcups-capt-2.71/README-capt-2.71J.txt b/cndrvcups-capt-2.71/README-capt-2.71J.txt
+diff --git a/cndrvcups-capt-2.71/README-capt-2.71UK.txt b/cndrvcups-capt-2.71/README-capt-2.71UK.txt
+diff --git a/cndrvcups-capt-2.71/README-capt-2.71US.txt b/cndrvcups-capt-2.71/README-capt-2.71US.txt
+diff --git a/cndrvcups-capt-2.71/allgen.sh b/cndrvcups-capt-2.71/allgen.sh
+diff --git a/cndrvcups-capt-2.71/backend/AUTHORS b/cndrvcups-capt-2.71/backend/AUTHORS
+diff --git a/cndrvcups-capt-2.71/backend/ChangeLog b/cndrvcups-capt-2.71/backend/ChangeLog
+diff --git a/cndrvcups-capt-2.71/backend/LICENSE.canon.txt b/cndrvcups-capt-2.71/backend/LICENSE.canon.txt
+diff --git a/cndrvcups-capt-2.71/backend/LICENSE.txt b/cndrvcups-capt-2.71/backend/LICENSE.txt
+diff --git a/cndrvcups-capt-2.71/backend/Makefile.am b/cndrvcups-capt-2.71/backend/Makefile.am
+diff --git a/cndrvcups-capt-2.71/backend/NEWS b/cndrvcups-capt-2.71/backend/NEWS
+diff --git a/cndrvcups-capt-2.71/backend/README b/cndrvcups-capt-2.71/backend/README
+diff --git a/cndrvcups-capt-2.71/backend/acconfig.h b/cndrvcups-capt-2.71/backend/acconfig.h
+diff --git a/cndrvcups-capt-2.71/backend/autogen.sh b/cndrvcups-capt-2.71/backend/autogen.sh
+diff --git a/cndrvcups-capt-2.71/backend/ccp.c b/cndrvcups-capt-2.71/backend/ccp.c
+diff --git a/cndrvcups-capt-2.71/backend/configure.in b/cndrvcups-capt-2.71/backend/configure.in
+diff --git a/cndrvcups-capt-2.71/cndrvcups-capt.spec b/cndrvcups-capt-2.71/cndrvcups-capt.spec
+diff --git a/cndrvcups-capt-2.71/cngplp/AUTHORS b/cndrvcups-capt-2.71/cngplp/AUTHORS
+diff --git a/cndrvcups-capt-2.71/cngplp/ChangeLog b/cndrvcups-capt-2.71/cngplp/ChangeLog
+diff --git a/cndrvcups-capt-2.71/cngplp/Makefile.am b/cndrvcups-capt-2.71/cngplp/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/NEWS b/cndrvcups-capt-2.71/cngplp/NEWS
+diff --git a/cndrvcups-capt-2.71/cngplp/README b/cndrvcups-capt-2.71/cngplp/README
+diff --git a/cndrvcups-capt-2.71/cngplp/autogen.sh b/cndrvcups-capt-2.71/cngplp/autogen.sh
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/Makefile.am b/cndrvcups-capt-2.71/cngplp/cngplpmod/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/cngplpdef.h b/cndrvcups-capt-2.71/cngplp/cngplpmod/cngplpdef.h
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/cngplpmod.c b/cndrvcups-capt-2.71/cngplp/cngplpmod/cngplpmod.c
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/cngplpmod.h b/cndrvcups-capt-2.71/cngplp/cngplpmod/cngplpmod.h
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/cupsoption.c b/cndrvcups-capt-2.71/cngplp/cngplpmod/cupsoption.c
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/cupsoption.h b/cndrvcups-capt-2.71/cngplp/cngplpmod/cupsoption.h
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/execjob.c b/cndrvcups-capt-2.71/cngplp/cngplpmod/execjob.c
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/execjob.h b/cndrvcups-capt-2.71/cngplp/cngplpmod/execjob.h
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/getdata.c b/cndrvcups-capt-2.71/cngplp/cngplpmod/getdata.c
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/getdata.h b/cndrvcups-capt-2.71/cngplp/cngplpmod/getdata.h
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/ppdkeys.h b/cndrvcups-capt-2.71/cngplp/cngplpmod/ppdkeys.h
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/ppdoptions.c b/cndrvcups-capt-2.71/cngplp/cngplpmod/ppdoptions.c
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/ppdoptions.h b/cndrvcups-capt-2.71/cngplp/cngplpmod/ppdoptions.h
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/ppdtables.h b/cndrvcups-capt-2.71/cngplp/cngplpmod/ppdtables.h
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/setdata.c b/cndrvcups-capt-2.71/cngplp/cngplpmod/setdata.c
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmod/setdata.h b/cndrvcups-capt-2.71/cngplp/cngplpmod/setdata.h
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmodIF.c b/cndrvcups-capt-2.71/cngplp/cngplpmodIF.c
+diff --git a/cndrvcups-capt-2.71/cngplp/cngplpmodIF.h b/cndrvcups-capt-2.71/cngplp/cngplpmodIF.h
+diff --git a/cndrvcups-capt-2.71/cngplp/config.h b/cndrvcups-capt-2.71/cngplp/config.h
+diff --git a/cndrvcups-capt-2.71/cngplp/config.h.in b/cndrvcups-capt-2.71/cngplp/config.h.in
+diff --git a/cndrvcups-capt-2.71/cngplp/configure.in b/cndrvcups-capt-2.71/cngplp/configure.in
+diff --git a/cndrvcups-capt-2.71/cngplp/configurefile.c b/cndrvcups-capt-2.71/cngplp/configurefile.c
+diff --git a/cndrvcups-capt-2.71/cngplp/configurefile.h b/cndrvcups-capt-2.71/cngplp/configurefile.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controller.c b/cndrvcups-capt-2.71/cngplp/controller.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controller.h b/cndrvcups-capt-2.71/cngplp/controller.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/button/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/button/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/button/button.c b/cndrvcups-capt-2.71/cngplp/controls/button/button.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/button/button.h b/cndrvcups-capt-2.71/cngplp/controls/button/button.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/checkbutton/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/checkbutton/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/checkbutton/checkbutton.c b/cndrvcups-capt-2.71/cngplp/controls/checkbutton/checkbutton.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/checkbutton/checkbutton.h b/cndrvcups-capt-2.71/cngplp/controls/checkbutton/checkbutton.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/combo/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/combo/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/combo/combo.c b/cndrvcups-capt-2.71/cngplp/controls/combo/combo.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/combo/combo.h b/cndrvcups-capt-2.71/cngplp/controls/combo/combo.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/dialog/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/dialog/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/dialog/dialog.c b/cndrvcups-capt-2.71/cngplp/controls/dialog/dialog.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/dialog/dialog.h b/cndrvcups-capt-2.71/cngplp/controls/dialog/dialog.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/entry/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/entry/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/entry/entry.c b/cndrvcups-capt-2.71/cngplp/controls/entry/entry.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/entry/entry.h b/cndrvcups-capt-2.71/cngplp/controls/entry/entry.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/label/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/label/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/label/label.c b/cndrvcups-capt-2.71/cngplp/controls/label/label.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/label/label.h b/cndrvcups-capt-2.71/cngplp/controls/label/label.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/radiobutton/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/radiobutton/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/radiobutton/radiobutton.c b/cndrvcups-capt-2.71/cngplp/controls/radiobutton/radiobutton.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/radiobutton/radiobutton.h b/cndrvcups-capt-2.71/cngplp/controls/radiobutton/radiobutton.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/spinbutton/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/spinbutton/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/spinbutton/spinbutton.c b/cndrvcups-capt-2.71/cngplp/controls/spinbutton/spinbutton.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/spinbutton/spinbutton.h b/cndrvcups-capt-2.71/cngplp/controls/spinbutton/spinbutton.h
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/textview/Makefile.am b/cndrvcups-capt-2.71/cngplp/controls/textview/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/textview/textview.c b/cndrvcups-capt-2.71/cngplp/controls/textview/textview.c
+diff --git a/cndrvcups-capt-2.71/cngplp/controls/textview/textview.h b/cndrvcups-capt-2.71/cngplp/controls/textview/textview.h
+diff --git a/cndrvcups-capt-2.71/cngplp/files/AUTHORS b/cndrvcups-capt-2.71/cngplp/files/AUTHORS
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL112CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL112CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL112CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL112CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL121CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL121CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL121CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL121CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL290CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL290CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL300CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL300CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL300CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL300CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL305CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL305CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL310CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL310CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL315CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL315CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL320CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL320CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL320CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL320CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL321CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL321CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL321CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL321CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL325CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL325CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL330CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL330CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL330CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL330CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL331CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL331CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL331CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL331CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL350CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL350CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL350CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL350CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL360CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL360CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL500CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL500CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL500CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL500CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL505CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL505CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL505CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL505CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL510CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL510CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL510CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL510CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL530AJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL530AJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL530AK.res b/cndrvcups-capt-2.71/cngplp/files/CNL530AK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL602CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL602CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL618CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL618CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL618CS.res b/cndrvcups-capt-2.71/cngplp/files/CNL618CS.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL620CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL620CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL620CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL620CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL620CS.res b/cndrvcups-capt-2.71/cngplp/files/CNL620CS.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL630CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL630CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL630CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL630CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL630CS.res b/cndrvcups-capt-2.71/cngplp/files/CNL630CS.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL631CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL631CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL634CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL634CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL63nCK.res b/cndrvcups-capt-2.71/cngplp/files/CNL63nCK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL701CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL701CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL701CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL701CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL720CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL720CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL720CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL720CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL720CS.res b/cndrvcups-capt-2.71/cngplp/files/CNL720CS.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL721CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL721CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL910CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL910CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL910CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL910CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL920CJ.res b/cndrvcups-capt-2.71/cngplp/files/CNL920CJ.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/CNL920CK.res b/cndrvcups-capt-2.71/cngplp/files/CNL920CK.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/ChangeLog b/cndrvcups-capt-2.71/cngplp/files/ChangeLog
+diff --git a/cndrvcups-capt-2.71/cngplp/files/Makefile.am b/cndrvcups-capt-2.71/cngplp/files/Makefile.am
+diff --git a/cndrvcups-capt-2.71/cngplp/files/NEWS b/cndrvcups-capt-2.71/cngplp/files/NEWS
+diff --git a/cndrvcups-capt-2.71/cngplp/files/README b/cndrvcups-capt-2.71/cngplp/files/README
+diff --git a/cndrvcups-capt-2.71/cngplp/files/autogen.sh b/cndrvcups-capt-2.71/cngplp/files/autogen.sh
+diff --git a/cndrvcups-capt-2.71/cngplp/files/cngplp_capt.glade b/cndrvcups-capt-2.71/cngplp/files/cngplp_capt.glade
+diff --git a/cndrvcups-capt-2.71/cngplp/files/common_capt.res b/cndrvcups-capt-2.71/cngplp/files/common_capt.res
+diff --git a/cndrvcups-capt-2.71/cngplp/files/configure.in b/cndrvcups-capt-2.71/cngplp/files/configure.in
+diff --git a/cndrvcups-capt-2.71/cngplp/files/func_config_capt.xml b/cndrvcups-capt-2.71/cngplp/files/func_config_capt.xml
+diff --git a/cndrvcups-capt-2.71/cngplp/gladestr.h b/cndrvcups-capt-2.71/cngplp/gladestr.h
+diff --git a/cndrvcups-capt-2.71/cngplp/keystr.h b/cndrvcups-capt-2.71/cngplp/keystr.h
+diff --git a/cndrvcups-capt-2.71/cngplp/keytext.pl b/cndrvcups-capt-2.71/cngplp/keytext.pl
+diff --git a/cndrvcups-capt-2.71/cngplp/keytext.sh b/cndrvcups-capt-2.71/cngplp/keytext.sh
+diff --git a/cndrvcups-capt-2.71/cngplp/localize.c b/cndrvcups-capt-2.71/cngplp/localize.c
+diff --git a/cndrvcups-capt-2.71/cngplp/localize.h b/cndrvcups-capt-2.71/cngplp/localize.h
+diff --git a/cndrvcups-capt-2.71/cngplp/ltmain.sh b/cndrvcups-capt-2.71/cngplp/ltmain.sh
+diff --git a/cndrvcups-capt-2.71/cngplp/po/POTFILES.in b/cndrvcups-capt-2.71/cngplp/po/POTFILES.in
+diff --git a/cndrvcups-capt-2.71/cngplp/po/de.po b/cndrvcups-capt-2.71/cngplp/po/de.po
+diff --git a/cndrvcups-capt-2.71/cngplp/po/es.po b/cndrvcups-capt-2.71/cngplp/po/es.po
+diff --git a/cndrvcups-capt-2.71/cngplp/po/fr.po b/cndrvcups-capt-2.71/cngplp/po/fr.po
+diff --git a/cndrvcups-capt-2.71/cngplp/po/it.po b/cndrvcups-capt-2.71/cngplp/po/it.po
+diff --git a/cndrvcups-capt-2.71/cngplp/po/ja.po b/cndrvcups-capt-2.71/cngplp/po/ja.po
+diff --git a/cndrvcups-capt-2.71/cngplp/widgets.c b/cndrvcups-capt-2.71/cngplp/widgets.c
+diff --git a/cndrvcups-capt-2.71/cngplp/widgets.h b/cndrvcups-capt-2.71/cngplp/widgets.h
+diff --git a/cndrvcups-capt-2.71/data/CnAC076D.DAT b/cndrvcups-capt-2.71/data/CnAC076D.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC0999.DAT b/cndrvcups-capt-2.71/data/CnAC0999.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC25C8.DAT b/cndrvcups-capt-2.71/data/CnAC25C8.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC2849.DAT b/cndrvcups-capt-2.71/data/CnAC2849.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC29A9.DAT b/cndrvcups-capt-2.71/data/CnAC29A9.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC4739.DAT b/cndrvcups-capt-2.71/data/CnAC4739.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC7AA5.DAT b/cndrvcups-capt-2.71/data/CnAC7AA5.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnACB5C9.DAT b/cndrvcups-capt-2.71/data/CnACB5C9.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnACB81B.DAT b/cndrvcups-capt-2.71/data/CnACB81B.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnACB848.DAT b/cndrvcups-capt-2.71/data/CnACB848.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnACD891.DAT b/cndrvcups-capt-2.71/data/CnACD891.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnACE599.DAT b/cndrvcups-capt-2.71/data/CnACE599.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnACE8E8.DAT b/cndrvcups-capt-2.71/data/CnACE8E8.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnACF0F1.DAT b/cndrvcups-capt-2.71/data/CnACF0F1.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC_04A.DAT b/cndrvcups-capt-2.71/data/CnAC_04A.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC_09A.DAT b/cndrvcups-capt-2.71/data/CnAC_09A.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC_14A.DAT b/cndrvcups-capt-2.71/data/CnAC_14A.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC_17A.DAT b/cndrvcups-capt-2.71/data/CnAC_17A.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC_20A.DAT b/cndrvcups-capt-2.71/data/CnAC_20A.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC_22A.DAT b/cndrvcups-capt-2.71/data/CnAC_22A.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC_23A.DAT b/cndrvcups-capt-2.71/data/CnAC_23A.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC_31A.DAT b/cndrvcups-capt-2.71/data/CnAC_31A.DAT
+diff --git a/cndrvcups-capt-2.71/data/CnAC_33A.DAT b/cndrvcups-capt-2.71/data/CnAC_33A.DAT
+diff --git a/cndrvcups-capt-2.71/debian/changelog b/cndrvcups-capt-2.71/debian/changelog
+diff --git a/cndrvcups-capt-2.71/debian/compat b/cndrvcups-capt-2.71/debian/compat
+diff --git a/cndrvcups-capt-2.71/debian/control b/cndrvcups-capt-2.71/debian/control
+diff --git a/cndrvcups-capt-2.71/debian/copyright b/cndrvcups-capt-2.71/debian/copyright
+diff --git a/cndrvcups-capt-2.71/debian/docs b/cndrvcups-capt-2.71/debian/docs
+diff --git a/cndrvcups-capt-2.71/debian/postinst b/cndrvcups-capt-2.71/debian/postinst
+diff --git a/cndrvcups-capt-2.71/debian/postrm b/cndrvcups-capt-2.71/debian/postrm
+diff --git a/cndrvcups-capt-2.71/debian/preinst b/cndrvcups-capt-2.71/debian/preinst
+diff --git a/cndrvcups-capt-2.71/debian/prerm b/cndrvcups-capt-2.71/debian/prerm
+diff --git a/cndrvcups-capt-2.71/debian/rules b/cndrvcups-capt-2.71/debian/rules
+diff --git a/cndrvcups-capt-2.71/driver/AUTHORS b/cndrvcups-capt-2.71/driver/AUTHORS
+diff --git a/cndrvcups-capt-2.71/driver/ChangeLog b/cndrvcups-capt-2.71/driver/ChangeLog
+diff --git a/cndrvcups-capt-2.71/driver/LICENSE.txt b/cndrvcups-capt-2.71/driver/LICENSE.txt
+diff --git a/cndrvcups-capt-2.71/driver/Makefile.am b/cndrvcups-capt-2.71/driver/Makefile.am
+diff --git a/cndrvcups-capt-2.71/driver/NEWS b/cndrvcups-capt-2.71/driver/NEWS
+diff --git a/cndrvcups-capt-2.71/driver/README b/cndrvcups-capt-2.71/driver/README
+diff --git a/cndrvcups-capt-2.71/driver/acconfig.h b/cndrvcups-capt-2.71/driver/acconfig.h
+diff --git a/cndrvcups-capt-2.71/driver/autogen.sh b/cndrvcups-capt-2.71/driver/autogen.sh
+diff --git a/cndrvcups-capt-2.71/driver/configure.in b/cndrvcups-capt-2.71/driver/configure.in
+diff --git a/cndrvcups-capt-2.71/driver/opvp.h b/cndrvcups-capt-2.71/driver/opvp.h
+diff --git a/cndrvcups-capt-2.71/driver/opvp_02.h b/cndrvcups-capt-2.71/driver/opvp_02.h
+diff --git a/cndrvcups-capt-2.71/driver/opvp_common.h b/cndrvcups-capt-2.71/driver/opvp_common.h
+diff --git a/cndrvcups-capt-2.71/driver/opvp_driver.h b/cndrvcups-capt-2.71/driver/opvp_driver.h
+diff --git a/cndrvcups-capt-2.71/driver/opvp_rpc_client.c b/cndrvcups-capt-2.71/driver/opvp_rpc_client.c
+diff --git a/cndrvcups-capt-2.71/driver/opvp_rpc_client.h b/cndrvcups-capt-2.71/driver/opvp_rpc_client.h
+diff --git a/cndrvcups-capt-2.71/driver/opvp_rpc_client_02.c b/cndrvcups-capt-2.71/driver/opvp_rpc_client_02.c
+diff --git a/cndrvcups-capt-2.71/driver/opvp_rpc_client_02.h b/cndrvcups-capt-2.71/driver/opvp_rpc_client_02.h
+diff --git a/cndrvcups-capt-2.71/driver/opvp_rpc_core.c b/cndrvcups-capt-2.71/driver/opvp_rpc_core.c
+diff --git a/cndrvcups-capt-2.71/driver/opvp_rpc_core.h b/cndrvcups-capt-2.71/driver/opvp_rpc_core.h
+diff --git a/cndrvcups-capt-2.71/driver/opvp_rpc_reqno.h b/cndrvcups-capt-2.71/driver/opvp_rpc_reqno.h
+diff --git a/cndrvcups-capt-2.71/driver/opvp_rpc_reqno_02.h b/cndrvcups-capt-2.71/driver/opvp_rpc_reqno_02.h
+diff --git a/cndrvcups-capt-2.71/libs/CnABFINK.DAT b/cndrvcups-capt-2.71/libs/CnABFINK.DAT
+diff --git a/cndrvcups-capt-2.71/libs/CnAC8INK.DAT b/cndrvcups-capt-2.71/libs/CnAC8INK.DAT
+diff --git a/cndrvcups-capt-2.71/libs/CnAC9INK.DAT b/cndrvcups-capt-2.71/libs/CnAC9INK.DAT
+diff --git a/cndrvcups-capt-2.71/libs/CnACAINK.DAT b/cndrvcups-capt-2.71/libs/CnACAINK.DAT
+diff --git a/cndrvcups-capt-2.71/libs/CnACBINK.DAT b/cndrvcups-capt-2.71/libs/CnACBINK.DAT
+diff --git a/cndrvcups-capt-2.71/libs/CnACCINK.DAT b/cndrvcups-capt-2.71/libs/CnACCINK.DAT
+diff --git a/cndrvcups-capt-2.71/libs/CnACDINK.DAT b/cndrvcups-capt-2.71/libs/CnACDINK.DAT
+diff --git a/cndrvcups-capt-2.71/libs/captdrv b/cndrvcups-capt-2.71/libs/captdrv
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNAC8CR.BIN b/cndrvcups-capt-2.71/libs/captemon/CNAC8CR.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNAC8DH.BIN b/cndrvcups-capt-2.71/libs/captemon/CNAC8DH.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNAC9CR.BIN b/cndrvcups-capt-2.71/libs/captemon/CNAC9CR.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNAC9DH.BIN b/cndrvcups-capt-2.71/libs/captemon/CNAC9DH.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNACACR.BIN b/cndrvcups-capt-2.71/libs/captemon/CNACACR.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNACADH.BIN b/cndrvcups-capt-2.71/libs/captemon/CNACADH.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNACCCR.BIN b/cndrvcups-capt-2.71/libs/captemon/CNACCCR.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNACCDH.BIN b/cndrvcups-capt-2.71/libs/captemon/CNACCDH.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNACDCR.BIN b/cndrvcups-capt-2.71/libs/captemon/CNACDCR.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/CNACDDH.BIN b/cndrvcups-capt-2.71/libs/captemon/CNACDDH.BIN
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnab6 b/cndrvcups-capt-2.71/libs/captemon/captmoncnab6
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnab7 b/cndrvcups-capt-2.71/libs/captemon/captmoncnab7
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnab8 b/cndrvcups-capt-2.71/libs/captemon/captmoncnab8
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnab9 b/cndrvcups-capt-2.71/libs/captemon/captmoncnab9
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnaba b/cndrvcups-capt-2.71/libs/captemon/captmoncnaba
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnabb b/cndrvcups-capt-2.71/libs/captemon/captmoncnabb
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnabc b/cndrvcups-capt-2.71/libs/captemon/captmoncnabc
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnabd b/cndrvcups-capt-2.71/libs/captemon/captmoncnabd
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnabe b/cndrvcups-capt-2.71/libs/captemon/captmoncnabe
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnabf b/cndrvcups-capt-2.71/libs/captemon/captmoncnabf
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnabg b/cndrvcups-capt-2.71/libs/captemon/captmoncnabg
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnac5 b/cndrvcups-capt-2.71/libs/captemon/captmoncnac5
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnac6 b/cndrvcups-capt-2.71/libs/captemon/captmoncnac6
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnac8 b/cndrvcups-capt-2.71/libs/captemon/captmoncnac8
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnac9 b/cndrvcups-capt-2.71/libs/captemon/captmoncnac9
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnaca b/cndrvcups-capt-2.71/libs/captemon/captmoncnaca
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnacb b/cndrvcups-capt-2.71/libs/captemon/captmoncnacb
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnacc b/cndrvcups-capt-2.71/libs/captemon/captmoncnacc
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmoncnacd b/cndrvcups-capt-2.71/libs/captemon/captmoncnacd
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmonlbp3300 b/cndrvcups-capt-2.71/libs/captemon/captmonlbp3300
+diff --git a/cndrvcups-capt-2.71/libs/captemon/captmonlbp5000 b/cndrvcups-capt-2.71/libs/captemon/captmonlbp5000
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnab6.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnab6.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnab7.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnab7.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnab8.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnab8.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnab9.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnab9.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnaba.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnaba.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnabb.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnabb.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnabc.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnabc.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnabd.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnabd.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnabe.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnabe.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnabf.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnabf.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnabg.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnabg.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnac5.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnac5.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnac6.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnac6.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnac8.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnac8.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnac9.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnac9.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnaca.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnaca.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnacb.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnacb.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnacc.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnacc.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablecnacd.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablecnacd.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablelbp3300.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablelbp3300.xml
+diff --git a/cndrvcups-capt-2.71/libs/captemon/msgtablelbp5000.xml b/cndrvcups-capt-2.71/libs/captemon/msgtablelbp5000.xml
+diff --git a/cndrvcups-capt-2.71/libs/captfilter b/cndrvcups-capt-2.71/libs/captfilter
+diff --git a/cndrvcups-capt-2.71/libs/captmon/captmon b/cndrvcups-capt-2.71/libs/captmon/captmon
+diff --git a/cndrvcups-capt-2.71/libs/captmon/msgtable.xml b/cndrvcups-capt-2.71/libs/captmon/msgtable.xml
+diff --git a/cndrvcups-capt-2.71/libs/captmon2/captmon2 b/cndrvcups-capt-2.71/libs/captmon2/captmon2
+diff --git a/cndrvcups-capt-2.71/libs/captmon2/msgtable2.xml b/cndrvcups-capt-2.71/libs/captmon2/msgtable2.xml
+diff --git a/cndrvcups-capt-2.71/libs/ccpd b/cndrvcups-capt-2.71/libs/ccpd
+diff --git a/cndrvcups-capt-2.71/libs/ccpdadmin b/cndrvcups-capt-2.71/libs/ccpdadmin
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNAB1CL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNAB1CL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNAB7CL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNAB7CL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNABBCL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNABBCL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNABBCLS.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNABBCLS.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNABECL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNABECL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNABGCL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNABGCL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNAC4CL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNAC4CL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNAC5CL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNAC5CL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNAC6CL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNAC6CL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNAC8CL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNAC8CL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNAC9CL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNAC9CL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNAC9CLS.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNAC9CLS.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNACACL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNACACL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNACBCL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNACBCL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNACCCL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNACCCL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/CNACDCL.BIN b/cndrvcups-capt-2.71/libs/ccpddata/CNACDCL.BIN
+diff --git a/cndrvcups-capt-2.71/libs/ccpddata/cnab6cl.bin b/cndrvcups-capt-2.71/libs/ccpddata/cnab6cl.bin
+diff --git a/cndrvcups-capt-2.71/libs/libcaiocaptnet.so.1 b/cndrvcups-capt-2.71/libs/libcaiocaptnet.so.1
+diff --git a/cndrvcups-capt-2.71/libs/libcaiocaptnet.so.1.0.0 b/cndrvcups-capt-2.71/libs/libcaiocaptnet.so.1.0.0
+diff --git a/cndrvcups-capt-2.71/libs/libcaptfilter.la b/cndrvcups-capt-2.71/libs/libcaptfilter.la
+diff --git a/cndrvcups-capt-2.71/libs/libcaptfilter.so.1.0.0 b/cndrvcups-capt-2.71/libs/libcaptfilter.so.1.0.0
+diff --git a/cndrvcups-capt-2.71/libs/libcnaccm.so.1.0 b/cndrvcups-capt-2.71/libs/libcnaccm.so.1.0
+diff --git a/cndrvcups-capt-2.71/libs/libcncaptnpm.so.2 b/cndrvcups-capt-2.71/libs/libcncaptnpm.so.2
+diff --git a/cndrvcups-capt-2.71/libs/libcncaptnpm.so.2.0.1 b/cndrvcups-capt-2.71/libs/libcncaptnpm.so.2.0.1
+diff --git a/cndrvcups-capt-2.71/libs64/ccpd b/cndrvcups-capt-2.71/libs64/ccpd
+diff --git a/cndrvcups-capt-2.71/libs64/ccpdadmin b/cndrvcups-capt-2.71/libs64/ccpdadmin
+diff --git a/cndrvcups-capt-2.71/ppd/AUTHORS b/cndrvcups-capt-2.71/ppd/AUTHORS
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP1120CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP1120CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP1120CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP1120CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP1210CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP1210CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP1210CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP1210CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP2900CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP2900CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3000CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3000CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3000CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3000CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3050CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3050CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3100CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3100CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3150CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3150CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3200CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3200CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3200CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3200CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3210CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3210CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3210CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3210CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3250CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3250CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3300CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3300CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3300CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3300CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3310CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3310CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3310CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3310CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3500CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3500CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3500CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3500CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP3600CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP3600CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP5000CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP5000CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP5000CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP5000CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP5050CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP5050CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP5050CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP5050CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP5100CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP5100CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP5100CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP5100CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP5300CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP5300CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP5300CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP5300CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6018CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6018CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6018CAPTS.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6018CAPTS.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6020CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6020CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6200CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6200CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6200CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6200CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6200CAPTS.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6200CAPTS.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6300CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6300CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6300CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6300CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6300CAPTS.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6300CAPTS.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6300nCAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6300nCAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6310CAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6310CAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP6340CAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP6340CAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP7010CCAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP7010CCAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP7018CCAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP7018CCAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP7200CCAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP7200CCAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP7200CCAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP7200CCAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP7200CCAPTS.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP7200CCAPTS.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP7210CCAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP7210CCAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP9100CCAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP9100CCAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP9100CCAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP9100CCAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP9200CCAPTJ.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP9200CCAPTJ.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/CNCUPSLBP9200CCAPTK.ppd b/cndrvcups-capt-2.71/ppd/CNCUPSLBP9200CCAPTK.ppd
+diff --git a/cndrvcups-capt-2.71/ppd/ChangeLog b/cndrvcups-capt-2.71/ppd/ChangeLog
+diff --git a/cndrvcups-capt-2.71/ppd/LICENSE.canon.txt b/cndrvcups-capt-2.71/ppd/LICENSE.canon.txt
+diff --git a/cndrvcups-capt-2.71/ppd/Makefile.am b/cndrvcups-capt-2.71/ppd/Makefile.am
+diff --git a/cndrvcups-capt-2.71/ppd/NEWS b/cndrvcups-capt-2.71/ppd/NEWS
+diff --git a/cndrvcups-capt-2.71/ppd/README b/cndrvcups-capt-2.71/ppd/README
+diff --git a/cndrvcups-capt-2.71/ppd/autogen.sh b/cndrvcups-capt-2.71/ppd/autogen.sh
+diff --git a/cndrvcups-capt-2.71/ppd/configure.in b/cndrvcups-capt-2.71/ppd/configure.in
+diff --git a/cndrvcups-capt-2.71/pstocapt/AUTHORS b/cndrvcups-capt-2.71/pstocapt/AUTHORS
+diff --git a/cndrvcups-capt-2.71/pstocapt/ChangeLog b/cndrvcups-capt-2.71/pstocapt/ChangeLog
+diff --git a/cndrvcups-capt-2.71/pstocapt/LICENSE.canon.txt b/cndrvcups-capt-2.71/pstocapt/LICENSE.canon.txt
+diff --git a/cndrvcups-capt-2.71/pstocapt/Makefile.am b/cndrvcups-capt-2.71/pstocapt/Makefile.am
+diff --git a/cndrvcups-capt-2.71/pstocapt/NEWS b/cndrvcups-capt-2.71/pstocapt/NEWS
+diff --git a/cndrvcups-capt-2.71/pstocapt/README b/cndrvcups-capt-2.71/pstocapt/README
+diff --git a/cndrvcups-capt-2.71/pstocapt/acconfig.h b/cndrvcups-capt-2.71/pstocapt/acconfig.h
+diff --git a/cndrvcups-capt-2.71/pstocapt/autogen.sh b/cndrvcups-capt-2.71/pstocapt/autogen.sh
+diff --git a/cndrvcups-capt-2.71/pstocapt/configure.in b/cndrvcups-capt-2.71/pstocapt/configure.in
+diff --git a/cndrvcups-capt-2.71/pstocapt/filter/Makefile.am b/cndrvcups-capt-2.71/pstocapt/filter/Makefile.am
+diff --git a/cndrvcups-capt-2.71/pstocapt/filter/paramlist.c b/cndrvcups-capt-2.71/pstocapt/filter/paramlist.c
+diff --git a/cndrvcups-capt-2.71/pstocapt/filter/paramlist.h b/cndrvcups-capt-2.71/pstocapt/filter/paramlist.h
+diff --git a/cndrvcups-capt-2.71/pstocapt/filter/pstocapt.c b/cndrvcups-capt-2.71/pstocapt/filter/pstocapt.c
+diff --git a/cndrvcups-capt-2.71/pstocapt2/AUTHORS b/cndrvcups-capt-2.71/pstocapt2/AUTHORS
+diff --git a/cndrvcups-capt-2.71/pstocapt2/ChangeLog b/cndrvcups-capt-2.71/pstocapt2/ChangeLog
+diff --git a/cndrvcups-capt-2.71/pstocapt2/LICENSE.canon.txt b/cndrvcups-capt-2.71/pstocapt2/LICENSE.canon.txt
+diff --git a/cndrvcups-capt-2.71/pstocapt2/Makefile.am b/cndrvcups-capt-2.71/pstocapt2/Makefile.am
+diff --git a/cndrvcups-capt-2.71/pstocapt2/NEWS b/cndrvcups-capt-2.71/pstocapt2/NEWS
+diff --git a/cndrvcups-capt-2.71/pstocapt2/README b/cndrvcups-capt-2.71/pstocapt2/README
+diff --git a/cndrvcups-capt-2.71/pstocapt2/acconfig.h b/cndrvcups-capt-2.71/pstocapt2/acconfig.h
+diff --git a/cndrvcups-capt-2.71/pstocapt2/autogen.sh b/cndrvcups-capt-2.71/pstocapt2/autogen.sh
+diff --git a/cndrvcups-capt-2.71/pstocapt2/configure.in b/cndrvcups-capt-2.71/pstocapt2/configure.in
+diff --git a/cndrvcups-capt-2.71/pstocapt2/filter/Makefile.am b/cndrvcups-capt-2.71/pstocapt2/filter/Makefile.am
+diff --git a/cndrvcups-capt-2.71/pstocapt2/filter/paramlist.c b/cndrvcups-capt-2.71/pstocapt2/filter/paramlist.c
+diff --git a/cndrvcups-capt-2.71/pstocapt2/filter/paramlist.h b/cndrvcups-capt-2.71/pstocapt2/filter/paramlist.h
+diff --git a/cndrvcups-capt-2.71/pstocapt2/filter/pstocapt2.c b/cndrvcups-capt-2.71/pstocapt2/filter/pstocapt2.c
+diff --git a/cndrvcups-capt-2.71/pstocapt3/AUTHORS b/cndrvcups-capt-2.71/pstocapt3/AUTHORS
+diff --git a/cndrvcups-capt-2.71/pstocapt3/ChangeLog b/cndrvcups-capt-2.71/pstocapt3/ChangeLog
+diff --git a/cndrvcups-capt-2.71/pstocapt3/LICENSE.canon.txt b/cndrvcups-capt-2.71/pstocapt3/LICENSE.canon.txt
+diff --git a/cndrvcups-capt-2.71/pstocapt3/Makefile.am b/cndrvcups-capt-2.71/pstocapt3/Makefile.am
+diff --git a/cndrvcups-capt-2.71/pstocapt3/NEWS b/cndrvcups-capt-2.71/pstocapt3/NEWS
+diff --git a/cndrvcups-capt-2.71/pstocapt3/README b/cndrvcups-capt-2.71/pstocapt3/README
+diff --git a/cndrvcups-capt-2.71/pstocapt3/acconfig.h b/cndrvcups-capt-2.71/pstocapt3/acconfig.h
+diff --git a/cndrvcups-capt-2.71/pstocapt3/autogen.sh b/cndrvcups-capt-2.71/pstocapt3/autogen.sh
+diff --git a/cndrvcups-capt-2.71/pstocapt3/configure.in b/cndrvcups-capt-2.71/pstocapt3/configure.in
+diff --git a/cndrvcups-capt-2.71/pstocapt3/filter/Makefile.am b/cndrvcups-capt-2.71/pstocapt3/filter/Makefile.am
+diff --git a/cndrvcups-capt-2.71/pstocapt3/filter/paramlist.c b/cndrvcups-capt-2.71/pstocapt3/filter/paramlist.c
+diff --git a/cndrvcups-capt-2.71/pstocapt3/filter/paramlist.h b/cndrvcups-capt-2.71/pstocapt3/filter/paramlist.h
+diff --git a/cndrvcups-capt-2.71/pstocapt3/filter/pstocapt3.c b/cndrvcups-capt-2.71/pstocapt3/filter/pstocapt3.c
+diff --git a/cndrvcups-capt-2.71/samples/ccpd b/cndrvcups-capt-2.71/samples/ccpd
+diff --git a/cndrvcups-capt-2.71/samples/ccpd.conf b/cndrvcups-capt-2.71/samples/ccpd.conf
+diff --git a/cndrvcups-capt-2.71/statusui/AUTHORS b/cndrvcups-capt-2.71/statusui/AUTHORS
+diff --git a/cndrvcups-capt-2.71/statusui/COPYING b/cndrvcups-capt-2.71/statusui/COPYING
+diff --git a/cndrvcups-capt-2.71/statusui/ChangeLog b/cndrvcups-capt-2.71/statusui/ChangeLog
+diff --git a/cndrvcups-capt-2.71/statusui/INSTALL b/cndrvcups-capt-2.71/statusui/INSTALL
+diff --git a/cndrvcups-capt-2.71/statusui/LICENSE.canon.txt b/cndrvcups-capt-2.71/statusui/LICENSE.canon.txt
+diff --git a/cndrvcups-capt-2.71/statusui/Makefile.am b/cndrvcups-capt-2.71/statusui/Makefile.am
+diff --git a/cndrvcups-capt-2.71/statusui/NEWS b/cndrvcups-capt-2.71/statusui/NEWS
+diff --git a/cndrvcups-capt-2.71/statusui/README b/cndrvcups-capt-2.71/statusui/README
+diff --git a/cndrvcups-capt-2.71/statusui/acconfig.h b/cndrvcups-capt-2.71/statusui/acconfig.h
+diff --git a/cndrvcups-capt-2.71/statusui/autogen-old.sh b/cndrvcups-capt-2.71/statusui/autogen-old.sh
+diff --git a/cndrvcups-capt-2.71/statusui/autogen.sh b/cndrvcups-capt-2.71/statusui/autogen.sh
+diff --git a/cndrvcups-capt-2.71/statusui/captstatusui.glade b/cndrvcups-capt-2.71/statusui/captstatusui.glade
+diff --git a/cndrvcups-capt-2.71/statusui/captstatusui.gladep b/cndrvcups-capt-2.71/statusui/captstatusui.gladep
+diff --git a/cndrvcups-capt-2.71/statusui/cnsktmodule/LICENSE.txt b/cndrvcups-capt-2.71/statusui/cnsktmodule/LICENSE.txt
+diff --git a/cndrvcups-capt-2.71/statusui/cnsktmodule/Makefile.am b/cndrvcups-capt-2.71/statusui/cnsktmodule/Makefile.am
+diff --git a/cndrvcups-capt-2.71/statusui/cnsktmodule/cnsktdef.h b/cndrvcups-capt-2.71/statusui/cnsktmodule/cnsktdef.h
+diff --git a/cndrvcups-capt-2.71/statusui/cnsktmodule/cnsktmodule.c b/cndrvcups-capt-2.71/statusui/cnsktmodule/cnsktmodule.c
+diff --git a/cndrvcups-capt-2.71/statusui/cnsktmodule/cnsktmodule.h b/cndrvcups-capt-2.71/statusui/cnsktmodule/cnsktmodule.h
+diff --git a/cndrvcups-capt-2.71/statusui/configure.in b/cndrvcups-capt-2.71/statusui/configure.in
+diff --git a/cndrvcups-capt-2.71/statusui/configures/configure.in.new b/cndrvcups-capt-2.71/statusui/configures/configure.in.new
+diff --git a/cndrvcups-capt-2.71/statusui/configures/configure.in.old b/cndrvcups-capt-2.71/statusui/configures/configure.in.old
+diff --git a/cndrvcups-capt-2.71/statusui/po/ChangeLog b/cndrvcups-capt-2.71/statusui/po/ChangeLog
+diff --git a/cndrvcups-capt-2.71/statusui/po/POTFILES.in b/cndrvcups-capt-2.71/statusui/po/POTFILES.in
+diff --git a/cndrvcups-capt-2.71/statusui/po/captstatusui.pot b/cndrvcups-capt-2.71/statusui/po/captstatusui.pot
+diff --git a/cndrvcups-capt-2.71/statusui/po/ja.po b/cndrvcups-capt-2.71/statusui/po/ja.po
+diff --git a/cndrvcups-capt-2.71/statusui/src/Makefile.am b/cndrvcups-capt-2.71/statusui/src/Makefile.am
+diff --git a/cndrvcups-capt-2.71/statusui/src/asstprtsdlg.c b/cndrvcups-capt-2.71/statusui/src/asstprtsdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/asstprtsdlg.h b/cndrvcups-capt-2.71/statusui/src/asstprtsdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/calibrationsettingsdlg.c b/cndrvcups-capt-2.71/statusui/src/calibrationsettingsdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/calibrationsettingsdlg.h b/cndrvcups-capt-2.71/statusui/src/calibrationsettingsdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/callbacks.c b/cndrvcups-capt-2.71/statusui/src/callbacks.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/callbacks.h b/cndrvcups-capt-2.71/statusui/src/callbacks.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/cancelkeydlg.c b/cndrvcups-capt-2.71/statusui/src/cancelkeydlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/cancelkeydlg.h b/cndrvcups-capt-2.71/statusui/src/cancelkeydlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/cassetteset2dlg.c b/cndrvcups-capt-2.71/statusui/src/cassetteset2dlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/cassetteset2dlg.h b/cndrvcups-capt-2.71/statusui/src/cassetteset2dlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/ccinfodlg.c b/cndrvcups-capt-2.71/statusui/src/ccinfodlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/ccinfodlg.h b/cndrvcups-capt-2.71/statusui/src/ccinfodlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/cleaningdlg.c b/cndrvcups-capt-2.71/statusui/src/cleaningdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/cleaningdlg.h b/cndrvcups-capt-2.71/statusui/src/cleaningdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/data_process.c b/cndrvcups-capt-2.71/statusui/src/data_process.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/data_process.h b/cndrvcups-capt-2.71/statusui/src/data_process.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/devdlg.c b/cndrvcups-capt-2.71/statusui/src/devdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/devdlg.h b/cndrvcups-capt-2.71/statusui/src/devdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/dialog.c b/cndrvcups-capt-2.71/statusui/src/dialog.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/dialog.h b/cndrvcups-capt-2.71/statusui/src/dialog.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/interface.c b/cndrvcups-capt-2.71/statusui/src/interface.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/interface.h b/cndrvcups-capt-2.71/statusui/src/interface.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/main.c b/cndrvcups-capt-2.71/statusui/src/main.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/msgdlg.c b/cndrvcups-capt-2.71/statusui/src/msgdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/msgdlg.h b/cndrvcups-capt-2.71/statusui/src/msgdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/multitraydlg.c b/cndrvcups-capt-2.71/statusui/src/multitraydlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/multitraydlg.h b/cndrvcups-capt-2.71/statusui/src/multitraydlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/networksdlg.c b/cndrvcups-capt-2.71/statusui/src/networksdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/networksdlg.h b/cndrvcups-capt-2.71/statusui/src/networksdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/ppapdata.c b/cndrvcups-capt-2.71/statusui/src/ppapdata.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/ppapdata.h b/cndrvcups-capt-2.71/statusui/src/ppapdata.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/ppapdlg.c b/cndrvcups-capt-2.71/statusui/src/ppapdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/ppapdlg.h b/cndrvcups-capt-2.71/statusui/src/ppapdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/ppavhdlg.c b/cndrvcups-capt-2.71/statusui/src/ppavhdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/ppavhdlg.h b/cndrvcups-capt-2.71/statusui/src/ppavhdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/regipaperdlg.c b/cndrvcups-capt-2.71/statusui/src/regipaperdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/regipaperdlg.h b/cndrvcups-capt-2.71/statusui/src/regipaperdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/resetunitdlg.c b/cndrvcups-capt-2.71/statusui/src/resetunitdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/resetunitdlg.h b/cndrvcups-capt-2.71/statusui/src/resetunitdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/sleepsdlg.c b/cndrvcups-capt-2.71/statusui/src/sleepsdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/sleepsdlg.h b/cndrvcups-capt-2.71/statusui/src/sleepsdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/startupsettingsdlg.c b/cndrvcups-capt-2.71/statusui/src/startupsettingsdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/startupsettingsdlg.h b/cndrvcups-capt-2.71/statusui/src/startupsettingsdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/support.c b/cndrvcups-capt-2.71/statusui/src/support.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/support.h b/cndrvcups-capt-2.71/statusui/src/support.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/tonerreplacementdlg.c b/cndrvcups-capt-2.71/statusui/src/tonerreplacementdlg.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/tonerreplacementdlg.h b/cndrvcups-capt-2.71/statusui/src/tonerreplacementdlg.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/uimain.c b/cndrvcups-capt-2.71/statusui/src/uimain.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/uimain.h b/cndrvcups-capt-2.71/statusui/src/uimain.h
+diff --git a/cndrvcups-capt-2.71/statusui/src/widgets.c b/cndrvcups-capt-2.71/statusui/src/widgets.c
+diff --git a/cndrvcups-capt-2.71/statusui/src/widgets.h b/cndrvcups-capt-2.71/statusui/src/widgets.h
+diff --git a/cndrvcups-common-3.21/LICENSE-DE.txt b/cndrvcups-common-3.21/LICENSE-DE.txt
+diff --git a/cndrvcups-common-3.21/LICENSE-EN.txt b/cndrvcups-common-3.21/LICENSE-EN.txt
+diff --git a/cndrvcups-common-3.21/LICENSE-ES.txt b/cndrvcups-common-3.21/LICENSE-ES.txt
+diff --git a/cndrvcups-common-3.21/LICENSE-FR.txt b/cndrvcups-common-3.21/LICENSE-FR.txt
+diff --git a/cndrvcups-common-3.21/LICENSE-IT.txt b/cndrvcups-common-3.21/LICENSE-IT.txt
+diff --git a/cndrvcups-common-3.21/LICENSE-JP.txt b/cndrvcups-common-3.21/LICENSE-JP.txt
+diff --git a/cndrvcups-common-3.21/Makefile b/cndrvcups-common-3.21/Makefile
+diff --git a/cndrvcups-common-3.21/README b/cndrvcups-common-3.21/README
+diff --git a/cndrvcups-common-3.21/backend/AUTHORS b/cndrvcups-common-3.21/backend/AUTHORS
+diff --git a/cndrvcups-common-3.21/backend/ChangeLog b/cndrvcups-common-3.21/backend/ChangeLog
+diff --git a/cndrvcups-common-3.21/backend/LICENSE.canon.txt b/cndrvcups-common-3.21/backend/LICENSE.canon.txt
+diff --git a/cndrvcups-common-3.21/backend/LICENSE.txt b/cndrvcups-common-3.21/backend/LICENSE.txt
+diff --git a/cndrvcups-common-3.21/backend/Makefile.am b/cndrvcups-common-3.21/backend/Makefile.am
+diff --git a/cndrvcups-common-3.21/backend/Makefile.in b/cndrvcups-common-3.21/backend/Makefile.in
+diff --git a/cndrvcups-common-3.21/backend/NEWS b/cndrvcups-common-3.21/backend/NEWS
+diff --git a/cndrvcups-common-3.21/backend/README b/cndrvcups-common-3.21/backend/README
+diff --git a/cndrvcups-common-3.21/backend/acconfig.h b/cndrvcups-common-3.21/backend/acconfig.h
+diff --git a/cndrvcups-common-3.21/backend/autogen.sh b/cndrvcups-common-3.21/backend/autogen.sh
+diff --git a/cndrvcups-common-3.21/backend/cnusb.c b/cndrvcups-common-3.21/backend/cnusb.c
+diff --git a/cndrvcups-common-3.21/backend/config.h b/cndrvcups-common-3.21/backend/config.h
+diff --git a/cndrvcups-common-3.21/backend/config.h.in b/cndrvcups-common-3.21/backend/config.h.in
+diff --git a/cndrvcups-common-3.21/backend/configure b/cndrvcups-common-3.21/backend/configure
+diff --git a/cndrvcups-common-3.21/backend/configure.in b/cndrvcups-common-3.21/backend/configure.in
+diff --git a/cndrvcups-common-3.21/buftool/AUTHORS b/cndrvcups-common-3.21/buftool/AUTHORS
+diff --git a/cndrvcups-common-3.21/buftool/ChangeLog b/cndrvcups-common-3.21/buftool/ChangeLog
+diff --git a/cndrvcups-common-3.21/buftool/LICENSE.txt b/cndrvcups-common-3.21/buftool/LICENSE.txt
+diff --git a/cndrvcups-common-3.21/buftool/Makefile.am b/cndrvcups-common-3.21/buftool/Makefile.am
+diff --git a/cndrvcups-common-3.21/buftool/NEWS b/cndrvcups-common-3.21/buftool/NEWS
+diff --git a/cndrvcups-common-3.21/buftool/README b/cndrvcups-common-3.21/buftool/README
+diff --git a/cndrvcups-common-3.21/buftool/acconfig.h b/cndrvcups-common-3.21/buftool/acconfig.h
+diff --git a/cndrvcups-common-3.21/buftool/autogen.sh b/cndrvcups-common-3.21/buftool/autogen.sh
+diff --git a/cndrvcups-common-3.21/buftool/buflist.c b/cndrvcups-common-3.21/buftool/buflist.c
+diff --git a/cndrvcups-common-3.21/buftool/buflist.h b/cndrvcups-common-3.21/buftool/buflist.h
+diff --git a/cndrvcups-common-3.21/buftool/buftool.c b/cndrvcups-common-3.21/buftool/buftool.c
+diff --git a/cndrvcups-common-3.21/buftool/buftool.h b/cndrvcups-common-3.21/buftool/buftool.h
+diff --git a/cndrvcups-common-3.21/buftool/configure.in b/cndrvcups-common-3.21/buftool/configure.in
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/AUTHORS b/cndrvcups-common-3.21/c3plmod_ipc/AUTHORS
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ChangeLog b/cndrvcups-common-3.21/c3plmod_ipc/ChangeLog
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/LICENSE.txt b/cndrvcups-common-3.21/c3plmod_ipc/LICENSE.txt
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/Makefile b/cndrvcups-common-3.21/c3plmod_ipc/Makefile
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/NEWS b/cndrvcups-common-3.21/c3plmod_ipc/NEWS
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/README b/cndrvcups-common-3.21/c3plmod_ipc/README
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp.h b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp.h
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_02.h b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_02.h
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_common.h b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_common.h
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_driver.h b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_driver.h
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client.c b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client.c
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client.h b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client.h
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client_02.c b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client_02.c
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client_02.h b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_client_02.h
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_core.c b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_core.c
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_core.h b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_core.h
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_reqno.h b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_reqno.h
+diff --git a/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_reqno_02.h b/cndrvcups-common-3.21/c3plmod_ipc/ipclib/opvp_rpc_reqno_02.h
+diff --git a/cndrvcups-common-3.21/cndrvcups-common.spec b/cndrvcups-common-3.21/cndrvcups-common.spec
+diff --git a/cndrvcups-common-3.21/cngplp/AUTHORS b/cndrvcups-common-3.21/cngplp/AUTHORS
+diff --git a/cndrvcups-common-3.21/cngplp/COPYING b/cndrvcups-common-3.21/cngplp/COPYING
+diff --git a/cndrvcups-common-3.21/cngplp/ChangeLog b/cndrvcups-common-3.21/cngplp/ChangeLog
+diff --git a/cndrvcups-common-3.21/cngplp/INSTALL b/cndrvcups-common-3.21/cngplp/INSTALL
+diff --git a/cndrvcups-common-3.21/cngplp/LICENSE.canon.txt b/cndrvcups-common-3.21/cngplp/LICENSE.canon.txt
+diff --git a/cndrvcups-common-3.21/cngplp/Makefile.am b/cndrvcups-common-3.21/cngplp/Makefile.am
+diff --git a/cndrvcups-common-3.21/cngplp/NEWS b/cndrvcups-common-3.21/cngplp/NEWS
+diff --git a/cndrvcups-common-3.21/cngplp/README b/cndrvcups-common-3.21/cngplp/README
+diff --git a/cndrvcups-common-3.21/cngplp/autogen-old.sh b/cndrvcups-common-3.21/cngplp/autogen-old.sh
+diff --git a/cndrvcups-common-3.21/cngplp/autogen.sh b/cndrvcups-common-3.21/cngplp/autogen.sh
+diff --git a/cndrvcups-common-3.21/cngplp/cnjatool/Makefile.am b/cndrvcups-common-3.21/cngplp/cnjatool/Makefile.am
+diff --git a/cndrvcups-common-3.21/cngplp/cnjatool/main.c b/cndrvcups-common-3.21/cngplp/cnjatool/main.c
+diff --git a/cndrvcups-common-3.21/cngplp/config.h.in b/cndrvcups-common-3.21/cngplp/config.h.in
+diff --git a/cndrvcups-common-3.21/cngplp/configure.in b/cndrvcups-common-3.21/cngplp/configure.in
+diff --git a/cndrvcups-common-3.21/cngplp/configures/configure.in.new b/cndrvcups-common-3.21/cngplp/configures/configure.in.new
+diff --git a/cndrvcups-common-3.21/cngplp/configures/configure.in.old b/cndrvcups-common-3.21/cngplp/configures/configure.in.old
+diff --git a/cndrvcups-common-3.21/cngplp/gladestr.h b/cndrvcups-common-3.21/cngplp/gladestr.h
+diff --git a/cndrvcups-common-3.21/cngplp/keytext.pl b/cndrvcups-common-3.21/cngplp/keytext.pl
+diff --git a/cndrvcups-common-3.21/cngplp/keytext.sh b/cndrvcups-common-3.21/cngplp/keytext.sh
+diff --git a/cndrvcups-common-3.21/cngplp/ltmain.sh b/cndrvcups-common-3.21/cngplp/ltmain.sh
+diff --git a/cndrvcups-common-3.21/cngplp/po/ChangeLog b/cndrvcups-common-3.21/cngplp/po/ChangeLog
+diff --git a/cndrvcups-common-3.21/cngplp/po/Makevars b/cndrvcups-common-3.21/cngplp/po/Makevars
+diff --git a/cndrvcups-common-3.21/cngplp/po/POTFILES b/cndrvcups-common-3.21/cngplp/po/POTFILES
+diff --git a/cndrvcups-common-3.21/cngplp/po/POTFILES.in b/cndrvcups-common-3.21/cngplp/po/POTFILES.in
+diff --git a/cndrvcups-common-3.21/cngplp/po/de.po b/cndrvcups-common-3.21/cngplp/po/de.po
+diff --git a/cndrvcups-common-3.21/cngplp/po/es.po b/cndrvcups-common-3.21/cngplp/po/es.po
+diff --git a/cndrvcups-common-3.21/cngplp/po/fr.po b/cndrvcups-common-3.21/cngplp/po/fr.po
+diff --git a/cndrvcups-common-3.21/cngplp/po/it.po b/cndrvcups-common-3.21/cngplp/po/it.po
+diff --git a/cndrvcups-common-3.21/cngplp/po/ja.po b/cndrvcups-common-3.21/cngplp/po/ja.po
+diff --git a/cndrvcups-common-3.21/cngplp/src/Makefile.am b/cndrvcups-common-3.21/cngplp/src/Makefile.am
+diff --git a/cndrvcups-common-3.21/cngplp/src/cngplp.glade b/cndrvcups-common-3.21/cngplp/src/cngplp.glade
+diff --git a/cndrvcups-common-3.21/cngplp/src/config.h b/cndrvcups-common-3.21/cngplp/src/config.h
+diff --git a/cndrvcups-common-3.21/cngplp/src/load.c b/cndrvcups-common-3.21/cngplp/src/load.c
+diff --git a/cndrvcups-common-3.21/cngplp/src/load.h b/cndrvcups-common-3.21/cngplp/src/load.h
+diff --git a/cndrvcups-common-3.21/cngplp/src/main.c b/cndrvcups-common-3.21/cngplp/src/main.c
+diff --git a/cndrvcups-common-3.21/cngplp/src/mainwnd.c b/cndrvcups-common-3.21/cngplp/src/mainwnd.c
+diff --git a/cndrvcups-common-3.21/cngplp/src/mainwnd.h b/cndrvcups-common-3.21/cngplp/src/mainwnd.h
+diff --git a/cndrvcups-common-3.21/cngplp/src/printerinfo.c b/cndrvcups-common-3.21/cngplp/src/printerinfo.c
+diff --git a/cndrvcups-common-3.21/cngplp/src/printerinfo.h b/cndrvcups-common-3.21/cngplp/src/printerinfo.h
+diff --git a/cndrvcups-common-3.21/data/CANSRGBA.ICC b/cndrvcups-common-3.21/data/CANSRGBA.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC610A.ICC b/cndrvcups-common-3.21/data/CNC610A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC610B.ICC b/cndrvcups-common-3.21/data/CNC610B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC710A.ICC b/cndrvcups-common-3.21/data/CNC710A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC710B.ICC b/cndrvcups-common-3.21/data/CNC710B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC711A.ICC b/cndrvcups-common-3.21/data/CNC711A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC711B.ICC b/cndrvcups-common-3.21/data/CNC711B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC810A.ICC b/cndrvcups-common-3.21/data/CNC810A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC810B.ICC b/cndrvcups-common-3.21/data/CNC810B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC910A.ICC b/cndrvcups-common-3.21/data/CNC910A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNC910B.ICC b/cndrvcups-common-3.21/data/CNC910B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCA10A.ICC b/cndrvcups-common-3.21/data/CNCA10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCA10B.ICC b/cndrvcups-common-3.21/data/CNCA10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCB10A.ICC b/cndrvcups-common-3.21/data/CNCB10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCB10B.ICC b/cndrvcups-common-3.21/data/CNCB10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCC10A.ICC b/cndrvcups-common-3.21/data/CNCC10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCC10B.ICC b/cndrvcups-common-3.21/data/CNCC10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCD11A.ICC b/cndrvcups-common-3.21/data/CNCD11A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCD11B.ICC b/cndrvcups-common-3.21/data/CNCD11B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCE10A.ICC b/cndrvcups-common-3.21/data/CNCE10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCE10B.ICC b/cndrvcups-common-3.21/data/CNCE10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCF10A.ICC b/cndrvcups-common-3.21/data/CNCF10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCF10B.ICC b/cndrvcups-common-3.21/data/CNCF10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCG10A.ICC b/cndrvcups-common-3.21/data/CNCG10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCG10B.ICC b/cndrvcups-common-3.21/data/CNCG10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCH10A.ICC b/cndrvcups-common-3.21/data/CNCH10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCH10B.ICC b/cndrvcups-common-3.21/data/CNCH10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCI10A.ICC b/cndrvcups-common-3.21/data/CNCI10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCI11B.ICC b/cndrvcups-common-3.21/data/CNCI11B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCJ10A.ICC b/cndrvcups-common-3.21/data/CNCJ10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNCJ10B.ICC b/cndrvcups-common-3.21/data/CNCJ10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL610A.ICC b/cndrvcups-common-3.21/data/CNL610A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL610B.ICC b/cndrvcups-common-3.21/data/CNL610B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL611A.ICC b/cndrvcups-common-3.21/data/CNL611A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL611B.ICC b/cndrvcups-common-3.21/data/CNL611B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL760A.ICC b/cndrvcups-common-3.21/data/CNL760A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL760B.ICC b/cndrvcups-common-3.21/data/CNL760B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL810A.ICC b/cndrvcups-common-3.21/data/CNL810A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL810B.ICC b/cndrvcups-common-3.21/data/CNL810B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL820A.ICC b/cndrvcups-common-3.21/data/CNL820A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL820B.ICC b/cndrvcups-common-3.21/data/CNL820B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL821A.ICC b/cndrvcups-common-3.21/data/CNL821A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL821B.ICC b/cndrvcups-common-3.21/data/CNL821B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL960A.ICC b/cndrvcups-common-3.21/data/CNL960A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL960B.ICC b/cndrvcups-common-3.21/data/CNL960B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL980A.ICC b/cndrvcups-common-3.21/data/CNL980A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNL980B.ICC b/cndrvcups-common-3.21/data/CNL980B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLA60A.ICC b/cndrvcups-common-3.21/data/CNLA60A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLA60B.ICC b/cndrvcups-common-3.21/data/CNLA60B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLA80A.ICC b/cndrvcups-common-3.21/data/CNLA80A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLA80B.ICC b/cndrvcups-common-3.21/data/CNLA80B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLB10A.ICC b/cndrvcups-common-3.21/data/CNLB10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLB10B.ICC b/cndrvcups-common-3.21/data/CNLB10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLC10A.ICC b/cndrvcups-common-3.21/data/CNLC10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLC10B.ICC b/cndrvcups-common-3.21/data/CNLC10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLD10A.ICC b/cndrvcups-common-3.21/data/CNLD10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLD10B.ICC b/cndrvcups-common-3.21/data/CNLD10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLD80A.ICC b/cndrvcups-common-3.21/data/CNLD80A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLD80B.ICC b/cndrvcups-common-3.21/data/CNLD80B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLE60A.ICC b/cndrvcups-common-3.21/data/CNLE60A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLE60B.ICC b/cndrvcups-common-3.21/data/CNLE60B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLF10A.ICC b/cndrvcups-common-3.21/data/CNLF10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLF10B.ICC b/cndrvcups-common-3.21/data/CNLF10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLG10A.ICC b/cndrvcups-common-3.21/data/CNLG10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLG10B.ICC b/cndrvcups-common-3.21/data/CNLG10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLH60A.ICC b/cndrvcups-common-3.21/data/CNLH60A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLH60B.ICC b/cndrvcups-common-3.21/data/CNLH60B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLH80A.ICC b/cndrvcups-common-3.21/data/CNLH80A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLH80B.ICC b/cndrvcups-common-3.21/data/CNLH80B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLI10A.ICC b/cndrvcups-common-3.21/data/CNLI10A.ICC
+diff --git a/cndrvcups-common-3.21/data/CNLI10B.ICC b/cndrvcups-common-3.21/data/CNLI10B.ICC
+diff --git a/cndrvcups-common-3.21/data/CNZ005.ICC b/cndrvcups-common-3.21/data/CNZ005.ICC
+diff --git a/cndrvcups-common-3.21/data/CNZ006.ICC b/cndrvcups-common-3.21/data/CNZ006.ICC
+diff --git a/cndrvcups-common-3.21/data/CNZ007.ICC b/cndrvcups-common-3.21/data/CNZ007.ICC
+diff --git a/cndrvcups-common-3.21/data/CNZ008.ICC b/cndrvcups-common-3.21/data/CNZ008.ICC
+diff --git a/cndrvcups-common-3.21/data/CNZ055.ICC b/cndrvcups-common-3.21/data/CNZ055.ICC
+diff --git a/cndrvcups-common-3.21/debian/changelog b/cndrvcups-common-3.21/debian/changelog
+diff --git a/cndrvcups-common-3.21/debian/compat b/cndrvcups-common-3.21/debian/compat
+diff --git a/cndrvcups-common-3.21/debian/control b/cndrvcups-common-3.21/debian/control
+diff --git a/cndrvcups-common-3.21/debian/copyright b/cndrvcups-common-3.21/debian/copyright
+diff --git a/cndrvcups-common-3.21/debian/docs b/cndrvcups-common-3.21/debian/docs
+diff --git a/cndrvcups-common-3.21/debian/postinst b/cndrvcups-common-3.21/debian/postinst
+diff --git a/cndrvcups-common-3.21/debian/postrm b/cndrvcups-common-3.21/debian/postrm
+diff --git a/cndrvcups-common-3.21/debian/preinst b/cndrvcups-common-3.21/debian/preinst
+diff --git a/cndrvcups-common-3.21/debian/rules b/cndrvcups-common-3.21/debian/rules
+diff --git a/cndrvcups-common-3.21/libs/c3pldrv b/cndrvcups-common-3.21/libs/c3pldrv
+diff --git a/cndrvcups-common-3.21/libs/libColorGear.so.0.0.0 b/cndrvcups-common-3.21/libs/libColorGear.so.0.0.0
+diff --git a/cndrvcups-common-3.21/libs/libColorGearC.so.0.0.0 b/cndrvcups-common-3.21/libs/libColorGearC.so.0.0.0
+diff --git a/cndrvcups-common-3.21/libs/libc3pl.so b/cndrvcups-common-3.21/libs/libc3pl.so
+diff --git a/cndrvcups-common-3.21/libs/libc3pl.so.0 b/cndrvcups-common-3.21/libs/libc3pl.so.0
+diff --git a/cndrvcups-common-3.21/libs/libc3pl.so.0.0.1 b/cndrvcups-common-3.21/libs/libc3pl.so.0.0.1
+diff --git a/cndrvcups-common-3.21/libs/libcaepcm.so b/cndrvcups-common-3.21/libs/libcaepcm.so
+diff --git a/cndrvcups-common-3.21/libs/libcaepcm.so.1 b/cndrvcups-common-3.21/libs/libcaepcm.so.1
+diff --git a/cndrvcups-common-3.21/libs/libcaepcm.so.1.0 b/cndrvcups-common-3.21/libs/libcaepcm.so.1.0
+diff --git a/cndrvcups-common-3.21/libs/libcaiousb.so b/cndrvcups-common-3.21/libs/libcaiousb.so
+diff --git a/cndrvcups-common-3.21/libs/libcaiousb.so.1 b/cndrvcups-common-3.21/libs/libcaiousb.so.1
+diff --git a/cndrvcups-common-3.21/libs/libcaiousb.so.1.0.0 b/cndrvcups-common-3.21/libs/libcaiousb.so.1.0.0
+diff --git a/cndrvcups-common-3.21/libs/libcaiowrap.so b/cndrvcups-common-3.21/libs/libcaiowrap.so
+diff --git a/cndrvcups-common-3.21/libs/libcaiowrap.so.1 b/cndrvcups-common-3.21/libs/libcaiowrap.so.1
+diff --git a/cndrvcups-common-3.21/libs/libcaiowrap.so.1.0.0 b/cndrvcups-common-3.21/libs/libcaiowrap.so.1.0.0
+diff --git a/cndrvcups-common-3.21/libs/libcanon_slim.so.1.0.0 b/cndrvcups-common-3.21/libs/libcanon_slim.so.1.0.0
+diff --git a/common.nix b/common.nix
+diff --git a/default.nix b/default.nix
+diff --git a/doc.nix b/doc.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/1b7b489638d744f6dbde189e9296aeaeb6005891.patch
