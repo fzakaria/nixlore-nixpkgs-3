@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "cdyson37" <cdyson37@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unzip: CVE-2019-13232
-Date: Fri, 19 Jul 2019 14:01:30 +0000
-Message-ID: <64909.c513239858@nixpkgs.nixlore.dev>
-In-Reply-To: <64909@nixpkgs.nixlore.dev>
-References: <64909@nixpkgs.nixlore.dev>
+Subject: Re: stdenv cannot be built with keepDebugInfo
+Date: Fri, 19 Jul 2019 14:34:22 +0000
+Message-ID: <64980.c513252980@nixpkgs.nixlore.dev>
+In-Reply-To: <64980@nixpkgs.nixlore.dev>
+References: <64980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64909#issuecomment-513239858
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64980#issuecomment-513252980
+X-GitHub-Login: cdyson37
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filled an issue with upstream https://github.com/jgm/zip-archive/issues/57
+Thanks for the info! Looks like globally enabling debug symbols (or separate debug info) is harder than I thought. It would be great if there was at least the option to always have debug symbols. I hope something like your `try_debug` branch gets merged.
