@@ -1,27 +1,19 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Add/Update python packages
-Date: Fri, 19 Jul 2019 06:59:27 +0000
-Message-ID: <64962.rc305224029@nixpkgs.nixlore.dev>
-In-Reply-To: <64962.patch.f6c3edf7a09f@nixpkgs.nixlore.dev>
-References: <64962@nixpkgs.nixlore.dev> <64962.patch.f6c3edf7a09f@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2019 07:00:05 +0000
+Message-ID: <64962.rc305224209@nixpkgs.nixlore.dev>
+In-Reply-To: <64962.r264041589@nixpkgs.nixlore.dev>
+References: <64962@nixpkgs.nixlore.dev> <64962.r264041589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64962#discussion_r305224029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64962#discussion_r305224209
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/h3/default.nix b/pkgs/development/python-modules/h3/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  ];
-> +
-> +  preBuild = ''
-> +    substituteInPlace h3/h3.py \
-> +      --subst-var-by libh3_path ${libh3_path}
-> +  '';
-> +
-> +  doCheck = false;
+> diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib
 
-why?
+package already exists!
