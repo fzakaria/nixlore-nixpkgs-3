@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "elasticdog" <elasticdog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtbase: Fix paths returned by qmake -query
-Date: Mon, 15 Jul 2019 13:48:24 +0000
-Message-ID: <57097.merged.1563198504@nixpkgs.nixlore.dev>
-In-Reply-To: <57097@nixpkgs.nixlore.dev>
-References: <57097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-raze: init at 0.2.8
+Date: Fri, 19 Jul 2019 22:36:42 +0000
+Message-ID: <57437.c513401029@nixpkgs.nixlore.dev>
+In-Reply-To: <57437@nixpkgs.nixlore.dev>
+References: <57437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57097
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57437#issuecomment-513401029
+X-GitHub-Login: elasticdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e92a2f2fc2b5ca13c6223c08ac8e1fd5a7bd66dc.
+Since the time when I originally opened the PR, upstream has started doing legit releases, so I've rebased to fix the merge conflict, updated to the official versioning scheme, and force pushed. Not sure if I have the ability to trigger this, but...
+
+@GrahamcOfBorg build cargo-raze
