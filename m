@@ -1,92 +1,120 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] sourcehut: paste
-Date: Fri, 19 Jul 2019 22:17:23 +0000
-Message-ID: <65109.patch.262b8d097c6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] sourcehut: somewhat tested hg
+Date: Fri, 19 Jul 2019 22:17:24 +0000
+Message-ID: <65109.patch.6c61706e2de1@nixpkgs.nixlore.dev>
 In-Reply-To: <65109@nixpkgs.nixlore.dev>
 References: <65109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109/commits/262b8d097c6fa96a9cc0fdd6f6fded02b99febf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109/commits/6c61706e2de11d53c52d3504dd74ab0ba954c8fe
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Basically a port from git
+
+TESTED
+Creating a repo through the web interface
+Cloning through https `hg clone --insecure`
 ---
  .../services/misc/sourcehut/default.nix       |   1 +
- .../modules/services/misc/sourcehut/paste.nix | 119 ++++++++++++++++++
- 2 files changed, 120 insertions(+)
- create mode 100644 nixos/modules/services/misc/sourcehut/paste.nix
+ nixos/modules/services/misc/sourcehut/hg.nix  | 160 ++++++++++++++++++
+ 2 files changed, 161 insertions(+)
+ create mode 100644 nixos/modules/services/misc/sourcehut/hg.nix
 
 diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index 4831219a3885..d13f752d7056 100644
+index d13f752d7056..ed4a2ee173aa 100644
 --- a/nixos/modules/services/misc/sourcehut/default.nix
 +++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -18,6 +18,7 @@ in {
+@@ -17,6 +17,7 @@ in {
+   imports =
      [
        ./git.nix
++      ./hg.nix
        ./meta.nix
-+      ./paste.nix
+       ./paste.nix
      ];
- 
-   options.services.sourcehut = {
-diff --git a/nixos/modules/services/misc/sourcehut/paste.nix b/nixos/modules/services/misc/sourcehut/paste.nix
+diff --git a/nixos/modules/services/misc/sourcehut/hg.nix b/nixos/modules/services/misc/sourcehut/hg.nix
 new file mode 100644
-index 000000000000..2270d9619e4d
+index 000000000000..6a1d1d686012
 --- /dev/null
-+++ b/nixos/modules/services/misc/sourcehut/paste.nix
-@@ -0,0 +1,119 @@
++++ b/nixos/modules/services/misc/sourcehut/hg.nix
+@@ -0,0 +1,160 @@
 +{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
 +  cfg = config.services.sourcehut;
-+  cfgIni = cfg.settings;
-+  scfg = cfg.paste;
-+  iniKey = "paste.sr.ht";
++  scfg = cfg.hg;
++  iniKey = "hg.sr.ht";
 +
-+  drv = pkgs.sourcehut.pastesrht;
++  rcfg = config.services.redis;
++  drv = pkgs.sourcehut.hgsrht;
 +in {
-+  options.services.sourcehut.paste = {
++  options.services.sourcehut.hg = {
 +    user = mkOption {
 +      type = types.str;
-+      default = "pastesrht";
++      internal = true;
++      readOnly = true;
++      default = "hg";
 +      description = ''
-+        User for paste.sr.ht.
++        User for hg.sr.ht.
 +      '';
 +    };
 +
 +    port = mkOption {
 +      type = types.int;
-+      default = 5011;
++      default = 5010;
 +      description = ''
 +      '';
 +    };
 +
 +    database = mkOption {
 +      type = types.str;
-+      default = "paste.sr.ht";
++      default = "hg.sr.ht";
 +      description = ''
-+        PostgreSQL database name for paste.sr.ht.
++        PostgreSQL database name for hg.sr.ht.
 +      '';
 +    };
 +
 +    statePath = mkOption {
 +      type = types.path;
-+      default = "${cfg.statePath}/pastesrht";
++      default = "${cfg.statePath}/hgsrht";
 +      description = ''
-+        State path for pastesrht.sr.ht.
++        State path for hg.sr.ht.
++      '';
++    };
++
++    cloneBundles = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        generate clonebundles (which require more disk space but dramatically speed up cloning large repositories)
 +      '';
 +    };
 +  };
 +
-+  config = with scfg; lib.mkIf (cfg.enable && elem "paste" cfg.services) {
++  config = with scfg; lib.mkIf (cfg.enable && elem "hg" cfg.services) {
++    # In case it ever comes into being
++    environment.etc."ssh/hgsrht-dispatch" = {
++      mode = "0755";
++      text = ''
++        #! ${pkgs.stdenv.shell}
++        ${cfg.python}/bin/gitsrht-dispatch $@
++      '';
++    };
++
++    environment.systemPackages = [ pkgs.mercurial ];
++
 +    users = {
 +      users = [
 +        { name = user;
 +          group = user;
-+          description = "paste.sr.ht user"; }
++          # Assuming hg.sr.ht needs this too
++          shell = "${pkgs.bash}/bin/bash";
++          description = "hg.sr.ht user"; }
 +      ];
 +
 +      groups = [
@@ -94,64 +122,82 @@ index 000000000000..2270d9619e4d
 +      ];
 +    };
 +
-+    services.postgresql = {
-+      authentication = ''
-+        local ${database} ${user} trust
++    services = {
++      cron.systemCronJobs = [ "*/20 * * * * ${cfg.python}/bin/hgsrht-periodic" ]
++        ++ optional cloneBundles "0 * * * * ${cfg.python}/bin/hgsrht-clonebundles";
++
++      openssh.extraConfig = ''
++        AuthorizedKeysCommand /etc/ssh/hgsrht-dispatch "%u" "%h" "%t" "%k"
++        AuthorizedKeysCommandUser root
++        PermitUserEnvironment SRHT_*
 +      '';
-+      ensureDatabases = [ database ];
-+      ensureUsers = [
-+        { name = user;
-+          ensurePermissions = { "DATABASE \"${database}\"" = "ALL PRIVILEGES"; }; }
-+      ];
++
++      postgresql = {
++        authentication = ''
++          local ${database} ${user} trust
++        '';
++        ensureDatabases = [ database ];
++        ensureUsers = [
++          { name = user;
++            ensurePermissions = { "DATABASE \"${database}\"" = "ALL PRIVILEGES"; }; }
++        ];
++      };
 +    };
 +
 +    systemd = {
 +      tmpfiles.rules = [
++        # /var/log is owned by root
++        "f /var/log/hg-srht-shell 0644 ${user} ${user} -"
++
 +        "d ${statePath} 0750 ${user} ${user} -"
++        "d ${cfg.settings."${iniKey}".repos} 2755 ${user} ${user} -"
 +      ];
 +
-+      services = {
-+        pastesrht = import ./service.nix { inherit config pkgs lib; } scfg drv iniKey {
-+          after = [ "postgresql.service" "network.target" ];
-+          requires = [ "postgresql.service" ];
-+          wantedBy = [ "multi-user.target" ];
++      services.hgsrht = import ./service.nix { inherit config pkgs lib; } scfg drv iniKey {
++        after = [ "redis.service" "postgresql.service" "network.target" ];
++        requires = [ "redis.service" "postgresql.service" ];
++        wantedBy = [ "multi-user.target" ];
 +
-+          description = "paste.sr.ht website service";
++        path = [ pkgs.mercurial ];
++        description = "hg.sr.ht website service";
 +
-+          serviceConfig.ExecStart = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
-+        };
-+
-+        pastesrht-webhooks = {
-+          after = [ "postgresql.service" "network.target" ];
-+          requires = [ "postgresql.service" ];
-+          wantedBy = [ "multi-user.target" ];
-+
-+          description = "paste.sr.ht webhooks service";
-+          serviceConfig = {
-+            Type = "simple";
-+            User = user;
-+            Restart = "always";
-+          };
-+
-+          serviceConfig.ExecStart = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
-+        };
++        serviceConfig.ExecStart = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
 +      };
 +    };
 +
 +    services.sourcehut.settings = {
-+      # URL paste.sr.ht is being served at (protocol://domain)
-+      "paste.sr.ht".origin = mkDefault "http://paste.sr.ht.local";
++      # URL hg.sr.ht is being served at (protocol://domain)
++      "hg.sr.ht".origin = mkDefault "http://hg.sr.ht.local";
 +      # Address and port to bind the debug server to
-+      "paste.sr.ht".debug-host = mkDefault "0.0.0.0";
-+      "paste.sr.ht".debug-port = mkDefault port;
++      "hg.sr.ht".debug-host = mkDefault "0.0.0.0";
++      "hg.sr.ht".debug-port = mkDefault port;
 +      # Configures the SQLAlchemy connection string for the database.
-+      "paste.sr.ht".connection-string = mkDefault "postgresql:///${database}?user=${user}&host=/var/run/postgresql";
-+      # Set to "yes" to automatically run migrations on package upgrade.
-+      "paste.sr.ht".migrate-on-upgrade = mkDefault "yes";
-+      # paste.sr.ht's OAuth client ID and secret for meta.sr.ht
++      "hg.sr.ht".connection-string = mkDefault "postgresql:///${database}?user=${user}&host=/var/run/postgresql";
++      # The redis connection used for the webhooks worker
++      "hg.sr.ht".webhooks = mkDefault "redis://${rcfg.bind}:${toString rcfg.port}/1";
++      # A post-update script which is installed in every mercurial repo.
++      "hg.sr.ht".changegroup-script = mkDefault "${cfg.python}/bin/hgsrht-hook-changegroup";
++      # hg.sr.ht's OAuth client ID and secret for meta.sr.ht
 +      # Register your client at meta.example.org/oauth
-+      "paste.sr.ht".oauth-client-id = mkDefault null;
-+      "paste.sr.ht".oauth-client-secret = mkDefault null;
++      "hg.sr.ht".oauth-client-id = mkDefault null;
++      "hg.sr.ht".oauth-client-secret = mkDefault null;
++      # Path to mercurial repositories on disk
++      "hg.sr.ht".repos = mkDefault "/var/lib/hg";
++      # Path to the srht mercurial extension
++      # (defaults to where the hgsrht code is)
++      # "hg.sr.ht".srhtext = mkDefault null;
++      # .hg/store size (in MB) past which the nightly job generates clone bundles.
++      # "hg.sr.ht".clone_bundle_threshold = mkDefault 50;
++      # Path to hg-ssh (if not in $PATH)
++      # "hg.sr.ht".hg_ssh = mkDefault /path/to/hg-ssh;
++
++      # The authorized keys hook uses this to dispatch to various handlers
++      # The format is a program to exec into as the key, and the user to match as the
++      # value. When someone tries to log in as this user, this program is executed
++      # and is expected to omit an AuthorizedKeys file.
++      #
++      # Uncomment the relevant lines to enable the various sr.ht dispatchers.
++      "hg.sr.ht::dispatch"."/run/current-system/sw/bin/hgsrht-keys" = mkDefault "${user}:${user}";
 +    };
 +  };
 +}
