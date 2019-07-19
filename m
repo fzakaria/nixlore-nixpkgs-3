@@ -1,36 +1,51 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] riot-web: 1.2.2 -> 1.3.0
-Date: Fri, 19 Jul 2019 20:16:58 +0000
-Message-ID: <65107.patch.e2c474875ef4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] riot-desktop: 1.2.2 -> 1.3.0
+Date: Fri, 19 Jul 2019 20:16:59 +0000
+Message-ID: <65107.patch.541f60d3272d@nixpkgs.nixlore.dev>
 In-Reply-To: <65107@nixpkgs.nixlore.dev>
 References: <65107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65107/commits/e2c474875ef4047f286f6f9194aaae1b8f2205e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65107/commits/541f60d3272d15b9ad7d5d28b1b20fe51e8e4ea0
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/riot/riot-desktop-package.json         | 2 +-
+ .../networking/instant-messengers/riot/riot-desktop.nix       | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-index 2d6c0df412a1..9a2e2df80f29 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
+index 7c348b88c8a0..edf10ed2cb42 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
+@@ -2,7 +2,7 @@
+   "name": "riot-web",
+   "productName": "Riot",
+   "main": "src/electron-main.js",
+-  "version": "1.2.2",
++  "version": "1.3.0",
+   "description": "A feature-rich client for Matrix.org",
+   "author": "New Vector Ltd.",
+   "dependencies": {
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
+index d6dcd0ee2ef8..fdb64fdacd3e 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
+@@ -7,12 +7,12 @@ with (import ./yarn2nix.nix { inherit pkgs; });
  
- stdenv.mkDerivation rec {
-   name= "riot-web-${version}";
+ let
+   executableName = "riot-desktop";
 -  version = "1.2.2";
 +  version = "1.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
--    sha256 = "19nb6gyjaijah068ika6hvk18hraivm71830i9cd4ssl6g5j4k8x";
-+    sha256 = "1rppxcc4m00bf73ghgli967wwrri2jdj865623pn8nk4kny4wxyq";
+   riot-web-src = fetchFromGitHub {
+     owner = "vector-im";
+     repo = "riot-web";
+     rev = "v${version}";
+-    sha256 = "0ak1icl3apqn1b210jqj9ysnn40808lzrdwibdmv47c30hhq10fb";
++    sha256 = "00142b0zcnwfdgvb84k2a0amyb67j3mm0d8p191aqk3bxv1xpxk1";
    };
  
-   installPhase = let
+ in mkYarnPackage rec {
