@@ -1,31 +1,44 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: allow sourceByRegex to be composed after cleanSourceWith
-Date: Fri, 19 Jul 2019 14:49:06 +0000
-Message-ID: <65083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: allow sourceByRegex to be composed after cleanSourceWith
+Date: Fri, 19 Jul 2019 14:49:07 +0000
+Message-ID: <65083.patch.58ea28eb2c11@nixpkgs.nixlore.dev>
+In-Reply-To: <65083@nixpkgs.nixlore.dev>
+References: <65083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65083/commits/58ea28eb2c11a419b3e895f16d045fbd8f05468c
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sourceByRegex src regexes` should include a source file if one of the regular expressions `regexes` matches the path of that file relative to `src`.
+`sourceByRegex src regexes` should include a source file if one of the
+regular expressions `regexes` matches the path of that file relative
+to `src`.
 
 However to compute this relative path `sourceByRegex` uses:
+
 ```
 relPath = lib.removePrefix (toString src + "/") (toString path);
 ```
-Note that `toString path` evaluates to an absolute file somewhere under `src` and not under `/nix/store`.
 
-The problem is that this doesn't work if `src` is a `cleanSourceWith` invocation as well because `toString src` will then evaluate to `src.outPath` which will evaluate to `builtins.filterSource ...` which evaluates to a path in `/nix/store` which is not a prefix of `path`.
+Note that `toString path` evaluates to an absolute file somewhere
+under `src` and not under `/nix/store`.
+
+The problem is that this doesn't work if `src` is a `cleanSourceWith`
+invocation as well because `toString src` will then evaluate to
+`src.outPath` which will evaluate to `builtins.filterSource ...` which
+evaluates to a path in `/nix/store` which is not a prefix of `path`.
 
 The solution is to replace `src` with `origSrc` where
+
 ```
 origSrc = if isFiltered then src.origSrc else src;
 isFiltered = src ? _isLibCleanSourceWith;
 ```
+
 Test this by executing the following from the nixpkgs repo:
+
 ```
 (cat << 'EOI'
 let
@@ -43,24 +56,34 @@ EOI
 ) > test-sourceByRegex.nix
 nix-build test-sourceByRegex.nix
 ```
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/sources.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65083
-base-commit: 663542ad0483131e8c36742283191a8f40a7363d
+diff --git a/lib/sources.nix b/lib/sources.nix
+index 0ffadea8f1bc..c4680087b245 100644
+--- a/lib/sources.nix
++++ b/lib/sources.nix
+@@ -53,12 +53,16 @@ rec {
+   # Filter sources by a list of regular expressions.
+   #
+   # E.g. `src = sourceByRegex ./my-subproject [".*\.py$" "^database.sql$"]`
+-  sourceByRegex = src: regexes: cleanSourceWith {
+-    filter = (path: type:
+-      let relPath = lib.removePrefix (toString src + "/") (toString path);
+-      in lib.any (re: builtins.match re relPath != null) regexes);
+-    inherit src;
+-  };
++  sourceByRegex = src: regexes:
++    let
++      isFiltered = src ? _isLibCleanSourceWith;
++      origSrc = if isFiltered then src.origSrc else src;
++    in lib.cleanSourceWith {
++      filter = (path: type:
++        let relPath = lib.removePrefix (toString origSrc + "/") (toString path);
++        in lib.any (re: builtins.match re relPath != null) regexes);
++      inherit src;
++    };
+ 
+   # Get all files ending with the specified suffices from the given
+   # directory or its descendants.  E.g. `sourceFilesBySuffices ./dir
