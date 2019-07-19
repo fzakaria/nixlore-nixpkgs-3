@@ -1,39 +1,31 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] gnome3.gnome-notes: 3.32.1 -> 3.32.2
-Date: Fri, 19 Jul 2019 23:04:39 +0000
-Message-ID: <65113.patch.ad79946f899a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] appstream-glib: set platforms to unix
+Date: Fri, 19 Jul 2019 23:04:40 +0000
+Message-ID: <65113.patch.3c9046f2eb3b@nixpkgs.nixlore.dev>
 In-Reply-To: <65113@nixpkgs.nixlore.dev>
 References: <65113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65113/commits/ad79946f899a468bb4f74775cc8dd5b89267a200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65113/commits/3c9046f2eb3b9b263a2a51cb864bd88eb6995b3f
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-notes/blob/BIJIBEN_3_32_2/NEWS
 ---
- pkgs/desktops/gnome-3/apps/gnome-notes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/appstream-glib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-index 3a28b8635a11..2941d629f8f7 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-@@ -5,13 +5,13 @@
- , gnome3, libxml2, gsettings-desktop-schemas }:
- 
- let
--  version = "3.32.1";
-+  version = "3.32.2";
- in stdenv.mkDerivation rec {
-   name = "gnome-notes-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/bijiben/${stdenv.lib.versions.majorMinor version}/bijiben-${version}.tar.xz";
--    sha256 = "02b7afg3ps0hxp5dkb4kv6315ydc2r6bxgk1kamwp581lc7ghd67";
-+    sha256 = "0chm2fks7cpx3mycxzddpj6v9by203c3m1y6zns5ra43bspwafy2";
+diff --git a/pkgs/development/libraries/appstream-glib/default.nix b/pkgs/development/libraries/appstream-glib/default.nix
+index 45ad58819c32..a21ffcdfcee0 100644
+--- a/pkgs/development/libraries/appstream-glib/default.nix
++++ b/pkgs/development/libraries/appstream-glib/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+     description = "Objects and helper methods to read and write AppStream metadata";
+     homepage = https://people.freedesktop.org/~hughsient/appstream-glib/;
+     license = licenses.lgpl2Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ lethalman matthewbauer ];
    };
- 
-   doCheck = true;
+ }
