@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] Remove maintainer with no commits: @tgharib
-Date: Fri, 19 Jul 2019 05:47:19 +0000
-Message-ID: <65054.patch.10fc81b99954@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] Remove maintainer with no commits: @xnaveira
+Date: Fri, 19 Jul 2019 05:47:20 +0000
+Message-ID: <65054.patch.d5dd759b287e@nixpkgs.nixlore.dev>
 In-Reply-To: <65054@nixpkgs.nixlore.dev>
 References: <65054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65054/commits/10fc81b99954539662fd4ccac0730619d287a08e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65054/commits/d5dd759b287ed65418b2b9d479c0a5ddd139a28f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
  1 file changed, 5 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 43d60de12e9c..91083987413d 100644
+index 91083987413d..73c9e1239bee 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -4974,11 +4974,6 @@
-     github = "Radvendii";
-     name = "Taeer Bar-Yam";
+@@ -5572,11 +5572,6 @@
+     github = "xeji";
+     name = "Uli Baum";
    };
--  taha = {
--    email = "xrcrod@gmail.com";
--    github = "tgharib";
--    name = "Taha Gharib";
+-  xnaveira = {
+-    email = "xnaveira@gmail.com";
+-    github = "xnaveira";
+-    name = "Xavier Naveira";
 -  };
-   tailhook = {
-     email = "paul@colomiets.name";
-     github = "tailhook";
+   xnwdd = {
+     email = "nwdd+nixos@no.team";
+     github = "xnwdd";
