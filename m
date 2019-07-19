@@ -1,17 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update issue templates
-Date: Fri, 19 Jul 2019 14:40:03 +0000
-Message-ID: <64983.c513255224@nixpkgs.nixlore.dev>
-In-Reply-To: <64983@nixpkgs.nixlore.dev>
-References: <64983@nixpkgs.nixlore.dev>
+Subject: Re: warning: unable to download: HTTP error 200 (curl error: Timeout was reached);
+Date: Fri, 19 Jul 2019 14:59:53 +0000
+Message-ID: <65015.c513262574@nixpkgs.nixlore.dev>
+In-Reply-To: <65015@nixpkgs.nixlore.dev>
+References: <65015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64983#issuecomment-513255224
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65015#issuecomment-513262574
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay this is ready for review.
-
-You can play with the new issue templates over here to see how it will look like: https://github.com/zimbatm/nixpkgs/issues/new/choose
+I have had this problem for quite a while too (France)
