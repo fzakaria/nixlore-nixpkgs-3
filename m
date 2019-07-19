@@ -1,22 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/httpd: module cleanup
-Date: Fri, 19 Jul 2019 19:27:19 +0000
-Message-ID: <64151.rc305494887@nixpkgs.nixlore.dev>
-In-Reply-To: <64151.patch.9b970d07f384@nixpkgs.nixlore.dev>
-References: <64151@nixpkgs.nixlore.dev> <64151.patch.9b970d07f384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: prevent impure use of system Python
+Date: Fri, 19 Jul 2019 21:16:13 +0000
+Message-ID: <64262.c513380764@nixpkgs.nixlore.dev>
+In-Reply-To: <64262@nixpkgs.nixlore.dev>
+References: <64262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64151#discussion_r305494887
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64262#issuecomment-513380764
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-> @@ -672,7 +671,7 @@ in
->  
->          wantedBy = [ "multi-user.target" ];
->          wants = [ "keys.target" ];
-> -        after = [ "network.target" "fs.target" "postgresql.service" "keys.target" ];
+FWIW, I’ve confirmed that the problem still occurs on an Ubuntu system with the latest master version of nixpkgs (663542ad0483131e8c36742283191a8f40a7363d), even if I build with sandboxing turned on.
 
-Let's put this into the change log and then merge.
+I’ve reverted the CMake changes that were in this PR. Is there anything else that needs to be done for this?
