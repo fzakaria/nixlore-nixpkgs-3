@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't install or build winetricks
-Date: Fri, 19 Jul 2019 20:44:39 +0000
-Message-ID: <65103.c513371574@nixpkgs.nixlore.dev>
-In-Reply-To: <65103@nixpkgs.nixlore.dev>
-References: <65103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 0.8.0 -> 0.9.0
+Date: Fri, 19 Jul 2019 20:48:24 +0000
+Message-ID: <65076.r264425249@nixpkgs.nixlore.dev>
+In-Reply-To: <65076@nixpkgs.nixlore.dev>
+References: <65076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65103#issuecomment-513371574
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65076#pullrequestreview-264425249
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #63829
+Approved.
+
+`nox-review` happy, binary works, non-nixos linux x86_64, macos 10.13
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
