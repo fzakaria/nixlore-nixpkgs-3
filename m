@@ -1,36 +1,19 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/release-notes: add note about nginx-exporter
-Date: Fri, 19 Jul 2019 15:53:53 +0000
-Message-ID: <65088.patch.294bed66dc43@nixpkgs.nixlore.dev>
-In-Reply-To: <65088@nixpkgs.nixlore.dev>
-References: <65088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slack: 3.4.2 -> 4.0.0
+Date: Fri, 19 Jul 2019 15:56:45 +0000
+Message-ID: <65084.c513282255@nixpkgs.nixlore.dev>
+In-Reply-To: <65084@nixpkgs.nixlore.dev>
+References: <65084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65088/commits/294bed66dc4329ab5e1b4fa6b7bf5e019e507dfa
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65084#issuecomment-513282255
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1909.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
+``slack-dark`` fails with:
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index c8739d046386..8cb8bba6263d 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -195,6 +195,13 @@
-      <xref linkend="opt-programs.zsh.loginShellInit" /> and <xref linkend="opt-programs.zsh.promptInit" /> may break if it relies on those options being set.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The <literal>prometheus-nginx-exporter</literal> package now uses the offical exporter provided by NGINX Inc.
-+      Its metrics are differently structured and are incompatible to the old ones. For information about the metrics,
-+      have a look at the <link xlink:href="https://github.com/nginxinc/nginx-prometheus-exporter">official repo</link>.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+```
+  /nix/store/z31z45vbgirlw8zkkwih3qcf5zwazaw1-stdenv-linux/setup: line 1308: /nix/store/kywhj59jhccivha8gpid98vqg53dpm9x-slack-4.0.0/lib/slack/resources/app.asar.unpacked/src/static/ssb-interop.js: No such file or directory
+```
