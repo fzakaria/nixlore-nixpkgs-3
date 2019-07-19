@@ -1,54 +1,31 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
-Date: Fri, 19 Jul 2019 01:28:54 +0000
-Message-ID: <65026.c513053919@nixpkgs.nixlore.dev>
-In-Reply-To: <65026@nixpkgs.nixlore.dev>
-References: <65026@nixpkgs.nixlore.dev>
+Subject: Re: environment.memoryAllocator no longer sets LD_PRELOAD. How can it now be disabled for specific commands?
+Date: Fri, 19 Jul 2019 01:39:08 +0000
+Message-ID: <65000.c513055909@nixpkgs.nixlore.dev>
+In-Reply-To: <65000@nixpkgs.nixlore.dev>
+References: <65000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#issuecomment-513053919
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65000#issuecomment-513055909
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-review pr 65026` [1](https://github.com/Mic92/nix-review)
+@joachifm:
 
-  35 package were build:
-- apache-airflow (python37Packages.apache-airflow)
-  - python27Packages.apache-airflow (python37Packages.apache-airflow)
-  - python27Packages.apispec (python37Packages.apache-airflow)
-  - python27Packages.croniter (python37Packages.apache-airflow)
-  - python27Packages.flask-admin (python37Packages.apache-airflow)
-  - python27Packages.flask-appbuilder (python37Packages.apache-airflow)
-  - python27Packages.flask-babelex (python37Packages.apache-airflow)
-  - python27Packages.flask-mongoengine (python37Packages.apache-airflow)
-  - python27Packages.flask-openid (python37Packages.apache-airflow)
-  - python27Packages.json-merge-patch (python37Packages.apache-airflow)
-  - python27Packages.marshmallow-enum (python37Packages.apache-airflow)
-  - python27Packages.mongoengine (python37Packages.apache-airflow)
-  - python27Packages.openapi-spec-validator (python37Packages.apache-airflow)
-  - python27Packages.prance (python37Packages.apache-airflow)
-  - python27Packages.prison (python37Packages.apache-airflow)
-  - python27Packages.python-openid (python37Packages.apache-airflow)
-  - python27Packages.sqlalchemy-citext (python37Packages.apache-airflow)
-  - python27Packages.sqlalchemy-utils (python37Packages.apache-airflow)
-  - python27Packages.wtf-peewee (python37Packages.apache-airflow)
-  - python37Packages.apispec (python37Packages.apache-airflow)
-  - python37Packages.croniter (python37Packages.apache-airflow)
-  - python37Packages.flask-admin (python37Packages.apache-airflow)
-  - python37Packages.flask-appbuilder (python37Packages.apache-airflow)
-  - python37Packages.flask-babelex (python37Packages.apache-airflow)
-  - python37Packages.flask-mongoengine (python37Packages.apache-airflow)
-  - python37Packages.flask-openid (python37Packages.apache-airflow)
-  - python37Packages.json-merge-patch (python37Packages.apache-airflow)
-  - python37Packages.marshmallow-enum (python37Packages.apache-airflow)
-  - python37Packages.mongoengine (python37Packages.apache-airflow)
-  - python37Packages.openapi-spec-validator (python37Packages.apache-airflow)
-  - python37Packages.prance (python37Packages.apache-airflow)
-  - python37Packages.prison (python37Packages.apache-airflow)
-  - python37Packages.sqlalchemy-citext (python37Packages.apache-airflow)
-  - python37Packages.sqlalchemy-utils (python37Packages.apache-airflow)
-  - python37Packages.wtf-peewee (python37Packages.apache-airflow)
+> Setting `LD_PRELOAD` to the libc allocator should still work, does it not?
 
-@jonringer I agree it would be nice to get some unit tests working with apache-airflow. That way we have a better guarentee than `airflow version` worked. Looks like I can manually select some unit tests for example https://github.com/apache/airflow/blob/16d93c9e45e14179c7822fed248743f0c3fd935c/run_unit_tests.sh#L71. Do you have much experience with nose tests?
+I thought programs were made to use the libc allocator by there being no other allocator preloaded. Is there a file containing the libc allocator somewhere whose path I can put in `LD_PRELOAD` to test this suggestion?
+
+> [...] I hadn't really envisioned this as a feature suitable for interactive systems.
+
+Ah, I had wondered whether that might be the case. Could this be documented in the description of `environment.memoryAllocator.provider`?
+
+Also, it seems I hadn't tested thoroughly enough regarding the problem with Rust programs I mentioned: it does seem to be a problem caused (or, should I say, revealed) by the hardened allocator in general rather than by the specific method of preloading the hardened allocator, as Rust programs seem to segfault with both methods of preloading Scudo and run fine with the default libc allocator. *(I would suspect that the reason they formerly worked fine is that, until Rust version 1.32, Rust programs used jemalloc rather than the system allocator — I thought I had tested since that change, but I guess not.)*
+
+That Rust programs, which aren't necessarily interactive, are broken would seem to make this relevant even if the hardened allocators are intended only for non-interactive installations of NixOS, but—
+
+> Ideally, these bugs would be reported & hopefully fixed.
+
+—I agree that it would be best to fix the underlying bugs rather than hiding them.
