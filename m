@@ -1,15 +1,15 @@
-From: "jaykru" <jaykru@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zfs: import encrypted datasets by default for zfsUnstable
-Date: Sun, 09 Jun 2019 21:14:06 +0000
-Message-ID: <29426.c500246006@nixpkgs.nixlore.dev>
-In-Reply-To: <29426@nixpkgs.nixlore.dev>
-References: <29426@nixpkgs.nixlore.dev>
+Subject: Re: [Discussion] To better support polyglot packages, expose language-specific builders as bash functions
+Date: Fri, 19 Jul 2019 09:20:19 +0000
+Message-ID: <29086.c513159177@nixpkgs.nixlore.dev>
+In-Reply-To: <29086@nixpkgs.nixlore.dev>
+References: <29086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29426#issuecomment-500246006
-X-GitHub-Login: jaykru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29086#issuecomment-513159177
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are encrypted data sets supported now in 19.03? Trying to set this up on a fresh install and getting complaints from the zpool/zfs commands when I try setting the encryption option :(
+For Python, see https://github.com/NixOS/nixpkgs/pull/64997.
