@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassandra 3.11.3 -> 3.11.4
-Date: Wed, 17 Jul 2019 21:54:55 +0000
-Message-ID: <58025.merged.1563400495@nixpkgs.nixlore.dev>
-In-Reply-To: <58025@nixpkgs.nixlore.dev>
-References: <58025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] mpd: 0.20.13 -> 0.21.16
+Date: Fri, 19 Jul 2019 19:54:38 +0000
+Message-ID: <57608.c513357230@nixpkgs.nixlore.dev>
+In-Reply-To: <57608@nixpkgs.nixlore.dev>
+References: <57608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58025
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57608#issuecomment-513357230
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd1d0b9fdfbb00884d54c9255a75553a16722138.
+@aanderse I don't particularly know mpd (or even use it myself), just came across this PR while doing triage too. All the comments I could find have been addressed, but I don't feel ready to merge unless someone else reviews it, as it's a pretty big refactor of a derivation for a package I know basically nothing about :)
