@@ -1,13 +1,13 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "vyorkin" <vyorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] telega-server: init at 0.4.0
-Date: Fri, 19 Jul 2019 10:58:06 +0000
-Message-ID: <64977.rc305307528@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2019 11:16:36 +0000
+Message-ID: <64977.rc305312864@nixpkgs.nixlore.dev>
 In-Reply-To: <64977.rc304291528@nixpkgs.nixlore.dev>
 References: <64977@nixpkgs.nixlore.dev> <64977.rc304291528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64977#discussion_r305307528
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64977#discussion_r305312864
+X-GitHub-Login: vyorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  version = "2019-07-10";
 
-https://github.com/zevlg/telega.el/issues/66#issuecomment-513186551
+Updated version to `0.4.0`
