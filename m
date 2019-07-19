@@ -1,33 +1,51 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "Tmplt" <tmplt@dragons.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msmtp: 1.8.4 -> 1.8.5
-Date: Fri, 19 Jul 2019 09:31:40 +0000
-Message-ID: <65064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msmtp: 1.8.4 -> 1.8.5
+Date: Fri, 19 Jul 2019 09:31:41 +0000
+Message-ID: <65064.patch.5e4a4df6c3a6@nixpkgs.nixlore.dev>
+In-Reply-To: <65064@nixpkgs.nixlore.dev>
+References: <65064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65064/commits/5e4a4df6c3a6d13541329326693246a44903eb5a
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/msmtp/default.nix | 4 ++--
+ pkgs/applications/networking/msmtp/paths.patch | 3 ++-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65064
-base-commit: 594ca3f1cfd5b188c440e9460dfbfece14706009
+diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+index 1e1f0b4941fb..fc720a047b5b 100644
+--- a/pkgs/applications/networking/msmtp/default.nix
++++ b/pkgs/applications/networking/msmtp/default.nix
+@@ -9,11 +9,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "msmtp";
+-  version = "1.8.4";
++  version = "1.8.5";
+ 
+   src = fetchurl {
+     url = "https://marlam.de/${pname}/releases/${pname}-${version}.tar.xz";
+-    sha256 = "1xr926lyy44baqdgv9q0sw5z6ll2cb4lx2g4lgpgbqn8bglpzpg5";
++    sha256 = "0fczpfxlr62wkr7bwhp24clxg962k5khgz14h818qyy4v77dl4qn";
+   };
+ 
+   patches = [
+diff --git a/pkgs/applications/networking/msmtp/paths.patch b/pkgs/applications/networking/msmtp/paths.patch
+index 38e4155a1137..707163bff0c9 100644
+--- a/pkgs/applications/networking/msmtp/paths.patch
++++ b/pkgs/applications/networking/msmtp/paths.patch
+@@ -59,7 +59,8 @@ index bdb4fb8..1363a67 100755
+  ##
+  log() {
+ +  local NAME=msmtpq
+-   local ARG RC PFX="$('date' +'%Y %d %b %H:%M:%S')"
++   local ARG RC PFX
++   PFX="$('date' +'%Y %d %b %H:%M:%S')"
+                                       # time stamp prefix - "2008 13 Mar 03:59:45 "
+    if [ "$1" = '-e' ] ; then          # there's an error exit code
+ @@ -154,10 +157,19 @@ log() {
