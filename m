@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flexget/cherrypy fails to build
-Date: Sat, 20 Jul 2019 21:15:50 +0000
-Message-ID: <65030.c513499771@nixpkgs.nixlore.dev>
-In-Reply-To: <65030@nixpkgs.nixlore.dev>
-References: <65030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: Remove gflags dependency
+Date: Sat, 20 Jul 2019 21:21:28 +0000
+Message-ID: <64987.c513500081@nixpkgs.nixlore.dev>
+In-Reply-To: <64987@nixpkgs.nixlore.dev>
+References: <64987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65030#issuecomment-513499771
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64987#issuecomment-513500081
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm & @FRidh: I guess that's for you
+All reverse dependencies (including `blockbook`) built OK for me on Linux (not NixOS, Ubuntu).
