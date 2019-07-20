@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add dropPrivileges options for vault module
-Date: Sat, 20 Jul 2019 11:53:49 +0000
-Message-ID: <65089.rc305577410@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2019 11:56:29 +0000
+Message-ID: <65089.rc305577470@nixpkgs.nixlore.dev>
 In-Reply-To: <65089.rc305576720@nixpkgs.nixlore.dev>
 References: <65089@nixpkgs.nixlore.dev> <65089.rc305576720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65089#discussion_r305577410
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65089#discussion_r305577470
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        Group = if cfg.dropPrivileges then "vault" else null;
 > +        PermissionsStartOnly = true;
 
-@PsyanticY Thanks for explaining. Fortunately `nixops` has you covered with the `user`, `group`, and `permissions` options available to every key you declare.
-
-Were there other reasons you wanted this?
+@aanderse  Tried setting `user` `group` and `permission` with `nixops` but to no avail since `/run/key` folder is owned by `root`
