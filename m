@@ -1,15 +1,31 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: Remove gflags dependency
-Date: Sat, 20 Jul 2019 00:14:39 +0000
-Message-ID: <64987.c513416837@nixpkgs.nixlore.dev>
-In-Reply-To: <64987@nixpkgs.nixlore.dev>
-References: <64987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add/Update python packages
+Date: Sat, 20 Jul 2019 00:25:51 +0000
+Message-ID: <64962.rc305558911@nixpkgs.nixlore.dev>
+In-Reply-To: <64962.rc305224672@nixpkgs.nixlore.dev>
+References: <64962@nixpkgs.nixlore.dev> <64962.rc305224672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64987#issuecomment-513416837
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64962#discussion_r305558911
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rocksdb` itself builds fine for me on macos 10.13, reverse dependency `blockbook` seems to need a `ulimit` tweak (which I'll submit separately) to build successfully on macos.
+> diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+> @@ -6,32 +6,22 @@
+> [...]
+> -  ];
+> -
+>    checkInputs = [
+>      pytest
+>      mock
+> -#     Disable pytest_xdist tests for now, because our version seems to be too new.
+> -#     pytest_xdist
+> +    pytest_xdist
+
+always the nuke from orbit option, and remove that entire line
+```
+postInstall = ''
+  sed '/max-worker-restart/d' setup.cfg > setup.cfg
+'';
