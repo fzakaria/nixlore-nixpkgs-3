@@ -1,40 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.hub: 2.12.2 -> 2.12.3
-Date: Sat, 20 Jul 2019 02:03:35 +0000
-Message-ID: <65123.patch.f06e19a59496@nixpkgs.nixlore.dev>
-In-Reply-To: <65123@nixpkgs.nixlore.dev>
-References: <65123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform_0_12: 0.12.4 -> 0.12.5
+Date: Sat, 20 Jul 2019 02:15:37 +0000
+Message-ID: <65124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65123/commits/f06e19a594963848b64511785ee44c6100e71600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65124
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/hub/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Changelog https://github.com/hashicorp/terraform/releases/tag/v0.12.5
 
-diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
-index 82d98b95966b..8733863196d3 100644
---- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "hub";
--  version = "2.12.2";
-+  version = "2.12.3";
- 
-   goPackagePath = "github.com/github/hub";
- 
-@@ -13,7 +13,7 @@ buildGoPackage rec {
-     owner = "github";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0sxfmjg26s86m5xa9nbj8287kg12kygxw6gggahal6v7zjhwcvaz";
-+    sha256 = "13l4nc3k6vl9x1x0153mwi351j3z266wx0fp7xw2851avrgkk9zg";
-   };
- 
-   nativeBuildInputs = [ groff utillinux ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65124
+base-commit: 46f8ec027832875755469638c037801a979dfdba
