@@ -1,38 +1,33 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avldrums: 0.3.1 -> 0.3.5
-Date: Sat, 20 Jul 2019 09:35:04 +0000
-Message-ID: <65140.patch.3b65f51dc32a@nixpkgs.nixlore.dev>
-In-Reply-To: <65140@nixpkgs.nixlore.dev>
-References: <65140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calf: 0.90.2 -> 0.90.3
+Date: Sat, 20 Jul 2019 09:37:51 +0000
+Message-ID: <65141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65140/commits/3b65f51dc32a804f0e42c3bc3588416482183221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65141
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/avldrums-lv2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/avldrums-lv2/default.nix b/pkgs/applications/audio/avldrums-lv2/default.nix
-index 75b6d8e27580..c49470b76e2d 100644
---- a/pkgs/applications/audio/avldrums-lv2/default.nix
-+++ b/pkgs/applications/audio/avldrums-lv2/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "avldrums.lv2";
--  version = "0.3.1";
-+  version = "0.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "x42";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0yhq3n5bahhqpj40mvlkxcjsdsw63jsbz20pl77bx2qj30w25i2j";
-+    sha256 = "00n2varc7iwp0xbfi45hpq4vlpxxb2kbrdzvrc20qp2265994bqf";
-     fetchSubmodules = true;
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65141
+base-commit: b6a25f2de47941b8900354c3dd0b0cfea7781db8
