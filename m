@@ -1,33 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] groonga: enable on darwin
-Date: Sat, 20 Jul 2019 02:22:10 +0000
-Message-ID: <65125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kytea: enable on darwin
+Date: Sat, 20 Jul 2019 02:22:11 +0000
+Message-ID: <65125.patch.d6fa4ed97ae4@nixpkgs.nixlore.dev>
+In-Reply-To: <65125@nixpkgs.nixlore.dev>
+References: <65125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65125/commits/d6fa4ed97ae43e7d8293e0b20f88195abde37c14
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/kytea/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65125
-base-commit: 46f8ec027832875755469638c037801a979dfdba
+diff --git a/pkgs/tools/text/kytea/default.nix b/pkgs/tools/text/kytea/default.nix
+index eb537c67a631..7254660cb1ae 100644
+--- a/pkgs/tools/text/kytea/default.nix
++++ b/pkgs/tools/text/kytea/default.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./gcc-O3.patch ];
+ 
++  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang "-Wno-error=c++11-narrowing";
++
+   meta = with stdenv.lib; {
+     homepage = http://www.phontron.com/kytea/;
+     description = "General toolkit developed for analyzing text";
+@@ -24,7 +26,7 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+ 
+     maintainers = with maintainers; [ ericsagnes ndowens ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ 
+ }
