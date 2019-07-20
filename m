@@ -1,41 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rtorrent: 0.9.7 -> 0.9.8
-Date: Sat, 20 Jul 2019 01:42:22 +0000
-Message-ID: <65120.patch.b6c2cb780ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <65120@nixpkgs.nixlore.dev>
-References: <65120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pgroonga: 2.2.0 -> 2.2.1
+Date: Sat, 20 Jul 2019 01:50:04 +0000
+Message-ID: <65121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65120/commits/b6c2cb780ff89ff9470b7273d82f25d6cb014741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65121
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/p2p/rtorrent/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/p2p/rtorrent/default.nix b/pkgs/tools/networking/p2p/rtorrent/default.nix
-index 63652557efa5..2ca31a6a1e73 100644
---- a/pkgs/tools/networking/p2p/rtorrent/default.nix
-+++ b/pkgs/tools/networking/p2p/rtorrent/default.nix
-@@ -8,14 +8,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "rtorrent-${version}";
--  version = "0.9.7";
-+  pname = "rtorrent";
-+  version = "0.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "rakshasa";
--    repo = "rtorrent";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "0a9dk3cz56f7gad8ghsma79iy900rwdvzngs6k6x08nlwaqid8ga";
-+    sha256 = "0hcaf1brk402caa7hhlb2r1c93mjzxkm8gb19xfl33gkp3jpf372";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65121
+base-commit: 46f8ec027832875755469638c037801a979dfdba
