@@ -1,36 +1,33 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] padthv1: 0.9.7 -> 0.9.8
-Date: Sat, 20 Jul 2019 09:53:31 +0000
-Message-ID: <65145.patch.710fc00ae09d@nixpkgs.nixlore.dev>
-In-Reply-To: <65145@nixpkgs.nixlore.dev>
-References: <65145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wolf-shaper: 0.1.6 -> 0.1.7
+Date: Sat, 20 Jul 2019 09:55:57 +0000
+Message-ID: <65146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65145/commits/710fc00ae09df5a93222181946d342a00e1675d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65146
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/padthv1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/padthv1/default.nix b/pkgs/applications/audio/padthv1/default.nix
-index 93aacae47aee..e503793ab39c 100644
---- a/pkgs/applications/audio/padthv1/default.nix
-+++ b/pkgs/applications/audio/padthv1/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "padthv1-${version}";
--  version = "0.9.7";
-+  version = "0.9.8";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/padthv1/${name}.tar.gz";
--    sha256 = "1jd4bf6a1ipvg4yhb3xf3maqg68bx97ic9l57djmkirlrkh2a3wp";
-+    sha256 = "1k4p2ir12qjcs62knvw2s6qyvb46203yx22fnwp341cjk171cxji";
-   };
- 
-   buildInputs = [ libjack2 alsaLib libsndfile liblo lv2 qt5.qtbase qt5.qttools fftw ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65146
+base-commit: b6a25f2de47941b8900354c3dd0b0cfea7781db8
