@@ -1,15 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 0.93.2 -> 0.96.2
-Date: Sat, 20 Jul 2019 13:46:02 +0000
-Message-ID: <65128.c513468968@nixpkgs.nixlore.dev>
-In-Reply-To: <65128@nixpkgs.nixlore.dev>
-References: <65128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conda: update default condaDeps
+Date: Sat, 20 Jul 2019 13:48:33 +0000
+Message-ID: <65131.r264498076@nixpkgs.nixlore.dev>
+In-Reply-To: <65131@nixpkgs.nixlore.dev>
+References: <65131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65128#issuecomment-513468968
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65131#pullrequestreview-264498076
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test home-assistant
+Approved.
+
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
