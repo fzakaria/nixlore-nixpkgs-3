@@ -1,34 +1,37 @@
-From: "rgarza" <rgarza@users.noreply.github.com>
+From: "Rene de la Garza" <rgarza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ghidra: 9.0 -> 9.0.2
-Date: Sat, 20 Jul 2019 15:19:03 +0000
-Message-ID: <65177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update default.nix
+Date: Sat, 20 Jul 2019 15:19:04 +0000
+Message-ID: <65177.patch.7973ca63bb8c@nixpkgs.nixlore.dev>
+In-Reply-To: <65177@nixpkgs.nixlore.dev>
+References: <65177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65177/commits/7973ca63bb8c830901ec367a5e109243879282f4
 X-GitHub-Login: rgarza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/ghidra/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65177
-base-commit: bacce59bcfb796f3d2466a6e753e7abf74a31f5e
+diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
+index 71cda94d5f8a..0878e058c3e2 100644
+--- a/pkgs/tools/security/ghidra/default.nix
++++ b/pkgs/tools/security/ghidra/default.nix
+@@ -6,11 +6,11 @@
+ 
+ in stdenv.mkDerivation {
+ 
+-  name = "ghidra-9.0";
++  name = "ghidra-9.0.2";
+ 
+   src = fetchurl {
+-    url = https://ghidra-sre.org/ghidra_9.0_PUBLIC_20190228.zip;
+-    sha256 = "3b65d29024b9decdbb1148b12fe87bcb7f3a6a56ff38475f5dc9dd1cfc7fd6b2";
++    url = https://ghidra-sre.org/ghidra_9.0.2_PUBLIC_20190403.zip;
++    sha256 = "10ffd65c266e9f5b631c8ed96786c41ef30e2de939c3c42770573bb3548f8e9f";
+   };
+ 
+   nativeBuildInputs = [
