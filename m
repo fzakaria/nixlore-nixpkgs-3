@@ -1,39 +1,33 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsp-plugins: 1.1.5 ->1.1.9
-Date: Sat, 20 Jul 2019 09:46:03 +0000
-Message-ID: <65144.patch.ad52d2d74d06@nixpkgs.nixlore.dev>
-In-Reply-To: <65144@nixpkgs.nixlore.dev>
-References: <65144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] padthv1: 0.9.7 -> 0.9.8
+Date: Sat, 20 Jul 2019 09:53:30 +0000
+Message-ID: <65145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65144/commits/ad52d2d74d0676ec57b33b736693786ee31b4ffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65145
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/lsp-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-index d798a2bed535..c80485734cae 100644
---- a/pkgs/applications/audio/lsp-plugins/default.nix
-+++ b/pkgs/applications/audio/lsp-plugins/default.nix
-@@ -5,14 +5,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lsp-plugins";
--  version = "1.1.5";
-+  version = "1.1.9";
-   name = "${pname}-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "sadko4u";
-     repo = "${pname}";
-     rev = "${name}";
--    sha256 = "0xcxm47j7mz5vprjqqhi95gz62syp4y737h7cssxd3flqkgar7xr";
-+    sha256 = "1dzpl7f354rwp37bkr9h2yyafykcdn6m1qqfshqg77fj0pcsw8r2";
-   };
- 
-   nativeBuildInputs = [ pkgconfig php expat ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65145
+base-commit: b6a25f2de47941b8900354c3dd0b0cfea7781db8
