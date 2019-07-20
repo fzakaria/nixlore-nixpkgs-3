@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] mpd: 0.20.13 -> 0.21.16
-Date: Fri, 19 Jul 2019 19:54:38 +0000
-Message-ID: <57608.c513357230@nixpkgs.nixlore.dev>
-In-Reply-To: <57608@nixpkgs.nixlore.dev>
-References: <57608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] spotify: 1.0.96.181.gf6bc1b6b-12 -> 1.1.5.153.gf614956d-16
+Date: Sat, 20 Jul 2019 19:04:29 +0000
+Message-ID: <57800.c513491595@nixpkgs.nixlore.dev>
+In-Reply-To: <57800@nixpkgs.nixlore.dev>
+References: <57800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57608#issuecomment-513357230
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57800#issuecomment-513491595
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse I don't particularly know mpd (or even use it myself), just came across this PR while doing triage too. All the comments I could find have been addressed, but I don't feel ready to merge unless someone else reviews it, as it's a pretty big refactor of a derivation for a package I know basically nothing about :)
+I can't believe this is still broken :cry:
