@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw-tes3mp: 0.7.0-alpha -> 2019-06-09
-Date: Sat, 20 Jul 2019 07:35:09 +0000
-Message-ID: <64587.closed.1563608109@nixpkgs.nixlore.dev>
-In-Reply-To: <64587@nixpkgs.nixlore.dev>
-References: <64587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] unzip: CVE-2019-13232 (release-19.03)
+Date: Sat, 20 Jul 2019 07:51:00 +0000
+Message-ID: <64910.c513446244@nixpkgs.nixlore.dev>
+In-Reply-To: <64910@nixpkgs.nixlore.dev>
+References: <64910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64587
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64910#issuecomment-513446244
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I wouldn't hurry with backporting this, as I see it causes multiple regressions.
