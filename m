@@ -1,12 +1,12 @@
 From: "Rene de la Garza" <rgarza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Update default.nix
-Date: Sat, 20 Jul 2019 15:19:04 +0000
-Message-ID: <65177.patch.7973ca63bb8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ghidra: 9.0 -> 9.0.2
+Date: Sat, 20 Jul 2019 15:19:05 +0000
+Message-ID: <65177.patch.ccb432371131@nixpkgs.nixlore.dev>
 In-Reply-To: <65177@nixpkgs.nixlore.dev>
 References: <65177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65177/commits/7973ca63bb8c830901ec367a5e109243879282f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65177/commits/ccb432371131f7a47bd2e432fd2149445caa1187
 X-GitHub-Login: rgarza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
