@@ -1,53 +1,33 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dragonfly-reverb: 1.1.4 -> 2.0.0
-Date: Sat, 20 Jul 2019 09:40:44 +0000
-Message-ID: <65142.patch.4b563052df50@nixpkgs.nixlore.dev>
-In-Reply-To: <65142@nixpkgs.nixlore.dev>
-References: <65142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ladspa-sdk & ladspah: 1.13 ->1.15
+Date: Sat, 20 Jul 2019 09:43:15 +0000
+Message-ID: <65143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65142/commits/4b563052df50bcd3d78d13ddff2252003ad1f2b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65143
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/dragonfly-reverb/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/dragonfly-reverb/default.nix b/pkgs/applications/audio/dragonfly-reverb/default.nix
-index 494f512752bb..da915f3fc3e4 100644
---- a/pkgs/applications/audio/dragonfly-reverb/default.nix
-+++ b/pkgs/applications/audio/dragonfly-reverb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dragonfly-reverb";
--  version = "1.1.4";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "michaelwillis";
-     repo = "dragonfly-reverb";
-     rev = version;
--    sha256 = "060g4ddh1z222n39wqj8jxj0zgmpjrgraw76qgyg6xkn15cn9q9y";
-+    sha256 = "1qrbv4kk5v6ynx424h1i54qj0w8v6vpw81b759jawxvzzprpgq72";
-     fetchSubmodules = true;
-   };
- 
-@@ -26,9 +26,11 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/lib/lv2/
-     mkdir -p $out/lib/vst/
-     cd bin
--    cp -a DragonflyReverb        $out/bin/
--    cp -a DragonflyReverb-vst.so $out/lib/vst/
--    cp -a DragonflyReverb.lv2/   $out/lib/lv2/
-+    for bin in DragonflyHallReverb DragonflyRoomReverb; do
-+      cp -a $bin        $out/bin/
-+      cp -a $bin-vst.so $out/lib/vst/
-+      cp -a $bin.lv2/   $out/lib/lv2/ ;
-+    done
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65143
+base-commit: f99063f6a1c2ee14794c3d79d51a7d3a497bee83
