@@ -1,20 +1,15 @@
-From: "duhirsch" <duhirsch@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: warning: unable to download: HTTP error 200 (curl error: Timeout was reached);
-Date: Sat, 20 Jul 2019 14:59:22 +0000
-Message-ID: <65015.c513474501@nixpkgs.nixlore.dev>
-In-Reply-To: <65015@nixpkgs.nixlore.dev>
-References: <65015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video2midi: 0.3.7 -> 0.3.9.1
+Date: Sat, 20 Jul 2019 15:05:14 +0000
+Message-ID: <64993.merged.1563635114@nixpkgs.nixlore.dev>
+In-Reply-To: <64993@nixpkgs.nixlore.dev>
+References: <64993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65015#issuecomment-513474501
-X-GitHub-Login: duhirsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64993
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix's solution, which is disabling ipv6 works for me.
-Instead of disabling it on the default interface one could also disable it on all interfaces via
-`echo 1 > /proc/sys/net/ipv6/conf/all/disable_ipv6`
-(must be executed under root permissions)
-
-Nevertheless I consider this to be only a temporary fix, the real problem has to be somewhere else.
+Merged into master as bacce59bcfb796f3d2466a6e753e7abf74a31f5e.
