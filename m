@@ -1,17 +1,17 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: prevent impure use of system Python
-Date: Fri, 19 Jul 2019 21:16:13 +0000
-Message-ID: <64262.c513380764@nixpkgs.nixlore.dev>
-In-Reply-To: <64262@nixpkgs.nixlore.dev>
-References: <64262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nxengine-evo: init at 2.6.4
+Date: Sat, 20 Jul 2019 01:28:59 +0000
+Message-ID: <64408.c513423827@nixpkgs.nixlore.dev>
+In-Reply-To: <64408@nixpkgs.nixlore.dev>
+References: <64408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64262#issuecomment-513380764
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64408#issuecomment-513423827
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I’ve confirmed that the problem still occurs on an Ubuntu system with the latest master version of nixpkgs (663542ad0483131e8c36742283191a8f40a7363d), even if I build with sandboxing turned on.
+@scubed2 You should add yourself to `maintainers/maintainer-list.nix` as the first commit to this PR. Then you can amend your second commit to include yourself in the `meta.maintainers` field.
 
-I’ve reverted the CMake changes that were in this PR. Is there anything else that needs to be done for this?
+Aside from that, we're good to go. Thanks!
