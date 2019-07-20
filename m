@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Revert "bazel: drop absolute Python path"
-Date: Sat, 20 Jul 2019 12:27:37 +0000
-Message-ID: <65137.c513463430@nixpkgs.nixlore.dev>
-In-Reply-To: <65137@nixpkgs.nixlore.dev>
-References: <65137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add dropPrivileges options for vault module
+Date: Sat, 20 Jul 2019 12:29:35 +0000
+Message-ID: <65089.c513463577@nixpkgs.nixlore.dev>
+In-Reply-To: <65089@nixpkgs.nixlore.dev>
+References: <65089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65137#issuecomment-513463430
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65089#issuecomment-513463577
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be very helpful to have a regression test to debug this because I'm not sure how exactly to reproduce; do you think you'll be able to implement it?
-
-EDIT: even a script to reproduce would be helpful, not necessarily a Nix expression.
+@aanderse  Thanks for the followup. It is not that i don't have other way to fix it ( i can override the unit definition to ran as root, add the `vault` user to the `keys` group so it can access the keys under /run/keys, ...) i just thought this would be the best way. Thanks again :)
