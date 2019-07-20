@@ -1,33 +1,43 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ladspa-sdk & ladspah: 1.13 ->1.15
-Date: Sat, 20 Jul 2019 09:43:15 +0000
-Message-ID: <65143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ladspa-sdk: 1.13 -> 1.15
+Date: Sat, 20 Jul 2019 09:43:16 +0000
+Message-ID: <65143.patch.9e1e57414518@nixpkgs.nixlore.dev>
+In-Reply-To: <65143@nixpkgs.nixlore.dev>
+References: <65143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65143/commits/9e1e574145188a24d696a7d7fc30216436953b68
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/ladspa-sdk/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65143
-base-commit: f99063f6a1c2ee14794c3d79d51a7d3a497bee83
+diff --git a/pkgs/applications/audio/ladspa-sdk/default.nix b/pkgs/applications/audio/ladspa-sdk/default.nix
+index 296a4f86a848..72bb7010b627 100644
+--- a/pkgs/applications/audio/ladspa-sdk/default.nix
++++ b/pkgs/applications/audio/ladspa-sdk/default.nix
+@@ -1,16 +1,16 @@
+ { stdenv, fetchurl }:
+ stdenv.mkDerivation rec {
+   name = "ladspa-sdk-${version}";
+-  version = "1.13";
++  version = "1.15";
+   src = fetchurl {
+     url = "https://www.ladspa.org/download/ladspa_sdk_${version}.tgz";
+-    sha256 = "0srh5n2l63354bc0srcrv58rzjkn4gv8qjqzg8dnq3rs4m7kzvdm";
++    sha256 = "1vgx54cgsnc3ncl9qbgjbmq12c444xjafjkgr348h36j16draaa2";
+   };
+ 
+   patchPhase = ''
+     cd src
+-    sed -i 's@/usr/@$(out)/@g'  makefile
+-    sed -i 's@-mkdirhier@mkdir -p@g'  makefile
++    sed -i 's@/usr/@$(out)/@g'  Makefile
++    sed -i 's@-mkdirhier@mkdir -p@g'  Makefile
+   '';
+ 
+   meta = {
