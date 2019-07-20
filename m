@@ -1,22 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.6.3 -> 1.7.0
-Date: Sat, 20 Jul 2019 13:39:25 +0000
-Message-ID: <65150.c513468439@nixpkgs.nixlore.dev>
-In-Reply-To: <65150@nixpkgs.nixlore.dev>
-References: <65150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slack: 3.4.2 -> 4.0.0
+Date: Sat, 20 Jul 2019 13:41:49 +0000
+Message-ID: <65084.c513468619@nixpkgs.nixlore.dev>
+In-Reply-To: <65084@nixpkgs.nixlore.dev>
+References: <65084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65150#issuecomment-513468439
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65084#issuecomment-513468619
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to run after build.
+Since #65156 has been merge I've rebased my branch on master
 
-```
-Fatal error: PyQt5.QtQml is required to run qutebrowser but could not be imported! Maybe it's not installed?
-
-The error encountered was:
-No module named 'PyQt5.QtQml'
-```
+`slack-dark` still doesn't work.
