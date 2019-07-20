@@ -1,27 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/httpd: module cleanup
-Date: Sat, 20 Jul 2019 01:36:40 +0000
-Message-ID: <64151.rc305562627@nixpkgs.nixlore.dev>
-In-Reply-To: <64151.patch.9b970d07f384@nixpkgs.nixlore.dev>
-References: <64151@nixpkgs.nixlore.dev> <64151.patch.9b970d07f384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freetype: 2.10.0 -> 2.10.1
+Date: Sat, 20 Jul 2019 05:42:16 +0000
+Message-ID: <64513.merged.1563601336@nixpkgs.nixlore.dev>
+In-Reply-To: <64513@nixpkgs.nixlore.dev>
+References: <64513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64151#discussion_r305562627
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64513
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-> @@ -149,9 +149,18 @@
->     </listitem>
->     <listitem>
->      <para>
-> -     Several of the apache subservices have been replaced with full NixOS
-> -     modules including LimeSurvey, WordPress, and Zabbix.
-> -     These modules can be enabled using the <option>services.limesurvey.enable</option>,
-> +     The apache service no longer attempts to start the postgresql service.
-
-s/apache/httpd/
-
-+ a comment about how to make it depend upon postgresql again?
+Merged into staging as 63be588709e39ec4c8d4ef26799253ad230922f6.
