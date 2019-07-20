@@ -1,38 +1,33 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotcut: 19.02.28 -> 19.07.15
-Date: Sat, 20 Jul 2019 10:10:21 +0000
-Message-ID: <65151.patch.72ed3bd828b2@nixpkgs.nixlore.dev>
-In-Reply-To: <65151@nixpkgs.nixlore.dev>
-References: <65151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raul: 2017-07-23 -> 2019-12-09
+Date: Sat, 20 Jul 2019 10:13:37 +0000
+Message-ID: <65152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65151/commits/72ed3bd828b29ea2c811c6479d1b5a798fdeefdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65152
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/shotcut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-index 27a0fa3388ed..a683e192f11b 100644
---- a/pkgs/applications/video/shotcut/default.nix
-+++ b/pkgs/applications/video/shotcut/default.nix
-@@ -8,13 +8,13 @@ assert stdenv.lib.versionAtLeast mlt.version "6.8.0";
- 
- stdenv.mkDerivation rec {
-   name = "shotcut-${version}";
--  version = "19.02.28";
-+  version = "19.07.15";
- 
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "shotcut";
-     rev = "v${version}";
--    sha256 = "14l0cm81jy7syi08d8dg4nzp7s9zji9cycnf2mvh7zc7x069d1jr";
-+    sha256 = "0drl0x8x45kysalzx1pbg0gkvlxaykg9zka1fdkrl4iqfs4s7vv2";
-   };
- 
-   enableParallelBuilding = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65152
+base-commit: 489f823ac7aa6074a05ccde83ad335af31a51341
