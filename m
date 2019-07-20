@@ -1,35 +1,62 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qutebrowser: 1.6.3 -> 1.7.0
-Date: Sat, 20 Jul 2019 10:08:24 +0000
-Message-ID: <65150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: 1.6.3 -> 1.7.0
+Date: Sat, 20 Jul 2019 10:08:25 +0000
+Message-ID: <65150.patch.7d7bdcc03122@nixpkgs.nixlore.dev>
+In-Reply-To: <65150@nixpkgs.nixlore.dev>
+References: <65150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65150/commits/7d7bdcc03122f2420b319740c2eb94ec0842f786
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 pdfjs: 1.10.100 -> 2.1.266
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/qutebrowser/default.nix      | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65150
-base-commit: 6df21745238655d4899bbf230a8a1926d6b0cebf
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 03a5aa7bfe21..a9138939a278 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -10,23 +10,23 @@ assert withMediaPlayback -> gst_all_1 != null;
+ 
+ let
+   pdfjs = let
+-    version = "1.10.100";
++    version = "2.1.266";
+   in
+   fetchzip rec {
+     name = "pdfjs-${version}";
+     url = "https://github.com/mozilla/pdf.js/releases/download/v${version}/${name}-dist.zip";
+-    sha256 = "04df4cf6i6chnggfjn6m1z9vb89f01a0l9fj5rk21yr9iirq9rkq";
++    sha256 = "1ybbnpz2jcdikzwr7r13lq528vxj3bpms1fqmg3n1zgs30cqpkby";
+     stripRoot = false;
+   };
+ 
+ in python3Packages.buildPythonApplication rec {
+   pname = "qutebrowser";
+-  version = "1.6.3";
++  version = "1.7.0";
+ 
+   # the release tarballs are different from the git checkout!
+   src = fetchurl {
+     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0z9an14vlv0r48x7fk0mk7465gnhh19dx1w63lyhsgnfqy5pzlhy";
++    sha256 = "0wyjmb2qvnw3gn0ypgckwblmn7kasi12dfwp343hi6wscqripw7i";
+   };
+ 
+   # Needs tox
+@@ -71,8 +71,8 @@ in python3Packages.buildPythonApplication rec {
+ 
+   postInstall = ''
+     install -Dm644 doc/qutebrowser.1 "$out/share/man/man1/qutebrowser.1"
+-    install -Dm644 misc/qutebrowser.desktop \
+-        "$out/share/applications/qutebrowser.desktop"
++    install -Dm644 misc/org.qutebrowser.qutebrowser.desktop \
++        "$out/share/applications/org.qutebrowser.qutebrowser.desktop"
+ 
+     # Install icons
+     for i in 16 24 32 48 64 128 256 512; do
