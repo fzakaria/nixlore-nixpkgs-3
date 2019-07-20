@@ -1,29 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: do not use nogroup
-Date: Sat, 20 Jul 2019 11:56:34 +0000
-Message-ID: <65078.rc305577473@nixpkgs.nixlore.dev>
-In-Reply-To: <65078.rc305576624@nixpkgs.nixlore.dev>
-References: <65078@nixpkgs.nixlore.dev> <65078.rc305576624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: Fix dark theme
+Date: Sat, 20 Jul 2019 12:07:44 +0000
+Message-ID: <65156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65078#discussion_r305577473
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65156
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -403,18 +403,12 @@ in {
-> [...]
-> -                chmod 400 ${cfg.configDir}/cert.pem
-> +                install -Dm400 -o ${cfg.user} -g ${cfg.group} ${toString cfg.declarative.cert} ${cfg.configDir}/cert.pem
->                ''}
->                ${optionalString (cfg.declarative.key != null) ''
-> -                cp ${toString cfg.declarative.key} ${cfg.configDir}/key.pem
-> -                chown ${cfg.user}:${cfg.group} ${cfg.configDir}/key.pem
-> -                chmod 400 ${cfg.configDir}/key.pem
-> +                install -Dm400 -o ${cfg.user} -g ${cfg.group} ${toString cfg.declarative.key} ${cfg.configDir}/key.pem
+###### Motivation for this change
+slack-dark was broken by #61328
+ajax calls are not allowed to local fs in electron, fs module has to be used.
 
-I see NixOS modules as something system-wide, so pointing config files into a specific user generally looks weird to me. Maybe we want to document the restriction of not being able to point configDir inside a specific homedir somewhere in the release notes for now.
+###### Things done
 
-If you want to use syncthing to sync parts of your homedir, and manage its configuration from your user session too, you're probably much better off by using the [syncthing home-manager module](https://github.com/rycee/home-manager/blob/master/modules/services/syncthing.nix) which creates a systemd user unit, and runs as that user.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65156
+base-commit: faf884ca9b36d8a2cda19096c87d877d5f4da08d
