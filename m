@@ -1,27 +1,35 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add spotifyd package and service
-Date: Sat, 20 Jul 2019 19:11:55 +0000
-Message-ID: <65092.rc305590019@nixpkgs.nixlore.dev>
-In-Reply-To: <65092.rc305577105@nixpkgs.nixlore.dev>
-References: <65092@nixpkgs.nixlore.dev> <65092.rc305577105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add tootstream
+Date: Sat, 20 Jul 2019 19:40:42 +0000
+Message-ID: <65187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65092#discussion_r305590019
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65187
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +        RestartSec = 12;
-> +        DynamicUser = true;
-> +        StateDirectory = "spotifyd";
-> +        User = "spotifyd";
-> +      };
-> +    };
-> +
-> +    users.users.spotifyd = {
+###### Motivation for this change
 
-d4c88bbc307b0416fc16462a6729cd5960f299e4 fixes this but would you mind explaining these things a bit for me? My understanding of systemd and the NixOS module system is quite limited. I thought it is a good idea to run any independent service under a separate user?
+I want to use this.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65187
+base-commit: 1992d68551d903078fa0fc2deb426d7f9fa22e45
