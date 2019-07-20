@@ -1,33 +1,38 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlt: 6.10.0 -> 6.16.0
-Date: Sat, 20 Jul 2019 10:16:48 +0000
-Message-ID: <65154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlt: 6.10.0 -> 6.16.0
+Date: Sat, 20 Jul 2019 10:16:49 +0000
+Message-ID: <65154.patch.b2830bea2de2@nixpkgs.nixlore.dev>
+In-Reply-To: <65154@nixpkgs.nixlore.dev>
+References: <65154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65154/commits/b2830bea2de2fab9e7cdb456fa63565dc62d06bc
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mlt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65154
-base-commit: 6df21745238655d4899bbf230a8a1926d6b0cebf
+diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
+index d8075c41a703..a56deff66e44 100644
+--- a/pkgs/development/libraries/mlt/default.nix
++++ b/pkgs/development/libraries/mlt/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mlt-${version}";
+-  version = "6.10.0";
++  version = "6.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mltframework";
+     repo = "mlt";
+     rev = "v${version}";
+-    sha256 = "0ki86yslr5ywa6sz8pjrgd9a4rn2rr4mss2zkmqi7pq8prgsm1fr";
++    sha256 = "1362fv63p34kza9v4b71b6wakgvsa2vdx9y0g28x3yh4cp4k97kx";
+   };
+ 
+   buildInputs = [
