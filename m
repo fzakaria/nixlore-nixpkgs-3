@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: at-spi2-core has a large closure size
-Date: Fri, 19 Jul 2019 15:38:32 +0000
-Message-ID: <62421.c513276317@nixpkgs.nixlore.dev>
-In-Reply-To: <62421@nixpkgs.nixlore.dev>
-References: <62421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.cupy: 5.4.0 -> 6.0.0
+Date: Sat, 20 Jul 2019 11:23:45 +0000
+Message-ID: <62520.merged.1563621825@nixpkgs.nixlore.dev>
+In-Reply-To: <62520@nixpkgs.nixlore.dev>
+References: <62520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62421#issuecomment-513276317
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62520
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. So the solution untying D-Bus (real name of project `libdbus`) dependency on `systemd` on nonLinux seems to be a best solution. Seems like macOS supports `libdbus`.
-
-It does but I have not yet come across an app that needs it. Most macOS users won't have dbus running, so compiling with libdbus support could lead to issues. Ideally we could make all of these dependencies optional. In some cases it doesn't make sense because libappindicator-gtk3, but those should be optional dependencies anyway.
+Merged into master as 3ddc3e42176f593b4a6548c4b200427b12affa77.
