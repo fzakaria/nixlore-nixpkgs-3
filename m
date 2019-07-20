@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "duhirsch" <duhirsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update issue templates
-Date: Sat, 20 Jul 2019 14:04:34 +0000
-Message-ID: <64983.c513470288@nixpkgs.nixlore.dev>
-In-Reply-To: <64983@nixpkgs.nixlore.dev>
-References: <64983@nixpkgs.nixlore.dev>
+Subject: Re: warning: unable to download: HTTP error 200 (curl error: Timeout was reached);
+Date: Sat, 20 Jul 2019 14:59:22 +0000
+Message-ID: <65015.c513474501@nixpkgs.nixlore.dev>
+In-Reply-To: <65015@nixpkgs.nixlore.dev>
+References: <65015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64983#issuecomment-513470288
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65015#issuecomment-513474501
+X-GitHub-Login: duhirsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ghuntley showed us a repo with more than 3 templates during the office hours. So maybe we can add many more.
+@lsix's solution, which is disabling ipv6 works for me.
+Instead of disabling it on the default interface one could also disable it on all interfaces via
+`echo 1 > /proc/sys/net/ipv6/conf/all/disable_ipv6`
+(must be executed under root permissions)
+
+Nevertheless I consider this to be only a temporary fix, the real problem has to be somewhere else.
