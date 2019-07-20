@@ -1,37 +1,69 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libarchive: 3.3.3 -> 3.4.0
-Date: Sat, 20 Jul 2019 22:04:55 +0000
-Message-ID: <65197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libarchive: 3.3.3 -> 3.4.0
+Date: Sat, 20 Jul 2019 22:04:56 +0000
+Message-ID: <65197.patch.2c5763538ab4@nixpkgs.nixlore.dev>
+In-Reply-To: <65197@nixpkgs.nixlore.dev>
+References: <65197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65197/commits/2c5763538ab481f95cd40bce13b526958a87394d
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Release notes: https://github.com/libarchive/libarchive/releases/tag/v3.4.0
-
-cc maintainer @jcumming
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/libarchive/default.nix          | 29 +++++--------------
+ 1 file changed, 8 insertions(+), 21 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65197
-base-commit: 863f821bdf1a7c86e575855f603c41f41b7873ee
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index f2a1c500a8be..3cf8a6da7367 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -1,5 +1,5 @@
+ {
+-  fetchurl, fetchpatch, stdenv, pkgconfig,
++  fetchFromGitHub, stdenv, pkgconfig, autoreconfHook,
+   acl, attr, bzip2, e2fsprogs, libxml2, lzo, openssl, sharutils, xz, zlib,
+ 
+   # Optional but increases closure only negligibly.
+@@ -10,31 +10,18 @@ assert xarSupport -> libxml2 != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "libarchive-${version}";
+-  version = "3.3.3";
++  version = "3.4.0";
+ 
+-  src = fetchurl {
+-    url = "${meta.homepage}/downloads/${name}.tar.gz";
+-    sha256 = "0bhfncid058p7n1n8v29l6wxm3mhdqfassscihbsxfwz3iwb2zms";
++  src = fetchFromGitHub {
++    owner = "libarchive";
++    repo = "libarchive";
++    rev = "v${version}";
++    sha256 = "063f5bw9qmksj3iy6094qxwawx174cx00q1fg6l698wqw7xn8ihq";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # details: https://github.com/libarchive/libarchive/pull/1105
+-      name = "cve-2018-1000877.diff"; # CVE-2018-1000877..80
+-      url = "https://github.com/libarchive/libarchive/pull/1105.diff";
+-      sha256 = "0mxcawfdy9m40mykzwhkl39a6vnh4ypgy0ipcz74qm4bi72x0gyf";
+-    })
+-    (fetchpatch {
+-      # details: https://github.com/libarchive/libarchive/pull/1120
+-      name = "cve-2019-1000019_cve-2019-1000020.diff";
+-      url = "https://github.com/libarchive/libarchive/pull/1120.diff";
+-      sha256 = "1mgx92v8hm7hw9j34nbfriqfkxshh3cy25rhavr7kl7lz4x5a6g4";
+-    })
+-  ];
+-
+   outputs = [ "out" "lib" "dev" ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = [ sharutils zlib bzip2 openssl xz lzo ]
+     ++ stdenv.lib.optionals stdenv.isLinux [ e2fsprogs attr acl ]
+     ++ stdenv.lib.optional xarSupport libxml2;
