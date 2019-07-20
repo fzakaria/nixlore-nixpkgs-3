@@ -1,16 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot use ccache with clang on Linux
-Date: Sat, 20 Jul 2019 12:02:31 +0000
-Message-ID: <49894.c513461818@nixpkgs.nixlore.dev>
-In-Reply-To: <49894@nixpkgs.nixlore.dev>
-References: <49894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
+Date: Sat, 20 Jul 2019 17:07:31 +0000
+Message-ID: <49866.c513483773@nixpkgs.nixlore.dev>
+In-Reply-To: <49866@nixpkgs.nixlore.dev>
+References: <49866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49894#issuecomment-513461818
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#issuecomment-513483773
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this blocking an update to ccache ?  
-Current stable is 3.7.2
+@johanot Maybe, if you have time, it would be good to open a separate PR for Ceph 14 and reference this PR?
