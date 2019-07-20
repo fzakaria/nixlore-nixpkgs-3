@@ -1,50 +1,41 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] librtorrent: 0.13.7 -> 0.13.8
-Date: Sat, 20 Jul 2019 01:42:21 +0000
-Message-ID: <65120.patch.894edfd50487@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtorrent: 0.9.7 -> 0.9.8
+Date: Sat, 20 Jul 2019 01:42:22 +0000
+Message-ID: <65120.patch.b6c2cb780ff8@nixpkgs.nixlore.dev>
 In-Reply-To: <65120@nixpkgs.nixlore.dev>
 References: <65120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65120/commits/894edfd50487b81b1efdd4b9fd738a69e2d29fe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65120/commits/b6c2cb780ff89ff9470b7273d82f25d6cb014741
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/p2p/libtorrent/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/p2p/rtorrent/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/p2p/libtorrent/default.nix b/pkgs/tools/networking/p2p/libtorrent/default.nix
-index 9c6f5eec11b7..524b75d5582d 100644
---- a/pkgs/tools/networking/p2p/libtorrent/default.nix
-+++ b/pkgs/tools/networking/p2p/libtorrent/default.nix
-@@ -5,14 +5,14 @@
- , openssl, libsigcxx, zlib }:
+diff --git a/pkgs/tools/networking/p2p/rtorrent/default.nix b/pkgs/tools/networking/p2p/rtorrent/default.nix
+index 63652557efa5..2ca31a6a1e73 100644
+--- a/pkgs/tools/networking/p2p/rtorrent/default.nix
++++ b/pkgs/tools/networking/p2p/rtorrent/default.nix
+@@ -8,14 +8,14 @@
+ }:
  
  stdenv.mkDerivation rec {
--  name = "libtorrent-${version}";
--  version = "0.13.7";
-+  pname = "libtorrent";
-+  version = "0.13.8";
+-  name = "rtorrent-${version}";
+-  version = "0.9.7";
++  pname = "rtorrent";
++  version = "0.9.8";
  
    src = fetchFromGitHub {
      owner = "rakshasa";
--    repo = "libtorrent";
+-    repo = "rtorrent";
 +    repo = pname;
      rev = "v${version}";
--    sha256 = "027qanwcisxhx0bq8dn8cpg8563q0k2pm8ls278f04n7jqvvwkp0";
-+    sha256 = "1h5y6ab3gs20yyprdfwcw8fh1c6czs4yrdj0kf54d2vp9qwz685r";
+-    sha256 = "0a9dk3cz56f7gad8ghsma79iy900rwdvzngs6k6x08nlwaqid8ga";
++    sha256 = "0hcaf1brk402caa7hhlb2r1c93mjzxkm8gb19xfl33gkp3jpf372";
    };
  
    nativeBuildInputs = [ pkgconfig ];
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   preConfigure = "./autogen.sh";
- 
-   meta = with stdenv.lib; {
--    inherit (src.meta) homepage;
-+    homepage = "https://github.com/rakshasa/libtorrent";
-     description = "A BitTorrent library written in C++ for *nix, with focus on high performance and good code";
- 
-     platforms = platforms.unix;
