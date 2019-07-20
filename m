@@ -1,31 +1,34 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] powershell: updating darwin sha
-Date: Sat, 20 Jul 2019 02:27:48 +0000
-Message-ID: <65126.patch.ce8a9968c956@nixpkgs.nixlore.dev>
-In-Reply-To: <65126@nixpkgs.nixlore.dev>
-References: <65126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dune: 1.10.0 -> 1.11.0
+Date: Sat, 20 Jul 2019 02:35:45 +0000
+Message-ID: <65127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65126/commits/ce8a9968c956a44abc7177535ced387d2b998e90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65127
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/powershell/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Changelog: https://github.com/ocaml/dune/releases/tag/1.11.0
 
-diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-index ccf1950b9c94..a434ef7e4fb4 100644
---- a/pkgs/shells/powershell/default.nix
-+++ b/pkgs/shells/powershell/default.nix
-@@ -4,7 +4,7 @@
- let platformString = if stdenv.isDarwin then "osx"
-                      else if stdenv.isLinux then "linux"
-                      else throw "unsupported platform";
--    platformSha = if stdenv.isDarwin then "0w4dvkbi9jbybq7kvcgdccv8byp4ahlah45w2z8fwq961h3qnhg1"
-+    platformSha = if stdenv.isDarwin then "005ax54l7752lhrvlpsyn2yywr4zh58psc7sc1qv9p86d414pmkq"
-                      else if stdenv.isLinux then "1b3n6d2xgvqybmh61smyr415sfaymiilixlvs04yxm6ajsbnsm82"
-                      else throw "unsupported platform";
-     platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65127
+base-commit: ffabf517671e05c0f2d6f7c1c63e18e630edd6f9
