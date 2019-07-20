@@ -1,27 +1,27 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: Fix dark theme
-Date: Sat, 20 Jul 2019 12:49:05 +0000
-Message-ID: <65156.rc305579172@nixpkgs.nixlore.dev>
-In-Reply-To: <65156.patch.909d2c42f2c1@nixpkgs.nixlore.dev>
-References: <65156@nixpkgs.nixlore.dev> <65156.patch.909d2c42f2c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyscard: fix darwin build, remove pcsc library mixing
+Date: Sat, 20 Jul 2019 12:53:46 +0000
+Message-ID: <65163.rc305579315@nixpkgs.nixlore.dev>
+In-Reply-To: <65163.patch.59e9e56f92df@nixpkgs.nixlore.dev>
+References: <65163@nixpkgs.nixlore.dev> <65163.patch.59e9e56f92df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65156#discussion_r305579172
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65163#discussion_r305579315
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-> @@ -94,16 +94,14 @@ in stdenv.mkDerivation {
+> diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
+> @@ -9,24 +17,28 @@ buildPythonPackage rec {
 > [...]
-> +    var fs = require('fs');
->      document.addEventListener('DOMContentLoaded', function() {
->      let tt__customCss = ".menu ul li a:not(.inline_menu_link) {color: #fff !important;}"
-> -    $.ajax({
-> -        url: '${theme}/theme.css',
-> -        success: function(css) {
-> +      fs.readFile('${theme}/theme.css', 'utf8', function(err, css) {
->              \$("<style></style>").appendTo('head').html(css + tt__customCss);
+>  
+> -  postPatch = ''
+> -    sed -e 's!"libpcsclite\.so\.1"!"${stdenv.lib.getLib pcsclite}/lib/libpcsclite.so.1"!' \
+> -        -i smartcard/scard/winscarddll.c
+> +  postPatch = if withApplePCSC then ''
+> +    substituteInPlace smartcard/scard/winscarddll.c \
+> +      --replace "/System/Library/Frameworks/PCSC.framework/PCSC" \
+> +                "${PCSC}/Library/Frameworks/PCSC.framework/PCSC"
 
-Make sure to properly re-indent :slightly_smiling_face:
+I'm not familiar with the details of Apple SDK wrappers. This latter appears to be symlink to the former, is there any point to this?
