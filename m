@@ -1,22 +1,17 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add spotifyd package and service
-Date: Sat, 20 Jul 2019 17:51:14 +0000
-Message-ID: <65092.rc305588036@nixpkgs.nixlore.dev>
-In-Reply-To: <65092.rc305577047@nixpkgs.nixlore.dev>
-References: <65092@nixpkgs.nixlore.dev> <65092.rc305577047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] Revert "bazel: drop absolute Python path"
+Date: Sat, 20 Jul 2019 18:15:47 +0000
+Message-ID: <65137.c513488505@nixpkgs.nixlore.dev>
+In-Reply-To: <65137@nixpkgs.nixlore.dev>
+References: <65137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65092#discussion_r305588036
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65137#issuecomment-513488505
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -333,6 +333,11 @@
->      github = "andersk";
->      name = "Anders Kaseorg";
->    };
-> +  anderslundstedt = {
+Enabling the nix hacks makes it possible to use Bazel without reverting #64903. I'm wondering if we should enable the hacks by default.
 
-Done.
+```(bazel.override { enableNixHacks = true; })```
