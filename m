@@ -1,18 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sylkserver: init at 5.2.0
-Date: Sat, 20 Jul 2019 10:10:29 +0000
-Message-ID: <61756.c513455010@nixpkgs.nixlore.dev>
-In-Reply-To: <61756@nixpkgs.nixlore.dev>
-References: <61756@nixpkgs.nixlore.dev>
+Subject: Re: Cannot override zlib with .extend overlay
+Date: Sun, 21 Jul 2019 01:45:03 +0000
+Message-ID: <61682.c513512057@nixpkgs.nixlore.dev>
+In-Reply-To: <61682@nixpkgs.nixlore.dev>
+References: <61682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61756#issuecomment-513455010
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61682#issuecomment-513512057
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Read-only file system: '/var/log/sylkserver'
-Read-only file system: '/var/spool'
-```
+@matthewbauer @Ericson2314 Do you think we can do this for 19.09?
+
+It would remove a big section of hacks in `static-haskell-nix`.
