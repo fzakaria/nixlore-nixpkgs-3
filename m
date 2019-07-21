@@ -1,46 +1,34 @@
-From: "edef" <edef@edef.eu>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/programs/ssh: allow specifying known host CAs
-Date: Sun, 21 Jul 2019 14:25:42 +0000
-Message-ID: <65227.patch.1c9a2d4d7f25@nixpkgs.nixlore.dev>
-In-Reply-To: <65227@nixpkgs.nixlore.dev>
-References: <65227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdeconnect: Fix build
+Date: Sun, 21 Jul 2019 14:27:41 +0000
+Message-ID: <65228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65227/commits/1c9a2d4d7f2525bda7ceb9f342b217f5dc6254ae
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65228
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/ssh.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-index 46965dd35b71..18b183eca9e2 100644
---- a/nixos/modules/programs/ssh.nix
-+++ b/nixos/modules/programs/ssh.nix
-@@ -21,7 +21,7 @@ let
- 
-   knownHostsText = (flip (concatMapStringsSep "\n") knownHosts
-     (h: assert h.hostNames != [];
--      concatStringsSep "," h.hostNames + " "
-+      optionalString h.certAuthority "@cert-authority " + concatStringsSep "," h.hostNames + " "
-       + (if h.publicKey != null then h.publicKey else readFile h.publicKeyFile)
-     )) + "\n";
- 
-@@ -128,6 +128,14 @@ in
-         default = {};
-         type = types.loaOf (types.submodule ({ name, ... }: {
-           options = {
-+            certAuthority = mkOption {
-+              type = types.bool;
-+              default = false;
-+              description = ''
-+                This public key is an SSH certificate authority, rather than an
-+                individual host's key.
-+              '';
-+            };
-             hostNames = mkOption {
-               type = types.listOf types.str;
-               default = [];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65228
+base-commit: 104f8a0e1a17a894b320f86add409d9aebb36fe4
