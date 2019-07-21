@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: drop tomcat-connector httpd subservice
-Date: Sat, 20 Jul 2019 20:31:46 +0000
-Message-ID: <64052.c513497075@nixpkgs.nixlore.dev>
-In-Reply-To: <64052@nixpkgs.nixlore.dev>
-References: <64052@nixpkgs.nixlore.dev>
+Subject: Re: mariadb: duplicating binary files in client and server packages
+Date: Sun, 21 Jul 2019 08:48:30 +0000
+Message-ID: <63723.c513535779@nixpkgs.nixlore.dev>
+In-Reply-To: <63723@nixpkgs.nixlore.dev>
+References: <63723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64052#issuecomment-513497075
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63723#issuecomment-513535779
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry team... thanks for taking care of that.
+https://github.com/Izorkin/nixpkgs/commit/b24bce7903084272841e9e2260cc6bf044769890 - this variant optimal?
