@@ -1,31 +1,46 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] mariadb-galera: 25.3.26 -> 25.3.27
-Date: Sun, 21 Jul 2019 12:44:24 +0000
-Message-ID: <65222.patch.50fbe46ae735@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] mariadb-connector-c: enable default v3.1
+Date: Sun, 21 Jul 2019 12:44:25 +0000
+Message-ID: <65222.patch.9f8c04684989@nixpkgs.nixlore.dev>
 In-Reply-To: <65222@nixpkgs.nixlore.dev>
 References: <65222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222/commits/50fbe46ae735e155c4e70dead0ddab7f085fc653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222/commits/9f8c046849890ccc445f69b643f53874fa60b606
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mariadb/galera/25.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/galera/25.nix b/pkgs/servers/sql/mariadb/galera/25.nix
-index 3aed6a47e1ca..2772d60e398b 100644
---- a/pkgs/servers/sql/mariadb/galera/25.nix
-+++ b/pkgs/servers/sql/mariadb/galera/25.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... } @ args:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c51a19e6e00..06ca60b316e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13893,7 +13893,9 @@ in
  
- callPackage ./. (args // {
--  version = "25.3.26";
--  sha256 = "0fs0c1px9lknf1a5wwb12z1hj7j7b6hsfjddggikvkdkrnr2xs1f";
-+  version = "25.3.27";
-+  sha256 = "143kzj0fmak1gdww4qkqmmliw8klxm6mwk5531748swlwm6gqr5q";
- })
+   unixODBC = callPackage ../development/libraries/unixODBC { };
+ 
+-  unixODBCDrivers = recurseIntoAttrs (callPackages ../development/libraries/unixODBCDrivers {});
++  unixODBCDrivers = recurseIntoAttrs (callPackages ../development/libraries/unixODBCDrivers {
++    libmysqlclient = libmysqlclient_2_3;
++  });
+ 
+   ustr = callPackage ../development/libraries/ustr { };
+ 
+@@ -14886,8 +14888,10 @@ in
+ 
+   rpcbind = callPackage ../servers/rpcbind { };
+ 
+-  libmysqlclient = mariadb-connector-c;
+-  mariadb-connector-c = mariadb-connector-c_2_3;
++  libmysqlclient = libmysqlclient_3_1;
++  libmysqlclient_2_3 = mariadb-connector-c_2_3;
++  libmysqlclient_3_1 = mariadb-connector-c_3_1;
++  mariadb-connector-c = mariadb-connector-c_3_1;
+   mariadb-connector-c_2_3 = callPackage ../servers/sql/mariadb/connector-c/2_3.nix { };
+   mariadb-connector-c_3_1 = callPackage ../servers/sql/mariadb/connector-c/3_1.nix { };
+ 
