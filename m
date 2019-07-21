@@ -1,27 +1,17 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helio-workstation: init at 2.2
-Date: Sun, 21 Jul 2019 20:11:16 +0000
-Message-ID: <65238.rc305633871@nixpkgs.nixlore.dev>
-In-Reply-To: <65238.rc305633689@nixpkgs.nixlore.dev>
-References: <65238@nixpkgs.nixlore.dev> <65238.rc305633689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-wireguard-exporter: 2.0.1 -> 3.0.0
+Date: Sun, 21 Jul 2019 20:19:00 +0000
+Message-ID: <65225.r264552820@nixpkgs.nixlore.dev>
+In-Reply-To: <65225@nixpkgs.nixlore.dev>
+References: <65225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65238#discussion_r305633871
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65225#pullrequestreview-264552820
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/helio-workstation/default.nix b/pkgs/applications/audio/helio-workstation/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    alsaLib freetype xorg.libX11 xorg.libXext xorg.libXinerama xorg.libXrandr
-> +    xorg.libXcursor xorg.libXcomposite curl libGL libjack2 gnome3.zenity
-> +  ];
-> +
-> +  nativeBuildInputs = [ pkgconfig makeWrapper ];
-> +
-> +  preBuild = "cd Projects/LinuxMakefile";
-> +  buildFlags = [ "CONFIG=Release64" ];
+Approved.
 
-Well, I don't really know how to do this.
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
