@@ -1,17 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-wireguard-exporter: 2.0.1 -> 3.0.0
-Date: Sun, 21 Jul 2019 19:42:49 +0000
-Message-ID: <65225.c513582020@nixpkgs.nixlore.dev>
-In-Reply-To: <65225@nixpkgs.nixlore.dev>
-References: <65225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xygrib: init at 1.2.6.1
+Date: Sun, 21 Jul 2019 19:44:29 +0000
+Message-ID: <65085.rc305632985@nixpkgs.nixlore.dev>
+In-Reply-To: <65085.patch.78eac95d233a@nixpkgs.nixlore.dev>
+References: <65085@nixpkgs.nixlore.dev> <65085.patch.78eac95d233a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65225#issuecomment-513582020
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65085#discussion_r305632985
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After having a short chat with @WilliButz we both agreed that the tests broke most likely because of some timing issues. I ensured that the test retries the curl call and that the exporter is started after the wireguard unit.
+> diff --git a/pkgs/applications/misc/xygrib/default.nix b/pkgs/applications/misc/xygrib/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  name = "xygrib-${version}";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "opengribs";
+> +    repo = "XyGrib";
+> +    rev = "v${version}";
+> +    sha256 = "0xzsm8pr0zjk3f8j880fg5n82jyxn8xf1330qmmq1fqv7rsrg9ia";
+> +   };
 
-@GrahamcOfBorg test prometheus-exporters.wireguard
+Nitpick :P
+```suggestion
+  };
+```
