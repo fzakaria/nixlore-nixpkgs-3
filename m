@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] palemoon: 27.9.4 -> 28.6.0.1, refactor
-Date: Sun, 21 Jul 2019 05:26:02 +0000
-Message-ID: <64499.merged.1563686762@nixpkgs.nixlore.dev>
-In-Reply-To: <64499@nixpkgs.nixlore.dev>
-References: <64499@nixpkgs.nixlore.dev>
+Subject: Re: Grafana - Migration failed err: pq: relation \"UQE_user_login\" already exists"
+Date: Sun, 21 Jul 2019 12:11:48 +0000
+Message-ID: <64281.c513548294@nixpkgs.nixlore.dev>
+In-Reply-To: <64281@nixpkgs.nixlore.dev>
+References: <64281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64499
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64281#issuecomment-513548294
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c11755eceaa6966a2a33f4355a6153c5056051e.
+@ekbfh As mentioned in the linked workaround your two options are to either pin `postgresql` to a version which this bug doesn't exist, or execute the commands linked in the workaround.
+
+Please let us know if you need help on either of those solutions.
