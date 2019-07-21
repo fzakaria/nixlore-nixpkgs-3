@@ -1,31 +1,27 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdeconnect: Fix build
-Date: Sun, 21 Jul 2019 14:27:42 +0000
-Message-ID: <65228.patch.2d9de166eb28@nixpkgs.nixlore.dev>
-In-Reply-To: <65228@nixpkgs.nixlore.dev>
-References: <65228@nixpkgs.nixlore.dev>
+Subject: Update Unity3D to 2019.x
+Date: Sun, 21 Jul 2019 14:40:13 +0000
+Message-ID: <65229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65228/commits/2d9de166eb288b86cbab04f7bd484cce7e4b24bc
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65229
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kdeconnect/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+As of Unity 2019.1, the Linux editor has moved from experimental to preview support, and is planned to be fully supported by 2019.3. 2018.3 is currently packaged. 
 
-diff --git a/pkgs/applications/misc/kdeconnect/default.nix b/pkgs/applications/misc/kdeconnect/default.nix
-index b92a7ac476c9..d3905c8d3ead 100644
---- a/pkgs/applications/misc/kdeconnect/default.nix
-+++ b/pkgs/applications/misc/kdeconnect/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
- 
-   postInstall = ''
--    wrapProgram $out/lib/libexec/kdeconnectd --prefix PATH : ${lib.makeBinPath [ sshfs ]}
-+    wrapProgram $out/libexec/kdeconnectd --prefix PATH : ${lib.makeBinPath [ sshfs ]}
-   '';
- 
-   enableParallelBuilding = true;
+### Steps to reproduce
+N/A
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+N/A
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65229
