@@ -1,48 +1,160 @@
-From: "totten" <totten@users.noreply.github.com>
+From: "Tim Otten" <totten@civicrm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mysql80: init at 8.0.17
-Date: Sun, 21 Jul 2019 12:32:09 +0000
-Message-ID: <65221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mysql80: init 8.0.16
+Date: Sun, 21 Jul 2019 12:32:10 +0000
+Message-ID: <65221.patch.287c8e0ed918@nixpkgs.nixlore.dev>
+In-Reply-To: <65221@nixpkgs.nixlore.dev>
+References: <65221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65221/commits/287c8e0ed91885fb48f5a38e4f7ca675d29faa05
 X-GitHub-Login: totten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-MySQL 8.0 is a new shiny. Need mysql80 binaries so that we can start testing our app with it.
-
-Related links:
-
-* [MySQL 8.0 Release Notes](https://dev.mysql.com/doc/relnotes/mysql/8.0/en/)
-* [What's New in MySQL 8.0](https://www.mysql.com/why-mysql/white-papers/whats-new-mysql-8-0/)
-
-The PR introduces version ~~8.0.16~~ 8.0.17.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+MySQL 8.0 is a significant iteration after MySQL 5.7.  This patch adds it as
+a parallel build alongside mysql57 (similar to mysql56 and mysql55 before).
 ---
+ pkgs/servers/sql/mysql/8.0-gc-sections.patch | 11 +++
+ pkgs/servers/sql/mysql/8.0.x.nix             | 94 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  7 ++
+ 3 files changed, 112 insertions(+)
+ create mode 100644 pkgs/servers/sql/mysql/8.0-gc-sections.patch
+ create mode 100644 pkgs/servers/sql/mysql/8.0.x.nix
 
-###### Other comments
-
-This is my first submission to nixpkgs. It's just an adaptation of the `mysql57` scripts, with updates for compiler compatibility.
-
-I've done *very light* testing (manually launching `mysqld`; using `mysql` to create a small database+table).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65221
-base-commit: 31a6c5a7b507847221598b0d14dd41e935afea4e
+diff --git a/pkgs/servers/sql/mysql/8.0-gc-sections.patch b/pkgs/servers/sql/mysql/8.0-gc-sections.patch
+new file mode 100644
+index 000000000000..9d4e50733346
+--- /dev/null
++++ b/pkgs/servers/sql/mysql/8.0-gc-sections.patch
+@@ -0,0 +1,11 @@
++--- a/CMakeLists.txt 2019-07-20 22:51:52.000000000 -0700
+++++ b/CMakeLists.txt   2019-07-20 22:53:31.000000000 -0700
++@@ -687,7 +687,7 @@
++
++     # Seemingly --gc-sections causes problems with randomization, so only
++     # turn it on if we are not making a randomized build.
++-    IF (NOT LINK_RANDOMIZE)
+++    IF (NOT LINK_RANDOMIZE AND NOT CMAKE_SYSTEM_NAME MATCHES "Darwin")
++       STRING_APPEND(CMAKE_C_LINK_FLAGS " -Wl,--gc-sections")
++       STRING_APPEND(CMAKE_CXX_LINK_FLAGS " -Wl,--gc-sections")
++     ENDIF()
+\ No newline at end of file
+diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
+new file mode 100644
+index 000000000000..5b93712648dd
+--- /dev/null
++++ b/pkgs/servers/sql/mysql/8.0.x.nix
+@@ -0,0 +1,94 @@
++{ stdenv, fetchurl, cmake, bison
++, boost, libedit, libevent, lz4, ncurses, openssl, protobuf, readline, zlib, perl
++, pkgconfig
++, cctools, CoreServices, developer_cmds }:
++
++# Note: zlib is not required; MySQL can use an internal zlib.
++
++let
++self = stdenv.mkDerivation rec {
++  name = "mysql-${version}";
++  version = "8.0.16";
++
++  src = fetchurl {
++    url = "https://dev.mysql.com/get/Downloads/MySQL-8.0/mysql-8.0.16.tar.gz";
++    sha256 = "1spa6lkvgww4si0yjs0w4cpyr99gmmvvidsp53gbp2yw42cyi7wd";
++  };
++
++  patches = [
++    ./8.0-gc-sections.patch
++  ];
++
++  preConfigure = stdenv.lib.optional stdenv.isDarwin ''
++    ln -s /bin/ps $TMPDIR/ps
++    export PATH=$PATH:$TMPDIR
++  '';
++
++  nativeBuildInputs = [ cmake bison ];
++
++  buildInputs = [ boost libedit libevent lz4 ncurses openssl pkgconfig protobuf readline zlib ]
++     ++ stdenv.lib.optionals stdenv.isDarwin [ perl cctools CoreServices developer_cmds ];
++
++  enableParallelBuilding = true;
++
++  outputs = [ "out" "static" ];
++
++  cmakeFlags = [
++    "-DFORCE_UNSUPPORTED_COMPILER=1"
++    "-DCMAKE_SKIP_BUILD_RPATH=OFF" # To run libmysql/libmysql_api_test during build.
++    "-DWITH_SSL=yes"
++    "-DWITH_EMBEDDED_SERVER=yes"
++    "-DWITH_UNIT_TESTS=no"
++    "-DWITH_EDITLINE=system"
++    "-DWITH_LIBEVENT=system"
++    "-DWITH_LZ4=system"
++    "-DWITH_PROTOBUF=system"
++    "-DWITH_ZLIB=system"
++    "-DWITH_ARCHIVE_STORAGE_ENGINE=yes"
++    "-DWITH_BLACKHOLE_STORAGE_ENGINE=yes"
++    "-DWITH_FEDERATED_STORAGE_ENGINE=yes"
++    "-DHAVE_IPV6=yes"
++    "-DMYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock"
++    "-DMYSQL_DATADIR=/var/lib/mysql"
++    "-DINSTALL_INFODIR=share/mysql/docs"
++    "-DINSTALL_MANDIR=share/man"
++    "-DINSTALL_PLUGINDIR=lib/mysql/plugin"
++    "-DINSTALL_SCRIPTDIR=bin"
++    "-DINSTALL_INCLUDEDIR=include/mysql"
++    "-DINSTALL_DOCREADMEDIR=share/mysql"
++    "-DINSTALL_SUPPORTFILESDIR=share/mysql"
++    "-DINSTALL_MYSQLSHAREDIR=share/mysql"
++    "-DINSTALL_MYSQLTESTDIR="
++    "-DINSTALL_DOCDIR=share/mysql/docs"
++    "-DINSTALL_SHAREDIR=share/mysql"
++  ];
++
++  CXXFLAGS = "-fpermissive -std=c++14";
++  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
++
++  prePatch = ''
++    sed -i -e "s|/usr/bin/libtool|libtool|" cmake/merge_archives.cmake.in
++  '';
++  postInstall = ''
++    moveToOutput "lib/*.a" $static
++    ln -s libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libmysqlclient_r${stdenv.hostPlatform.extensions.sharedLibrary}
++    find $out -type d -exec chmod 755 {} \;
++  '';
++
++  passthru = {
++    client = self;
++    connector-c = self;
++    server = self;
++    mysqlVersion = "8.0";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = https://www.mysql.com/;
++    description = "The world's most popular open source database";
++    platforms = platforms.unix;
++    license = with licenses; [
++      artistic1 bsd0 bsd2 bsd3 bsdOriginal
++      gpl2 lgpl2 lgpl21 mit publicDomain licenses.zlib
++    ];
++  };
++}; in self
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d388baed8f20..329b9685936f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14594,6 +14594,13 @@ in
+     boost = boost159;
+   };
+ 
++  mysql80 = callPackage ../servers/sql/mysql/8.0.x.nix {
++    inherit (darwin) cctools developer_cmds;
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
++    boost = boost169;
++    stdenv = pkgs.clangStdenv;
++  };
++
+   mysql_jdbc = callPackage ../servers/sql/mysql/jdbc { };
+ 
+   mssql_jdbc = callPackage ../servers/sql/mssql/jdbc { };
