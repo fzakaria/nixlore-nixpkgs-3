@@ -1,16 +1,20 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.6.3 -> 1.7.0
-Date: Sun, 21 Jul 2019 03:01:11 +0000
-Message-ID: <65150.c513515194@nixpkgs.nixlore.dev>
-In-Reply-To: <65150@nixpkgs.nixlore.dev>
-References: <65150@nixpkgs.nixlore.dev>
+Subject: Document how to iterate on failed Haskell builds
+Date: Sun, 21 Jul 2019 03:18:41 +0000
+Message-ID: <65210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65150#issuecomment-513515194
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65210
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj Thanks, but that's the part I got from @worldofpeace  already.
-What I still don't know is how to test it.
+Sometimes building Haskell packages fails. `nix-build --keep-failed` allows us to keep the directory.
+
+But then what? How do we reproduce/iterate on the issue to debug it by `cd`ing into the kept directory?
+
+**That should be documented.**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65210
