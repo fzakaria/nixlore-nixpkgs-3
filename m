@@ -1,21 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] FUNDING: introduce open collective page
-Date: Sun, 21 Jul 2019 20:00:25 +0000
-Message-ID: <64986.rc305633549@nixpkgs.nixlore.dev>
-In-Reply-To: <64986.rc304372651@nixpkgs.nixlore.dev>
-References: <64986@nixpkgs.nixlore.dev> <64986.rc304372651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: fix mytop script
+Date: Sun, 21 Jul 2019 21:08:37 +0000
+Message-ID: <64646.c513587693@nixpkgs.nixlore.dev>
+In-Reply-To: <64646@nixpkgs.nixlore.dev>
+References: <64646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64986#discussion_r305633549
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64646#issuecomment-513587693
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/FUNDING.yml b/.github/FUNDING.yml
-> @@ -1,3 +1,3 @@
->  # These are supported funding model platforms
->  
-> -custom: https://nixos.org/nixos/foundation.html
+@lilyball Thanks for taking a look, I really appreciate it!
 
-Yes, but at this point it's not worth automating given the low yearly amounts.
+I have no access to a mac so I can't do anything about this. I really hate to make this a `platforms.linux` only fix, but I just don't know how else to proceed... As we get closer to 19.09 freeze the number of available options decreases.
