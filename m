@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samplv1: 0.9.8 -> 0.9.9
-Date: Sun, 21 Jul 2019 09:04:20 +0000
-Message-ID: <65186.r264527128@nixpkgs.nixlore.dev>
-In-Reply-To: <65186@nixpkgs.nixlore.dev>
-References: <65186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 19.6.1 -> 19.7.3
+Date: Sun, 21 Jul 2019 09:12:07 +0000
+Message-ID: <65173.r264527393@nixpkgs.nixlore.dev>
+In-Reply-To: <65173@nixpkgs.nixlore.dev>
+References: <65173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65186#pullrequestreview-264527128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65173#pullrequestreview-264527393
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
