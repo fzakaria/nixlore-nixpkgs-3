@@ -1,43 +1,17 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk3: don't multiout demos
-Date: Sun, 21 Jul 2019 19:11:16 +0000
-Message-ID: <65237.patch.8438e3e67f05@nixpkgs.nixlore.dev>
-In-Reply-To: <65237@nixpkgs.nixlore.dev>
-References: <65237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsStatic: improve usability
+Date: Sun, 21 Jul 2019 19:14:53 +0000
+Message-ID: <65213.c513580015@nixpkgs.nixlore.dev>
+In-Reply-To: <65213@nixpkgs.nixlore.dev>
+References: <65213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65237/commits/8438e3e67f05f2600e2def07f5cc58ae214b6267
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65213#issuecomment-513580015
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk+/3.x.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+> this collides with the derivations which have a static output. (but there are only 3 of them https://search.nix.gsc.io/?q=outputs.*static&i=nope&files=&repos=)
 
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index 8c3df083087c..d814bb58fbc8 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -154,17 +154,13 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  # Make all demo related things in dev
--  postFixup =  ''
--    moveToOutput share/icons/hicolor "$dev"
--    moveToOutput share/applications "$dev"
--    moveToOutput share/gsettings-schemas "$dev"
--
-+  # Wrap demos
-+  postFixup =  optionalString (!stdenv.isDarwin) ''
-     demos=(gtk3-demo gtk3-demo-application gtk3-icon-browser gtk3-widget-factory)
- 
-     for program in ''${demos[@]}; do
-       wrapProgram $dev/bin/$program \
--        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$dev/share/gsettings-schemas/${pname}-${version}"
-+        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${pname}-${version}"
-     done
-   '';
- 
+I don't follow, why would an attribute in `stdenv` collide with an output of a derivation? If this is the case, why don't we get collisions from `stdenv.lib`?
