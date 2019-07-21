@@ -1,39 +1,15 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Docker fails to update resolv.conf within container
-Date: Sun, 21 Jul 2019 19:37:51 +0000
-Message-ID: <65239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-disk: 0.1.5.1010 -> 0.1.5.1039
+Date: Sun, 21 Jul 2019 19:38:42 +0000
+Message-ID: <65205.merged.1563737922@nixpkgs.nixlore.dev>
+In-Reply-To: <65205@nixpkgs.nixlore.dev>
+References: <65205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65239
-X-GitHub-Login: chaoflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65205
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Docker uses inotify to watch for changes[1] of the host `/etc/resolv.conf` and to update all container `resolv.conf` accordingly. It seems that `/etc/resolv.conf` being a symlink blocks this from functioning correctly.
-
-```
-$ ls -l /etc/resolv.conf
-lrwxrwxrwx 1 root root 23 21. Jul 21:22 /etc/resolv.conf -> /etc/static/resolv.conf
-$ realpath /etc/resolv.conf
-/run/systemd/resolve/stub-resolv.conf
-```
-
-[1] https://docs.docker.com/v17.09/engine/userguide/networking/default_network/configure-dns/
-
-
-### Steps to reproduce
-
-1. Start a docker container
-2. Change network
-3. Host and container resolv.conf will differ but shouldn't
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/65239
+Merged into master as e21cb9933be2dec8990b29ed388590067798dad6.
