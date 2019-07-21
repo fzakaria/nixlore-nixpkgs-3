@@ -1,35 +1,38 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "Claas Augner" <nixos@caugner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.mailparse: 3.0.2 -> 3.0.3
-Date: Sun, 21 Jul 2019 17:28:50 +0000
-Message-ID: <65232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.mailparse: 3.0.2 -> 3.0.3
+Date: Sun, 21 Jul 2019 17:28:51 +0000
+Message-ID: <65232.patch.2c55fe18bacb@nixpkgs.nixlore.dev>
+In-Reply-To: <65232@nixpkgs.nixlore.dev>
+References: <65232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65232/commits/2c55fe18bacb4634faa1ee4ea02898a626df42ee
 X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Mailparse was not yet compatible with PHP 7.3, but version 3.0.3 is.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Mailparse 3.0.3 adds PHP 7.3 compatibility.
 ---
+ pkgs/top-level/php-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65232
-base-commit: bc418837d540822b4babece9fddf536c441fe1b1
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 080754b4b1ff..3b7bb5692a22 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -189,11 +189,11 @@ let
+     buildInputs = [ (if isPhp73 then pkgs.pcre2 else pkgs.pcre) ];
+   };
+ 
+-  mailparse = assert !isPhp73; buildPecl rec {
+-    version = "3.0.2";
++  mailparse = buildPecl rec {
++    version = "3.0.3";
+     pname = "mailparse";
+ 
+-    sha256 = "0fw447ralqihsjnn0fm2hkaj8343cvb90v0d1wfclgz49256y6nq";
++    sha256 = "00nk14jbdbln93mx3ag691avc11ff94hkadrcv5pn51c6ihsxbmz";
+   };
+ 
+   memcached = buildPecl rec {
