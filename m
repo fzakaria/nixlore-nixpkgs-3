@@ -1,17 +1,33 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsStatic: improve usability
-Date: Sun, 21 Jul 2019 19:24:11 +0000
-Message-ID: <65213.c513580684@nixpkgs.nixlore.dev>
-In-Reply-To: <65213@nixpkgs.nixlore.dev>
-References: <65213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helio-workstation: init at 2.2
+Date: Sun, 21 Jul 2019 19:26:19 +0000
+Message-ID: <65238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65213#issuecomment-513580684
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65238
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't follow, why would an attribute in stdenv collide with an output of a derivation? 
+###### Motivation for this change
 
-Since glibc has a `static` output, `glibc.static` already exists (and is a derivation, not a boolean).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65238
+base-commit: 8e4c2ffce43cae6445e5b0cb9bf82abce064a8a6
