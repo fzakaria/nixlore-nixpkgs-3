@@ -1,22 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pythonPackages.cherrypy: fix build
-Date: Sun, 21 Jul 2019 17:40:31 +0000
-Message-ID: <65217.rc305628467@nixpkgs.nixlore.dev>
-In-Reply-To: <65217.rc305627520@nixpkgs.nixlore.dev>
-References: <65217@nixpkgs.nixlore.dev> <65217.rc305627520@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2019 17:44:13 +0000
+Message-ID: <65217.rc305628595@nixpkgs.nixlore.dev>
+In-Reply-To: <65217.patch.9b6ddb3c2bd7@nixpkgs.nixlore.dev>
+References: <65217@nixpkgs.nixlore.dev> <65217.patch.9b6ddb3c2bd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65217#discussion_r305628467
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65217#discussion_r305628595
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix b/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix
-> @@ -0,0 +1,22 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, setuptools_scm, pytest }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "setuptools_scm_git_archive";
+> diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
+> @@ -1,39 +1,29 @@
+> [...]
+> -    substituteInPlace setup.py --replace "use_scm_version=True" "version=\"${version}\"" \
+> -  --replace "'setuptools_scm>=1.15.0'," "" \
+> -  --replace "'setuptools_scm_git_archive>=1.0'," "" \
+> -  '';
+> +  checkInputs = [ pytest pytestcov portend backports_unittest-mock pytest-mock pytest-testmon pyopenssl requests trustme requests-unixsocket ];
+>  
+> +  # Disable doctest plugin because times out
+> +  # Deselect test_bind_addr_unix because times out on darwin
 
-I've updated the pname to the pypi name, and updated fetchPypi accordingly
+Is it possible that we could see both of these tests failing because of timeouts on hydra regardless of platform?
