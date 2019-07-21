@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-wireguard-exporter: 2.0.1 -> 3.0.0
-Date: Sun, 21 Jul 2019 20:19:23 +0000
-Message-ID: <65225.merged.1563740363@nixpkgs.nixlore.dev>
-In-Reply-To: <65225@nixpkgs.nixlore.dev>
-References: <65225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add spotifyd package and service
+Date: Sun, 21 Jul 2019 20:35:25 +0000
+Message-ID: <65092.r264553338@nixpkgs.nixlore.dev>
+In-Reply-To: <65092@nixpkgs.nixlore.dev>
+References: <65092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65225
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65092#pullrequestreview-264553338
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc418837d540822b4babece9fddf536c441fe1b1.
+Approved.
+
+:+1: LGTM
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
