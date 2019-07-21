@@ -1,19 +1,34 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "steshaw" <steshaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Provide more assistance for users to find SSL certificates (the "unable to get local issuer certificate" problem)
-Date: Wed, 08 May 2019 12:59:17 +0000
-Message-ID: <3382.c490475790@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2019 23:18:10 +0000
+Message-ID: <3382.c513596055@nixpkgs.nixlore.dev>
 In-Reply-To: <3382@nixpkgs.nixlore.dev>
 References: <3382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-490475790
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-513596055
+X-GitHub-Login: steshaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those wondering why fetchgit normally works but their own custom fetcher isn't working, probably this: https://github.com/NixOS/nixpkgs/blob/7261ffc18e28eeecc318db5f4e34e9a3b8cef438/pkgs/build-support/fetchgit/default.nix#L64
+Ran into this problem today in a nix-shell FHS environment where my build git clones over https. The solution was similar to [this comment](https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-197314856); added cacert to `targetPkgs` and defined `GIT_SSL_CAINFO` in the `fhs.nix`:
 
-In fact, cacert has a setup hook https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/misc/cacert/setup-hook.sh
+```nix
+# ...
+{
+  name = "fhs";
+  targetPkgs = pkgs: with pkgs; [
+    # ...
+    cacert
+    # ...
+  ];
 
-Edit: ah, but the variables are named different.
+  # ...
+  profile = ''
+    PS1="\n$PS1\n\$ "
+    export GIT_SSL_CAINFO=~/.nix-profile/etc/ssl/certs/ca-bundle.crt
+  '';
+  # ...
+}
+```
