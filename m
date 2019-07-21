@@ -1,30 +1,27 @@
-From: =?utf-8?q?=C5=81ukasz_Jan_Niemier?= <lukasz@niemier.pl>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Fix infinite recursion
-Date: Sun, 21 Jul 2019 17:49:36 +0000
-Message-ID: <65233.patch.a780caacfaa2@nixpkgs.nixlore.dev>
-In-Reply-To: <65233@nixpkgs.nixlore.dev>
-References: <65233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grub: add support for passwords
+Date: Sun, 21 Jul 2019 17:55:03 +0000
+Message-ID: <65231.rc305628998@nixpkgs.nixlore.dev>
+In-Reply-To: <65231.patch.37ec7c488a35@nixpkgs.nixlore.dev>
+References: <65231@nixpkgs.nixlore.dev> <65231.patch.37ec7c488a35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65233/commits/a780caacfaa2673f675bf7e6debc6e1582ec8bef
-X-GitHub-Login: hauleth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#discussion_r305628998
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/generic-builder.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+> @@ -137,6 +138,56 @@ in
+> [...]
+> +      users = mkOption {
+> +        default = {};
+> +        example = {
+> +          root = { password_pbkdf2_file = "/path/to/file"; };
+> +        };
+> +        description = ''
+> +          User accounts for GRUB. When specified, the GRUB command line and
+> +          all boot options except the default are password-protected.
 
-diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-index e71b00b7e5ea..eb1af4f9ebc4 100644
---- a/pkgs/development/interpreters/erlang/generic-builder.nix
-+++ b/pkgs/development/interpreters/erlang/generic-builder.nix
-@@ -17,7 +17,6 @@
- , enableThreads ? true
- , enableSmpSupport ? true
- , enableKernelPoll ? true
--, openssl ? openssl
- , javacSupport ? false, javacPackages ? [ openjdk ]
- , odbcSupport ? false, odbcPackages ? [ unixODBC ]
- , wxSupport ? true, wxPackages ? [ libGLU_combined wxGTK xorg.libX11 ]
+It's probably good to add a warning that the passwords and hashes will be stored in the `/nix/store` world readable. And in `/boot/grub/grub.cfg`, I think.
