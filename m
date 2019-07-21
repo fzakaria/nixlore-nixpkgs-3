@@ -1,56 +1,47 @@
-From: "Florian Engel" <florianengel39@gmail.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lolcat: 99.9.69 -> 99.9.99
-Date: Sun, 21 Jul 2019 11:22:27 +0000
-Message-ID: <65218.patch.8e04c3cbf10a@nixpkgs.nixlore.dev>
-In-Reply-To: <65218@nixpkgs.nixlore.dev>
-References: <65218@nixpkgs.nixlore.dev>
+Subject: nvidiaLegacy390 fails to build with linux_latest
+Date: Sun, 21 Jul 2019 11:32:39 +0000
+Message-ID: <65219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65218/commits/8e04c3cbf10a206ad6a3a01d70725a281924c1f3
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65219
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lolcat/Gemfile.lock | 2 +-
- pkgs/tools/misc/lolcat/gemset.nix   | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/misc/lolcat/Gemfile.lock b/pkgs/tools/misc/lolcat/Gemfile.lock
-index fbb9b673dbcf..f6aa88bbdea1 100644
---- a/pkgs/tools/misc/lolcat/Gemfile.lock
-+++ b/pkgs/tools/misc/lolcat/Gemfile.lock
-@@ -1,7 +1,7 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    lolcat (99.9.69)
-+    lolcat (99.9.99)
-       manpages (~> 0.6.1)
-       optimist (~> 3.0.0)
-       paint (~> 2.0.0)
-diff --git a/pkgs/tools/misc/lolcat/gemset.nix b/pkgs/tools/misc/lolcat/gemset.nix
-index cfd2467d922d..f21e5637993d 100644
---- a/pkgs/tools/misc/lolcat/gemset.nix
-+++ b/pkgs/tools/misc/lolcat/gemset.nix
-@@ -5,10 +5,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0d1yh2ikyhyh7am4qznd6fzv2pyvk82xrnsrsbbyxzcqfz9x6aa9";
-+      sha256 = "0422869sf6hif1nrfzi8fwklnrdqj6hxxwg3403xvd9d50yndrn4";
-       type = "gem";
-     };
--    version = "99.9.69";
-+    version = "99.9.99";
-   };
-   manpages = {
-     groups = ["default"];
-@@ -40,4 +40,4 @@
-     };
-     version = "2.0.3";
-   };
--}
-\ No newline at end of file
-+}
+On my machine using nixos-unstable the upgrade process does not finish due to following error:
+
+```
+/build/kernel/nvidia-uvm/uvm8_tools.c:207:13: error: conflicting types for 'put_user_pages'
+ static void put_user_pages(struct page **pages, NvU64 page_count)
+             ^~~~~~~~~~~~~~
+In file included from /build/kernel/common/inc/nv-pgprot.h:17:0,
+                 from /build/kernel/common/inc/nv-linux.h:20,
+                 from /build/kernel/nvidia-uvm/uvm_linux.h:41,
+                 from /build/kernel/nvidia-uvm/uvm_common.h:48,
+                 from /build/kernel/nvidia-uvm/uvm8_tools.c:23:
+/nix/store/bbinqzylgdar5miiarys92z1vyj86026-linux-5.2-dev/lib/modules/5.2.0/source/include/linux/mm.h:1075:6: note: previous declaration of 'put_user_pages' was here
+ void put_user_pages(struct page **pages, unsigned long npages);
+      ^~~~~~~~~~~~~~
+```
+
+### Steps to reproduce
+
+* run `nixos-rebuild switch --upgrade`
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.1.16, NixOS, 19.09pre184855.beff2f8d75e (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre185259.362be9608c3"`
+ - channels(nek0): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65219
