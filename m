@@ -1,45 +1,49 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] pythonPackages.pytest-testmon: 0.9.16 -> 0.9.18
-Date: Sun, 21 Jul 2019 09:42:59 +0000
-Message-ID: <65217.patch.94ae9f4ed542@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pythonPackages.tempora: enable tests
+Date: Sun, 21 Jul 2019 09:43:00 +0000
+Message-ID: <65217.patch.5ac577f1a252@nixpkgs.nixlore.dev>
 In-Reply-To: <65217@nixpkgs.nixlore.dev>
 References: <65217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65217/commits/94ae9f4ed542d5171104f551919b8db936123147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65217/commits/5ac577f1a25235b8093eaa10a70a6e2ca6c61c7a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-testmon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tempora/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
-index 1a4cc260ff44..17fb56a0588b 100644
---- a/pkgs/development/python-modules/pytest-testmon/default.nix
-+++ b/pkgs/development/python-modules/pytest-testmon/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
+index 861054ed948f..10de193866b3 100644
+--- a/pkgs/development/python-modules/tempora/default.nix
++++ b/pkgs/development/python-modules/tempora/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildPythonPackage, fetchPypi
+-, setuptools_scm
++, setuptools_scm, pytest, freezegun, backports_unittest-mock
+ , six, pytz, jaraco_functools }:
  
  buildPythonPackage rec {
-   pname = "pytest-testmon";
--  version = "0.9.16";
-+  version = "0.9.18";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "df00594e55f8f8f826e0e345dc23863ebac066eb749f8229c515a0373669c5bb";
-+    sha256 = "05648f9b22aeeda9d32e61b46fa78c9ff28f217d69005b3b19ffb75d5992187e";
+@@ -11,12 +11,17 @@ buildPythonPackage rec {
+     sha256 = "cb60b1d2b1664104e307f8e5269d7f4acdb077c82e35cd57246ae14a3427d2d6";
    };
  
-   buildInputs = [ pytest ];
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   checkInputs = [ pytest ];
+-  doCheck = false;
+-
+   buildInputs = [ setuptools_scm ];
  
-   checkPhase = ''
--    pytest test
-+    pytest --deselect=test/test_testmon.py::TestmonDeselect::test_dependent_testmodule
-   '';
+   propagatedBuildInputs = [ six pytz jaraco_functools ];
  
++  checkInputs = [ pytest freezegun backports_unittest-mock ];
++
++  checkPhase = ''
++    substituteInPlace pytest.ini --replace "--flake8" ""
++    pytest
++  '';
++
    meta = with lib; {
+     description = "Objects and routines pertaining to date and time";
+     homepage = https://github.com/jaraco/tempora;
