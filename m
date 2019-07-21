@@ -1,27 +1,29 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Unity3D to 2019.x
-Date: Sun, 21 Jul 2019 14:40:13 +0000
-Message-ID: <65229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xygrib: init at 1.2.6.1
+Date: Sun, 21 Jul 2019 14:56:54 +0000
+Message-ID: <65085.rc305622249@nixpkgs.nixlore.dev>
+In-Reply-To: <65085.patch.78eac95d233a@nixpkgs.nixlore.dev>
+References: <65085@nixpkgs.nixlore.dev> <65085.patch.78eac95d233a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65229
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65085#discussion_r305622249
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-As of Unity 2019.1, the Linux editor has moved from experimental to preview support, and is planned to be fully supported by 2019.3. 2018.3 is currently packaged. 
+> diff --git a/pkgs/applications/misc/xygrib/default.nix b/pkgs/applications/misc/xygrib/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "XyGrib";
+> +    rev = "v${version}";
+> +    sha256 = "0xzsm8pr0zjk3f8j880fg5n82jyxn8xf1330qmmq1fqv7rsrg9ia";
+> +   };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ bzip2 qt5.full libnova proj openjpeg libpng makeWrapper ];
+> +  cmakeFlags="-DOPENJPEG_INCLUDE_DIR=${openjpeg.dev}/include/openjpeg-2.3";
 
-### Steps to reproduce
-N/A
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-N/A
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/65229
+```suggestion
+  cmakeFlags= [ "-DOPENJPEG_INCLUDE_DIR=${openjpeg.dev}/include/openjpeg-2.3" ];
+```
