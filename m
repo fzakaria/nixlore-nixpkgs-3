@@ -1,97 +1,98 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/lib/test-driver: add wait_for_console_text
-Date: Sun, 21 Jul 2019 16:43:33 +0000
-Message-ID: <65231.patch.b520055df6c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests: add test for grub authentication
+Date: Sun, 21 Jul 2019 16:43:34 +0000
+Message-ID: <65231.patch.33c4a4bdd52a@nixpkgs.nixlore.dev>
 In-Reply-To: <65231@nixpkgs.nixlore.dev>
 References: <65231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231/commits/b520055df6c9913ef4ddbc931a1635516433a7a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231/commits/33c4a4bdd52a750205046cc85775e6caea342868
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This method is similar to wait_for_text but is based on matching
-serial console lines instead of the VGA output.
 ---
- .../development/writing-nixos-tests.xml       | 12 ++++++++++
- nixos/lib/test-driver/test-driver.py          | 23 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/grub.nix      | 60 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 61 insertions(+)
+ create mode 100644 nixos/tests/grub.nix
 
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.xml b/nixos/doc/manual/development/writing-nixos-tests.xml
-index 150bea8c2d86..ff37b3b2f6f3 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.xml
-+++ b/nixos/doc/manual/development/writing-nixos-tests.xml
-@@ -360,6 +360,18 @@ start_all()
-      </note>
-     </listitem>
-    </varlistentry>
-+   <varlistentry>
-+    <term>
-+     <methodname>wait_for_console_text</methodname>
-+    </term>
-+    <listitem>
-+     <para>
-+      Wait until the supplied regular expressions match a line of the serial
-+      console output. This method is useful when OCR is not possibile or
-+      accurate enough.
-+     </para>
-+    </listitem>
-+   </varlistentry>
-    <varlistentry>
-     <term>
-      <methodname>wait_for_window</methodname>
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index e7b05968b079..0c1946387ae9 100644
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -3,6 +3,8 @@ from contextlib import contextmanager, _GeneratorContextManager
- from queue import Queue, Empty
- from typing import Tuple, Any, Callable, Dict, Iterator, Optional, List
- from xml.sax.saxutils import XMLGenerator
-+import queue
-+import io
- import _thread
- import atexit
- import base64
-@@ -671,6 +673,22 @@ class Machine:
-         with self.nested("waiting for {} to appear on screen".format(regex)):
-             retry(screen_matches)
- 
-+    def wait_for_console_text(self, regex: str) -> None:
-+        self.log("waiting for {} to appear on console".format(regex))
-+        # Buffer the console output, this is needed
-+        # to match multiline regexes.
-+        console = io.StringIO()
-+        while True:
-+            try:
-+                console.write(self.last_lines.get())
-+            except queue.Empty:
-+                self.sleep(1)
-+                continue
-+            console.seek(0)
-+            matches = re.search(regex, console.read())
-+            if matches is not None:
-+                return
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7056d414e9e9..5ac7e73977bb 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -124,6 +124,7 @@ in
+   grafana = handleTest ./grafana.nix {};
+   graphite = handleTest ./graphite.nix {};
+   graylog = handleTest ./graylog.nix {};
++  grub = handleTest ./grub.nix {};
+   gvisor = handleTest ./gvisor.nix {};
+   hadoop.hdfs = handleTestOn [ "x86_64-linux" ] ./hadoop/hdfs.nix {};
+   hadoop.yarn = handleTestOn [ "x86_64-linux" ] ./hadoop/yarn.nix {};
+diff --git a/nixos/tests/grub.nix b/nixos/tests/grub.nix
+new file mode 100644
+index 000000000000..84bfc90955b5
+--- /dev/null
++++ b/nixos/tests/grub.nix
+@@ -0,0 +1,60 @@
++import ./make-test-python.nix ({ lib, ... }: {
++  name = "grub";
 +
-     def send_key(self, key: str) -> None:
-         key = CHAR_TO_KEY.get(key, key)
-         self.send_monitor_command("sendkey {}".format(key))
-@@ -734,11 +752,16 @@ class Machine:
-         self.monitor, _ = self.monitor_socket.accept()
-         self.shell, _ = self.shell_socket.accept()
- 
-+        # Store last serial console lines for use
-+        # of wait_for_console_text
-+        self.last_lines: Queue = Queue()
++  meta = with lib.maintainers; {
++    maintainers = [ rnhmjoj ];
++  };
 +
-         def process_serial_output() -> None:
-             assert self.process.stdout is not None
-             for _line in self.process.stdout:
-                 # Ignore undecodable bytes that may occur in boot menus
-                 line = _line.decode(errors="ignore").replace("\r", "").rstrip()
-+                self.last_lines.put(line)
-                 eprint("{} # {}".format(self.name, line))
-                 self.logger.enqueue({"msg": line, "machine": self.name})
- 
++  machine = { ... }: {
++    virtualisation.useBootLoader = true;
++
++    boot.loader.timeout = null;
++    boot.loader.grub = {
++      enable = true;
++      users.alice.password = "supersecret";
++
++      # OCR is not accurate enough
++      extraConfig = "serial; terminal_output serial";
++    };
++  };
++
++  testScript = ''
++    def grub_login_as(user, password):
++        """
++        Enters user and password to log into GRUB
++        """
++        machine.wait_for_console_text("Enter username:")
++        machine.send_chars(user + "\n")
++        machine.wait_for_console_text("Enter password:")
++        machine.send_chars(password + "\n")
++
++
++    def grub_select_all_configurations():
++        """
++        Selects "All configurations" from the GRUB menu
++        to trigger a login request.
++        """
++        machine.send_monitor_command("sendkey down")
++        machine.send_monitor_command("sendkey ret")
++
++
++    machine.start()
++
++    # wait for grub screen
++    machine.wait_for_console_text("GNU GRUB")
++
++    grub_select_all_configurations()
++    with subtest("Invalid credentials are rejected"):
++        grub_login_as("wronguser", "wrongsecret")
++        machine.wait_for_console_text("error: access denied.")
++
++    grub_select_all_configurations()
++    with subtest("Valid credentials are accepted"):
++        grub_login_as("alice", "supersecret")
++        machine.send_chars("\n")  # press enter to boot
++        machine.wait_for_console_text("Linux version")
++
++    with subtest("Machine boots correctly"):
++        machine.wait_for_unit("multi-user.target")
++  '';
++})
