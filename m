@@ -1,16 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slack: 3.4.2 -> 4.0.0
-Date: Sun, 21 Jul 2019 13:55:00 +0000
-Message-ID: <65084.c513556617@nixpkgs.nixlore.dev>
-In-Reply-To: <65084@nixpkgs.nixlore.dev>
-References: <65084@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy390 fails to build with linux_latest
+Date: Sun, 21 Jul 2019 14:09:04 +0000
+Message-ID: <65219.c513557712@nixpkgs.nixlore.dev>
+In-Reply-To: <65219@nixpkgs.nixlore.dev>
+References: <65219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65084#issuecomment-513556617
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65219#issuecomment-513557712
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right but it's somebody else's code. If it doesn't work correctly, that should be fixed upstream.
-In this case, we'll need lacour/slack-night-mode#235
+I'm sorry, but I'm constrained by the hardware I have. Do you have any suggestions what I can do about this problem other than getting new(er) hardware or downgrading to nixos-stable?
