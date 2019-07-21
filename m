@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: init at 2019-05-03
-Date: Fri, 19 Jul 2019 23:34:32 +0000
-Message-ID: <58312.closed.1563579272@nixpkgs.nixlore.dev>
-In-Reply-To: <58312@nixpkgs.nixlore.dev>
-References: <58312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] composer2nix and phpPackages.language-server: init at 5.4.6
+Date: Sun, 21 Jul 2019 11:53:45 +0000
+Message-ID: <58208.c513547109@nixpkgs.nixlore.dev>
+In-Reply-To: <58208@nixpkgs.nixlore.dev>
+References: <58208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58312
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58208#issuecomment-513547109
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@svanderburg Would you be able to provide some feedback on the approach here? Your input could help @etu provide a fair bit of value to the `php` ecosystem in nixpkgs.
