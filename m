@@ -1,42 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fxlinuxprint: init at 1.1.2-1
-Date: Sun, 21 Jul 2019 17:20:11 +0000
-Message-ID: <65196.r264546553@nixpkgs.nixlore.dev>
-In-Reply-To: <65196@nixpkgs.nixlore.dev>
-References: <65196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.cherrypy: fix build
+Date: Sun, 21 Jul 2019 17:28:30 +0000
+Message-ID: <65217.rc305628024@nixpkgs.nixlore.dev>
+In-Reply-To: <65217.rc305627520@nixpkgs.nixlore.dev>
+References: <65217@nixpkgs.nixlore.dev> <65217.rc305627520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65196#pullrequestreview-264546553
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65217#discussion_r305628024
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix b/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, buildPythonPackage, fetchPypi, setuptools_scm, pytest }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "setuptools_scm_git_archive";
 
-Tree Output
-```
-├── etc
-│   └── cups
-│       ├── mimefx.convs
-│       └── mimefx.types
-├── lib
-│   └── cups
-│       └── filter
-│           ├── pdftopdffx
-│           ├── pdftopjlfx
-│           └── pstopdffx
-└── share
-    ├── cups
-    │   └── model
-    │       └── fxlinuxprint.ppd.gz
-    ├── doc
-    │   └── fxlinuxprint
-    │       ├── changelog.Debian.gz
-    │       └── copyright
-    └── ppd
-        └── FujiXerox
-
-12 directories, 8 files
-```
-Do we really need to install the stuff at `share/doc`? Doesn't look like useful docs.
+Ideally it is also the normalized name, however, then likely fetchPypi needs a different value
