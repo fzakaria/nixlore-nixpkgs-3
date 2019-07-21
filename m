@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cassandra: Argument list too long
-Date: Sun, 21 Jul 2019 03:30:17 +0000
-Message-ID: <62765.c513516260@nixpkgs.nixlore.dev>
-In-Reply-To: <62765@nixpkgs.nixlore.dev>
-References: <62765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AgdaStdlib: 1.0 -> 1.0.1
+Date: Sun, 21 Jul 2019 06:32:56 +0000
+Message-ID: <62735.merged.1563690776@nixpkgs.nixlore.dev>
+In-Reply-To: <62735@nixpkgs.nixlore.dev>
+References: <62735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62765#issuecomment-513516260
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62735
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be closed now that #59179 is merged?
+Merged into master as 8edeb925d249ad9964af20cc13e8c70bf77d745b.
