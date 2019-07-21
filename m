@@ -1,57 +1,31 @@
-From: "Yegor Timoshenko" <yegortimoshenko@transumption.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] utsushi: minor nitpicks
-Date: Sun, 21 Jul 2019 13:29:19 +0000
-Message-ID: <65223.patch.f7d59142981e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] utsushi: set pname to utsushi (review feedback)
+Date: Sun, 21 Jul 2019 13:29:20 +0000
+Message-ID: <65223.patch.32751f368192@nixpkgs.nixlore.dev>
 In-Reply-To: <65223@nixpkgs.nixlore.dev>
 References: <65223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65223/commits/f7d59142981ec89ad534ecfe752d5502ddafa8a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65223/commits/32751f36819297894bfbcf448a514ab21cc103fe
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/drivers/utsushi/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/misc/drivers/utsushi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/misc/drivers/utsushi/default.nix b/pkgs/misc/drivers/utsushi/default.nix
-index 8b885e767c83..b300b9f0d2a8 100644
+index b300b9f0d2a8..328e8ce45625 100644
 --- a/pkgs/misc/drivers/utsushi/default.nix
 +++ b/pkgs/misc/drivers/utsushi/default.nix
-@@ -1,7 +1,6 @@
--{stdenv, fetchurl, autoreconfHook, boost, gtkmm2,
--pkg-config, libtool, udev, libjpeg, file, texlive,
--libusb, libtiff, imagemagick, sane-backends, tesseract,
--}:
-+{ stdenv, fetchurl, autoreconfHook, boost, gtkmm2
-+, pkg-config, libtool, udev, libjpeg, file, texlive
-+, libusb, libtiff, imagemagick, sane-backends, tesseract }:
+@@ -10,7 +10,7 @@ scanner models. Those are not (yet ?) packaged here.
+ */
  
- /*
- Alternatively, this package could use the "community source" at 
-@@ -24,6 +23,7 @@ stdenv.mkDerivation rec {
-     autoreconfHook
-     libtool
-   ];
-+
-   buildInputs = [
-     boost
-     libusb
-@@ -68,11 +68,11 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+ stdenv.mkDerivation rec {
+-  pname = "imagescanv3";
++  pname = "utsushi";
+   version = "3.57.0";
  
-   meta = {
--    description = "sane-utsushi backend for some epson scanners.";
-+    description = "SANE utsushi backend for some Epson scanners";
-     longDescription = ''
--        Imagescanv3 (aka utsushi) scanner driver.
--        Non free plugins are not included so no network support.
--        To use the sane backend, in /etc/nixos/configuration.nix:
-+        ImageScanV3 (aka utsushi) scanner driver.
-+        Non-free plugins are not included so no network support.
-+        To use the SANE backend, in /etc/nixos/configuration.nix:
- 
-         hardware.sane = {
-           enable = true;
+   src = fetchurl {
