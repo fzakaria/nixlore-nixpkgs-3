@@ -1,27 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hauleth" <hauleth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.cherrypy: fix build
-Date: Sun, 21 Jul 2019 17:44:13 +0000
-Message-ID: <65217.rc305628595@nixpkgs.nixlore.dev>
-In-Reply-To: <65217.patch.9b6ddb3c2bd7@nixpkgs.nixlore.dev>
-References: <65217@nixpkgs.nixlore.dev> <65217.patch.9b6ddb3c2bd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Allow overriding SSL library in Erlang
+Date: Sun, 21 Jul 2019 17:49:32 +0000
+Message-ID: <65233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65217#discussion_r305628595
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65233
+X-GitHub-Login: hauleth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
-> @@ -1,39 +1,29 @@
-> [...]
-> -    substituteInPlace setup.py --replace "use_scm_version=True" "version=\"${version}\"" \
-> -  --replace "'setuptools_scm>=1.15.0'," "" \
-> -  --replace "'setuptools_scm_git_archive>=1.0'," "" \
-> -  '';
-> +  checkInputs = [ pytest pytestcov portend backports_unittest-mock pytest-mock pytest-testmon pyopenssl requests trustme requests-unixsocket ];
->  
-> +  # Disable doctest plugin because times out
-> +  # Deselect test_bind_addr_unix because times out on darwin
+###### Motivation for this change
 
-Is it possible that we could see both of these tests failing because of timeouts on hydra regardless of platform?
+Erlang uses OpenSSL only as a primitives provider and without ability to
+replace library we are cut out of using newer primitives (for example
+Ed25519 is not available when built with OpenSSL 1.0.2).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65233
+base-commit: f426173e30d2f7dcc151b3d67a29ee6e8ca39c1a
