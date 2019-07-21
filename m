@@ -1,22 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.cherrypy: fix build
-Date: Sun, 21 Jul 2019 17:28:30 +0000
-Message-ID: <65217.rc305628024@nixpkgs.nixlore.dev>
-In-Reply-To: <65217.rc305627520@nixpkgs.nixlore.dev>
-References: <65217@nixpkgs.nixlore.dev> <65217.rc305627520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.mailparse: 3.0.2 -> 3.0.3
+Date: Sun, 21 Jul 2019 17:28:50 +0000
+Message-ID: <65232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65217#discussion_r305628024
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65232
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix b/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix
-> @@ -0,0 +1,22 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, setuptools_scm, pytest }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "setuptools_scm_git_archive";
+###### Motivation for this change
 
-Ideally it is also the normalized name, however, then likely fetchPypi needs a different value
+Mailparse was not yet compatible with PHP 7.3, but version 3.0.3 is.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65232
+base-commit: bc418837d540822b4babece9fddf536c441fe1b1
