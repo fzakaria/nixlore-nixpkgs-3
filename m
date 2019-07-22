@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.zarr: init at 2.3.2
-Date: Mon, 22 Jul 2019 11:50:56 +0000
-Message-ID: <65027.c513759361@nixpkgs.nixlore.dev>
-In-Reply-To: <65027@nixpkgs.nixlore.dev>
-References: <65027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerUpdateScript: init and use
+Date: Mon, 22 Jul 2019 12:02:48 +0000
+Message-ID: <64822.merged.1563796968@nixpkgs.nixlore.dev>
+In-Reply-To: <64822@nixpkgs.nixlore.dev>
+References: <64822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65027#issuecomment-513759361
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64822
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ready for merge this is has been tested on osx and linux with all tests and passes
+Merged into master as 7136e0d0a6f61734994c566e2cc72fd75733b873.
