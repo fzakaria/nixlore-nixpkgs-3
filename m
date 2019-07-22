@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disk_indicator: 2014-05-19 -> 2018-12-18
-Date: Mon, 22 Jul 2019 07:41:16 +0000
-Message-ID: <65230.c513678257@nixpkgs.nixlore.dev>
-In-Reply-To: <65230@nixpkgs.nixlore.dev>
-References: <65230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fxlinuxprintutil: init at 1.1.1-1
+Date: Mon, 22 Jul 2019 07:41:17 +0000
+Message-ID: <65250.rc305709450@nixpkgs.nixlore.dev>
+In-Reply-To: <65250@nixpkgs.nixlore.dev>
+References: <65250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65230#issuecomment-513678257
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65250#discussion_r305709450
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cyplo, I just realized that this is your first PR, so I would also like to welcome you to our community and thank you for your contribution.
+> diff --git a/pkgs/misc/cups/drivers/fxlinuxprintutil/default.nix b/pkgs/misc/cups/drivers/fxlinuxprintutil/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  src = fetchzip {
+> +    url = "https://onlinesupport.fujixerox.com/driver_downloads/fxlinuxpdf112119031.zip";
+> +    sha256 = "1mv07ch6ysk9bknfmjqsgxb803sj6vfin29s9knaqv17jvgyh0n3";
+> +    curlOpts = "--user-agent Mozilla/5.0";  # HTTP 410 otherwise
+> +  };
+> +
+> +  patches = [ ./fxlputil.patch ./fxlputil.tcl.patch ./fxlocalechk.tcl.patch ];
+
+don't think I can appropriately review patches for `tcl`. did you author them @delan?
