@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: 0.18.2 -> 0.18.3
-Date: Mon, 22 Jul 2019 11:08:47 +0000
-Message-ID: <65075.c513747279@nixpkgs.nixlore.dev>
-In-Reply-To: <65075@nixpkgs.nixlore.dev>
-References: <65075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slack: 3.4.2 -> 4.0.0
+Date: Mon, 22 Jul 2019 11:11:11 +0000
+Message-ID: <65084.c513747968@nixpkgs.nixlore.dev>
+In-Reply-To: <65084@nixpkgs.nixlore.dev>
+References: <65084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65075#issuecomment-513747279
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65084#issuecomment-513747968
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle can you run it through a debugger and generate a stack trace ?
+LGTM :+1:
