@@ -1,54 +1,22 @@
-From: "Max Wittig" <max.wittig@siemens.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-runner: 12.0.2 -> 12.1.0
-Date: Mon, 22 Jul 2019 06:31:05 +0000
-Message-ID: <65249.patch.bc6366b72851@nixpkgs.nixlore.dev>
-In-Reply-To: <65249@nixpkgs.nixlore.dev>
-References: <65249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rescuetime: 2.14.2.1 -> 2.14.3.1
+Date: Mon, 22 Jul 2019 06:58:48 +0000
+Message-ID: <65243.r264628140@nixpkgs.nixlore.dev>
+In-Reply-To: <65243@nixpkgs.nixlore.dev>
+References: <65243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65249/commits/bc6366b728511cbc01696bb93cc4825e0af21ee2
-X-GitHub-Login: max-wittig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65243#pullrequestreview-264628140
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Corresponding runner for GitLab version 12.1.0
+Approved.
 
-Changelog: https://gitlab.com/gitlab-org/gitlab-runner/blob/12-1-stable/CHANGELOG.md
----
- .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg evals
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index a93b791f7e6a..3ced385e9da8 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
- 
- let
--  version = "12.0.2";
-+  version = "12.1.0";
-   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
-   docker_x86_64 = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
--    sha256 = "0b1xkksd4rgqvjahp5bf53sk887z2fxwr7rf8vqs9j9aw54zm5cn";
-+    sha256 = "0zrlprzbjnssrf0qjb80fy50ypryrqhmkqrpad68bnsz7da34idk";
-   };
- 
-   docker_arm = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
--    sha256 = "1cjl64g3ymnrs9c3fl28aydfzf18ik4vnjcvijv28c3gm1i6chs0";
-+    sha256 = "0zsin76qiq46w675wdkaz3ng1i9szad3hzmk5dngdnr59gq5mqhk";
-   };
- in
- buildGoPackage rec {
-@@ -29,7 +29,7 @@ buildGoPackage rec {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "0cbh11libcyfdgrvnl1aa11x90ac7zgn1d9myc4dwmqzfdm4kdlb";
-+    sha256 = "0npjgarbwih8j2ih1mshwyp4nj9h15phvg61kifh63p9mf4r63nn";
-   };
- 
-   patches = [ ./fix-shell-path.patch ];
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
