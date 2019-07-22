@@ -1,15 +1,23 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] font-awesome_4: Readd, font-awesome_5: 5.9.0 -> 5.10.0
-Date: Mon, 22 Jul 2019 07:34:18 +0000
-Message-ID: <65240.c513675997@nixpkgs.nixlore.dev>
-In-Reply-To: <65240@nixpkgs.nixlore.dev>
-References: <65240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disk_indicator: 2014-05-19 -> 2018-12-18
+Date: Mon, 22 Jul 2019 07:35:20 +0000
+Message-ID: <65230.rc305707249@nixpkgs.nixlore.dev>
+In-Reply-To: <65230.patch.fcec18c242f4@nixpkgs.nixlore.dev>
+References: <65230@nixpkgs.nixlore.dev> <65230.patch.fcec18c242f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65240#issuecomment-513675997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65230#discussion_r305707249
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "nicer" way to solve this is a generic build function for font awesome that takes the version and sha256 as parameters (refer to to unifi or vala for some examples). Might also be good with a comment that explains why we have the _4 version.
+> diff --git a/pkgs/os-specific/linux/disk-indicator/default.nix b/pkgs/os-specific/linux/disk-indicator/default.nix
+> @@ -1,22 +1,24 @@
+>  { stdenv, fetchgit, libX11 }:
+>  
+>  stdenv.mkDerivation {
+> -  name = "disk-indicator-2014-05-19";
+> +  name = "disk-indicator-2018-12-18";
+
+name -> pname without the version
