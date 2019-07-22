@@ -1,19 +1,23 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "tqbl" <tqbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] error message honores nested dots in attribute path elements
-Date: Sun, 14 Jul 2019 23:23:07 +0000
-Message-ID: <39060.c511243685@nixpkgs.nixlore.dev>
-In-Reply-To: <39060@nixpkgs.nixlore.dev>
-References: <39060@nixpkgs.nixlore.dev>
+Subject: Re: vim_configurable: unable to use plugin syntax files
+Date: Mon, 22 Jul 2019 13:52:23 +0000
+Message-ID: <39364.c513800296@nixpkgs.nixlore.dev>
+In-Reply-To: <39364@nixpkgs.nixlore.dev>
+References: <39364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39060#issuecomment-511243685
-X-GitHub-Login: blargg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39364#issuecomment-513800296
+X-GitHub-Login: tqbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is in a bit of a weird state. It looks like commit 059a71a6119d0ef52948ec9e749c46bd1f9aa3d2 intended to fix this same problem. As of right now (19.03.173059.799a080ba1b (Koi)), the problem still exists, but this pull request is in conflict.
+The problem here is that the default runtimepath [includes `$VIMRUNTIME` already](https://github.com/vim/vim/blob/ccd6e3471df5250611a78489384a91c65fcc43c4/src/os_unix.h#L380). Vim does appear to respect the order in packpath, but this doesn't matter because the paths will be appended to a runtimepath that is already non-empty. This is not a bug in vim (or neovim) as far as I'm concerned.
 
-I would like some input from @grahamc, since he worked on the committed fix, and I'm not totally sure how that is intended to work.
+The good news is that directories _can_ be included in the default runtimepath before `$VIMRUNTIME`: either via `$VIM/vimfiles` or `RUNTIME_GLOBAL` (and via ~/.vim, of course). `RUNTIME_GLOBAL` is not set by default, but can be during compile-time using the `--with-global-runtime` option. In any case, the `set packpath` code would no longer be needed in the vimrc.
 
-I think the change to the current code would only need to be how we determine if we use the escaped string or the original string. Unless there is already a function to do this, we could probably use a function to check if the string contains ".", similar to this pull request.
+I don't know if there's a clean way to do this if the interface is to be preserved. I managed to get things working with the `--with-global-runtime` option, but the code is ugly. I basically modified the configure function to first call `vim.overrideAttrs` before calling itself again with the result. I don't know how you would implement the 'vimfiles' approach; you would want to create a symlink in the original vim_configurable output path, but how?
+
+Ultimately, I think breaking changes need to be made if we want clean code.
+
+P.S. I believe this is also the cause of LnL7/vim-nix#11, to mentioned another issue.
