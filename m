@@ -1,27 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmc-mpris: init at 2019-04-12
-Date: Mon, 22 Jul 2019 07:37:20 +0000
-Message-ID: <64891.rc305708034@nixpkgs.nixlore.dev>
-In-Reply-To: <64891.rc305637873@nixpkgs.nixlore.dev>
-References: <64891@nixpkgs.nixlore.dev> <64891.rc305637873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q: init at 1.7.1
+Date: Mon, 22 Jul 2019 08:27:19 +0000
+Message-ID: <64785.rc305726243@nixpkgs.nixlore.dev>
+In-Reply-To: <64785.r264665408@nixpkgs.nixlore.dev>
+References: <64785@nixpkgs.nixlore.dev> <64785.r264665408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64891#discussion_r305708034
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64785#discussion_r305726243
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/web-media-controller/default.nix b/pkgs/applications/misc/web-media-controller/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "f1u77y";
-> +    repo = pname;
-> +    rev = "fcfb1d8f708b8e69bc2ab8b9bc0e2605d9ace585";
-> +    sha256 = "0plknl1r3z58sl68s60z4cxlwk7z5ld09lza74x5m8knhr94vwy9";
-> +  };
+> diff --git a/pkgs/tools/misc/q/default.nix b/pkgs/tools/misc/q/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenvNoCC, fetchFromGitHub, python2 }:
 > +
-> +  nativeBuildInputs = [ cmake pkgconfig glib pcre json-glib gobject-introspection ];
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "q";
 
-Correct. Thanks for catching that, pushed a fix.
+No single letter names. `q-text-as-data` instead.
