@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "uroshercog" <uroshercog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.equations: 1.2beta2 -> 1.2
-Date: Mon, 22 Jul 2019 19:53:01 +0000
-Message-ID: <65281.c513929438@nixpkgs.nixlore.dev>
-In-Reply-To: <65281@nixpkgs.nixlore.dev>
-References: <65281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feat(nixos/maintainers): add myself under maintainers
+Date: Mon, 22 Jul 2019 21:33:39 +0000
+Message-ID: <65072.c513963574@nixpkgs.nixlore.dev>
+In-Reply-To: <65072@nixpkgs.nixlore.dev>
+References: <65072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65281#issuecomment-513929438
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65072#issuecomment-513963574
+X-GitHub-Login: uroshercog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages.equations coqPackages_8_10.equations
+Thank you for the response. I'm new and didn't know this, also didn't see it in the docs (I should probably this). 
+I'll close this issue now and reopen one with the module.
+Thanks!
