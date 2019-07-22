@@ -1,47 +1,71 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boot tests: don't use globbing
-Date: Mon, 22 Jul 2019 10:47:31 +0000
-Message-ID: <65259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boot tests: don't use globbing
+Date: Mon, 22 Jul 2019 10:47:32 +0000
+Message-ID: <65259.patch.863bfbfaeede@nixpkgs.nixlore.dev>
+In-Reply-To: <65259@nixpkgs.nixlore.dev>
+References: <65259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65259/commits/863bfbfaeede3d550da1d77f4e0429d30a6fda07
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Turns out I broke all the boot tests except netboot.
 
-Fix boot tests without resorting to shell-in-Perl injection. See also https://github.com/NixOS/nixpkgs/pull/65214.
-
-###### Things done
-
-Ran the following tests:
-* tests.boot.biosUsb.x86_64-linux
-* tests.boot.uefiUsb.x86_64-linux
-* tests.boot.uefiCdrom.x86_64-linux
-* tests.boot.biosCdrom.x86_64-linux
-* tests.boot.uefiNetboot.x86_64-linux
-* tests.boot.biosNetboot.x86_64-linux
-
-Combined testing with https://github.com/NixOS/nixpkgs/pull/65212:
-* tests.installer.simple.x86_64-linux
-* tests.bittorrent.x86_64-linux
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Instead of relying on build-time search for .iso we can use a proper attribute.
 ---
+ nixos/tests/boot.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65259
-base-commit: d2144755a41be5e6c866686aabbfb0d4dd79392c
+diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
+index 7d1b393da1e4..57d8006d7ac3 100644
+--- a/nixos/tests/boot.nix
++++ b/nixos/tests/boot.nix
+@@ -17,7 +17,7 @@ let
+         ];
+     }).config.system.build.isoImage;
+ 
+-  perlAttrs = params: "{ ${concatStringsSep "," (mapAttrsToList (name: param: "${name} => '${toString param}'") params)} }";
++  perlAttrs = params: "{ ${concatStringsSep ", " (mapAttrsToList (name: param: "${name} => ${builtins.toJSON param}") params)} }";
+ 
+   makeBootTest = name: extraConfig:
+     let
+@@ -79,28 +79,28 @@ let
+ in {
+ 
+     biosCdrom = makeBootTest "bios-cdrom" {
+-      cdrom = ''glob("${iso}/iso/*.iso")'';
++      cdrom = "${iso}/iso/${iso.isoName}";
+     };
+ 
+     biosUsb = makeBootTest "bios-usb" {
+-      usb = ''glob("${iso}/iso/*.iso")'';
++      usb = "${iso}/iso/${iso.isoName}";
+     };
+ 
+     uefiCdrom = makeBootTest "uefi-cdrom" {
+-      cdrom = ''glob("${iso}/iso/*.iso"'';
+-      bios = ''"${pkgs.OVMF.fd}/FV/OVMF.fd"'';
++      cdrom = "${iso}/iso/${iso.isoName}";
++      bios = "${pkgs.OVMF.fd}/FV/OVMF.fd";
+     };
+ 
+     uefiUsb = makeBootTest "uefi-usb" {
+-      usb = ''glob("${iso}/iso/*.iso")'';
+-      bios = ''"${pkgs.OVMF.fd}/FV/OVMF.fd"'';
++      usb = "${iso}/iso/${iso.isoName}";
++      bios = "${pkgs.OVMF.fd}/FV/OVMF.fd";
+     };
+ 
+     biosNetboot = makeNetbootTest "bios" {};
+ 
+     uefiNetboot = makeNetbootTest "uefi" {
+-      bios = ''"${pkgs.OVMF.fd}/FV/OVMF.fd"'';
++      bios = "${pkgs.OVMF.fd}/FV/OVMF.fd";
+       # Custom ROM is needed for EFI PXE boot. I failed to understand exactly why, because QEMU should still use iPXE for EFI.
+-      netFrontendArgs = ''romfile="${pkgs.ipxe}/ipxe.efirom"'';
++      netFrontendArgs = "romfile=${pkgs.ipxe}/ipxe.efirom";
+     };
+ }
