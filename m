@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tiddlywiki: init
-Date: Sun, 21 Jul 2019 20:39:43 +0000
-Message-ID: <60436.merged.1563741583@nixpkgs.nixlore.dev>
-In-Reply-To: <60436@nixpkgs.nixlore.dev>
-References: <60436@nixpkgs.nixlore.dev>
+Subject: Re: Default kernel in nixos-19.03 doesn't find luks volume
+Date: Mon, 22 Jul 2019 16:35:44 +0000
+Message-ID: <60305.c513858822@nixpkgs.nixlore.dev>
+In-Reply-To: <60305@nixpkgs.nixlore.dev>
+References: <60305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60436
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60305#issuecomment-513858822
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44565adda500eb36e21a7c8f7ff67b32b272cf11.
+@dmvianna This is a good idea. It might be also necessary, when upgrading a kernel within the same release.
