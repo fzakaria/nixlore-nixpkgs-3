@@ -1,36 +1,102 @@
-From: "baka-yuki" <baka-yuki@users.noreply.github.com>
+From: "Zephyr Spencer" <zyra@zyradyl.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-powerlevel10k init at 2019-07-28
-Date: Mon, 22 Jul 2019 00:21:38 +0000
-Message-ID: <65246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-powerlevel10k init at 2019-07-28
+Date: Mon, 22 Jul 2019 00:21:39 +0000
+Message-ID: <65246.patch.3d31a41034b9@nixpkgs.nixlore.dev>
+In-Reply-To: <65246@nixpkgs.nixlore.dev>
+References: <65246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65246/commits/3d31a41034b95979d9247a417f4a4d4ef6d6844a
 X-GitHub-Login: baka-yuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-zsh-powerlevel9k can increase latency with large git repositories. Powerlevel10k is a drop in replacement that decreases that latency.
-
-Additionally, I have added myself to the maintainers file. I am planning on (fingers crossed) submitting more than just this pull, so I hope this is appropriate. :sweat_smile:
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Provide a fast, drop in replacement for zsh-powerlevel9k
 ---
+ maintainers/maintainer-list.nix               |  9 ++++
+ pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 52 insertions(+)
+ create mode 100644 pkgs/shells/zsh/zsh-powerlevel10k/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65246
-base-commit: c6e7bc2977f728efcecfb954bbb38d436e98b798
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b98db4e61ad7..750226df82f8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5859,6 +5859,15 @@
+     github = "zraexy";
+     name = "David Mell";
+   };
++  zyradyl = {
++    email = "zyra@zyradyl.moe";
++    github = "zyradyl";
++    keys = [{
++      longkeyid = "rsa4096/0x777457F87573F3ED";
++      fingerprint = "DDCE 7874 4833 D540 5E08 5E7A 7774 57F8 7573 F3ED";
++    }];
++    name = "Zephyr Spencer";
++  };
+   zx2c4 = {
+     email = "Jason@zx2c4.com";
+     github = "zx2c4";
+diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+new file mode 100644
+index 000000000000..bbfa21e26a1f
+--- /dev/null
++++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub }:
++
++# To make use of this derivation, use
++# `programs.zsh.promptInit = "source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";`
++
++let
++  version = "2019-07-28";
++in
++
++stdenv.mkDerivation rec {
++  name = "powerlevel10k-${version}";
++
++  src = fetchFromGitHub {
++    owner = "romkatv";
++    repo = "powerlevel10k";
++    rev = "e3f5a1c3438b361d75080c3f06b95b4c98a66fee";
++    sha256 = "0nv3651xysngx8q2h795z7y16vrqajy3ybhnawc8kfzid06hs8zh";
++  };
++
++  installPhase= ''
++    install -D powerlevel10k.zsh-theme --target-directory=$out/share/zsh-powerlevel10k
++    install -D powerlevel9k.zsh-theme --target-directory=$out/share/zsh-powerlevel10k
++    install -D prompt_powerlevel10k_setup --target-directory=$out/share/zsh-powerlevel10k
++    install -D prompt_powerlevel9k_setup --target-directory=$out/share/zsh-powerlevel10k
++    install -D config/* --target-directory=$out/share/zsh-powerlevel10k/config
++    install -D functions/* --target-directory=$out/share/zsh-powerlevel10k/functions
++    install -D gitstatus/*.zsh --target-directory=$out/share/zsh-powerlevel10k/gitstatus
++    install -D gitstatus/bin/* --target-directory=$out/share/zsh-powerlevel10k/gitstatus/bin
++    install -D internal/* --target-directory=$out/share/zsh-powerlevel10k/internal
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A fast reimplementation of Powerlevel9k ZSH theme";
++    homepage = https://github.com/romkatv/powerlevel10k;
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = [
++      maintainers.zyradyl
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cf609b073b32..3058c3fe2efe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7026,6 +7026,8 @@ in
+ 
+   zsh-powerlevel9k = callPackage ../shells/zsh/zsh-powerlevel9k { };
+ 
++  zsh-powerlevel10k = callPackage ../shells/zsh/zsh-powerlevel10k { };
++
+   zsh-command-time = callPackage ../shells/zsh/zsh-command-time { };
+ 
+   zsh-you-should-use = callPackage ../shells/zsh/zsh-you-should-use { };
