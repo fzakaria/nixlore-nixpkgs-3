@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/xserver: add option to install custom xkb layouts
-Date: Mon, 22 Jul 2019 15:43:22 +0000
-Message-ID: <47764.c513845826@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2019 15:43:37 +0000
+Message-ID: <47764.c513845868@nixpkgs.nixlore.dev>
 In-Reply-To: <47764@nixpkgs.nixlore.dev>
 References: <47764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-513845826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-513845868
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
