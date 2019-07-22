@@ -1,31 +1,17 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.zip-archive: disable tests
-Date: Mon, 22 Jul 2019 09:28:26 +0000
-Message-ID: <65255.patch.ec1490dfde29@nixpkgs.nixlore.dev>
-In-Reply-To: <65255@nixpkgs.nixlore.dev>
-References: <65255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: allow configuration of net frontend and backend
+Date: Mon, 22 Jul 2019 09:32:37 +0000
+Message-ID: <65212.c513716745@nixpkgs.nixlore.dev>
+In-Reply-To: <65212@nixpkgs.nixlore.dev>
+References: <65212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65255/commits/ec1490dfde29654d9da7100de3f0859999a527f5
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65212#issuecomment-513716745
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d6059ae25c6a8e4f4191b568e74087640e07b93f)
----
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+@thefloweringash I see, `-net nic` automatically creates a hub and that's why it only issues a warning when no backend is specified. I assumed the same behavior happens with new options but it turns out they require a backend.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c975b1e2a2ca..5cddf2f36723 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -386,6 +386,7 @@ self: super: {
-   xsd = dontCheck super.xsd;
-   snap-core = dontCheck super.snap-core;
-   sourcemap = dontCheck super.sourcemap;
-+  zip-archive = dontCheck super.zip-archive;  # https://github.com/jgm/zip-archive/issues/57
- 
-   # These test suites run for ages, even on a fast machine. This is nuts.
-   Random123 = dontCheck super.Random123;
+I also misunderstood how tests work - `Machine.pm` default arguments aren't usually used, instead NixOS testing harness passes a script built by `qemu-vm.nix` which has its own set of qemu arguments. That's why other random tests that I tried succeeded - I needed to explicitly test ones that use `createMachine`.
