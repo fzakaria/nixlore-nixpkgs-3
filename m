@@ -1,20 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deepin: use qt5.mkDerivation where needed, cleanup wrappers
-Date: Mon, 22 Jul 2019 18:27:32 +0000
-Message-ID: <65248.rc305969918@nixpkgs.nixlore.dev>
-In-Reply-To: <65248.rc305848512@nixpkgs.nixlore.dev>
-References: <65248@nixpkgs.nixlore.dev> <65248.rc305848512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.10.5 -> 4.10.6
+Date: Mon, 22 Jul 2019 18:28:24 +0000
+Message-ID: <65181.merged.1563820104@nixpkgs.nixlore.dev>
+In-Reply-To: <65181@nixpkgs.nixlore.dev>
+References: <65181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65248#discussion_r305969918
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65181
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dde-calendar/default.nix b/pkgs/desktops/deepin/dde-calendar/default.nix
-> @@ -1,8 +1,8 @@
-> -{ stdenv, fetchFromGitHub, pkgconfig, cmake, qttools,
-> +{ stdenv, mkDerivation, fetchFromGitHub, pkgconfig, cmake, qttools,
-
-These names do not exist outside of the scope of Qt packages, so I judge there is little risk of collision. There is a precedent for `mkDerivation` in particular; `haskellPackages` does the same thing.
+Merged into master as a3c2544ec6f18c191216652553e41b83e2c1e792.
