@@ -1,30 +1,18 @@
-From: "bessonm" <besson.mael@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maven: Wrap mvnDebug for convenience
-Date: Mon, 22 Jul 2019 18:36:49 +0000
-Message-ID: <65278.patch.04c1ca24a97a@nixpkgs.nixlore.dev>
-In-Reply-To: <65278@nixpkgs.nixlore.dev>
-References: <65278@nixpkgs.nixlore.dev>
+Subject: Working Emoji Config for Desktop Users?
+Date: Mon, 22 Jul 2019 18:39:09 +0000
+Message-ID: <65279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65278/commits/04c1ca24a97a79f1c737c434bc6d08339814721e
-X-GitHub-Login: bessonm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65279
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/apache-maven/builder.sh | 1 +
- 1 file changed, 1 insertion(+)
+Does anyone have an emoji setup that actually works properly? I have emoji installed, no local fontconfig that I know of, and the emoji are frankly a burden. When they are in webpage titles, they expand the titlebar of my WM. They appear in build outputs and random messages and are comically large and obscure parts of the screen.
 
-diff --git a/pkgs/development/tools/build-managers/apache-maven/builder.sh b/pkgs/development/tools/build-managers/apache-maven/builder.sh
-index 8d06352b1356..6755188dd9cd 100644
---- a/pkgs/development/tools/build-managers/apache-maven/builder.sh
-+++ b/pkgs/development/tools/build-managers/apache-maven/builder.sh
-@@ -6,6 +6,7 @@ mkdir -p $out/maven
- cp -r $name/* $out/maven
- 
- makeWrapper $out/maven/bin/mvn $out/bin/mvn --set JAVA_HOME "$jdk"
-+makeWrapper $out/maven/bin/mvnDebug $out/bin/mvnDebug --set JAVA_HOME "$jdk"
- 
- # Add the maven-axis and JIRA plugin by default when using maven 1.x
- if [ -e $out/maven/bin/maven ]
+Surely someone has a fontconfig in their nixos configuration that works well with emoji? (Noto Emoji probably?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65279
