@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: fix mytop script
-Date: Mon, 22 Jul 2019 10:33:04 +0000
-Message-ID: <64646.c513737011@nixpkgs.nixlore.dev>
-In-Reply-To: <64646@nixpkgs.nixlore.dev>
-References: <64646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerUpdateScript: init and use
+Date: Mon, 22 Jul 2019 10:39:19 +0000
+Message-ID: <64822.c513738857@nixpkgs.nixlore.dev>
+In-Reply-To: <64822@nixpkgs.nixlore.dev>
+References: <64822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64646#issuecomment-513737011
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64822#issuecomment-513738857
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/mytop-mysql-and-darwin/3524/1
+Sorry for the slow reaction. I had a look at the PR and it looks great! I'm just running nix-review to see if anything broke and I will merge afterwards.
