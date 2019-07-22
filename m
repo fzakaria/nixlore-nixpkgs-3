@@ -1,17 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] foliate: init at 1.5.3
-Date: Sun, 21 Jul 2019 22:05:55 +0000
-Message-ID: <64536.c513591478@nixpkgs.nixlore.dev>
-In-Reply-To: <64536@nixpkgs.nixlore.dev>
-References: <64536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strip setup hook: Strip using --strip-unneeded instead of --strip-debug.
+Date: Mon, 22 Jul 2019 07:16:37 +0000
+Message-ID: <64540.c513670791@nixpkgs.nixlore.dev>
+In-Reply-To: <64540@nixpkgs.nixlore.dev>
+References: <64540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536#issuecomment-513591478
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64540#issuecomment-513670791
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the issue I ran into is a problem with foliate and not this package. I was able to reproduce the same issue on my Arch machine trying to open the same ebook. I tried again with some other epub samples and everything seems to be working as expected.
-
-I have no issue opening the book in calibre, so I'm not really sure why foliate has an issue with this specific file...
+Reverted in 835f6b67bf65545db0259b6261aaae5a890be51f because this broke the bootstrapping of Darwin. Feel free to open a PR again but make sure the issue is solved or that its mentioned that it broke the bootstrapping.
