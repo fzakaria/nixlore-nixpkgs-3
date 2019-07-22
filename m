@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: language package management tooling missing hashes
-Date: Mon, 22 Jul 2019 18:16:04 +0000
-Message-ID: <65275.c513895741@nixpkgs.nixlore.dev>
-In-Reply-To: <65275@nixpkgs.nixlore.dev>
-References: <65275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: 0.9.1 -> 0.9.2
+Date: Mon, 22 Jul 2019 18:19:47 +0000
+Message-ID: <65162.merged.1563819587@nixpkgs.nixlore.dev>
+In-Reply-To: <65162@nixpkgs.nixlore.dev>
+References: <65162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65275#issuecomment-513895741
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65162
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approach 2 (ab)uses fixed-output derivations. Why this might be a bad idea is described here: https://github.com/NixOS/nix/issues/2270
+Merged into master as 18526b7579a5e3df80daf7ca75821a3d2bd794b5.
