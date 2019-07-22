@@ -1,15 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make mpv mpris plugin install script not as $out
-Date: Mon, 22 Jul 2019 07:25:02 +0000
-Message-ID: <64976.c513673152@nixpkgs.nixlore.dev>
-In-Reply-To: <64976@nixpkgs.nixlore.dev>
-References: <64976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wmc-mpris: init at 2019-04-12
+Date: Mon, 22 Jul 2019 07:37:20 +0000
+Message-ID: <64891.rc305708034@nixpkgs.nixlore.dev>
+In-Reply-To: <64891.rc305637873@nixpkgs.nixlore.dev>
+References: <64891@nixpkgs.nixlore.dev> <64891.rc305637873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64976#issuecomment-513673152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64891#discussion_r305708034
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for referencing that. I've had some troubles replacing all of my package overrides with overlays. I've hit the same error [as here](https://stackoverflow.com/questions/54050793/error-value-is-a-function-while-a-list-was-expected-at-stage-nix1898) but I couldn't figure out what's the solution from reading the comments. Also, following exactly what the official documentation suggested, I got other syntax / list vs set etc errors. Anyway, I can't really contribute a PR for the 'Package Notes' chapter in the manual.. Sorry.
+> diff --git a/pkgs/applications/misc/web-media-controller/default.nix b/pkgs/applications/misc/web-media-controller/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "f1u77y";
+> +    repo = pname;
+> +    rev = "fcfb1d8f708b8e69bc2ab8b9bc0e2605d9ace585";
+> +    sha256 = "0plknl1r3z58sl68s60z4cxlwk7z5ld09lza74x5m8knhr94vwy9";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake pkgconfig glib pcre json-glib gobject-introspection ];
+
+Correct. Thanks for catching that, pushed a fix.
