@@ -1,33 +1,42 @@
-From: "stefan-mihaila" <stefan-mihaila@users.noreply.github.com>
+From: =?utf-8?b?yJh0ZWZhbiBELiBNaWjEg2lsxIM=?= <stefan.mihaila@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lnd: init at 0.7.0-beta
-Date: Mon, 22 Jul 2019 12:40:08 +0000
-Message-ID: <65263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add cypherpunk2140
+Date: Mon, 22 Jul 2019 12:40:09 +0000
+Message-ID: <65263.patch.594c287e45ce@nixpkgs.nixlore.dev>
+In-Reply-To: <65263@nixpkgs.nixlore.dev>
+References: <65263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65263/commits/594c287e45ce812696cc8c5b82eb8fd61758642f
 X-GitHub-Login: stefan-mihaila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65263
-base-commit: d893a9acf8d8727b2907987c064206dcc89f3fb5
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 339524f703d1..3ab9476f64f8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1148,6 +1148,19 @@
+     github = "cwoac";
+     name = "Oliver Matthews";
+   };
++  cypherpunk2140 = {
++    email = "stefan.mihaila@pm.me";
++    github = "cypherpunk2140";
++    name = "Ștefan D. Mihăilă";
++    keys = [
++      { longkeyid = "rsa4096/6E68A39BF16A3ECB";
++        fingerprint = "CBC9 C7CC 51F0 4A61 3901 C723 6E68 A39B F16A 3ECB";
++      }
++      { longkeyid = "rsa4096/6220AD7846220A52";
++        fingerprint = "7EAB 1447 5BBA 7DDE 7092 7276 6220 AD78 4622 0A52";
++      }
++    ];
++  };
+   dalance = {
+     email = "dalance@gmail.com";
+     github = "dalance";
