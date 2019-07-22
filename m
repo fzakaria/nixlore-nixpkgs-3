@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update issue templates
-Date: Mon, 22 Jul 2019 09:04:01 +0000
-Message-ID: <64983.merged.1563786241@nixpkgs.nixlore.dev>
-In-Reply-To: <64983@nixpkgs.nixlore.dev>
-References: <64983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.math-classes: 8.8.1 -> 8.9.1
+Date: Mon, 22 Jul 2019 09:22:16 +0000
+Message-ID: <64833.c513713104@nixpkgs.nixlore.dev>
+In-Reply-To: <64833@nixpkgs.nixlore.dev>
+References: <64833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64983
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64833#issuecomment-513713104
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cece63aad54a521189cb52dc3fe976a4e15bf15.
+@GrahamcOfBorg build coqPackages.math-classes
