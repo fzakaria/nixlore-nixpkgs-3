@@ -1,35 +1,32 @@
-From: "ar1a" <ar1a@users.noreply.github.com>
+From: "Aria Edmonds" <aria@ar1as.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ripgrep: turn withPCRE2 on by default
-Date: Mon, 22 Jul 2019 09:22:30 +0000
-Message-ID: <65254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ripgrep: turn withPCRE2 on by default
+Date: Mon, 22 Jul 2019 09:22:31 +0000
+Message-ID: <65254.patch.94e62564cb9c@nixpkgs.nixlore.dev>
+In-Reply-To: <65254@nixpkgs.nixlore.dev>
+References: <65254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65254/commits/94e62564cb9c04e726e1d40c16d7cab211696952
 X-GitHub-Login: ar1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is set by default in archpkgs and debian repos, and would confuse fewer new users
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is set by default in archpkgs and debian repos, and would confuse
+fewer new users.
 ---
+ pkgs/tools/text/ripgrep/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65254
-base-commit: 5cece63aad54a521189cb52dc3fe976a4e15bf15
+diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
+index 1563fe744ef0..311767a786fc 100644
+--- a/pkgs/tools/text/ripgrep/default.nix
++++ b/pkgs/tools/text/ripgrep/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, rustPlatform, asciidoc, docbook_xsl, libxslt
+ , Security
+-, withPCRE2 ? false, pcre2 ? null
++, withPCRE2 ? true, pcre2 ? null
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
