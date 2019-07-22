@@ -1,28 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "stefan-mihaila" <stefan-mihaila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helio-workstation: init at 2.2
-Date: Mon, 22 Jul 2019 12:38:15 +0000
-Message-ID: <65238.rc305821910@nixpkgs.nixlore.dev>
-In-Reply-To: <65238.rc305633689@nixpkgs.nixlore.dev>
-References: <65238@nixpkgs.nixlore.dev> <65238.rc305633689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lnd: init at 0.7.0-beta
+Date: Mon, 22 Jul 2019 12:40:08 +0000
+Message-ID: <65263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65238#discussion_r305821910
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65263
+X-GitHub-Login: stefan-mihaila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/helio-workstation/default.nix b/pkgs/applications/audio/helio-workstation/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    alsaLib freetype xorg.libX11 xorg.libXext xorg.libXinerama xorg.libXrandr
-> +    xorg.libXcursor xorg.libXcomposite curl libGL libjack2 gnome3.zenity
-> +  ];
-> +
-> +  nativeBuildInputs = [ pkgconfig makeWrapper ];
-> +
-> +  preBuild = "cd Projects/LinuxMakefile";
-> +  buildFlags = [ "CONFIG=Release64" ];
+###### Motivation for this change
 
-The error we got is indicative of an unawareness of aarch64-linux.
-I would set `platforms` to `[  "x86_64-linux"  ]`
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65263
+base-commit: d893a9acf8d8727b2907987c064206dcc89f3fb5
