@@ -1,15 +1,15 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slack: 3.4.2 -> 4.0.0
-Date: Mon, 22 Jul 2019 11:11:11 +0000
-Message-ID: <65084.c513747968@nixpkgs.nixlore.dev>
-In-Reply-To: <65084@nixpkgs.nixlore.dev>
-References: <65084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xst: repo owner neeasade -> gnotclub
+Date: Mon, 22 Jul 2019 11:17:21 +0000
+Message-ID: <65257.c513749693@nixpkgs.nixlore.dev>
+In-Reply-To: <65257@nixpkgs.nixlore.dev>
+References: <65257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65084#issuecomment-513747968
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65257#issuecomment-513749693
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM :+1:
+cc @vyp
