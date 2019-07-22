@@ -1,31 +1,71 @@
-From: "reinhardt" <reinhardt@users.noreply.github.com>
+From: "Manuel Reinhardt" <reinhardt@syslab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nudoku: init at 1.0.0
-Date: Mon, 22 Jul 2019 07:43:28 +0000
-Message-ID: <65251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nudoku: init at 1.0.0
+Date: Mon, 22 Jul 2019 07:43:29 +0000
+Message-ID: <65251.patch.9f163853a413@nixpkgs.nixlore.dev>
+In-Reply-To: <65251@nixpkgs.nixlore.dev>
+References: <65251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65251/commits/9f163853a413205fe2d20e44e16c9a7254bf618b
 X-GitHub-Login: reinhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/nudoku/default.nix   | 32 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/games/nudoku/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65251
-base-commit: bc4361a540e2305f3c12e87ed4b7ae2e2d89b12f
+diff --git a/pkgs/games/nudoku/default.nix b/pkgs/games/nudoku/default.nix
+new file mode 100644
+index 000000000000..325318336002
+--- /dev/null
++++ b/pkgs/games/nudoku/default.nix
+@@ -0,0 +1,32 @@
++{stdenv, fetchurl, ncurses}:
++let
++  s = 
++  rec {
++    baseName = "nudoku";
++    version = "1.0.0";
++    name = "${baseName}-${version}";
++    url = "https://github.com/jubalh/nudoku/releases/download/${version}/${baseName}-${version}.tar.xz";
++    sha256 = "0nr2j2z07nxk70s8xnmmpzccxicf7kn5mbwby2kg6aq8paarjm8k";
++  };
++  buildInputs = [
++    ncurses
++  ];
++in
++stdenv.mkDerivation {
++  inherit (s) name version;
++  inherit buildInputs;
++  src = fetchurl {
++    inherit (s) url sha256;
++  };
++  preInstall = ''
++    mkdir -p {share/man,bin}
++  '';
++  meta = {
++    inherit (s) version;
++    description = ''A ncurses based sudoku game'';
++    license = stdenv.lib.licenses.gpl3;
++    maintainers = [ "Manuel Reinhardt <manuel.reinhardt@neon-cathedral.net>" ];
++    platforms = stdenv.lib.platforms.linux;
++    homepage = https://github.com/jubalh/nudoku;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b55b99f2ab1..71a3252b414f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21832,6 +21832,8 @@ in
+ 
+   newtonwars = callPackage ../games/newtonwars { };
+ 
++  nudoku = callPackage ../games/nudoku { };
++
+   nxengine-evo = callPackage ../games/nxengine-evo { };
+ 
+   odamex = callPackage ../games/odamex { };
