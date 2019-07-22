@@ -1,35 +1,37 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "David Wood" <git@david.davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] franz: 5.1.0 -> 5.2.0
-Date: Mon, 22 Jul 2019 10:28:43 +0000
-Message-ID: <65258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] franz: 5.1.0 -> 5.2.0
+Date: Mon, 22 Jul 2019 10:28:44 +0000
+Message-ID: <65258.patch.1885399186c3@nixpkgs.nixlore.dev>
+In-Reply-To: <65258@nixpkgs.nixlore.dev>
+References: <65258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65258/commits/1885399186c3a36ba661863907cf48a9ddc9d5ff
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version of Franz was just released.
-
-cc @Ma27 (merged my previous franz update in #62586)
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/franz/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65258
-base-commit: b93b7d292ab6794b4b453b8476f5e25d3506fd09
+diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
+index 63624146aeb8..15cd797dcd29 100644
+--- a/pkgs/applications/networking/instant-messengers/franz/default.nix
++++ b/pkgs/applications/networking/instant-messengers/franz/default.nix
+@@ -3,12 +3,12 @@
+ , gnome2, dbus, nss, nspr, alsaLib, cups, expat, udev, libnotify, xdg_utils }:
+ 
+ let
+-  version = "5.1.0";
++  version = "5.2.0";
+ in stdenv.mkDerivation rec {
+   name = "franz-${version}";
+   src = fetchurl {
+     url = "https://github.com/meetfranz/franz/releases/download/v${version}/franz_${version}_amd64.deb";
+-    sha256 = "a474d2e9c6fb99abfc4c7e9290a0e52eef62233fa25c962afdde75fe151277d0";
++    sha256 = "1wlfd1ja38vbjy8y5pg95cpvf5ixkkq53m7v3c24q473jax4ynvg";
+   };
+ 
+   # don't remove runtime deps
