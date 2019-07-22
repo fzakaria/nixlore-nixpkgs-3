@@ -1,10 +1,12 @@
-From: "lpetre" <lpetre@users.noreply.github.com>
+From: "Luke Petre" <lpetre@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squashfuse - fix sha for 0.1.103
-Date: Mon, 22 Jul 2019 23:22:53 +0000
-Message-ID: <65285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squashfuse - fix sha for 0.1.103
+Date: Mon, 22 Jul 2019 23:22:54 +0000
+Message-ID: <65285.patch.14be42251cf2@nixpkgs.nixlore.dev>
+In-Reply-To: <65285@nixpkgs.nixlore.dev>
+References: <65285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65285/commits/14be42251cf26545dd6ce10402cea331f2f903f2
 X-GitHub-Login: lpetre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +16,9 @@ This sha was from 0.1.101
 
 Before:
 ```
-$ grep -B 1 sha default.nix
     rev = "540204955134eee44201d50132a5f66a246bcfaf";
     sha256 = "07jv4qjjz9ky3mw3p5prgs19g1bna9dcd7jjdz8083s1wyipdgcq";
 
-$ nix-build -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'
 these paths will be fetched (2.21 MiB download, 12.08 MiB unpacked):
   /nix/store/847cqb062fl6j0vxp2mk3kx392711kyw-pcre-8.43
   /nix/store/cb9f9d1a1gg9kyjb5bzaxwg7zjfb1wrs-fuse-2.9.9
@@ -40,16 +40,15 @@ copying path '/nix/store/cb9f9d1a1gg9kyjb5bzaxwg7zjfb1wrs-fuse-2.9.9' from 'http
 copying path '/nix/store/x16x3l0xjad9mbyvn6405y340l28iwcq-squashfuse-0.1.103' from 'https://cache.nixos.org'...
 /nix/store/x16x3l0xjad9mbyvn6405y340l28iwcq-squashfuse-0.1.103
 
-$ ./result/bin/squashfuse_ll -h
+-bash-4.4# ./result/bin/squashfuse_ll -h
 squashfuse 0.1.101 (c) 2012 Dave Vasilevsky
 ```
+
 After:
 ```
-$ grep -B 1 sha default.nix
     rev = "540204955134eee44201d50132a5f66a246bcfaf";
     sha256 = "062s77y32p80vc24a79z31g90b9wxzvws1xvicgx5fn1pd0xa0q6";
 
-$ nix-build -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'
 these derivations will be built:
   /nix/store/kqa03vhiazr4x5bsmn8k7q2ld2hmx44z-source.drv
   /nix/store/gcl771ydc882l7vnw5vadpnr4xni3hdh-squashfuse-0.1.103.drv
@@ -441,29 +440,23 @@ patching script interpreter paths in /nix/store/2f121bjbx0pkybs962q45878rhv66z5p
 checking for references to /tmp/nix-build-squashfuse-0.1.103.drv-0/ in /nix/store/2f121bjbx0pkybs962q45878rhv66z5p-squashfuse-0.1.103...
 /nix/store/2f121bjbx0pkybs962q45878rhv66z5p-squashfuse-0.1.103
 
-$ ./result/bin/squashfuse_ll -h
+-bash-4.4# ./result/bin/squashfuse_ll -h
 squashfuse 0.1.103 (c) 2012 Dave Vasilevsky
 ```
-###### Motivation for this change
-
-Installing squashfuse  0.1.103 from nix installs an old version (0.1.101)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/squashfuse/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65285
-base-commit: 3d84cffe95527abf139bd157befab677ba04a421
+diff --git a/pkgs/tools/filesystems/squashfuse/default.nix b/pkgs/tools/filesystems/squashfuse/default.nix
+index d7d917d5e9fb..40e350846c5f 100644
+--- a/pkgs/tools/filesystems/squashfuse/default.nix
++++ b/pkgs/tools/filesystems/squashfuse/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     owner = "vasi";
+     repo  = "${pname}";
+     rev = "540204955134eee44201d50132a5f66a246bcfaf";
+-    sha256 = "07jv4qjjz9ky3mw3p5prgs19g1bna9dcd7jjdz8083s1wyipdgcq";
++    sha256 = "062s77y32p80vc24a79z31g90b9wxzvws1xvicgx5fn1pd0xa0q6";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook libtool pkgconfig ];
