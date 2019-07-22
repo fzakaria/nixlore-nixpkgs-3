@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] helio-workstation: init at 2.2
-Date: Mon, 22 Jul 2019 12:32:44 +0000
-Message-ID: <65238.rc305819550@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2019 12:34:13 +0000
+Message-ID: <65238.rc305820226@nixpkgs.nixlore.dev>
 In-Reply-To: <65238.patch.03603200540d@nixpkgs.nixlore.dev>
 References: <65238@nixpkgs.nixlore.dev> <65238.patch.03603200540d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65238#discussion_r305819550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65238#discussion_r305820226
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/helio-workstation/default.nix b/pkgs/applications/audio/helio-workstation/default.nix
 > @@ -0,0 +1,41 @@
 > [...]
-> +    rev = "${version}";
-> +    fetchSubmodules = true;
-> +    sha256 = "16iwj4mjs1nm8dlk70q97svp3vkcgs7hdj9hfda9h67acn4a8vvk";
-> +  };
 > +
-> +  buildInputs = [
-> +    alsaLib freetype xorg.libX11 xorg.libXext xorg.libXinerama xorg.libXrandr
-> +    xorg.libXcursor xorg.libXcomposite curl libGL libjack2 gnome3.zenity
+> +stdenv.mkDerivation rec {
+> +  pname = "helio-workstation";
+> +  version = "2.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "helio-fm";
+> +    repo = "helio-workstation";
 
 ```suggestion
-    xorg.libXcursor xorg.libXcomposite curl mesa libjack2 gnome3.zenity
+    repo = pname;
 ```
