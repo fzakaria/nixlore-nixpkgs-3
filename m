@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.10.5 -> 4.10.6
-Date: Mon, 22 Jul 2019 18:28:24 +0000
-Message-ID: <65181.merged.1563820104@nixpkgs.nixlore.dev>
-In-Reply-To: <65181@nixpkgs.nixlore.dev>
-References: <65181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deepin: use qt5.mkDerivation where needed, cleanup wrappers
+Date: Mon, 22 Jul 2019 18:29:39 +0000
+Message-ID: <65248.c513900735@nixpkgs.nixlore.dev>
+In-Reply-To: <65248@nixpkgs.nixlore.dev>
+References: <65248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65181
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65248#issuecomment-513900735
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3c2544ec6f18c191216652553e41b83e2c1e792.
+> In these cases there will be multiple wrappers.
+
+For those cases, could we use `wrapProgram` manually? That seems like a better choice. Or, set `dontWrapQtApps` and include `qtWrapperArgs` into `gappsWrapperArgs`.
