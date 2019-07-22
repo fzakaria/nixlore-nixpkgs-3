@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strip setup hook: Strip using --strip-unneeded instead of --strip-debug.
-Date: Mon, 22 Jul 2019 07:16:37 +0000
-Message-ID: <64540.c513670791@nixpkgs.nixlore.dev>
-In-Reply-To: <64540@nixpkgs.nixlore.dev>
-References: <64540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elisa: 0.3.0 -> 0.4.2
+Date: Mon, 22 Jul 2019 07:28:18 +0000
+Message-ID: <64327.merged.1563780498@nixpkgs.nixlore.dev>
+In-Reply-To: <64327@nixpkgs.nixlore.dev>
+References: <64327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64540#issuecomment-513670791
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64327
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted in 835f6b67bf65545db0259b6261aaae5a890be51f because this broke the bootstrapping of Darwin. Feel free to open a PR again but make sure the issue is solved or that its mentioned that it broke the bootstrapping.
+Merged into release-19.03 as a607a931f6f7db2ba97a9788d36192326c63c92f.
