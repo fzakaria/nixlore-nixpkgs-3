@@ -1,27 +1,30 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nudoku: init at 1.0.0
-Date: Mon, 22 Jul 2019 08:28:12 +0000
-Message-ID: <65251.rc305726602@nixpkgs.nixlore.dev>
-In-Reply-To: <65251.patch.9f163853a413@nixpkgs.nixlore.dev>
-References: <65251@nixpkgs.nixlore.dev> <65251.patch.9f163853a413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.diofant: init at 0.10.0
+Date: Mon, 22 Jul 2019 08:28:59 +0000
+Message-ID: <65234.rc305726935@nixpkgs.nixlore.dev>
+In-Reply-To: <65234.patch.c32c6d8ec9be@nixpkgs.nixlore.dev>
+References: <65234@nixpkgs.nixlore.dev> <65234.patch.c32c6d8ec9be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65251#discussion_r305726602
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65234#discussion_r305726935
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/nudoku/default.nix b/pkgs/games/nudoku/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/diofant/default.nix b/pkgs/development/python-modules/diofant/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +  src = fetchurl {
-> +    inherit (s) url sha256;
-> +  };
-> +  preInstall = ''
-> +    mkdir -p {share/man,bin}
-> +  '';
-> +  meta = {
-> +    inherit (s) version;
+> +, glibcLocales, pytestrunner, setuptools_scm
+> +, mpmath, isort, strategies
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "diofant";
+> +  version = "0.10.0";
+> +
 
-We usually don't have version in meta, so not sure if it does anything at all?
+```suggestion
+    disabled = pythonOlder "3.5";
+    
+```
