@@ -1,27 +1,35 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "ar1a" <ar1a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.diofant: init at 0.10.0
-Date: Mon, 22 Jul 2019 09:18:39 +0000
-Message-ID: <65234.rc305747398@nixpkgs.nixlore.dev>
-In-Reply-To: <65234.rc305726935@nixpkgs.nixlore.dev>
-References: <65234@nixpkgs.nixlore.dev> <65234.rc305726935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripgrep: turn withPCRE2 on by default
+Date: Mon, 22 Jul 2019 09:22:30 +0000
+Message-ID: <65254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65234#discussion_r305747398
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65254
+X-GitHub-Login: ar1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/diofant/default.nix b/pkgs/development/python-modules/diofant/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +, glibcLocales, pytestrunner, setuptools_scm
-> +, mpmath, isort, strategies
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "diofant";
-> +  version = "0.10.0";
-> +
+###### Motivation for this change
 
-Sorry, I commented on an earlier version of your commit that didn't have the `isPy3k` in it. Yes, `isPy3k` is OK, since we don't have 3 < python < 3.5.
+This is set by default in archpkgs and debian repos, and would confuse fewer new users
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65254
+base-commit: 5cece63aad54a521189cb52dc3fe976a4e15bf15
