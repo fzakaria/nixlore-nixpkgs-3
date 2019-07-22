@@ -1,17 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fxlinuxprintutil: init at 1.1.1-1
-Date: Mon, 22 Jul 2019 08:33:02 +0000
-Message-ID: <65250.c513695610@nixpkgs.nixlore.dev>
-In-Reply-To: <65250@nixpkgs.nixlore.dev>
-References: <65250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nudoku: init at 1.0.0
+Date: Mon, 22 Jul 2019 08:33:41 +0000
+Message-ID: <65251.rc305728740@nixpkgs.nixlore.dev>
+In-Reply-To: <65251.patch.9f163853a413@nixpkgs.nixlore.dev>
+References: <65251@nixpkgs.nixlore.dev> <65251.patch.9f163853a413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65250#issuecomment-513695610
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65251#discussion_r305728740
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry just seeing https://github.com/NixOS/nixpkgs/pull/65250#discussion_r305714985.
+> diff --git a/pkgs/games/nudoku/default.nix b/pkgs/games/nudoku/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    sha256 = "0nr2j2z07nxk70s8xnmmpzccxicf7kn5mbwby2kg6aq8paarjm8k";
+> +  };
+> +  buildInputs = [
+> +    ncurses
+> +  ];
+> +in
+> +stdenv.mkDerivation {
+> +  inherit (s) name version;
 
-Can you add comment in the nix expression describing the patches or even in the patches?
+```nix
+pname = "nudoku";
+version = "1.0.0";
+```
+
+Name will be built from pname and version :)
