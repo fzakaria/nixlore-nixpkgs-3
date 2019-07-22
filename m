@@ -1,37 +1,50 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coqPackages.equations: 1.2beta2 -> 1.2
-Date: Mon, 22 Jul 2019 19:39:18 +0000
-Message-ID: <65281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages.equations: 1.2beta2 -> 1.2
+Date: Mon, 22 Jul 2019 19:39:19 +0000
+Message-ID: <65281.patch.81abb6c8a798@nixpkgs.nixlore.dev>
+In-Reply-To: <65281@nixpkgs.nixlore.dev>
+References: <65281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65281/commits/81abb6c8a798769f8776d394d746e6efec67da9d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Final version, including bug fixes: https://mattam82.github.io/Coq-Equations/equations/2019/05/17/1.2.html
-
-Also update `category-theory` that has been broken for a while. cc @jwiegley
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../coq-modules/equations/default.nix          | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65281
-base-commit: 8fb71b47e29a6d3f764ceb2101d801e923772ee3
+diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
+index b31fcde1b80b..5446b540fac3 100644
+--- a/pkgs/development/coq-modules/equations/default.nix
++++ b/pkgs/development/coq-modules/equations/default.nix
+@@ -15,15 +15,21 @@ let
+     };
+ 
+     "8.8" = {
+-      version = "1.2beta2";
+-      rev = "v1.2-beta2-8.8";
+-      sha256 = "1v9asdlhhks25ngnjn4dafx7nrcc5p0lhriqckh3y79nxbgpq4lx";
++      version = "1.2";
++      rev = "v1.2-8.8";
++      sha256 = "06452fyzalz7zcjjp73qb7d6xvmqb6skljkivf8pfm55fsc8s7kx";
+     };
+ 
+     "8.9" = {
+-      version = "1.2beta2";
+-      rev = "v1.2-beta2-8.9";
+-      sha256 = "0y2zwv7jxs1crprj5qvg46h0v9wyfn99ln40yskq91y9h1lj5h3j";
++      version = "1.2";
++      rev = "v1.2-8.9";
++      sha256 = "1q3wvicr43bgy7xn1diwh4j43mnrhprrc2xd22qlbz9cl6bhf8bj";
++    };
++
++    "8.10" = {
++      version = "1.2";
++      rev = "v1.2-8.10";
++      sha256 = "1v5kx0xzxzsbs5r4w08rm1lrmjjggnd3ap0sd1my88ds17jzyasd";
+     };
+   };
+   param = params."${coq.coq-version}";
