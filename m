@@ -1,34 +1,49 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubocop: 0.72.0 -> 0.73.0
-Date: Mon, 22 Jul 2019 13:20:59 +0000
-Message-ID: <65266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubocop: 0.72.0 -> 0.73.0
+Date: Mon, 22 Jul 2019 13:21:00 +0000
+Message-ID: <65266.patch.fbf05d6741ea@nixpkgs.nixlore.dev>
+In-Reply-To: <65266@nixpkgs.nixlore.dev>
+References: <65266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65266/commits/fbf05d6741ea39597e538108178b7695db0707ee
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog: https://github.com/rubocop-hq/rubocop/releases/tag/v0.73.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rubocop/Gemfile.lock | 2 +-
+ pkgs/development/tools/rubocop/gemset.nix   | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65266
-base-commit: 3c65adaa750a66de589e61e01e96200a29187cd6
+diff --git a/pkgs/development/tools/rubocop/Gemfile.lock b/pkgs/development/tools/rubocop/Gemfile.lock
+index 91fca663bf28..5d18d3442811 100644
+--- a/pkgs/development/tools/rubocop/Gemfile.lock
++++ b/pkgs/development/tools/rubocop/Gemfile.lock
+@@ -7,7 +7,7 @@ GEM
+     parser (2.6.3.0)
+       ast (~> 2.4.0)
+     rainbow (3.0.0)
+-    rubocop (0.72.0)
++    rubocop (0.73.0)
+       jaro_winkler (~> 1.5.1)
+       parallel (~> 1.10)
+       parser (>= 2.6)
+diff --git a/pkgs/development/tools/rubocop/gemset.nix b/pkgs/development/tools/rubocop/gemset.nix
+index 1f83bbf96b78..9eaa50eff958 100644
+--- a/pkgs/development/tools/rubocop/gemset.nix
++++ b/pkgs/development/tools/rubocop/gemset.nix
+@@ -56,10 +56,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "192vmm9ah6b4wyabawaszpr8n3z93y3ymykp3m4pncrbwngmn3m2";
++      sha256 = "1b5zc8xaqb5krchjrjqj7sc205awmnpksc4ng0rbckd6xcbr7n0f";
+       type = "gem";
+     };
+-    version = "0.72.0";
++    version = "0.73.0";
+   };
+   ruby-progressbar = {
+     groups = ["default"];
