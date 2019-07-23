@@ -1,37 +1,63 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] buildBazelPackage: autodetect nix toolchain instead of Xcode on Darwin
-Date: Tue, 23 Jul 2019 17:19:20 +0000
-Message-ID: <65308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] buildBazelPackage: autodetect nix toolchain instead of Xcode on Darwin
+Date: Tue, 23 Jul 2019 17:19:21 +0000
+Message-ID: <65308.patch.954400b71ecf@nixpkgs.nixlore.dev>
+In-Reply-To: <65308@nixpkgs.nixlore.dev>
+References: <65308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65308/commits/954400b71ecfa00406fdc186b6983920cfc7d794
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`buildBazelPackage` is autodetecting Xcode clang as opposed to using Nix's clang. This was originally submitted in #56033 by @uri-canva, and removed in #64904 by @abbradar.
-
-closes #65268
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../build-bazel-package/default.nix           | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65308
-base-commit: b4522d230ee7ddfb99a1b6c3cd09cc91e7f6cd00
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index 4e19b244f3cb..69c3b00b6946 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -109,6 +109,29 @@ in stdenv.mkDerivation (fBuildAttrs // {
+   buildPhase = fBuildAttrs.buildPhase or ''
+     runHook preBuild
+ 
++    # Bazel sandboxes the execution of the tools it invokes, so even though we are
++    # calling the correct nix wrappers, the values of the environment variables
++    # the wrappers are expecting will not be set. So instead of relying on the
++    # wrappers picking them up, pass them in explicitly via `--copt`, `--linkopt`
++    # and related flags.
++    #
++    copts=()
++    host_copts=()
++    for flag in $NIX_CFLAGS_COMPILE; do
++      copts+=( "--copt=$flag" )
++      host_copts+=( "--host_copt=$flag" )
++    done
++    for flag in $NIX_CXXSTDLIB_COMPILE; do
++      copts+=( "--copt=$flag" )
++      host_copts+=( "--host_copt=$flag" )
++    done
++    linkopts=()
++    host_linkopts=()
++    for flag in $NIX_LD_FLAGS; do
++      linkopts+=( "--linkopt=$flag" )
++      host_linkopts+=( "--host_linkopt=$flag" )
++    done
++
+     BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 \
+     USER=homeless-shelter \
+     bazel \
+@@ -116,6 +139,10 @@ in stdenv.mkDerivation (fBuildAttrs // {
+       --output_user_root="$bazelUserRoot" \
+       build \
+       -j $NIX_BUILD_CORES \
++      "''${copts[@]}" \
++      "''${host_copts[@]}" \
++      "''${linkopts[@]}" \
++      "''${host_linkopts[@]}" \
+       $bazelFlags \
+       $bazelTarget
+ 
