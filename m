@@ -1,15 +1,15 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elisa: 0.3.0 -> 0.4.1
-Date: Tue, 23 Jul 2019 06:52:50 +0000
-Message-ID: <63889.c514078616@nixpkgs.nixlore.dev>
-In-Reply-To: <63889@nixpkgs.nixlore.dev>
-References: <63889@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_configurationLimit_to_systemd-boot_to_preve?= =?utf-8?q?nt_running_out_of_disk=E2=80=A6?=
+Date: Tue, 23 Jul 2019 08:21:18 +0000
+Message-ID: <63766.c514106146@nixpkgs.nixlore.dev>
+In-Reply-To: <63766@nixpkgs.nixlore.dev>
+References: <63766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63889#issuecomment-514078616
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63766#issuecomment-514106146
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exactly.
+Pushed in cfd507d581815ae6b99ef9565ed9c4d52b402af8
