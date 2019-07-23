@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xygrib: init at 1.2.6.1
-Date: Tue, 23 Jul 2019 22:53:27 +0000
-Message-ID: <65085.merged.1563922407@nixpkgs.nixlore.dev>
-In-Reply-To: <65085@nixpkgs.nixlore.dev>
-References: <65085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add spotifyd package and service
+Date: Tue, 23 Jul 2019 22:54:25 +0000
+Message-ID: <65092.merged.1563922465@nixpkgs.nixlore.dev>
+In-Reply-To: <65092@nixpkgs.nixlore.dev>
+References: <65092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65085
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65092
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 471ff05140c4b5fc8ff2777753671cc6b95dd49e.
+Merged into master as 101a4be5a77bd6ee7af655bbc565efd43bb3a1e7.
