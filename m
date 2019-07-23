@@ -1,15 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.1.40 -> 0.2.0
-Date: Tue, 23 Jul 2019 05:54:41 +0000
-Message-ID: <65280.merged.1563861281@nixpkgs.nixlore.dev>
-In-Reply-To: <65280@nixpkgs.nixlore.dev>
-References: <65280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/kernel: enable automatic cpu hotplug support
+Date: Tue, 23 Jul 2019 05:57:03 +0000
+Message-ID: <65273.rc306139052@nixpkgs.nixlore.dev>
+In-Reply-To: <65273.patch.3d1905e3f5d8@nixpkgs.nixlore.dev>
+References: <65273@nixpkgs.nixlore.dev> <65273.patch.3d1905e3f5d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65280
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65273#discussion_r306139052
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48268ec24065567925d69a753b81636f6b804be0.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -701,9 +701,11 @@ let
+>      } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux") {
+>        # Enable memory hotplug support
+
+```suggestion
+      # Enable CPU/memory hotplug support
+```
