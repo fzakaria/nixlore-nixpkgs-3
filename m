@@ -1,15 +1,35 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "ar1a" <ar1a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.cherrypy: fix build
-Date: Tue, 23 Jul 2019 08:18:44 +0000
-Message-ID: <65217.c514105284@nixpkgs.nixlore.dev>
-In-Reply-To: <65217@nixpkgs.nixlore.dev>
-References: <65217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] barrier: 2.1.1 -> 2.2.0
+Date: Tue, 23 Jul 2019 08:39:27 +0000
+Message-ID: <65293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65217#issuecomment-514105284
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65293
+X-GitHub-Login: ar1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3Packages.cherrypy` is broken in 19.03 too it looks like. Any relation to this? Can this PR be backported as is?
+###### Motivation for this change
+
+New update, and also it won't launch ( see #65292 )
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) (906.4M -> 930.0M)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65293
+base-commit: cfd507d581815ae6b99ef9565ed9c4d52b402af8
