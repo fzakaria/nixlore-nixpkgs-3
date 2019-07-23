@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wmc-mpris: init at 2019-04-12
-Date: Tue, 23 Jul 2019 19:09:35 +0000
-Message-ID: <64891.rc306486037@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2019 19:12:33 +0000
+Message-ID: <64891.rc306487156@nixpkgs.nixlore.dev>
 In-Reply-To: <64891.rc306179385@nixpkgs.nixlore.dev>
 References: <64891@nixpkgs.nixlore.dev> <64891.rc306179385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64891#discussion_r306486037
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64891#discussion_r306487156
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cmakeFlags = [
 > +    "-DENABLE_CHROMIUM=Off"
 
-So the final location will be `$out/etc/...`?
+Yes, and then a user in nixos could use `environment.etc`. See the chrome-gnome-shell nixos module.
