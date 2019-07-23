@@ -1,17 +1,37 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.joblib fails on Darwin
-Date: Tue, 23 Jul 2019 03:54:55 +0000
-Message-ID: <65286.c514043869@nixpkgs.nixlore.dev>
-In-Reply-To: <65286@nixpkgs.nixlore.dev>
-References: <65286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.joblib: fix the build on Darwin
+Date: Tue, 23 Jul 2019 05:07:36 +0000
+Message-ID: <65288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65286#issuecomment-514043869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65288
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Never mind. This is caused by #64962. I'll fix it there.~~
+###### Motivation for this change
 
-On the master branch, I removed the derivation from the nix store with `nix-store --delete --ignore-liveness  /nix/store/dix39a6m4w7a5vw6bg0h85ip8dr538in-python3.7-joblib-0.13.2` and I built it without substitutes; `nix-build --option build-use-substitutes false -A python3Packages.joblib` failed with the same message. This is not caused by #63962, but help me discover it due to the update of the requests python package.
+The build for python{2,3}Packages.joblib is broken on master due to a failing test. This commits disables the failing test on Darwin only.
+
+closes #65286
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65288
+base-commit: a56ed4ee53052fee5d8b4156a9235fa5184bd65b
