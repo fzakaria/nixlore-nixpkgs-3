@@ -1,29 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmc-mpris: init at 2019-04-12
-Date: Tue, 23 Jul 2019 19:49:39 +0000
-Message-ID: <64891.rc306501728@nixpkgs.nixlore.dev>
-In-Reply-To: <64891.rc306179385@nixpkgs.nixlore.dev>
-References: <64891@nixpkgs.nixlore.dev> <64891.rc306179385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
+Date: Tue, 23 Jul 2019 20:03:08 +0000
+Message-ID: <64931.rc306507234@nixpkgs.nixlore.dev>
+In-Reply-To: <64931.rc306500327@nixpkgs.nixlore.dev>
+References: <64931@nixpkgs.nixlore.dev> <64931.rc306500327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64891#discussion_r306501728
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#discussion_r306507234
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/web-media-controller/default.nix b/pkgs/applications/misc/web-media-controller/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+> @@ -1,103 +1,132 @@
 > [...]
-> +  nativeBuildInputs = [ cmake pkgconfig ];
-> +  buildInputs = [ glib pcre json-glib ];
-> +  # Without these, the build fails because cmake tries to create files in /etc/
-> +  # These files are meant for the web extensions' native messaging host configuration.
-> +  # upstream: https://github.com/f1u77y/wmc-mpris/blob/master/me.f1u77y.web_media_controller.firefox.json
-> +  # Nix users will have to create these files by themselves.
-> +  cmakeFlags = [
-> +    "-DENABLE_CHROMIUM=Off"
+> +        * Timed messages and chats
+> +        * Synced across your phone, desktop and tablet
+> +    '';
+> +    homepage = https://wire.com/;
+> +    downloadPage = https://wire.com/download/;
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ toonn worldofpeace ];
+> +    platforms = [ "x86_64-darwin" "x86_64-linux" ];
 
-Huh, it would be nice if upstream used https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html so we didn't have to do this.
-
-Since it's literally coping a file to a directory, how about just doing what the `CMakeLists.txt` should be doing in `postInstall`?
+Done, considered this metadata for the entire derivation, which is indeed compatible with both platforms now.
