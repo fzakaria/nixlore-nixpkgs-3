@@ -1,34 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3: add "--enable-optimizations"
-Date: Tue, 23 Jul 2019 11:14:04 +0000
-Message-ID: <65298.patch.570dd22493be@nixpkgs.nixlore.dev>
-In-Reply-To: <65298@nixpkgs.nixlore.dev>
-References: <65298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: fix inclusion of trusted_domains in override config
+Date: Tue, 23 Jul 2019 11:26:17 +0000
+Message-ID: <65299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65298/commits/570dd22493befbbd12e1b7c8df9b190192129264
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65299
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python added support profile guided optimizations(PGO)[1]
 
-[1] https://bugs.python.org/issue26359
+###### Motivation for this change
+
+Regression I caused with 3944aa051ca503e255a9da5cf03a58faf6dec268, sorry
+for this! The Nextcloud installer broke back then because
+`trusted_domains` was an empty value by default (a.k.a an empty array)
+which seemed to break the config merger of Nextcloud as Nextcloud
+doesn't do recursive merging and now no domain was trusted because of
+that (the empty array for `trusted_domains` was used), hence Nextcloud was unreachable for the `curl` call.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 2f398d8dccb0..6684debc489a 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -135,6 +135,8 @@ in with passthru; stdenv.mkDerivation {
-     "--with-system-expat"
-     "--with-system-ffi"
-     "--with-openssl=${openssl.dev}"
-+  ] ++ optionals (pythonAtLeast "3.5") [
-+    "--enable-optimizations"
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "ac_cv_buggy_getaddrinfo=no"
-     # Assume little-endian IEEE 754 floating point when cross compiling
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65299
+base-commit: d54e52276bc381fd7093d44884fe4c6ad9629ad6
