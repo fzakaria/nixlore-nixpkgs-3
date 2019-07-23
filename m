@@ -1,27 +1,22 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
-Date: Tue, 23 Jul 2019 20:48:30 +0000
-Message-ID: <64931.rc306525974@nixpkgs.nixlore.dev>
-In-Reply-To: <64931.rc306513916@nixpkgs.nixlore.dev>
-References: <64931@nixpkgs.nixlore.dev> <64931.rc306513916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calf: 0.90.2 -> 0.90.3
+Date: Tue, 23 Jul 2019 20:50:52 +0000
+Message-ID: <65053.r265669546@nixpkgs.nixlore.dev>
+In-Reply-To: <65053@nixpkgs.nixlore.dev>
+References: <65053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#discussion_r306525974
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65053#pullrequestreview-265669546
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-> @@ -1,103 +1,135 @@
-> [...]
-> -    comment = "Secure messenger for everyone";
-> -    desktopName = "Wire Desktop";
-> -    genericName = "Secure messenger";
-> -    categories = "Network;InstantMessaging;Chat;VideoConference";
-> +  linux = stdenv.mkDerivation rec {
-> +    inherit pname version meta;
-> +
-> +    platforms = [ "x86_64-linux" ];
+Approved.
 
-Can and should we use the same trick as for `version` and `sha256`? Or does that depend on `meta.platforms` somehow?
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries, it runs, not sure how to use it
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
