@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thelounge: init at 3.0.1
-Date: Mon, 22 Jul 2019 17:51:27 +0000
-Message-ID: <51947.c513886611@nixpkgs.nixlore.dev>
-In-Reply-To: <51947@nixpkgs.nixlore.dev>
-References: <51947@nixpkgs.nixlore.dev>
+Subject: Re: nixos: Decide and document scope of configuration
+Date: Tue, 23 Jul 2019 10:42:00 +0000
+Message-ID: <51630.c514156359@nixpkgs.nixlore.dev>
+In-Reply-To: <51630@nixpkgs.nixlore.dev>
+References: <51630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51947#issuecomment-513886611
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51630#issuecomment-514156359
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS module commits should start with "nixos/thelounge: ", and I'd put both last commits into a single one named "nixos/thelounge: init" (no version because the module is version-agnostic, and no separate commit for the non-dynamic thing because that was just addressing feedback from a review)
+Related https://github.com/NixOS/rfcs/pull/42. Some comments discuss topics from OP-post
