@@ -1,15 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/kernel: enable automatic cpu hotplug support
-Date: Tue, 23 Jul 2019 15:10:08 +0000
-Message-ID: <65273.merged.1563894608@nixpkgs.nixlore.dev>
-In-Reply-To: <65273@nixpkgs.nixlore.dev>
-References: <65273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nodePackages.gtop: init at 1.0.0
+Date: Tue, 23 Jul 2019 15:15:47 +0000
+Message-ID: <65306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65273
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65306
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94aea769f0e93862501542d588d9fffd318ad1a2.
+##### Motivation for this change
+
+This PR adds `gtop` to the nodePackages list. It is a system monitoring dashboard for the terminal.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65306
+base-commit: 8279e5faab54f68fc0129792ef6401e6ad231015
