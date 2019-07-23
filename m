@@ -1,27 +1,27 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Tue, 23 Jul 2019 20:53:40 +0000
-Message-ID: <65035.rc306528069@nixpkgs.nixlore.dev>
-In-Reply-To: <65035.rc306447483@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev> <65035.rc306447483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
+Date: Tue, 23 Jul 2019 20:54:22 +0000
+Message-ID: <64931.rc306528356@nixpkgs.nixlore.dev>
+In-Reply-To: <64931.rc306513916@nixpkgs.nixlore.dev>
+References: <64931@nixpkgs.nixlore.dev> <64931.rc306513916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r306528069
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#discussion_r306528356
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysparse/default.nix b/pkgs/development/python-modules/pysparse/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+> @@ -1,103 +1,135 @@
 > [...]
-> +    sha256 = "1d5dw3cyf4b58rw72x5kg82j7x19dkiq6axffsgzyf7xj0vny1lr";
-> +  };
+> -    comment = "Secure messenger for everyone";
+> -    desktopName = "Wire Desktop";
+> -    genericName = "Secure messenger";
+> -    categories = "Network;InstantMessaging;Chat;VideoConference";
+> +  linux = stdenv.mkDerivation rec {
+> +    inherit pname version meta;
 > +
-> +  hardeningDisable = [ "all" ];
-> +
-> +  propagatedBuildInputs = [
-> +    numpy
-> +    blas
+> +    platforms = [ "x86_64-linux" ];
 
-Now using `numpy.blas`
+Well for those, it's just done for ease of manual maintainability. I don't expect to ever have to change this.
