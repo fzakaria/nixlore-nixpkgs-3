@@ -1,15 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio3: add version 3
-Date: Tue, 23 Jul 2019 06:36:07 +0000
-Message-ID: <64764.merged.1563863767@nixpkgs.nixlore.dev>
-In-Reply-To: <64764@nixpkgs.nixlore.dev>
-References: <64764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wmc-mpris: init at 2019-04-12
+Date: Tue, 23 Jul 2019 06:40:51 +0000
+Message-ID: <64891.rc306149889@nixpkgs.nixlore.dev>
+In-Reply-To: <64891.patch.f4e30f87d716@nixpkgs.nixlore.dev>
+References: <64891@nixpkgs.nixlore.dev> <64891.patch.f4e30f87d716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64891#discussion_r306149889
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f41c696f53494d46febc7259c3f67577e9f7975c.
+> diff --git a/pkgs/applications/misc/web-media-controller/default.nix b/pkgs/applications/misc/web-media-controller/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    owner = "f1u77y";
+> +    repo = pname;
+> +    rev = "fcfb1d8f708b8e69bc2ab8b9bc0e2605d9ace585";
+> +    sha256 = "0plknl1r3z58sl68s60z4cxlwk7z5ld09lza74x5m8knhr94vwy9";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake pkgconfig ];
+> +  buildInputs = [ glib pcre json-glib gobject-introspection ];
+
+Where is `gobject-introspection` needed and how?
