@@ -1,15 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] flashplayer: 32.0.0.207 -> 32.0.0.223 (cherry-picked from master)
-Date: Tue, 23 Jul 2019 18:33:25 +0000
-Message-ID: <65304.c514330565@nixpkgs.nixlore.dev>
-In-Reply-To: <65304@nixpkgs.nixlore.dev>
-References: <65304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwm-status: 1.6.0 -> 1.6.2
+Date: Tue, 23 Jul 2019 18:36:00 +0000
+Message-ID: <65310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65304#issuecomment-514330565
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65310
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:confetti_ball: Thanks for doing this @alexeymuranov
+###### Motivation for this change
+
+Update dwm-status package.
+I would appreciate it, if any reviewer interested in this package would take a look at https://github.com/NixOS/nixpkgs/pull/51319 where I want to introduce a NixOS module for dwm-status.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65310
+base-commit: b4522d230ee7ddfb99a1b6c3cd09cc91e7f6cd00
