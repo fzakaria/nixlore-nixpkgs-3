@@ -1,19 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladspa-sdk & ladspah: 1.13 ->1.15
-Date: Tue, 23 Jul 2019 06:19:18 +0000
-Message-ID: <65143.r265190593@nixpkgs.nixlore.dev>
-In-Reply-To: <65143@nixpkgs.nixlore.dev>
-References: <65143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lolcat: 99.9.69 -> 99.9.99
+Date: Tue, 23 Jul 2019 06:20:52 +0000
+Message-ID: <65218.merged.1563862852@nixpkgs.nixlore.dev>
+In-Reply-To: <65218@nixpkgs.nixlore.dev>
+References: <65218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65143#pullrequestreview-265190593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65218
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-LGTM, but can you split this into two commits?
-`ladspa-sdk: 1.13 -> 1.15`
-`ladspa: 1.13 -> 1.15`
+Merged into master as f96e2d198d2896c7f51382fb44fa47d1c551e14b.
