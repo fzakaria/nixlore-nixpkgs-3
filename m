@@ -1,27 +1,27 @@
-From: "u-quark" <u-quark@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-buildtools: 0.22.0 -> 0.28.0
-Date: Tue, 23 Jul 2019 09:48:35 +0000
-Message-ID: <65277.rc306227748@nixpkgs.nixlore.dev>
-In-Reply-To: <65277.rc306220890@nixpkgs.nixlore.dev>
-References: <65277@nixpkgs.nixlore.dev> <65277.rc306220890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkchecker: 9.3.1 -> 9.4.0
+Date: Tue, 23 Jul 2019 09:48:40 +0000
+Message-ID: <65294.rc306227791@nixpkgs.nixlore.dev>
+In-Reply-To: <65294.patch.a4520359e359@nixpkgs.nixlore.dev>
+References: <65294@nixpkgs.nixlore.dev> <65294.patch.a4520359e359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65277#discussion_r306227748
-X-GitHub-Login: u-quark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65294#discussion_r306227791
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-> @@ -1,16 +1,16 @@
+> diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
+> @@ -1,54 +1,50 @@
 > [...]
-> -    owner = "bazelbuild";
-> -    repo = "buildtools";
-> -    rev = "55b64c3d2ddfb57f06477c1d94ef477419c96bd6";
-> -    sha256 = "0n6q8pkgy3vvmwyrxvkmjfbcxc31i31czg2bjdzq7awwrr4fdbwy";
-> +  src = fetchgit {
-> +    inherit rev;
-> +    url = "https://github.com/bazelbuild/buildtools";
-> +    sha256 = "1d8zjgbg77sk27cz9pjz1h6ajwxqmvdzqgwa2jbh6iykibhpadq0";
+> +  # The build can't find the right version of `requests` but we have
+> +  # requests-2.21.0 (which is >=2.2).
+> +  #
+> +  # Plus, we can't build the /usr/lib/python2.7/argparse.py in the po/Makefile
+> +  # because /usr/lib doesn't exist. Removing it seems to work. Expect that it's
+> +  # just a check to ensure that the file exists.
+> +  #
+> +  preConfigure = ''
 
-@Profpatsch  I am trying to keep as much of the derivation returned from go2nix.
+You're patching, so this should take place in ```postPatch``` instead.
