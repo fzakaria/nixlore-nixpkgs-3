@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lpetre" <lpetre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helio-workstation: init at 2.2
-Date: Tue, 23 Jul 2019 06:08:44 +0000
-Message-ID: <65238.merged.1563862124@nixpkgs.nixlore.dev>
-In-Reply-To: <65238@nixpkgs.nixlore.dev>
-References: <65238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfuse - fix sha for 0.1.103
+Date: Tue, 23 Jul 2019 06:10:27 +0000
+Message-ID: <65285.c514068204@nixpkgs.nixlore.dev>
+In-Reply-To: <65285@nixpkgs.nixlore.dev>
+References: <65285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65238
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65285#issuecomment-514068204
+X-GitHub-Login: lpetre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f884a13236d2722217b26dac32c2825d74be244.
+cc @bignaux @Infinisil - this was incorrectly set in #44450
