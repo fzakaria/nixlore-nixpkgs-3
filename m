@@ -1,23 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix letsencrypt
-Date: Tue, 23 Jul 2019 18:48:08 +0000
-Message-ID: <60219.rc306477089@nixpkgs.nixlore.dev>
-In-Reply-To: <60219.rc303264364@nixpkgs.nixlore.dev>
-References: <60219@nixpkgs.nixlore.dev> <60219.rc303264364@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2019 22:30:39 +0000
+Message-ID: <60219.r265711191@nixpkgs.nixlore.dev>
+In-Reply-To: <60219@nixpkgs.nixlore.dev>
+References: <60219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60219#discussion_r306477089
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60219#pullrequestreview-265711191
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -221,82 +199,32 @@ in
->                    description = "Renew ACME Certificate for ${cert}";
->                    after = [ "network.target" "network-online.target" ];
->                    wants = [ "network-online.target" ];
-> +                  wantedBy =
-> +                    lib.optionals config.services.nginx.enable  [ "nginx.service" ] ++
+Approved.
 
-I removed these now!
+Reviewed-by: flokli <flokli@users.noreply.github.com>
