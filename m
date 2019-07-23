@@ -1,26 +1,33 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "jtobin" <jtobin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Integrated terminal running zsh crash Visual Studio Code
-Date: Tue, 23 Jul 2019 12:36:08 +0000
-Message-ID: <65261.c514190856@nixpkgs.nixlore.dev>
-In-Reply-To: <65261@nixpkgs.nixlore.dev>
-References: <65261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urbit: 0.7.4 -> 0.8.0
+Date: Tue, 23 Jul 2019 12:57:16 +0000
+Message-ID: <65301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65261#issuecomment-514190856
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65301
+X-GitHub-Login: jtobin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've already checked,I get the same problem by deleting VSC's extension and configuration directories in my home
-On 23/07/19 11:00, zimbatm wrote:
+###### Motivation for this change
 
-What type of shell is your account configured with? I'm using the same version of VSCode and it works fine to spawn bash shells inside of it.
+###### Things done
 
-Or maybe it's one of the extensions that is causing a problem.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Maintainers: @eadwu<https://github.com/eadwu> @Synthetica<https://github.com/Synthetica>
+---
 
-—
-You are receiving this because you authored the thread.
-Reply to this email directly, view it on GitHub<https://github.com/NixOS/nixpkgs/issues/65261?email_source=notifications&email_token=ABU4KH3SJXDAHFOXDQOI4ELQA3CD7A5CNFSM4IFXZWT2YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOD2SNW7I#issuecomment-514120573>, or mute the thread<https://github.com/notifications/unsubscribe-auth/ABU4KH7SXAUPRLYJUKQGDH3QA3CD7ANCNFSM4IFXZWTQ>.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65301
+base-commit: fcd940feb1b313da7f8b912214241a87c3512bde
