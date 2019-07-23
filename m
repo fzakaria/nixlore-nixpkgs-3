@@ -1,27 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-buildtools: 0.22.0 -> 0.28.0
-Date: Tue, 23 Jul 2019 09:33:24 +0000
-Message-ID: <65277.rc306220890@nixpkgs.nixlore.dev>
-In-Reply-To: <65277.patch.52aaed343d94@nixpkgs.nixlore.dev>
-References: <65277@nixpkgs.nixlore.dev> <65277.patch.52aaed343d94@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser doesn't start
+Date: Tue, 23 Jul 2019 09:34:18 +0000
+Message-ID: <65290.c514132957@nixpkgs.nixlore.dev>
+In-Reply-To: <65290@nixpkgs.nixlore.dev>
+References: <65290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65277#discussion_r306220890
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65290#issuecomment-514132957
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-> @@ -1,16 +1,16 @@
-> [...]
-> -    owner = "bazelbuild";
-> -    repo = "buildtools";
-> -    rev = "55b64c3d2ddfb57f06477c1d94ef477419c96bd6";
-> -    sha256 = "0n6q8pkgy3vvmwyrxvkmjfbcxc31i31czg2bjdzq7awwrr4fdbwy";
-> +  src = fetchgit {
-> +    inherit rev;
-> +    url = "https://github.com/bazelbuild/buildtools";
-> +    sha256 = "1d8zjgbg77sk27cz9pjz1h6ajwxqmvdzqgwa2jbh6iykibhpadq0";
-
-Any reason to replace `fetchFromGitHub` here?
+Related to https://github.com/NixOS/nixpkgs/pull/65150
