@@ -1,33 +1,30 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] make nixos.stateVersion mandatory
-Date: Tue, 23 Jul 2019 20:12:55 +0000
-Message-ID: <65314.patch.5b5e4d4e687a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] attempt to fix nixos tests (crude first version)
+Date: Tue, 23 Jul 2019 20:12:56 +0000
+Message-ID: <65314.patch.b6ff51e18cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <65314@nixpkgs.nixlore.dev>
 References: <65314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65314/commits/5b5e4d4e687ad87d460317b1dfbdb51eb6a5f26a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65314/commits/b6ff51e18cd328dcef5f0c7f4095d6b452809eb1
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/version.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/lib/testing.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index 3ae60cb79160..2e4a176f037a 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -49,7 +49,9 @@ in
+diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
+index 767068771036..e33ee8c6ba7d 100644
+--- a/nixos/lib/testing.nix
++++ b/nixos/lib/testing.nix
+@@ -188,6 +188,7 @@ in rec {
+             networking.hostName = "client";
+             nix.readOnlyStore = false;
+             virtualisation.writableStore = false;
++            system.stateVersion = "19.09"; # TODO: determine automatically
+           }
+         ];
  
-     stateVersion = mkOption {
-       type = types.str;
--      default = cfg.release;
-+      # Deliberately no default, as automatically upgrading the stateVersion can
-+      # lead systems to stop working.
-+      example = cfg.release;
-       description = ''
-         Every once in a while, a new NixOS release may change
-         configuration defaults in a way incompatible with stateful
