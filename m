@@ -1,31 +1,25 @@
-From: "Simon Sapin" <simon.sapin@exyr.org>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbindgen: Disable tests rather than abusing RUSTC_BOOTSTRAP
-Date: Tue, 23 Jul 2019 14:27:54 +0000
-Message-ID: <65303.patch.a15b8ce52fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <65303@nixpkgs.nixlore.dev>
-References: <65303@nixpkgs.nixlore.dev>
+Subject: Re: Integrated terminal running zsh crash Visual Studio Code
+Date: Tue, 23 Jul 2019 14:39:59 +0000
+Message-ID: <65261.c514239701@nixpkgs.nixlore.dev>
+In-Reply-To: <65261@nixpkgs.nixlore.dev>
+References: <65261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65303/commits/a15b8ce52fe1c5898f46d33dfff6ca6bcd05f276
-X-GitHub-Login: SimonSapin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65261#issuecomment-514239701
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cbindgen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+$ nix-store --realize /nix/store/5l5hrigqi363qdyi71wf13qwcm0iamg1-zsh-5.7.1
+$ SHELL=/nix/store/5l5hrigqi363qdyi71wf13qwcm0iamg1-zsh-5.7.1/bin/zsh code
+```
+then inside of vscode:
+```
+x1% echo $SHELL
+/nix/store/5l5hrigqi363qdyi71wf13qwcm0iamg1-zsh-5.7.1/bin/zsh
+```
 
-diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
-index ca4b6825a38f..2bcaaebd2bd5 100644
---- a/pkgs/development/tools/rust/cbindgen/default.nix
-+++ b/pkgs/development/tools/rust/cbindgen/default.nix
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
-   # https://github.com/eqrion/cbindgen/issues/338
--  RUSTC_BOOTSTRAP = 1;
-+  doCheck = false;
- 
-   meta = with stdenv.lib; {
-     description = "A project for generating C bindings from Rust code";
+Did you try and remove your .zsh config yet?
