@@ -1,15 +1,23 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 66: postgresql-9.6.12: 2 advisories
-Date: Tue, 23 Jul 2019 10:37:10 +0000
-Message-ID: <60116.closed.1563878230@nixpkgs.nixlore.dev>
-In-Reply-To: <60116@nixpkgs.nixlore.dev>
-References: <60116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix letsencrypt
+Date: Tue, 23 Jul 2019 18:48:08 +0000
+Message-ID: <60219.rc306477089@nixpkgs.nixlore.dev>
+In-Reply-To: <60219.rc303264364@nixpkgs.nixlore.dev>
+References: <60219@nixpkgs.nixlore.dev> <60219.rc303264364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60116
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60219#discussion_r306477089
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -221,82 +199,32 @@ in
+>                    description = "Renew ACME Certificate for ${cert}";
+>                    after = [ "network.target" "network-online.target" ];
+>                    wants = [ "network-online.target" ];
+> +                  wantedBy =
+> +                    lib.optionals config.services.nginx.enable  [ "nginx.service" ] ++
+
+I removed these now!
