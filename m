@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barrier: 2.1.1 -> 2.2.0
-Date: Tue, 23 Jul 2019 09:10:40 +0000
-Message-ID: <65293.rc306210443@nixpkgs.nixlore.dev>
-In-Reply-To: <65293.rc306203062@nixpkgs.nixlore.dev>
-References: <65293@nixpkgs.nixlore.dev> <65293.rc306203062@nixpkgs.nixlore.dev>
+Subject: Re: Chicken scheme doesn't work out of the box
+Date: Tue, 23 Jul 2019 09:11:19 +0000
+Message-ID: <65270.c514124440@nixpkgs.nixlore.dev>
+In-Reply-To: <65270@nixpkgs.nixlore.dev>
+References: <65270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65293#discussion_r306210443
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65270#issuecomment-514124440
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/barrier/default.nix b/pkgs/applications/misc/barrier/default.nix
-> @@ -1,26 +1,20 @@
-> [...]
->    avahiWithLibdnssdCompat ? avahi.override { withLibdnssdCompat = true; }
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +mkDerivation rec {
->    name = "barrier-${version}";
-> -  version = "2.1.1";
-> +  version = "2.2.0";
-
-sounds good, it's probably not likely then since they made it a formal release.
+maintainers: @the-kenny
