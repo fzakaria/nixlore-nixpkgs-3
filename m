@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.moto's dependencies collide with each other
-Date: Tue, 23 Jul 2019 22:39:12 +0000
-Message-ID: <65287.c514409454@nixpkgs.nixlore.dev>
-In-Reply-To: <65287@nixpkgs.nixlore.dev>
-References: <65287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add checkPhase to pythonPackages.astropy and several other related packages
+Date: Tue, 23 Jul 2019 22:46:24 +0000
+Message-ID: <65295.c514411124@nixpkgs.nixlore.dev>
+In-Reply-To: <65295@nixpkgs.nixlore.dev>
+References: <65295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65287#issuecomment-514409454
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65295#issuecomment-514411124
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For python2, you will need to do something similar to https://github.com/NixOS/nixpkgs/issues/36368 where you do  `python.mkEnv { .... , ignoreCollisions = true; };`
+Minor comments, but all works for me & `nox-review` passes on non-nixos linux x86_64.
 
-Unfortunately with namespace packages and python2, there's no way to avoid this :(
+Good work!
