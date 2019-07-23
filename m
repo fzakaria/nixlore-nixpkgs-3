@@ -1,35 +1,37 @@
-From: "t184256" <t184256@users.noreply.github.com>
+From: "Alexander Sosedkin" <monk@unboiled.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nixpkgs: 0.2.3 -> 0.2.4
-Date: Tue, 23 Jul 2019 22:28:48 +0000
-Message-ID: <65317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nixpkgs: 0.2.3 -> 0.2.4
+Date: Tue, 23 Jul 2019 22:28:49 +0000
+Message-ID: <65317.patch.2e8aa4f9ff02@nixpkgs.nixlore.dev>
+In-Reply-To: <65317@nixpkgs.nixlore.dev>
+References: <65317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65317/commits/2e8aa4f9ff028c34cf22c8caf3b81f87e502124a
 X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Merged [another change](https://github.com/t184256/nixpkgs-python-importer/pull/10) by prolific @adisbladis upstream.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/nixpkgs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65317
-base-commit: 95233e1d3902a25e28f875fde7f47a8c9d0ae10d
+diff --git a/pkgs/development/python-modules/nixpkgs/default.nix b/pkgs/development/python-modules/nixpkgs/default.nix
+index 75dcf9b32c4c..66e8bb2a735a 100644
+--- a/pkgs/development/python-modules/nixpkgs/default.nix
++++ b/pkgs/development/python-modules/nixpkgs/default.nix
+@@ -8,12 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "nixpkgs";
+-  version = "0.2.3";
++  version = "0.2.4";
+   disabled = ! pythonAtLeast "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "12ycbv31g4qv14aq6hfb85hhx026lgvzqfsrkpzb64na0c1yjcvn";
++    sha256 = "0dlvq4bpamhlva86042wlc0xxfsxlpdgm2adfb1c6y3vjgbm0nvd";
+   };
+ 
+   buildInputs = [ pbr ];
