@@ -1,37 +1,34 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3: add "--enable-optimizations" to configure flags
-Date: Tue, 23 Jul 2019 11:14:03 +0000
-Message-ID: <65298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3: add "--enable-optimizations"
+Date: Tue, 23 Jul 2019 11:14:04 +0000
+Message-ID: <65298.patch.570dd22493be@nixpkgs.nixlore.dev>
+In-Reply-To: <65298@nixpkgs.nixlore.dev>
+References: <65298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65298/commits/570dd22493befbbd12e1b7c8df9b190192129264
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Python added support profile guided optimizations(PGO)[1]
 
 [1] https://bugs.python.org/issue26359
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/cpython/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65298
-base-commit: 23a3256ee1ece61eeb4e9a9a1fb6131b35e86abc
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 2f398d8dccb0..6684debc489a 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -135,6 +135,8 @@ in with passthru; stdenv.mkDerivation {
+     "--with-system-expat"
+     "--with-system-ffi"
+     "--with-openssl=${openssl.dev}"
++  ] ++ optionals (pythonAtLeast "3.5") [
++    "--enable-optimizations"
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     "ac_cv_buggy_getaddrinfo=no"
+     # Assume little-endian IEEE 754 floating point when cross compiling
