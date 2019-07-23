@@ -1,22 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calf: 0.90.2 -> 0.90.3
-Date: Tue, 23 Jul 2019 20:50:52 +0000
-Message-ID: <65053.r265669546@nixpkgs.nixlore.dev>
-In-Reply-To: <65053@nixpkgs.nixlore.dev>
-References: <65053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
+Date: Tue, 23 Jul 2019 20:53:03 +0000
+Message-ID: <65035.c514379582@nixpkgs.nixlore.dev>
+In-Reply-To: <65035@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65053#pullrequestreview-265669546
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#issuecomment-514379582
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries, it runs, not sure how to use it
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+@smaret, thanks for your previous test. I've updated the PySparse build to a more recent version, which built for me on Darwin. Could you try again?
