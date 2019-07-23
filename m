@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tilt: 0.8.8 -> 0.9.4
-Date: Tue, 23 Jul 2019 13:17:14 +0000
-Message-ID: <64581.merged.1563887834@nixpkgs.nixlore.dev>
-In-Reply-To: <64581@nixpkgs.nixlore.dev>
-References: <64581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx-qt5: 1.2.1 -> 1.2.3
+Date: Tue, 23 Jul 2019 13:43:19 +0000
+Message-ID: <64674.c514215739@nixpkgs.nixlore.dev>
+In-Reply-To: <64674@nixpkgs.nixlore.dev>
+References: <64674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64581
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64674#issuecomment-514215739
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4fec1c6314c0c9c7af59bb465a17d1950ec7464.
+Does this need to go into `staging` rather than `master`?
