@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Tue, 23 Jul 2019 17:42:11 +0000
-Message-ID: <65035.rc306447483@nixpkgs.nixlore.dev>
-In-Reply-To: <65035.patch.92a3c6891257@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev> <65035.patch.92a3c6891257@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2019 17:44:52 +0000
+Message-ID: <65035.rc306448624@nixpkgs.nixlore.dev>
+In-Reply-To: <65035.rc306447483@nixpkgs.nixlore.dev>
+References: <65035@nixpkgs.nixlore.dev> <65035.rc306447483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r306447483
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#discussion_r306448624
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    numpy
 > +    blas
 
-Does it need to link to the same blas as is used by numpy? There is the `numpy.blas` attribute.
+Good catch, yes it does.
