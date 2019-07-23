@@ -1,31 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
-Date: Tue, 23 Jul 2019 20:19:23 +0000
-Message-ID: <64931.rc306513916@nixpkgs.nixlore.dev>
-In-Reply-To: <64931.patch.4665e883b26b@nixpkgs.nixlore.dev>
-References: <64931@nixpkgs.nixlore.dev> <64931.patch.4665e883b26b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mathematica: 11.3.0 -> 12.0.0
+Date: Tue, 23 Jul 2019 20:23:00 +0000
+Message-ID: <65031.merged.1563913380@nixpkgs.nixlore.dev>
+In-Reply-To: <65031@nixpkgs.nixlore.dev>
+References: <65031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#discussion_r306513916
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65031
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-> @@ -1,103 +1,135 @@
-> [...]
-> -    comment = "Secure messenger for everyone";
-> -    desktopName = "Wire Desktop";
-> -    genericName = "Secure messenger";
-> -    categories = "Network;InstantMessaging;Chat;VideoConference";
-> +  linux = stdenv.mkDerivation rec {
-> +    inherit pname version meta;
-> +
-> +    platforms = [ "x86_64-linux" ];
-
-```suggestion
-    meta.platforms = [ "x86_64-linux" ];
-```
-
-same for the other
+Merged into master as 6988b0b929d78b4f237b917baad1fb979adaa5c2.
