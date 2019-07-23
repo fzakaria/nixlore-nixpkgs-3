@@ -1,37 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.toml: init at 5.0.0
-Date: Tue, 23 Jul 2019 19:31:39 +0000
-Message-ID: <65311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dune: disable for OCaml < 4.02
+Date: Tue, 23 Jul 2019 19:31:40 +0000
+Message-ID: <65311.patch.1ca159cc41fb@nixpkgs.nixlore.dev>
+In-Reply-To: <65311@nixpkgs.nixlore.dev>
+References: <65311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65311/commits/1ca159cc41fbf7c46047f29365b6fd2ae497285e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is an implementation in OCaml of the Toml minimal langage.
-
-Homepage: http://ocaml-toml.github.io/To.ml/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ocaml/dune/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65311
-base-commit: 506379a7ef830b5bbe86a36aa0643c6efbf02be5
+diff --git a/pkgs/development/tools/ocaml/dune/default.nix b/pkgs/development/tools/ocaml/dune/default.nix
+index 268890360b69..0fecc01f2b1c 100644
+--- a/pkgs/development/tools/ocaml/dune/default.nix
++++ b/pkgs/development/tools/ocaml/dune/default.nix
+@@ -1,5 +1,9 @@
+ { stdenv, fetchurl, ocaml, findlib, opaline }:
+ 
++if !stdenv.lib.versionAtLeast ocaml.version "4.02"
++then throw "dune is not available for OCaml ${ocaml.version}"
++else
++
+ stdenv.mkDerivation rec {
+   pname = "dune";
+   version = "1.10.0";
