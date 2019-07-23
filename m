@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix inclusion of trusted_domains in override config
-Date: Tue, 23 Jul 2019 11:31:31 +0000
-Message-ID: <65299.c514171325@nixpkgs.nixlore.dev>
-In-Reply-To: <65299@nixpkgs.nixlore.dev>
-References: <65299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: add "--enable-optimizations" to configure flags
+Date: Tue, 23 Jul 2019 11:53:54 +0000
+Message-ID: <65298.c514177930@nixpkgs.nixlore.dev>
+In-Reply-To: <65298@nixpkgs.nixlore.dev>
+References: <65298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65299#issuecomment-514171325
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65298#issuecomment-514177930
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test nextcloud.with-postgresql-and-redis nextcloud.basic nextcloud.with-mysql-and-memcached
+Duplicate of https://github.com/NixOS/nixpkgs/pull/43442.
