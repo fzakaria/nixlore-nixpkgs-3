@@ -1,16 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.rotate-backups: init at 6.0
-Date: Wed, 24 Jul 2019 07:42:45 +0000
-Message-ID: <64989.c514518932@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2019 07:50:13 +0000
+Message-ID: <64989.c514521286@nixpkgs.nixlore.dev>
 In-Reply-To: <64989@nixpkgs.nixlore.dev>
 References: <64989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64989#issuecomment-514518932
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64989#issuecomment-514521286
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are the python-modules being called in `all-packages.nix`?
-That is something we should never be doing, unless it's to alias an application as @jonringer mentioned.
+@worldofpeace the packages that is aliased in `all-packages.nix` are command line applications :)
+
+EDIT: Note that it is not all modules that are in `all-packages.nix`
