@@ -1,8 +1,8 @@
 From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vault-bin: init at 1.1.3
-Date: Wed, 24 Jul 2019 09:58:51 +0000
-Message-ID: <65166.closed.1563962331@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2019 10:03:49 +0000
+Message-ID: <65166.reopened.1563962629@nixpkgs.nixlore.dev>
 In-Reply-To: <65166@nixpkgs.nixlore.dev>
 References: <65166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
