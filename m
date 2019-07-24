@@ -1,15 +1,21 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] klystrack: init at 1.7.6
-Date: Wed, 24 Jul 2019 22:29:34 +0000
-Message-ID: <65236.c514823502@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2019 22:30:54 +0000
+Message-ID: <65236.c514823825@nixpkgs.nixlore.dev>
 In-Reply-To: <65236@nixpkgs.nixlore.dev>
 References: <65236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65236#issuecomment-514823502
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65236#issuecomment-514823825
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how to include a patch in a derivative.
+```
+patches = [
+  (fetchpatch {
+    url = "https://github.com/kometbomb/klystrack/commit/bb537595d02140176831c4a1b8e9121978b32d22.patch";
+    sha256 = lib.fakeSha256; # replace
+  })
+];
