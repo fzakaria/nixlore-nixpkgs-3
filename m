@@ -1,22 +1,19 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bloop: 1.2.5 -> 1.3.2
-Date: Wed, 24 Jul 2019 19:32:05 +0000
-Message-ID: <62812.c514768822@nixpkgs.nixlore.dev>
-In-Reply-To: <62812@nixpkgs.nixlore.dev>
-References: <62812@nixpkgs.nixlore.dev>
+Subject: Re: Pinning nixpkgs in configuration.nix?
+Date: Wed, 24 Jul 2019 19:34:15 +0000
+Message-ID: <62832.c514769481@nixpkgs.nixlore.dev>
+In-Reply-To: <62832@nixpkgs.nixlore.dev>
+References: <62832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62812#issuecomment-514768822
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-514769481
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I've made a few changes to get closer to the way bloop is packaged on other distributions.
+Just wondering if it would still be possible to add overlays (I mean, the package set consists of overlays with a fixpoint, so in theory it would be possible to allow something like this, however I'm not sure if that's actually a good idea and even possible as it's a while ago since I had to dig into this part of nixpkgs internals :) ). I mainly bring this up because I actually consider it a good thing to allow configurations to add e.g. patches (not all modules have  a `.package` option) to existing packages that are needed to get a working system in the end.
 
-This fix a few problems:
-- ```bloop``` without argument now work properly
-- ```bloop server``` work transparently without having to give it the --server-location
-- it is possible to add java options the way bloop expects them ```bloop server -J-Xmx2G```
+But do you have any idea/plan on how it **would** be possible to migrate to such an approach? I'm not sure if such a change is possible atm, but I guess I'd be interested in something like this :) 
 
-Thanks to @svalaskevicius for helping me improve this !
+But unless there's anything further to discuss, I'd propose to close this as this issue is merely a question and it seems as everything needed was said :)
