@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bazel: add fixed output test case
-Date: Tue, 23 Jul 2019 21:08:33 +0000
-Message-ID: <63645.c514384621@nixpkgs.nixlore.dev>
-In-Reply-To: <63645@nixpkgs.nixlore.dev>
-References: <63645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptoverif: 2.01 -> 2.01pl1
+Date: Wed, 24 Jul 2019 00:32:46 +0000
+Message-ID: <64002.merged.1563928366@nixpkgs.nixlore.dev>
+In-Reply-To: <64002@nixpkgs.nixlore.dev>
+References: <64002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63645#issuecomment-514384621
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64002
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you are maintaining dm-sonnet, can you look into it?
-
-Not currently. If nobody else steps up, it'll have to wait for a week or two.
+Merged into master as a47962010dae5dab891957d58526a90233b27d4d.
