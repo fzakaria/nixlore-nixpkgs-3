@@ -1,66 +1,28 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dabtools: init at 20180405
-Date: Wed, 24 Jul 2019 12:12:29 +0000
-Message-ID: <65329.patch.38033ecf44a2@nixpkgs.nixlore.dev>
-In-Reply-To: <65329@nixpkgs.nixlore.dev>
-References: <65329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune: 1.10.0 -> 1.11.0
+Date: Wed, 24 Jul 2019 12:15:27 +0000
+Message-ID: <65127.rc306776989@nixpkgs.nixlore.dev>
+In-Reply-To: <65127.rc305707667@nixpkgs.nixlore.dev>
+References: <65127@nixpkgs.nixlore.dev> <65127.rc305707667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65329/commits/38033ecf44a203892b22a6e82a4a665973bf739c
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65127#discussion_r306776989
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/dabtools/default.nix | 27 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/radio/dabtools/default.nix
+> diff --git a/pkgs/development/tools/ocaml/dune/default.nix b/pkgs/development/tools/ocaml/dune/default.nix
+> @@ -2,10 +2,10 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "dune";
+> -  version = "1.10.0";
+> +  version = "1.11.0";
+>    src = fetchurl {
+> -    url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
+> -    sha256 = "15fx9rg16g7ig43rg4sdq0wp0br5h1mjxxgv8b15s317vqlfc5pd";
+> +    url = "https://github.com/ocaml/dune/releases/download/${version}/dune-build-info-${version}.tbz";
 
-diff --git a/pkgs/applications/radio/dabtools/default.nix b/pkgs/applications/radio/dabtools/default.nix
-new file mode 100644
-index 000000000000..c9dbc59323ef
---- /dev/null
-+++ b/pkgs/applications/radio/dabtools/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig
-+, libusb1, rtl-sdr, fftw
-+} :
-+
-+stdenv.mkDerivation rec {
-+  pname = "dabtools";
-+  version = "20180405";
-+
-+  src = fetchFromGitHub {
-+    owner = "Opendigitalradio";
-+    repo = "dabtools";
-+    rev = "8b0b2258b02020d314efd4d0d33a56c8097de0d1";
-+    sha256 = "18nkdybgg2w6zh56g6xwmg49sifalvraz4rynw8w5d8cqi3dm9sm";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+  buildInputs = [ rtl-sdr fftw libusb1 ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Commandline tools for DAB and DAB+ digital radio broadcasts";
-+    homepage = "https://github.com/Opendigitalradio/dabtools";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.markuskowa ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bf9c11c56154..dce022e46d22 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1377,6 +1377,8 @@ in
- 
-   cucumber = callPackage ../development/tools/cucumber {};
- 
-+  dabtools = callPackage ../applications/radio/dabtools { };
-+
-   daemontools = callPackage ../tools/admin/daemontools { };
- 
-   dale = callPackage ../development/compilers/dale { };
+Thanks, I've updated the hash.
+About the .tbz name seems to be related to https://github.com/ocaml/dune/pull/2224, and it is the same that dune declares in the opam archive https://github.com/ocaml/opam-repository/pull/14567/files#diff-a081995843fd7c2880ab94240401e49bR48
