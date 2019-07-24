@@ -1,24 +1,16 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.PyGithub: 1.36 -> 1.43.8
-Date: Wed, 24 Jul 2019 19:31:21 +0000
-Message-ID: <65262.c514768616@nixpkgs.nixlore.dev>
-In-Reply-To: <65262@nixpkgs.nixlore.dev>
-References: <65262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Enable testing in core scientific python libraries and move to github as src
+Date: Wed, 24 Jul 2019 19:32:10 +0000
+Message-ID: <65344.c514768851@nixpkgs.nixlore.dev>
+In-Reply-To: <65344@nixpkgs.nixlore.dev>
+References: <65344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65262#issuecomment-514768616
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65344#issuecomment-514768851
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR builds for me
-
-Result of `nix-review pr 65262` [1](https://github.com/Mic92/nix-review)
-
-  5 package were build:
-- cligh
-  - python27Packages.PyGithub
-  - python27Packages.deprecated
-  - python37Packages.PyGithub
-  - python37Packages.deprecated
+1) sounds good to me.
+2) when asking how much time can be spend on tests, ask yourself, how important is this package compared to the other packages we have and for how many people? What we want with these tests are basically sanity checks to see that we packaged things correctly. We should not run exhaustive test suites that contain tests for very specific issues.
