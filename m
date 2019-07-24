@@ -1,19 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bazel: add fixed output test case
-Date: Wed, 24 Jul 2019 16:26:56 +0000
-Message-ID: <63645.c514703881@nixpkgs.nixlore.dev>
-In-Reply-To: <63645@nixpkgs.nixlore.dev>
-References: <63645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql-wal-receiver: add module
+Date: Wed, 24 Jul 2019 20:55:51 +0000
+Message-ID: <63799.c514796682@nixpkgs.nixlore.dev>
+In-Reply-To: <63799@nixpkgs.nixlore.dev>
+References: <63799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63645#issuecomment-514703881
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63799#issuecomment-514796682
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<s>We should also add `bazel-buildtools` to the downstream tests.</s> It doesn’t use bazel …
+Still, pg 9.4 doesn't pass test. 9.5, 9.6, 10 and 11 work.
 
-> Not currently. If nobody else steps up, it'll have to wait for a week or two.
-
-I’ll remove it from the dependency test for now and open a new issue.
+If it is complicated to fix test for pg9.4, then maybe we should skip it.
