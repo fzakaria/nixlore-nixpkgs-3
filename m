@@ -1,13 +1,13 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] klystrack: init at 1.7.6
-Date: Wed, 24 Jul 2019 22:24:26 +0000
-Message-ID: <65236.rc307046622@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2019 22:28:20 +0000
+Message-ID: <65236.rc307047615@nixpkgs.nixlore.dev>
 In-Reply-To: <65236.rc307035909@nixpkgs.nixlore.dev>
 References: <65236@nixpkgs.nixlore.dev> <65236.rc307035909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65236#discussion_r307046622
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65236#discussion_r307047615
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    SDL2.dev SDL2_image
 
-`SDL2.dev` provides `sdl2-config` which is required because there's no way to specify sdl2 paths: https://github.com/kometbomb/klystrack/issues/260
+I could still build this locally when it's just `SDL2`.
