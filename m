@@ -1,13 +1,13 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/postgresql-wal-receiver: add module
-Date: Wed, 24 Jul 2019 05:37:31 +0000
-Message-ID: <63799.rc306633793@nixpkgs.nixlore.dev>
-In-Reply-To: <63799.patch.e268038df1fc@nixpkgs.nixlore.dev>
-References: <63799@nixpkgs.nixlore.dev> <63799.patch.e268038df1fc@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2019 07:54:25 +0000
+Message-ID: <63799.rc306673332@nixpkgs.nixlore.dev>
+In-Reply-To: <63799.rc306633793@nixpkgs.nixlore.dev>
+References: <63799@nixpkgs.nixlore.dev> <63799.rc306633793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63799#discussion_r306633793
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63799#discussion_r306673332
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      preStart = ''
 > +        mkdir -p ${escapeShellArg config.directory}
 
-replace this with `tmpfiles.rules`. We are actively removing `preStart` options which are only used to create directories.
-
-https://github.com/NixOS/nixpkgs/pull/56265/files
+Replaced.
