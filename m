@@ -1,33 +1,61 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Nick Novitski" <github@nicknovitski.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxkit: 2017-07-08 -> 0.7
-Date: Wed, 24 Jul 2019 22:20:16 +0000
-Message-ID: <65359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxkit: 2017-07-08 -> 0.7
+Date: Wed, 24 Jul 2019 22:20:17 +0000
+Message-ID: <65359.patch.e65244ee568e@nixpkgs.nixlore.dev>
+In-Reply-To: <65359@nixpkgs.nixlore.dev>
+References: <65359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65359/commits/e65244ee568e197d3e8f9287f6792e802c7c5f62
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ~[ ] Ensured that relevant documentation is up to date~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/misc/linuxkit/default.nix            | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65359
-base-commit: fd2b2b5cd56a5be788fa88dcd9605a3a5bb5ecc7
+diff --git a/pkgs/development/tools/misc/linuxkit/default.nix b/pkgs/development/tools/misc/linuxkit/default.nix
+index 27f49ebcf38c..5dd6f422713b 100644
+--- a/pkgs/development/tools/misc/linuxkit/default.nix
++++ b/pkgs/development/tools/misc/linuxkit/default.nix
+@@ -1,29 +1,29 @@
+ { lib, buildGoPackage, fetchFromGitHub }:
+ 
+ buildGoPackage rec {
+-  name = "linuxkit-${version}";
+-  version = "2017-07-08";
+-  rev = "8ca19a84d5281b1b15c7a48c21e5786943b47f1c";
++  pname   = "linuxkit";
++  version = "0.7";
+ 
+   goPackagePath = "github.com/linuxkit/linuxkit";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxkit";
+     repo = "linuxkit";
+-    inherit rev;
+-    sha256 = "150y7hnjhi81iik7np27y5466ldaackq72mpi7vmybbl7vr1wgw4";
++    rev = "v${version}";
++    sha256 = "1mnaqzd4r0fdgjhjvbi4p0wwvz69i82b33iizz81wvkr1mkakgl2";
+   };
+ 
+   subPackages = [ "src/cmd/linuxkit" ];
+ 
+   preBuild = ''
+-    buildFlagsArray+=("-ldflags" "-X main.GitCommit=${builtins.substring 0 7 rev} -X main.Version=0.0.0")
++    buildFlagsArray+=("-ldflags" "-X github.com/linuxkit/linuxkit/src/cmd/linuxkit/version.Version=${src.rev}")
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A toolkit for building secure, portable and lean operating systems for containers";
+-    license = lib.licenses.asl20;
++    license = licenses.asl20;
+     homepage = https://github.com/linuxkit/linuxkit;
+-    platforms = lib.platforms.unix;
++    maintainers = [ maintainers.nicknovitski ];
++    platforms = platforms.unix;
+   };
+ }
