@@ -1,27 +1,27 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add checkPhase to pythonPackages.astropy and several other related packages
-Date: Wed, 24 Jul 2019 19:17:00 +0000
-Message-ID: <65295.rc306978988@nixpkgs.nixlore.dev>
-In-Reply-To: <65295.rc306529686@nixpkgs.nixlore.dev>
-References: <65295@nixpkgs.nixlore.dev> <65295.rc306529686@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_weechat-matrix-bridge:_fails_to_load_with_=E2=80=9Cundefine?= =?utf-8?q?d_symbol:_lua=5Fobjlen=E2=80=9D?=
+Date: Wed, 24 Jul 2019 19:26:31 +0000
+Message-ID: <65271.c514767038@nixpkgs.nixlore.dev>
+In-Reply-To: <65271@nixpkgs.nixlore.dev>
+References: <65271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65295#discussion_r306978988
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65271#issuecomment-514767038
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/astroquery/default.nix b/pkgs/development/python-modules/astroquery/default.nix
-> @@ -6,21 +6,42 @@
-> [...]
->    src = fetchPypi {
->      inherit pname version;
->      sha256 = "0zw3xp2rfc6h2v569iqsyvzhfnzp7bfjb7jrj61is1hrqw1cqjrb";
->    };
->  
-> +  # Fix tests using conftest.py from HEAD in the upstream GitHub
-> +  # repository.
-> +  patches = [ ./conftest.patch ];
+WeeChat can be built with Python using an expression like this:
 
-This is what I did for other packages, but for this one several commits are needed. So rather than fetching multiple commits, I created a single patch from these.
+``` nix
+weechat.override {
+  configure = { availablePlugins }: {
+    plugins = with availablePlugins; [
+      python
+    ];
+  };
+}
+```
+
+It would be awesome to get some feedback on how reliable this works, then we could actually deprecate this package :)
