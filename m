@@ -1,19 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkchecker: 9.3.1 -> 9.4.0
-Date: Wed, 24 Jul 2019 07:09:10 +0000
-Message-ID: <65294.c514509155@nixpkgs.nixlore.dev>
-In-Reply-To: <65294@nixpkgs.nixlore.dev>
-References: <65294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 1.1.5 -> 1.1.6
+Date: Wed, 24 Jul 2019 07:10:05 +0000
+Message-ID: <65315.c514509403@nixpkgs.nixlore.dev>
+In-Reply-To: <65315@nixpkgs.nixlore.dev>
+References: <65315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65294#issuecomment-514509155
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65315#issuecomment-514509403
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Early in the review, we changed `pythonPath` to `propagatedBuildInputs`. I just noticed that [in the previous commit](https://github.com/steshaw/nixpkgs/commit/361e9185c83166b44419e05e75fc8473875df6ea#diff-484d6b0899e99c0337042427750ecf75), this change was reversed because a of bad interaction with `python3`...
-> 
-> It builds either way for me. Just not sure how to check if I'm breaking `python3`.
-
-The motivation for that change was ill informed, https://github.com/NixOS/nixpkgs/pull/60929#issuecomment-489589372 if I was present I would have reverted it.
+If I reference it as just `mkDerivation` this does not work.
+```sh
+error: undefined variable 'mkDerivation' at /nixpkgs/pkgs/applications/networking/protonmail-bridge/default.nix:24:4
+```
+Hence I added `qt5` such that I can call `qt5.mkDerivation`, which worked (compiles and binary runs).
