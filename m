@@ -1,15 +1,15 @@
 From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Wed, 24 Jul 2019 13:51:29 +0000
-Message-ID: <65035.c514641016@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2019 14:28:05 +0000
+Message-ID: <65035.c514655662@nixpkgs.nixlore.dev>
 In-Reply-To: <65035@nixpkgs.nixlore.dev>
 References: <65035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#issuecomment-514641016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#issuecomment-514655662
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer, I can fix that. I should just apply the patch and use the GitHub repository.
+@jonringer, large patch is gone
