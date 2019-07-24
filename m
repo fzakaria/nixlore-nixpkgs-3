@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildBazelPackage: autodetect nix toolchain instead of Xcode on Darwin
-Date: Wed, 24 Jul 2019 17:06:18 +0000
-Message-ID: <65308.c514717853@nixpkgs.nixlore.dev>
-In-Reply-To: <65308@nixpkgs.nixlore.dev>
-References: <65308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Improve ergonomics of clwrapper
+Date: Wed, 24 Jul 2019 17:08:22 +0000
+Message-ID: <65342.r266161758@nixpkgs.nixlore.dev>
+In-Reply-To: <65342@nixpkgs.nixlore.dev>
+References: <65342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65308#issuecomment-514717853
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65342#pullrequestreview-266161758
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So is this only required on Darwin? If yes, we should special-case.
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
