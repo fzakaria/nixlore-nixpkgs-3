@@ -1,72 +1,70 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.sympy: refactor use github and enable tests
-Date: Wed, 24 Jul 2019 17:55:10 +0000
-Message-ID: <65344.patch.4ffccd92818c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.numba: refactor enable tests move to github repo
+Date: Wed, 24 Jul 2019 17:55:11 +0000
+Message-ID: <65344.patch.1681b18d78f1@nixpkgs.nixlore.dev>
 In-Reply-To: <65344@nixpkgs.nixlore.dev>
 References: <65344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65344/commits/4ffccd92818c19979f366cf5be1f1303fdf4054b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65344/commits/1681b18d78f196bce6bc709a2480d70b9877f2ac
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sympy/default.nix          | 25 ++++++++-----------
- 1 file changed, 10 insertions(+), 15 deletions(-)
+ .../python-modules/numba/default.nix          | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sympy/default.nix b/pkgs/development/python-modules/sympy/default.nix
-index c09267662c17..11cf6345e9cf 100644
---- a/pkgs/development/python-modules/sympy/default.nix
-+++ b/pkgs/development/python-modules/sympy/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index 78593e443b17..ee3573dbc14a 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv
 -, fetchPypi
 +, fetchFromGitHub
- , fetchpatch
- , glibcLocales
- , mpmath
-@@ -10,17 +10,16 @@ buildPythonPackage rec {
-   pname = "sympy";
-   version = "1.4"; # Upgrades may break sage. Please test or ping @timokau.
+ , python
+ , buildPythonPackage
+ , isPy27
+@@ -16,21 +16,33 @@ buildPythonPackage rec {
+   version = "0.45.0";
+   pname = "numba";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "1q937csy8rd18pk2fz1ssj7jyj7l3rjx4nzbiz5vcymfhrb1x8bi";
+-    sha256 = "fcea8dc6f9e0f1ddf7bd52a207858539bc14e893c5ee66d8730c3e5b9344c4b3";
 +  src = fetchFromGitHub {
 +    owner = pname;
 +    repo = pname;
-+    rev = "sympy-${version}";
-+    sha256 = "0rpp82alvli7w3cab7h4dyydkk00nkc6nf3ph35kjywxpdnp3fsm";
++    rev = version;
++    sha256 = "1kb6jqwad8wy5nnk476g1vfbnyqv6lafz3mcyiwxdsi14hwps902";
    };
  
--  checkInputs = [ glibcLocales ];
--
--  propagatedBuildInputs = [ mpmath ];
--
--  # tests take ~1h
--  doCheck = false;
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+ 
+-  propagatedBuildInputs = [numpy llvmlite] ++ stdenv.lib.optional (!isPy3k) funcsigs ++ stdenv.lib.optional (isPy27 || isPy33) singledispatch;
 +  propagatedBuildInputs = [
-+    mpmath
-+  ];
++    numpy
++    llvmlite
++  ] ++ stdenv.lib.optional (!isPy3k) funcsigs
++    ++ stdenv.lib.optional (isPy27 || isPy33) singledispatch;
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "version=versioneer.get_version()" "version='${version}'"
++  '';
  
-   patches = [
-     # to be fixed by https://github.com/sympy/sympy/pull/13476
-@@ -30,14 +29,10 @@ buildPythonPackage rec {
-     })
-   ];
+-  # Copy test script into $out and run the test suite.
+   checkPhase = ''
++    runHook preCheck
++    pushd dist
+     ${python.interpreter} -m numba.runtests
++    popd
++    runHook postCheck
+   '';
+-  # ImportError: cannot import name '_typeconv'
+-  doCheck = false;
  
--  preCheck = ''
--    export LANG="en_US.UTF-8"
--  '';
--
-   meta = {
-     description = "A Python library for symbolic mathematics";
-     homepage    = http://www.sympy.org/;
-     license     = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ lovek323 timokau ];
-+    maintainers = with lib.maintainers; [ lovek323 timokau costrouc ];
-   };
- }
+   meta =  {
+     homepage = http://numba.pydata.org/;
