@@ -1,37 +1,38 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex-media-player: fix startup using wrapQtAppsHook
-Date: Wed, 24 Jul 2019 20:45:43 +0000
-Message-ID: <65353.patch.8b401ea18a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <65353@nixpkgs.nixlore.dev>
-References: <65353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spectral: v2019-03-03 -> v2019-08-15
+Date: Wed, 24 Jul 2019 20:47:28 +0000
+Message-ID: <65354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65353/commits/8b401ea18a4cc880d8c6712a7be2c37e099f09c7
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65354
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/plex-media-player/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update `spectral`.
 
-diff --git a/pkgs/applications/video/plex-media-player/default.nix b/pkgs/applications/video/plex-media-player/default.nix
-index 9f5401fc69c3..4bd4d5fdaadd 100644
---- a/pkgs/applications/video/plex-media-player/default.nix
-+++ b/pkgs/applications/video/plex-media-player/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, fetchurl, pkgconfig, cmake, python3
-+{ stdenv, fetchFromGitHub, fetchurl, pkgconfig, cmake, python3, mkDerivation
- , libX11, libXrandr, qtbase, qtwebchannel, qtwebengine, qtx11extras
- , libvdpau, SDL2, mpv, libGL }:
- let
-@@ -34,7 +34,7 @@ let
-       sha256 = "0yssii01nx6ixg3mikqjn8hz34dalma0rfr8spj115xwr7aq8ixk";
-     };
-   };
--in stdenv.mkDerivation rec {
-+in mkDerivation rec {
-   name = "plex-media-player-${version}";
-   version = "2.36.0.988";
-   vsnHash = "0150ae52";
+Works for me!
+
+cc: @dtzWill
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65354
+base-commit: 01bd6a98ce4cbb5210b5229ebd6c90acc5ac5394
