@@ -1,28 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune: 1.10.0 -> 1.11.0
-Date: Wed, 24 Jul 2019 12:15:27 +0000
-Message-ID: <65127.rc306776989@nixpkgs.nixlore.dev>
-In-Reply-To: <65127.rc305707667@nixpkgs.nixlore.dev>
-References: <65127@nixpkgs.nixlore.dev> <65127.rc305707667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dablin: init at 1.11.0
+Date: Wed, 24 Jul 2019 12:33:48 +0000
+Message-ID: <65330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65127#discussion_r306776989
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65330
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/dune/default.nix b/pkgs/development/tools/ocaml/dune/default.nix
-> @@ -2,10 +2,10 @@
-> [...]
->  stdenv.mkDerivation rec {
->    pname = "dune";
-> -  version = "1.10.0";
-> +  version = "1.11.0";
->    src = fetchurl {
-> -    url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
-> -    sha256 = "15fx9rg16g7ig43rg4sdq0wp0br5h1mjxxgv8b15s317vqlfc5pd";
-> +    url = "https://github.com/ocaml/dune/releases/download/${version}/dune-build-info-${version}.tbz";
+###### Motivation for this change
+DAB/DAB+ radio app that reads ETI streams.
 
-Thanks, I've updated the hash.
-About the .tbz name seems to be related to https://github.com/ocaml/dune/pull/2224, and it is the same that dune declares in the opam archive https://github.com/ocaml/opam-repository/pull/14567/files#diff-a081995843fd7c2880ab94240401e49bR48
+###### Things done
+* tested along with RTL-SDR receiver and dab2eti from dabtools
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65330
+base-commit: ffabf517671e05c0f2d6f7c1c63e18e630edd6f9
