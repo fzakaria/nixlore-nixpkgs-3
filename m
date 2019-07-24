@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC] nixos-version: Add lsb_release compatibility
-Date: Wed, 03 Jul 2019 18:21:13 +0000
-Message-ID: <23175.closed.1562178073@nixpkgs.nixlore.dev>
-In-Reply-To: <23175@nixpkgs.nixlore.dev>
-References: <23175@nixpkgs.nixlore.dev>
+Subject: Re: Confusing appearance of postgresql on brand new system with only httpd running
+Date: Wed, 24 Jul 2019 01:58:41 +0000
+Message-ID: <23120.closed.1563933521@nixpkgs.nixlore.dev>
+In-Reply-To: <23120@nixpkgs.nixlore.dev>
+References: <23120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23175
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23120
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
