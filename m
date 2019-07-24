@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kjv: init at unstable-2018-12-25
-Date: Wed, 24 Jul 2019 21:19:56 +0000
-Message-ID: <64565.merged.1564003196@nixpkgs.nixlore.dev>
-In-Reply-To: <64565@nixpkgs.nixlore.dev>
-References: <64565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zmq: enable drafts api
+Date: Wed, 24 Jul 2019 21:38:56 +0000
+Message-ID: <65049.c514810037@nixpkgs.nixlore.dev>
+In-Reply-To: <65049@nixpkgs.nixlore.dev>
+References: <65049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64565
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65049#issuecomment-514810037
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e869f71a7aebf0e96114cf7317b73583e893eac.
+@GrahamcOfBorg eval
