@@ -1,39 +1,42 @@
-From: "SquircleSpace" <SquircleSpace@users.noreply.github.com>
+From: "Brad Jensen" <brad@bradjensen.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Improve ergonomics of clwrapper
-Date: Wed, 24 Jul 2019 16:49:03 +0000
-Message-ID: <65342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Resolve symlinks before trying to recognize a lisp implementation
+Date: Wed, 24 Jul 2019 16:49:04 +0000
+Message-ID: <65342.patch.fa7bd53d0d00@nixpkgs.nixlore.dev>
+In-Reply-To: <65342@nixpkgs.nixlore.dev>
+References: <65342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65342/commits/fa7bd53d0d002646870a18e202ac98b3ac0f598c
 X-GitHub-Login: SquircleSpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`lispPackages.clwrapper` is a useful package for creating nix derivations that support a variety of lisp compilers.  Instead of running the compiler directly (and thus depending on a specific one), you use the `common-lisp.sh` script to actually invoke the compiler.  Neat!  Unfortunately, not all functionality is exposed conveniently.  For example, if you want to get your compiler to load a file, you need to jump through some hoops.  Right now, the easiest way to do that is to source `cl-wrapper.sh` and use the variables it sets.
-
-Over in https://github.com/bradleyjensen/ql2nix, I to source `cl-wrapper.sh` during a `buildPhase`.  Unfortunately, `cl-wrapper.sh` always returns a non-zero exit code when `NIX_LISP_SKIP_CODE` is the empty string.  So, I had to hack around it by tossing a `|| true` into my `buildPhase`.  This PR corrects that.
-
-This PR also makes clwrapper work with CCL.  The `common-lisp.sh` script passes in the path to the `ccl` symlink rather than the path to the actual executable binary.  That causes `cl-wrapper.sh` to fail to recognize the implementation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The CCL package installs a symlink named "ccl" that points at the
+actual implementation executable: lx86cl64 (or lx86cl for 32 bit).
+When clwrapper is used with CCL as the backing implementation, this
+script fails to recognize the implementation.  By resolving the
+symlink, we are able to recognize which implementation we're actually
+working with.
 ---
+ pkgs/development/lisp-modules/clwrapper/cl-wrapper.sh | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65342
-base-commit: 6b7c72105e3ce0bfbca0b57769f678a1b5c88ad1
+diff --git a/pkgs/development/lisp-modules/clwrapper/cl-wrapper.sh b/pkgs/development/lisp-modules/clwrapper/cl-wrapper.sh
+index 65fb6e615f5f..3b35d7ba5a95 100755
+--- a/pkgs/development/lisp-modules/clwrapper/cl-wrapper.sh
++++ b/pkgs/development/lisp-modules/clwrapper/cl-wrapper.sh
+@@ -8,7 +8,12 @@ eval "$NIX_LISP_PREHOOK"
+ NIX_LISP_COMMAND="$1"
+ shift
+ 
+-[ -z "$NIX_LISP" ] && NIX_LISP="${NIX_LISP_COMMAND##*/}"
++if [ -z "$NIX_LISP" ]; then
++    while [ -h "${NIX_LISP_COMMAND}" ]; do
++        NIX_LISP_COMMAND="$(readlink -n "${NIX_LISP_COMMAND}")"
++    done
++    NIX_LISP="${NIX_LISP_COMMAND##*/}"
++fi
+ 
+ export NIX_LISP NIX_LISP_LOAD_FILE NIX_LISP_EXEC_CODE NIX_LISP_COMMAND NIX_LISP_FINAL_PARAMETERS
+ 
