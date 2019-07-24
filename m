@@ -1,15 +1,21 @@
-From: "yurkobb" <yurkobb@users.noreply.github.com>
+From: "jirkadanek" <jirkadanek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: newsboat broken in single-user mode
-Date: Wed, 24 Jul 2019 09:09:10 +0000
-Message-ID: <60845.c514548170@nixpkgs.nixlore.dev>
-In-Reply-To: <60845@nixpkgs.nixlore.dev>
-References: <60845@nixpkgs.nixlore.dev>
+Subject: Re: fortify hardening still overrides debug builds in many cases
+Date: Wed, 24 Jul 2019 12:16:33 +0000
+Message-ID: <60919.c514607120@nixpkgs.nixlore.dev>
+In-Reply-To: <60919@nixpkgs.nixlore.dev>
+References: <60919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60845#issuecomment-514548170
-X-GitHub-Login: yurkobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60919#issuecomment-514607120
+X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, can you try also without using cache? From the `nix-env` output you posted it seems like it just used a cached build from the server.
+As a more universal workaround, one might want to use the catch-all
+
+    hardeningDisable = [ "all" ];
+
+for example when the build error is
+
+    cc1plus: error: -Wformat-security ignored without -Wformat [-Werror=format-security]
