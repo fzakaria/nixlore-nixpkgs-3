@@ -1,55 +1,35 @@
-From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] editorconfig: Include runtime dependency on editorconfig-core-c
-Date: Wed, 24 Jul 2019 20:40:38 +0000
-Message-ID: <65352.patch.32e552af3ff1@nixpkgs.nixlore.dev>
-In-Reply-To: <65352@nixpkgs.nixlore.dev>
-References: <65352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex-media-player: fix startup using wrapQtAppsHook
+Date: Wed, 24 Jul 2019 20:45:42 +0000
+Message-ID: <65353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65352/commits/32e552af3ff125bcbf341ec54d545477488f000d
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65353
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/emacs-modes/melpa-packages.nix | 4 ++++
- pkgs/top-level/all-packages.nix                          | 8 +++++---
- 2 files changed, 9 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index a401bbc0be1b..97681afbe15e 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -59,6 +59,10 @@ self:
-         inherit (self.melpaPackages) easy-kill;
-       };
- 
-+      editorconfig = super.editorconfig.overrideAttrs (attrs: {
-+        propagatedUserEnvPkgs = [ external.editorconfig-core-c ];
-+      });
-+
-       egg = super.egg.overrideAttrs (attrs: {
-         # searches for Git at build time
-         nativeBuildInputs =
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bf9c11c56154..899cc0dbf603 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17814,11 +17814,13 @@ in
-     };
- 
-     external = {
--      inherit (haskellPackages) ghc-mod structured-haskell-mode Agda hindent;
-+      inherit (haskellPackages)
-+        ghc-mod structured-haskell-mode Agda hindent;
-       inherit (pythonPackages) elpy;
-       inherit
--        autoconf automake git libffi libpng pkgconfig poppler rtags w3m zlib
--        substituteAll rustPlatform cmake llvmPackages libtool zeromq;
-+        autoconf automake editorconfig-core-c git libffi libpng pkgconfig
-+        poppler rtags w3m zlib substituteAll rustPlatform cmake llvmPackages
-+        libtool zeromq;
-     };
-   };
- 
+Fixes startup.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65353
+base-commit: fd2b2b5cd56a5be788fa88dcd9605a3a5bb5ecc7
