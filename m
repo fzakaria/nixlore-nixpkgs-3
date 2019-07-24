@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune: 1.10.0 -> 1.11.0
-Date: Wed, 24 Jul 2019 15:20:41 +0000
-Message-ID: <65127.merged.1563981641@nixpkgs.nixlore.dev>
-In-Reply-To: <65127@nixpkgs.nixlore.dev>
-References: <65127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox, firefox-bin, firefox-esr: 68.0 -> 68.0.1
+Date: Wed, 24 Jul 2019 15:31:18 +0000
+Message-ID: <65327.merged.1563982278@nixpkgs.nixlore.dev>
+In-Reply-To: <65327@nixpkgs.nixlore.dev>
+References: <65327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65127
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65327
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 236d744df7a75abd65143b3f5f8adda33fee1440.
+Merged into master as 2a35404a9162d5a00d73a41ee10e9d1c231309a0.
