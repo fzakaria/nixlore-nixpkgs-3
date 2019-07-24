@@ -1,15 +1,15 @@
-From: "steshaw" <steshaw@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkchecker: 9.3.1 -> 9.4.0
-Date: Wed, 24 Jul 2019 06:08:56 +0000
-Message-ID: <65294.c514493875@nixpkgs.nixlore.dev>
-In-Reply-To: <65294@nixpkgs.nixlore.dev>
-References: <65294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update moto
+Date: Wed, 24 Jul 2019 06:14:46 +0000
+Message-ID: <65318.merged.1563948886@nixpkgs.nixlore.dev>
+In-Reply-To: <65318@nixpkgs.nixlore.dev>
+References: <65318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65294#issuecomment-514493875
-X-GitHub-Login: steshaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65318
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that I have addressed the items from the code review. Would either @worldofpeace or @peterhoeg take a look? No hurry.
+Merged into master as d12733fee55d0722a8809312fac7257863683373.
