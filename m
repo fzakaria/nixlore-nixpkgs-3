@@ -1,27 +1,48 @@
-From: "f1u77y" <f1u77y@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmc-mpris: init at 2019-04-12
-Date: Wed, 24 Jul 2019 10:41:58 +0000
-Message-ID: <64891.rc306744820@nixpkgs.nixlore.dev>
-In-Reply-To: <64891.rc306179385@nixpkgs.nixlore.dev>
-References: <64891@nixpkgs.nixlore.dev> <64891.rc306179385@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser: This application failed to start because no Qt platform plugin could be initialized.
+Date: Wed, 24 Jul 2019 10:54:42 +0000
+Message-ID: <64984.c514584140@nixpkgs.nixlore.dev>
+In-Reply-To: <64984@nixpkgs.nixlore.dev>
+References: <64984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64891#discussion_r306744820
-X-GitHub-Login: f1u77y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64984#issuecomment-514584140
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/web-media-controller/default.nix b/pkgs/applications/misc/web-media-controller/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  nativeBuildInputs = [ cmake pkgconfig ];
-> +  buildInputs = [ glib pcre json-glib ];
-> +  # Without these, the build fails because cmake tries to create files in /etc/
-> +  # These files are meant for the web extensions' native messaging host configuration.
-> +  # upstream: https://github.com/f1u77y/wmc-mpris/blob/master/me.f1u77y.web_media_controller.firefox.json
-> +  # Nix users will have to create these files by themselves.
-> +  cmakeFlags = [
-> +    "-DENABLE_CHROMIUM=Off"
+Yep. 
 
-I don't know much about NixOS but I think you could prefix the paths as I do it for [Arch package](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=web-media-controller-mpris-git#n55).
+I have a fix for the "Qt platform plugin" error, but the missing Qtml module has stumped me. I've `git bisect`-ed my way toward the culprit, but I'm not there yet; Compiling LLVM, Qt, PyQt... takes a LONG time on my computer ;)
+
+
+```
+git bisect start
+# bad: [ef6f912245bffbaf4307c1dfbfba329beb7ec47d] sauce-connect: 4.5.1 -> 4.5.3
+git bisect bad ef6f912245bffbaf4307c1dfbfba329beb7ec47d
+# good: [a55c726f6bae75fca36c1690db9b9cf82deb2cb6] nodePackages.scuttlebot -> nodePackages.ssb-server, updated nodePackages_10_x
+git bisect good a55c726f6bae75fca36c1690db9b9cf82deb2cb6
+# bad: [a28a9ac156b921f394882be3c282e906f4662af5] Merge master into staging-next
+git bisect bad a28a9ac156b921f394882be3c282e906f4662af5
+# good: [800da69c8a5eae83bceee98af0c09e1b3440b3bf] Merge pull request #64551 from jonringer/update-pyproj
+git bisect good 800da69c8a5eae83bceee98af0c09e1b3440b3bf
+# bad: [aa46fdce807fa9251c996ac0ad719079810a206d] Merge pull request #64295 from worldofpeace/libgdata
+git bisect bad aa46fdce807fa9251c996ac0ad719079810a206d
+# good: [bea56ef8ba568d593cd8e8ffd4962c2358732bf4] gimp: remove cf-private
+git bisect good bea56ef8ba568d593cd8e8ffd4962c2358732bf4
+# good: [42705e70a7ed2bced9593d08fe07a99d81408cdb] lldb: fix darwin sandboxed build
+git bisect good 42705e70a7ed2bced9593d08fe07a99d81408cdb
+# good: [971c341ccbe45d8fe69442d79f515d0cd266cb3e] libxkbcommon: 0.8.0 -> 0.8.4
+git bisect good 971c341ccbe45d8fe69442d79f515d0cd266cb3e
+```
+
+
+### test.sh
+
+
+```
+#!/run/current-system/sw/bin/bash
+
+nix build -I nixpkgs=/home/emmanuel/projects/nixpkgs -f default.nix python3Packages.pyqt5 && stat ./result/lib/python3.7/site-packages/PyQt5/QtQml.so && rm result
+```
