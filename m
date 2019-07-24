@@ -1,15 +1,23 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud module: changing config doesn't propagate to the module
-Date: Mon, 22 Jul 2019 16:50:03 +0000
-Message-ID: <49783.closed.1563814203@nixpkgs.nixlore.dev>
-In-Reply-To: <49783@nixpkgs.nixlore.dev>
-References: <49783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
+Date: Wed, 24 Jul 2019 21:22:55 +0000
+Message-ID: <49866.rc307027573@nixpkgs.nixlore.dev>
+In-Reply-To: <49866.patch.4f0f958bf4a3@nixpkgs.nixlore.dev>
+References: <49866@nixpkgs.nixlore.dev> <49866.patch.4f0f958bf4a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#discussion_r307027573
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/tests/ceph.nix b/nixos/tests/ceph.nix
+> @@ -1,4 +1,4 @@
+> -import ./make-test.nix ({pkgs, ...}: rec {
+> +import ./make-test.nix ({pkgs, lib, ...}: rec {
+>    name = "All-in-one-basic-ceph-cluster";
+>    meta = with pkgs.stdenv.lib.maintainers; {
+>      maintainers = [ lejonet ];
+
+Would you like to be a maintainer?
