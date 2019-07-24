@@ -1,23 +1,29 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zam-plugins: 3.10 -> 3.11
-Date: Wed, 24 Jul 2019 17:54:37 +0000
-Message-ID: <64825.c514734737@nixpkgs.nixlore.dev>
-In-Reply-To: <64825@nixpkgs.nixlore.dev>
-References: <64825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.rotate-backups: init at 6.0
+Date: Wed, 24 Jul 2019 19:00:10 +0000
+Message-ID: <64989.rc306972037@nixpkgs.nixlore.dev>
+In-Reply-To: <64989.patch.1de0c3275a96@nixpkgs.nixlore.dev>
+References: <64989@nixpkgs.nixlore.dev> <64989.patch.1de0c3275a96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64825#issuecomment-514734737
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64989#discussion_r306972037
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon When I try to install this package I get a checksum error:
+> diff --git a/pkgs/development/python-modules/coloredlogs/default.nix b/pkgs/development/python-modules/coloredlogs/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  # patch by risicle
+> +  patches = lib.optional (stdenv.isDarwin && isPy3k) (fetchpatch {
+> +    name = "darwin-py3-capture-fix.patch";
+> +    url = "https://github.com/xolox/python-coloredlogs/pull/74.patch";
+> +    sha256 = "0pk7k94iz0gdripw623vzdl4hd83vwhsfzshl8pbvh1n6swi0xx9";
+> +  });
+> +
+> +  # can't get test to function
 
+I think this could be removed
+```suggestion
 ```
-hash mismatch in fixed-output derivation '/nix/store/rzdc1831031qqkzqxzx994gfks96j7sk-zam-plugins-af33805':
-  wanted: sha256:1qbskhcvy2k2xv0f32lw13smz5g72v0yy47zv6vnhnaiaqf3f2d5
-  got:    sha256:1hfqazbqvybm2wyg47iwvp9jjr8znbkz8padnh0dnl3fbppb4hgj
-```
-
-This is currently preventing me from upgrading my system - would you mind taking a look?
