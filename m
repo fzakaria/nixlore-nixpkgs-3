@@ -1,41 +1,38 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix x2goclient startup
-Date: Wed, 24 Jul 2019 07:42:02 +0000
-Message-ID: <65323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] x2goclient: unstable-2018-11-30 -> unstable-2019-07-24
+Date: Wed, 24 Jul 2019 07:42:03 +0000
+Message-ID: <65323.patch.11a5f3e61b8b@nixpkgs.nixlore.dev>
+In-Reply-To: <65323@nixpkgs.nixlore.dev>
+References: <65323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65323/commits/11a5f3e61b8bde57b0744b44e7a56e1533d64bd9
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes the following error:
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized.
-Reinstalling the application may fix this problem.
-```
-See also #54484 and others.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/remote/x2goclient/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65323
-base-commit: fd2b2b5cd56a5be788fa88dcd9605a3a5bb5ecc7
+diff --git a/pkgs/applications/networking/remote/x2goclient/default.nix b/pkgs/applications/networking/remote/x2goclient/default.nix
+index 87fe60c7740c..17dba71f8dd8 100644
+--- a/pkgs/applications/networking/remote/x2goclient/default.nix
++++ b/pkgs/applications/networking/remote/x2goclient/default.nix
+@@ -3,12 +3,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "x2goclient";
+-  version = "unstable-2018-11-30";
++  version = "unstable-2019-07-24";
+ 
+   src = fetchgit {
+    url = "git://code.x2go.org/x2goclient.git";
+-   rev = "659655675f11ffd361ab9fb48fa77a01a1536fe8";
+-   sha256 = "05gfs11m259bchy3k0ihqpwg9wf8lp94rbca5dzla9fjzrb7pyy4";
++   rev = "704c4ab92d20070dd160824c9b66a6d1c56dcc49";
++   sha256 = "1pndp3lfzwifyxqq0gps3p1bwakw06clbk6n8viv020l4bsfmq5f";
+   };
+ 
+   buildInputs = [ cups libssh libXpm nx-libs openldap openssh
