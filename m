@@ -1,74 +1,66 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.cadquery: init at 2.0RC0
-Date: Thu, 25 Jul 2019 15:09:02 +0000
-Message-ID: <65378.patch.f13408ab3e84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.pytest-repeat: refactor fix broken build
+Date: Thu, 25 Jul 2019 15:09:03 +0000
+Message-ID: <65378.patch.eda064b3e288@nixpkgs.nixlore.dev>
 In-Reply-To: <65378@nixpkgs.nixlore.dev>
 References: <65378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65378/commits/f13408ab3e84e8e1bc14021c32a228ba2a66309b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65378/commits/eda064b3e288b37e605c51f75d47ca7c8f1a1798
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cadquery/default.nix       | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/cadquery/default.nix
+ .../python-modules/pytest-repeat/default.nix  | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cadquery/default.nix b/pkgs/development/python-modules/cadquery/default.nix
-new file mode 100644
-index 000000000000..6ab80f610a9c
---- /dev/null
-+++ b/pkgs/development/python-modules/cadquery/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pyparsing
-+, opencascade_oce
-+, pythonocc-core
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "cadquery";
-+  version = "2.0RC0";
-+
-+  src = fetchFromGitHub {
-+    owner = "CadQuery";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1s5arr8w1mn60isaf44diqf72vyscy5ihns3072h16ysbl0b509s";
-+  };
-+
+diff --git a/pkgs/development/python-modules/pytest-repeat/default.nix b/pkgs/development/python-modules/pytest-repeat/default.nix
+index 0669c22f9211..a664b9842c7b 100644
+--- a/pkgs/development/python-modules/pytest-repeat/default.nix
++++ b/pkgs/development/python-modules/pytest-repeat/default.nix
+@@ -8,32 +8,29 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-repeat";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0axbrpqal3cqw9zq6dakdbg49pnf5gvyvq6yn93hp1ayc7fnhzk3";
++    sha256 = "1nbdmklpi0ra1jnfm032wz96y9nxdlcr4m9sjlnffwm7n4x43g2j";
+   };
+ 
+-  # fixes support for pytest >3.6. Should be droppable during the
+-  # next bump.
+-  patches = [
+-    (fetchpatch {
+-      url = https://github.com/pytest-dev/pytest-repeat/commit/f94b6940e3651b7593aca5a7a987eb56abe04cb1.patch;
+-      sha256 = "00da1gmpq9pslcmm8pw93jcbp8j2zymzqdsm6jq3xinkvjpsbmny";
+-    })
 +  buildInputs = [
-+    opencascade_oce
++    setuptools_scm
+   ];
+ 
+-  buildInputs = [ setuptools_scm pytest ];
++  checkInputs = [
++    pytest
 +  ];
-+
-+  propagatedBuildInputs = [
-+    pyparsing
-+    pythonocc-core
-+  ];
-+
+ 
+   checkPhase = ''
+-    py.test
++    pytest
+   '';
+ 
+-  meta = {
 +  meta = with lib; {
-+    description = "Parametric scripting language for creating and traversing CAD models";
-+    homepage = https://github.com/CadQuery/cadquery;
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b275f0380278..c313e9abe1ff 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -456,6 +456,8 @@ in {
- 
-   cachy = callPackage ../development/python-modules/cachy { };
- 
-+  cadquery = callPackage ../development/python-modules/cadquery { };
-+
-   cdecimal = callPackage ../development/python-modules/cdecimal { };
- 
-   cfn-flip = callPackage ../development/python-modules/cfn-flip { };
+     description = "Pytest plugin for repeating tests";
+     homepage = https://github.com/pytest-dev/pytest-repeat;
+-    maintainers = with lib.maintainers; [ costrouc ];
+-    license = lib.licenses.mpl20;
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
