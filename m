@@ -1,40 +1,27 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: 19.1.1 -> 19.1.3
-Date: Thu, 25 Jul 2019 21:59:44 +0000
-Message-ID: <65396.patch.d4ffb8d4ec68@nixpkgs.nixlore.dev>
-In-Reply-To: <65396@nixpkgs.nixlore.dev>
-References: <65396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add x2goserver module
+Date: Thu, 25 Jul 2019 22:05:27 +0000
+Message-ID: <65283.rc307520277@nixpkgs.nixlore.dev>
+In-Reply-To: <65283.rc307458552@nixpkgs.nixlore.dev>
+References: <65283@nixpkgs.nixlore.dev> <65283.rc307458552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65396/commits/d4ffb8d4ec688488656ddfd917e2969c5116d119
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r307520277
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/x2goserver.nix b/nixos/modules/programs/x2goserver.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      source = "${pkgs.x2goserver}/bin/x2goprint";
+> +      owner = "root";
+> +      group = "x2goprint";
+> +      setgid = true;
+> +    };
+> +    # x2goclient sends SSH commands with preset PATH set to
+> +    # "/usr/local/bin;/usr/bin;/bin". Since we cannot filter arbitrary ssh
+> +    # commands, we have to make the following executables available.
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 2c5e4a8e034e..7b1b5a3cfa96 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -27,7 +27,7 @@
- with stdenv.lib;
- 
- let
--  version = "19.1.1";
-+  version = "19.1.3";
-   branch  = head (splitString "." version);
- in
- 
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    sha256 = "10amy5sdmpjbskr3xazgk0jyli8xpgi0y1nsmjr76hx8nhb4n4bj";
-+    sha256 = "1q5p4mw7zrklwx1is09knnb762zzk33xwhwp99fw25ax4ar60m44";
-   };
- 
-   prePatch = "patchShebangs .";
+Ok.
