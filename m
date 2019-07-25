@@ -1,48 +1,51 @@
-From: "AtkinsChang" <AtkinsChang@users.noreply.github.com>
+From: "Atkins" <atkins@fstk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildRustPackage: avoid appending to source code's cargo config
-Date: Thu, 25 Jul 2019 17:14:04 +0000
-Message-ID: <65385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Avoid rustPlatform altering `.cargo/config` in source dir
+Date: Thu, 25 Jul 2019 17:14:05 +0000
+Message-ID: <65385.patch.8a5f6788c558@nixpkgs.nixlore.dev>
+In-Reply-To: <65385@nixpkgs.nixlore.dev>
+References: <65385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65385/commits/8a5f6788c55853b776258242ac25a24540386457
 X-GitHub-Login: AtkinsChang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Setting the linker at `${build_root}/.cargo/config` instead of append in `${source}/.cargo/config`
-Appending to sources code's `.cargo/config` may cause malformed TOML format.
-
-for example, origin config:
-```toml
-[target.x86_64-pc-windows-gnu]
-rustflags = []
-```
-after appending:
-```toml
-[target.x86_64-pc-windows-gnu]
-rustflags = []
-
-[target.x86_64-unknown-linux-gnu]
-linker = "/nix/store/7nvy9l5jcp1c6z6n96l1a5x1bwbvamqn-gcc-wrapper-7.4.0/bin/cc"
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65385
-base-commit: 6b89e87a234cb8471aff2562e5381ebbbe6df156
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index 762a61b8a579..94873c32a4e6 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -72,14 +72,6 @@ in stdenv.mkDerivation (args // {
+     substitute $config .cargo/config \
+       --subst-var-by vendor "$(pwd)/$cargoDepsCopy"
+ 
+-    unset cargoDepsCopy
+-
+-    export RUST_LOG=${logLevel}
+-  '' + (args.postUnpack or "");
+-
+-  configurePhase = args.configurePhase or ''
+-    runHook preConfigure
+-    mkdir -p .cargo
+     cat >> .cargo/config <<'EOF'
+     [target."${stdenv.buildPlatform.config}"]
+     "linker" = "${ccForBuild}"
+@@ -89,6 +81,13 @@ in stdenv.mkDerivation (args // {
+     ''}
+     EOF
+     cat .cargo/config
++
++    unset cargoDepsCopy
++    export RUST_LOG=${logLevel}
++  '' + (args.postUnpack or "");
++
++  configurePhase = args.configurePhase or ''
++    runHook preConfigure
+     runHook postConfigure
+   '';
+ 
