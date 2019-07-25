@@ -1,34 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.moto: fix description
-Date: Thu, 25 Jul 2019 09:10:18 +0000
-Message-ID: <65365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.moto: fix description
+Date: Thu, 25 Jul 2019 09:10:19 +0000
+Message-ID: <65365.patch.e557e7a12ae2@nixpkgs.nixlore.dev>
+In-Reply-To: <65365@nixpkgs.nixlore.dev>
+References: <65365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65365/commits/e557e7a12ae21e403c419a548be91fc0f5f0ceae
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While doing #65318 forgot to change the description, it just kinda "looked right" until I reviewed the merge. Sorry ;(
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/moto/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65365
-base-commit: 8044f322198640b98a06bfbab28b491cf8694dff
+diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
+index f331b2113233..04381d73834f 100644
+--- a/pkgs/development/python-modules/moto/default.nix
++++ b/pkgs/development/python-modules/moto/default.nix
+@@ -70,7 +70,7 @@ buildPythonPackage rec {
+                   -e test_decorator_start_and_stop'';
+ 
+   meta = with lib; {
+-    description = "This project extends the Application Insights API surface to support Python";
++    description = "Allows your tests to easily mock out AWS Services";
+     homepage = https://github.com/spulec/moto;
+     license = licenses.asl20;
+     maintainers = [ ];
