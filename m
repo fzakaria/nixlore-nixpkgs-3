@@ -1,23 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildBazelPackage: autodetect nix toolchain instead of Xcode on Darwin
-Date: Thu, 25 Jul 2019 09:35:01 +0000
-Message-ID: <65308.rc307204215@nixpkgs.nixlore.dev>
-In-Reply-To: <65308.rc307193287@nixpkgs.nixlore.dev>
-References: <65308@nixpkgs.nixlore.dev> <65308.rc307193287@nixpkgs.nixlore.dev>
+Subject: Re: Python script packaged with (python3.withPackages ...) as build input not working on Darwin (shebang issue?)
+Date: Thu, 25 Jul 2019 09:37:12 +0000
+Message-ID: <65351.c514973684@nixpkgs.nixlore.dev>
+In-Reply-To: <65351@nixpkgs.nixlore.dev>
+References: <65351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65308#discussion_r307204215
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65351#issuecomment-514973684
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
-> @@ -109,13 +113,44 @@ in stdenv.mkDerivation (fBuildAttrs // {
->    buildPhase = fBuildAttrs.buildPhase or ''
->      runHook preBuild
->  
-> +    '' + lib.optionalString stdenv.isDarwin ''
-> +    # Bazel sandboxes the execution of the tools it invokes, so even though we are
-
-Darwin packages don't always take advantage of the nix environment variables, see  https://github.com/NixOS/nixpkgs/pull/41914 for example.
+Nothing was changed in the Python infra that could have caused this so I think it's Darwin.
