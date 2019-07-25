@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxkit: 2017-07-08 -> 0.7
-Date: Thu, 25 Jul 2019 08:59:40 +0000
-Message-ID: <65359.rc307187597@nixpkgs.nixlore.dev>
-In-Reply-To: <65359.patch.e65244ee568e@nixpkgs.nixlore.dev>
-References: <65359@nixpkgs.nixlore.dev> <65359.patch.e65244ee568e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.moto: fix description
+Date: Thu, 25 Jul 2019 09:10:18 +0000
+Message-ID: <65365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65359#discussion_r307187597
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65365
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/linuxkit/default.nix b/pkgs/development/tools/misc/linuxkit/default.nix
-> @@ -1,29 +1,29 @@
-> [...]
->      sha256 = "150y7hnjhi81iik7np27y5466ldaackq72mpi7vmybbl7vr1wgw4";
->    };
->  
->    subPackages = [ "src/cmd/linuxkit" ];
->  
->    preBuild = ''
-> -    buildFlagsArray+=("-ldflags" "-X main.GitCommit=${builtins.substring 0 7 rev} -X main.Version=0.0.0")
-> +    buildFlagsArray+=("-ldflags" "-X main.GitCommit=${src.rev} -X main.Version=v${version}")
+###### Motivation for this change
+While doing #65318 forgot to change the description, it just kinda "looked right" until I reviewed the merge. Sorry ;(
 
-For the sake of automatic updates via @r-ryantm I would just keep the GitCommit empty here so we don't need to update the revision ourself.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65365
+base-commit: 8044f322198640b98a06bfbab28b491cf8694dff
