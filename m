@@ -1,16 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-generate: init at 0.3.0
-Date: Wed, 24 Jul 2019 23:57:21 +0000
-Message-ID: <64245.c514841972@nixpkgs.nixlore.dev>
-In-Reply-To: <64245@nixpkgs.nixlore.dev>
-References: <64245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CNVkit: init 0.9.6
+Date: Thu, 25 Jul 2019 13:02:31 +0000
+Message-ID: <64321.c515034131@nixpkgs.nixlore.dev>
+In-Reply-To: <64321@nixpkgs.nixlore.dev>
+References: <64321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64245#issuecomment-514841972
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64321#issuecomment-515034131
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO I think it's always beneficial to enable the tests; but in some cases, like this one, is a bit complicated to setup, and it shouldn't hold its merge.
-Built and tested locally on NixOS and Darwin. Thanks!
+@GrahamcOfBorg build python27Packages.pomegranate python27Packages.pyfaidx python27Packages.cnvkit
+@GrahamcOfBorg build python37Packages.pomegranate python37Packages.pyfaidx python37Packages.cnvkit
