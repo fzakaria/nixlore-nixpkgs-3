@@ -1,49 +1,37 @@
 From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] jetbrainsjdk: 11.0.2b164 -> 11.0.3b360.2
-Date: Thu, 25 Jul 2019 16:51:23 +0000
-Message-ID: <65383.patch.d63334d2e36f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] jetbrains.goland: 2019.1.3 -> 2019.2
+Date: Thu, 25 Jul 2019 16:51:24 +0000
+Message-ID: <65383.patch.6f1de57fafb6@nixpkgs.nixlore.dev>
 In-Reply-To: <65383@nixpkgs.nixlore.dev>
 References: <65383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65383/commits/d63334d2e36f357e361191fc959e96a80ac81a56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65383/commits/6f1de57fafb69ed19fa4cbd28b4e96e020108097
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/jetbrains-jdk/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index d407fb46b9b5..a64b0c40a8f2 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 8d4a3a3b8e6a..f16da11f73f6 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -276,12 +276,12 @@ in
  
- let drv = stdenv.mkDerivation rec {
-   pname = "jetbrainsjdk";
--  version = "164";
-+  version = "360.2";
-   name = pname + "-" + version;
- 
-   src = if stdenv.hostPlatform.system == "x86_64-linux" then
-     fetchurl {
--      url = "https://bintray.com/jetbrains/intellij-jdk/download_file?file_path=jbrsdk-11_0_2-linux-x64-b${version}.tar.gz";
--      sha256 = "121yzgvkfx7lq0k9s8wjnhz09a564br5y7zlkxgh191sbm2i7zdi";
-+      url = "https://bintray.com/jetbrains/intellij-jbr/download_file?file_path=jbrsdk-11_0_3-linux-x64-b${version}.tar.gz";
-+      sha256 = "004xbb81d5znncmk0y5szq1ch5vcv9mlarfvkknaj2p549dbma3n";
-     }
-   else
-     throw "unsupported system: ${stdenv.hostPlatform.system}";
-@@ -25,8 +25,7 @@ let drv = stdenv.mkDerivation rec {
-   installPhase = ''
-     cd ..
- 
--    mv $sourceRoot $out
--    jrePath=$out/jre
-+    mv $sourceRoot/jbrsdk $out
-   '';
- 
-   postFixup = ''
+   goland = buildGoland rec {
+     name = "goland-${version}";
+-    version = "2019.1.3"; /* updated by script */
++    version = "2019.2"; /* updated by script */
+     description = "Up and Coming Go IDE";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/go/${name}.tar.gz";
+-      sha256 = "0nw9s4vc7dbj2daxi88m1hqyl3rbzvahbw4mhp409ngac3l2pqmh"; /* updated by script */
++      sha256 = "0jm7mp1dxmj9g13ybgg1n9gfiinjd46vdayyd2fn5maqdy6sa3is"; /* updated by script */
+     };
+     wmClass = "jetbrains-goland";
+     update-channel = "GoLand RELEASE";
