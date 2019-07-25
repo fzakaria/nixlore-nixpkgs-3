@@ -1,27 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel: clear markers completely
-Date: Thu, 25 Jul 2019 13:37:04 +0000
-Message-ID: <65374.rc307299203@nixpkgs.nixlore.dev>
-In-Reply-To: <65374.rc307298798@nixpkgs.nixlore.dev>
-References: <65374@nixpkgs.nixlore.dev> <65374.rc307298798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix string misuse
+Date: Thu, 25 Jul 2019 13:42:32 +0000
+Message-ID: <65367.c515048472@nixpkgs.nixlore.dev>
+In-Reply-To: <65367@nixpkgs.nixlore.dev>
+References: <65367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65374#discussion_r307299203
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65367#issuecomment-515048472
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/nix-hacks.patch b/pkgs/development/tools/build-managers/bazel/nix-hacks.patch
-> @@ -1,7 +1,39 @@
-> [...]
-> +-        if (verified) {
-> +-          return new Fingerprint().addString(content).digestAndReset();
-> +-        } else {
-> +-          // So that we are in a consistent state if something happens while fetching the repository
-> +-          markerPath.delete();
-> +-          return null;
-> +-        }
-> ++        return new Fingerprint().addString(content).digestAndReset();
-
-The idea is to check that marker exists at all; this should catch dependencies which weren't downloaded at all, I think.
+Yes, but even still you only changed about 70 files, but the @GrahamcOfBorg evaluation identified over 2500 packages as needing a rebuild (see https://gist.github.com/GrahamcOfBorg/dee66ed5bcce589dd91d376878215a89). I'm wondering which parts of your changes caused this many. Probably some dependency that's used by many packages
