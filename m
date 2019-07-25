@@ -1,13 +1,13 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Bazel: clear markers completely
-Date: Thu, 25 Jul 2019 13:36:13 +0000
-Message-ID: <65374.rc307298798@nixpkgs.nixlore.dev>
-In-Reply-To: <65374.patch.326a522fd3fc@nixpkgs.nixlore.dev>
-References: <65374@nixpkgs.nixlore.dev> <65374.patch.326a522fd3fc@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2019 13:37:04 +0000
+Message-ID: <65374.rc307299203@nixpkgs.nixlore.dev>
+In-Reply-To: <65374.rc307298798@nixpkgs.nixlore.dev>
+References: <65374@nixpkgs.nixlore.dev> <65374.rc307298798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65374#discussion_r307298798
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65374#discussion_r307299203
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-        }
 > ++        return new Fingerprint().addString(content).digestAndReset();
 
-At this point rather than clearing out the markers and reading the empty files why not hardcode an empty string and delete the markers completely?
+The idea is to check that marker exists at all; this should catch dependencies which weren't downloaded at all, I think.
