@@ -1,13 +1,13 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildBazelPackage: autodetect nix toolchain instead of Xcode on Darwin
-Date: Thu, 25 Jul 2019 10:04:24 +0000
-Message-ID: <65308.rc307216958@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2019 10:15:50 +0000
+Message-ID: <65308.rc307221348@nixpkgs.nixlore.dev>
 In-Reply-To: <65308.rc307193287@nixpkgs.nixlore.dev>
 References: <65308@nixpkgs.nixlore.dev> <65308.rc307193287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65308#discussion_r307216958
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65308#discussion_r307221348
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +    '' + lib.optionalString stdenv.isDarwin ''
 > +    # Bazel sandboxes the execution of the tools it invokes, so even though we are
 
-Sorry, I realized I'm still missing something while writing a comment. For example in https://github.com/NixOS/nixpkgs/pull/41914 you set such a variable. If I reason correctly it means that our cc-wrapper works the same for Darwin and can interpret these variables. The code in this PR explicitly converts Nix envvars into additional flags for Bazel. This should only be needed if Nix envvars do not work for Darwin at all, because otherwise they would be passed thanks to Nix hacks.
+That PR I did for a separate issue, not related to this change in `buildBazelPackage`. It's just an example of how the wrappers don't forward flags on Darwin. I'm not sure where in the chain of wrappers the forwarding isn't implemented correctly, last time I tried to find all the spots I found a couple of them, then assumed it wasn't supposed to work on Darwin to begin with (a lot of derivations set compiler and linker flags for Darwin explicitly).
 
-What am I missing here? Sorry, I don't know anything about Darwin so please bear with me.
+So rather than trying to fix the Darwin wrappers to work like the Linux wrappers I implemented this mechanism of specifying the flags explicitly.
