@@ -1,43 +1,36 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/20]_netsurf:_3.5_=E2=86=92_3.9?=
-Date: Thu, 25 Jul 2019 01:25:56 +0000
-Message-ID: <65360@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] netsurf.libcss: 0.6.0 -> 0.9.0
+Date: Thu, 25 Jul 2019 01:25:57 +0000
+Message-ID: <65360.patch.3d90e873d8b3@nixpkgs.nixlore.dev>
+In-Reply-To: <65360@nixpkgs.nixlore.dev>
+References: <65360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65360/commits/3d90e873d8b3adf48de9acd0d9596bdfc8e24f80
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates netsurf and related libraries.
-
-The default config for netsurf (framebuffer) wasn't tested, I can't get it to work, in the previous iteration either. The gtk ui, though works fine.
-
-tip:
-```
-nix-build -E '(import ./. {}).netsurf.browser.override{uilib = "gtk";}'
-```
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - 🔲 macOS
-   - 🔲 other Linux distributions
-- 🔲 Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ✔️ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
-- 🔲 Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Assured whether relevant documentation is up to date
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/netsurf/libcss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @fgaz @S-NA
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65360
-base-commit: f8de2286751a713eeaca9530c7f604300809bea5
+diff --git a/pkgs/applications/misc/netsurf/libcss/default.nix b/pkgs/applications/misc/netsurf/libcss/default.nix
+index e97452249bcf..55538925abd7 100644
+--- a/pkgs/applications/misc/netsurf/libcss/default.nix
++++ b/pkgs/applications/misc/netsurf/libcss/default.nix
+@@ -8,11 +8,11 @@ stdenv.mkDerivation rec {
+ 
+   name = "netsurf-${libname}-${version}";
+   libname = "libcss";
+-  version = "0.6.0";
++  version = "0.9.0";
+ 
+   src = fetchurl {
+     url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
+-    sha256 = "0qp4p1q1dwgdra4pkrzd081zjzisxkgwx650ijx323j8bj725daf";
++    sha256 = "1vw9j3d2mr4wbvs8fyqmgslkbxknvac10456775hflxxcivbm3xr";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
