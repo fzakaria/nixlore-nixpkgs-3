@@ -1,37 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Use upstream units for mdadm
-Date: Thu, 25 Jul 2019 13:50:46 +0000
-Message-ID: <65376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] systemd: update revision
+Date: Thu, 25 Jul 2019 13:50:47 +0000
+Message-ID: <65376.patch.cc9fb5f01524@nixpkgs.nixlore.dev>
+In-Reply-To: <65376@nixpkgs.nixlore.dev>
+References: <65376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65376/commits/cc9fb5f0152424e96267a30fd9a9ce35837d9f63
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix RAID1 rebuild on each reboot.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[WIP] because I still need to test it better. I don't have good ideas for automated testing for now.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65376
-base-commit: 7706f36d0d5a844655e67cb89d532fc62daecde1
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 39aa855e3cc5..b7f1af618feb 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -24,8 +24,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "systemd";
+-    rev = "aa4c4d39d75ce52664cb28d569b1ceafda7b4c06";
+-    sha256 = "1ax94gzbdwdcf3wgj7f9cabdkvn2zynnnli7gkbz4isidlpis86g";
++    rev = "5fb35fbc783516e2014115c3488134a2afb8494c";
++    sha256 = "0pyjvzzh8nnxv4z58n82lz1mjnzv44sylcjgkvw8sp35vx1ryxfh";
+   };
+ 
+   outputs = [ "out" "lib" "man" "dev" ];
