@@ -1,22 +1,28 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X11 user session is not initialized correctly using lightdm
-Date: Thu, 25 Jul 2019 03:56:14 +0000
-Message-ID: <62639.c514885547@nixpkgs.nixlore.dev>
-In-Reply-To: <62639@nixpkgs.nixlore.dev>
-References: <62639@nixpkgs.nixlore.dev>
+Subject: Re: Pinning nixpkgs in configuration.nix?
+Date: Thu, 25 Jul 2019 12:40:36 +0000
+Message-ID: <62832.c515027267@nixpkgs.nixlore.dev>
+In-Reply-To: <62832@nixpkgs.nixlore.dev>
+References: <62832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62639#issuecomment-514885547
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-515027267
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's our PAM settings that are wrong:
+Ok we're getting out of topic :)
 
-```sh
-$ grep systemd /etc/pam.d/{lightdm,sddm}
-/etc/pam.d/sddm:session optional /nix/store/wzrglgf7i2zajmm5k53hypgnv3n0z3v6-systemd-242/lib/security/pam_systemd.so
+Just to answer your question, one possibility might be to introduce a /etc/nixos/default.nix:
+```nix
+let
+  nixpkgs = <nixpkgs>; # pin nixpkgs here if you want
+  pkgs = import nixpkgs {
+    config = {}; # potentially override the system config here
+    overlays = []; # <- set your overlays here
+  };
+in
+  pkgs.mkNixOS (import ./configuration.nix)
 ```
-
-We need to load pam_systemd.so for lightdm in order for the proper session variables to be set.
+The overlays are not configurable from nixos modules anymore but that might be a bad idea anyways.
