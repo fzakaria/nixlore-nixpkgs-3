@@ -1,17 +1,20 @@
-From: "flowerornament" <flowerornament@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urbit: 0.7.4 -> 0.8.0
-Date: Thu, 25 Jul 2019 17:34:35 +0000
-Message-ID: <65301.c515139350@nixpkgs.nixlore.dev>
-In-Reply-To: <65301@nixpkgs.nixlore.dev>
-References: <65301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.simple-salesforce: init at 0.74.3
+Date: Thu, 25 Jul 2019 17:54:16 +0000
+Message-ID: <65346.r266788284@nixpkgs.nixlore.dev>
+In-Reply-To: <65346@nixpkgs.nixlore.dev>
+References: <65346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65301#issuecomment-515139350
-X-GitHub-Login: flowerornament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65346#pullrequestreview-266788284
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtobin the error seems to reference 'not listing outputs', and I noticed there are no outputs declared at all. The workings of this thing are a lot more complicated than I have time to figure out, but it would appear [each of these](https://github.com/urbit/urbit/tree/master/pkg) might be construed as an output?
+Approved.
 
-https://nixos.org/nixpkgs/manual/#chap-multiple-output
+`nix-review` passes on NixOS
+diff LGTM
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
