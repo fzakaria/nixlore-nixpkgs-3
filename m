@@ -1,27 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: fix mytop script
-Date: Thu, 25 Jul 2019 08:53:49 +0000
-Message-ID: <64646.rc307184825@nixpkgs.nixlore.dev>
-In-Reply-To: <64646.rc307183743@nixpkgs.nixlore.dev>
-References: <64646@nixpkgs.nixlore.dev> <64646.rc307183743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Split buildPythonPackage into setup hooks
+Date: Thu, 25 Jul 2019 09:14:29 +0000
+Message-ID: <64997.rc307194499@nixpkgs.nixlore.dev>
+In-Reply-To: <64997.patch.ac8b8d851f3a@nixpkgs.nixlore.dev>
+References: <64997@nixpkgs.nixlore.dev> <64997.patch.ac8b8d851f3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64646#discussion_r307184825
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64997#discussion_r307194499
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-> @@ -181,6 +182,17 @@ everything = stdenv.mkDerivation (common // {
-> [...]
->  
-> +  postFixup =
-> +    let
-> +      mytopEnv = perl.withPackages (p: with p; [ DataDumper DBDmysql DBI TermReadKey ]);
-> +    in
-> +      # perlPackages.DBDmysql is broken on darwin
-> +      optionalString (!stdenv.isDarwin) ''
-> +        sed -i 's|/usr/bin/perl|${mytopEnv.interpreter}|' $out/bin/mytop
+> diff --git a/pkgs/development/interpreters/python/hooks/flit-build-hook.sh b/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
+> @@ -0,0 +1,15 @@
+> +# Setup hook for flit
+> +echo "Sourcing flit-build-hook"
 
-Also using `wrapProgramInPlace` from `makeWrapper` to extend `PATH` is the better option to add `less` and `more` over sed. Looking at the code only either less or more is required. I would go for less.
+These are for debugging I think?
