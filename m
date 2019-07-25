@@ -1,21 +1,17 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elisa: 0.3.0 -> 0.4.1
-Date: Thu, 25 Jul 2019 06:56:53 +0000
-Message-ID: <63889.c514922022@nixpkgs.nixlore.dev>
-In-Reply-To: <63889@nixpkgs.nixlore.dev>
-References: <63889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel: add fixed output test case
+Date: Thu, 25 Jul 2019 09:50:13 +0000
+Message-ID: <63645.c514978091@nixpkgs.nixlore.dev>
+In-Reply-To: <63645@nixpkgs.nixlore.dev>
+References: <63645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63889#issuecomment-514922022
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63645#issuecomment-514978091
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```fish
-➤ strace elisa 2> elisa-strace
+Rebased on master & disabled dm-sonnet
 
-fish: 'strace elisa 2> elisa-strace' terminated by signal SIGSEGV (Address boundary error)
-```
-
-[elisa-strace.txt](https://github.com/NixOS/nixpkgs/files/3430100/elisa-strace.txt)
+@GrahamcOfBorg build bazel.tests
