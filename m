@@ -1,20 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Certain paths don't link if multi outputs are used
-Date: Thu, 25 Jul 2019 08:06:25 +0000
-Message-ID: <65325.c514942523@nixpkgs.nixlore.dev>
-In-Reply-To: <65325@nixpkgs.nixlore.dev>
-References: <65325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vimPlugins: update; add seoul256-vim, vim-cpp-enhanced-highlight, delimitMate
+Date: Thu, 25 Jul 2019 08:32:10 +0000
+Message-ID: <65364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65325#issuecomment-514942523
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65364
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think GNU info's `dir` index is not relevant to the issue. The point is, that the `.info` files from the package are not even linked to the profile at the expected location (`~/.nix-profile/share/info/`) **only when the output is split**. A 'proof' for that is that I **can** run `info <program>` for packages that provide a `.info` file in their single output's `$out/share/info/` (e.g package `octave`).
+###### Motivation for this change
 
-I'll summarize:
+###### Things done
 
-- If a package has multiple outputs and one of them is `"info"`, `nix-env -iA <package>.info` doesn't link the `.info` files `~/.nix-profile/share/info`.
-- On the other hand, if a package has only `"out"` output, the `.info` files are linked O.K.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65364
+base-commit: 07cf130686d98e05166dfdffe10dcac64379f415
