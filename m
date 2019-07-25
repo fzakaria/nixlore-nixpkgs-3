@@ -1,17 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Thu, 25 Jul 2019 22:08:29 +0000
-Message-ID: <65283.r266910413@nixpkgs.nixlore.dev>
-In-Reply-To: <65283@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix string misuse
+Date: Thu, 25 Jul 2019 22:16:39 +0000
+Message-ID: <65367.c515235063@nixpkgs.nixlore.dev>
+In-Reply-To: <65367@nixpkgs.nixlore.dev>
+References: <65367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#pullrequestreview-266910413
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65367#issuecomment-515235063
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+I based that decision mostly on what the surrounding code did, but I admit
+I didn't give it too much thought.
