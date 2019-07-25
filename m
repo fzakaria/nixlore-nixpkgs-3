@@ -1,27 +1,15 @@
 From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vault-bin: init at 1.1.3
-Date: Thu, 25 Jul 2019 14:51:15 +0000
-Message-ID: <65166.rc307339012@nixpkgs.nixlore.dev>
-In-Reply-To: <65166.rc306937760@nixpkgs.nixlore.dev>
-References: <65166@nixpkgs.nixlore.dev> <65166.rc306937760@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2019 14:56:53 +0000
+Message-ID: <65166.c515078424@nixpkgs.nixlore.dev>
+In-Reply-To: <65166@nixpkgs.nixlore.dev>
+References: <65166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65166#discussion_r307339012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65166#issuecomment-515078424
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://www.vaultproject.io;
-> +    description = "A tool for managing secrets, this binary includes the UI";
-> +    platforms = [ "x86_64-linux" ];
-> +    license = licenses.mpl20;
-> +    maintainers = with maintainers; [ rushmorem lnl7 offline pradeepchhetri psyanticy ];
-
-Done
+@offlinehacker Should be good now Thanks for the help.
