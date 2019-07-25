@@ -1,38 +1,17 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmux-ctrlw: init at 0.1.0
-Date: Thu, 25 Jul 2019 19:19:22 +0000
-Message-ID: <65388.patch.c96ea7819f72@nixpkgs.nixlore.dev>
-In-Reply-To: <65388@nixpkgs.nixlore.dev>
-References: <65388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installShellFiles: init
+Date: Thu, 25 Jul 2019 19:21:45 +0000
+Message-ID: <65211.c515179913@nixpkgs.nixlore.dev>
+In-Reply-To: <65211@nixpkgs.nixlore.dev>
+References: <65211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65388/commits/c96ea7819f72b3c62431c7923c04b07445555f71
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-515179913
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> The usage of installShellFiles as a function is because attrsets can't serialize to the environment normally, so it converts the structured attrs into a format the shell hook can consume.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 6c85f9a6329f..bd6c213bd061 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -90,6 +90,15 @@ in rec {
-     };
-   };
- 
-+  ctrlw = mkDerivation {
-+    pluginName = "ctrlw";
-+    src = fetchgit {
-+      url = "https://github.com/eraserhd/tmux-ctrlw";
-+      rev = "2354b5d56828813d0f7a4b228ca74b6134c2695f";
-+      sha256 = "00hy1axmki8h2285mivsj923z327xkq89wfl2x4dxc71xjhdl216";
-+    };
-+  };
-+
-   fpp = mkDerivation {
-     pluginName = "fpp";
-     src = fetchgit {
+FYI, since Nix 2.0 you can set __structuredAttrs to get what you want. It's only used two places in nixpkgs, but since nixpkgs requires nix 2.0 now anyways, I don't see why it shouldn't be used more.
