@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elisa: 0.3.0 -> 0.4.1
-Date: Thu, 25 Jul 2019 04:04:02 +0000
-Message-ID: <63889.c514886760@nixpkgs.nixlore.dev>
-In-Reply-To: <63889@nixpkgs.nixlore.dev>
-References: <63889@nixpkgs.nixlore.dev>
+Subject: Re: pkgsi686Linux.qt5.qtbase fails to build
+Date: Thu, 25 Jul 2019 06:22:23 +0000
+Message-ID: <63829.c514913734@nixpkgs.nixlore.dev>
+In-Reply-To: <63829@nixpkgs.nixlore.dev>
+References: <63829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63889#issuecomment-514886760
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63829#issuecomment-514913734
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance you can get a backtrace or try running it under strace?
+qtbase still fails to build on latest unstable and latest unstable-small.
