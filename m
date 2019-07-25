@@ -1,35 +1,28 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] egalaxtouch: init at 2.5.9321
-Date: Thu, 25 Jul 2019 21:14:23 +0000
-Message-ID: <65394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add x2goserver module
+Date: Thu, 25 Jul 2019 21:14:24 +0000
+Message-ID: <65283.rc307504133@nixpkgs.nixlore.dev>
+In-Reply-To: <65283.rc307458552@nixpkgs.nixlore.dev>
+References: <65283@nixpkgs.nixlore.dev> <65283.rc307458552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65394
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r307504133
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+> diff --git a/nixos/modules/programs/x2goserver.nix b/nixos/modules/programs/x2goserver.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      source = "${pkgs.x2goserver}/bin/x2goprint";
+> +      owner = "root";
+> +      group = "x2goprint";
+> +      setgid = true;
+> +    };
+> +    # x2goclient sends SSH commands with preset PATH set to
+> +    # "/usr/local/bin;/usr/bin;/bin". Since we cannot filter arbitrary ssh
+> +    # commands, we have to make the following executables available.
 
-Supporting [eGalaxTouch](http://www.eeti.com.tw/drivers.html) touchscreens.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65394
-base-commit: 87fa42c9378b29112875fa0beb85bb505a911315
+Sadly I think this cannot be patched on the server side (unless there is a generic way to e.g. apply regex to SSH commands, but that's probably even uglier), and the PATH is hardcoded in the client in all distributions and versions.
+Also, this is probably more fragile than linking the whole /run/current-system/sw/bin but I'm not 100% sure I got all used executables.
