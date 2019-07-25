@@ -1,12 +1,12 @@
 From: "Tmplt" <tmplt@dragons.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vimPlugins.seoul256-vim: init at 2017-09-05
-Date: Thu, 25 Jul 2019 08:32:12 +0000
-Message-ID: <65364.patch.b617a8a12944@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vimPlugins.vim-cpp-enhanced-highlight: init at 2019-07-01
+Date: Thu, 25 Jul 2019 08:32:13 +0000
+Message-ID: <65364.patch.cdd0a8d6198d@nixpkgs.nixlore.dev>
 In-Reply-To: <65364@nixpkgs.nixlore.dev>
 References: <65364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65364/commits/b617a8a12944fd1dbd9fe6d427d9a4c87e1b85d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65364/commits/cdd0a8d6198d35cfbb9cf9fc45d4937f2467e274
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 6c382c75b9b9..af84ed723256 100644
+index af84ed723256..f37eaec271f3 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2124,6 +2124,17 @@ let
+@@ -2971,6 +2971,17 @@ let
      };
    };
  
-+  seoul256-vim = buildVimPluginFrom2Nix {
-+    pname = "seoul256-vim";
-+    version = "2017-09-05";
++  vim-cpp-enhanced-highlight = buildVimPluginFrom2Nix {
++    pname = "vim-cpp-enhanced-highlight";
++    version = "2019-07-01";
 +    src = fetchFromGitHub {
-+      owner = "junegunn";
-+      repo = "seoul256.vim";
-+      rev = "1475b7610663c68aa90b6e565997c8792ce0d222";
-+      sha256 = "03gqw14f5cirivcg1p06g500ns066yv5rd0z3zikvn4ql7n278dk";
++      owner = "octol";
++      repo = "vim-cpp-enhanced-highlight";
++      rev = "da1d86aaf42bd4e52272b5a2f62b098c3986c048";
++      sha256 = "02cz8av85pjxpl9ggiy0y0z3gnjvd6ng1pafzv0c64xharg9l5aq";
 +    };
 +  };
 +
-   shabadou-vim = buildVimPluginFrom2Nix {
-     pname = "shabadou-vim";
-     version = "2016-07-19";
+   vim-csharp = buildVimPluginFrom2Nix {
+     pname = "vim-csharp";
+     version = "2017-03-29";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 83857d09634a..9aae73d02c0b 100644
+index 9aae73d02c0b..7cd13bd8a13f 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -133,6 +133,7 @@ JuliaEditorSupport/julia-vim
- junegunn/fzf.vim
- junegunn/goyo.vim
- junegunn/limelight.vim
-+junegunn/seoul256.vim
- junegunn/vim-easy-align
- junegunn/vim-github-dashboard
- junegunn/vim-peekaboo
+@@ -274,6 +274,7 @@ noc7c9/vim-iced-coffee-script
+ ntpeters/vim-better-whitespace
+ numirias/semshi
+ nvie/vim-flake8
++octol/vim-cpp-enhanced-highlight
+ OrangeT/vim-csharp
+ osyo-manga/shabadou.vim
+ osyo-manga/vim-anzu
