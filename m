@@ -1,15 +1,27 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsStatic: improve usability
-Date: Thu, 25 Jul 2019 14:26:45 +0000
-Message-ID: <65213.c515065741@nixpkgs.nixlore.dev>
-In-Reply-To: <65213@nixpkgs.nixlore.dev>
-References: <65213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vault-bin: init at 1.1.3
+Date: Thu, 25 Jul 2019 14:50:51 +0000
+Message-ID: <65166.rc307338769@nixpkgs.nixlore.dev>
+In-Reply-To: <65166.rc306452439@nixpkgs.nixlore.dev>
+References: <65166@nixpkgs.nixlore.dev> <65166.rc306452439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65213#issuecomment-515065741
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65166#discussion_r307338769
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed that the existing `placeholder` builtin can't be used for that, as it only works with outputs. Don't know how to achieve this then.
+> diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://releases.hashicorp.com/vault/${version}/vault_${version}_linux_amd64.zip";
+> +    sha256 = "293b88f4d31f6bcdcc8b508eccb7b856a0423270adebfa0f52f04144c5a22ae0";
+> +  };
+> +
+> +  buildInputs = [ unzip ];
+> +
+> +  buildCommand = ''
+
+works, Thanks
