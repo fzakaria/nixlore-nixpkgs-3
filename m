@@ -1,36 +1,30 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "Casey Ransom" <casey@dailykos.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh-ost: update platforms
-Date: Thu, 25 Jul 2019 15:37:41 +0000
-Message-ID: <65381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh-ost: update platforms
+Date: Thu, 25 Jul 2019 15:37:42 +0000
+Message-ID: <65381.patch.c658b9db97da@nixpkgs.nixlore.dev>
+In-Reply-To: <65381@nixpkgs.nixlore.dev>
+References: <65381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65381/commits/c658b9db97da977e79676abfd49a235284bbab38
 X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-It's a typical go app, it shouldn't need to be restricted to just linux. Verified that it compiles and successfully runs on os x.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/gh-ost/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65381
-base-commit: f7579996c712b52aca134beb53f6a333f91a429f
+diff --git a/pkgs/tools/misc/gh-ost/default.nix b/pkgs/tools/misc/gh-ost/default.nix
+index 709d30050910..b79388c6f29d 100644
+--- a/pkgs/tools/misc/gh-ost/default.nix
++++ b/pkgs/tools/misc/gh-ost/default.nix
+@@ -21,7 +21,6 @@ buildGoPackage ({
+       description = "Triggerless online schema migration solution for MySQL";
+       homepage = https://github.com/github/gh-ost;
+       license = licenses.mit;
+-      platforms = platforms.linux;
+     };
+ })
+ 
