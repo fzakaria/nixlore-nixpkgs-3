@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: add overrides for jsaddle projects
-Date: Thu, 25 Jul 2019 20:42:31 +0000
-Message-ID: <65048.c515206722@nixpkgs.nixlore.dev>
-In-Reply-To: <65048@nixpkgs.nixlore.dev>
-References: <65048@nixpkgs.nixlore.dev>
+Subject: Re: Can't start 100 nixos-containers
+Date: Thu, 25 Jul 2019 21:58:16 +0000
+Message-ID: <65001.c515230365@nixpkgs.nixlore.dev>
+In-Reply-To: <65001@nixpkgs.nixlore.dev>
+References: <65001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65048#issuecomment-515206722
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65001#issuecomment-515230365
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that webkitgtk stuff is still broken due to some weird version incompatibilities in the latest haskell packages update. Hopefully will resolve in a newer version.
+The workaround sounds not too complex to me, given it's quite an extreme situation IMHO.  (It could be some automatically executed script.)
