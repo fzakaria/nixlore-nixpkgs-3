@@ -1,66 +1,67 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.pytest-repeat: refactor fix broken build
-Date: Thu, 25 Jul 2019 15:09:03 +0000
-Message-ID: <65378.patch.eda064b3e288@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.pytest-xvfb: init at 1.2.0
+Date: Thu, 25 Jul 2019 15:09:04 +0000
+Message-ID: <65378.patch.45868dc0018b@nixpkgs.nixlore.dev>
 In-Reply-To: <65378@nixpkgs.nixlore.dev>
 References: <65378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65378/commits/eda064b3e288b37e605c51f75d47ca7c8f1a1798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65378/commits/45868dc0018bc65a3997f3f7e8a9816d3001700d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-repeat/default.nix  | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ .../python-modules/pytest-xvfb/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-xvfb/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-repeat/default.nix b/pkgs/development/python-modules/pytest-repeat/default.nix
-index 0669c22f9211..a664b9842c7b 100644
---- a/pkgs/development/python-modules/pytest-repeat/default.nix
-+++ b/pkgs/development/python-modules/pytest-repeat/default.nix
-@@ -8,32 +8,29 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-repeat";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0axbrpqal3cqw9zq6dakdbg49pnf5gvyvq6yn93hp1ayc7fnhzk3";
-+    sha256 = "1nbdmklpi0ra1jnfm032wz96y9nxdlcr4m9sjlnffwm7n4x43g2j";
-   };
- 
--  # fixes support for pytest >3.6. Should be droppable during the
--  # next bump.
--  patches = [
--    (fetchpatch {
--      url = https://github.com/pytest-dev/pytest-repeat/commit/f94b6940e3651b7593aca5a7a987eb56abe04cb1.patch;
--      sha256 = "00da1gmpq9pslcmm8pw93jcbp8j2zymzqdsm6jq3xinkvjpsbmny";
--    })
-+  buildInputs = [
-+    setuptools_scm
-   ];
- 
--  buildInputs = [ setuptools_scm pytest ];
-+  checkInputs = [
+diff --git a/pkgs/development/python-modules/pytest-xvfb/default.nix b/pkgs/development/python-modules/pytest-xvfb/default.nix
+new file mode 100644
+index 000000000000..6b50a2013a3c
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-xvfb/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytest
++, virtual-display
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-xvfb";
++  version = "1.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "a7544ca8d0c7c40db4b40d7a417a7b071c68d6ef6bdf9700872d7a167302f979";
++  };
++
++  propagatedBuildInputs = [
 +    pytest
++    virtual-display
 +  ];
- 
-   checkPhase = ''
--    py.test
-+    pytest
-   '';
- 
--  meta = {
++
 +  meta = with lib; {
-     description = "Pytest plugin for repeating tests";
-     homepage = https://github.com/pytest-dev/pytest-repeat;
--    maintainers = with lib.maintainers; [ costrouc ];
--    license = lib.licenses.mpl20;
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
++    description = "A pytest plugin to run Xvfb for tests";
++    homepage = https://github.com/The-Compiler/pytest-xvfb;
++    license = licenses.mit;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c313e9abe1ff..b7184929b3fc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1001,6 +1001,8 @@ in {
+ 
+   pytest-xprocess = callPackage ../development/python-modules/pytest-xprocess { };
+ 
++  pytest-xvfb = callPackage ../development/python-modules/pytest-xvfb { };
++
+   python-binance = callPackage ../development/python-modules/python-binance { };
+ 
+   python-dbusmock = callPackage ../development/python-modules/python-dbusmock { };
