@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing: hardcoded gui settings in unit file
-Date: Thu, 25 Jul 2019 06:15:41 +0000
-Message-ID: <49805.closed.1564035341@nixpkgs.nixlore.dev>
-In-Reply-To: <49805@nixpkgs.nixlore.dev>
-References: <49805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
+Date: Thu, 25 Jul 2019 07:40:48 +0000
+Message-ID: <49866.c514934594@nixpkgs.nixlore.dev>
+In-Reply-To: <49866@nixpkgs.nixlore.dev>
+References: <49866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49805
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#issuecomment-514934594
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@grahamc @srhb Could one of you please rebase this branch with master and perhaps my ceph-13 branch as well? Then we can do another round of integration-testing and a collective review of all the changes.
