@@ -1,36 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qt5.wrapQtAppsHook: wrap more than just ELF's
-Date: Thu, 25 Jul 2019 12:58:00 +0000
-Message-ID: <65372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qt5.wrapQtAppsHook: wrap more than just ELF's
+Date: Thu, 25 Jul 2019 12:58:01 +0000
+Message-ID: <65372.patch.625f0be36812@nixpkgs.nixlore.dev>
+In-Reply-To: <65372@nixpkgs.nixlore.dev>
+References: <65372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65372/commits/625f0be3681293a651e4ea30939633dc9f088b0a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 We should also be able to wrap Python scripts. Note that this also means
 we can create nested wrappers. While unfortunate, until we have a way to
 compose wrappers it's the only way.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh | 2 --
+ 1 file changed, 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65372
-base-commit: 22f5ee4e0e9c4cac406e44e420bdd907f2f2dbd3
+diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+index e7d7d1326174..775922c1f4c4 100644
+--- a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+@@ -82,8 +82,6 @@ wrapQtAppsHook() {
+ 
+         find "$targetDir" -executable -print0 | while IFS= read -r -d '' file
+         do
+-            isELF "$file" || continue
+-
+             if [ -f "$file" ]
+             then
+                 echo "wrapping $file"
