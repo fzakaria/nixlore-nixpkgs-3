@@ -1,25 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildBazelPackage: autodetect nix toolchain instead of Xcode on Darwin
-Date: Thu, 25 Jul 2019 12:45:30 +0000
-Message-ID: <65308.rc307275957@nixpkgs.nixlore.dev>
-In-Reply-To: <65308.rc307193287@nixpkgs.nixlore.dev>
-References: <65308@nixpkgs.nixlore.dev> <65308.rc307193287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 1.6.3 -> 1.7.0
+Date: Thu, 25 Jul 2019 12:45:43 +0000
+Message-ID: <65150.c515028822@nixpkgs.nixlore.dev>
+In-Reply-To: <65150@nixpkgs.nixlore.dev>
+References: <65150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65308#discussion_r307275957
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65150#issuecomment-515028822
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
-> @@ -109,13 +113,44 @@ in stdenv.mkDerivation (fBuildAttrs // {
->    buildPhase = fBuildAttrs.buildPhase or ''
->      runHook preBuild
->  
-> +    '' + lib.optionalString stdenv.isDarwin ''
-> +    # Bazel sandboxes the execution of the tools it invokes, so even though we are
-
-I agree; what I mean is that if someone has an idea how to fix this globally we could go for that instead.
-
-EDIT: Phone keyboard
+https://github.com/NixOS/nixpkgs/pull/64720#issuecomment-515028506 blocks scripts from being wrapped.
