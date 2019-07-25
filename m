@@ -1,112 +1,67 @@
-From: "Craige McWhirter" <craige@mcwhirter.io>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] calls: init at 0.0.1
-Date: Thu, 25 Jul 2019 01:57:54 +0000
-Message-ID: <65362.patch.d777bfbfae55@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] calls: 0.0.1 -> 2019-10-09-unstable
+Date: Thu, 25 Jul 2019 01:57:55 +0000
+Message-ID: <65362.patch.301eb1a494c3@nixpkgs.nixlore.dev>
 In-Reply-To: <65362@nixpkgs.nixlore.dev>
 References: <65362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65362/commits/d777bfbfae55205028fb20766e16f9c47c1ff1c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65362/commits/301eb1a494c318b5b22177743b00a959c115fbcb
 X-GitHub-Login: craigem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/calls/default.nix | 73 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/applications/networking/calls/default.nix
+ pkgs/applications/networking/calls/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/calls/default.nix b/pkgs/applications/networking/calls/default.nix
-new file mode 100644
-index 000000000000..acb2a2e893c5
---- /dev/null
+index acb2a2e893c5..63caf836ad9e 100644
+--- a/pkgs/applications/networking/calls/default.nix
 +++ b/pkgs/applications/networking/calls/default.nix
-@@ -0,0 +1,73 @@
-+{ stdenv
-+, fetchFromGitLab
-+, meson
-+, ninja
-+, pkgconfig
-+, libhandy
-+, modemmanager
-+, gtk3
-+, gsound
-+, libpeas
-+, dbus
-+, xorg
-+, xvfb_run
-+, libxml2
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "calls";
-+  version = "0.0.1";
-+
-+  src = fetchFromGitLab {
-+    domain = "source.puri.sm";
-+    owner = "Librem5";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0qjgajrq3kbml3zrwwzl23jbj6y62ccjakp667jq57jbs8af77pq";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkgconfig
-+  ];
-+
-+  buildInputs = [
-+    modemmanager
-+    libhandy
-+    gsound
-+    gtk3
-+    libhandy
-+    libpeas
-+    libxml2
-+  ];
-+
-+  checkInputs = [
-+    dbus
-+    xvfb_run
-+    xorg.xauth
-+  ];
-+
-+  mesonFlags = [
-+    "-Dgtk_doc=false"
-+  ];
-+
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    NO_AT_BRIDGE=1 \
-+    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
-+      --config-file=${dbus.daemon}/share/dbus-1/session.conf \
-+      meson test --print-errorlogs
-+    runHook postCheck
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A phone dialer and call handler";
-+    homepage = https://source.puri.sm/Librem5/calls;
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ craigem lheckemann ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e8a205aafd36..0cf03a7442b1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -780,6 +780,8 @@ in
+@@ -6,7 +6,10 @@
+ , libhandy
+ , modemmanager
+ , gtk3
++, gom
+ , gsound
++, evolution-data-server
++, desktop-file-utils
+ , libpeas
+ , dbus
+ , xorg
+@@ -15,26 +18,29 @@
+ }:
  
-   bunny = callPackage ../tools/package-management/bunny { };
+ stdenv.mkDerivation rec {
+-  pname = "calls";
+-  version = "0.0.1";
++  pname = "calls-unstable";
++  version = "2019-10-09";
  
-+  calls = callPackage ../applications/networking/calls { };
-+
-   certigo = callPackage ../tools/admin/certigo { };
+   src = fetchFromGitLab {
+     domain = "source.puri.sm";
+     owner = "Librem5";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0qjgajrq3kbml3zrwwzl23jbj6y62ccjakp667jq57jbs8af77pq";
++    rev = "4b4cfa04266ebbe2f3da5abd9624ea07aa159fea";
++    sha256 = "0qvnddjpkh6gsywzdi24lmjlbwi0q54m1xa6hiaf1ch1j7kcv8fr";
+   };
  
-   chezmoi = callPackage ../tools/misc/chezmoi { };
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkgconfig
++    desktop-file-utils
+   ];
+ 
+   buildInputs = [
+     modemmanager
+     libhandy
++    evolution-data-server
++    gom
+     gsound
+     gtk3
+     libhandy
