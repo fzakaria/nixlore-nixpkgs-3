@@ -1,26 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.fipy: init at 3.3
-Date: Wed, 24 Jul 2019 23:05:54 +0000
-Message-ID: <65035.c514831304@nixpkgs.nixlore.dev>
-In-Reply-To: <65035@nixpkgs.nixlore.dev>
-References: <65035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: fix mytop script
+Date: Thu, 25 Jul 2019 08:51:24 +0000
+Message-ID: <64646.rc307183743@nixpkgs.nixlore.dev>
+In-Reply-To: <64646.patch.ccb9ada402da@nixpkgs.nixlore.dev>
+References: <64646@nixpkgs.nixlore.dev> <64646.patch.ccb9ada402da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65035#issuecomment-514831304
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64646#discussion_r307183743
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-review pr 65035` [1](https://github.com/Mic92/nix-review)
+> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+> @@ -181,6 +182,17 @@ everything = stdenv.mkDerivation (common // {
+> [...]
+>  
+> +  postFixup =
+> +    let
+> +      mytopEnv = perl.withPackages (p: with p; [ DataDumper DBDmysql DBI TermReadKey ]);
+> +    in
+> +      # perlPackages.DBDmysql is broken on darwin
+> +      optionalString (!stdenv.isDarwin) ''
+> +        sed -i 's|/usr/bin/perl|${mytopEnv.interpreter}|' $out/bin/mytop
 
-  7 package were build:
-- python27Packages.fipy
-  - python27Packages.pyamg
-  - python27Packages.pysparse
-  - python27Packages.scikit-fmm
-  - python37Packages.fipy
-  - python37Packages.pyamg
-  - python37Packages.scikit-fmm
-
-nix review passes! LGTM
+Use `patchShebangs` here by adding mytopEnv to `buildInputs`.
