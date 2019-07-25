@@ -1,17 +1,17 @@
-From: "craigem" <craigem@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calls: init at 0.0.1
-Date: Thu, 25 Jul 2019 10:27:19 +0000
-Message-ID: <65362.c514990246@nixpkgs.nixlore.dev>
-In-Reply-To: <65362@nixpkgs.nixlore.dev>
-References: <65362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.diofant: init at 0.10.0
+Date: Thu, 25 Jul 2019 10:32:37 +0000
+Message-ID: <65234.c514991788@nixpkgs.nixlore.dev>
+In-Reply-To: <65234@nixpkgs.nixlore.dev>
+References: <65234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65362#issuecomment-514990246
-X-GitHub-Login: craigem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65234#issuecomment-514991788
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a read of #57614 and note that he had put it "networking" where as I had put it in "radio".
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-Any thoughts on the correct location?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/40
