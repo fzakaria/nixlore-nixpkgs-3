@@ -1,15 +1,23 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildBazelPackage: autodetect nix toolchain instead of Xcode on Darwin
-Date: Thu, 25 Jul 2019 09:43:46 +0000
-Message-ID: <65308.merged.1564047826@nixpkgs.nixlore.dev>
-In-Reply-To: <65308@nixpkgs.nixlore.dev>
-References: <65308@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2019 09:47:31 +0000
+Message-ID: <65308.rc307209535@nixpkgs.nixlore.dev>
+In-Reply-To: <65308.rc307193287@nixpkgs.nixlore.dev>
+References: <65308@nixpkgs.nixlore.dev> <65308.rc307193287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65308
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65308#discussion_r307209535
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8f174ff7ceb3228175eed982ad1e86749654b8c.
+> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+> @@ -109,13 +113,44 @@ in stdenv.mkDerivation (fBuildAttrs // {
+>    buildPhase = fBuildAttrs.buildPhase or ''
+>      runHook preBuild
+>  
+> +    '' + lib.optionalString stdenv.isDarwin ''
+> +    # Bazel sandboxes the execution of the tools it invokes, so even though we are
+
+I see, I'll update the comment then as this is already merged.
