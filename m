@@ -1,16 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsi686Linux.qt5.qtbase fails to build
-Date: Thu, 25 Jul 2019 14:12:51 +0000
-Message-ID: <63829.c515060147@nixpkgs.nixlore.dev>
-In-Reply-To: <63829@nixpkgs.nixlore.dev>
-References: <63829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] plemora: init at 1.0.0
+Date: Thu, 25 Jul 2019 14:24:58 +0000
+Message-ID: <63930.c515065017@nixpkgs.nixlore.dev>
+In-Reply-To: <63930@nixpkgs.nixlore.dev>
+References: <63930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63829#issuecomment-515060147
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63930#issuecomment-515065017
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That might solve on symptom of the problem but not the root cause.
-If I try to build wine on my x64 machine it wants to build some version of `qtbase` and that fails. Even with vcunat's patch it doesn't build.
+No progress can be made here until dependencies are updated, the first would seem to be Pheonix, `beamPackages.phoenix_1_0_4` is two or three years out of date. Updating that requires regenerating `beam-modules/hex-packages.nix`, which requires updating `hex2nix`, which uses Erlang modules that have been deprecated and removed.
+
+@gleber @ericbmerritt ?
