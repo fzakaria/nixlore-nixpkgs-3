@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] Staging next
-Date: Thu, 25 Jul 2019 09:54:17 +0000
-Message-ID: <64982.c514979452@nixpkgs.nixlore.dev>
-In-Reply-To: <64982@nixpkgs.nixlore.dev>
-References: <64982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mkl-service: init at 2.1.0
+Date: Thu, 25 Jul 2019 10:04:18 +0000
+Message-ID: <64932.merged.1564049058@nixpkgs.nixlore.dev>
+In-Reply-To: <64932@nixpkgs.nixlore.dev>
+References: <64932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64982#issuecomment-514979452
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64932
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a fix for all occurrences of pyyaml 3 and merged master again. Let's hope this is the last evaluation.
+Merged into master as 88d9f776091896cfe57dc6fbdf246e7d27d5f105.
