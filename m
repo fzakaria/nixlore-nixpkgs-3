@@ -1,19 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pinning nixpkgs in configuration.nix?
-Date: Wed, 24 Jul 2019 19:34:15 +0000
-Message-ID: <62832.c514769481@nixpkgs.nixlore.dev>
-In-Reply-To: <62832@nixpkgs.nixlore.dev>
-References: <62832@nixpkgs.nixlore.dev>
+Subject: Re: X11 user session is not initialized correctly using lightdm
+Date: Thu, 25 Jul 2019 03:56:14 +0000
+Message-ID: <62639.c514885547@nixpkgs.nixlore.dev>
+In-Reply-To: <62639@nixpkgs.nixlore.dev>
+References: <62639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-514769481
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62639#issuecomment-514885547
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wondering if it would still be possible to add overlays (I mean, the package set consists of overlays with a fixpoint, so in theory it would be possible to allow something like this, however I'm not sure if that's actually a good idea and even possible as it's a while ago since I had to dig into this part of nixpkgs internals :) ). I mainly bring this up because I actually consider it a good thing to allow configurations to add e.g. patches (not all modules have  a `.package` option) to existing packages that are needed to get a working system in the end.
+It's our PAM settings that are wrong:
 
-But do you have any idea/plan on how it **would** be possible to migrate to such an approach? I'm not sure if such a change is possible atm, but I guess I'd be interested in something like this :) 
+```sh
+$ grep systemd /etc/pam.d/{lightdm,sddm}
+/etc/pam.d/sddm:session optional /nix/store/wzrglgf7i2zajmm5k53hypgnv3n0z3v6-systemd-242/lib/security/pam_systemd.so
+```
 
-But unless there's anything further to discuss, I'd propose to close this as this issue is merely a question and it seems as everything needed was said :)
+We need to load pam_systemd.so for lightdm in order for the proper session variables to be set.
