@@ -1,17 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: newsboat broken in single-user mode
-Date: Fri, 26 Jul 2019 04:26:15 +0000
-Message-ID: <60845.c515303970@nixpkgs.nixlore.dev>
-In-Reply-To: <60845@nixpkgs.nixlore.dev>
-References: <60845@nixpkgs.nixlore.dev>
+Subject: Re: Avahi advertises ssh/sftp because they happen to be the samples that ship with the package
+Date: Fri, 26 Jul 2019 17:23:17 +0000
+Message-ID: <60939.c515534381@nixpkgs.nixlore.dev>
+In-Reply-To: <60939@nixpkgs.nixlore.dev>
+References: <60939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60845#issuecomment-515303970
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60939#issuecomment-515534381
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very true.  I tried editing the derivation and confirmed I was able to build it from source, obviously unpacking the source in the process.
-
-Another thing that might make a difference is that I'm using the darwin stdenv.
+This was fixed in #62153 :)
