@@ -1,19 +1,15 @@
-From: "Gonzih" <Gonzih@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxctl: init at 1.13.1
-Date: Fri, 26 Jul 2019 19:28:25 +0000
-Message-ID: <65433.rc307881195@nixpkgs.nixlore.dev>
-In-Reply-To: <65433.rc307880412@nixpkgs.nixlore.dev>
-References: <65433@nixpkgs.nixlore.dev> <65433.rc307880412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: Init at 0.7.13
+Date: Fri, 26 Jul 2019 19:29:00 +0000
+Message-ID: <65432.c515572304@nixpkgs.nixlore.dev>
+In-Reply-To: <65432@nixpkgs.nixlore.dev>
+References: <65432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65433#discussion_r307881195
-X-GitHub-Login: Gonzih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65432#issuecomment-515572304
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
-> @@ -0,0 +1,25 @@
-> +with import <nixpkgs> {};
-
-fixed
+@GrahamcOfBorg build kubernetes-k9s
