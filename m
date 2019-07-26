@@ -1,52 +1,35 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamspeak_server: 3.8.0 -> 3.9.1
-Date: Fri, 26 Jul 2019 16:09:47 +0000
-Message-ID: <65422.patch.59ca4168efd6@nixpkgs.nixlore.dev>
-In-Reply-To: <65422@nixpkgs.nixlore.dev>
-References: <65422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.coquelicot: 3.0.2 -> 3.0.3
+Date: Fri, 26 Jul 2019 16:32:40 +0000
+Message-ID: <65424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65422/commits/59ca4168efd639c0ca2afa2ccc8503ed5cd5e56b
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65424
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/teamspeak/server.nix         | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
-index 21a98676290d..15cec96afc77 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
-@@ -4,16 +4,13 @@ let
-   arch = if stdenv.is64bit then "amd64" else "x86";
- in stdenv.mkDerivation rec {
-   pname = "teamspeak-server";
--  version = "3.8.0";
-+  version = "3.9.1";
- 
-   src = fetchurl {
--    urls = [
--      "http://dl.4players.de/ts/releases/${version}/teamspeak3-server_linux_${arch}-${version}.tar.bz2"
--      "http://teamspeak.gameserver.gamed.de/ts3/releases/${version}/teamspeak3-server_linux_${arch}-${version}.tar.bz2"
--    ];
-+    url = "https://files.teamspeak-services.com/releases/server/${version}/teamspeak3-server_linux_${arch}-${version}.tar.bz2";
-     sha256 = if stdenv.is64bit
--      then "1bzmqqqpwn6q2pvkrkkxq0ggs8crxbkwaxlggcdxjlyg95cyq8k1"
--      else "0p5rqwdsvbria5dzjjm5mj8vfy0zpfs669wpbwxd4g3n4vh03kyw";
-+      then "0vzi0prnqhjxrwlghwgii0rsmml6aa3qk3yv227g9wz5m3b9f10a"
-+      else "1nn0fh4s5rmnn27djbsk21jaah1kxyvap9qaf5p4r7cydwr1bzm6";
-   };
- 
-   buildInputs = [ stdenv.cc.cc ];
-@@ -28,7 +25,7 @@ in stdenv.mkDerivation rec {
-     # Make symlinks to the binaries from bin.
-     mkdir -p $out/bin/
-     ln -s $out/lib/teamspeak/ts3server $out/bin/ts3server
--    ln -s $out/lib/teamspeak/tsdnsserver $out/bin/tsdnsserver
-+    ln -s $out/lib/teamspeak/tsdns/tsdnsserver $out/bin/tsdnsserver
-   '';
- 
-   meta = {
+Ensures compatibility with Coq 8.10
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65424
+base-commit: f7579996c712b52aca134beb53f6a333f91a429f
