@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libva: 2.4.1 -> 2.5.0
-Date: Fri, 26 Jul 2019 22:50:52 +0000
-Message-ID: <65395.rc307932561@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2019 23:08:37 +0000
+Message-ID: <65395.rc307935484@nixpkgs.nixlore.dev>
 In-Reply-To: <65395.rc307930213@nixpkgs.nixlore.dev>
 References: <65395@nixpkgs.nixlore.dev> <65395.rc307930213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65395#discussion_r307932561
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65395#discussion_r307935484
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./libva-vdpau-driver-0.7.4-glext-85.patch
 
-I think it's a problem that comes with nixpkgs being a monorepo.
-In fedora it's a separate repo for each package so it's fine, but for nixpkgs we'll make the repo size simply huge for everyone.
+Okay, changed to `fetchpatch` and pushed.
