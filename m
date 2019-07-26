@@ -1,22 +1,27 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mesa: building HEAD w/ changes to libglvnd
-Date: Fri, 26 Jul 2019 22:43:26 +0000
-Message-ID: <65441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libva: 2.4.1 -> 2.5.0
+Date: Fri, 26 Jul 2019 22:44:52 +0000
+Message-ID: <65395.rc307931511@nixpkgs.nixlore.dev>
+In-Reply-To: <65395.rc307930213@nixpkgs.nixlore.dev>
+References: <65395@nixpkgs.nixlore.dev> <65395.rc307930213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65395#discussion_r307931511
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This shouldn't be an issue until 19.2, if I had to guess, but since I'm trying to build it, I figued I'd open an issue.
+> diff --git a/pkgs/development/libraries/vaapi-vdpau/default.nix b/pkgs/development/libraries/vaapi-vdpau/default.nix
+> @@ -13,23 +8,25 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  patches = [ ./glext85.patch
+> -              (fetchurl { url = "http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/x11-libs/libva-vdpau-driver/files/libva-vdpau-driver-0.7.4-VAEncH264VUIBufferType.patch?revision=1.1";
+> -                          name = "libva-vdpau-driver-0.7.4-VAEncH264VUIBufferType.patch";
+> -                          sha256 = "166svcav6axkrlb3i4rbf6dkwjnqdf69xw339az1f5yabj72pqqs";
+> -                        }) ];
+> +  patches = [
+> +    ./libva-vdpau-driver-0.7.4-glext-85.patch
 
-It looks like mesa 19.2 will change how it handles `egl.pc` with regards to `libglvnd`:
-* https://gitlab.freedesktop.org/mesa/mesa/commit/1a25980c469b38d2c6456344fe538ad1bcb47f63
-* https://github.com/NVIDIA/libglvnd/pull/86
-
-I'm not sure, but I'd guess that libglvnd and mesa will need to update in step, and at least some changes might need to happen with the mesa derivation to handle the lack of `egl.pc`, if that's how it's meant to be built.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/65441
+To be honest, I don't understand the preference to fetch the patches from elsewhere. FWIW, I pulled all of the patches from Fedora except the last one, from Gentoo.
