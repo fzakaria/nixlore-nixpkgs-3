@@ -1,21 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc looking for zoneinfo files in the wrong place; failing silently
-Date: Fri, 26 Jul 2019 20:28:09 +0000
-Message-ID: <65415.c515589000@nixpkgs.nixlore.dev>
-In-Reply-To: <65415@nixpkgs.nixlore.dev>
-References: <65415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] screamingfrogseospider: init at 12.4
+Date: Fri, 26 Jul 2019 21:02:26 +0000
+Message-ID: <65437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65415#issuecomment-515589000
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65437
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get this on my NixOS machine:
+###### Motivation for this change
+Adding package for Screaming Frog SEO Spider
 
-```
-openat(AT_FDCWD, "/etc/zoneinfo/Europe/London", O_RDONLY|O_CLOEXEC) = 3
-```
+###### Things done
 
-But this is probably because ```TZDIR=/etc/zoneinfo```. Does ```/etc/zoneinfo``` or ```/usr/share/zoneinfo``` exist on CentOS?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65437
+base-commit: eed30dfa5c87e6aca95850b1e16da4113275084a
