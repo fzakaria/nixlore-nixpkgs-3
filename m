@@ -1,62 +1,80 @@
 From: "Alex Brandt" <alunduil@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.stringcase: init at version 1.2.0
-Date: Fri, 26 Jul 2019 04:46:10 +0000
-Message-ID: <65407.patch.2e7355ff13a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zfs-replicate: init at 1.1.11
+Date: Fri, 26 Jul 2019 04:46:11 +0000
+Message-ID: <65407.patch.29bdb1c67253@nixpkgs.nixlore.dev>
 In-Reply-To: <65407@nixpkgs.nixlore.dev>
 References: <65407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65407/commits/2e7355ff13a58347ff3ddc1139413b89ea313bf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65407/commits/29bdb1c67253054982448f6c4e8bc3d5c5ee3c8a
 X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed by zfs-replicate.
+Used by zfs.autoReplication module.
 ---
- .../python-modules/stringcase/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/stringcase/default.nix
+ pkgs/tools/backup/zfs-replicate/default.nix | 42 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/tools/backup/zfs-replicate/default.nix
 
-diff --git a/pkgs/development/python-modules/stringcase/default.nix b/pkgs/development/python-modules/stringcase/default.nix
+diff --git a/pkgs/tools/backup/zfs-replicate/default.nix b/pkgs/tools/backup/zfs-replicate/default.nix
 new file mode 100644
-index 000000000000..79f05f9b72d6
+index 000000000000..83fa76b0800e
 --- /dev/null
-+++ b/pkgs/development/python-modules/stringcase/default.nix
-@@ -0,0 +1,22 @@
-+{ buildPythonPackage, fetchPypi, stdenv
++++ b/pkgs/tools/backup/zfs-replicate/default.nix
+@@ -0,0 +1,42 @@
++{ buildPythonApplication, click, fetchPypi, hypothesis, mypy, pytest
++, pytestcov, pytestrunner, stdenv, stringcase
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "stringcase";
-+  version = "1.2.0";
++buildPythonApplication rec {
++  pname = "zfs-replicate";
++  version = "1.1.11";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "023hv3gknblhf9lx5kmkcchzmbhkdhmsnknkv7lfy20rcs06k828";
++    sha256 = "0386xc6rw6bhzw2a08g90afb3snqhm1ikx65bjfh22ha69fwmga8";
 +  };
 +
-+  # PyPi package does not include tests.
-+  doCheck = false;
++  checkInputs = [
++    hypothesis
++    mypy
++    pytest
++    pytestcov
++  ];
++
++  buildInputs = [
++    pytestrunner
++  ];
++
++  propagatedBuildInputs = [
++    click
++    stringcase
++  ];
++
++  doCheck = true;
++
++  checkPhase = ''
++    pytest --doctest-modules
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/okunishinishi/python-stringcase;
-+    description = "Convert string cases between camel case, pascal case, snake case etc…";
-+    license = licenses.mit;
++    homepage = https://github.com/alunduil/zfs-replicate;
++    description = "ZFS Snapshot Replication";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ alunduil ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 180de8ed8a5b..e7c646802176 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6075,6 +6075,8 @@ in {
-   pydantic = callPackage ../development/python-modules/pydantic { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d4295586fa2..8f781dae9c35 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24563,4 +24563,6 @@ in
+   dapper = callPackage ../development/tools/dapper { };
  
-   fastapi = callPackage ../development/python-modules/fastapi { };
+   kube3d =  callPackage ../applications/networking/cluster/kube3d {};
 +
-+  stringcase = callPackage ../development/python-modules/stringcase { };
- });
- 
- in fix' (extends overrides packages)
++  zfs-replicate = python3Packages.callPackage ../tools/backup/zfs-replicate { };
+ }
