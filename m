@@ -1,15 +1,35 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: Init at 0.7.13
-Date: Fri, 26 Jul 2019 23:28:08 +0000
-Message-ID: <65432.r267438341@nixpkgs.nixlore.dev>
-In-Reply-To: <65432@nixpkgs.nixlore.dev>
-References: <65432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libgdata: add gnome-online-accounts to propagatedBuildInputs
+Date: Fri, 26 Jul 2019 23:33:12 +0000
+Message-ID: <65442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65432#pullrequestreview-267438341
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65442
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+
+`libgdata`'s new Meson config lists `gnome-online-accounts` as a dependency. Downstream apps which use Meson (like `shotwell`) refuse to build without `gnome-online-accounts` in the build env.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65442
+base-commit: b0fd8f4ef21d52f8841e5aa1c8078cfc68b955c3
