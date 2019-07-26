@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "unzip: CVE-2019-13232"
-Date: Fri, 26 Jul 2019 09:02:34 +0000
-Message-ID: <65393.merged.1564131754@nixpkgs.nixlore.dev>
-In-Reply-To: <65393@nixpkgs.nixlore.dev>
-References: <65393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Use upstream units for mdadm
+Date: Fri, 26 Jul 2019 09:15:21 +0000
+Message-ID: <65376.c515375003@nixpkgs.nixlore.dev>
+In-Reply-To: <65376@nixpkgs.nixlore.dev>
+References: <65376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65393
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65376#issuecomment-515375003
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaafd840bf45c239143701a0e6bff0e294d84350.
+This is ready with some cosmetic changes. I also removed `generator-packages` completely after thinking more, we should indeed just use `systemd.packages` everywhere.
