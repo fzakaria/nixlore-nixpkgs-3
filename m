@@ -1,16 +1,21 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdenlive: can't find frei0r-plugins (and other missing dependencies)
-Date: Sat, 13 Jul 2019 12:45:32 +0000
-Message-ID: <29614.c511119453@nixpkgs.nixlore.dev>
-In-Reply-To: <29614@nixpkgs.nixlore.dev>
-References: <29614@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Error_updating_nix_store_on_NFS:_removing_extended_attribut?= =?utf-8?q?e_=E2=80=98system.nfs4=5Facl=E2=80=99?=
+Date: Fri, 26 Jul 2019 20:04:11 +0000
+Message-ID: <29778.c515582093@nixpkgs.nixlore.dev>
+In-Reply-To: <29778@nixpkgs.nixlore.dev>
+References: <29778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29614#issuecomment-511119453
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29778#issuecomment-515582093
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only relating to `ffplay` which I assume is not related. 
-![2019-07-13-12:44:55](https://user-images.githubusercontent.com/1499652/61171809-18a49100-a56c-11e9-8f8e-ca7dca3b0a68.jpeg)
+I'm having this error in Nix 2.1.3 with a CephFS filesystem:
+
+```
+error: removing extended attribute 'ceph.dir.entries' from ...: Operation not supported
+```
+
+I'd also appreciate if this were made configurable, since indiscriminately removing xattrs from files can cause problems in unusual setups.
