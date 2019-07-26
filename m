@@ -1,60 +1,89 @@
 From: "Elmo Todurov" <elmo.todurov@eesti.ee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: renamed myself
-Date: Fri, 26 Jul 2019 21:53:01 +0000
-Message-ID: <65438.patch.7cc7645fb0f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tome2: init at 2.4
+Date: Fri, 26 Jul 2019 21:53:02 +0000
+Message-ID: <65438.patch.d3f6aef265a3@nixpkgs.nixlore.dev>
 In-Reply-To: <65438@nixpkgs.nixlore.dev>
 References: <65438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65438/commits/7cc7645fb0f9c6d6432ba6d72cc4b2774f24e1af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65438/commits/d3f6aef265a3e870c840820713392417c1b6c1ec
 X-GitHub-Login: cizra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++----
- pkgs/games/tdm/default.nix      |  2 +-
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/games/tome2/default.nix    | 50 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/games/tome2/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3a761915d8ae..058561eb624a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1109,10 +1109,6 @@
-     githubId = 977929;
-     name = "Cody Allen";
-   };
--  cf6b88f = {
--    email = "elmo.todurov@eesti.ee";
--    name = "Elmo Todurov";
--  };
-   cfouche = {
-     email = "chaddai.fouche@gmail.com";
-     github = "Chaddai";
-@@ -1219,6 +1215,12 @@
-     githubId = 3956062;
-     name = "Simon Lackerbauer";
-   };
-+  cizra = {
-+    email = "todurov+nix@gmail.com";
-+    github = "cizra";
-+    githubId = 2131991;
-+    name = "Elmo Todurov";
+diff --git a/pkgs/games/tome2/default.nix b/pkgs/games/tome2/default.nix
+new file mode 100644
+index 000000000000..a632e523aaa8
+--- /dev/null
++++ b/pkgs/games/tome2/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv, fetchFromGitHub, makeDesktopItem, ncurses, libX11, boost, cmake }:
++
++let
++  pname = "tome2";
++  description = "A dungeon crawler similar to Angband, based on the works of Tolkien";
++
++  desktopItem = makeDesktopItem {
++    desktopName = pname;
++    name = pname;
++    exec = "${pname}-x11";
++    icon = pname;
++    terminal = "False";
++    comment = description;
++    type = "Application";
++    categories = "Game;RolePlaying;";
++    genericName = pname;
 +  };
-   ck3d = {
-     email = "ck3d@gmx.de";
-     github = "ck3d";
-diff --git a/pkgs/games/tdm/default.nix b/pkgs/games/tdm/default.nix
-index 136bac8800ed..f0a89adab572 100644
---- a/pkgs/games/tdm/default.nix
-+++ b/pkgs/games/tdm/default.nix
-@@ -96,7 +96,7 @@ EOF
-     description = "The Dark Mod - stealth FPS inspired by the Thief series";
-     homepage = "http://www.thedarkmod.com";
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ cf6b88f ];
++
++in stdenv.mkDerivation {
++  inherit pname;
++  version = "2.4";
++
++  src = fetchFromGitHub {
++    owner = "tome2";
++    repo = "tome2";
++    rev = "4e6a906c80ff07b75a6acf4ff585b47303805e46";
++    sha256 = "06bddj55y673d7bnzblk8n01z32l6k2rad3bpzr8dmw464hx4wwf";
++  };
++
++  buildInputs = [ ncurses libX11 boost ];
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++    "-DSYSTEM_INSTALL=ON"
++  ];
++
++  postInstall = ''
++    mkdir -p $out/share/applications
++    cp ${desktopItem}/share/applications/*.desktop $out/share/applications
++  '';
++
++  meta = with stdenv.lib; {
++    inherit description;
++    license = licenses.unfree;
 +    maintainers = with maintainers; [ cizra ];
-     platforms = with platforms; [ "x86_64-linux" ];  # tdm also supports x86, but I don't have a x86 install at hand to test.
-   };
- }
++    platforms = platforms.all;
++    homepage = "https://github.com/tome2/tome2";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index db16c9d5143f..d592997ec64a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22401,6 +22401,8 @@ in
+ 
+   tinyfugue = callPackage ../games/tinyfugue { };
+ 
++  tome2 = callPackage ../games/tome2 { };
++
+   tome4 = callPackage ../games/tome4 { };
+ 
+   toppler = callPackage ../games/toppler { };
