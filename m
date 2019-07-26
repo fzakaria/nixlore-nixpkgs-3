@@ -1,27 +1,19 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperkit: init at 0.20190201
-Date: Fri, 26 Jul 2019 03:46:13 +0000
-Message-ID: <65357.rc307578562@nixpkgs.nixlore.dev>
-In-Reply-To: <65357.rc307356871@nixpkgs.nixlore.dev>
-References: <65357@nixpkgs.nixlore.dev> <65357.rc307356871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "unzip: CVE-2019-13232"
+Date: Fri, 26 Jul 2019 03:50:55 +0000
+Message-ID: <65393.c515298507@nixpkgs.nixlore.dev>
+In-Reply-To: <65393@nixpkgs.nixlore.dev>
+References: <65393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65357#discussion_r307578562
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65393#issuecomment-515298507
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/hyperkit/default.nix b/pkgs/applications/virtualization/hyperkit/default.nix
-> @@ -0,0 +1,51 @@
-> +{ stdenv, lib, fetchFromGitHub
-> +, Hypervisor, vmnet, SystemConfiguration
-> +, xpc, libobjc, dtrace
-> +}:
-> +
-> +let
-> +  # Make sure to keep those in sync
+Just scanned through comments and since it seems this hasn't been mentioned:
 
-The tool's `--version` option includes both in its response.  [The Makefile uses git to determine them dynamically](https://github.com/moby/hyperkit/blob/master/Makefile#L1-L2), but you can see the prePatch phase below which removes that usage.
+The CVE patch we're using explicitly mentions it requires another patch in order to work correctly.
 
-But we could just use `v${version}` for both and make it impossible for the version and rev to fall out of sync.
+Without this patch I'm observing incorrect flagging of zip's as "zip bombs", with the mentioned prereq it works properly.  So I vote we go in that direction?
