@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add zfs replication
-Date: Fri, 26 Jul 2019 06:51:54 +0000
-Message-ID: <65407.rc307608955@nixpkgs.nixlore.dev>
-In-Reply-To: <65407.patch.bdd7b5a3abbc@nixpkgs.nixlore.dev>
-References: <65407@nixpkgs.nixlore.dev> <65407.patch.bdd7b5a3abbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: add trim service
+Date: Fri, 26 Jul 2019 06:53:34 +0000
+Message-ID: <65331.merged.1564124014@nixpkgs.nixlore.dev>
+In-Reply-To: <65331@nixpkgs.nixlore.dev>
+References: <65331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65407#discussion_r307608955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65331
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/zfs-replication.nix b/nixos/modules/services/backup/zfs-replication.nix
-> @@ -0,0 +1,90 @@
-> +{ lib, pkgs, config, ... }:
-> +
-> +with lib;
-> +
-> +let
-> +  cfg = config.services.zfs.autoReplication;
-> +  recursive = if cfg.recursive then " --recursive" else "";
-
-```suggestion
-  recursive = optionalString (cfg.recursive) " --recursive";
-```
+Merged into master as 741046a4d6a8a2e149dba5b6a578f811e9f34f60.
