@@ -1,21 +1,39 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: change merge strategy for `str`, `int`, `float`, `path` and `enum`
-Date: Fri, 26 Jul 2019 13:46:38 +0000
-Message-ID: <65380.r267196180@nixpkgs.nixlore.dev>
-In-Reply-To: <65380@nixpkgs.nixlore.dev>
-References: <65380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] module zabbixProxy: server is a mandatory parameter
+Date: Fri, 26 Jul 2019 13:52:27 +0000
+Message-ID: <65418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65380#pullrequestreview-267196180
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65418
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-While looking through the git logs, I couldn't find any technical reason for this. However, `mergeOneOption` has existed longer than `mergeEqualOption`, which was introduced only in e212e07cf6aac9d9e1c46db34b17fd16be2399c3. So it's probably just that @edolstra didn't think of using it for more types than `bool`.
+The ``Server`` is a mandatory parameter when configuring the Zabbix proxy.
 
-Also pinging @Profpatsch, but this looks good to me
+I'm not sure when or where this got dropped during the Zabbix module update.
+```
+Jul 26 13:53:12  zabbix_proxy[2489]: zabbix_proxy [2489]: missing mandatory parameter "Server" in config file "/nix/store/kms45lmh1x7bvi4vy8569k2q3zmd0fb6-zabbix_proxy.conf"
+```
+###### Things done
 
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65418
+base-commit: 2a227c6cd801c2b07034c0aac0f71b0d99b521e9
