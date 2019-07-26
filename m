@@ -1,32 +1,35 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperkit: init at 0.20190201
-Date: Fri, 26 Jul 2019 04:01:23 +0000
-Message-ID: <65357.rc307580644@nixpkgs.nixlore.dev>
-In-Reply-To: <65357.rc307356871@nixpkgs.nixlore.dev>
-References: <65357@nixpkgs.nixlore.dev> <65357.rc307356871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite{,-analyzer}: 3.28.0 -> 3.29.0
+Date: Fri, 26 Jul 2019 04:32:07 +0000
+Message-ID: <65402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65357#discussion_r307580644
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65402
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/hyperkit/default.nix b/pkgs/applications/virtualization/hyperkit/default.nix
-> @@ -0,0 +1,51 @@
-> +{ stdenv, lib, fetchFromGitHub
-> +, Hypervisor, vmnet, SystemConfiguration
-> +, xpc, libobjc, dtrace
-> +}:
-> +
-> +let
-> +  # Make sure to keep those in sync
+###### Motivation for this change
 
-Actually, I'm wrong, compilation does require a CFLAG `-DVERSION_SHA1`, but I can't tell what it's used for.
-```
-% result/bin/hyperkit -v
-hyperkit: v0.20190201
+https://www.sqlite.org/releaselog/3_29_0.html
 
-Homepage: https://github.com/docker/hyperkit
-License: BSD
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65402
+base-commit: 883a1dffcfe4734a3b13a034869e94edafc90322
