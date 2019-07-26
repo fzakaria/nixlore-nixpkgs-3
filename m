@@ -1,25 +1,24 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperkit: init at 0.20190201
-Date: Fri, 26 Jul 2019 19:47:00 +0000
-Message-ID: <65357.rc307886561@nixpkgs.nixlore.dev>
-In-Reply-To: <65357.rc307356871@nixpkgs.nixlore.dev>
-References: <65357@nixpkgs.nixlore.dev> <65357.rc307356871@nixpkgs.nixlore.dev>
+Subject: Updated Realtek wifi codes (rtlwifi_new-extended)
+Date: Fri, 26 Jul 2019 20:02:54 +0000
+Message-ID: <65435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65357#discussion_r307886561
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65435
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/hyperkit/default.nix b/pkgs/applications/virtualization/hyperkit/default.nix
-> @@ -0,0 +1,51 @@
-> +{ stdenv, lib, fetchFromGitHub
-> +, Hypervisor, vmnet, SystemConfiguration
-> +, xpc, libobjc, dtrace
-> +}:
-> +
-> +let
-> +  # Make sure to keep those in sync
+**Project description**
+The extended branch of the rtlwifi_new project contains a lot of new kernel modules for realtek wifi cards released after 2018!
 
-I've updated the PR to use the tag for every version and "sha" string.
+**Metadata**
+
+* homepage URL: https://github.com/lwfinger/rtlwifi_new/
+* source URL: https://github.com/lwfinger/rtlwifi_new/tree/extended
+* license: gpl
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65435
