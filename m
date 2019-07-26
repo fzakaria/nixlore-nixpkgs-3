@@ -1,43 +1,25 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.servant: wrong hash for docs
-Date: Fri, 26 Jul 2019 02:12:15 +0000
-Message-ID: <65400@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/20]_netsurf:_3.5_=E2=86=92_3.9?=
+Date: Fri, 26 Jul 2019 02:23:00 +0000
+Message-ID: <65360.c515283366@nixpkgs.nixlore.dev>
+In-Reply-To: <65360@nixpkgs.nixlore.dev>
+References: <65360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65400
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65360#issuecomment-515283366
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The hash for `docs` under `servant` in `common-configuration.nix` is `0kqglih3rv12nmkzxvalhfaaafk4b2irvv9x5xmc48i1ns71y23l` when it should be `0n9xn2f61mprnvn9838zbl4dv2ynnl0kxxrcpf5c0igdrks8pqws`, according to my system.
+While this PR does work for building the gtk version of netsurf, the framebuffer version does not render pages for me.
 
-**To Reproduce**
-```sh
-nix-build -p pkgs.haskellPackages.servant
-```
+I have made some changes over [here](https://github.com/S-NA/nixpkgs/tree/updates/netsurf-3.9) to this PR which simplify (or maybe overly abstract*) the expression. I tested uilib = {gtk,gtk3,framebuffer} and all work for me.
 
-**Expected behavior**
-I expect `servant` (and thus `cachix`) to be buildable on my system.
+It would be nice if you could test it too, if you want to test the framebuffer version build netsurf.browser without overriding and then run `xterm -ti 340 -e "SDL_VIDEODRIVER=sixel ./result/bin/netsurf-fb"`
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.59, NixOS, 19.03pre-git (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(yurrriq): `"nixos-19.03-19.03.173098.88cb463a3b9"`
- - nixpkgs: `/nix/store/h656xbkp5x3q44snnz16l7rykfacj1dg-source`
+Which brings me to the resulting binaries have the suffix {fb,gtk,gtk3}. It seems like other distributions  symlink `netsurf` to the corresponding hyphenated binary. However, I am not sure if this is really a wanted thing since it causes a collision when installing the framebuffer and gtk version at the same time. 
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- haskellPackages.servant
-# a list of nixos modules affected by the problem
-module:
-```
+@samueldr do you want to incorporate my changes into this PR or prefer I make a PR after this gets merged?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/65400
+\* It would be nice to eventually make `*Support` options which correspond to `Makefile.conf` options.
