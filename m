@@ -1,104 +1,91 @@
 From: "Daniel Wheeler" <daniel.wheeler2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.uvicorn: init at 0.8.4
-Date: Fri, 26 Jul 2019 16:35:17 +0000
-Message-ID: <65425.patch.3b952e6a4e99@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.starlette: init at 0.12.4
+Date: Fri, 26 Jul 2019 16:35:18 +0000
+Message-ID: <65425.patch.5e7c1955b12f@nixpkgs.nixlore.dev>
 In-Reply-To: <65425@nixpkgs.nixlore.dev>
 References: <65425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65425/commits/3b952e6a4e9974d9dde4d3ee4bb11d572eed3270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65425/commits/5e7c1955b12f510eb63da0727fdc06ff3a1f8156
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uvicorn/default.nix        | 44 +++++++++++++++++++
- .../python-modules/uvicorn/setup.patch        | 13 ++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/uvicorn/default.nix
- create mode 100644 pkgs/development/python-modules/uvicorn/setup.patch
+ .../python-modules/starlette/default.nix      | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/starlette/default.nix
 
-diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
 new file mode 100644
-index 000000000000..1bf0d1c54f06
+index 000000000000..6e2bd8250b66
 --- /dev/null
-+++ b/pkgs/development/python-modules/uvicorn/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, click
-+, h11
-+, httptools
-+, uvloop
-+, websockets
-+, wsproto
++, aiofiles
++, graphene
++, itsdangerous
++, jinja2
++, pyyaml
++, requests
++, ujson
++, pytest
++, python
++, uvicorn
 +, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "uvicorn";
-+  version = "0.8.4";
++  pname = "starlette";
++  version = "0.12.4";
 +  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1l8rfm30inx9pma893i7sby9h7y910k58841zqaajksn563b882k";
++    sha256 = "1m7qf4g5dn7n36406zbqsag71nmwp2dz91yxpplm7h7wiw2xxw93";
 +  };
 +
 +  propagatedBuildInputs = [
-+    click
-+    h11
-+    httptools
-+    uvloop
-+    websockets
-+    wsproto
++    aiofiles
++    graphene
++    itsdangerous
++    jinja2
++    pyyaml
++    requests
++    ujson
++    uvicorn
 +  ];
 +
 +  checkPhase = ''
-+    $out/bin/uvicorn --help
++    ${python.interpreter} -c """
++from starlette.applications import Starlette
++app = Starlette(debug=True)
++"""
 +  '';
 +
-+  patches = [ ./setup.patch ];
-+
 +  meta = with lib; {
-+    homepage = https://www.uvicorn.org/;
-+    description = "The lightning-fast ASGI server";
++    homepage = https://www.starlette.io/;
++    description = "The little ASGI framework that shines";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ wd15 ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/uvicorn/setup.patch b/pkgs/development/python-modules/uvicorn/setup.patch
-new file mode 100644
-index 000000000000..f1d974b42d93
---- /dev/null
-+++ b/pkgs/development/python-modules/uvicorn/setup.patch
-@@ -0,0 +1,13 @@
-+diff --git a/setup.py b/setup.py
-+index 802cda4..561abf4 100755
-+--- a/setup.py
-++++ b/setup.py
-+@@ -42,7 +42,7 @@ env_marker = (
-+ 
-+ requirements = [
-+     "click==7.*",
-+-    "h11==0.8.*",
-++    "h11",
-+     "websockets==7.*",
-+     "httptools==0.0.13 ;" + env_marker,
-+     "uvloop==0.12.* ;" + env_marker,
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5a56c94ccdfb..942a51c17034 100644
+index 942a51c17034..a65b926b9347 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5981,6 +5981,8 @@ in {
+@@ -5981,6 +5981,9 @@ in {
    aioesphomeapi = callPackage ../development/python-modules/aioesphomeapi { };
  
    mwparserfromhell = callPackage ../development/python-modules/mwparserfromhell { };
-+  uvicorn = callPackage ../development/python-modules/uvicorn { };
 +
- });
++  starlette = callPackage ../development/python-modules/starlette { };
++
+   uvicorn = callPackage ../development/python-modules/uvicorn { };
  
- in fix' (extends overrides packages)
+ });
