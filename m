@@ -1,12 +1,12 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libva: 2.4.1 -> 2.5.0
-Date: Fri, 26 Jul 2019 22:44:52 +0000
-Message-ID: <65395.rc307931511@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2019 22:45:13 +0000
+Message-ID: <65395.rc307931567@nixpkgs.nixlore.dev>
 In-Reply-To: <65395.rc307930213@nixpkgs.nixlore.dev>
 References: <65395@nixpkgs.nixlore.dev> <65395.rc307930213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65395#discussion_r307931511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65395#discussion_r307931567
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./libva-vdpau-driver-0.7.4-glext-85.patch
 
-To be honest, I don't understand the preference to fetch the patches from elsewhere. FWIW, I pulled all of the patches from Fedora except the last one, from Gentoo.
+Of course, they were being fetched before, so I can update it if necessary....
