@@ -1,34 +1,55 @@
-From: "jaykru" <jaykru@users.noreply.github.com>
+From: "Jay Kruer" <jay.kruer@sifive.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add RISC-V embedded crossSystems
-Date: Fri, 26 Jul 2019 04:57:10 +0000
-Message-ID: <65410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add RISC-V embedded crossSystems
+Date: Fri, 26 Jul 2019 04:57:11 +0000
+Message-ID: <65410.patch.e931a525f974@nixpkgs.nixlore.dev>
+In-Reply-To: <65410@nixpkgs.nixlore.dev>
+References: <65410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65410/commits/e931a525f974c5b038889b5cae3c1b07e9bc6663
 X-GitHub-Login: jaykru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This change enables cross-compilation to embedded RISC-V (both 64-bit and 32-bit) targets with Newlib libc. Accomplishes the same goals (at least for my purposes--I have successfully the resulting cross-compilation toolchain against https://github.com/riscv/riscv-tests) as https://github.com/NixOS/nixpkgs/pull/65343.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/systems/doubles.nix  |  2 +-
+ lib/systems/examples.nix | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65410
-base-commit: fd2b2b5cd56a5be788fa88dcd9605a3a5bb5ecc7
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index f096a0b17fc6..823f6a915d6e 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -26,7 +26,7 @@ let
+ 
+     "riscv32-linux" "riscv64-linux"
+ 
+-    "aarch64-none" "avr-none" "arm-none" "i686-none" "x86_64-none" "powerpc-none" "msp430-none"
++    "aarch64-none" "avr-none" "arm-none" "i686-none" "x86_64-none" "powerpc-none" "msp430-none" "riscv64-none" "riscv32-none"
+   ];
+ 
+   allParsed = map parse.mkSystemFromString all;
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index d17af9fcc148..aa55438de082 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -97,6 +97,18 @@ rec {
+   riscv64 = riscv "64";
+   riscv32 = riscv "32";
+ 
++  riscv64-embedded = {
++    config = "riscv64-none-elf";
++    libc = "newlib";
++    platform = platforms.riscv-multiplatform "64";
++  };
++
++  riscv32-embedded = {
++    config = "riscv32-none-elf";
++    libc = "newlib";
++    platform = platforms.riscv-multiplatform "32";
++  };
++
+   msp430 = {
+     config = "msp430-elf";
+     libc = "newlib";
