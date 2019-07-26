@@ -1,35 +1,62 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "Alex Brandt" <alunduil@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add zfs replication
-Date: Fri, 26 Jul 2019 04:46:09 +0000
-Message-ID: <65407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.stringcase: init at version 1.2.0
+Date: Fri, 26 Jul 2019 04:46:10 +0000
+Message-ID: <65407.patch.2e7355ff13a5@nixpkgs.nixlore.dev>
+In-Reply-To: <65407@nixpkgs.nixlore.dev>
+References: <65407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65407/commits/2e7355ff13a58347ff3ddc1139413b89ea313bf9
 X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was looking for a simple no frills zfs replication of snapshots that matched the simplicity of services.zfs.autoSnapshot's configuration.  This adds a straightforward single endpoint replication of snapshots using SSH and a small python utility, zfs-replicate.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Needed by zfs-replicate.
 ---
+ .../python-modules/stringcase/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stringcase/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65407
-base-commit: c64c5a3be81163ec304d06ff5aad6bcdf3e309ff
+diff --git a/pkgs/development/python-modules/stringcase/default.nix b/pkgs/development/python-modules/stringcase/default.nix
+new file mode 100644
+index 000000000000..79f05f9b72d6
+--- /dev/null
++++ b/pkgs/development/python-modules/stringcase/default.nix
+@@ -0,0 +1,22 @@
++{ buildPythonPackage, fetchPypi, stdenv
++}:
++
++buildPythonPackage rec {
++  pname = "stringcase";
++  version = "1.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "023hv3gknblhf9lx5kmkcchzmbhkdhmsnknkv7lfy20rcs06k828";
++  };
++
++  # PyPi package does not include tests.
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/okunishinishi/python-stringcase;
++    description = "Convert string cases between camel case, pascal case, snake case etc…";
++    license = licenses.mit;
++    maintainers = with maintainers; [ alunduil ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 180de8ed8a5b..e7c646802176 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6075,6 +6075,8 @@ in {
+   pydantic = callPackage ../development/python-modules/pydantic { };
+ 
+   fastapi = callPackage ../development/python-modules/fastapi { };
++
++  stringcase = callPackage ../development/python-modules/stringcase { };
+ });
+ 
+ in fix' (extends overrides packages)
