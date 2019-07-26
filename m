@@ -1,68 +1,59 @@
-From: "cdyson37" <cdyson37@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glibc looking for zoneinfo files in the wrong place; failing silently
-Date: Fri, 26 Jul 2019 13:14:15 +0000
-Message-ID: <65415@nixpkgs.nixlore.dev>
+Subject: lutris-free: GOG integration broken due to missing dependency
+Date: Fri, 26 Jul 2019 13:19:11 +0000
+Message-ID: <65416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65415
-X-GitHub-Login: cdyson37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65416
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When calling e.g. `localtime`, glibc looks zoneinfo files in its own derivation, and not in tzdata. Missing timezones are silently ignored (I believe this bit is not nixpkgs-specific), so in the example below, the output is off by one hour.
+**Describe the bug**
+
+Trying to install a GOG game yields just the following window:
+
+![Selection_078](https://user-images.githubusercontent.com/1663259/61954045-3506eb80-afb8-11e9-9bd8-374a5d9d3b5c.png)
 
 **To Reproduce**
-```
-$ cat localtime.c 
-#include <time.h>
-#include <stdio.h>
+Steps to reproduce the behavior:
+1. Add a GOG game to your library (eg. via the website)
+2. Double-click it in the Lutris interface
+3. Click the "Install" button for GOG
+4. Click "Install" in the installation directory window
 
-int main ()
-{
-  /* Fri 26 Jul 12:53:20 UTC 2019 */
-  time_t t = 1564145600;
-  struct tm *result = localtime (&t);
-  if (result == NULL)
-  {
-    puts ("Error");
-    return 1;
-  }
-  puts (asctime (result));
-
-  return 0;
-}
-
-$ nix-shell -p gcc --run "gcc localtime.c -o localtime" && TZ=Europe/London ./localtime
-Fri Jul 26 12:53:20 2019
-```
-`strace` shows its looking in the glibc derivation for zoneinfo, but actually the zoneinfo files are stored elsewhere.
-```
-$ TZ=Europe/London strace ./localtime |& grep London
-openat(AT_FDCWD, "/nix/store/681354n3k44r8z90m35hm8945vsp95h1-glibc-2.27/share/zoneinfo/Europe/London", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-```
 **Expected behavior**
-On Centos 7 (correct output)
-```
-$ gcc localtime.c -o localtime && TZ=Europe/London ./localtime
-Fri Jul 26 13:53:20 2019
-```
+
+Presumably, some sort of login popup is supposed to appear, that enables the integration.
+
+**Screenshots**
+
+See above.
+
+**Additional context**
+
+I'm using `lutris-free` due to an unrelated installation issue with Steam, but I suspect that the main `lutris` attribute suffers from the same issue.
+
 **Metadata**
+
  - system: `"x86_64-linux"`
- - host os: `Linux 3.10.0-957.12.1.el7.x86_64, CentOS Linux, 7 (Core)`
- - multi-user?: `no`
+ - host os: `Linux 4.19.56, NixOS, 19.03.173182.96151a48dd6 (Koi)`
+ - multi-user?: `yes`
  - sandbox: `no`
  - version: `nix-env (Nix) 2.2.2`
- - channels(dyson): `"nixpkgs-19.03.172807.b2ec3b6db2b, nixos-19.03-19.03"`
- - nixpkgs: `/home/dyson/.nix-defexpr/channels/nixpkgs`
+ - channels(root): `"nixos-19.03.173182.96151a48dd6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+(Note: Lutris installed from `unstable`)
 
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute: glibc
+attribute: [ lutris-free ]
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/65415
+GitHub: https://github.com/NixOS/nixpkgs/issues/65416
