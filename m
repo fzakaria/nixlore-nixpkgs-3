@@ -1,19 +1,50 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "qtbase: Fix paths returned by qmake -query"
-Date: Fri, 26 Jul 2019 23:56:12 +0000
-Message-ID: <65446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "qtbase: Fix paths returned by qmake -query"
+Date: Fri, 26 Jul 2019 23:56:13 +0000
+Message-ID: <65446.patch.299e9345a854@nixpkgs.nixlore.dev>
+In-Reply-To: <65446@nixpkgs.nixlore.dev>
+References: <65446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65446/commits/299e9345a854011ba17246b586645cead4d93bac
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#57097 to fix the `qt-full` build.
-
-`qmake` is not expected to work correctly outside of the Nix builder or a `qt5.env`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65446
-base-commit: 0f6bda38fe1148d191cf619e69cb47f17cc184cf
+ pkgs/development/libraries/qt-5/modules/qtbase.nix | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index a1c3bea866e2..8506a80ddf3f 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -171,7 +171,7 @@ stdenv.mkDerivation {
+     NIX_OUTPUT_BIN = $bin
+     NIX_OUTPUT_DEV = $dev
+     NIX_OUTPUT_OUT = $out
+-    NIX_OUTPUT_DOC = $out/$qtDocPrefix
++    NIX_OUTPUT_DOC = $dev/$qtDocPrefix
+     NIX_OUTPUT_QML = $bin/$qtQmlPrefix
+     NIX_OUTPUT_PLUGIN = $bin/$qtPluginPrefix
+     EOF
+@@ -387,18 +387,6 @@ stdenv.mkDerivation {
+       moveToOutput bin "$dev"
+     ''
+ 
+-    # Fix paths returned by qmake -query
+-    + ''
+-      cat > $dev/bin/qt.conf <<EOF
+-        [Paths]
+-        Prefix = $out
+-        Headers = $dev/include
+-        Plugins = $bin/$qtPluginPrefix
+-        Documentation = $out/$qtDocPrefix
+-        HostBinaries = $dev/bin
+-      EOF
+-    ''
+-
+     + (
+         # fixup .pc file (where to find 'moc' etc.)
+         ''
