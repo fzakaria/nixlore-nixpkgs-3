@@ -1,35 +1,39 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "Chris Rendle-Short" <chris@killred.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libgdata: add gnome-online-accounts to propagatedBuildInputs
-Date: Fri, 26 Jul 2019 23:33:12 +0000
-Message-ID: <65442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libgdata: propagate gnome-online-accounts to reverse dependencies
+Date: Fri, 26 Jul 2019 23:33:13 +0000
+Message-ID: <65442.patch.30c81c8530f1@nixpkgs.nixlore.dev>
+In-Reply-To: <65442@nixpkgs.nixlore.dev>
+References: <65442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65442/commits/30c81c8530f14a4ae57422b2f841fa16cd08e46d
 X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`libgdata`'s new Meson config lists `gnome-online-accounts` as a dependency. Downstream apps which use Meson (like `shotwell`) refuse to build without `gnome-online-accounts` in the build env.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Required since `libgdata` now uses Meson. See also: #64295
 ---
+ pkgs/development/libraries/libgdata/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65442
-base-commit: b0fd8f4ef21d52f8841e5aa1c8078cfc68b955c3
+diff --git a/pkgs/development/libraries/libgdata/default.nix b/pkgs/development/libraries/libgdata/default.nix
+index 91994a5cfbae..77d4ed19b4ed 100644
+--- a/pkgs/development/libraries/libgdata/default.nix
++++ b/pkgs/development/libraries/libgdata/default.nix
+@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gcr
+     glib
+-    gnome3.gnome-online-accounts
+     liboauth
+     libsoup
+     libxml2
+@@ -55,6 +54,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    gnome3.gnome-online-accounts
+     json-glib
+   ];
+ 
