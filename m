@@ -1,21 +1,25 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jirkadanek" <jirkadanek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "unzip: CVE-2019-13232"
-Date: Fri, 26 Jul 2019 06:35:54 +0000
-Message-ID: <65393.c515328783@nixpkgs.nixlore.dev>
-In-Reply-To: <65393@nixpkgs.nixlore.dev>
-References: <65393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jetbrains.*: 2019.1.3 -> 2019.2 (mostly); jetbrainsjdk: 11.0.2b164 -> 11.0.3b360.2
+Date: Fri, 26 Jul 2019 06:36:47 +0000
+Message-ID: <65383.c515328958@nixpkgs.nixlore.dev>
+In-Reply-To: <65383@nixpkgs.nixlore.dev>
+References: <65383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65393#issuecomment-515328783
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65383#issuecomment-515328958
+X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From a security standpoint it makes no sense to keep this patch in. The only thing it will do is push people to keep their OS out of date because they literally can't install anything that depends on Lua (or pick your favorite cluster of breakage) otherwise.
+So, building jetbrains.webstorm fails, others succeed
 
-Depends, if these are really broken/vulnerable zip files, it makes sense to put in the work and fix it for good. Other distributions will pick it up sooner or later too.
-
-> [dtzWill@93a8985](https://github.com/dtzWill/nixpkgs/commit/93a8985bf5696cce25824cb95c70a07b779e98a6) is how I did it, FWIW.
-
-Oh, interesting, maybe this makes sense instead of the whole revert? I did not try this one yet, but looks like debian has it in and see some legit failures too. For example, the jar issues are legit (as per they are using broken archives), as pointed out https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=931895#73
+```
+builder for '/nix/store/b1vwv58y4x4f80b616b8yn27jx21nj5x-webstorm-2019.2.drv' failed with exit code 1; last 6 log lines:
+  unpacking sources
+  unpacking source archive /nix/store/hb4ljqxfps1cgwj4shwrla3w9y7agwg0-WebStorm-2019.2.tar.gz
+  source root is WebStorm-192.5728.87
+  setting SOURCE_DATE_EPOCH to timestamp 1563790706 of file WebStorm-192.5728.87/product-info.json
+  patching sources
+  rm: cannot remove 'jre64': No such file or directory
+```
