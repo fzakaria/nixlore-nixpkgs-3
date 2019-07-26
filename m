@@ -1,17 +1,20 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curaLulzbot version
-Date: Fri, 26 Jul 2019 04:08:48 +0000
-Message-ID: <64469.c515301190@nixpkgs.nixlore.dev>
-In-Reply-To: <64469@nixpkgs.nixlore.dev>
-References: <64469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] foliate: init at 1.5.3
+Date: Fri, 26 Jul 2019 04:21:04 +0000
+Message-ID: <64536.c515303118@nixpkgs.nixlore.dev>
+In-Reply-To: <64536@nixpkgs.nixlore.dev>
+References: <64536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64469#issuecomment-515301190
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536#issuecomment-515303118
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jrobinson-uk, ...FYI, the PR is now updated to 3.6.15.
+Thank you @worldofpeace, I got those deps from looking at meson files that were checking for them optionally.... but not seeing them now, so maybe goofed on which repo I was looking at or something :3.
 
-I'm using it happily myself, but reports (of success or failure) would be very welcome.
+Anyway, outstanding issues / unresolved issues AFAIK:
+
+- [ ] package/wrap the python bits that appear to be useful for interacting with Kindle formats?
+- [ ] wrap or patch in path for espeak(-ng)
