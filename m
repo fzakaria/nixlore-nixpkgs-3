@@ -1,25 +1,33 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/20]_netsurf:_3.5_=E2=86=92_3.9?=
-Date: Fri, 26 Jul 2019 02:23:00 +0000
-Message-ID: <65360.c515283366@nixpkgs.nixlore.dev>
-In-Reply-To: <65360@nixpkgs.nixlore.dev>
-References: <65360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.mongodb: init at 1.5.5
+Date: Fri, 26 Jul 2019 02:47:00 +0000
+Message-ID: <65401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65360#issuecomment-515283366
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65401
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this PR does work for building the gtk version of netsurf, the framebuffer version does not render pages for me.
+###### Motivation for this change
 
-I have made some changes over [here](https://github.com/S-NA/nixpkgs/tree/updates/netsurf-3.9) to this PR which simplify (or maybe overly abstract*) the expression. I tested uilib = {gtk,gtk3,framebuffer} and all work for me.
+###### Things done
 
-It would be nice if you could test it too, if you want to test the framebuffer version build netsurf.browser without overriding and then run `xterm -ti 340 -e "SDL_VIDEODRIVER=sixel ./result/bin/netsurf-fb"`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Which brings me to the resulting binaries have the suffix {fb,gtk,gtk3}. It seems like other distributions  symlink `netsurf` to the corresponding hyphenated binary. However, I am not sure if this is really a wanted thing since it causes a collision when installing the framebuffer and gtk version at the same time. 
+---
 
-@samueldr do you want to incorporate my changes into this PR or prefer I make a PR after this gets merged?
-
-\* It would be nice to eventually make `*Support` options which correspond to `Makefile.conf` options.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65401
+base-commit: f9b3cf8a4ef65149a5f766cd72474e5fe45aecc8
