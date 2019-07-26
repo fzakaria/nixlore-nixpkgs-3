@@ -1,25 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for wrapQtAppsHook
-Date: Fri, 26 Jul 2019 13:59:29 +0000
-Message-ID: <65399.c515464616@nixpkgs.nixlore.dev>
-In-Reply-To: <65399@nixpkgs.nixlore.dev>
-References: <65399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: don't remove directories from EFI dir
+Date: Fri, 26 Jul 2019 14:24:38 +0000
+Message-ID: <65414.merged.1564151078@nixpkgs.nixlore.dev>
+In-Reply-To: <65414@nixpkgs.nixlore.dev>
+References: <65414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-515464616
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65414
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, is using `{ fetchurl, qt5 }: qt5.mkDerivation { ... }` ok?
-
-I'm sorry for being unclear. What I mean is, you should write
-```
-{ mkDerivation }: mkDerivation { ... }
-```
-and call the package with `qt5.callPackage` or `libsForQt5.callPackage`.
-
-> If the manual changed (new recommended way to write expressions for Qt apps), why shouldn't every expression be updated to follow the latest guideline?
-
-The prior version of the manual is still [on the NixOS website](http://nixos.org/nixpkgs/manual). The recommended way to write expressions for Qt applications has not changed. I updated the manual to include information about `wrapQtAppsHook` because that is new. Using `stdenv.mkDerivation` with Qt applications has always been unsupported. Expressions that already conformed to the manual do not need to be updated. Expressions that did unsupported things before are probably broken now.
+Merged into release-19.03 as aa81b2c1e5907f19e3f087abc86091b6178fe20b.
