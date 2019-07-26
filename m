@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/xserver: add option to install custom xkb layouts
-Date: Fri, 26 Jul 2019 14:23:35 +0000
-Message-ID: <47764.rc307765816@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2019 14:25:03 +0000
+Message-ID: <47764.rc307766469@nixpkgs.nixlore.dev>
 In-Reply-To: <47764.rc305620832@nixpkgs.nixlore.dev>
 References: <47764@nixpkgs.nixlore.dev> <47764.rc305620832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#discussion_r307765816
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#discussion_r307766469
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # install layout files
 > +      ${optionalString (compatFile   != null) "cp '${compatFile}'   'compat/${name}'"}
 
-I think this is fine, it's also how other attributes like this work
+Ok, then I think this is quite ready.
