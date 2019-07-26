@@ -1,90 +1,99 @@
 From: "Daniel Wheeler" <daniel.wheeler2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.pydantic: init at 0.31
-Date: Fri, 26 Jul 2019 16:35:19 +0000
-Message-ID: <65425.patch.b2c56ff907b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.fastapi: init at 0.33.0
+Date: Fri, 26 Jul 2019 16:35:20 +0000
+Message-ID: <65425.patch.b57f64f7b991@nixpkgs.nixlore.dev>
 In-Reply-To: <65425@nixpkgs.nixlore.dev>
 References: <65425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65425/commits/b2c56ff907b290cb34cd6e4f8034836c7737f078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65425/commits/b57f64f7b991c6f027f0327f564b90401c7b8204
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydantic/default.nix       | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic/default.nix
+ .../python-modules/fastapi/default.nix        | 40 +++++++++++++++++++
+ .../python-modules/fastapi/setup.py.patch     | 13 ++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 3 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastapi/default.nix
+ create mode 100644 pkgs/development/python-modules/fastapi/setup.py.patch
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
 new file mode 100644
-index 000000000000..9b713827199b
+index 000000000000..89431d8b52f8
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, ujson
-+, email_validator
-+, typing-extensions
++, uvicorn
++, starlette
++, pydantic
 +, python
 +, isPy3k
++, which
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pydantic";
-+  version = "0.31";
++  pname = "fastapi";
++  version = "0.33.0";
 +  disabled = !isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0x9xc5hpyrlf05dc4bx9f7v51fahxcahkvh0ij8ibay15nwli53d";
++    sha256 = "1mc8ljfk6xyn2cq725s8hgapp62z5mylzw9akvkhwwz3bh8m5a7f";
 +  };
 +
 +  propagatedBuildInputs = [
-+    ujson
-+    email_validator
-+    typing-extensions
++    uvicorn
++    starlette
++    pydantic
 +  ];
 +
++  patches = [ ./setup.py.patch ];
++
 +  checkPhase = ''
-+    ${python.interpreter} -c """
-+from datetime import datetime
-+from typing import List
-+from pydantic import BaseModel
-+
-+class User(BaseModel):
-+    id: int
-+    name = 'John Doe'
-+    signup_ts: datetime = None
-+    friends: List[int] = []
-+
-+external_data = {'id': '123', 'signup_ts': '2017-06-01 12:22', 'friends': [1, '2', b'3']}
-+user = User(**external_data)
-+assert user.id is "123"
-+"""
++    ${python.interpreter} -c "from fastapi import FastAPI; app = FastAPI()"
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/samuelcolvin/pydantic";
-+    description = "Data validation and settings management using Python type hinting";
++    homepage = "https://github.com/tiangolo/fastapi";
++    description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ wd15 ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/fastapi/setup.py.patch b/pkgs/development/python-modules/fastapi/setup.py.patch
+new file mode 100644
+index 000000000000..43661343d744
+--- /dev/null
++++ b/pkgs/development/python-modules/fastapi/setup.py.patch
+@@ -0,0 +1,13 @@
++diff --git a/setup.py b/setup.py
++index ccc3d2b..77ce446 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -10,7 +10,7 @@ package_data = \
++ {'': ['*']}
++ 
++ install_requires = \
++-['starlette >=0.11.1,<=0.12.0', 'pydantic >=0.30,<=0.30.0']
+++['starlette >=0.11.1', 'pydantic >=0.30']
++ 
++ extras_require = \
++ {'all': ['requests',
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a65b926b9347..4ac4b3864f36 100644
+index 4ac4b3864f36..89ed1994ed4e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5986,6 +5986,8 @@ in {
+@@ -5988,6 +5988,7 @@ in {
  
-   uvicorn = callPackage ../development/python-modules/uvicorn { };
+   pydantic = callPackage ../development/python-modules/pydantic { };
  
-+  pydantic = callPackage ../development/python-modules/pydantic { };
-+
++  fastapi = callPackage ../development/python-modules/fastapi { };
  });
  
  in fix' (extends overrides packages)
