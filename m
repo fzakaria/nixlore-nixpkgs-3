@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: change merge strategy for `str`, `int`, `float`, `path` and `enum`
-Date: Fri, 26 Jul 2019 18:01:03 +0000
-Message-ID: <65380.c515546260@nixpkgs.nixlore.dev>
-In-Reply-To: <65380@nixpkgs.nixlore.dev>
-References: <65380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethtool: 5.1 -> 5.2
+Date: Fri, 26 Jul 2019 18:28:48 +0000
+Message-ID: <65404.r267340424@nixpkgs.nixlore.dev>
+In-Reply-To: <65404@nixpkgs.nixlore.dev>
+References: <65404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65380#issuecomment-515546260
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65404#pullrequestreview-267340424
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch It's probably fine, we're not using floats for any numerical calculations
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
