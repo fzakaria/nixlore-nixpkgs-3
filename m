@@ -1,33 +1,63 @@
-From: "Gonzih" <Gonzih@users.noreply.github.com>
+From: "Max Gonzih" <gonzih@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluxctl: init at 1.13.1
-Date: Fri, 26 Jul 2019 18:50:15 +0000
-Message-ID: <65433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluxctl: Init at 1.13.1
+Date: Fri, 26 Jul 2019 18:50:16 +0000
+Message-ID: <65433.patch.9a494e80f137@nixpkgs.nixlore.dev>
+In-Reply-To: <65433@nixpkgs.nixlore.dev>
+References: <65433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65433/commits/9a494e80f137d29552f0289f85d0ee6e000ec46a
 X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/fluxctl/default.nix    | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/fluxctl/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65433
-base-commit: ecc48146daa9a338a643bf858ac61b882d40331f
+diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
+new file mode 100644
+index 000000000000..29ec50ce3624
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/fluxctl/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "fluxctl";
++  version = "1.13.1";
++
++  src = fetchFromGitHub {
++    owner = "weaveworks";
++    repo = "flux";
++    rev = version;
++    sha256 = "0g8yfvwh6hjh70a0i4ssbb6hq3i9f75wj8yqy1aaafycq598zbdx";
++  };
++
++  modSha256 = "1q5g9hd0ansdc2acpysf6wi74q50w0psrpyhk4y6mm6kjvhlcn87";
++
++  subPackages = [ "cmd/fluxctl" ];
++
++  meta = with stdenv.lib; {
++    description = "CLI client for Flux, the GitOps Kubernetes operator";
++    homepage = https://github.com/weaveworks/flux;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ Gonzih ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0eff51bc736c..a45ba8b0bd2e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18921,6 +18921,8 @@ in
+ 
+   k9s = callPackage ../applications/networking/cluster/k9s { };
+ 
++  fluxctl = callPackage ../applications/networking/cluster/fluxctl { };
++
+   kubernetes-helm = callPackage ../applications/networking/cluster/helm { };
+ 
+   kubetail = callPackage ../applications/networking/cluster/kubetail { } ;
