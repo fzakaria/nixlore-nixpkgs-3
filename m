@@ -1,19 +1,25 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for fail-safe rollback feature
-Date: Sat, 27 Jul 2019 19:37:46 +0000
-Message-ID: <65477.c515708368@nixpkgs.nixlore.dev>
-In-Reply-To: <65477@nixpkgs.nixlore.dev>
-References: <65477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperkit: init at 0.20190201
+Date: Sat, 27 Jul 2019 19:39:34 +0000
+Message-ID: <65357.rc307975652@nixpkgs.nixlore.dev>
+In-Reply-To: <65357.rc307356871@nixpkgs.nixlore.dev>
+References: <65357@nixpkgs.nixlore.dev> <65357.rc307356871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65477#issuecomment-515708368
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65357#discussion_r307975652
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boot related things seem more relevant to https://github.com/NixOS/nixpkgs/issues/26332 ? (Maybe needs a per-bootloader aggregation issue). Interesting in any case though.
+> diff --git a/pkgs/applications/virtualization/hyperkit/default.nix b/pkgs/applications/virtualization/hyperkit/default.nix
+> @@ -0,0 +1,51 @@
+> +{ stdenv, lib, fetchFromGitHub
+> +, Hypervisor, vmnet, SystemConfiguration
+> +, xpc, libobjc, dtrace
+> +}:
+> +
+> +let
+> +  # Make sure to keep those in sync
 
-Or am I misunderstanding the intentions?
-
-Or perhaps I was unclear? I meant for `nixos-rebuild switch`, not for reboots.
+I was wrong, that won't work, [there's a runtime error if the VERSION_SHA1 is not the right length](https://github.com/moby/hyperkit/blob/3e954c1068f2ebea39cbc0119fe4d0f31f015f3a/src/lib/pci_virtio_net_vpnkit.c#L324)
