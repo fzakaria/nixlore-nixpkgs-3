@@ -1,15 +1,34 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [security] [19.03-backport] matrix-synapse: 0.99.5.2 -> 1.2.1
-Date: Sat, 27 Jul 2019 12:12:56 +0000
-Message-ID: <65464.c515679576@nixpkgs.nixlore.dev>
-In-Reply-To: <65464@nixpkgs.nixlore.dev>
-References: <65464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avocode: 3.8.1 -> 3.9.0
+Date: Sat, 27 Jul 2019 12:13:07 +0000
+Message-ID: <65466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65464#issuecomment-515679576
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65466
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixosTests.matrix-synapse
+###### Motivation for this change
+Upgrade avocode to 3.9.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65466
+base-commit: 1354a2e642d597c5263084594ff36ce7abcf006c
