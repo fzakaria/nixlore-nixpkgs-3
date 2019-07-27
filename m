@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Sat, 27 Jul 2019 10:58:47 +0000
-Message-ID: <65283.rc307961904@nixpkgs.nixlore.dev>
-In-Reply-To: <65283.patch.1eb8f58130ff@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev> <65283.patch.1eb8f58130ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgis: allow on Darwin
+Date: Sat, 27 Jul 2019 11:02:44 +0000
+Message-ID: <65460.c515675671@nixpkgs.nixlore.dev>
+In-Reply-To: <65460@nixpkgs.nixlore.dev>
+References: <65460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r307961904
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65460#issuecomment-515675671
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/x2goserver/default.nix b/pkgs/applications/networking/remote/x2goserver/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    done
-> +  '';
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Remote desktop application, server component";
-> +    homepage = http://x2go.org/;
-
-Please quote.
+`gdal` doesn't build with sandbox enabled. I don't know how to debug this problem right now.
