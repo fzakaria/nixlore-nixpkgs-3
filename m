@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccextractor: init at 0.88
-Date: Sat, 27 Jul 2019 10:47:32 +0000
-Message-ID: <65450.r267464888@nixpkgs.nixlore.dev>
-In-Reply-To: <65450@nixpkgs.nixlore.dev>
-References: <65450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: update packages
+Date: Sat, 27 Jul 2019 10:48:35 +0000
+Message-ID: <65222.c515674889@nixpkgs.nixlore.dev>
+In-Reply-To: <65222@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65450#pullrequestreview-267464888
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-515674889
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> In order to achieve that one could also simply use `inherit (foo) bar;`
 
-Thanks for your contribution! I've left a few very minor comments I hope you will find helpful.
+I don't know how to use this variant
