@@ -1,15 +1,22 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syncplay: 1.6.4 -> 1.6.4a, and upgrade dependency from Qt4 to Qt5
-Date: Sat, 27 Jul 2019 02:05:36 +0000
-Message-ID: <63882.c515643163@nixpkgs.nixlore.dev>
-In-Reply-To: <63882@nixpkgs.nixlore.dev>
-References: <63882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snscrape: 0.2.0 -> 0.3.0
+Date: Sat, 27 Jul 2019 03:12:46 +0000
+Message-ID: <64054.rc307950929@nixpkgs.nixlore.dev>
+In-Reply-To: <64054.rc304283859@nixpkgs.nixlore.dev>
+References: <64054@nixpkgs.nixlore.dev> <64054.rc304283859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63882#issuecomment-515643163
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64054#discussion_r307950929
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything I need to do to move this forward?
+> diff --git a/pkgs/development/python-modules/snscrape/default.nix b/pkgs/development/python-modules/snscrape/default.nix
+> @@ -24,6 +25,7 @@ buildPythonPackage rec {
+>      snscrape --help
+>    '';
+>  
+> +  buildInputs = [ setuptools_scm ];
+
+Thanks, fixed.
