@@ -1,33 +1,19 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages_8.compiler-rt: bare-metal support
-Date: Sat, 27 Jul 2019 22:16:28 +0000
-Message-ID: <65483.patch.24070da9c46d@nixpkgs.nixlore.dev>
-In-Reply-To: <65483@nixpkgs.nixlore.dev>
-References: <65483@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/20]_netsurf:_3.5_=E2=86=92_3.9?=
+Date: Sat, 27 Jul 2019 22:19:50 +0000
+Message-ID: <65360.c515717435@nixpkgs.nixlore.dev>
+In-Reply-To: <65360@nixpkgs.nixlore.dev>
+References: <65360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65483/commits/24070da9c46d43eb374cda73caba85efd402475b
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65360#issuecomment-515717435
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bare-metal targets require a few additional options to be set.
----
- pkgs/development/compilers/llvm/8/compiler-rt.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Additional CAs added through `security.pki.certificates` cannot be found if we specify to use `${cacert}/etc/ssl/certs/ca-bundle.crt` instead of the `/etc/ssl/certs/ca-bundle.crt`. At least that was the case about three years ago, it might have changed. If it has, then I am for the self-contained within nixpkgs option.
 
-diff --git a/pkgs/development/compilers/llvm/8/compiler-rt.nix b/pkgs/development/compilers/llvm/8/compiler-rt.nix
-index a8bbb1f719bf..055e601109fb 100644
---- a/pkgs/development/compilers/llvm/8/compiler-rt.nix
-+++ b/pkgs/development/compilers/llvm/8/compiler-rt.nix
-@@ -27,6 +27,9 @@ stdenv.mkDerivation rec {
-     "-DCOMPILER_RT_BUILD_XRAY=OFF"
-     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
-     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
-+  ] ++ stdenv.lib.optionals (stdenv.hostPlatform.parsed.kernel.name == "none") [
-+    "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
-+    "-DCOMPILER_RT_OS_DIR=baremetal"
-   ];
- 
-   outputs = [ "out" "dev" ];
+> it looks like the framebuffer interface just stops loading resources on SSL failure
+
+Considering the documentation for it states, ["The framebuffer frontend is not a replacement for full native ports. It lacks functionality and flexibility compared to such implementations."](https://ci.netsurf-browser.org/jenkins/view/Categorized/job/docs-netsurf/doxygen/md_docs_using-framebuffer.html) How it acts versus how the GTK version acts might be purposeful design decisions though this is speculation on my part. Probably best to talk to upstream about it.
