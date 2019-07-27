@@ -1,12 +1,12 @@
 From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k9s: Init at 0.7.13
-Date: Sat, 27 Jul 2019 00:49:10 +0000
-Message-ID: <65432.rc307946042@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2019 00:49:28 +0000
+Message-ID: <65432.rc307946065@nixpkgs.nixlore.dev>
 In-Reply-To: <65432.rc307938177@nixpkgs.nixlore.dev>
 References: <65432@nixpkgs.nixlore.dev> <65432.rc307938177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65432#discussion_r307946042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65432#discussion_r307946065
 X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  subPackages = [ "." ];
 
-Dont know tbh.
+Can be removed if you are sure this is not needed.
