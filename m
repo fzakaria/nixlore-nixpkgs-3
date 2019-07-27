@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compilation of Haskell packages with custom setup program
-Date: Wed, 24 Jul 2019 02:24:33 +0000
-Message-ID: <39417.c514453248@nixpkgs.nixlore.dev>
-In-Reply-To: <39417@nixpkgs.nixlore.dev>
-References: <39417@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch --upgrade` over ssh may put system into an unusable state
+Date: Sat, 27 Jul 2019 18:46:34 +0000
+Message-ID: <39118.c515705292@nixpkgs.nixlore.dev>
+In-Reply-To: <39118@nixpkgs.nixlore.dev>
+References: <39118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39417#issuecomment-514453248
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39118#issuecomment-515705292
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this fixed now?
+https://github.com/NixOS/nixpkgs/issues/34902
