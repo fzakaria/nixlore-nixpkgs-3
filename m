@@ -1,32 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sortmerna: init at 3.0.3
-Date: Sat, 27 Jul 2019 11:10:33 +0000
-Message-ID: <64669.rc307962193@nixpkgs.nixlore.dev>
-In-Reply-To: <64669.patch.bc22c2e07f95@nixpkgs.nixlore.dev>
-References: <64669@nixpkgs.nixlore.dev> <64669.patch.bc22c2e07f95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wmc-mpris: init at 2019-04-12
+Date: Sat, 27 Jul 2019 13:26:14 +0000
+Message-ID: <64891.rc307965215@nixpkgs.nixlore.dev>
+In-Reply-To: <64891.rc306179385@nixpkgs.nixlore.dev>
+References: <64891@nixpkgs.nixlore.dev> <64891.rc306179385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64669#discussion_r307962193
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64891#discussion_r307965215
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/sortmerna/default.nix b/pkgs/applications/science/biology/sortmerna/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/applications/misc/web-media-controller/default.nix b/pkgs/applications/misc/web-media-controller/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "sortmerna";
-> +  version = "3.0.3";
-> +
-> +  src = fetchFromGitHub {
-> +    repo = pname;
-> +    owner = "biocore";
-> +    rev = version;
+> +  nativeBuildInputs = [ cmake pkgconfig ];
+> +  buildInputs = [ glib pcre json-glib ];
+> +  # Without these, the build fails because cmake tries to create files in /etc/
+> +  # These files are meant for the web extensions' native messaging host configuration.
+> +  # upstream: https://github.com/f1u77y/wmc-mpris/blob/master/me.f1u77y.web_media_controller.firefox.json
+> +  # Nix users will have to create these files by themselves.
+> +  cmakeFlags = [
+> +    "-DENABLE_CHROMIUM=Off"
 
-```suggestion
-    rev = "v${version}";
-```
+I think your program is kind of of an exception in that sense. What's unique, is that the browsers' installation directories of these files differ from different installation method of each. Therefor, unless you have a reliable way to detect that (e.g if Firefox for example had a Cmake module / pkg-config file that would indicate that), you could know what is the native messaging manifest directory reliably.
 
-I'm seeing tags formatted in this way
-* https://github.com/biocore/sortmerna/tree/v3.0.3
+Since I'm not sure such a mechanism exists, perhaps it's not too bad to **almost** hard-code the `/etc/` and `/usr/lib/` paths and allow the users to use the new options I've added in the PR.
