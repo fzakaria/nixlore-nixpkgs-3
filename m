@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calls: init at 0.0.1
-Date: Sat, 27 Jul 2019 13:49:27 +0000
-Message-ID: <65362.c515685627@nixpkgs.nixlore.dev>
-In-Reply-To: <65362@nixpkgs.nixlore.dev>
-References: <65362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: 12.2.7 -> 14.2.1
+Date: Sat, 27 Jul 2019 14:48:35 +0000
+Message-ID: <65470.c515689661@nixpkgs.nixlore.dev>
+In-Reply-To: <65470@nixpkgs.nixlore.dev>
+References: <65470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65362#issuecomment-515685627
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65470#issuecomment-515689661
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A calling application would be a networking application. Additionally all the applications in that directory have no relation to this one.
+Good work! (And to all of the people involved earlier as well!)
+
+Refresh my memory though; if we decided not to ship the dashboard for now, do we even need the cerrypy hackery?
