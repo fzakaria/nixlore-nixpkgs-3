@@ -1,57 +1,17 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscenegraph: 3.6.3 -> 3.6.4
-Date: Sat, 27 Jul 2019 12:22:46 +0000
-Message-ID: <65467.patch.a7c0071717cc@nixpkgs.nixlore.dev>
-In-Reply-To: <65467@nixpkgs.nixlore.dev>
-References: <65467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _3llo: init at 0.3.0
+Date: Sat, 27 Jul 2019 12:28:27 +0000
+Message-ID: <65370.c515680479@nixpkgs.nixlore.dev>
+In-Reply-To: <65370@nixpkgs.nixlore.dev>
+References: <65370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65467/commits/a7c0071717cc2092ad8be5227f429115dacea81a
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65370#issuecomment-515680479
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/openscenegraph/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+> I think we can just make it "3llo" in all-packages.nix.
 
-diff --git a/pkgs/development/libraries/openscenegraph/default.nix b/pkgs/development/libraries/openscenegraph/default.nix
-index 9f5ef3ff68c8..1398e829dd5c 100644
---- a/pkgs/development/libraries/openscenegraph/default.nix
-+++ b/pkgs/development/libraries/openscenegraph/default.nix
-@@ -26,14 +26,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "openscenegraph-${version}";
--  version = "3.6.3";
-+  pname = "openscenegraph";
-+  version = "3.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "openscenegraph";
-     repo = "OpenSceneGraph";
--    rev = "d011ca4e8d83549a3688bf6bb8cd468dd9684822";
--    sha256 = "0h32z15sa8sbq276j0iib0n707m8bs4p5ji9z2ah411446paad9q";
-+    rev = "OpenSceneGraph-${version}";
-+    sha256 = "0x8hdbzw0b71j91fzp9cwmy9a7ava8v8wwyj8nxijq942vdx1785";
-   };
- 
-   nativeBuildInputs = [ pkgconfig cmake doxygen ];
-@@ -64,14 +64,12 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals withExamples [ fltk wxGTK ]
-   ;
- 
--  enableParallelBuilding = true;
--
-   cmakeFlags = lib.optional (!withApps) "-DBUILD_OSG_APPLICATIONS=OFF" ++ lib.optional withExamples "-DBUILD_OSG_EXAMPLES=ON";
- 
-   meta = with stdenv.lib; {
-     description = "A 3D graphics toolkit";
-     homepage = http://www.openscenegraph.org/;
--    maintainers = [ maintainers.raskin ];
-+    maintainers = with maintainers; [ aanderse raskin ];
-     platforms = platforms.linux;
-     license = "OpenSceneGraph Public License - free LGPL-based license";
-   };
+But isn't that counter-intuitive when you want to add a bunch of packages like `with pkgs; [ foo bar ]` where you'd have to reference `3llo` with `pkgs."3llo"`? (I'm surprised that `nix-build -A 3llo` would work btw).
