@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpd-mpris: init at 0.2.3
-Date: Sat, 27 Jul 2019 20:04:04 +0000
-Message-ID: <65340.rc307976314@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2019 20:07:06 +0000
+Message-ID: <65340.rc307976421@nixpkgs.nixlore.dev>
 In-Reply-To: <65340.rc307976039@nixpkgs.nixlore.dev>
 References: <65340@nixpkgs.nixlore.dev> <65340.rc307976039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65340#discussion_r307976314
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65340#discussion_r307976421
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/lib/systemd/user
 > +    cp mpd-mpris.service $out/lib/systemd/user
 
-Nah this is fine, NixOS supports service files in packages with `systemd.packages`
+@Infinisil could you explain why I'm not able to enable the systemd service with `systemctl enable` when the package is installed to my user environment? I've wrote about it in [my first comment](https://github.com/NixOS/nixpkgs/pull/65340#issue-300804704).
