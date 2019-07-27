@@ -1,27 +1,24 @@
 From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: Init at 0.7.13
-Date: Sat, 27 Jul 2019 00:52:19 +0000
-Message-ID: <65432.rc307946243@nixpkgs.nixlore.dev>
-In-Reply-To: <65432.rc307938177@nixpkgs.nixlore.dev>
-References: <65432@nixpkgs.nixlore.dev> <65432.rc307938177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxctl: init at 1.13.1
+Date: Sat, 27 Jul 2019 00:52:51 +0000
+Message-ID: <65433.rc307946269@nixpkgs.nixlore.dev>
+In-Reply-To: <65433.patch.9a494e80f137@nixpkgs.nixlore.dev>
+References: <65433@nixpkgs.nixlore.dev> <65433.patch.9a494e80f137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65432#discussion_r307946243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65433#discussion_r307946269
 X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
+> diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
 > @@ -0,0 +1,25 @@
-> [...]
-> +    repo = "k9s";
-> +    rev = version;
-> +    sha256 = "0wsj6wc2qi5708cg47l2qblq1cg8fcwxdygpkayib9hapx6lc6f8";
-> +  };
+> +{ stdenv, buildGoModule, fetchFromGitHub }:
 > +
-> +  modSha256 = "1ia9wx6yd9mdr981lcw58xv39iqzz25r03bmn1c6byxmq2xpcjq8";
-> +
-> +  subPackages = [ "." ];
+> +buildGoModule rec {
+> +  name = "kubernetes-fluxctl-${version}";
 
-Lets try build without this.
+```suggestion
+  pname = "kubernetes-fluxctl";
+```
