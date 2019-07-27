@@ -1,27 +1,56 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Luraktinus" <Luraktinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd-mpris: init at 0.2.3
-Date: Sat, 27 Jul 2019 21:45:23 +0000
-Message-ID: <65340.rc307978441@nixpkgs.nixlore.dev>
-In-Reply-To: <65340.rc307976039@nixpkgs.nixlore.dev>
-References: <65340@nixpkgs.nixlore.dev> <65340.rc307976039@nixpkgs.nixlore.dev>
+Subject: Teamspeak crash when open options
+Date: Sat, 27 Jul 2019 22:02:25 +0000
+Message-ID: <65481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65340#discussion_r307978441
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65481
+X-GitHub-Login: Luraktinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/mpd-mpris/default.nix b/pkgs/tools/audio/mpd-mpris/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  subPackages = [ "cmd/${pname}" ];
-> +
-> +  postInstall = ''
-> +    substituteInPlace mpd-mpris.service \
-> +      --replace /usr/bin $out/bin
-> +    mkdir -p $out/lib/systemd/user
-> +    cp mpd-mpris.service $out/lib/systemd/user
+**Describe the bug**
+If i open the options, it crashes.
 
-So you are saying in general that systemd's user services search path just doesn't include `~/.nix-profile/lib/systemd/user/`? That's rather unfortunate.. In any case, I guess it would be find to leave it as ease, unless you wish to add a user module service like `services.keybase` for example..
+**To Reproduce**
+Steps to reproduce the behavior:
+1. open teamspeak (ts3client)
+2. open the options
+
+**Expected behavior**
+i want to see the options
+
+**TerminalOutput**
+'''
+QMetaObject::connectSlotsByName: No matching signal for on_queued_open_dialog()
+QMetaObject::connectSlotsByName: No matching signal for on_account_created(QString,QString)
+QLayout: Attempting to add QLayout "" to ProfileManager "", which already has a layout
+QLayout: Attempting to add QLayout "" to ProfileManager "", which already has a layout
+QLayout: Attempting to add QLayout "" to ProfileManager "", which already has a layout
+[0727/235810.228865:WARNING:stack_trace_posix.cc(699)] Failed to open file: /home/lue/#5126273 (deleted)
+  Error: No such file or directory
+QPaintDevice: Cannot destroy paint device that is being painted
+Received signal 11 SEGV_MAPERR 000000000018
+Segmentation fault
+'''
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.61, NixOS, 19.03.173189.bdebbbe9598 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173189.bdebbbe9598"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65481
