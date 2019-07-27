@@ -1,17 +1,34 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 12.2.7 -> 14.2.1
-Date: Sat, 27 Jul 2019 14:48:35 +0000
-Message-ID: <65470.c515689661@nixpkgs.nixlore.dev>
-In-Reply-To: <65470@nixpkgs.nixlore.dev>
-References: <65470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smartgithg: 18.2.4 -> 18.2.9
+Date: Sat, 27 Jul 2019 15:07:46 +0000
+Message-ID: <65473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65470#issuecomment-515689661
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65473
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good work! (And to all of the people involved earlier as well!)
+###### Motivation for this change
+Upgrade smartgithg to 18.2.9 and adds wrapGAppsHook.
 
-Refresh my memory though; if we decided not to ship the dashboard for now, do we even need the cerrypy hackery?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65473
+base-commit: 0423b5d7620912f8ea4fa91b10ca202a73c0a3fb
