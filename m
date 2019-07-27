@@ -1,8 +1,8 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sshd: Add user options for ForceCommand and ChrootDirectory
-Date: Sat, 27 Jul 2019 22:10:29 +0000
-Message-ID: <53024.closed.1564265429@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2019 22:11:47 +0000
+Message-ID: <53024.reopened.1564265507@nixpkgs.nixlore.dev>
 In-Reply-To: <53024@nixpkgs.nixlore.dev>
 References: <53024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
