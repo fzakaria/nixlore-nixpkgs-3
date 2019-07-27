@@ -1,18 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Sat, 27 Jul 2019 10:35:27 +0000
-Message-ID: <65222.c515674205@nixpkgs.nixlore.dev>
-In-Reply-To: <65222@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.diofant: init at 0.10.0
+Date: Sat, 27 Jul 2019 10:37:42 +0000
+Message-ID: <65234.rc307961419@nixpkgs.nixlore.dev>
+In-Reply-To: <65234.patch.c32c6d8ec9be@nixpkgs.nixlore.dev>
+References: <65234@nixpkgs.nixlore.dev> <65234.patch.c32c6d8ec9be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-515674205
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65234#discussion_r307961419
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh nowhere approach agreed.
-After wanted to divide mariadb into separate packages to mariadb-server and mariadb-client
-https://github.com/NixOS/nixpkgs/issues/64132
-https://github.com/NixOS/nixpkgs/issues/63723
+> diff --git a/pkgs/development/python-modules/diofant/default.nix b/pkgs/development/python-modules/diofant/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "Diofant";
+> +    sha256 = "0qjg0mmz2cqxryr610mppx3virf1gslzrsk24304502588z53v8w";
+> +  };
+> +
+> +  checkInputs = [ glibcLocales pytestrunner ];
+> +  nativeBuildInputs = [ pytestrunner setuptools_scm ];
+
+I believe this is where `isort` belongs.
