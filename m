@@ -1,27 +1,35 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Sat, 27 Jul 2019 23:58:29 +0000
-Message-ID: <65283.rc307980917@nixpkgs.nixlore.dev>
-In-Reply-To: <65283.patch.1eb8f58130ff@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev> <65283.patch.1eb8f58130ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hackage-packages.nix: gdk_pixbuf -> gdk-pixbuf
+Date: Sat, 27 Jul 2019 23:58:39 +0000
+Message-ID: <65487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r307980917
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65487
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/x2goserver/default.nix b/pkgs/applications/networking/remote/x2goserver/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    for i in $out/sbin/x2go* $(find $out/bin -type f) \
-> +      $(ls $out/lib/x2go/x2go* | grep -v x2gocheckport)
-> +    do
-> +      wrapProgram $i \
-> +        --prefix PATH : ${lib.makeBinPath binaryDeps} \
-> +        --set PERL5LIB "${perlPackages.makeFullPerlPath perlDeps}:$out"
-> +    done
-> +    # We're patching @INC of the setgid wrapper, because we can't mix
+Temporary manual edit to fix eval on staging.
 
-Worth a look, I couldn't find a way to make wrapProgram (for PERL5LIB) and security.wrappers (for setgid x2go) work together. Luckily this is isolated to this single wrapper, so we can just patch the `@INC` in.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65487
+base-commit: 58e54e54e0fc2e655be58d5e7a00fdc112039028
