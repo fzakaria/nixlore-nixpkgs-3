@@ -1,21 +1,27 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/20]_netsurf:_3.5_=E2=86=92_3.9?=
-Date: Sat, 27 Jul 2019 19:57:37 +0000
-Message-ID: <65360.c515709545@nixpkgs.nixlore.dev>
-In-Reply-To: <65360@nixpkgs.nixlore.dev>
-References: <65360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-mpris: init at 0.2.3
+Date: Sat, 27 Jul 2019 19:57:47 +0000
+Message-ID: <65340.rc307976178@nixpkgs.nixlore.dev>
+In-Reply-To: <65340.rc307976026@nixpkgs.nixlore.dev>
+References: <65340@nixpkgs.nixlore.dev> <65340.rc307976026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65360#issuecomment-515709545
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65340#discussion_r307976178
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is the ca bundle patch only applied for GTK builds?
+> diff --git a/pkgs/tools/audio/mpd-mpris/default.nix b/pkgs/tools/audio/mpd-mpris/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "An implementation of the MPRIS protocol for MPD";
+> +    homepage = "https://github.com/natsukagami/mpd-mpris";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ doronbehar ];
+> +    platforms = platforms.all;
 
-You guessed right. All though I am not sure why, framebuffer is able to connect to HTTPS sites without any patches applied.
-
-> And thanks for the invocation for the sixel (framebuffer) variant, this'll end up being useful.
-
-No problem, happy to help.
+Maybe this should be set to `platforms.linux` as for as FAIK mpris is a Linux only protocol?
