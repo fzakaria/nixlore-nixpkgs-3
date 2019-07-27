@@ -1,15 +1,15 @@
-From: "steshaw" <steshaw@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-review wip" fails intermittently
-Date: Sat, 27 Jul 2019 10:24:06 +0000
-Message-ID: <65459.closed.1564223046@nixpkgs.nixlore.dev>
-In-Reply-To: <65459@nixpkgs.nixlore.dev>
-References: <65459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: update packages
+Date: Sat, 27 Jul 2019 10:27:58 +0000
+Message-ID: <65222.c515673794@nixpkgs.nixlore.dev>
+In-Reply-To: <65222@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65459
-X-GitHub-Login: steshaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-515673794
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+In order to achieve that one could also simply use `inherit (foo) bar;`. Was this approach agreed upon somewhere?
