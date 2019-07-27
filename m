@@ -1,17 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gitlab: 11.10.8 -> 12.0.3
-Date: Sat, 27 Jul 2019 12:34:51 +0000
-Message-ID: <64550.c515680891@nixpkgs.nixlore.dev>
-In-Reply-To: <64550@nixpkgs.nixlore.dev>
-References: <64550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openrazer: init at 2.6.0
+Date: Sat, 27 Jul 2019 18:01:05 +0000
+Message-ID: <64552.rc307972864@nixpkgs.nixlore.dev>
+In-Reply-To: <64552.rc304132446@nixpkgs.nixlore.dev>
+References: <64552@nixpkgs.nixlore.dev> <64552.rc304132446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64550#issuecomment-515680891
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64552#discussion_r307972864
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the hashes of `libgit2/git2go`, `lightstep/lightstep-tracer-go` and `uber/jaeger-client-go` are now different :confused:
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2292,6 +2292,9 @@ in {
+>  
+>    odfpy = callPackage ../development/python-modules/odfpy { };
+>  
+> +  openrazer = callPackage ../development/python-modules/openrazer/pylib.nix { };
+> +  openrazer-daemon = callPackage ../development/python-modules/openrazer/daemon.nix { };
 
-I opened https://github.com/NixOS/nixpkgs/pull/65468 to fix that.
+Not sure if I did this correctly.  Please advise if any further changes need to be made regarding this alias.
