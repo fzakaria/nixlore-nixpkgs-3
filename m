@@ -1,15 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Sat, 27 Jul 2019 10:27:58 +0000
-Message-ID: <65222.c515673794@nixpkgs.nixlore.dev>
-In-Reply-To: <65222@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.diofant: init at 0.10.0
+Date: Sat, 27 Jul 2019 10:28:28 +0000
+Message-ID: <65234.rc307961218@nixpkgs.nixlore.dev>
+In-Reply-To: <65234.patch.c32c6d8ec9be@nixpkgs.nixlore.dev>
+References: <65234@nixpkgs.nixlore.dev> <65234.patch.c32c6d8ec9be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-515673794
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65234#discussion_r307961218
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to achieve that one could also simply use `inherit (foo) bar;`. Was this approach agreed upon somewhere?
+> diff --git a/pkgs/development/python-modules/diofant/default.nix b/pkgs/development/python-modules/diofant/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  preCheck = ''
+> +    export LANG="en_US.UTF-8"
+> +  '';
+> +
+> +  disabled = !isPy3k;
+> +
+> +  meta = {
+
+```suggestion
+  meta = with lib; {
+```
