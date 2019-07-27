@@ -1,27 +1,15 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Sat, 27 Jul 2019 23:47:43 +0000
-Message-ID: <65283.rc307980760@nixpkgs.nixlore.dev>
-In-Reply-To: <65283.rc307961879@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev> <65283.rc307961879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: 7.2.3 -> 8.0.2
+Date: Sat, 27 Jul 2019 23:51:05 +0000
+Message-ID: <65403.c515721413@nixpkgs.nixlore.dev>
+In-Reply-To: <65403@nixpkgs.nixlore.dev>
+References: <65403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r307980760
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65403#issuecomment-515721413
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/x2goserver.nix b/nixos/modules/programs/x2goserver.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ pkgs.x2goserver ];
-> +    users.extraGroups.x2gouser = {};
-> +    users.extraUsers.x2gouser = {
-> +      createHome = true;
-> +      home = "/var/lib/x2go";
-> +      group = "x2gouser";
-
-Fixed, see above.
+As I have a non-trivial dhcpcd configuration on my main workstation, I'd like to test this before having this merged (if I have sufficient time, I'd do this tomorrow :) )
