@@ -1,34 +1,19 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add NodeJS v10 to nixos-small channel
-Date: Sat, 27 Jul 2019 21:30:17 +0000
-Message-ID: <63605.c515714865@nixpkgs.nixlore.dev>
-In-Reply-To: <63605@nixpkgs.nixlore.dev>
-References: <63605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add intel-compute-runtime / Intel NEO driver stack
+Date: Sat, 27 Jul 2019 21:38:24 +0000
+Message-ID: <63705.c515715336@nixpkgs.nixlore.dev>
+In-Reply-To: <63705@nixpkgs.nixlore.dev>
+References: <63705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63605#issuecomment-515714865
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63705#issuecomment-515715336
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Argh! Should we revert on 18.03?
+Now updated to latest release versions targeting LLVM 8.
 
-Wout.
+Tested on unstable (b5f5c97f7d67a99b67731a8cfd3926f163c11857), but something seems to have changed with the openGL rpath handling; before, I thought I had `/run/opengl-driver` in `LD_LIBRARY_PATH`, but now my `LD_LIBRARY_PATH` is empty.
 
-On Sat., Jul. 27, 2019, 9:27 p.m. Samuel Dionne-Riel <
-notifications@github.com> wrote:
-
-> *@samueldr* requested changes on this pull request.
->
-> This targets 18.03, which is not supported anymore, and wasn't for a while
-> when this PR was opened! Should this have targeted 19.03 instead?
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/63605?email_source=notifications&email_token=AAANNFQS2IXYDA4CTXAE2LTQBSOSFA5CNFSM4H2PBSP2YY3PNVWWK3TUL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXPKTDN5WW2ZLOORPWSZGOB7YWVBI#pullrequestreview-267479685>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAANNFRJCNACEK7MVCGS543QBSOSFANCNFSM4H2PBSPQ>
-> .
->
+How do we sort this out? Any OpenCL program which loads Neo will need to access the libraries from `intel-gmmlib` and `intel-graphics-compiler`. Do we need to use `addOpenGLRunpath` on every OpenCL client executable? I hope not. Ping @abbradar @ambrop72
