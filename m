@@ -1,27 +1,24 @@
-From: "Gonzih" <Gonzih@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: Init at 0.7.13
-Date: Sat, 27 Jul 2019 13:03:17 +0000
-Message-ID: <65432.rc307964657@nixpkgs.nixlore.dev>
-In-Reply-To: <65432.rc307960532@nixpkgs.nixlore.dev>
-References: <65432@nixpkgs.nixlore.dev> <65432.rc307960532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _3llo: init at 0.3.0
+Date: Sat, 27 Jul 2019 13:04:13 +0000
+Message-ID: <65370.c515682674@nixpkgs.nixlore.dev>
+In-Reply-To: <65370@nixpkgs.nixlore.dev>
+References: <65370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65432#discussion_r307964657
-X-GitHub-Login: Gonzih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65370#issuecomment-515682674
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    sha256 = "0wsj6wc2qi5708cg47l2qblq1cg8fcwxdygpkayib9hapx6lc6f8";
-> +  };
-> +
-> +  modSha256 = "1ia9wx6yd9mdr981lcw58xv39iqzz25r03bmn1c6byxmq2xpcjq8";
-> +
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Kubernetes CLI To Manage Your Clusters In Style!";
+> > I think we can just make it "3llo" in all-packages.nix.
+> 
+> But isn't that counter-intuitive when you want to add a bunch of packages like `with pkgs; [ foo bar ]` where you'd have to reference `3llo` with `pkgs."3llo"`? (I'm surprised that `nix-build -A 3llo` would work btw).
 
-@jdanekrh fixed
+Huh, we would then get a syntax error when referencing it in the function arguments of a package
+```
+syntax error, unexpected '"', expecting '}'
+```
+
+I don't think there's a guideline in the Nixpkgs manual about this, rather unfortunate that it would have to be `_3llo`.
