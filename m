@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: use ssh-keysign from PATH
-Date: Fri, 26 Jul 2019 22:30:24 +0000
-Message-ID: <63585.c515618329@nixpkgs.nixlore.dev>
-In-Reply-To: <63585@nixpkgs.nixlore.dev>
-References: <63585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syncplay: 1.6.4 -> 1.6.4a, and upgrade dependency from Qt4 to Qt5
+Date: Sat, 27 Jul 2019 02:05:36 +0000
+Message-ID: <63882.c515643163@nixpkgs.nixlore.dev>
+In-Reply-To: <63882@nixpkgs.nixlore.dev>
+References: <63882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63585#issuecomment-515618329
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63882#issuecomment-515643163
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use `IgnoreUnknown Foo`, and then non-patched versions will just ignore it. (Not that I think it’s a good idea.)
+Anything I need to do to move this forward?
