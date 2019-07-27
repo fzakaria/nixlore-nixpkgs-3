@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-review wip" fails intermittently
-Date: Sat, 27 Jul 2019 09:30:05 +0000
-Message-ID: <65459.c515670332@nixpkgs.nixlore.dev>
-In-Reply-To: <65459@nixpkgs.nixlore.dev>
-References: <65459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgis: allow on Darwin
+Date: Sat, 27 Jul 2019 09:34:34 +0000
+Message-ID: <65460.c515670639@nixpkgs.nixlore.dev>
+In-Reply-To: <65460@nixpkgs.nixlore.dev>
+References: <65460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65459#issuecomment-515670332
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65460#issuecomment-515670639
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is this a nixpkgs issue when it's a problem in https://github.com/Mic92/nix-review/issues ?
+@GrahamcOfBorg build postgis
