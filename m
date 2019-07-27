@@ -1,27 +1,27 @@
 From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Sat, 27 Jul 2019 23:43:31 +0000
-Message-ID: <65283.rc307980698@nixpkgs.nixlore.dev>
-In-Reply-To: <65283.rc307961799@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev> <65283.rc307961799@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2019 23:45:54 +0000
+Message-ID: <65283.rc307980736@nixpkgs.nixlore.dev>
+In-Reply-To: <65283.rc307961822@nixpkgs.nixlore.dev>
+References: <65283@nixpkgs.nixlore.dev> <65283.rc307961822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r307980698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r307980736
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/x2goserver/default.nix b/pkgs/applications/networking/remote/x2goserver/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/nixos/modules/programs/x2goserver.nix b/nixos/modules/programs/x2goserver.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +        --set PERL5LIB "${with perlPackages; makePerlPath
-> +          [ DBI DBDSQLite FileBaseDir TryTiny CaptureTiny ConfigSimple Switch ]}:$out"
-> +    done
-> +  '';
+> +let
+> +  cfg = config.programs.x2goserver;
+> +in {
+> +  options.programs.x2goserver.enable = mkEnableOption "x2goserver";
 > +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ pkgs.x2goserver ];
+> +    users.extraGroups.x2gouser = {};
 
-I added myself.
+Redundancy removed. As a note, these names are hardcoded into the program, so minor patching was necessary.
