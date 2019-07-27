@@ -1,44 +1,62 @@
-From: "xvello" <xvello@users.noreply.github.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluedevil: make bluez-qt a propagatedBuildInputs
-Date: Sat, 27 Jul 2019 09:00:09 +0000
-Message-ID: <65440.c515668513@nixpkgs.nixlore.dev>
-In-Reply-To: <65440@nixpkgs.nixlore.dev>
-References: <65440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] postgis: allow on Darwin
+Date: Sat, 27 Jul 2019 09:04:43 +0000
+Message-ID: <65460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65440#issuecomment-515668513
-X-GitHub-Login: xvello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65460
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ttuegel for the fast review. Unfortunately, it seems my investigation was wrong, can you help me understand what's up here?
+Resolves #65452.
 
-## Rebuiding with `nixos-rebuild -I nixpkgs=/home/xavier/git/nixpkgs/ switch` on master
+To get PostGIS going on Darwin:
+1. Add libiconv, as is often required.
+2. Expand platforms to `platforms.all`.
+3. Deal with PostGIS' quirky build system.
 
-nix-store --query --references /nix/store/cpwm80gr1jgb0dxnwczqmmvak42amzbr-bluedevil-5.15.5|grep blue
-/nix/store/k7rg6msl9sqxm1cp9jfbi3yd4912wjbd-bluez-qt-5.58.0
-/nix/store/k88rfq08byn4mvj4bx0rc15dqkbj8c81-bluez-qt-5.58.0-bin
-/nix/store/cpwm80gr1jgb0dxnwczqmmvak42amzbr-bluedevil-5.15.5
+PostGIS' configure.ac has the following gem:
+```
+  AC_MSG_RESULT([------------------------------------------------------------------------])
+  AC_MSG_RESULT([  WARNING: You have set the --prefix to '$prefix'. But we mostly    ])
+  AC_MSG_RESULT([  ignore the --prefix. For your info, using the values determined from ])
+  AC_MSG_RESULT([  $PG_CONFIG we will be installing:   ])
+  AC_MSG_RESULT([    * postgis shared library in $PGSQL_LIBDIR ])
+  AC_MSG_RESULT([    * postgis SQL files in $PGSQL_SHAREDIR/contrib/postgis-$POSTGIS_MAJOR_VERSION.$POSTGIS_MINOR_VERSION ])
+  AC_MSG_RESULT([    * postgis executables in $PGSQL_BINDIR ])
+  AC_MSG_RESULT([------------------------------------------------------------------------])
+```
+This is suggestive of some assumptions in the build system which are
+revealed when building in Nix on Darwin: the build fails because the
+postgres binary cannot be found in the install prefix specified for
+postgis; viz.
+```
+  cc x -bundle_loader $POSTGIS_PREFIX/bin/postgres
+```
+The bundle_loader parameter is only available on Darwin `ld`, and this
+problem doesn't appear to affect Linux systems.
 
-Bluetooth KCMs work OK, plasmoid shows:
+The solution presented here is to symlink the postgres binary where
+PostGIS expects it to be, and then remove it after the build completes.
 
-> Error loading QML file: file:///nix/store/cpwm80gr1jgb0dxnwczqmmvak42amzbr-bluedevil-5.15.5/share/plasma/plasmoids/org.kde.plasma.bluetooth/contents/ui/BluetoothApplet.qml:24:1: module "org.kde.bluezqt" is not installed
+###### Things done
 
-## Rebuidling on my branch
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-nix-store --query --references /nix/store/z841232bp8j8dfcsczkrzkwpsjwzn5ri-bluedevil-5.15.5 | grep blue
-/nix/store/k7rg6msl9sqxm1cp9jfbi3yd4912wjbd-bluez-qt-5.58.0
-/nix/store/k88rfq08byn4mvj4bx0rc15dqkbj8c81-bluez-qt-5.58.0-bin
-/nix/store/4fj0vkx838b96jw46328n4cckggd5xyb-bluez-qt-5.58.0-dev
-/nix/store/z841232bp8j8dfcsczkrzkwpsjwzn5ri-bluedevil-5.15.5
+---
 
-Same result:
-
-> Error loading QML file: file:///nix/store/z841232bp8j8dfcsczkrzkwpsjwzn5ri-bluedevil-5.15.5/share/plasma/plasmoids/org.kde.plasma.bluetooth/contents/ui/BluetoothApplet.qml:24:1: module "org.kde.bluezqt" is not installed
-
-## Adding `libsForQt5.bluez-qt` to `systemPackages` (either master or branch)
-
-All works OK
-
-Do you know if adding bluez-qt as a system package changes how its plugin is registered? Even with explicit install, `bluez` does not appear in `$QT_PLUGIN_PATH`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65460
+base-commit: 06183c2a27e4374eb5f1a7a7abbb1bd96a63e156
