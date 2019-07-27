@@ -1,48 +1,38 @@
-From: "steshaw" <steshaw@users.noreply.github.com>
+From: "Steven Shaw" <steven@steshaw.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] idrisPackages.sdl2: 2018-01-19 -> 0.1.1
-Date: Sat, 27 Jul 2019 09:16:19 +0000
-Message-ID: <65461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add Steven Shaw
+Date: Sat, 27 Jul 2019 09:16:20 +0000
+Message-ID: <65461.patch.7bdacb3e39ab@nixpkgs.nixlore.dev>
+In-Reply-To: <65461@nixpkgs.nixlore.dev>
+References: <65461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65461/commits/7bdacb3e39aba0ba1baffcc2fb7964fa74010dce
 X-GitHub-Login: steshaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to the latest release which unbreaks the package.
-
-I'm happy to help maintain this package as I wrote the upstream package.
-
-The previous version was broken but the current closure size is:
-
-```sh-session
-$ nix path-info -S -f . idrisPackages.sdl2
-/nix/store/qwb0d8qh5mxfgrspjp0knlahfpkpy0kd-idris-sdl2-0.1.1        7096224
-```
-
-###### Motivation for this change
-
-The package was set to `broken = true`. This change unbreaks it.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @brainrape
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65461
-base-commit: b515a14c8fc07c86808a523e8edf80fc6d091fdd
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5e9c4c5c1167..e16054661999 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5001,6 +5001,15 @@
+     github = "sternenseemann";
+     name = "Lukas Epple";
+   };
++  steshaw = {
++    name = "Steven Shaw";
++    email = "steven@steshaw.org";
++    github = "steshaw";
++    keys = [{
++      longkeyid = "rsa4096/0x1D9A17DFD23DCB91";
++      fingerprint = "0AFE 77F7 474D 1596 EE55  7A29 1D9A 17DF D23D CB91";
++    }];
++  };
+   stesie = {
+     email = "stesie@brokenpipe.de";
+     github = "stesie";
