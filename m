@@ -1,41 +1,46 @@
-From: "samlich" <samlich@users.noreply.github.com>
+From: "TheSandwichMakr" <TheSandwichMakr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multimc: wrapQtAppsHook, add xrandr for lwjgl 2.9.2
-Date: Sat, 27 Jul 2019 22:57:57 +0000
-Message-ID: <65486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multimc: wrapQtAppsHook, add xrandr for lwjgl 2.9.2
+Date: Sat, 27 Jul 2019 22:57:58 +0000
+Message-ID: <65486.patch.f3b16937590c@nixpkgs.nixlore.dev>
+In-Reply-To: <65486@nixpkgs.nixlore.dev>
+References: <65486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65486/commits/f3b16937590c10e4f932e8d779368219e5c0c26d
 X-GitHub-Login: samlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#65399 fixed by `stdenv.mkDerivation` => `mkDerivation` as new docs require
-https://github.com/LWJGL/lwjgl/issues/128 fixed by adding `xrandr` to `PATH`
-
-cc @cleverca22
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-545 MB before
-545 MB with xrandr
-722 MB with wrapQtAppsHook
-722 MB with both
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/multimc/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65486
-base-commit: b515a14c8fc07c86808a523e8edf80fc6d091fdd
+diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
+index 7e6e034a2b50..d95532b438bb 100644
+--- a/pkgs/games/multimc/default.nix
++++ b/pkgs/games/multimc/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchFromGitHub, cmake, jdk, zlib, file, makeWrapper, xorg, libpulseaudio, qtbase }:
++{ stdenv, mkDerivation, fetchFromGitHub, cmake, jdk, zlib, file, makeWrapper, xorg, libpulseaudio, qtbase }:
+ 
+ let
+   libpath = with xorg; stdenv.lib.makeLibraryPath [ libX11 libXext libXcursor libXrandr libXxf86vm libpulseaudio ];
+-in stdenv.mkDerivation rec {
++in mkDerivation rec {
+   name = "multimc-${version}";
+   version = "0.6.4";
+   src = fetchFromGitHub {
+@@ -21,7 +21,11 @@ in stdenv.mkDerivation rec {
+     mkdir -p $out/share/{applications,pixmaps}
+     cp ../application/resources/multimc/scalable/multimc.svg $out/share/pixmaps
+     cp ../application/package/linux/multimc.desktop $out/share/applications
+-    wrapProgram $out/bin/MultiMC --add-flags "-d \$HOME/.multimc/" --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} --prefix PATH : ${jdk}/bin/
++    # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
++    wrapProgram $out/bin/MultiMC --add-flags "-d \$HOME/.multimc/" --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} --prefix PATH : ${jdk}/bin/:${xorg.xrandr}/bin/
++
++    # MultiMC's CMakeLists.txt puts libraries in bin directory, causing them to be set executable, causing nixpkgs' wrapQtAppsHook to wrap them
++    chmod -x $out/bin/*.so
+ 
+     # As of https://github.com/MultiMC/MultiMC5/blob/7ea1d68244fdae1e7672fb84199ee71e168b31ca/application/package/linux/multimc.desktop,
+     # the desktop icon refers to `multimc`, but the executable actually gets
