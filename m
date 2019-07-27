@@ -1,17 +1,18 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Sat, 27 Jul 2019 10:48:35 +0000
-Message-ID: <65222.c515674889@nixpkgs.nixlore.dev>
-In-Reply-To: <65222@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.diofant: init at 0.10.0
+Date: Sat, 27 Jul 2019 10:49:54 +0000
+Message-ID: <65234.c515674969@nixpkgs.nixlore.dev>
+In-Reply-To: <65234@nixpkgs.nixlore.dev>
+References: <65234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-515674889
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65234#issuecomment-515674969
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In order to achieve that one could also simply use `inherit (foo) bar;`
+> I we don't want to run the tests because they take an hour, why have anything
+tests related in the expression at all?
 
-I don't know how to use this variant
+These are setup dependencies. Should I put all of them in `nativeBuildInputs`?
