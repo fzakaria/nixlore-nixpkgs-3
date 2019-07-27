@@ -1,39 +1,75 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/plasma5: enable xdg.portal
-Date: Sat, 27 Jul 2019 03:12:44 +0000
-Message-ID: <65449.patch.1e4d9e08cdaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/xdg: add gtkUsePortal option to portals
+Date: Sat, 27 Jul 2019 03:12:45 +0000
+Message-ID: <65449.patch.1b21c9db91e4@nixpkgs.nixlore.dev>
 In-Reply-To: <65449@nixpkgs.nixlore.dev>
 References: <65449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65449/commits/1e4d9e08cdafdf51620985cbad906212737505e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65449/commits/1b21c9db91e41c1773ea55c328d03013ac4e3327
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Prior to this change GTK_USE_PORTAL was unconditionally
+set to "1". For this to not break things you have to have some
+sort of portal implementation in extraPortals.
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 98c9ae86cee4..6d148fba8954 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -170,7 +170,7 @@ in
- 
-           xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
-         ]
--        
+Setting GTK_USE_PORTAL in this manner is actually only useful
+when using portals for applications outside flatpak. For example
+people using non-flatpak Firefox who want native filechoosers.
+It's also WIP for electron applications to support this.
+---
+ nixos/modules/config/xdg/portal.nix | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
+index 6a72fab3a4a4..89ddf80b5755 100644
+--- a/nixos/modules/config/xdg/portal.nix
++++ b/nixos/modules/config/xdg/portal.nix
+@@ -1,5 +1,7 @@
+ { config, pkgs ,lib ,... }:
 +
-         # Phonon audio backend
-         ++ lib.optional (cfg.phononBackend == "gstreamer") libsForQt5.phonon-backend-gstreamer
-         ++ lib.optional (cfg.phononBackend == "gstreamer" && cfg.enableQt4Support) pkgs.phonon-backend-gstreamer
-@@ -233,6 +233,7 @@ in
-       security.pam.services.sddm.enableKwallet = true;
-       security.pam.services.slim.enableKwallet = true;
+ with lib;
++
+ {
+   options.xdg.portal = {
+     enable =
+@@ -19,6 +21,17 @@ with lib;
+         environments you probably want to add them yourself.
+       '';
+     };
++
++    gtkUsePortal = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Sets environment variable <literal>GTK_USE_PORTAL</literal> to <literal>1</literal>.
++        This is needed for packages ran outside Flatpak to respect and use XDG Desktop Portals.
++        For example, you'd need to set this for non-flatpak Firefox to use native filechoosers.
++        Defaults to <literal>false</literal> to respect its opt-in nature.
++      '';
++    };
+   };
  
-+      xdg.portal.enable = true;
-       xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-kde ];
+   config =
+@@ -28,10 +41,17 @@ with lib;
  
-       # Update the start menu for each user that is currently logged in
+     in mkIf cfg.enable {
+ 
++      assertions = [
++        { assertion = (cfg.gtkUsePortal -> cfg.extraPortals != []);
++          message = "Setting xdg.portal.gtkUsePortal to true requires a portal implementation in xdg.portal.extraPortals such as xdg-desktop-portal-gtk or xdg-desktop-portal-kde.";
++        }
++      ];
++
+       services.dbus.packages  = packages;
+       systemd.packages = packages;
++
+       environment.variables = {
+-        GTK_USE_PORTAL = "1";
++        GTK_USE_PORTAL = optional cfg.gtkUsePortal "1";
+         XDG_DESKTOP_PORTAL_PATH = map (p: "${p}/share/xdg-desktop-portal/portals") cfg.extraPortals;
+       };
+     };
