@@ -1,39 +1,35 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: correct cross CMAKE_SYSTEM_NAME
-Date: Sat, 27 Jul 2019 22:35:08 +0000
-Message-ID: <65484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: correct cross CMAKE_SYSTEM_NAME
+Date: Sat, 27 Jul 2019 22:35:09 +0000
+Message-ID: <65484.patch.8cedc7fc6cca@nixpkgs.nixlore.dev>
+In-Reply-To: <65484@nixpkgs.nixlore.dev>
+References: <65484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65484/commits/8cedc7fc6cca524fa3f27d5b70774aad8b4c67ee
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+As described in cmake cross instructions, CMAKE_SYSTEM_NAME should be
+set to "Generic" if there is no applicable OS:
 
-As described in [cmake cross instructions](https://gitlab.kitware.com/cmake/community/wikis/doc/cmake/CrossCompiling#setting-up-the-system-and-toolchain), `CMAKE_SYSTEM_NAME` should be set to "Generic" if there is no applicable OS. Otherwise it gets set to the build host's system name which can result in impure and unpredictable output.
-
-I noticed this was unset while messing around with #65483 and cross-compiling compiler-rt, though it only affects bare-metal cross compiling and isn't really related or necessary to get compiler-rt working so split off into its own PR.
-
-(I hope this usage of lib is okay? I couldn't figure out a nice way to do null coalescing...)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://gitlab.kitware.com/cmake/community/wikis/doc/cmake/CrossCompiling#setting-up-the-system-and-toolchain
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65484
-base-commit: b515a14c8fc07c86808a523e8edf80fc6d091fdd
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index be79e7626c55..a11b280b047e 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -246,7 +246,7 @@ in rec {
+             (/**/ if lib.isString cmakeFlags then [cmakeFlags]
+              else if cmakeFlags == null      then []
+              else                                     cmakeFlags)
+-          ++ lib.optional (stdenv.hostPlatform.uname.system != null) "-DCMAKE_SYSTEM_NAME=${stdenv.hostPlatform.uname.system}"
++          ++ [ "-DCMAKE_SYSTEM_NAME=${lib.findFirst lib.isString "Generic" [ stdenv.hostPlatform.uname.system ]}" ]
+           ++ lib.optional (stdenv.hostPlatform.uname.processor != null) "-DCMAKE_SYSTEM_PROCESSOR=${stdenv.hostPlatform.uname.processor}"
+           ++ lib.optional (stdenv.hostPlatform.uname.release != null) "-DCMAKE_SYSTEM_VERSION=${stdenv.hostPlatform.release}"
+           ++ lib.optional (stdenv.buildPlatform.uname.system != null) "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
