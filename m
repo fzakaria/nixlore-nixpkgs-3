@@ -1,32 +1,27 @@
-From: "Meghea Iulian" <iulian.meghea@gmail.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vagrant: add bash completions
-Date: Sat, 27 Jul 2019 12:01:00 +0000
-Message-ID: <65465.patch.41881902e8ea@nixpkgs.nixlore.dev>
-In-Reply-To: <65465@nixpkgs.nixlore.dev>
-References: <65465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [security] [19.03-backport] matrix-synapse: 0.99.5.2 -> 1.2.1
+Date: Sat, 27 Jul 2019 12:01:09 +0000
+Message-ID: <65464.rc307963250@nixpkgs.nixlore.dev>
+In-Reply-To: <65464.patch.643a5be1aa1a@nixpkgs.nixlore.dev>
+References: <65464@nixpkgs.nixlore.dev> <65464.patch.643a5be1aa1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65465/commits/41881902e8ea9dbd2976461048ad3d7907ba38a2
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65464#discussion_r307963250
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vagrant/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+> @@ -1,8 +1,20 @@
+> [...]
+>  , enableSystemd ? stdenv.isLinux
+>  }:
+>  
+> -with python3.pkgs;
+> +with python3.pkgs.override {
+> +  overrides = self: super: {
+> +    service-identity = super.service-identity.overrideAttrs (oldAttrs: rec {
+> +      version = "18.1.0";
 
-diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
-index 7b47cf0aa089..324e22d491e2 100644
---- a/pkgs/development/tools/vagrant/default.nix
-+++ b/pkgs/development/tools/vagrant/default.nix
-@@ -68,6 +68,9 @@ in buildRubyGem rec {
- 
-     mkdir -p "$out/vagrant-plugins/plugins.d"
-     echo '{}' > "$out/vagrant-plugins/plugins.json"
-+
-+    mkdir -p $out/share/bash-completion/completions/
-+    cp -av contrib/bash/completion.sh $out/share/bash-completion/completions/vagrant
-   '' +
-   lib.optionalString withLibvirt ''
-     substitute ${./vagrant-libvirt.json.in} $out/vagrant-plugins/plugins.d/vagrant-libvirt.json \
+Could you add a comment line to the `service-identity` package saying its version was duplicated here, in case a security vulnerability arises over there so that people know to upgrade here too.
