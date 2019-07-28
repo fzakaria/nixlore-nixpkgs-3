@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "baka-yuki" <baka-yuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 241.0.0 -> 255.0.0
-Date: Sun, 28 Jul 2019 19:58:56 +0000
-Message-ID: <65417.c515790453@nixpkgs.nixlore.dev>
-In-Reply-To: <65417@nixpkgs.nixlore.dev>
-References: <65417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-powerlevel10k init at 2019-07-28
+Date: Sun, 28 Jul 2019 20:09:03 +0000
+Message-ID: <65246.c515791220@nixpkgs.nixlore.dev>
+In-Reply-To: <65246@nixpkgs.nixlore.dev>
+References: <65246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65417#issuecomment-515790453
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65246#issuecomment-515791220
+X-GitHub-Login: baka-yuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks! I think that's enough
+I have updated the version being used per #65431, I'll update every seven days till merger. :smile:
