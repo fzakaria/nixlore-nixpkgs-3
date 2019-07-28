@@ -1,15 +1,15 @@
-From: "titanous" <titanous@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccextractor: init at 0.88
-Date: Sun, 28 Jul 2019 01:11:30 +0000
-Message-ID: <65450.c515724696@nixpkgs.nixlore.dev>
-In-Reply-To: <65450@nixpkgs.nixlore.dev>
-References: <65450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscenegraph: 3.6.3 -> 3.6.4
+Date: Sun, 28 Jul 2019 01:29:00 +0000
+Message-ID: <65467.merged.1564277340@nixpkgs.nixlore.dev>
+In-Reply-To: <65467@nixpkgs.nixlore.dev>
+References: <65467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65450#issuecomment-515724696
-X-GitHub-Login: titanous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65467
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, looks like openjpeg isn't building on aarch64, so not my problem.
+Merged into master as 50e65e57ea7a6f9c8fb4a3f20b93c73042fcd008.
