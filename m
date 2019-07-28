@@ -1,15 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdk-pixbuf: rename from gdk_pixbuf
-Date: Sun, 28 Jul 2019 00:17:49 +0000
-Message-ID: <61876.c515722626@nixpkgs.nixlore.dev>
-In-Reply-To: <61876@nixpkgs.nixlore.dev>
-References: <61876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] memtest86-efi: backport to 19.03
+Date: Sun, 28 Jul 2019 01:04:10 +0000
+Message-ID: <61806.c515724429@nixpkgs.nixlore.dev>
+In-Reply-To: <61806@nixpkgs.nixlore.dev>
+References: <61806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61876#issuecomment-515722626
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61806#issuecomment-515724429
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#65487
+@samueldr Thanks for reviewing this.
+
+> Any reason for 20e0daa not cherry-picking -x ecb90ae?
+
+No good reason.  I probably just forgot to `cherry-pick -x` it.
+
+I just went back and re-did the commits so that ecb90ae has been cherry-picked.  Hopefully it should be good to merge now.
