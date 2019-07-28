@@ -1,36 +1,15 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/77] python: widgetsnbextension: 3.4.2 -> 3.5.0
-Date: Sun, 28 Jul 2019 08:00:35 +0000
-Message-ID: <65497.patch.36162c8c9998@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/77] Merge staging-next into staging
+Date: Sun, 28 Jul 2019 08:00:36 +0000
+Message-ID: <65497.patch.b11049d5626a@nixpkgs.nixlore.dev>
 In-Reply-To: <65497@nixpkgs.nixlore.dev>
 References: <65497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/36162c8c999815ef9e929231697845743a5dffde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/b11049d5626a5b26554b298166c5a338ed3e0af3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/widgetsnbextension/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/widgetsnbextension/default.nix b/pkgs/development/python-modules/widgetsnbextension/default.nix
-index ab2bd9c4eb18..b2329f4f9633 100644
---- a/pkgs/development/python-modules/widgetsnbextension/default.nix
-+++ b/pkgs/development/python-modules/widgetsnbextension/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "widgetsnbextension";
--  version = "3.4.2";
-+  version = "3.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fa618be8435447a017fd1bf2c7ae922d0428056cfc7449f7a8641edf76b48265";
-+    sha256 = "8c9b4d73e388f2484296be18432d3cc0b8d59de243079a0db16a56c5571e1f86";
-   };
- 
-   propagatedBuildInputs = [ notebook ];
+[nixlore: commit b11049d5626a5b26554b298166c5a338ed3e0af3 is a merge and has no patch of its own.]
