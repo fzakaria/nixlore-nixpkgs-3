@@ -1,53 +1,35 @@
-From: "Tobias Happ" <tobias.happ@gmx.de>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.gitignore-vim: init at 2014-03-16
-Date: Sun, 28 Jul 2019 18:42:28 +0000
-Message-ID: <65519.patch.4c6874657bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <65519@nixpkgs.nixlore.dev>
-References: <65519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-tmux: init at 2019-03-22
+Date: Sun, 28 Jul 2019 18:42:59 +0000
+Message-ID: <65520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65519/commits/4c6874657bf5642d08875c3100b6729c1f9f49cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65520
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 311a3aac8a74..71353d13ddf9 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1144,6 +1144,17 @@ let
-     };
-   };
- 
-+  gitignore-vim = buildVimPluginFrom2Nix {
-+    pname = "gitignore-vim";
-+    version = "2014-03-16";
-+    src = fetchFromGitHub {
-+      owner = "vim-scripts";
-+      repo = "gitignore.vim";
-+      rev = "3ad6a15768945fd4fc1b013cec5d8c8e62c7bb87";
-+      sha256 = "0fg36hrkwqb3accqm7ihw1cjs64fxf73zk06gickdkzq0zn4yl8x";
-+    };
-+  };
-+
-   gitv = buildVimPluginFrom2Nix {
-     pname = "gitv";
-     version = "2019-03-02";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 83857d09634a..993e3db91899 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -410,6 +410,7 @@ vim-scripts/changeColorScheme.vim
- vim-scripts/Colour-Sampler-Pack
- vim-scripts/DoxygenToolkit.vim
- vim-scripts/emodeline
-+vim-scripts/gitignore.vim
- vim-scripts/Improved-AnsiEsc
- vim-scripts/jdaddy.vim
- vim-scripts/matchit.zip
+Add vim plugin `vim-tmux`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65520
+base-commit: 9ff408a2a4cb784160afef9a43c73a7a37ba38c9
