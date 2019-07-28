@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: openjdk: 11.0.2 -> 12
-Date: Thu, 25 Jul 2019 19:43:31 +0000
-Message-ID: <58602.c515186885@nixpkgs.nixlore.dev>
-In-Reply-To: <58602@nixpkgs.nixlore.dev>
-References: <58602@nixpkgs.nixlore.dev>
+Subject: Re: every firefox build gets its own profile by default (FF67+)
+Date: Sun, 28 Jul 2019 01:50:04 +0000
+Message-ID: <58923.c515726103@nixpkgs.nixlore.dev>
+In-Reply-To: <58923@nixpkgs.nixlore.dev>
+References: <58923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58602#issuecomment-515186885
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58923#issuecomment-515726103
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've incorporated the OpenJFX work from #63574 now.  Next, I'll update to 12.0.2, which was recently released.
+Can we set `MOZ_LEGACY_PROFILES` in the latest firefox now?
