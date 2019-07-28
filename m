@@ -1,61 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.trafilatura: 2.3.1 -> 2.4.0
-Date: Mon, 14 Dec 2026 08:47:54 +0000
-Message-ID: <601086.c7692786772@nixpkgs.nixlore.dev>
-In-Reply-To: <601086@nixpkgs.nixlore.dev>
-References: <601086@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/67] Staging next
+Date: Sun, 28 Jul 2019 07:58:00 +0000
+Message-ID: <65496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601086#issuecomment-7692786772
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+###### Motivation for this change
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+###### Things done
 
-Command: `nixpkgs-review pr 601086`
-Commit: `e3c0046d85bccc3797f39fba51035116c97f89f7`
-
----
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- cai
-- headroom
-- python313Packages.courlan
-- python313Packages.llm-fragments-site-text
-- python313Packages.trafilatura
-- python314Packages.courlan
-- python314Packages.llm-fragments-site-text
-- python314Packages.trafilatura
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
-
-  ✅ 7 packages built:
-
-- cai
-- python313Packages.courlan
-- python313Packages.llm-fragments-site-text
-- python313Packages.trafilatura
-- python314Packages.courlan
-- python314Packages.llm-fragments-site-text
-- python314Packages.trafilatura
 
 ---
-### `aarch64-darwin`
-
-  ✅ 8 packages built:
-
-- cai
-- headroom
-- python313Packages.courlan
-- python313Packages.llm-fragments-site-text
-- python313Packages.trafilatura
-- python314Packages.courlan
-- python314Packages.llm-fragments-site-text
-- python314Packages.trafilatura
+GitHub: https://github.com/NixOS/nixpkgs/pull/65496
+base-commit: f441d3e3a534197250f29f79bfa9ce0f4c4812c9
