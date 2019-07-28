@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: e2fsprogs 1.45.2 transient failures
-Date: Sun, 28 Jul 2019 10:18:50 +0000
-Message-ID: <65471.c515750510@nixpkgs.nixlore.dev>
-In-Reply-To: <65471@nixpkgs.nixlore.dev>
-References: <65471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnijfilter: add 3.80
+Date: Sun, 28 Jul 2019 10:33:39 +0000
+Message-ID: <65469.c515751328@nixpkgs.nixlore.dev>
+In-Reply-To: <65469@nixpkgs.nixlore.dev>
+References: <65469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65471#issuecomment-515750510
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65469#issuecomment-515751328
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat what do you think, disable the tests?
+Added this `install -c -s -m 755 com/libs_bin${arch}/libcnnet.so.* $out/lib;` and now I can run the commands without complaints.
+
+I also fixed the whitespace/styling changes to all-packages.
