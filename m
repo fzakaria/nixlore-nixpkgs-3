@@ -1,62 +1,45 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.lambdasoup: init at 0.6.3
-Date: Sun, 28 Jul 2019 17:46:51 +0000
-Message-ID: <65516.patch.bd9a7131a15e@nixpkgs.nixlore.dev>
-In-Reply-To: <65516@nixpkgs.nixlore.dev>
-References: <65516@nixpkgs.nixlore.dev>
+Subject: Re: tensorflow: libcuda not discovered.
+Date: Sun, 28 Jul 2019 17:47:18 +0000
+Message-ID: <65515.c515781678@nixpkgs.nixlore.dev>
+In-Reply-To: <65515@nixpkgs.nixlore.dev>
+References: <65515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65516/commits/bd9a7131a15e45c1d3668c0817f9d2181e9b35cc
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65515#issuecomment-515781678
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/lambdasoup/default.nix      | 23 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/lambdasoup/default.nix
-
-diff --git a/pkgs/development/ocaml-modules/lambdasoup/default.nix b/pkgs/development/ocaml-modules/lambdasoup/default.nix
-new file mode 100644
-index 000000000000..b4980240c902
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/lambdasoup/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, fetchFromGitHub, buildDunePackage, markup }:
-+
-+buildDunePackage rec {
-+  pname = "lambdasoup";
-+  version = "0.6.3"; # NB: double-check the license when updating
-+
-+  src = fetchFromGitHub {
-+    owner = "aantron";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1w4zp3vswijzvrx0c3fv269ncqwnvvrzc46629nnwm9shwv07vmv";
-+  };
-+
-+  propagatedBuildInputs = [ markup ];
-+
-+  meta = {
-+    description = "Functional HTML scraping and rewriting with CSS in OCaml";
-+    homepage = "https://aantron.github.io/lambdasoup/";
-+    license = lib.licenses.bsd2;
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 949c5b6a3085..fcb9a61b0f58 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -376,6 +376,8 @@ let
- 
-     lacaml = callPackage ../development/ocaml-modules/lacaml { };
- 
-+    lambdasoup = callPackage ../development/ocaml-modules/lambdasoup { };
-+
-     lambdaTerm-1_6 = callPackage ../development/ocaml-modules/lambda-term/1.6.nix { lwt = lwt2; };
-     lambdaTerm =
-       if lib.versionOlder "4.02" ocaml.version
+libcuda.so.1 does appear to be in the correct directory
+```
+% ls /var/run/opengl-driver/lib/                              ~/brood/src/ml
+libcuda.so                     libnvidia-compiler.so                libnvidia-ifr.so
+libcuda.so.1                   libnvidia-compiler.so.1              libnvidia-ifr.so.1
+libcuda.so.430.34              libnvidia-compiler.so.430.34         libnvidia-ifr.so.430.34
+libEGL_nvidia.so               libnvidia-eglcore.so                 libnvidia-ml.so
+libEGL_nvidia.so.0             libnvidia-eglcore.so.1               libnvidia-ml.so.1
+libEGL_nvidia.so.430.34        libnvidia-eglcore.so.430.34          libnvidia-ml.so.430.34
+libGLESv1_CM_nvidia.so         libnvidia-egl-wayland.so             libnvidia-opencl.so
+libGLESv1_CM_nvidia.so.1       libnvidia-egl-wayland.so.1           libnvidia-opencl.so.1
+libGLESv1_CM_nvidia.so.430.34  libnvidia-egl-wayland.so.1.1.2       libnvidia-opencl.so.430.34
+libGLESv2_nvidia.so            libnvidia-encode.so                  libnvidia-opticalflow.so
+libGLESv2_nvidia.so.1          libnvidia-encode.so.1                libnvidia-opticalflow.so.1
+libGLESv2_nvidia.so.430.34     libnvidia-encode.so.430.34           libnvidia-opticalflow.so.430.34
+libGLX_nvidia.so               libnvidia-fatbinaryloader.so         libnvidia-ptxjitcompiler.so
+libGLX_nvidia.so.0             libnvidia-fatbinaryloader.so.1       libnvidia-ptxjitcompiler.so.1
+libGLX_nvidia.so.430.34        libnvidia-fatbinaryloader.so.430.34  libnvidia-ptxjitcompiler.so.430.34
+libglxserver_nvidia.so         libnvidia-fbc.so                     libnvidia-rtcore.so
+libglxserver_nvidia.so.1       libnvidia-fbc.so.1                   libnvidia-rtcore.so.1
+libglxserver_nvidia.so.430.34  libnvidia-fbc.so.430.34              libnvidia-rtcore.so.430.34
+libnvcuvid.so                  libnvidia-glcore.so                  libnvidia-tls.so
+libnvcuvid.so.1                libnvidia-glcore.so.1                libnvidia-tls.so.1
+libnvcuvid.so.430.34           libnvidia-glcore.so.430.34           libnvidia-tls.so.430.34
+libnvidia-cbl.so               libnvidia-glsi.so                    libnvoptix.so
+libnvidia-cbl.so.1             libnvidia-glsi.so.1                  libnvoptix.so.1
+libnvidia-cbl.so.430.34        libnvidia-glsi.so.430.34             libnvoptix.so.430.34
+libnvidia-cfg.so               libnvidia-glvkspirv.so               vdpau
+libnvidia-cfg.so.1             libnvidia-glvkspirv.so.1
+libnvidia-cfg.so.430.34        libnvidia-glvkspirv.so.430.34
+```
