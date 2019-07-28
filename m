@@ -1,58 +1,54 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amass: 2.9.11 -> 3.0.25
-Date: Sun, 28 Jul 2019 06:12:30 +0000
-Message-ID: <65491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amass: 2.9.11 -> 3.0.25
+Date: Sun, 28 Jul 2019 06:12:31 +0000
+Message-ID: <65491.patch.80439b7f502a@nixpkgs.nixlore.dev>
+In-Reply-To: <65491@nixpkgs.nixlore.dev>
+References: <65491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65491/commits/80439b7f502aa0b8efa0bd3f7aa90f909a5a91d0
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tested locally, works very well
-```
- λ  ./result/bin/amass enum -aw /nix/store/vlvjqlpi8w6brqpdnv1bk3pigbvh0hs7-amass-3.0.25-wordlists/all.txt.gz -d gooogle.com
-accounts.gooogle.com
-adwords.gooogle.com
-translate.gooogle.com
-sms.gooogle.com
-adsense.gooogle.com
-gooogle.com
-desktop.gooogle.com
-groups.gooogle.com
-
-OWASP Amass v3.0.25                               https://github.com/OWASP/Amass
---------------------------------------------------------------------------------
-8 names discovered - api: 2, scrape: 5, dns: 1
---------------------------------------------------------------------------------
-ASN: 15169 - GOOGLE - Google LLC
-        74.125.20.0/24          6    Subdomain Name(s)
-        2607:f8b0::/32          3    Subdomain Name(s)
-        74.125.195.0/24         6    Subdomain Name(s)
-        216.58.192.0/22         2    Subdomain Name(s)
-        172.217.6.0/24          1    Subdomain Name(s)
-        64.233.165.0/24         6    Subdomain Name(s)
-
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/amass/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65491
-base-commit: 184beb523653d5058b584b320bdd3d5b8352189f
+diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
+index bd9cae162244..73f54f7dbff7 100644
+--- a/pkgs/tools/networking/amass/default.nix
++++ b/pkgs/tools/networking/amass/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "amass";
+-  version = "2.9.11";
++  version = "3.0.25";
+ 
+   src = fetchFromGitHub {
+     owner = "OWASP";
+     repo = "Amass";
+-    rev = version;
+-    sha256 = "1mbxxj7cjypxdn80svgmq9yvzaj2x0y1lcbglzzmlqj3r0j265mr";
++    rev = "v${version}";
++    sha256 = "04vsahqmbs9rysdwyjq0zgwcn6dgdvkyz8lsp1g1p9d3amrgbqjy";
+   };
+ 
+-  modSha256 = "028ln760xaxlsk074x1i5fqi1334rw2bpz7fg520q6m13d9w86hw";
++  modSha256 = "0kwi4pys08kszrh5kz64gs68k20y00v2zqh5hyrgpy9nivqrlj62";
+ 
+   outputs = [ "out" "wordlists" ];
+ 
+@@ -37,9 +37,8 @@ buildGoModule rec {
+       Amass ships with a set of wordlist (to be used with the amass -w flag)
+       that are found under the wordlists output.
+       '';
+-    homepage = https://www.owasp.org/index.php/OWASP_Amass_Project;
++    homepage = "https://www.owasp.org/index.php/OWASP_Amass_Project";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ kalbasit ];
+-    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
