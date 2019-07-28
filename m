@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CNVkit: init 0.9.6
-Date: Sun, 28 Jul 2019 10:28:16 +0000
-Message-ID: <64321.r267499515@nixpkgs.nixlore.dev>
-In-Reply-To: <64321@nixpkgs.nixlore.dev>
-References: <64321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] scikits-odes: init at 2.4.0
+Date: Sun, 28 Jul 2019 10:46:58 +0000
+Message-ID: <64195.rc307995697@nixpkgs.nixlore.dev>
+In-Reply-To: <64195.rc305578670@nixpkgs.nixlore.dev>
+References: <64195@nixpkgs.nixlore.dev> <64195.rc305578670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64321#pullrequestreview-267499515
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64195#discussion_r307995697
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/sundials/3.x.nix b/pkgs/development/libraries/sundials/3.x.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ python ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Suite of nonlinear differential/algebraic equation solvers";
+> +    homepage    = https://computation.llnl.gov/projects/sundials;
+> +    platforms   = platforms.all;
+> +    maintainers = [ maintainers.idontgetoutmuch ];
+
+I am happing to be maintainer.
