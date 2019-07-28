@@ -1,27 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
-Date: Sun, 28 Jul 2019 12:41:58 +0000
-Message-ID: <65026.rc308000036@nixpkgs.nixlore.dev>
-In-Reply-To: <65026.rc307990796@nixpkgs.nixlore.dev>
-References: <65026@nixpkgs.nixlore.dev> <65026.rc307990796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wire-desktop: refactor to add Darwin support
+Date: Sun, 28 Jul 2019 14:28:31 +0000
+Message-ID: <64931.c515767341@nixpkgs.nixlore.dev>
+In-Reply-To: <64931@nixpkgs.nixlore.dev>
+References: <64931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#discussion_r308000036
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64931#issuecomment-515767341
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
-> @@ -0,0 +1,181 @@
-> [...]
-> +, enum34
-> +, typing
-> +, nose
-> +, isPy27
-> +}:
-> +
-> +let # import error "from pendulum import Pendulum" due to 2.x
-> +    pendulum1 = pendulum.overrideAttrs (super: rec {
-
-And not include it in pythonPackages
+@FRidh, does this require further action? Would my original approach work better maybe? Then `meta.platforms` can be evaluated without running into this (if nix is lazy enough).
