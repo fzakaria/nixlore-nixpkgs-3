@@ -1,36 +1,40 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "koral" <chahine.moreau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qutebrowser: 1.6.3 -> 1.7.0
-Date: Sun, 28 Jul 2019 09:18:57 +0000
-Message-ID: <65501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sip: 4.19.13 -> 4.19.18
+Date: Sun, 28 Jul 2019 09:18:58 +0000
+Message-ID: <65501.patch.4e68aea3f728@nixpkgs.nixlore.dev>
+In-Reply-To: <65501@nixpkgs.nixlore.dev>
+References: <65501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65501/commits/4e68aea3f72862689c11f8bd651395a07cb12dd0
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-Upgrade qutebrowser to latest version.
-
-###### Things done
-Upgraded sip and pyqt5 dependencies as well.
-Could not test execution of qutebrowser as it fails with `No module named 'PyQt5.QtQml'` error on my side; it used to fail with the same error before the upgrade to 1.7.0 so this is not related to this pull-request. This pull-request was actually an attempt at fixing this error, but even though it doesn't, the upgrade is still desirable.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sip/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65501
-base-commit: 4fb6c0298694470bf6710a9db80f0b3e3d95fb04
+diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+index 2b034897a784..2d78287508f3 100644
+--- a/pkgs/development/python-modules/sip/default.nix
++++ b/pkgs/development/python-modules/sip/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildPythonPackage rec {
+   pname = sip-module;
+-  version = "4.19.13";
++  version = "4.19.18";
+   format = "other";
+ 
+   disabled = isPyPy;
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/pyqt/sip/sip-${version}/sip-${version}.tar.gz";
+-    sha256 = "0pniq03jk1n5bs90yjihw3s3rsmjd8m89y9zbnymzgwrcl2sflz3";
++    url = "https://www.riverbankcomputing.com/static/Downloads/sip/${version}/sip-${version}.tar.gz";
++    sha256 = "07kyd56xgbb40ljb022rq82shgxprlbl0z27mpf1b6zd00w8dgf0";
+   };
+ 
+   configurePhase = ''
