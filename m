@@ -1,66 +1,61 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/67] pythonPackages.glob2: init at 0.7
-Date: Sun, 28 Jul 2019 07:58:11 +0000
-Message-ID: <65496.patch.e5f77fb6ba63@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/67] pythonPackages.nbval: 0.9.1 -> 0.9.2 fix broken build
+Date: Sun, 28 Jul 2019 07:58:12 +0000
+Message-ID: <65496.patch.49c265b8fefd@nixpkgs.nixlore.dev>
 In-Reply-To: <65496@nixpkgs.nixlore.dev>
 References: <65496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/e5f77fb6ba63b2d362b563b80c17db8921f4447e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/49c265b8fefdefa30c4949cad18d89be39319910
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed for poetry python 2.7 support
 ---
- .../python-modules/glob2/default.nix          | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/glob2/default.nix
+ .../python-modules/nbval/default.nix          | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/glob2/default.nix b/pkgs/development/python-modules/glob2/default.nix
-new file mode 100644
-index 000000000000..bce69bffff2f
---- /dev/null
-+++ b/pkgs/development/python-modules/glob2/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, python
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "glob2";
-+  version = "0.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "135bj8gm6vn45vv0phrvhyir36kfm17y7kmasxinv8lagk8dphw5";
-+  };
-+
-+  checkPhase = ''
-+    ${python.interpreter} test.py
-+  '';
-+
-+  meta = with lib; {
-+    description = "Version of the glob module that can capture patterns and supports recursive wildcards";
-+    homepage = https://github.com/miracle2k/python-glob2/;
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e20f12f9571..bdc8496e2d3b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -586,6 +586,8 @@ in {
+diff --git a/pkgs/development/python-modules/nbval/default.nix b/pkgs/development/python-modules/nbval/default.nix
+index c9ab72894efe..d4f9bea11b5b 100644
+--- a/pkgs/development/python-modules/nbval/default.nix
++++ b/pkgs/development/python-modules/nbval/default.nix
+@@ -15,21 +15,31 @@
  
-   glymur = callPackage ../development/python-modules/glymur { };
+ buildPythonPackage rec {
+   pname = "nbval";
+-  version = "0.9.1";
++  version = "0.9.2";
  
-+  glob2 = callPackage ../development/python-modules/glob2 { };
-+
-   glom = callPackage ../development/python-modules/glom { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3f18b87af4e94ccd073263dd58cd3eebabe9f5e4d6ab535b39d3af64811c7eda";
++    sha256 = "0g8xl4158ngyhiynrkk72jpawnk4isznbijz0w085g269fps0vp2";
+   };
  
-   goocalendar = callPackage ../development/python-modules/goocalendar { };
+-  LC_ALL = "en_US.UTF-8";
++  checkInputs = [
++    pytest
++    matplotlib
++    sympy
++    pytestcov
++  ];
+ 
+-  buildInputs = [ glibcLocales ];
+-  checkInputs = [ matplotlib sympy pytestcov ];
+-  propagatedBuildInputs = [ coverage ipykernel jupyter_client nbformat pytest six ];
++  propagatedBuildInputs = [
++    coverage
++    ipykernel
++    jupyter_client
++    nbformat
++    pytest
++    six
++  ];
+ 
+   checkPhase = ''
+-    pytest tests --current-env --ignore tests/test_timeouts.py
++    pytest tests --ignore tests/test_timeouts.py
+   '';
+ 
+   meta = with lib; {
