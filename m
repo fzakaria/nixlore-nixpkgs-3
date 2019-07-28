@@ -1,41 +1,56 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duc: optional x11/cairo
-Date: Sun, 28 Jul 2019 18:06:22 +0000
-Message-ID: <65517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duc: optional x11/cairo
+Date: Sun, 28 Jul 2019 18:06:23 +0000
+Message-ID: <65517.patch.6e9bd9385da8@nixpkgs.nixlore.dev>
+In-Reply-To: <65517@nixpkgs.nixlore.dev>
+References: <65517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65517/commits/6e9bd9385da811a79d0b711e14ee2e1ae02ca433
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow configuring it to only use the ncurses interface and also enable darwin hydra builds.
-
-```
-:; nix path-info -Sh '(with import ./. { }; [ duc (duc.override { enableCairo = false; }) ])'
-/nix/store/b8nhd2y7fl2k95670lqsl72ybb410d5b-duc-1.4.4     69.8M
-/nix/store/dmrc5kmcp675qfwqy29l9lc60qqhqjkm-duc-1.4.4     34.8M
-```
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also enable darwin hydra builds.
 ---
+ pkgs/tools/misc/duc/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65517
-base-commit: 9ff408a2a4cb784160afef9a43c73a7a37ba38c9
+diff --git a/pkgs/tools/misc/duc/default.nix b/pkgs/tools/misc/duc/default.nix
+index f5091ac9720a..82b29bb67f66 100644
+--- a/pkgs/tools/misc/duc/default.nix
++++ b/pkgs/tools/misc/duc/default.nix
+@@ -1,4 +1,10 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, tokyocabinet, cairo, pango, ncurses }:
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
++, tokyocabinet, ncurses
++, cairo ? null, pango ? null
++, enableCairo ? stdenv.isLinux
++}:
++
++assert enableCairo -> cairo != null && pango != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "duc-${version}";
+@@ -12,14 +18,18 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-  buildInputs = [ tokyocabinet cairo pango ncurses ];
++  buildInputs = [ tokyocabinet ncurses ] ++
++    stdenv.lib.optionals enableCairo [ cairo pango ];
++
++  configureFlags =
++    stdenv.lib.optionals (!enableCairo) [ "--disable-x11" "--disable-cairo" ];
+ 
+   meta = with stdenv.lib; {
+     homepage = http://duc.zevv.nl/;
+     description = "Collection of tools for inspecting and visualizing disk usage";
+     license = licenses.gpl2;
+ 
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+     maintainers = [ maintainers.lethalman ];
+   };
+ }
