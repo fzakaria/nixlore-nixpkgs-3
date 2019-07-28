@@ -1,39 +1,40 @@
 From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/77] libva: 2.4.1 -> 2.5.0
-Date: Sun, 28 Jul 2019 08:00:46 +0000
-Message-ID: <65497.patch.2c6661310331@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/77] mesa: 19.1.1 -> 19.1.3
+Date: Sun, 28 Jul 2019 08:00:47 +0000
+Message-ID: <65497.patch.d4ffb8d4ec68@nixpkgs.nixlore.dev>
 In-Reply-To: <65497@nixpkgs.nixlore.dev>
 References: <65497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/2c666131033129dfd6503eb162d3345e10d948fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/d4ffb8d4ec688488656ddfd917e2969c5116d119
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libva/default.nix | 4 ++--
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index 1c008130f65f..7aba75a1d235 100644
---- a/pkgs/development/libraries/libva/default.nix
-+++ b/pkgs/development/libraries/libva/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 2c5e4a8e034e..7b1b5a3cfa96 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -27,7 +27,7 @@
+ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-   name = "libva-${lib.optionalString minimal "minimal-"}${version}";
--  version = "2.4.1";
-+  version = "2.5.0";
+ let
+-  version = "19.1.1";
++  version = "19.1.3";
+   branch  = head (splitString "." version);
+ in
  
-   # update libva-utils and vaapiIntel as well
-   src = fetchFromGitHub {
-     owner  = "01org";
-     repo   = "libva";
-     rev    = version;
--    sha256 = "06kqff05jhd87yi53gyc2qivgg4sbf19qyznm9s4dyz92k04cl5c";
-+    sha256 = "0pys6blkh8ayxmxgfh7qrjzzcrzzn14z5d8q4a34ffqk90b6r93z";
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "10amy5sdmpjbskr3xazgk0jyli8xpgi0y1nsmjr76hx8nhb4n4bj";
++    sha256 = "1q5p4mw7zrklwx1is09knnb762zzk33xwhwp99fw25ax4ar60m44";
    };
  
-   outputs = [ "dev" "out" ];
+   prePatch = "patchShebangs .";
