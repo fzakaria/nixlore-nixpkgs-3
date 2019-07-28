@@ -1,53 +1,35 @@
-From: "Tobias Happ" <tobias.happ@gmx.de>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-tmux: init at 2019-03-22
-Date: Sun, 28 Jul 2019 18:43:00 +0000
-Message-ID: <65520.patch.c3dacc9095bd@nixpkgs.nixlore.dev>
-In-Reply-To: <65520@nixpkgs.nixlore.dev>
-References: <65520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-hybrid-material: init at 2018-11-12
+Date: Sun, 28 Jul 2019 18:43:12 +0000
+Message-ID: <65521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65520/commits/c3dacc9095bdd5feacc74bc15075544eb30c0d52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65521
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 311a3aac8a74..89903a86eaf5 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4457,6 +4457,17 @@ let
-     };
-   };
- 
-+  vim-tmux = buildVimPluginFrom2Nix {
-+    pname = "vim-tmux";
-+    version = "2019-03-22";
-+    src = fetchFromGitHub {
-+      owner = "tmux-plugins";
-+      repo = "vim-tmux";
-+      rev = "4e77341a2f8b9b7e41e81e9debbcecaea5987c85";
-+      sha256 = "16fgc0lx1jr8zbayanf5w677ssiw5xb8vwfaca295c8xlk760c3m";
-+    };
-+  };
-+
-   vim-tmux-navigator = buildVimPluginFrom2Nix {
-     pname = "vim-tmux-navigator";
-     version = "2019-01-29";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 83857d09634a..88f679e4652e 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -357,6 +357,7 @@ thinca/vim-themis
- thinca/vim-visualstar
- thosakwe/vim-flutter
- tikhomirov/vim-glsl
-+tmux-plugins/vim-tmux
- tomasr/molokai
- tomlion/vim-solidity
- tommcdo/vim-lion
+Add vim plugin `vim-hybrid-material`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65521
+base-commit: 9ff408a2a4cb784160afef9a43c73a7a37ba38c9
