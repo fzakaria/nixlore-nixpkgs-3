@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/67] python: jupyter_client: 5.2.4 -> 5.3.1
-Date: Sun, 28 Jul 2019 07:58:32 +0000
-Message-ID: <65496.patch.82b0f8645d98@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/67] python: jupyter_core: 4.4.0 -> 4.5.0
+Date: Sun, 28 Jul 2019 07:58:33 +0000
+Message-ID: <65496.patch.2d520729429f@nixpkgs.nixlore.dev>
 In-Reply-To: <65496@nixpkgs.nixlore.dev>
 References: <65496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/82b0f8645d98d29e15e87f621336cc0c1f58ba1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/2d520729429ff759d21c0b84b24e2eb2c02e6d03
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupyter_client/default.nix | 4 ++--
+ pkgs/development/python-modules/jupyter_core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
-index a4dc719b7afd..c3643e674c3b 100644
---- a/pkgs/development/python-modules/jupyter_client/default.nix
-+++ b/pkgs/development/python-modules/jupyter_client/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/development/python-modules/jupyter_core/default.nix b/pkgs/development/python-modules/jupyter_core/default.nix
+index e89154c0bc43..88679197be1c 100644
+--- a/pkgs/development/python-modules/jupyter_core/default.nix
++++ b/pkgs/development/python-modules/jupyter_core/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "jupyter_client";
--  version = "5.2.4";
-+  version = "5.3.1";
+   pname = "jupyter_core";
+-  version = "4.4.0";
++  version = "4.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b5f9cb06105c1d2d30719db5ffb3ea67da60919fb68deaefa583deccd8813551";
-+    sha256 = "98e8af5edff5d24e4d31e73bc21043130ae9d955a91aa93fc0bc3b1d0f7b5880";
+-    sha256 = "ba70754aa680300306c699790128f6fbd8c306ee5927976cbe48adacf240c0b7";
++    sha256 = "2c6e7c1e9f2ac45b5c2ceea5730bc9008d92fe59d0725eac57b04c0edfba24f7";
    };
  
-   checkInputs = [ ipykernel ipython mock pytest ];
+   checkInputs = [ pytest mock glibcLocales ];
