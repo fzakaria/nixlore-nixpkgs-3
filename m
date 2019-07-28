@@ -1,23 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/xdg: disable portals (again, again)
-Date: Sun, 28 Jul 2019 21:26:55 +0000
-Message-ID: <65449.c515796472@nixpkgs.nixlore.dev>
-In-Reply-To: <65449@nixpkgs.nixlore.dev>
-References: <65449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: 7.2.3 -> 8.0.2
+Date: Sun, 28 Jul 2019 21:34:43 +0000
+Message-ID: <65403.r267523529@nixpkgs.nixlore.dev>
+In-Reply-To: <65403@nixpkgs.nixlore.dev>
+References: <65403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65449#issuecomment-515796472
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65403#pullrequestreview-267523529
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`xdg-desktop-portal` was only factored outside of `flatpak` because of the usecase in https://github.com/NixOS/nixpkgs/pull/65449/commits/4cb9a1fa7d275b230ccb6859aecf5794a06d93c8.
+Just tested my personal setup with `dhcpcd` 8.0.1. In contrast to a traditional setup it doesn't set a default gateway and a default DNS server. Instead I use a local resolver and an always-on VPN and set routes to the VPN endpoint in an exit hook (see `dhcpcd-run-hooks(8)` for further reference). I just used this change for half a day and tested several scenarios including reboots and network changes and I didn't encounter any regressions. Also tested `nixos.tests.networking.scripted.privacy.x86_64-linux`, `nixos.tests.networking.scripted.dhcpSimple.x86_64-linux` and `nixos.tests.networking.scripted.macvlan.x86_64-linux`.
 
-Since it's directly related to flatpak it's pulling in all those dependencies, it doesn't belong default.
-The name `xdg` doesn't really have relation to the other xdg modules which are just for freedesktop specs.
-And I think the closure was 604MiB.
-
-> Could we have GTK_USE_PORTAL just be conditional on xdg.extraPortals being non-empty? That way we avoid another option.
-
-See description https://github.com/NixOS/nixpkgs/pull/65449/commits/4cb9a1fa7d275b230ccb6859aecf5794a06d93c8. Really shouldn't be set default like that.
+However it would be awesome to have some more people who could test this :)
