@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/77] python3Packages.ipykernel: 5.1.0 -> 5.1.1
-Date: Sun, 28 Jul 2019 08:00:24 +0000
-Message-ID: <65497.patch.6fd572675958@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/77] python: ipywidgets: 7.4.2 -> 7.5.0
+Date: Sun, 28 Jul 2019 08:00:25 +0000
+Message-ID: <65497.patch.68433031c392@nixpkgs.nixlore.dev>
 In-Reply-To: <65497@nixpkgs.nixlore.dev>
 References: <65497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/6fd572675958f7dd25358bcb85321f7bc866ff36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/68433031c392b579b6042f5d287cacf9e6506b49
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipykernel/default.nix | 4 ++--
+ pkgs/development/python-modules/ipywidgets/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
-index 043f58cfa5d4..94494ed7854f 100644
---- a/pkgs/development/python-modules/ipykernel/default.nix
-+++ b/pkgs/development/python-modules/ipykernel/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
+index b91b5d7a775b..fd71569e293e 100644
+--- a/pkgs/development/python-modules/ipywidgets/default.nix
++++ b/pkgs/development/python-modules/ipywidgets/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
-   pname = "ipykernel";
--  version = "5.1.0";
-+  version = "5.1.1";
-   disabled = pythonOlder "3.4";
+   pname = "ipywidgets";
+-  version = "7.4.2";
++  version = "7.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0fc0bf97920d454102168ec2008620066878848fcfca06c22b669696212e292f";
-+    sha256 = "f0e962052718068ad3b1d8bcc703794660858f58803c3798628817f492a8769c";
+-    sha256 = "a3e224f430163f767047ab9a042fc55adbcab0c24bbe6cf9f306c4f89fdf0ba3";
++    sha256 = "cb263c6974aca902d00a435711823bb4aaf6614a5f997f517e15fa84151e8fa2";
    };
  
-   checkInputs = [ pytest nose ];
+   # Tests are not distributed
