@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix string misuse
-Date: Sun, 28 Jul 2019 07:17:37 +0000
-Message-ID: <65367.c515739316@nixpkgs.nixlore.dev>
-In-Reply-To: <65367@nixpkgs.nixlore.dev>
-References: <65367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: update packages
+Date: Sun, 28 Jul 2019 07:17:55 +0000
+Message-ID: <65222.c515739329@nixpkgs.nixlore.dev>
+In-Reply-To: <65222@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65367#issuecomment-515739316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-515739329
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
