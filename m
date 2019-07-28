@@ -1,35 +1,50 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlc: use wrapQtAppsHook
-Date: Sun, 28 Jul 2019 18:23:35 +0000
-Message-ID: <65518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: use wrapQtAppsHook
+Date: Sun, 28 Jul 2019 18:23:36 +0000
+Message-ID: <65518.patch.20b09bee14cd@nixpkgs.nixlore.dev>
+In-Reply-To: <65518@nixpkgs.nixlore.dev>
+References: <65518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65518/commits/20b09bee14cd3768ec8036f5533b3bf23b224da4
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Since #54525 Qt Apps should use `wrapQtAppsHook`, this PR introduces this for the `vlc` package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/vlc/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65518
-base-commit: 9ff408a2a4cb784160afef9a43c73a7a37ba38c9
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index e9fc0b4feda3..8979e9790b4e 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -9,7 +9,7 @@
+ , libass, libva, libdvbpsi, libdc1394, libraw1394, libopus
+ , libvdpau, libsamplerate, live555, fluidsynth, wayland, wayland-protocols
+ , onlyLibVLC ? false
+-, withQt5 ? true, qtbase ? null, qtsvg ? null, qtx11extras ? null
++, withQt5 ? true, qtbase ? null, qtsvg ? null, qtx11extras ? null, wrapQtAppsHook ? null
+ , jackSupport ? false
+ , removeReferencesTo
+ , chromecastSupport ? true, protobuf, libmicrodns
+@@ -21,7 +21,7 @@
+ 
+ with stdenv.lib;
+ 
+-assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null);
++assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null && wrapQtAppsHook != null);
+ 
+ stdenv.mkDerivation rec {
+   name = "vlc-${version}";
+@@ -49,7 +49,8 @@ stdenv.mkDerivation rec {
+     ++ optional jackSupport libjack2
+     ++ optionals chromecastSupport [ protobuf libmicrodns ];
+ 
+-  nativeBuildInputs = [ autoreconfHook perl pkgconfig removeReferencesTo ];
++  nativeBuildInputs = [ autoreconfHook perl pkgconfig removeReferencesTo ]
++    ++ optionals withQt5 [ wrapQtAppsHook ];
+ 
+   enableParallelBuilding = true;
+ 
