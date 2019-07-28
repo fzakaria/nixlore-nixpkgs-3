@@ -1,15 +1,15 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Sat, 27 Jul 2019 23:58:58 +0000
-Message-ID: <65283.c515721735@nixpkgs.nixlore.dev>
-In-Reply-To: <65283@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackage-packages.nix: gdk_pixbuf -> gdk-pixbuf
+Date: Sun, 28 Jul 2019 00:17:21 +0000
+Message-ID: <65487.merged.1564273041@nixpkgs.nixlore.dev>
+In-Reply-To: <65487@nixpkgs.nixlore.dev>
+References: <65487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#issuecomment-515721735
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65487
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Thank you for your comments, there were quite a few changes, so please have another look.
+Merged into staging as cc79535f6f499368ecb55e388b64a6c5f8d16cc4.
