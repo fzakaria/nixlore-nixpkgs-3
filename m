@@ -1,35 +1,59 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyTelegramBotAPI: Init at 3.6.6
-Date: Sun, 28 Jul 2019 16:42:52 +0000
-Message-ID: <65509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyTelegramBotAPI: Init at 3.6.6
+Date: Sun, 28 Jul 2019 16:42:53 +0000
+Message-ID: <65509.patch.f110d2f30801@nixpkgs.nixlore.dev>
+In-Reply-To: <65509@nixpkgs.nixlore.dev>
+References: <65509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65509/commits/f110d2f30801a32333f24ef5c436622bd5fbcb3e
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm using the library…
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../pyTelegramBotAPI/default.nix              | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyTelegramBotAPI/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65509
-base-commit: ca3f1c20d7fb0847fbcc8e9eb9c6436efbf9f62a
+diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
+new file mode 100644
+index 000000000000..cb91196fc7e6
+--- /dev/null
++++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
+@@ -0,0 +1,20 @@
++{ lib, buildPythonPackage, fetchPypi, requests }:
++
++buildPythonPackage rec {
++  pname = "pyTelegramBotAPI";
++  version = "3.6.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "00vycd7jvfnzmvmmhkjx9vf40vkcrwv7adas5i81r2jhjy7sks54";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  meta = with lib; {
++    homepage = "https://github.com/eternnoir/pyTelegramBotAPI";
++    description = "A simple, but extensible Python implementation for the Telegram Bot API";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ das_j ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dadf8571cbcb..458a762b32fb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -979,6 +979,8 @@ in {
+ 
+   pystache = callPackage ../development/python-modules/pystache { };
+ 
++  pytelegrambotapi = callPackage ../development/python-modules/pyTelegramBotAPI { };
++
+   pytesseract = callPackage ../development/python-modules/pytesseract { };
+ 
+   pytest-click = callPackage ../development/python-modules/pytest-click { };
