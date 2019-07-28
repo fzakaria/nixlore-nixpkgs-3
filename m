@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/77] python: tqdm: 4.32.1 -> 4.32.2
-Date: Sun, 28 Jul 2019 08:00:34 +0000
-Message-ID: <65497.patch.685386d8d7bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/77] python: widgetsnbextension: 3.4.2 -> 3.5.0
+Date: Sun, 28 Jul 2019 08:00:35 +0000
+Message-ID: <65497.patch.36162c8c9998@nixpkgs.nixlore.dev>
 In-Reply-To: <65497@nixpkgs.nixlore.dev>
 References: <65497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/685386d8d7bba02021ae15b11551084349e7bc34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/36162c8c999815ef9e929231697845743a5dffde
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tqdm/default.nix | 4 ++--
+ .../development/python-modules/widgetsnbextension/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
-index c5701902e08c..f6038acc1cab 100644
---- a/pkgs/development/python-modules/tqdm/default.nix
-+++ b/pkgs/development/python-modules/tqdm/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/widgetsnbextension/default.nix b/pkgs/development/python-modules/widgetsnbextension/default.nix
+index ab2bd9c4eb18..b2329f4f9633 100644
+--- a/pkgs/development/python-modules/widgetsnbextension/default.nix
++++ b/pkgs/development/python-modules/widgetsnbextension/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "tqdm";
--  version = "4.32.1";
-+  version = "4.32.2";
+   pname = "widgetsnbextension";
+-  version = "3.4.2";
++  version = "3.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0a860bf2683fdbb4812fe539a6c22ea3f1777843ea985cb8c3807db448a0f7ab";
-+    sha256 = "25d4c0ea02a305a688e7e9c2cdc8f862f989ef2a4701ab28ee963295f5b109ab";
+-    sha256 = "fa618be8435447a017fd1bf2c7ae922d0428056cfc7449f7a8641edf76b48265";
++    sha256 = "8c9b4d73e388f2484296be18432d3cc0b8d59de243079a0db16a56c5571e1f86";
    };
  
-   buildInputs = [ nose coverage glibcLocales flake8 ];
+   propagatedBuildInputs = [ notebook ];
