@@ -1,69 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/67] pythonPackages.pycurl: 7.43.0.2 -> 7.43.0.3
-Date: Sun, 28 Jul 2019 07:58:09 +0000
-Message-ID: <65496.patch.f10553883d5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/67] pythonPackages.jsonschema: 2.6.0 -> 3.0.1
+Date: Sun, 28 Jul 2019 07:58:10 +0000
+Message-ID: <65496.patch.ba4384d8650d@nixpkgs.nixlore.dev>
 In-Reply-To: <65496@nixpkgs.nixlore.dev>
 References: <65496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/f10553883d5bdb964a497680b77ac73d42cebddc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/ba4384d8650de330fd218f08e8679e1d486bd1dc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycurl/default.nix         | 31 ++++++++++++-------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ .../python-modules/jsonschema/default.nix     | 48 +++++++++++++------
+ 1 file changed, 34 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index 9fb27c88c029..93ea1e6734be 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -11,27 +11,34 @@
+diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
+index db6be9f99182..dfff4ac42656 100644
+--- a/pkgs/development/python-modules/jsonschema/default.nix
++++ b/pkgs/development/python-modules/jsonschema/default.nix
+@@ -1,31 +1,51 @@
+-{ stdenv, buildPythonPackage, fetchPypi, python
+-, nose, mock, vcversioner, functools32 }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, attrs
++, pyrsistent
++, setuptools
++, six
++, functools32
++, setuptools_scm
++, perf
++, twisted
++, python
++}:
  
  buildPythonPackage rec {
-   pname = "pycurl";
--  version = "7.43.0.2";
-+  version = "7.43.0.3";
-   disabled = isPyPy; # https://github.com/pycurl/pycurl/issues/208
+   pname = "jsonschema";
+-  version = "2.6.0";
++  version = "3.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0f0cdfc7a92d4f2a5c44226162434e34f7d6967d3af416a6f1448649c09a25a4";
-+    sha256 = "13nsvqhvnmnvfk75s8iynqsgszyv06cjp4drd3psi7zpbh63623g";
+-    sha256 = "00kf3zmpp9ya4sydffpifn0j0mzm342a2vzh82p6r0vh10cg7xbg";
++    sha256 = "03g20i1xfg4qdlk4475pl4pp7y0h37g1fbgs5qhy678q9xb822hc";
    };
  
--  buildInputs = [ curl openssl.out ];
--  nativeBuildInputs = [ curl ];
-+  buildInputs = [
-+    curl
-+    openssl.out
+-  checkInputs = [ nose mock vcversioner ];
+-  propagatedBuildInputs = [ functools32 ];
++  nativeBuildInputs = [
++    setuptools_scm
 +  ];
  
--  checkInputs = [ bottle pytest nose flaky ];
-+  nativeBuildInputs = [
-+    curl
+-  postPatch = ''
+-    substituteInPlace jsonschema/tests/test_jsonschema_test_suite.py \
+-      --replace "python" "${python.pythonForBuild.interpreter}"
+-  '';
++  propagatedBuildInputs = [
++    attrs
++    pyrsistent
++    setuptools
++    six
++    functools32
 +  ];
 +
 +  checkInputs = [
-+    bottle
-+    pytest
-+    nose
-+    flaky
++    twisted
++    perf
 +  ];
  
    checkPhase = ''
--    py.test -k "not ssh_key_cb_test \
--                and not test_libcurl_ssl_gnutls \
--                and not test_libcurl_ssl_nss \
--                and not test_libcurl_ssl_openssl \
--                and not test_libcurl_ssl_unrecognized \
--                and not test_request_with_verifypeer \
--                and not test_ssl_in_static_libs" tests
-+    pytest tests -k "not test_ssl_in_static_libs \
-+                     and not test_keyfunction \
-+                     and not test_keyfunction_bogus_return"
+-    nosetests
++    ${python.interpreter} setup.py test --test-suite=jsonschema.tests
    '';
  
-   preConfigure = ''
+-  meta = with stdenv.lib; {
+-    homepage = https://github.com/Julian/jsonschema;
++  meta = with lib; {
+     description = "An implementation of JSON Schema validation for Python";
++    homepage = https://github.com/Julian/jsonschema;
+     license = licenses.mit;
+-    maintainers = with maintainers; [ domenkozar ];
++    maintainers = with maintainers; [ costrouc domenkozar ];
+   };
+ }
