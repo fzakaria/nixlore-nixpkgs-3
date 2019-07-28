@@ -1,21 +1,37 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5*: Enforce strict compatible version paths
-Date: Sun, 28 Jul 2019 21:56:04 +0000
-Message-ID: <65526.c515798414@nixpkgs.nixlore.dev>
-In-Reply-To: <65526@nixpkgs.nixlore.dev>
-References: <65526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poezio: 0.12 -> 0.12.1
+Date: Sun, 28 Jul 2019 22:00:15 +0000
+Message-ID: <65529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65526#issuecomment-515798414
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65529
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At least for the input method, I found out that Qt is able to resolve the one I use. I assume, though, it may not end up being true for all of them.
+###### Motivation for this change
 
-It looks like you are using I-Bus, right? I-Bus is built into Qt. I would be very impressed if you broke it :grinning:  I would not have a problem if we wanted to say "I-Bus is the only officially-supported input method for Qt," but we have others (at least fcitx) in Nixpkgs.
+Upgrade to latest upstream version, 0.12 -> 0.12.1.
 
-> I don't think it'd be enough; I think any file access would need to be checked. Isn't there more than `.so` resources that can be loaded, like QML resources and such? (Though I'm not sure.)
+Fixing the failed build due to pytest not being in ```checkInput```.
 
-Qt only detects version mismatches in the shared object files. The mismatch only occurs because of the order that `dlopen` searches for dependencies. Basically, plugin shared objects get the opportunity to override the `RUNPATH` of the process that's loading them, and that's why you get a mismatch. If `dlopen` processed search paths in the opposite order, the plugin would be forced to use the application's library versions—this is OK because Qt maintains strict ABI compatibility rules for plugins, and it's actually how it works correctly on other distros. But you're right, the only way to be strict about compatibility is to rewrite the kernel (or at least libc) or use a chroot solution like Flatpak.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65529
+base-commit: 872b55a8c1c7fa110f26d5f29a8dc45f43bb267d
