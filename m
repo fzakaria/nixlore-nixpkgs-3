@@ -1,33 +1,50 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/67] Staging next
-Date: Sun, 28 Jul 2019 07:58:00 +0000
-Message-ID: <65496@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/67] cmake: use multiple outputs for GNUInstallDirs
+Date: Sun, 28 Jul 2019 07:58:01 +0000
+Message-ID: <65496.patch.c0d2f9245909@nixpkgs.nixlore.dev>
+In-Reply-To: <65496@nixpkgs.nixlore.dev>
+References: <65496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/c0d2f924590918b0176aaf1f84ccf372ce4f13c4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+CMake contains a module for more granular installation directories:
 
-###### Things done
+https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Let’s set the paths so that projects using the module can be more
+easily split into multiple outputs.
 ---
+ .../tools/build-managers/cmake/setup-hook.sh       | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65496
-base-commit: f441d3e3a534197250f29f79bfa9ce0f4c4812c9
+diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+index f095103ee044..0df64bc34c89 100755
+--- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+@@ -68,8 +68,20 @@ cmakeConfigurePhase() {
+     # executable. This flag makes the shared library accessible from its
+     # nix/store directory.
+     cmakeFlags="-DCMAKE_INSTALL_NAME_DIR=${!outputLib}/lib $cmakeFlags"
++
++    # This ensures correct paths with multiple output derivations
++    # It requires the project to use variables from GNUInstallDirs module
++    # https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html
++    cmakeFlags="-DCMAKE_INSTALL_BINDIR=${!outputBin}/bin $cmakeFlags"
++    cmakeFlags="-DCMAKE_INSTALL_SBINDIR=${!outputBin}/sbin $cmakeFlags"
++    cmakeFlags="-DCMAKE_INSTALL_INCLUDEDIR=${!outputInclude}/include $cmakeFlags"
++    cmakeFlags="-DCMAKE_INSTALL_OLDINCLUDEDIR=${!outputInclude}/include $cmakeFlags"
++    cmakeFlags="-DCMAKE_INSTALL_MANDIR=${!outputMan}/share/man $cmakeFlags"
++    cmakeFlags="-DCMAKE_INSTALL_INFODIR=${!outputInfo}/share/info $cmakeFlags"
++    cmakeFlags="-DCMAKE_INSTALL_DOCDIR=${!outputDoc}/share/doc/${shareDocName} $cmakeFlags"
+     cmakeFlags="-DCMAKE_INSTALL_LIBDIR=${!outputLib}/lib $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_INCLUDEDIR=${!outputDev}/include $cmakeFlags"
++    cmakeFlags="-DCMAKE_INSTALL_LIBEXECDIR=${!outputLib}/libexec $cmakeFlags"
++    cmakeFlags="-DCMAKE_INSTALL_LOCALEDIR=${!outputLib}/share/locale $cmakeFlags"
+ 
+     # Avoid cmake resetting the rpath of binaries, on make install
+     # And build always Release, to ensure optimisation flags
