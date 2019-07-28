@@ -1,15 +1,17 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add zfs replication
-Date: Sun, 28 Jul 2019 18:34:06 +0000
-Message-ID: <65407.c515784706@nixpkgs.nixlore.dev>
-In-Reply-To: <65407@nixpkgs.nixlore.dev>
-References: <65407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupatch: apply patches for CVE-2019-1363 and CVE-2019-13638
+Date: Sun, 28 Jul 2019 18:51:44 +0000
+Message-ID: <65498.r267518020@nixpkgs.nixlore.dev>
+In-Reply-To: <65498@nixpkgs.nixlore.dev>
+References: <65498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65407#issuecomment-515784706
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65498#pullrequestreview-267518020
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done a little more tidying.  Let me know if there is anything else I've overlooked.  I'll resolve the merge conflict once the review starts looking like it's wrapping up.
+Approved.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
