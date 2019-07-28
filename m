@@ -1,20 +1,24 @@
-From: "blueyed" <blueyed@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing LibLUV dependency for most recent neovim versions
-Date: Sun, 28 Jul 2019 06:53:02 +0000
-Message-ID: <64400.c515738144@nixpkgs.nixlore.dev>
-In-Reply-To: <64400@nixpkgs.nixlore.dev>
-References: <64400@nixpkgs.nixlore.dev>
+Subject: Re: Cannot set default cpu frequency governor
+Date: Sun, 28 Jul 2019 09:05:29 +0000
+Message-ID: <64368.c515745978@nixpkgs.nixlore.dev>
+In-Reply-To: <64368@nixpkgs.nixlore.dev>
+References: <64368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400#issuecomment-515738144
-X-GitHub-Login: blueyed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64368#issuecomment-515745978
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Preferably, we should also get the Neovim build to accept a dynamic library.
+> Aah, so it turns out that nixos-hardware disables the setting if tlp is enabled:
+> 
+> https://github.com/NixOS/nixos-hardware/blob/54268d11ae4e7a35e6085c5561a8d585379e5c73/common/pc/laptop/default.nix#L6-L10
+> 
+> So either disabling tlp or configuring tlp itself to set the governor you want should fix the problem.
 
-Are you referring to Neovim itself, or your build of it?
-(Neovim itself should not require a static library - it only does so internally when using its bundled deps / third-party build, but that should not be used usually with distributions in the first place)
+Hey,
+thanks - enabling `tlp` in the nixos `configuration.nix` and providing some `extraConfigs` like setting the governor seems to work as expected.
 
-I have this for example (in CMakeCache.txt): `LIBLUV_LIBRARY:FILEPATH=/usr/lib/libluv.so`.
+It may be worth to add a hint in to the `powerManagement` and / or `powerManagement.cpuFreqGovernor` settings ;-)
