@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/67] python: xarray: 0.12.2 -> 0.12.3
-Date: Sun, 28 Jul 2019 07:58:36 +0000
-Message-ID: <65496.patch.7d0603501a4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/67] python: toolz: 0.9.0 -> 0.10.0
+Date: Sun, 28 Jul 2019 07:58:37 +0000
+Message-ID: <65496.patch.b038b6db3d28@nixpkgs.nixlore.dev>
 In-Reply-To: <65496@nixpkgs.nixlore.dev>
 References: <65496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/7d0603501a4ea74e33a7604880a61c1fc21257e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/b038b6db3d28421e71005c6d917dc9ebac908cb7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xarray/default.nix | 4 ++--
+ pkgs/development/python-modules/toolz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-index 930729c052e1..de4be0620013 100644
---- a/pkgs/development/python-modules/xarray/default.nix
-+++ b/pkgs/development/python-modules/xarray/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/toolz/default.nix b/pkgs/development/python-modules/toolz/default.nix
+index 974e3a43bc7c..7f506e564139 100644
+--- a/pkgs/development/python-modules/toolz/default.nix
++++ b/pkgs/development/python-modules/toolz/default.nix
+@@ -6,11 +6,11 @@
  
- buildPythonPackage rec {
-   pname = "xarray";
--  version = "0.12.2";
-+  version = "0.12.3";
+ buildPythonPackage rec{
+   pname = "toolz";
+-  version = "0.9.0";
++  version = "0.10.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0wlpyzxdhcc043g9sjbrflky7xwdyq487v64i532zb2fpjskd59s";
-+    sha256 = "9310e610af988acb57a2627b10025a250bcbe172e66d3750a6dd3b3c5357da56";
+-    sha256 = "929f0a7ea7f61c178bd951bdae93920515d3fbdbafc8e6caf82d752b9b3b31c9";
++    sha256 = "08fdd5ef7c96480ad11c12d472de21acd32359996f69a5259299b540feba4560";
    };
  
-   checkInputs = [ pytest ];
+   checkInputs = [ nose ];
