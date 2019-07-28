@@ -1,23 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: 0.20.0 -> 0.20.2
-Date: Sun, 28 Jul 2019 05:33:51 +0000
-Message-ID: <65421.rc307986059@nixpkgs.nixlore.dev>
-In-Reply-To: <65421.patch.583a82cb2f58@nixpkgs.nixlore.dev>
-References: <65421@nixpkgs.nixlore.dev> <65421.patch.583a82cb2f58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-mpris: init at 0.2.3
+Date: Sun, 28 Jul 2019 05:46:30 +0000
+Message-ID: <65340.rc307986350@nixpkgs.nixlore.dev>
+In-Reply-To: <65340.rc307976026@nixpkgs.nixlore.dev>
+References: <65340@nixpkgs.nixlore.dev> <65340.rc307976026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65421#discussion_r307986059
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65340#discussion_r307986350
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
-> @@ -105,7 +105,7 @@ stdenv.mkDerivation rec {
->  
->    meta = with stdenv.lib; {
->      description = "Statically typed, imperative programming language";
-> -    homepage = https://nim-lang.org/;
-> +    homepage = "https://nim-lang.org/";
+> diff --git a/pkgs/tools/audio/mpd-mpris/default.nix b/pkgs/tools/audio/mpd-mpris/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "An implementation of the MPRIS protocol for MPD";
+> +    homepage = "https://github.com/natsukagami/mpd-mpris";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ doronbehar ];
+> +    platforms = platforms.all;
 
-Any particular reason for turning this into a string?
+Sure, that should work. Better to be conservative.
