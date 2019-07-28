@@ -1,50 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/67] python3.pkgs.ipython: 7.5.0 -> 7.6.1
-Date: Sun, 28 Jul 2019 07:58:27 +0000
-Message-ID: <65496.patch.c2bcf46a8ab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/67] python: Cython: 0.29.10 -> 0.29.12
+Date: Sun, 28 Jul 2019 07:58:28 +0000
+Message-ID: <65496.patch.48ddd8178045@nixpkgs.nixlore.dev>
 In-Reply-To: <65496@nixpkgs.nixlore.dev>
 References: <65496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/c2bcf46a8ab4df671ba714a0d30f3b0182ad595a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/48ddd8178045eb06cf7ffd5eea06b4403cc72def
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipython/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/Cython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index f94b690b7f7b..14b083ab500c 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -22,25 +22,18 @@
+diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+index 3c685e0f34bc..13eb58baa0a0 100644
+--- a/pkgs/development/python-modules/Cython/default.nix
++++ b/pkgs/development/python-modules/Cython/default.nix
+@@ -25,11 +25,11 @@ let
  
- buildPythonPackage rec {
-   pname = "ipython";
--  version = "7.5.0";
-+  version = "7.6.1";
-   disabled = pythonOlder "3.5";
+ in buildPythonPackage rec {
+   pname = "Cython";
+-  version = "0.29.10";
++  version = "0.29.12";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e840810029224b56cd0d9e7719dc3b39cf84d577f8ac686547c8ba7a06eeab26";
-+    sha256 = "11067ab11d98b1e6c7f0993506f7a5f8a91af420f7e82be6575fcb7a6ca372a0";
+-    sha256 = "26229570d6787ff3caa932fe9d802960f51a89239b990d275ae845405ce43857";
++    sha256 = "20da832a5e9a8e93d1e1eb64650258956723940968eb585506531719b55b804f";
    };
  
-   prePatch = lib.optionalString stdenv.isDarwin ''
-     substituteInPlace setup.py --replace "'gnureadline'" " "
-   '';
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/ipython/ipython/commit/e1b53e9ef91a43b9e275bb9e48b4253218375d87.patch";
--      sha256 = "sha256:0q7zsgalwxss6aikhakbdkvvz0g4ac4sa3ncrklm74ksqh56rsgb";
--    })
--  ];
--
-   buildInputs = [ glibcLocales ];
- 
-   checkInputs = [ nose pygments ];
+   nativeBuildInputs = [
