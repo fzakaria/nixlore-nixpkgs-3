@@ -1,23 +1,17 @@
-From: "Gonzih" <Gonzih@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd: init at 2019-07-26
-Date: Sun, 28 Jul 2019 00:35:39 +0000
-Message-ID: <65436.rc307981517@nixpkgs.nixlore.dev>
-In-Reply-To: <65436.rc307981349@nixpkgs.nixlore.dev>
-References: <65436@nixpkgs.nixlore.dev> <65436.rc307981349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgdata: add gnome-online-accounts to propagatedBuildInputs
+Date: Sun, 28 Jul 2019 00:40:27 +0000
+Message-ID: <65442.c515723549@nixpkgs.nixlore.dev>
+In-Reply-To: <65442@nixpkgs.nixlore.dev>
+References: <65442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65436#discussion_r307981517
-X-GitHub-Login: Gonzih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65442#issuecomment-515723549
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, fetchFromGitHub, buildGoModule }:
-> +
-> +buildGoModule rec {
-> +  pname = "linkerd";
-> +  version = "065dd3ec9d4b84c90383b31be16ccadd34a8ab0d";
+Added the Meson patches. They seem to work ok and all reverse-dependencies build.
 
-Thanks! Fixed!
+EDIT: Oops, hang on, I used patches from the merge requests. Let me change it to use the master commits in case the MRs disappear.
