@@ -1,36 +1,36 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/67] pythonPackages.requests: 2.21.0 -> 2.22.0
-Date: Sun, 28 Jul 2019 07:58:25 +0000
-Message-ID: <65496.patch.abc9221996c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/67] pythonPackages.pyyaml: 5.1 -> 5.1.1
+Date: Sun, 28 Jul 2019 07:58:26 +0000
+Message-ID: <65496.patch.de6fc7fb97ca@nixpkgs.nixlore.dev>
 In-Reply-To: <65496@nixpkgs.nixlore.dev>
 References: <65496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/abc9221996c8b619ddd8e9304431e6e549c1dbf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65496/commits/de6fc7fb97caef3934aabaab4b1dc933afd39700
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/requests/default.nix | 4 ++--
+ pkgs/development/python-modules/pyyaml/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index 063c6d950711..260c03295760 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
+index 84dfb549fe1c..9663d9ab04bf 100644
+--- a/pkgs/development/python-modules/pyyaml/default.nix
++++ b/pkgs/development/python-modules/pyyaml/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "requests";
--  version = "2.21.0";
-+  version = "2.22.0";
+   pname = "PyYAML";
+-  version = "5.1";
++  version = "5.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "502a824f31acdacb3a35b6690b5fbf0bc41d63a24a45c4004352b0242707598e";
-+    sha256 = "11e007a8a2aa0323f5a921e9e6a2d7e4e67d9877e85773fba9ba6419025cbeb4";
+-    sha256 = "436bc774ecf7c103814098159fbb84c2715d25980175292c648f2da143909f95";
++    sha256 = "b4bb4d3f5e232425e25dda21c070ce05168a786ac9eda43768ab7f3ac2770955";
    };
  
-   nativeBuildInputs = [ pytest ];
+   # force regeneration using Cython
