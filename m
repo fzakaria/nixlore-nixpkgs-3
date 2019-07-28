@@ -1,56 +1,39 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poezio: 0.12 -> 0.12.1
-Date: Sun, 28 Jul 2019 22:00:16 +0000
-Message-ID: <65529.patch.f4ce7887ce5b@nixpkgs.nixlore.dev>
-In-Reply-To: <65529@nixpkgs.nixlore.dev>
-References: <65529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sogo: Init at 4.0.8
+Date: Sun, 28 Jul 2019 22:09:52 +0000
+Message-ID: <65530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65529/commits/f4ce7887ce5b550d6bbd1445c615bf9e2ae5ad5d
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65530
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving the source to GitHub from dev.louiz.org.
----
- .../instant-messengers/poezio/default.nix      | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+I know this isn't the most beautiful code, but gnustep doesn't really
+like the way nix handles the dependencies and would rather write every
+library and binary to the same directory.
 
-diff --git a/pkgs/applications/networking/instant-messengers/poezio/default.nix b/pkgs/applications/networking/instant-messengers/poezio/default.nix
-index b5fa1ccc2f41..31c9fb4e7c3f 100644
---- a/pkgs/applications/networking/instant-messengers/poezio/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/poezio/default.nix
-@@ -1,22 +1,24 @@
--{ lib, buildPythonApplication, fetchurl, pythonOlder
-+{ lib, buildPythonApplication, fetchFromGitHub, pythonOlder
- , pytest, aiodns, slixmpp, pyinotify, potr, mpd2, cffi, pkgconfig }:
- buildPythonApplication rec {
--    name = "poezio-${version}";
--    version = "0.12";
-+    pname = "poezio";
-+    version = "0.12.1";
- 
-     disabled = pythonOlder "3.4";
- 
--    buildInputs = [ pytest ];
-+    checkInputs = [ pytest ];
-     propagatedBuildInputs = [ aiodns slixmpp pyinotify potr mpd2 cffi ];
-     nativeBuildInputs = [ pkgconfig ];
- 
--    src = fetchurl {
--      url = "http://dev.louiz.org/attachments/download/129/${name}.tar.gz";
--      sha256 = "11n9x82xyjwbqk28lsfnvqwn8qc9flv6w2c64camh6j3148ykpvz";
-+    src = fetchFromGitHub {
-+      owner = pname;
-+      repo = pname;
-+      rev = "v${version}";
-+      sha256 = "04qnsr0l12i55k6xl4q4akx317gai9wv5f1wpkfkq01wp181i5ll";
-     };
- 
-     checkPhase = ''
--      py.test
-+      pytest
-     '';
- 
-     meta = with lib; {
+###### Motivation for this change
+
+I also have a module for this, but that's for a later PR.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65530
+base-commit: 239fffc90d792b5362a20ec1a009978de7b8f91a
