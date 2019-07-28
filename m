@@ -1,27 +1,15 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] scikits-odes: init at 2.4.0
-Date: Sun, 28 Jul 2019 10:46:58 +0000
-Message-ID: <64195.rc307995697@nixpkgs.nixlore.dev>
-In-Reply-To: <64195.rc305578670@nixpkgs.nixlore.dev>
-References: <64195@nixpkgs.nixlore.dev> <64195.rc305578670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm.elmPackages: Update elm-analyse and node2nix
+Date: Sun, 28 Jul 2019 13:09:55 +0000
+Message-ID: <64486.c515761618@nixpkgs.nixlore.dev>
+In-Reply-To: <64486@nixpkgs.nixlore.dev>
+References: <64486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64195#discussion_r307995697
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64486#issuecomment-515761618
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sundials/3.x.nix b/pkgs/development/libraries/sundials/3.x.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ python ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Suite of nonlinear differential/algebraic equation solvers";
-> +    homepage    = https://computation.llnl.gov/projects/sundials;
-> +    platforms   = platforms.all;
-> +    maintainers = [ maintainers.idontgetoutmuch ];
-
-I am happing to be maintainer.
+is there something I should do to increase probability of this being merged? I have no problem with investing more time to this.
