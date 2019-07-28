@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
-Date: Sun, 28 Jul 2019 08:12:31 +0000
-Message-ID: <65026.r267495249@nixpkgs.nixlore.dev>
-In-Reply-To: <65026@nixpkgs.nixlore.dev>
-References: <65026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove unmaintained npm2nix; node2nix is now
+Date: Sun, 28 Jul 2019 09:01:17 +0000
+Message-ID: <64913.c515745717@nixpkgs.nixlore.dev>
+In-Reply-To: <64913@nixpkgs.nixlore.dev>
+References: <64913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#pullrequestreview-267495249
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64913#issuecomment-515745717
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Updated the commit message to match the requirements in CONTRIBUTING.md.
