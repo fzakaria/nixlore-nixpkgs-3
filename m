@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/77] python: statsmodels: 0.10.0 -> 0.10.1
-Date: Sun, 28 Jul 2019 08:00:53 +0000
-Message-ID: <65497.patch.d09a85de5e93@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/77] python: Cython: 0.29.12 -> 0.29.13
+Date: Sun, 28 Jul 2019 08:00:54 +0000
+Message-ID: <65497.patch.66ce9ba14b07@nixpkgs.nixlore.dev>
 In-Reply-To: <65497@nixpkgs.nixlore.dev>
 References: <65497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/d09a85de5e936aae541fb30da665218d051865be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65497/commits/66ce9ba14b074fc33161e67217569ca1cf2aae2c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/statsmodels/default.nix | 4 ++--
+ pkgs/development/python-modules/Cython/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/statsmodels/default.nix b/pkgs/development/python-modules/statsmodels/default.nix
-index 250191559055..46daaa21a995 100644
---- a/pkgs/development/python-modules/statsmodels/default.nix
-+++ b/pkgs/development/python-modules/statsmodels/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+index 13eb58baa0a0..b88c3c69b5d9 100644
+--- a/pkgs/development/python-modules/Cython/default.nix
++++ b/pkgs/development/python-modules/Cython/default.nix
+@@ -25,11 +25,11 @@ let
  
- buildPythonPackage rec {
-   pname = "statsmodels";
--  version = "0.10.0";
-+  version = "0.10.1";
+ in buildPythonPackage rec {
+   pname = "Cython";
+-  version = "0.29.12";
++  version = "0.29.13";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1fhsq3bz5ya54ipa0cb8qgfj7gfgxprv4briig0ly4r11rj23wv5";
-+    sha256 = "320659a80f916c2edf9dfbe83512d9004bb562b72eedb7d9374562038697fa10";
+-    sha256 = "20da832a5e9a8e93d1e1eb64650258956723940968eb585506531719b55b804f";
++    sha256 = "c29d069a4a30f472482343c866f7486731ad638ef9af92bfe5fca9c7323d638e";
    };
  
-   checkInputs = with self; [ nose ];
+   nativeBuildInputs = [
