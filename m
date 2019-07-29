@@ -1,24 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update echoip, switch to buildGoModule
-Date: Sun, 28 Jul 2019 22:32:46 +0000
-Message-ID: <60386.c515800866@nixpkgs.nixlore.dev>
-In-Reply-To: <60386@nixpkgs.nixlore.dev>
-References: <60386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codimd: 1.2.0 -> 1.4.0, repackage with yarn2nix
+Date: Mon, 29 Jul 2019 22:24:42 +0000
+Message-ID: <60429.c516185346@nixpkgs.nixlore.dev>
+In-Reply-To: <60429@nixpkgs.nixlore.dev>
+References: <60429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60386#issuecomment-515800866
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60429#issuecomment-516185346
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So sorry to have let this sit for so long @rvolosatovs.
-
-How about just emulate the output structure from `buildGoPackage` and have
-```
-outputs = [ "bin" "out" ];
-```
-
-and call it a day?
-
-Or the other alternative mentioned that would break configs.
+@GrahamcOfBorg test codimd
