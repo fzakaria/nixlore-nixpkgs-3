@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redshift-wlroots: init at 1.12
-Date: Mon, 29 Jul 2019 10:54:17 +0000
-Message-ID: <63926.closed.1564397657@nixpkgs.nixlore.dev>
-In-Reply-To: <63926@nixpkgs.nixlore.dev>
-References: <63926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Gitolite: Make directory readable for the group
+Date: Mon, 29 Jul 2019 11:37:52 +0000
+Message-ID: <63668.c515956176@nixpkgs.nixlore.dev>
+In-Reply-To: <63668@nixpkgs.nixlore.dev>
+References: <63668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63926
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63668#issuecomment-515956176
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg test gitolite
