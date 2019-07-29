@@ -1,24 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rjpcasalino" <rjpcasalino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create NixTeX
-Date: Sat, 18 May 2019 06:18:17 +0000
-Message-ID: <287.c493652188@nixpkgs.nixlore.dev>
-In-Reply-To: <287@nixpkgs.nixlore.dev>
-References: <287@nixpkgs.nixlore.dev>
+Subject: Re: Set zip_safe to false for python to avoid: "ZIP does not support timestamps before 1980"
+Date: Mon, 29 Jul 2019 18:17:23 +0000
+Message-ID: <270.c516104631@nixpkgs.nixlore.dev>
+In-Reply-To: <270@nixpkgs.nixlore.dev>
+References: <270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287#issuecomment-493652188
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270#issuecomment-516104631
+X-GitHub-Login: rjpcasalino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I'm struggling to figure out how to get [`url.sty`](https://ctan.org/pkg/url) installed.  Or how to use CTAN with Nix.  This issue is the closest thing I've found.  Would a kind soul give me a clue on a tip?
-
-Generally the thing you put into a package list looks like:
-```
-pkgs.texlive.combine {
-  inherit (pkgs.texlive) scheme-small url;
-}
-```
-
-This expression is a TeXLive package with `url` included.
+@matthew-piziak your `export` suggestion worked. Many thanks!
