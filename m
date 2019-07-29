@@ -1,54 +1,33 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polybar: 3.3.1 -> 3.4.0
-Date: Mon, 29 Jul 2019 01:52:19 +0000
-Message-ID: <65538.patch.892a04db3e72@nixpkgs.nixlore.dev>
-In-Reply-To: <65538@nixpkgs.nixlore.dev>
-References: <65538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 0.24.0 -> 0.24.1
+Date: Mon, 29 Jul 2019 01:52:29 +0000
+Message-ID: <65539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65538/commits/892a04db3e72de88a374ec966dba289ad83c9088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65539
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/polybar/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
-index e6507845d4cc..9ca8c696184c 100644
---- a/pkgs/applications/misc/polybar/default.nix
-+++ b/pkgs/applications/misc/polybar/default.nix
-@@ -26,17 +26,18 @@ assert i3GapsSupport -> ! i3Support     && jsoncpp != null && i3-gaps != null;
- 
- stdenv.mkDerivation rec {
-     pname = "polybar";
--    version = "3.3.1";
-+    version = "3.4.0";
- 
-     src = fetchFromGitHub {
-       owner = "jaagr";
-       repo = pname;
-       rev = version;
--      sha256 = "0qwi6q3qkrz2ip1jd4pxlnsrs2a9ywxyf8rgvbzyilr334rsiywh";
-+      sha256 = "1g3zj0788cdlm8inpl19279bw8zjcy7dzj7q4f1l2d8c8g1jhv0m";
-       fetchSubmodules = true;
-     };
- 
-     meta = with stdenv.lib; {
-+      homepage = "https://polybar.github.io/";
-       description = "A fast and easy-to-use tool for creating status bars";
-       longDescription = ''
-         Polybar aims to help users build beautiful and highly customizable
-@@ -68,8 +69,8 @@ stdenv.mkDerivation rec {
-     ];
- 
-     postConfigure = ''
--      substituteInPlace ../include/settings.hpp --replace \
--        "${stdenv.cc}" "${stdenv.cc.name}"
-+      substituteInPlace generated-sources/settings.hpp \
-+        --replace "${stdenv.cc}" "${stdenv.cc.name}"
-     '';
- 
-     postInstall = if (i3Support || i3GapsSupport) then ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65539
+base-commit: 59f3cfa4056d8ba501ff86474a844e2cbe886560
