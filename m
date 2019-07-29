@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Gitolite: Make directory readable for the group
-Date: Mon, 29 Jul 2019 10:52:11 +0000
-Message-ID: <63668.c515943887@nixpkgs.nixlore.dev>
-In-Reply-To: <63668@nixpkgs.nixlore.dev>
-References: <63668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redshift-wlroots: init at 1.12
+Date: Mon, 29 Jul 2019 10:54:17 +0000
+Message-ID: <63926.c515944452@nixpkgs.nixlore.dev>
+In-Reply-To: <63926@nixpkgs.nixlore.dev>
+References: <63926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63668#issuecomment-515943887
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63926#issuecomment-515944452
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Yeah, something like this would be a better fit for [NUR](https://github.com/nix-community/nur).
+IIRC there's a lot of wayland users in nixos.
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/29
+Closing as we've converged on this.
