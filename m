@@ -1,37 +1,35 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio: use qt's mkDerivation to fix xcb plugin abort
-Date: Mon, 29 Jul 2019 15:33:45 +0000
-Message-ID: <65559.patch.c54792487865@nixpkgs.nixlore.dev>
-In-Reply-To: <65559@nixpkgs.nixlore.dev>
-References: <65559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fluentd: 1.4.2 -> 1.6.2
+Date: Mon, 29 Jul 2019 15:39:57 +0000
+Message-ID: <65560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65559/commits/c547924878655df061db7faaff90e238a81a15aa
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65560
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index 0990062bf022..983bdff106ed 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -1,4 +1,5 @@
- { config, stdenv
-+, mkDerivation
- , fetchFromGitHub
- , cmake
- , fdk_aac
-@@ -34,7 +35,7 @@
- 
- let
-   optional = stdenv.lib.optional;
--in stdenv.mkDerivation rec {
-+in mkDerivation rec {
-   name = "obs-studio-${version}";
-   version = "23.2.1";
- 
+Package update and simple test.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65560
+base-commit: 2b44d15be96a74b4dc2c58d29cbf9b26b2e4b500
