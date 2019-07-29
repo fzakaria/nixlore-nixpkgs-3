@@ -1,38 +1,41 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "matthias-t" <matthias-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbe: unstable-2019-05-15 -> unstable-2019-07-11
-Date: Mon, 29 Jul 2019 14:22:42 +0000
-Message-ID: <65557.patch.3345872bb4d1@nixpkgs.nixlore.dev>
-In-Reply-To: <65557@nixpkgs.nixlore.dev>
-References: <65557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Vim plugins for the lean theorem prover
+Date: Mon, 29 Jul 2019 14:58:07 +0000
+Message-ID: <65558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65557/commits/3345872bb4d1722f4640cd137333f255f1c32c90
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65558
+X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/qbe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
-index d7315b73c9b5..8926fced482d 100644
---- a/pkgs/development/compilers/qbe/default.nix
-+++ b/pkgs/development/compilers/qbe/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation {
-   pname = "qbe";
--  version = "unstable-2019-05-15";
-+  version = "unstable-2019-07-11";
- 
-   src = fetchgit {
-     url = "git://c9x.me/qbe.git";
--    rev = "acc3af47330fd6610cf0fbdb28e9fbd05160888f";
--    sha256 = "1c8ynqbakgz3hfdcyhwdmz7i1hnyd9m25f9y47sc21bvxwfrbzpi";
-+    rev = "7bf08ff50729037c8820b26d085905175b5593c8";
-+    sha256 = "0w1yack5ky6x6lbw8vn6swsy8s90n6ny0jpkw0866ja677z7qz34";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+Since `lean` is packaged in Nixpkgs, here are the vim plugins for it.
+
+[`lean.vim`](https://github.com/leanprover/lean.vim) is the official vim plugin which provides syntax highlighting
+
+[`vim-lean`](https://github.com/mk12/vim-lean) provides syntax highlighting and additional commands to
+- replace ASCII alternatives with the proper Unicode symbols
+- run lean on the current Buffer
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65558
+base-commit: 2b44d15be96a74b4dc2c58d29cbf9b26b2e4b500
