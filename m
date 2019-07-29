@@ -1,60 +1,81 @@
 From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.oath: init at 1.4.3
-Date: Mon, 29 Jul 2019 20:57:29 +0000
-Message-ID: <65570.patch.7dfa1f842e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.python-vipaccess: init at 0.10.3
+Date: Mon, 29 Jul 2019 20:57:30 +0000
+Message-ID: <65570.patch.11fb28f305a3@nixpkgs.nixlore.dev>
 In-Reply-To: <65570@nixpkgs.nixlore.dev>
 References: <65570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65570/commits/7dfa1f842e6c27b6744f496f703bb8c29c5131ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65570/commits/11fb28f305a36982f9a908dd5620746ff4aa0b41
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oath/default.nix           | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/oath/default.nix
+ .../python-vipaccess/default.nix              | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-vipaccess/default.nix
 
-diff --git a/pkgs/development/python-modules/oath/default.nix b/pkgs/development/python-modules/oath/default.nix
+diff --git a/pkgs/development/python-modules/python-vipaccess/default.nix b/pkgs/development/python-modules/python-vipaccess/default.nix
 new file mode 100644
-index 000000000000..a64eeb8e1036
+index 000000000000..30c6dff048a0
 --- /dev/null
-+++ b/pkgs/development/python-modules/oath/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/python-vipaccess/default.nix
+@@ -0,0 +1,42 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, lxml
++, oath
++, pycryptodome
++, requests
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "oath";
-+  version = "1.4.3";
++  pname = "python-vipaccess";
++  version = "0.10.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1xqgcqgx6aa0j21hwsdb3aqpqhviwj756bcqjjjcm1h1aij11p6m";
++    sha256 = "1m6b7qipiaj6pz86kjhyq5m5jxxijpk58gpsdkj5bn0wjl6x1pg2";
 +  };
 +
++  propagatedBuildInputs = [
++    lxml
++    oath
++    pycryptodome
++    requests
++  ];
++
++  checkInputs = [ pytest ];
++  # test_check_token_detects_valid_hotp_token,
++  # test_check_token_detects_valid_totp_token and
++  # test_check_token_detects_invlaid_token require network
++  checkPhase = ''
++    mv vipaccess vipaccess.hidden
++    pytest tests/ -k 'not test_check_token'
++  '';
++
 +  meta = with stdenv.lib; {
-+    description = "Python implementation of the three main OATH specifications: HOTP, TOTP and OCRA";
-+    homepage = "https://github.com/bdauvergne/python-oath";
-+    license = licenses.bsd3;
++    description = "A free software implementation of Symantec's VIP Access application and protocol";
++    homepage = "https://github.com/dlenski/python-vipaccess";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ aw ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb92e6967891..b8d5f2a993b4 100644
+index b8d5f2a993b4..522ec8d12cf0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -745,6 +745,8 @@ in {
+@@ -1063,6 +1063,8 @@ in {
  
-   numericalunits = callPackage ../development/python-modules/numericalunits { };
+   python-utils = callPackage ../development/python-modules/python-utils { };
  
-+  oath = callPackage ../development/python-modules/oath { };
++  python-vipaccess = callPackage ../development/python-modules/python-vipaccess { };
 +
-   oauthenticator = callPackage ../development/python-modules/oauthenticator { };
+   pytimeparse =  callPackage ../development/python-modules/pytimeparse { };
  
-   ordered-set = callPackage ../development/python-modules/ordered-set { };
+   pytricia =  callPackage ../development/python-modules/pytricia { };
