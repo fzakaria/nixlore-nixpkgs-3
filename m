@@ -1,55 +1,39 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "steshaw" <steshaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Jenkins plugins should be copied as .jpi
-Date: Mon, 29 Jul 2019 22:37:52 +0000
-Message-ID: <65580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add "Notify maintainers" section
+Date: Mon, 29 Jul 2019 22:38:43 +0000
+Message-ID: <65581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65580
-X-GitHub-Login: WhittlesJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65581
+X-GitHub-Login: steshaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Jenkins seems to want its packages in `.jpi` format, which is purely a rename from `.hpi`. See https://issues.jenkins-ci.org/browse/JENKINS-54466. 
+###### Motivation for this change
 
-I tried adding plugins straight from `jenkinsPlugins2nix`, and while all of them are downloaded *and copied over to JENKINS_HOME*  as `.hpi`, some of them at some point got mysteriously renamed to `.jpi`. It is these packages that fail to initialize, usually with permissions-related issues, and cause my jenkins service to never come up. 
+I thought this would be a helpful reminder.
 
-I tried changing `.hpi` to `.jpi` [here](https://github.com/NixOS/nixpkgs/blob/dbb5044408347e3b69dfdea7ffe29f5f62a650fe/nixos/modules/services/continuous-integration/jenkins/default.nix#L196), and lo and behold everything suddenly worked! The plugins and the jenkins service all come up nicely.
+###### Things done
 
-Is that safe? Should I create a PR, or would someone else like to make that change?
+These items do not apply.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add the following config:
-```nix
-{
-  services.jenkins = {
-    enable = true;
-    plugins = (import ./jenkinsPlugins.nix {inherit (pkgs) fetchurl stdenv;});
-  };
-}
-```
-2. Add [this](https://pastebin.com/AUHUaNuQ) as `jenkinsPlugins.nix`
-3. `nixos-rebuild switch`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-Jenkins comes up with the given plugins
+###### Notify maintainers
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.55, NixOS, 19.09.git.bf39fc1 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixos modules affected by the problem
-module:
-  - services.jenkins.plugins
-```
+Unsure
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/65580
+GitHub: https://github.com/NixOS/nixpkgs/pull/65581
+base-commit: dbb5044408347e3b69dfdea7ffe29f5f62a650fe
