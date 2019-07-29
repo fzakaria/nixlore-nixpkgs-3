@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-validation-layers: 1.1.101.0 -> 1.1.106.0
-Date: Sun, 28 Jul 2019 23:52:20 +0000
-Message-ID: <62957.c515805474@nixpkgs.nixlore.dev>
-In-Reply-To: <62957@nixpkgs.nixlore.dev>
-References: <62957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xvfb_run: fix hash
+Date: Mon, 29 Jul 2019 07:13:35 +0000
+Message-ID: <62926.merged.1564384415@nixpkgs.nixlore.dev>
+In-Reply-To: <62926@nixpkgs.nixlore.dev>
+References: <62926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62957#issuecomment-515805474
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62926
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this blocked?
+Merged into master as ff04067af491116244d85babefcafcbfb7bcfbad.
