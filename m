@@ -1,27 +1,23 @@
 From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sympa: init at 6.2.52 + NixOS module
-Date: Mon, 29 Jul 2019 17:08:32 +0000
-Message-ID: <65397.rc308339153@nixpkgs.nixlore.dev>
-In-Reply-To: <65397.rc308256131@nixpkgs.nixlore.dev>
-References: <65397@nixpkgs.nixlore.dev> <65397.rc308256131@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2019 17:22:17 +0000
+Message-ID: <65397.r267925143@nixpkgs.nixlore.dev>
+In-Reply-To: <65397@nixpkgs.nixlore.dev>
+References: <65397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65397#discussion_r308339153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65397#pullrequestreview-267925143
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/sympa.nix b/nixos/modules/services/mail/sympa.nix
-> @@ -0,0 +1,536 @@
-> [...]
-> +    ${optionalString cfg.web.enable ''
-> +      static_content_path ${dataDir}/static_content
-> +      css_path            ${dataDir}/static_content/css
-> +      pictures_path       ${dataDir}/static_content/pictures
-> +      mhonarc             ${pkgs.perlPackages.MHonArc}/bin/mhonarc
-> +    ''}
-> +
-> +    ${cfg.extraConfig}
+@dasJ @Scriptkiddi thank you for your feedback! I tried to address most of the issues and marked them as resolved. Still working on ~`fetchFromGitHub` and~ structural `settings`.
 
-Hmm, the config file format *seems* to be lines of `[key][whitespace][value]`, perhaps we could simply declare `settings` as `types.attrsOf types.str`. I wonder if this is good idea.
+> Sorry for the high amount of comments, but it's also a huge PR :/
+
+Don't worry, that's expected in order to achieve quality;) Would splitting this PR e.g. into one w/ package and another with NixOS module help?
+
+> I would add an option to add files and folders to the dataDir because that covers pretty much all the other options sympa has
+
+Something like `environment.etc`? Is there other module that has option like this for me to ~copy it~ study?
