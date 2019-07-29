@@ -1,59 +1,54 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] kde: add myself as maintainer
-Date: Mon, 29 Jul 2019 16:45:06 +0000
-Message-ID: <65561.patch.d6ab8baa1bba@nixpkgs.nixlore.dev>
-In-Reply-To: <65561@nixpkgs.nixlore.dev>
-References: <65561@nixpkgs.nixlore.dev>
+Subject: zoom-us fails to build correctly
+Date: Mon, 29 Jul 2019 17:15:25 +0000
+Message-ID: <65562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65561/commits/d6ab8baa1bba68800fa6b7b743a96011d2633ab3
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65562
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/default.nix                     | 2 +-
- pkgs/desktops/plasma-5/default.nix                    | 2 +-
- pkgs/development/libraries/kde-frameworks/default.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index f21d14f94a16..6027d8daa9d4 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -60,7 +60,7 @@ let
-         inherit mkDerivation;
- 
-         # Team of maintainers assigned to the KDE PIM suite
--        kdepimTeam = with lib.maintainers; [ ttuegel vandenoever ];
-+        kdepimTeam = with lib.maintainers; [ ttuegel vandenoever nyanloutre ];
-       };
-     in {
-       akonadi = callPackage ./akonadi {};
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index d1bd9e957f71..07c6805c689a 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -86,7 +86,7 @@ let
-                 lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
-               ];
-               platforms = lib.platforms.linux;
--              maintainers = with lib.maintainers; [ ttuegel ];
-+              maintainers = with lib.maintainers; [ ttuegel nyanloutre ];
-               homepage = http://www.kde.org;
-             } // (args.meta or {});
-           in
-diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
-index 7745d78f8fca..e8a7aa7322f3 100644
---- a/pkgs/development/libraries/kde-frameworks/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/default.nix
-@@ -77,7 +77,7 @@ let
-               license = with lib.licenses; [
-                 lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
-               ];
--              maintainers = [ lib.maintainers.ttuegel ];
-+              maintainers = with lib.maintainers; [ ttuegel nyanloutre ];
-               platforms = lib.platforms.linux;
-             } // (args.meta or {});
- 
+zoom-us appears to be broken. Caused by a change between b5f5c97f7d67a99b67731a8cfd3926f163c11857...239fffc90d792b5362a20ec1a009978de7b8f91a.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ```nix build -f channel:nixos-unstable zoom-us```
+
+**Expected behavior**
+Success
+
+**Additional context**
+Logs:
+
+```
+/nix/store/01xalm9xmzv24s6hwr4l6pp71cz67rsx-stdenv-linux/setup: line 1289: /nix/store/mfm8p0n326fzfa8iiihq32qb78sbym9s-zoom-us-qt-5.9.7/bin/qt.conf: Permission denied
+```
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.59, NixOS, 19.03.173201.defa89ffaef (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173201.defa89ffaef"`
+ - channels(mbauer): `"nixpkgs-19.09pre186857.239fffc90d7"`
+ - nixpkgs: `/home/mbauer/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: zoom-us
+# a list of nixos modules affected by the problem
+module:
+```
+
+/cc @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65562
