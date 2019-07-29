@@ -1,81 +1,27 @@
-From: "matthias-t" <matthias-t@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustracer: fails to compile
-Date: Mon, 29 Jul 2019 12:23:29 +0000
-Message-ID: <65554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss-plugin-fever-api: Init at 2.2.0
+Date: Mon, 29 Jul 2019 12:25:58 +0000
+Message-ID: <65532.rc308200483@nixpkgs.nixlore.dev>
+In-Reply-To: <65532.rc308022147@nixpkgs.nixlore.dev>
+References: <65532@nixpkgs.nixlore.dev> <65532.rc308022147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65554
-X-GitHub-Login: matthias-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65532#discussion_r308200483
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`rustracer` fails to compile because of test failures
+> diff --git a/pkgs/servers/tt-rss/plugin-fever-api/default.nix b/pkgs/servers/tt-rss/plugin-fever-api/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "DigitalDJ";
+> +    repo = "tinytinyrss-fever-plugin";
+> +    rev = version;
+> +    sha256 = "000ys6r6a90x1v6fjyb86b0aab6j7g2d29w8d5sccyv895m4x8r1";
+> +  };
+> +
+> +  patches = [
 
-Log tail
-```
----- completes_methods_for_global_enum stdout ----
-thread 'completes_methods_for_global_enum' panicked at 'assertion failed: `(left == right)`
-  left: `0`,
- right: `1`', tests/system.rs:182:5
-
----- let_then_try_with_struct stdout ----
-thread 'let_then_try_with_struct' panicked at 'assertion failed: `(left == right)`
-  left: `2`,
- right: `0`', tests/system.rs:3441:5
-
----- let_try stdout ----
-thread 'let_try' panicked at 'called `Option::unwrap()` on a `None` value', src/libcore/option.rs:347:21
-
----- try_operator stdout ----
-thread 'try_operator' panicked at 'called `Option::unwrap()` on a `None` value', src/libcore/option.rs:347:21
-
----- try_operator_struct stdout ----
-thread 'try_operator_struct' panicked at 'assertion failed: `(left == right)`
-  left: `2`,
- right: `0`', tests/system.rs:3410:5
-
-
-failures:
-    completes_for_let_if_let
-    completes_for_match_type_inference_let_expr
-    completes_for_match_type_inference_let_expr_with_block
-    completes_for_match_type_inference_let_expr_with_return
-    completes_for_match_type_inference_with_if
-    completes_methods_after_raw_string
-    completes_methods_for_global_enum
-    let_then_try_with_struct
-    let_try
-    try_operator
-    try_operator_struct
-
-test result: FAILED. 171 passed; 11 failed; 5 ignored; 0 measured; 0 filtered out
-
-error: test failed, to rerun pass '--test system'
-builder for '/nix/store/pi2r0hpvdmxv9b7pg960z6vfz6dw90mp-racer-2.0.14.drv' failed with exit code 101
-```
-**To Reproduce**
-```console
-$ nix-build -A rustracer
-```
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.2.2, NixOS, 19.09 (Loris)`
- - multi-user?: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.173193.112f522d48c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- rustracer
-
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/65554
+Yeah, this patch can be dropped. I probably added it during debugging, sorry.
