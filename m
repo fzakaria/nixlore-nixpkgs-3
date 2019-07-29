@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 7.9 -> 7.11
-Date: Mon, 29 Jul 2019 20:15:05 +0000
-Message-ID: <65568.r268014689@nixpkgs.nixlore.dev>
-In-Reply-To: <65568@nixpkgs.nixlore.dev>
-References: <65568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] kde_applications: 19.04.1 -> 19.08.0; kdeFrameworks: 5.58 -> 5.61; plasma-5: 5.15.5 -> 5.16.4
+Date: Mon, 29 Jul 2019 20:23:36 +0000
+Message-ID: <65561.c516147778@nixpkgs.nixlore.dev>
+In-Reply-To: <65561@nixpkgs.nixlore.dev>
+References: <65561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65568#pullrequestreview-268014689
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65561#issuecomment-516147778
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When i try to run this, i get:
-```
-[nix-shell:~/.cache/nix-review/pr-65568]$ ./results/gpxsee/bin/gpxsee
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-```
-
-Perhaps use wrapQtAppsHook?
+Last time I tried it with my changes (similar to yours), I could not get `sddm` to start... Would be nice you try booting your system :)
