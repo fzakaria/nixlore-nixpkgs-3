@@ -1,37 +1,17 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib3mf: add missing uuid dependency on Darwin
-Date: Mon, 29 Jul 2019 12:49:25 +0000
-Message-ID: <65555.patch.64729cd44f22@nixpkgs.nixlore.dev>
-In-Reply-To: <65555@nixpkgs.nixlore.dev>
-References: <65555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2019.6.22090 -> 2019.6.24221
+Date: Mon, 29 Jul 2019 13:05:16 +0000
+Message-ID: <65541.c515982941@nixpkgs.nixlore.dev>
+In-Reply-To: <65541@nixpkgs.nixlore.dev>
+References: <65541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65555/commits/64729cd44f228935e250a2b25588a1b7fa7e4aa7
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65541#issuecomment-515982941
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lib3mf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There goes `The languageServerVersion in our package.json always specifies the latest stable release version` [1]. And for vscode only and rarely.
 
-diff --git a/pkgs/development/libraries/lib3mf/default.nix b/pkgs/development/libraries/lib3mf/default.nix
-index 7e41743e1e0d..5d1894da5799 100644
---- a/pkgs/development/libraries/lib3mf/default.nix
-+++ b/pkgs/development/libraries/lib3mf/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, ninja, libuuid, gtest }:
-+{ stdenv, fetchFromGitHub, cmake, ninja, libuuid, libossp_uuid, gtest }:
- 
- stdenv.mkDerivation rec {
-   pname = "lib3mf";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ninja ];
- 
--  buildInputs = [ libuuid ];
-+  buildInputs = if stdenv.isDarwin then [ libossp_uuid ] else [ libuuid ];
- 
-   postPatch = ''
-     rmdir UnitTests/googletest
+[1] https://github.com/Microsoft/vscode-python/issues/3977
