@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crawl: use static config for data files
-Date: Mon, 29 Jul 2019 06:59:36 +0000
-Message-ID: <65494.c515870174@nixpkgs.nixlore.dev>
-In-Reply-To: <65494@nixpkgs.nixlore.dev>
-References: <65494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2019.07.16 -> 2019.07.27
+Date: Mon, 29 Jul 2019 07:17:35 +0000
+Message-ID: <65443.merged.1564384655@nixpkgs.nixlore.dev>
+In-Reply-To: <65443@nixpkgs.nixlore.dev>
+References: <65443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65494#issuecomment-515870174
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65443
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also change the commit msg to what I edited the PR title to?
+Merged into master as 8e2f04f2b0782335b42e34969d6028a230e4832b.
