@@ -1,24 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gsctl: init at 0.15.4
-Date: Mon, 29 Jul 2019 06:39:41 +0000
-Message-ID: <63960.r267586235@nixpkgs.nixlore.dev>
-In-Reply-To: <63960@nixpkgs.nixlore.dev>
-References: <63960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lesspass-cli: init at 9.0.0
+Date: Mon, 29 Jul 2019 06:43:21 +0000
+Message-ID: <63753.rc308074691@nixpkgs.nixlore.dev>
+In-Reply-To: <63753.r267591275@nixpkgs.nixlore.dev>
+References: <63753@nixpkgs.nixlore.dev> <63753.r267591275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63960#pullrequestreview-267586235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63753#discussion_r308074691
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/lesspass/default.nix b/pkgs/tools/security/lesspass/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  inherit (python3.pkgs) buildPythonApplication pytest mock pexpect;
+> +in
+> +buildPythonApplication rec {
+> +  pname = "lesspass";
+> +  version = "8.0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "lesspass";
 
-Hi @JosephSalisbury.
-
-Typically, adding yourself to the maintainers list should be done in a separate commit like
+```suggestion
+    owner = pname;
 ```
-maintainers: add joesalisbury
-```
-
-I've left some minor comments, but I can it does build and execute for me locally.
