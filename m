@@ -1,40 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: 0.6.4 -> 0.6.6
-Date: Mon, 29 Jul 2019 11:06:13 +0000
-Message-ID: <65550.c515947647@nixpkgs.nixlore.dev>
-In-Reply-To: <65550@nixpkgs.nixlore.dev>
-References: <65550@nixpkgs.nixlore.dev>
+Subject: PAM nodelay option
+Date: Mon, 29 Jul 2019 11:08:03 +0000
+Message-ID: <65551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65550#issuecomment-515947647
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65551
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. This is how the directory structure looks with this PR applied:
+I know there is a PAM nodelay option that allow to set the sudo repeat delay (when typing a wrong password to 0) i know how to change that on regular distro (by editing a file in /etc/pam.d)
+but i'm not quite sure how to do that in nixos, any ideas ?
 
-```
-result/
-├── bin
-│   └── multimc
-├── lib
-│   ├── libMultiMC_gui.so
-│   ├── libMultiMC_iconfix.so
-│   ├── libMultiMC_logic.so
-│   ├── libMultiMC_nbt++.so
-│   ├── libMultiMC_quazip.so
-│   ├── libMultiMC_rainbow.so
-│   └── libMultiMC_unpack200.so
-└── share
-    ├── applications
-    │   └── multimc.desktop
-    ├── multimc
-    │   └── jars
-    │       ├── JavaCheck.jar
-    │       └── NewLaunch.jar
-    └── pixmaps
-        └── multimc.svg
-
-7 directories, 12 files
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65551
