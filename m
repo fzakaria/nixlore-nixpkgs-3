@@ -1,19 +1,40 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rls: fails to compile
-Date: Mon, 29 Jul 2019 11:05:17 +0000
-Message-ID: <65549.c515947414@nixpkgs.nixlore.dev>
-In-Reply-To: <65549@nixpkgs.nixlore.dev>
-References: <65549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multimc: 0.6.4 -> 0.6.6
+Date: Mon, 29 Jul 2019 11:06:13 +0000
+Message-ID: <65550.c515947647@nixpkgs.nixlore.dev>
+In-Reply-To: <65550@nixpkgs.nixlore.dev>
+References: <65550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65549#issuecomment-515947414
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65550#issuecomment-515947647
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/63759/commits/e84e223c9b44dfc7b86bbee5ae2e73c02ab06fa4 should fix `rls`
+Yes. This is how the directory structure looks with this PR applied:
 
-> so maybe I should make a separate issue for it?
+```
+result/
+├── bin
+│   └── multimc
+├── lib
+│   ├── libMultiMC_gui.so
+│   ├── libMultiMC_iconfix.so
+│   ├── libMultiMC_logic.so
+│   ├── libMultiMC_nbt++.so
+│   ├── libMultiMC_quazip.so
+│   ├── libMultiMC_rainbow.so
+│   └── libMultiMC_unpack200.so
+└── share
+    ├── applications
+    │   └── multimc.desktop
+    ├── multimc
+    │   └── jars
+    │       ├── JavaCheck.jar
+    │       └── NewLaunch.jar
+    └── pixmaps
+        └── multimc.svg
 
-Please do!
+7 directories, 12 files
+```
