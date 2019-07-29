@@ -1,15 +1,21 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: use wrapQtAppsHook
-Date: Mon, 29 Jul 2019 02:21:51 +0000
-Message-ID: <65518.merged.1564366911@nixpkgs.nixlore.dev>
-In-Reply-To: <65518@nixpkgs.nixlore.dev>
-References: <65518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duc: optional x11/cairo
+Date: Mon, 29 Jul 2019 02:34:39 +0000
+Message-ID: <65517.r267546253@nixpkgs.nixlore.dev>
+In-Reply-To: <65517@nixpkgs.nixlore.dev>
+References: <65517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65517#pullrequestreview-267546253
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d06d71826414d621f4d895617d1e66266af5a828.
+Approved.
+
+LGTM, builds on all platforms.
+
+Executes for me on NixOS.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
