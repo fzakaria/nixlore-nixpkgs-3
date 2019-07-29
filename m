@@ -1,45 +1,35 @@
-From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aerc: 0.1.4 -> 0.2.1
-Date: Mon, 29 Jul 2019 21:10:53 +0000
-Message-ID: <65572.patch.14ce9b2fbd2b@nixpkgs.nixlore.dev>
-In-Reply-To: <65572@nixpkgs.nixlore.dev>
-References: <65572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoom-us: use wrapQtAppsHook
+Date: Mon, 29 Jul 2019 21:20:05 +0000
+Message-ID: <65573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65572/commits/14ce9b2fbd2b7a22f5057e7ec95671332cf71f03
-X-GitHub-Login: AluisioASG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65573
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/aerc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/aerc/default.nix b/pkgs/applications/networking/mailreaders/aerc/default.nix
-index 0ab81bc39db0..b94ce2695662 100644
---- a/pkgs/applications/networking/mailreaders/aerc/default.nix
-+++ b/pkgs/applications/networking/mailreaders/aerc/default.nix
-@@ -5,11 +5,11 @@
- 
- buildGoModule rec {
-   pname = "aerc";
--  version = "0.1.4";
-+  version = "0.2.1";
- 
-   src = fetchurl {
-     url = "https://git.sr.ht/~sircmpwn/aerc/archive/${version}.tar.gz";
--    sha256 = "0vlqgcjbq6yp7ffrfs3zwa9hrm4vyx9245v9pkqdn328xlff3h55";
-+    sha256 = "1ky1nl5b54lf5jnac2kb5404fplwnwypjplas8imdlsf517fw32n";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ buildGoModule rec {
-       ${stdenv.lib.makeBinPath [ w3m dante ]}
-   '';
- 
--  modSha256 = "0v1b76nax5295bjrq19wdzm2ixiszlk7j1v1k9sjz4la07h5bvfj";
-+  modSha256 = "0fc9m1qb8innypc8cxzbqyrfkawawyaqq3gqy7lqwmyh32f300jh";
- 
-   meta = with stdenv.lib; {
-     description = "aerc is an email client for your terminal";
+Fix #65562 by using `wrapQtAppsHook` per #65399.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65573
+base-commit: dbb5044408347e3b69dfdea7ffe29f5f62a650fe
