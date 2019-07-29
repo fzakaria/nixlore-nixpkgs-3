@@ -1,36 +1,33 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epubcheck: 4.2.1 -> 4.2.2
-Date: Mon, 29 Jul 2019 21:22:45 +0000
-Message-ID: <65574.patch.775e4be35ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <65574@nixpkgs.nixlore.dev>
-References: <65574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvidia_x11: 2019-07-29
+Date: Mon, 29 Jul 2019 21:23:20 +0000
+Message-ID: <65575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65574/commits/775e4be35ab2c3315b9190593011ca7d69ee6bf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65575
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/epubcheck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/epubcheck/default.nix b/pkgs/tools/text/epubcheck/default.nix
-index 3ad6f0d3eccc..4e117ab7a481 100644
---- a/pkgs/tools/text/epubcheck/default.nix
-+++ b/pkgs/tools/text/epubcheck/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epubcheck";
--  version = "4.2.1";
-+  version = "4.2.2";
- 
-   src = fetchzip {
-     url = "https://github.com/w3c/epubcheck/releases/download/v${version}/epubcheck-${version}.zip";
--    sha256 = "10d68iz7g4wjiw14blcrbhvdckbi0754bc55ladsszg7gs79wip0";
-+    sha256 = "0vz7k6i6y60ml20pbw2p9iqy6kxw4ziqszg6hbgz102x1jk8788d";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65575
+base-commit: 3e17fe45223a3734971c8da5a68e4dbe3ebc2c2e
