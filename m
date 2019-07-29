@@ -1,17 +1,23 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "matthias-t" <matthias-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add intel-compute-runtime / Intel NEO driver stack
-Date: Mon, 29 Jul 2019 10:04:57 +0000
-Message-ID: <63705.c515930206@nixpkgs.nixlore.dev>
-In-Reply-To: <63705@nixpkgs.nixlore.dev>
-References: <63705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redshift-wlroots: init at 1.12
+Date: Mon, 29 Jul 2019 10:46:42 +0000
+Message-ID: <63926.c515942497@nixpkgs.nixlore.dev>
+In-Reply-To: <63926@nixpkgs.nixlore.dev>
+References: <63926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63705#issuecomment-515930206
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63926#issuecomment-515942497
+X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/675927dbfc9078c502884e7966b4fd55ba89ca41/pkgs/development/libraries/opencl-clang/cc-wrapper.patch#L26-L33
+> Is wayland support even added upstream?
 
-This is a bit of an essay. Would it be better to create an issue and replace it with a short comment and a link?
+no, see https://github.com/jonls/redshift/issues/55
+
+> If not, I don't think we should create a new package just for this feature.
+It would be better to wait for the upstream maintainer to merge the change and
+make a release.
+
+It's not exactly a feature, but a completely different backend, https://github.com/jonls/redshift/pull/663 is open since september 2018, there seems to be no movement upstream and it's the only way to keep my eyes sane on wayland in the meantime. Although if it isn't worth a new package that's fine since I'm using my fork anyway.
