@@ -1,62 +1,23 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qutebrowser: This application failed to start because no Qt platform plugin could be initialized.
-Date: Mon, 29 Jul 2019 11:50:22 +0000
-Message-ID: <64984.c515959462@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2019 13:53:14 +0000
+Message-ID: <64984.c516000892@nixpkgs.nixlore.dev>
 In-Reply-To: <64984@nixpkgs.nixlore.dev>
 References: <64984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64984#issuecomment-515959462
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64984#issuecomment-516000892
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm the issue.
-```qutebrowser -d                                                                                                                                                                                                                 ~
-13:45:09 DEBUG    init       earlyinit:init_log:266 Log initialized.
-13:45:09 WARNING  qt-qt.qpa.plugin Unknown module:none:0 Could not find the Qt platform plugin "wayland" in ""
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/bin/..qutebrowser-wrapped-wrapped", line 11, in <module>
-    sys.exit(main())
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/qutebrowser.py", line 190, in main
-    earlyinit.early_init(args)
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 296, in early_init
-    check_libraries()
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 238, in check_libraries
-    _check_modules(modules)
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 222, in _check_modules
-    _die(text, e)
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 87, in _die
-    app = QApplication(sys.argv)
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/utils/log.py", line 472, in qt_message_handler
-    stack = ''.join(traceback.format_stack())
+I dug into this further yesterday, and though I don't have a solution, the problem points to three things:
 
-13:45:09 CRITICAL qt         Unknown module:none:0 This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+1. The `qutebrowser` package needs to be modified to use `wrapQtAppsHook`. That part is easy, and I already have a commit for it.
+2. `PyQt5` is building in such a way that not all of its modules are included, namely the QtQml module. This results in another runtime error; visible after `wrapQtAppsHook` has been applied.
+3. The reason `PyQt5` is building with missing modules is because during the build process it uses `qtbase` tooling to determine whether said modules should be built. In the past, the tooling would return in the affirmative, causing the module to be build. However, as of late the tooling returns in the negative, thus the modules don't get built. This can be seen in the trunk/master python37Packages.pyqt5 builds on Hydra; just search for QtQml.
 
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/bin/..qutebrowser-wrapped-wrapped", line 11, in <module>
-    sys.exit(main())
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/qutebrowser.py", line 190, in main
-    earlyinit.early_init(args)
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 296, in early_init
-    check_libraries()
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 238, in check_libraries
-    _check_modules(modules)
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 222, in _check_modules
-    _die(text, e)
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 87, in _die
-    app = QApplication(sys.argv)
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/utils/log.py", line 472, in qt_message_handler
-    stack = ''.join(traceback.format_stack())
+It is number 3 above where I'm stuck. It seems like it's due to a change in `qtbase`, but I don't know what that change could be, nor how to test for it.
 
-Fatal Python error: Aborted
-
-Current thread 0x00007f5c6a9d7b80 (most recent call first):
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 87 in _die
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 222 in _check_modules
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 238 in check_libraries
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/misc/earlyinit.py", line 296 in early_init
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/lib/python3.7/site-packages/qutebrowser/qutebrowser.py", line 190 in main
-  File "/nix/store/jmy3swaz7ma3f3w6vfjcjm914rdlkqwn-qutebrowser-1.6.3/bin/..qutebrowser-wrapped-wrapped", line 11 in <module>
-
-
-```
+**Note:** I ruled out the mismatch between PyQt 5.11 and Qt 5.22 as a potential cause by forcing PyQt 5.11 to build against Qt 5.11.
