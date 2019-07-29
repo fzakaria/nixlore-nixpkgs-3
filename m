@@ -1,19 +1,27 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add intel-compute-runtime / Intel NEO driver stack
-Date: Mon, 29 Jul 2019 08:55:29 +0000
-Message-ID: <63705.c515906456@nixpkgs.nixlore.dev>
-In-Reply-To: <63705@nixpkgs.nixlore.dev>
-References: <63705@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2019 09:32:40 +0000
+Message-ID: <63705.rc308136618@nixpkgs.nixlore.dev>
+In-Reply-To: <63705.rc308071596@nixpkgs.nixlore.dev>
+References: <63705@nixpkgs.nixlore.dev> <63705.rc308071596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63705#issuecomment-515906456
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63705#discussion_r308136618
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ambrop72 Thanks for explaining! Yes, the problem is that the intel runtime itself (`libigdrcl.so`) `dlopen`s the other Intel libraries. I did try using `addOpenGLRunpath $out/lib/*` before.. But I didn't realise there was another folder inside lib! `addOpenGLRunpath $out/lib/intel-opencl/libigdrcl.so` did the job.
-> 
-> However, I think it would be better to add just the Intel libraries to `libigdrcl.so`'s `RUNPATH` rather than use `addOpenGLRunpath`. It's cleaner, and avoids the impurity of `/run/opengl-driver`. Do you agree?
+> diff --git a/pkgs/development/libraries/opencl-clang/default.nix b/pkgs/development/libraries/opencl-clang/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +    clang-unwrapped = addPatches "clang" llvmPkgs.clang-unwrapped;
+> +
+> +    clang = llvmPkgs.clang.override {
+> +      cc = clang-unwrapped;
+> +      cc-wrapper = runCommand "cc-wrapper" {
+> +        nativeBuildInputs = [ patch ];
+> +      } ''
+> +        patch -p1 -i ${./cc-wrapper.patch} -o $out ${../../../build-support/cc-wrapper/cc-wrapper.sh}
 
-Yes, just add appropriate absolute `RUNPATH` to the libraries so that they find their internal dependencies. I actually ran into the same problem with the NVidia driver when I was getting rid of the `LD_LIBRARY_PATH`, it worked only because the internal libraries happened to be found via `LD_LIBRARY_PATH`.
+ok, before we merge this, it should be applied and the branch changed to staging.
