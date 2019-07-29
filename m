@@ -1,27 +1,35 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-rss-plugin-fever-api: Init at 2.2.0
-Date: Mon, 29 Jul 2019 12:25:58 +0000
-Message-ID: <65532.rc308200483@nixpkgs.nixlore.dev>
-In-Reply-To: <65532.rc308022147@nixpkgs.nixlore.dev>
-References: <65532@nixpkgs.nixlore.dev> <65532.rc308022147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib3mf: add missing uuid dependency on Darwin
+Date: Mon, 29 Jul 2019 12:49:24 +0000
+Message-ID: <65555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65532#discussion_r308200483
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65555
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/tt-rss/plugin-fever-api/default.nix b/pkgs/servers/tt-rss/plugin-fever-api/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "DigitalDJ";
-> +    repo = "tinytinyrss-fever-plugin";
-> +    rev = version;
-> +    sha256 = "000ys6r6a90x1v6fjyb86b0aab6j7g2d29w8d5sccyv895m4x8r1";
-> +  };
-> +
-> +  patches = [
+###### Motivation for this change
 
-Yeah, this patch can be dropped. I probably added it during debugging, sorry.
+Fix darwin build.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65555
+base-commit: ab8240303888812364a4bc4a670730d3077fc04a
