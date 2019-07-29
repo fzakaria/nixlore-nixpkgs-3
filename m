@@ -1,33 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add "Notify maintainers" section
-Date: Mon, 29 Jul 2019 22:49:31 +0000
-Message-ID: <65581.c516191293@nixpkgs.nixlore.dev>
-In-Reply-To: <65581@nixpkgs.nixlore.dev>
-References: <65581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] prometheus-mail-exporter: init at 2019-07-14, add module and test
+Date: Mon, 29 Jul 2019 22:57:19 +0000
+Message-ID: <65582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65581#issuecomment-516191293
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65582
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure who are the maintainers of PULL_REQUEST_TEMPLATE. Sorry to bug you but could you help out?
+###### Motivation for this change
+This adds the latest version of [cherti/mailexporter](https://github.com/cherti/mailexporter) for roundtrip-monitoring of mailservers with prometheus.
 
-Typically anyone who uses the `PULL_REQUEST_TEMPLATE` chimes in on a change like this.
+###### Things done
 
-(last time that did include me #58098)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
-There's currently so many ways to notify people, i.e `maintainers` in meta get automatically pinged by `ofborg` but I typically do this exact thing like
-
-```
-blah blah beginning of pr template
-
 ---
-
-cc @someone 
-```
-
-so I don't see a reason why not to encourage people to actively find people to look after their change in this sense.
+GitHub: https://github.com/NixOS/nixpkgs/pull/65582
+base-commit: 8760c695d4e1e98d53cdf410f0f509fa62f4fd41
