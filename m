@@ -1,35 +1,37 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio: wrap QT application to fix xcb plugin abort
-Date: Mon, 29 Jul 2019 15:33:44 +0000
-Message-ID: <65559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio: use qt's mkDerivation to fix xcb plugin abort
+Date: Mon, 29 Jul 2019 15:33:45 +0000
+Message-ID: <65559.patch.c54792487865@nixpkgs.nixlore.dev>
+In-Reply-To: <65559@nixpkgs.nixlore.dev>
+References: <65559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65559/commits/c547924878655df061db7faaff90e238a81a15aa
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Not sure if this is the right thing to do these days, but it seemed to fix it up for me.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/obs-studio/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65559
-base-commit: 1190f69d3490b9b6b420d4109fcfb8cd59b9e770
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index 0990062bf022..983bdff106ed 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -1,4 +1,5 @@
+ { config, stdenv
++, mkDerivation
+ , fetchFromGitHub
+ , cmake
+ , fdk_aac
+@@ -34,7 +35,7 @@
+ 
+ let
+   optional = stdenv.lib.optional;
+-in stdenv.mkDerivation rec {
++in mkDerivation rec {
+   name = "obs-studio-${version}";
+   version = "23.2.1";
+ 
