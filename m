@@ -1,41 +1,53 @@
-From: "matthias-t" <matthias-t@users.noreply.github.com>
+From: "Matthias Totschnig" <matthias@totschnig.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Vim plugins for the lean theorem prover
-Date: Mon, 29 Jul 2019 14:58:07 +0000
-Message-ID: <65558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.lean-vim: init at 2017-05-03
+Date: Mon, 29 Jul 2019 14:58:08 +0000
+Message-ID: <65558.patch.33b2529c7db0@nixpkgs.nixlore.dev>
+In-Reply-To: <65558@nixpkgs.nixlore.dev>
+References: <65558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65558/commits/33b2529c7db0fd4940856974bd9f42bf1ef65d24
 X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Since `lean` is packaged in Nixpkgs, here are the vim plugins for it.
-
-[`lean.vim`](https://github.com/leanprover/lean.vim) is the official vim plugin which provides syntax highlighting
-
-[`vim-lean`](https://github.com/mk12/vim-lean) provides syntax highlighting and additional commands to
-- replace ASCII alternatives with the proper Unicode symbols
-- run lean on the current Buffer
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65558
-base-commit: 2b44d15be96a74b4dc2c58d29cbf9b26b2e4b500
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 14e48b4a6218..e7a03903bb95 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -1420,6 +1420,17 @@ let
+     };
+   };
+ 
++  lean-vim = buildVimPluginFrom2Nix {
++    pname = "lean-vim";
++    version = "2017-05-03";
++    src = fetchFromGitHub {
++      owner = "leanprover";
++      repo = "lean.vim";
++      rev = "2ebb71d95c072f8604385dab58398b2107337e63";
++      sha256 = "0rvvicw8ldaskwar5219aag93xa3qp3nqld5ddb70c6hq3bmwrnz";
++    };
++  };
++
+   lh-brackets = buildVimPluginFrom2Nix {
+     pname = "lh-brackets";
+     version = "2019-05-23";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 8fc89a6a69b9..fde9f33691bb 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -161,6 +161,7 @@ lambdalisue/vim-gista
+ lambdalisue/vim-pager
+ latex-box-team/latex-box
+ leafgarland/typescript-vim
++leanprover/lean.vim
+ ledger/vim-ledger
+ lepture/vim-jinja
+ lervag/vimtex
