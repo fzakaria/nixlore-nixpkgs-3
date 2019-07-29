@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib3mf: add missing uuid dependency on Darwin
-Date: Mon, 29 Jul 2019 17:04:15 +0000
-Message-ID: <65555.merged.1564419855@nixpkgs.nixlore.dev>
-In-Reply-To: <65555@nixpkgs.nixlore.dev>
-References: <65555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.matrix-appservice-irc: Init
+Date: Mon, 29 Jul 2019 17:28:03 +0000
+Message-ID: <65508.c516085821@nixpkgs.nixlore.dev>
+In-Reply-To: <65508@nixpkgs.nixlore.dev>
+References: <65508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65555
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65508#issuecomment-516085821
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72e547e2ad7ac630a9ff22191ecfa1a1ba80b6e7.
+Already proposed in https://github.com/NixOS/nixpkgs/pull/62864, which also adds a wrapper and a module for `matrix-appservice-irc`.
