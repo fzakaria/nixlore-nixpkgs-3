@@ -1,26 +1,43 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird segfaults on NixOS
-Date: Mon, 29 Jul 2019 18:11:08 +0000
-Message-ID: <65563.c516102488@nixpkgs.nixlore.dev>
-In-Reply-To: <65563@nixpkgs.nixlore.dev>
-References: <65563@nixpkgs.nixlore.dev>
+Subject: VirtualBox: Virtual machines fail to start.
+Date: Mon, 29 Jul 2019 18:16:30 +0000
+Message-ID: <65564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65563#issuecomment-516102488
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65564
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had similar problem recently and looks like it is caused by changes introduced in
-https://github.com/NixOS/nixpkgs/commit/d734750608841852b121446bb7791cc4e224c257#diff-857277ef9cb10083de0170c682ae6fe7
+**Describe the bug**
 
-Now `xdg.portal.enable` is enabled automatically if there is `services.xserver.enable` in system config, `xdg.portal.enable = true`  in turn sets environment variable `GTK_USE_PORTAL=1`.
+On the latest nixos-unstable (b5f5c97f7d67a99b67731a8cfd3926f163c11857), starting any virtual machine gives me error:
+```
+The virtual machine 'Fedora' has terminated unexpectedly during startup because of signal 6.
+Result Code: | NS_ERROR_FAILURE (0x80004005)
+Component: | MachineWrap
+Interface: | IMachine {5047460a-265d-4538-b23e-ddba5fb84976}
+```
 
-And this environment variable causes thunderbird to crash on start:
-https://bugs.launchpad.net/ubuntu/+source/thunderbird/+bug/1813471
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use VirtualBox on nixos-unstable
+2. Start a virtual machine
 
-According to comments in https://bugs.launchpad.net/ubuntu/+source/thunderbird/+bug/1813471/comments/4 this bug is fixed in Thunberbird 68 but it is still in beta at the moment.
+**Screenshots**
+![Screenshot_2019-07-29_20-11-34](https://user-images.githubusercontent.com/2626481/62071575-23824580-b23d-11e9-8d49-6e9e90856eb0.png)
 
-As a temporary workaround one could disable xdg-desktop-portal completely using
-`xdg.portal.enable = false` in config. Or if this functionality needed elsewhere then one could create custom script that clears this variable before launching thunderbird.
+**Additional context**
+Seems to have been caused by updating.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: linuxPackages.virtualbox
+# a list of nixos modules affected by the problem
+module: virtualbox
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65564
