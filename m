@@ -1,26 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gsctl: init at 0.15.4
-Date: Mon, 29 Jul 2019 06:28:00 +0000
-Message-ID: <63960.rc308071179@nixpkgs.nixlore.dev>
-In-Reply-To: <63960.patch.4032ca6bf098@nixpkgs.nixlore.dev>
-References: <63960@nixpkgs.nixlore.dev> <63960.patch.4032ca6bf098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add intel-compute-runtime / Intel NEO driver stack
+Date: Mon, 29 Jul 2019 06:29:52 +0000
+Message-ID: <63705.rc308071596@nixpkgs.nixlore.dev>
+In-Reply-To: <63705.patch.71e11c779bdf@nixpkgs.nixlore.dev>
+References: <63705@nixpkgs.nixlore.dev> <63705.patch.71e11c779bdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63960#discussion_r308071179
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63705#discussion_r308071596
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gsctl/default.nix b/pkgs/applications/misc/gsctl/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, buildGoPackage, fetchFromGitHub }:
+> diff --git a/pkgs/development/libraries/opencl-clang/default.nix b/pkgs/development/libraries/opencl-clang/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +    clang-unwrapped = addPatches "clang" llvmPkgs.clang-unwrapped;
 > +
-> +buildGoPackage rec {
-> +  pname = "gsctl";
-> +  name = "${pname}-${version}";
+> +    clang = llvmPkgs.clang.override {
+> +      cc = clang-unwrapped;
+> +      cc-wrapper = runCommand "cc-wrapper" {
+> +        nativeBuildInputs = [ patch ];
+> +      } ''
+> +        patch -p1 -i ${./cc-wrapper.patch} -o $out ${../../../build-support/cc-wrapper/cc-wrapper.sh}
 
-```suggestion
-```
-
-automatically set when those attributes `pname` and `version` are set.
+I would rather include this in our cc-wrapper. Patching our own cc wrappers seems weird.
