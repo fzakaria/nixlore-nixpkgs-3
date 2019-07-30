@@ -1,16 +1,17 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 2.79b -> 2.80
-Date: Tue, 30 Jul 2019 19:34:54 +0000
-Message-ID: <65606.c516561924@nixpkgs.nixlore.dev>
-In-Reply-To: <65606@nixpkgs.nixlore.dev>
-References: <65606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilutionx: init at unstable-2019-07-28
+Date: Tue, 30 Jul 2019 19:36:48 +0000
+Message-ID: <65567.c516562525@nixpkgs.nixlore.dev>
+In-Reply-To: <65567@nixpkgs.nixlore.dev>
+References: <65567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65606#issuecomment-516561924
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65567#issuecomment-516562525
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so i merged this pr into my nixpkgs and got this...
-![image](https://user-images.githubusercontent.com/9281956/62159357-5a506e00-b2c6-11e9-833b-dc90bfffc12f.png)
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/building-devilutionx-as-beginner-cmake-doesnt-find-libsodium/3387/6
