@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installShellFiles: init
-Date: Tue, 30 Jul 2019 22:37:23 +0000
-Message-ID: <65211.c516621880@nixpkgs.nixlore.dev>
-In-Reply-To: <65211@nixpkgs.nixlore.dev>
-References: <65211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: 7.2.3 -> 8.0.2
+Date: Tue, 30 Jul 2019 22:38:56 +0000
+Message-ID: <65403.c516622269@nixpkgs.nixlore.dev>
+In-Reply-To: <65403@nixpkgs.nixlore.dev>
+References: <65403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-516621880
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65403#issuecomment-516622269
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/32
+Upstream notes 8.0.2 is last expected release for a bit, since things are apparently looking good now (paraphrased from release notes linked above :)).
