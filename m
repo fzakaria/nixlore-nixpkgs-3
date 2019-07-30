@@ -1,40 +1,59 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.datatable: fix darwin build
-Date: Tue, 30 Jul 2019 20:34:25 +0000
-Message-ID: <65613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.datatable: fix darwin build
+Date: Tue, 30 Jul 2019 20:34:26 +0000
+Message-ID: <65613.patch.a18535140b3c@nixpkgs.nixlore.dev>
+In-Reply-To: <65613@nixpkgs.nixlore.dev>
+References: <65613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65613/commits/a18535140b3c7eb188c5542edc2b69925f48fb58
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Attempt to resolve #65611
-
-Need to be at home before I can verify on my own mac.
-
-Verified it doesn't affect linux derivation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @kalbasit
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65613
-base-commit: c0fe97b12eca6bc76cdddfaab15149c6e17f339c
+ pkgs/development/python-modules/datatable/default.nix | 6 ++++--
+ pkgs/top-level/python-packages.nix                    | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datatable/default.nix b/pkgs/development/python-modules/datatable/default.nix
+index 3ea926ac23be..52d101f00236 100644
+--- a/pkgs/development/python-modules/datatable/default.nix
++++ b/pkgs/development/python-modules/datatable/default.nix
+@@ -1,8 +1,10 @@
+-{ lib
++{ stdenv
++, lib
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+ , llvm
++, openmp
+ , typesentry
+ , blessed
+ , pytest
+@@ -20,7 +22,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.5";
+ 
+   propagatedBuildInputs = [ typesentry blessed ];
+-  buildInputs = [ llvm ];
++  buildInputs = [ llvm ] ++ lib.optionals stdenv.isDarwin [ openmp ];
+   checkInputs = [ pytest ];
+ 
+   LLVM = llvm;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f3e774b91e36..79e48c5e10e4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -482,7 +482,9 @@ in {
+ 
+   btchip = callPackage ../development/python-modules/btchip { };
+ 
+-  datatable = callPackage ../development/python-modules/datatable { };
++  datatable = callPackage ../development/python-modules/datatable {
++    openmp = pkgs.llvmPackages.openmp;
++  };
+ 
+   datamodeldict = callPackage ../development/python-modules/datamodeldict { };
+ 
