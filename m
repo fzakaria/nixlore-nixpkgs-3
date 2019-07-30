@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: Add myself to CODEOWNERS for ranger
-Date: Tue, 30 Jul 2019 14:13:41 +0000
-Message-ID: <65604.c516437481@nixpkgs.nixlore.dev>
-In-Reply-To: <65604@nixpkgs.nixlore.dev>
-References: <65604@nixpkgs.nixlore.dev>
+Subject: Re: Please increment Jupyterlab
+Date: Tue, 30 Jul 2019 14:17:21 +0000
+Message-ID: <65586.c516439084@nixpkgs.nixlore.dev>
+In-Reply-To: <65586@nixpkgs.nixlore.dev>
+References: <65586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65604#issuecomment-516437481
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65586#issuecomment-516439084
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can add you there. However I wonder why you don't get notified by our bot: https://github.com/NixOS/nixpkgs/pull/65602#event-2519680824
-It should mention all maintainers of a package.
+ @MMesch would you be interested in taking over the maintainership since you're also working on https://github.com/tweag/jupyterWith/ ? I am not using jupyterlab at the moment
