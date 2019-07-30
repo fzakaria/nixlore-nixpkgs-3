@@ -1,35 +1,31 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "Jeff Slight" <jslight90@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sd-image-aarch64: update deprecated option
-Date: Tue, 30 Jul 2019 19:34:17 +0000
-Message-ID: <65609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sd-image-aarch64: update deprecated option
+Date: Tue, 30 Jul 2019 19:34:18 +0000
+Message-ID: <65609.patch.c1e3414044cc@nixpkgs.nixlore.dev>
+In-Reply-To: <65609@nixpkgs.nixlore.dev>
+References: <65609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65609/commits/c1e3414044cc623e68bb26fe94bf504b46b0ac26
 X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65609
-base-commit: 576c04a9a5f5e10e9c059b14b767f376b0aaae97
+ nixos/modules/installer/cd-dvd/sd-image-aarch64.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
+index a9241870fa71..e91b2cd36cf4 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
+@@ -39,7 +39,7 @@ in
+         kernel=u-boot-rpi3.bin
+ 
+         # Boot in 64-bit mode.
+-        arm_control=0x200
++        arm_64bit=1
+ 
+         # U-Boot used to need this to work, regardless of whether UART is actually used or not.
+         # TODO: check when/if this can be removed.
