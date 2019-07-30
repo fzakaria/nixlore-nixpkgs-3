@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: create default group if not overridden
-Date: Tue, 30 Jul 2019 00:40:42 +0000
-Message-ID: <65566.c516213906@nixpkgs.nixlore.dev>
-In-Reply-To: <65566@nixpkgs.nixlore.dev>
-References: <65566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libelf: change url
+Date: Tue, 30 Jul 2019 00:41:29 +0000
+Message-ID: <65576.merged.1564447289@nixpkgs.nixlore.dev>
+In-Reply-To: <65576@nixpkgs.nixlore.dev>
+References: <65576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65566#issuecomment-516213906
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65576
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rasendubi I must have misread your code earlier... please disregard my previous comment, which I have removed.
+Merged into master as 179ab1985629ff13b4445e1d75897f657aa2ceac.
