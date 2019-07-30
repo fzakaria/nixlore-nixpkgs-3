@@ -1,27 +1,35 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 2.79b -> 2.80
-Date: Tue, 30 Jul 2019 19:27:44 +0000
-Message-ID: <65606.rc308900819@nixpkgs.nixlore.dev>
-In-Reply-To: <65606.rc308854126@nixpkgs.nixlore.dev>
-References: <65606@nixpkgs.nixlore.dev> <65606.rc308854126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sd-image-aarch64: update deprecated option
+Date: Tue, 30 Jul 2019 19:34:17 +0000
+Message-ID: <65609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65606#discussion_r308900819
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65609
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -14,10 +14,11 @@ with lib;
-> [...]
-> -  name = "blender-2.79b";
-> +  pname = "blender";
-> +  version = "2.80";
->  
->    src = fetchurl {
-> -    url = "https://download.blender.org/source/${name}.tar.gz";
-> +    url = "https://download.blender.org/source/${pname}-${version}.tar.gz";
->      sha256 = "1g4kcdqmf67srzhi3hkdnr4z1ph4h9sza1pahz38mrj998q4r52c";
+###### Motivation for this change
 
-Looks okay here, probably just blender.org being hammered due to the release announcement. What with them being at SIGGRAPH to show it off and all ^.^
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65609
+base-commit: 576c04a9a5f5e10e9c059b14b767f376b0aaae97
