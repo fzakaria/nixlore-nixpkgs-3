@@ -1,35 +1,43 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gn: 20190726 -> 20190403 (downgrade to fix Chromium)
-Date: Tue, 30 Jul 2019 02:36:14 +0000
-Message-ID: <65587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gn: 20190726 -> 20190403
+Date: Tue, 30 Jul 2019 02:36:15 +0000
+Message-ID: <65587.patch.8c73d4b14f35@nixpkgs.nixlore.dev>
+In-Reply-To: <65587@nixpkgs.nixlore.dev>
+References: <65587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65587/commits/8c73d4b14f35bd6741e6693ba9869799a15150e7
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream knowingly broke compatibility with Chromium (https://gn-review.googlesource.com/c/gn/+/4980). Instead of the latest commit, we should use the version specified in the Chromium repository, as is done by Arch Linux: https://git.archlinux.org/svntogit/packages.git/tree/trunk/chromium-gn-version.sh?h=packages/gn
-
-I am currently building Chromium.
-
-cc @delroth
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Downgrade to fix Chromium.
 ---
+ pkgs/development/tools/build-managers/gn/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/65587
-base-commit: 7f2f31a812faeadecafc5ff97f2f22430efc5c04
+diff --git a/pkgs/development/tools/build-managers/gn/default.nix b/pkgs/development/tools/build-managers/gn/default.nix
+index d2f347901eb5..34d19b616942 100644
+--- a/pkgs/development/tools/build-managers/gn/default.nix
++++ b/pkgs/development/tools/build-managers/gn/default.nix
+@@ -2,8 +2,8 @@
+ , git, ninja, python2 }:
+ 
+ let
+-  rev = "0bc16a82ea001ad9c94b870f097034be5c8e40b4";
+-  sha256 = "01as6q5xr0smiihm9m1x74pykd2jcqi4rhv8irmv43v2f0pxwzi5";
++  rev = "64b846c96daeb3eaf08e26d8a84d8451c6cb712b";
++  sha256 = "1v2kzsshhxn0ck6gd5w16gi2m3higwd9vkyylmsczxfxnw8skgpy";
+ 
+   shortRev = builtins.substring 0 7 rev;
+   lastCommitPosition = writeText "last_commit_position.h" ''
+@@ -18,7 +18,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "gn-${version}";
+-  version = "20190726";
++  version = "20190403";
+ 
+   src = fetchgit {
+     url = "https://gn.googlesource.com/gn";
