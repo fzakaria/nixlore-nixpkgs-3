@@ -1,27 +1,23 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Flatpak updates
-Date: Tue, 30 Jul 2019 16:23:25 +0000
-Message-ID: <65291.rc308818709@nixpkgs.nixlore.dev>
-In-Reply-To: <65291.rc308818042@nixpkgs.nixlore.dev>
-References: <65291@nixpkgs.nixlore.dev> <65291.rc308818042@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2019 16:30:38 +0000
+Message-ID: <65291.rc308822019@nixpkgs.nixlore.dev>
+In-Reply-To: <65291.patch.ce0511e302ed@nixpkgs.nixlore.dev>
+References: <65291@nixpkgs.nixlore.dev> <65291.patch.ce0511e302ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65291#discussion_r308818709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65291#discussion_r308822019
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flatpak/fix-test-paths.patch b/pkgs/development/libraries/flatpak/fix-test-paths.patch
-> @@ -105,21 +111,20 @@
-> [...]
->  +chmod -R u+w ${DIR} # nix store has read-only directories which would cause problems during clean-up, files need to be writable for sed
->  +find ${DIR} -type f -print0 | xargs -0 sed -i 's~/nix/store/~/usr/store/~g' # replace hardcoded paths
->  +find ${DIR} -type l | xargs -I '{}' sh -c 'tg="$(readlink "$1")"; newtg="${tg#/nix/store/}"; if [ "$tg" != "$newtg" ]; then ln -fs "/usr/store/$newtg" "$1"; fi' -- '{}' # replace symlink targets
-> -+
-> -+# We copy the whole locale archive because we do not have C.UTF8 locale
-> - mkdir -p ${DIR}/usr/lib/locale/
-> --cp -r /usr/lib/locale/C.* ${DIR}/usr/lib/locale/en_US
-> -+cp @glibcLocales@/lib/locale/locale-archive ${DIR}/usr/lib/locale/locale-archive
+> diff --git a/nixos/modules/services/desktops/flatpak.nix b/nixos/modules/services/desktops/flatpak.nix
+> @@ -32,5 +32,13 @@ in {
+>        "$HOME/.local/share/flatpak/exports"
+>        "/var/lib/flatpak/exports"
+>      ];
+> +
+> +    users.users.flatpak = {
 
-If this is not needed we can stop substituting `glibcLocales`.
+Looks good according to my reading of https://github.com/flatpak/flatpak/releases/tag/1.3.2. We will not be implementing SELinux policy as it is not currently very well supported on NixOS but maybe we could add a comment linking to the change log for people who want to pursue that.
