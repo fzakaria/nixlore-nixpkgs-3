@@ -1,22 +1,27 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codespell: init at 1.15.0
-Date: Tue, 30 Jul 2019 20:39:54 +0000
-Message-ID: <63673.rc308931891@nixpkgs.nixlore.dev>
-In-Reply-To: <63673.rc304580526@nixpkgs.nixlore.dev>
-References: <63673@nixpkgs.nixlore.dev> <63673.rc304580526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
+Date: Tue, 30 Jul 2019 22:44:57 +0000
+Message-ID: <63863.rc308975185@nixpkgs.nixlore.dev>
+In-Reply-To: <63863.rc308824515@nixpkgs.nixlore.dev>
+References: <63863@nixpkgs.nixlore.dev> <63863.rc308824515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63673#discussion_r308931891
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#discussion_r308975185
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -724,6 +724,8 @@ in
->  
->    chkcrontab = callPackage ../tools/admin/chkcrontab { };
->  
-> +  codespell = with python3Packages; toPythonApplication codespell;
+> diff --git a/pkgs/tools/networking/yggdrasil/default.nix b/pkgs/tools/networking/yggdrasil/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "yggdrasil-network";
+> +    repo = "yggdrasil-go";
+> +    rev = "v${version}";
+> +    sha256 = "0cbj9hqrgn93jlybf3mfpffb68yyizxlvrsh1s5q21jv2lhhjcwj";
+> +  };
+> +
+> +  modSha256 = "1r942mqlq9lqxizxi33768jp4j706mwa2fliz0qbkh98r4ri2292";
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python-packages.nix#L89-L90
+Yes, something changed.  I've updated it and will push a branch rebased on master shortly.
