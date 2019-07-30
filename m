@@ -1,54 +1,107 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fractal: 4.0.0 -> 4.2.0
-Date: Tue, 30 Jul 2019 19:42:54 +0000
-Message-ID: <65610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fractal: stylize, add me to maintainers
+Date: Tue, 30 Jul 2019 19:42:55 +0000
+Message-ID: <65610.patch.37158a3410ec@nixpkgs.nixlore.dev>
+In-Reply-To: <65610@nixpkgs.nixlore.dev>
+References: <65610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65610/commits/37158a3410ecd1cfce12d7b6e165ce7b036614a0
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Commit Message
-Build system changes happening in the following commits:
-
-* https://gitlab.gnome.org/GNOME/fractal/commit/79bf10af6ddecf50b0dc7641658694c196f73403
-* https://gitlab.gnome.org/GNOME/fractal/commit/6982765607fb0a0c9e5eae4ad32659b29e5d0fb3
-* https://gitlab.gnome.org/GNOME/fractal/commit/4abfa58282e958b2ab6fe44c5e3963d1b5db258a
-
-Submitted MR upstream to update Cargo.lock [0] and to
-make scripts executable [1].
-
-[0]: https://gitlab.gnome.org/GNOME/fractal/merge_requests/446
-[1]: https://gitlab.gnome.org/GNOME/fractal/merge_requests/447
-
-###### Motivation for this change
-
-
-###### Things done
-
-I've built this without checks because I couldn't tell what was going on with
-them. Kept them enabled here to see how it goes with ofborg.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dtzWill 
-
-ping @Infinisil since I think he was interested in this.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65610
-base-commit: e77b7692e2a137dd4a2b7002167ce6c8add94c9c
+ .../instant-messengers/fractal/default.nix    | 57 ++++++++++++++++---
+ 1 file changed, 48 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+index bb8b721a8ac0..218bdd80ff09 100644
+--- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+@@ -1,9 +1,30 @@
+-{ stdenv, fetchFromGitLab, meson, ninja, gettext, cargo, rustc, python3, rustPlatform, pkgconfig, gtksourceview
+-, hicolor-icon-theme, glib, libhandy, gtk3, libsecret, dbus, openssl, sqlite, gst_all_1, wrapGAppsHook, fetchpatch }:
++{ stdenv
++, fetchFromGitLab
++, meson
++, ninja
++, gettext
++, cargo
++, rustc
++, python3
++, rustPlatform
++, pkgconfig
++, gtksourceview
++, hicolor-icon-theme
++, glib
++, libhandy
++, gtk3
++, libsecret
++, dbus
++, openssl
++, sqlite
++, gst_all_1
++, wrapGAppsHook
++, fetchpatch
++}:
+ 
+ rustPlatform.buildRustPackage rec {
++  pname = "fractal";
+   version = "4.0.0";
+-  name = "fractal-${version}";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -13,12 +34,32 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "05q47jdgbi5jz01280msb8gxnbsrgf2jvglfm6k40f1xw4wxkrzy";
+   };
+ 
++  cargoSha256 = "1ax5dv200v8mfx0418bx8sbwpbp6zj469xg75hp78kqfiv83pn1g";
++
+   nativeBuildInputs = [
+-    meson ninja pkgconfig gettext cargo rustc python3 wrapGAppsHook
++    cargo
++    gettext
++    meson
++    ninja
++    pkgconfig
++    python3
++    rustc
++    wrapGAppsHook
+   ];
++
+   buildInputs = [
+-    glib gtk3 libhandy dbus openssl sqlite gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-bad
+-    gtksourceview hicolor-icon-theme libsecret
++    dbus
++    glib
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-base
++    gst_all_1.gstreamer
++    gtk3
++    gtksourceview
++    hicolor-icon-theme
++    libhandy
++    libsecret
++    openssl
++    sqlite
+   ];
+ 
+   patches = [
+@@ -39,13 +80,11 @@ rustPlatform.buildRustPackage rec {
+   checkPhase = null;
+   installPhase = null;
+ 
+-  cargoSha256 = "1ax5dv200v8mfx0418bx8sbwpbp6zj469xg75hp78kqfiv83pn1g";
+-
+   meta = with stdenv.lib; {
+     description = "Matrix group messaging app";
+     homepage = https://gitlab.gnome.org/GNOME/fractal;
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ dtzWill ];
++    maintainers = with maintainers; [ dtzWill worldofpeace ];
+   };
+ }
+ 
