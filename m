@@ -1,17 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
-Date: Tue, 30 Jul 2019 13:01:59 +0000
-Message-ID: <65480.c516408768@nixpkgs.nixlore.dev>
-In-Reply-To: <65480@nixpkgs.nixlore.dev>
-References: <65480@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2019 13:24:49 +0000
+Message-ID: <65480.rc308718280@nixpkgs.nixlore.dev>
+In-Reply-To: <65480.rc308494645@nixpkgs.nixlore.dev>
+References: <65480@nixpkgs.nixlore.dev> <65480.rc308494645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#issuecomment-516408768
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#discussion_r308718280
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Where are the comments @aanderse ?
+> diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
+> @@ -0,0 +1,53 @@
+> +{ mkDerivation, stdenv, lib, fetchFromGitHub
+> +, qtbase, extra-cmake-modules, cpp-utilities, qtutilities
+> +, cmake, kio, plasma-framework, qttools
+> +, webviewProvider ? null
+> +, jsProvider ? null
+> +, enableKioPlugin ? false
+> +, enablePlasmoid  ? false
 
-Apparently stuck in the 'Pending' state! Sorry :laughing:
+Could you give an example?
