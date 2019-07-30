@@ -1,15 +1,22 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql service fail to start
-Date: Tue, 30 Jul 2019 03:22:59 +0000
-Message-ID: <65556.closed.1564456979@nixpkgs.nixlore.dev>
-In-Reply-To: <65556@nixpkgs.nixlore.dev>
-References: <65556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilutionx: init at unstable-2019-07-28
+Date: Tue, 30 Jul 2019 03:25:16 +0000
+Message-ID: <65567.rc308519145@nixpkgs.nixlore.dev>
+In-Reply-To: <65567.patch.983c30f5ab3f@nixpkgs.nixlore.dev>
+References: <65567@nixpkgs.nixlore.dev> <65567.patch.983c30f5ab3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65567#discussion_r308519145
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, fetchgit, cmake, gcc, SDL2, SDL2_mixer, SDL2_ttf, libsodium, pkg-config }:
+> +stdenv.mkDerivation rec {
+> +  version = "0.5.0-SNAPSHOT";
+> +  name = "devilutionx-${version}";
+
+`pname = "deviltionx";` and then you don't need to set `name`.
