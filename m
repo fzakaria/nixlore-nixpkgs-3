@@ -1,16 +1,15 @@
-From: "blueyed" <blueyed@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing LibLUV dependency for most recent neovim versions
-Date: Tue, 30 Jul 2019 22:01:06 +0000
-Message-ID: <64400.c516612810@nixpkgs.nixlore.dev>
-In-Reply-To: <64400@nixpkgs.nixlore.dev>
-References: <64400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lsb-release: Fix/replace with a custom Bash script
+Date: Tue, 30 Jul 2019 22:20:01 +0000
+Message-ID: <64258.merged.1564525201@nixpkgs.nixlore.dev>
+In-Reply-To: <64258@nixpkgs.nixlore.dev>
+References: <64258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400#issuecomment-516612810
-X-GitHub-Login: blueyed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64258
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems to be due to the name hardcoded in the ".so"?
-Having it as "libluv.so.1", with a symlink "luv.so" to it works then.
+Merged into master as 63f93407b9fba499dc0cfcfb56b665ba063b67bb.
