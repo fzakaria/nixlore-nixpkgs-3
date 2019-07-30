@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsStatic: improve usability
-Date: Tue, 30 Jul 2019 20:30:28 +0000
-Message-ID: <65213.merged.1564518628@nixpkgs.nixlore.dev>
-In-Reply-To: <65213@nixpkgs.nixlore.dev>
-References: <65213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Flatpak updates
+Date: Tue, 30 Jul 2019 20:57:33 +0000
+Message-ID: <65291.rc308939264@nixpkgs.nixlore.dev>
+In-Reply-To: <65291.rc308818042@nixpkgs.nixlore.dev>
+References: <65291@nixpkgs.nixlore.dev> <65291.rc308818042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65213
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65291#discussion_r308939264
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0fe97b12eca6bc76cdddfaab15149c6e17f339c.
+> diff --git a/pkgs/development/libraries/flatpak/fix-test-paths.patch b/pkgs/development/libraries/flatpak/fix-test-paths.patch
+> @@ -105,21 +111,20 @@
+> [...]
+>  +chmod -R u+w ${DIR} # nix store has read-only directories which would cause problems during clean-up, files need to be writable for sed
+>  +find ${DIR} -type f -print0 | xargs -0 sed -i 's~/nix/store/~/usr/store/~g' # replace hardcoded paths
+>  +find ${DIR} -type l | xargs -I '{}' sh -c 'tg="$(readlink "$1")"; newtg="${tg#/nix/store/}"; if [ "$tg" != "$newtg" ]; then ln -fs "/usr/store/$newtg" "$1"; fi' -- '{}' # replace symlink targets
+> -+
+> -+# We copy the whole locale archive because we do not have C.UTF8 locale
+> - mkdir -p ${DIR}/usr/lib/locale/
+> --cp -r /usr/lib/locale/C.* ${DIR}/usr/lib/locale/en_US
+> -+cp @glibcLocales@/lib/locale/locale-archive ${DIR}/usr/lib/locale/locale-archive
+
+Perhaps I can trying running the test to see.
