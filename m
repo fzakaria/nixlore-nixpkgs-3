@@ -1,15 +1,21 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libelf: change url
-Date: Tue, 30 Jul 2019 00:41:29 +0000
-Message-ID: <65576.merged.1564447289@nixpkgs.nixlore.dev>
-In-Reply-To: <65576@nixpkgs.nixlore.dev>
-References: <65576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: create default group if not overridden
+Date: Tue, 30 Jul 2019 00:43:06 +0000
+Message-ID: <65566.r268107916@nixpkgs.nixlore.dev>
+In-Reply-To: <65566@nixpkgs.nixlore.dev>
+References: <65566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65576
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65566#pullrequestreview-268107916
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 179ab1985629ff13b4445e1d75897f657aa2ceac.
+Approved.
+
+Looks good to me :+1:
+
+Looking to @peterhoeg for final approval and merging.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
