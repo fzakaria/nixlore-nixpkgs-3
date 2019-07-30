@@ -1,19 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: 1.4.1 -> 1.4.2
-Date: Tue, 30 Jul 2019 22:49:19 +0000
-Message-ID: <65409.c516624933@nixpkgs.nixlore.dev>
-In-Reply-To: <65409@nixpkgs.nixlore.dev>
-References: <65409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unityhub: init at 2.2.2
+Date: Tue, 30 Jul 2019 22:59:40 +0000
+Message-ID: <65391.rc308978883@nixpkgs.nixlore.dev>
+In-Reply-To: <65391@nixpkgs.nixlore.dev>
+References: <65391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65409#issuecomment-516624933
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65391#discussion_r308978883
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems unrelated?
+> diff --git a/pkgs/development/libraries/libtinfo/default.nix b/pkgs/development/libraries/libtinfo/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  version = "5.5.9";
+> +  src = fetchurl {
+> +    url = "http://ftp.de.debian.org/debian/pool/main/n/ncurses/libtinfo5_5.9+20140913-1+deb8u3_amd64.deb";
+> +    sha256 = "36a0f120da15f82c0c729535ac48d95e126c5d7fc2c4aceb94bf27ced5a4cecc";
+> +  };
+> +  unpackPhase = "dpkg-deb -x $src .";
+> +  installPhase = ''
+> +    ls -al
 
-@GrahamcOfBorg eval
-@GrahamcOfBorg build zstd
-@GrahamcOfBorg build squashfs casync
+Still here from debugging? :D
