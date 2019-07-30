@@ -1,15 +1,22 @@
-From: "brixen" <brixen@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create a package for Rubinius.
-Date: Tue, 30 Jul 2019 04:18:52 +0000
-Message-ID: <64457.c516254153@nixpkgs.nixlore.dev>
-In-Reply-To: <64457@nixpkgs.nixlore.dev>
-References: <64457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CNVkit: init 0.9.6
+Date: Tue, 30 Jul 2019 06:30:45 +0000
+Message-ID: <64321.rc308552496@nixpkgs.nixlore.dev>
+In-Reply-To: <64321.rc307995087@nixpkgs.nixlore.dev>
+References: <64321@nixpkgs.nixlore.dev> <64321.rc307995087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-516254153
-X-GitHub-Login: brixen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64321#discussion_r308552496
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@manveru bumping this... anything I can do to help get your patch merged?
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -346,6 +346,8 @@ in {
+>  
+>    clustershell = callPackage ../development/python-modules/clustershell { };
+>  
+> +  CNVkit = callPackage ../applications/science/biology/cnvkit { };
+
+I've moved it to python-modules.
