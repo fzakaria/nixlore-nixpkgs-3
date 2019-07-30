@@ -1,16 +1,55 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.fcitx-qt5: fix build
-Date: Tue, 30 Jul 2019 03:54:28 +0000
-Message-ID: <65571.c516250245@nixpkgs.nixlore.dev>
-In-Reply-To: <65571@nixpkgs.nixlore.dev>
-References: <65571@nixpkgs.nixlore.dev>
+Subject: Can not add additional cross Systems via overlays
+Date: Tue, 30 Jul 2019 04:05:23 +0000
+Message-ID: <65589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65571#issuecomment-516250245
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65589
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've actually iterated off variants of what you've suggested @teto and that didn't actually fix it.
-I'd prefer an actual patch for this, but I think this should be fine since it's consistent with what's done in other packages like this.
+**Describe the bug**
+I'm trying to inject an additional crossSystem as an overlay, this however fails as the parse logic doesn't allow for it.
+
+**To Reproduce**
+Use some overlay like:
+```
+    (self: super: super.lib.recursiveUpdate super {
+        lib.systems.examples = {
+            # Ghcjs
+            ghcjs = {
+                config = "js-unknown-none-ghcjs";
+                platform = {};
+            };
+        };
+        # gcc = if self.targetPlatform.isGhcjs then null else super.gcc;
+        lib.systems.parse = with self.lib.systems.parse; {
+            cpuTypes.js = cpuTypes.wasm32 // { name = "js"; family = "js"; };
+            kernels.ghcjs = kernels.none // { name = "ghcjs"; };
+        };
+        lib.systems.inspect.patterns = with self.lib.systems.parse; {
+            isJavaScript = { cpu = cpuTypes.js; };
+            isGhcjs      = { kernel = kernels.ghcjs; };
+        };
+    })
+```
+try something like
+```
+import <nixpkgs> { overlays = [ ./crossSystemOverlay.nix ]; crossSystem = { config = "js-unknown-none-ghcjs"; }; }
+```
+this will fail with something like:
+```
+while evaluating 'getCpu' at /nix/store/941raxva24g7wpc3xaqizz2mbzb6bxkm-nixpkgs-19.03pre160749.3a393eecafb/nixpkgs/lib/systems/parse.nix:307:17, called from /nix/store/941raxva24g7wpc3xaqizz2mbzb6bxkm-nixpkgs-19.03pre160749.3a393eecafb/nixpkgs/lib/systems/parse.nix:313:13:
+Unknown CPU type: js
+```
+**Expected behavior**
+Be able to customize crossSystems (add additional ones via overlays).
+
+---
+
+One might also want to override `mkSkeletonFromList` to allow for `js-unknown-ghcjs`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65589
