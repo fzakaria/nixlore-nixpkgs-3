@@ -1,15 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "basilgood" <basilgood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hcloud: 1.11.0 -> 1.13.0
-Date: Tue, 30 Jul 2019 09:49:03 +0000
-Message-ID: <65599.c516349239@nixpkgs.nixlore.dev>
-In-Reply-To: <65599@nixpkgs.nixlore.dev>
-References: <65599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update; add vim plugins: merge-tool, quickfix-reflector.vim, twig-vim, jsx-vim, vim-javascript-syntax, vim-html-template-literals, starsearch-vim
+Date: Tue, 30 Jul 2019 10:04:16 +0000
+Message-ID: <65600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65599#issuecomment-516349239
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65600
+X-GitHub-Login: basilgood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you like you can add quotes to the homepage (https://github.com/NixOS/rfcs/pull/45) and change `name = "hcloud-${version}";` to `pname = "hcloud";`  (https://github.com/NixOS/rfcs/pull/35).
+###### Motivation for this change
+add vim plugins: merge-tool, quickfix-reflector.vim, twig-vim, jsx-vim, vim-javascript-syntax, vim-html-template-literals, starsearch-vim
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65600
+base-commit: 70503758fb4b37107953dfb03ad7c0cf36ad0435
