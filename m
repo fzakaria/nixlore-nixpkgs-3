@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
-Date: Tue, 30 Jul 2019 01:05:16 +0000
-Message-ID: <65480.c516218277@nixpkgs.nixlore.dev>
-In-Reply-To: <65480@nixpkgs.nixlore.dev>
-References: <65480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/xdg: disable portals (again, again)
+Date: Tue, 30 Jul 2019 01:47:52 +0000
+Message-ID: <65449.merged.1564451272@nixpkgs.nixlore.dev>
+In-Reply-To: <65449@nixpkgs.nixlore.dev>
+References: <65449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#issuecomment-516218277
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65449
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for packaging this. I'll likely make use of it at some point.
-
-I've left a few comments I hope you find constructive and useful.
+Merged into master as 7f2f31a812faeadecafc5ff97f2f22430efc5c04.
