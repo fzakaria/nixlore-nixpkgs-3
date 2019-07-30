@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Flatpak updates
-Date: Tue, 30 Jul 2019 16:30:38 +0000
-Message-ID: <65291.rc308822019@nixpkgs.nixlore.dev>
-In-Reply-To: <65291.patch.ce0511e302ed@nixpkgs.nixlore.dev>
-References: <65291@nixpkgs.nixlore.dev> <65291.patch.ce0511e302ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scons: 3.0.5 -> 3.1.0
+Date: Tue, 30 Jul 2019 17:28:55 +0000
+Message-ID: <65392.merged.1564507735@nixpkgs.nixlore.dev>
+In-Reply-To: <65392@nixpkgs.nixlore.dev>
+References: <65392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65291#discussion_r308822019
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65392
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/flatpak.nix b/nixos/modules/services/desktops/flatpak.nix
-> @@ -32,5 +32,13 @@ in {
->        "$HOME/.local/share/flatpak/exports"
->        "/var/lib/flatpak/exports"
->      ];
-> +
-> +    users.users.flatpak = {
-
-Looks good according to my reading of https://github.com/flatpak/flatpak/releases/tag/1.3.2. We will not be implementing SELinux policy as it is not currently very well supported on NixOS but maybe we could add a comment linking to the change log for people who want to pursue that.
+Merged into staging as 511c57a4cee2239cc2a16704a71fb3384f5fccf7.
