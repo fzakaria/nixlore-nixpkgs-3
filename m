@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] devilutionx: init at unstable-2019-07-28
-Date: Tue, 30 Jul 2019 03:25:16 +0000
-Message-ID: <65567.rc308519145@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2019 03:25:42 +0000
+Message-ID: <65567.rc308519221@nixpkgs.nixlore.dev>
 In-Reply-To: <65567.patch.983c30f5ab3f@nixpkgs.nixlore.dev>
 References: <65567@nixpkgs.nixlore.dev> <65567.patch.983c30f5ab3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65567#discussion_r308519145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65567#discussion_r308519221
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,6 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  version = "0.5.0-SNAPSHOT";
 > +  name = "devilutionx-${version}";
+> +  rev = "b2f358874705598ec139f290b21e340c73d250f6"; # current master
 
-`pname = "deviltionx";` and then you don't need to set `name`.
+Place directly inside of `src`.
