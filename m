@@ -1,22 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 2.79b -> 2.80
-Date: Tue, 30 Jul 2019 23:16:06 +0000
-Message-ID: <65606.rc308982466@nixpkgs.nixlore.dev>
-In-Reply-To: <65606.rc308855126@nixpkgs.nixlore.dev>
-References: <65606@nixpkgs.nixlore.dev> <65606.rc308855126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopro: init at 1.0
+Date: Tue, 30 Jul 2019 23:16:31 +0000
+Message-ID: <65607.c516631089@nixpkgs.nixlore.dev>
+In-Reply-To: <65607@nixpkgs.nixlore.dev>
+References: <65607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65606#discussion_r308982466
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65607#issuecomment-516631089
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17225,8 +17225,8 @@ in
->    bleachbit = callPackage ../applications/misc/bleachbit { };
->  
->    blender = callPackage  ../applications/misc/blender {
-> -    pythonPackages = python35Packages;
-
-Maybe add a comment pointing to that page for future reference.
+Would it still be as useful with the dependencies split out? They seem pretty essential to this program, so I guess everyone would want them anyways.
