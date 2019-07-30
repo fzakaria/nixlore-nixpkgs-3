@@ -1,23 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ktor" <ktor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpd: nixos module support for standard users
-Date: Tue, 30 Jul 2019 14:47:11 +0000
-Message-ID: <62771.rc308766144@nixpkgs.nixlore.dev>
-In-Reply-To: <62771.rc308157526@nixpkgs.nixlore.dev>
-References: <62771@nixpkgs.nixlore.dev> <62771.rc308157526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcompare: init at 4.2.10.23938
+Date: Tue, 30 Jul 2019 19:52:02 +0000
+Message-ID: <62708.rc308912516@nixpkgs.nixlore.dev>
+In-Reply-To: <62708.rc308092778@nixpkgs.nixlore.dev>
+References: <62708@nixpkgs.nixlore.dev> <62708.rc308092778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62771#discussion_r308766144
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708#discussion_r308912516
+X-GitHub-Login: ktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -136,67 +144,73 @@ in {
->            parameter is omitted from the configuration.
->          '';
->        };
+> diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
 > +
-> +      addBinariesToGlobalEnvironment = mkOption {
+> +  '';
+> +
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +
+> +  buildInputs = [
+> +    stdenv.cc.cc.lib
+> +    gnome2.gtk
 
-I also don't think we need to have this option.
+I get 
+`$ nix-build -A bcompare
+error: undefined variable 'gtk2' at /home/ktor/development/projects/nixpkgs/pkgs/applications/version-management/bcompare/default.nix:39:5`
+when I change that.
