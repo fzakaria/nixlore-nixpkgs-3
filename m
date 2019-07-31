@@ -1,15 +1,21 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5*: Enforce strict compatible version paths
-Date: Wed, 31 Jul 2019 07:15:24 +0000
-Message-ID: <65526.c516728474@nixpkgs.nixlore.dev>
-In-Reply-To: <65526@nixpkgs.nixlore.dev>
-References: <65526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.flocq: 3.1.0 -> 3.2.0
+Date: Wed, 31 Jul 2019 08:20:00 +0000
+Message-ID: <65544.r268852404@nixpkgs.nixlore.dev>
+In-Reply-To: <65544@nixpkgs.nixlore.dev>
+References: <65544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65526#issuecomment-516728474
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65544#pullrequestreview-268852404
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not at all disputing that there is an issue - and this does seem to be an elegant way to fix it. I just can't help think that there's something we're missing.
+That may not be the official way of getting the release, but given that Flocq is now developed on Inria's GitLab, I would use the source URL
+
+```nix
+"https://gitlab.inria.fr/flocq/flocq/-/archive/flocq-${version}.tar.gz"
+```
+
+which would avoid having a `uid` parameter to update.
