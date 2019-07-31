@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Python fix 9 broken packages
-Date: Wed, 31 Jul 2019 09:39:32 +0000
-Message-ID: <65023.c516776567@nixpkgs.nixlore.dev>
-In-Reply-To: <65023@nixpkgs.nixlore.dev>
-References: <65023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 75.0.3770.90 -> 75.0.3770.142
+Date: Wed, 31 Jul 2019 10:19:39 +0000
+Message-ID: <65013.c516789926@nixpkgs.nixlore.dev>
+In-Reply-To: <65013@nixpkgs.nixlore.dev>
+References: <65013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65023#issuecomment-516776567
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65013#issuecomment-516789926
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know. That went in but should not have gone in.
+Obsoleted by #65633
