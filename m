@@ -1,36 +1,34 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "Hugo Reeves" <hugolreeves@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] croc: init at 6.1.1
-Date: Wed, 31 Jul 2019 04:48:54 +0000
-Message-ID: <65622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add hugoreeves
+Date: Wed, 31 Jul 2019 04:48:55 +0000
+Message-ID: <65622.patch.9f739df21867@nixpkgs.nixlore.dev>
+In-Reply-To: <65622@nixpkgs.nixlore.dev>
+References: <65622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65622/commits/9f739df21867da6250e598ef7e0868fe941250e7
 X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is my first PR to anything Nix. Croc is a golang cli tool that I use frequently when setting up new devices and it is not currently present within nixpkgs. Croc sends files securely use PAKE between two devices. I have added the derivation for croc v6.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-N/A
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65622
-base-commit: a1f738ba876adf863d485e84c1c8509a057272ad
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ee279d0429a7..5bf922d86d9f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2156,6 +2156,11 @@
+     github = "hlolli";
+     name = "Hlodver Sigurdsson";
+   };
++  hugoreeves = {
++    email = "hugolreeves@gmail.com";
++    github = "hugoreeves";
++    name = "Hugo Reeves";
++  };
+   hodapp = {
+     email = "hodapp87@gmail.com";
+     github = "Hodapp87";
