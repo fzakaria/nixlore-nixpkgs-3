@@ -1,27 +1,26 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passff-host: fix native messaging manifest path
-Date: Wed, 31 Jul 2019 16:09:05 +0000
-Message-ID: <65488.rc309307240@nixpkgs.nixlore.dev>
-In-Reply-To: <65488.rc309197764@nixpkgs.nixlore.dev>
-References: <65488@nixpkgs.nixlore.dev> <65488.rc309197764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: Add bazaar support
+Date: Wed, 31 Jul 2019 17:04:07 +0000
+Message-ID: <65320.rc309331728@nixpkgs.nixlore.dev>
+In-Reply-To: <65320.patch.609dac0ee370@nixpkgs.nixlore.dev>
+References: <65320@nixpkgs.nixlore.dev> <65320.patch.609dac0ee370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65488#discussion_r309307240
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65320#discussion_r309331728
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/passff-host/default.nix b/pkgs/tools/security/passff-host/default.nix
-> @@ -1,27 +1,41 @@
-> [...]
->    buildInputs = [ python3 ];
-> +  makeFlags = [ "VERSION=${version}" ];
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -33,10 +33,16 @@ let
 >  
->    patchPhase = ''
->      sed -i 's#COMMAND = "pass"#COMMAND = "${pass}/bin/pass"#' src/passff.py
->    '';
+>    removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
 >  
-> +  nativeMessagingPaths = [
+> +  bazaarNoCertValidation =
+> +    runCommandNoCC "bzr-no-cert-validation" {
+> +      inherit bazaar;
+> +      buildInputs = [ makeWrapper ];
+> +    } "makeWrapper $bazaar/bin/bzr $out/bin/bzr --add-flags -Ossl.cert_reqs=none";
 
-Sure, pushed.
+Is there a way to provide the cacert instead of disabling TLS altogether?
