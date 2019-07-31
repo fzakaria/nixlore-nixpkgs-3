@@ -1,53 +1,34 @@
-From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Anki fails to launch with "No module named 'PyQt5.QtWebEngineWidgets'"
-Date: Wed, 31 Jul 2019 06:39:28 +0000
-Message-ID: <65623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] networkmanager: 1.18.1 -> 1.18.2
+Date: Wed, 31 Jul 2019 06:57:19 +0000
+Message-ID: <65624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65623
-X-GitHub-Login: ivan-timokhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65624
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Attempting to run anki installed from the latest unstable fails with
-```
-Traceback (most recent call last):
-  File "/nix/store/97mg8zflvngmnxvbiv9habr82njn2w8a-anki-2.1.11/bin/..anki-wrapped-wrapped", line 4, in <module>
-    import aqt
-  File "/nix/store/97mg8zflvngmnxvbiv9habr82njn2w8a-anki-2.1.11/lib/python3.7/site-packages/aqt/__init__.py", line 14, in <module>
-    from aqt.qt import *
-  File "/nix/store/97mg8zflvngmnxvbiv9habr82njn2w8a-anki-2.1.11/lib/python3.7/site-packages/aqt/qt.py", line 17, in <module>
-    from PyQt5.QtWebEngineWidgets import *
-ModuleNotFoundError: No module named 'PyQt5.QtWebEngineWidgets'
-```
-**To Reproduce**
-```
-nix-shell --pure -p "(import <nixpkgs-unstable> {}).anki" --command anki
-```
-(depends on channel naming, I suppose)
+###### Motivation for this change
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.18.2/NEWS
 
-**Expected behavior**
-Anki launches successfully
+Taken two commits from #60904 that I deduced are the only other flags that should be set.
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.62, NixOS, 19.03.173202.31d476b8797 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.173202.31d476b8797"`
- - channels(ivan): `"nixpkgs-unstable-19.09pre186574.88d9f776091"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: anki
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/65623
+GitHub: https://github.com/NixOS/nixpkgs/pull/65624
+base-commit: 511c57a4cee2239cc2a16704a71fb3384f5fccf7
