@@ -1,77 +1,66 @@
 From: "Changlin Li" <mail@changlinli.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] ls4: init at 1.0
-Date: Wed, 31 Jul 2019 02:19:03 +0000
-Message-ID: <65619.patch.02000395690a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] Fix issues based on comments on PR
+Date: Wed, 31 Jul 2019 02:19:04 +0000
+Message-ID: <65619.patch.ecb5ad89e8d9@nixpkgs.nixlore.dev>
 In-Reply-To: <65619@nixpkgs.nixlore.dev>
 References: <65619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65619/commits/02000395690aba9413c7aa85281543edf738b611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65619/commits/ecb5ad89e8d95a921239ec6020c035e7bf4b3859
 X-GitHub-Login: changlinli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See discussion at https://github.com/NixOS/nixpkgs/pull/65619 for more
+details
 ---
- .../science/logic/ls4/default.nix             | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/science/logic/ls4/default.nix
+ pkgs/applications/science/logic/ls4/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/science/logic/ls4/default.nix b/pkgs/applications/science/logic/ls4/default.nix
-new file mode 100644
-index 000000000000..0c41884ef343
---- /dev/null
+index 0c41884ef343..4b7cf6f6fcf9 100644
+--- a/pkgs/applications/science/logic/ls4/default.nix
 +++ b/pkgs/applications/science/logic/ls4/default.nix
-@@ -0,0 +1,38 @@
-+{ zlib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  name = "ls4-${version}";
-+
-+  version = "1.0";
-+
-+  buildInputs = [ zlib ];
+@@ -1,24 +1,27 @@
+ { zlib, stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "ls4-${version}";
++  pname = "ls4";
+ 
+-  version = "1.0";
++  version = "unstable-2019-07-31";
+ 
+   buildInputs = [ zlib ];
+ 
+-  buildPhase = ''
++  preBuild = ''
+   cd core
+   # These object files were committed into the git repo, perhaps accidentally
+   rm -f aiger.o
+   rm -f aiger.o_32
+   gcc -g -O3 -c aiger.c
++  '';
 +
 +  buildPhase = ''
-+  cd core
-+  # These object files were committed into the git repo, perhaps accidentally
-+  rm -f aiger.o
-+  rm -f aiger.o_32
-+  gcc -g -O3 -c aiger.c
-+  make
-+  '';
-+
-+  installPhase = ''
-+  mkdir -p $out/bin
-+  cp ls4 $out/bin
-+  '';
-+
-+  src = fetchFromGitHub {
-+    owner = "quickbeam123";
-+    repo = "ls4";
-+    rev = "0293895817ede193277b321a38226abdfdf75bef";
-+    sha256 = "11j34qia9pb9jqfqggzpypi7y6bq7pdhx9pvl845n9cysc8zsdfj";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "A solver for temporal logic, in particular a PLTL-prover based on labelled superposition with partial model guidance. Based off of minisat.";
-+    homepage = "https://github.com/quickbeam123/ls4";
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [changlinli];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 81fae113b0a9..3e74c39358f8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23238,6 +23238,8 @@ in
++  runHook preBuild
+   make
+   '';
  
-   logisim = callPackage ../applications/science/logic/logisim {};
+   installPhase = ''
+-  mkdir -p $out/bin
+-  cp ls4 $out/bin
++  install -D ls4 $out/bin/ls4
+   '';
  
-+  ls4 = callPackage ../applications/science/logic/ls4 {};
-+
-   ltl2ba = callPackage ../applications/science/logic/ltl2ba {};
+   src = fetchFromGitHub {
+@@ -29,7 +32,7 @@ stdenv.mkDerivation rec {
+   };
  
-   metis-prover = callPackage ../applications/science/logic/metis-prover { };
+   meta = with stdenv.lib; {
+-    description = "A solver for temporal logic, in particular a PLTL-prover based on labelled superposition with partial model guidance. Based off of minisat.";
++    description = "A solver for temporal logic, in particular a PLTL-prover based on labelled superposition with partial model guidance. Based off of minisat";
+     homepage = "https://github.com/quickbeam123/ls4";
+     license = licenses.mit;
+     platforms = platforms.unix;
