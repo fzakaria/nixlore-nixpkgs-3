@@ -1,15 +1,27 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.4.1 -> 0.5.0
-Date: Wed, 31 Jul 2019 21:40:34 +0000
-Message-ID: <65674.merged.1564609234@nixpkgs.nixlore.dev>
-In-Reply-To: <65674@nixpkgs.nixlore.dev>
-References: <65674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep-all: init at 0.9.2
+Date: Wed, 31 Jul 2019 21:42:27 +0000
+Message-ID: <65695.rc309444591@nixpkgs.nixlore.dev>
+In-Reply-To: <65695@nixpkgs.nixlore.dev>
+References: <65695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65695#discussion_r309444591
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f1fe61cae0358ab1cfb986f6eb28c931aa121f6.
+> diff --git a/pkgs/tools/misc/ripgrep-all/default.nix b/pkgs/tools/misc/ripgrep-all/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/rga \
+> +      --prefix PATH ":" "${lib.makeBinPath [ ffmpeg pandoc poppler_utils ]}"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "rga: ripgrep, but also search in PDFs, E-Books, Office documents, zip, tar.gz, etc.";
+
+Please start with capital letter and remove the trailing dot.
