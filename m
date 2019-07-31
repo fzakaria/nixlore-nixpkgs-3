@@ -1,33 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-runner: Fix prebuilt hash
-Date: Wed, 31 Jul 2019 16:48:19 +0000
-Message-ID: <65675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: Fix prebuilt hash
+Date: Wed, 31 Jul 2019 16:48:20 +0000
+Message-ID: <65675.patch.8761bc0ad786@nixpkgs.nixlore.dev>
+In-Reply-To: <65675@nixpkgs.nixlore.dev>
+References: <65675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65675/commits/8761bc0ad786729a9c8e90e5f7fb14d1bb3eeeb4
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the hash was broken in bc6366b728511cbc01696bb93cc4825e0af21ee2
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65675
-base-commit: 7a7cf6faf05faa7751d4ba0b4f0869600ab7e2b3
+ .../tools/continuous-integration/gitlab-runner/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 3ced385e9da8..1aa13a34d121 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -5,7 +5,7 @@ let
+   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+   docker_x86_64 = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
+-    sha256 = "0zrlprzbjnssrf0qjb80fy50ypryrqhmkqrpad68bnsz7da34idk";
++    sha256 = "1yx530h5rz7wmd012962f9dfj0hvj1m7zab5vchndna4svzzycch";
+   };
+ 
+   docker_arm = fetchurl {
