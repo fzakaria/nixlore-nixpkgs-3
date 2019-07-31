@@ -1,34 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] networkmanager: 1.18.1 -> 1.18.2
-Date: Wed, 31 Jul 2019 06:57:19 +0000
-Message-ID: <65624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] networkmanager: 1.18.1 -> 1.18.2
+Date: Wed, 31 Jul 2019 06:57:20 +0000
+Message-ID: <65624.patch.3c77163d4668@nixpkgs.nixlore.dev>
+In-Reply-To: <65624@nixpkgs.nixlore.dev>
+References: <65624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65624/commits/3c77163d4668100fe6ffece20f94fac2cf008c4c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.18.2/NEWS
-
-Taken two commits from #60904 that I deduced are the only other flags that should be set.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65624
-base-commit: 511c57a4cee2239cc2a16704a71fb3384f5fccf7
+ pkgs/tools/networking/network-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index f2c83c661ae3..8a55e016a428 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -11,11 +11,11 @@ let
+   pythonForDocs = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
+ in stdenv.mkDerivation rec {
+   name = "network-manager-${version}";
+-  version = "1.18.1";
++  version = "1.18.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "07vg2ryyjaxs5h8kmkwqhk4ki750c4di98g0i7h7zglfs16psiqd";
++    sha256 = "1hx5dx5dgdqh3p8fq7q1pxy2bx2iymc74lj60ycrf7ydfjlprnad";
+   };
+ 
+   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
