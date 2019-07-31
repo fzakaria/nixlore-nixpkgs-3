@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: enable `__structuredAttrs` in `stdenv.mkDerivation`
-Date: Wed, 31 Jul 2019 19:21:58 +0000
-Message-ID: <65686.c516985793@nixpkgs.nixlore.dev>
-In-Reply-To: <65686@nixpkgs.nixlore.dev>
-References: <65686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.trezor: 0.11.3 -> 0.11.4 and pythonPackages.shamir-mnemonic: init at 0.1.0
+Date: Wed, 31 Jul 2019 19:26:27 +0000
+Message-ID: <65683.c516987268@nixpkgs.nixlore.dev>
+In-Reply-To: <65683@nixpkgs.nixlore.dev>
+References: <65683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65686#issuecomment-516985793
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65683#issuecomment-516987268
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While `.attrs.sh` is bash-compatible, the declared attributes are different than what existed. E.g., the output `$out` is now `${outputs["out"]}`. I suppose for compatibility we should ensure the original variables still function.
+@GrahamcOfBorg build python3Packages.shamir-mnemonic python3Packages.trezor
