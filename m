@@ -1,19 +1,39 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] parity: 2.4.9 -> 2.5.5, parity-beta: 2.5.4 -> 2.6.0
-Date: Wed, 31 Jul 2019 10:36:03 +0000
-Message-ID: <65628.c516794685@nixpkgs.nixlore.dev>
-In-Reply-To: <65628@nixpkgs.nixlore.dev>
-References: <65628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [19.03] chromium: 75.0.3770.90 -> 76.0.3809.87
+Date: Wed, 31 Jul 2019 10:39:16 +0000
+Message-ID: <65635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65628#issuecomment-516794685
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65635
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@akru You're welcome!
-Hi, @worldofpeace @marsam could you review this PR? Thank you very much!
+###### Motivation for this change
 
-@GrahamcOfBorg build parity parity-beta
-(build it again on `x86_64-linux`)
+Backport of #65633
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I don't use 19.03, please test.
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65635
+base-commit: 49ac77d07eb9757244b776e35b9eb68d63943b12
