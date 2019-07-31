@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-vipaccess: init at 0.10.3
-Date: Wed, 31 Jul 2019 05:20:18 +0000
-Message-ID: <65570.r268788396@nixpkgs.nixlore.dev>
-In-Reply-To: <65570@nixpkgs.nixlore.dev>
-References: <65570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.datatable: fix darwin build
+Date: Wed, 31 Jul 2019 05:30:59 +0000
+Message-ID: <65613.c516702203@nixpkgs.nixlore.dev>
+In-Reply-To: <65613@nixpkgs.nixlore.dev>
+References: <65613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65570#pullrequestreview-268788396
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65613#issuecomment-516702203
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Verified that `oath` tests succeed and builds appropriately.
-
-Following comments are just expression style.
+@worldofpeace I don't trust me. :)
