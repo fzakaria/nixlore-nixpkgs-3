@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.43.0 -> 1.44.5
-Date: Wed, 31 Jul 2019 18:13:51 +0000
-Message-ID: <65670.c516961192@nixpkgs.nixlore.dev>
-In-Reply-To: <65670@nixpkgs.nixlore.dev>
-References: <65670@nixpkgs.nixlore.dev>
+Subject: Re: spectacle: region selection crashes due to missing GLX
+Date: Wed, 31 Jul 2019 18:17:50 +0000
+Message-ID: <65673.c516962625@nixpkgs.nixlore.dev>
+In-Reply-To: <65673@nixpkgs.nixlore.dev>
+References: <65673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65670#issuecomment-516961192
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65673#issuecomment-516962625
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also note that this release removes support for some bitmap font formats, which some users can still be relying on:
-
-https://gitlab.gnome.org/GNOME/pango/issues/386
+Also works fine with the amdgpu driver.
