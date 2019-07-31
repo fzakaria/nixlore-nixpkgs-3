@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix many gstreamer packages on Darwin
-Date: Wed, 31 Jul 2019 07:07:24 +0000
-Message-ID: <60922.c516726248@nixpkgs.nixlore.dev>
-In-Reply-To: <60922@nixpkgs.nixlore.dev>
-References: <60922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swig: 3.0.12 -> 4.0.0
+Date: Wed, 31 Jul 2019 16:54:00 +0000
+Message-ID: <60799.c516931985@nixpkgs.nixlore.dev>
+In-Reply-To: <60799@nixpkgs.nixlore.dev>
+References: <60799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60922#issuecomment-516726248
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60799#issuecomment-516931985
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still needed @nh2 ?
-
-Not sure what to think with all the conflicts.
+Updates 3.x.nix, cc @ryantm this should maybe be added to the exclude list or have an extra rule
