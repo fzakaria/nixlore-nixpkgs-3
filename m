@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: Hardcode a second search class.
-Date: Wed, 31 Jul 2019 10:00:12 +0000
-Message-ID: <65584.merged.1564567212@nixpkgs.nixlore.dev>
-In-Reply-To: <65584@nixpkgs.nixlore.dev>
-References: <65584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 7.9 -> 7.11
+Date: Wed, 31 Jul 2019 10:00:45 +0000
+Message-ID: <65568.r268907049@nixpkgs.nixlore.dev>
+In-Reply-To: <65568@nixpkgs.nixlore.dev>
+References: <65568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65584
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65568#pullrequestreview-268907049
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f634a929d4d75ca431cf15008a1667e7554b7d00.
+Approved.
+
+Works for me :+1:
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
