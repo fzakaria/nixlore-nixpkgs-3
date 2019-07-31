@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Prebuild /etc/passwd and /etc/group if possible
-Date: Wed, 31 Jul 2019 20:37:42 +0000
-Message-ID: <64594.rc309420445@nixpkgs.nixlore.dev>
-In-Reply-To: <64594.patch.0cb6e30db4b0@nixpkgs.nixlore.dev>
-References: <64594@nixpkgs.nixlore.dev> <64594.patch.0cb6e30db4b0@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2019 21:21:08 +0000
+Message-ID: <64594.rc309437340@nixpkgs.nixlore.dev>
+In-Reply-To: <64594.rc309420445@nixpkgs.nixlore.dev>
+References: <64594@nixpkgs.nixlore.dev> <64594.rc309420445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64594#discussion_r309420445
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64594#discussion_r309437340
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -  subuidFile = concatStrings (map mkSubuidEntry (attrValues cfg.users));
 > +  accountsAreDeterministic = !cfg.mutableUsers && cfg.enforceStaticIds;
 
-As I understand it, with this check it won't build static /etc/{shadow,groups} if you have `mutableUsers = true`. I think it would be better to not have any detection for this, just use the value of the option directly to determine whether it should be static or not, and have an assertion verify that `mutableUsers = false`. Because why would anybody want to turn on this option if it doesn't end up doing anything
+The assertion which `enforceStaticIds` now turns on (all `uid`s/`gid`s are non-`null`) still applies even if `mutableUsers = true`. I'm not certain whether anyone would care about the assertion in that case, but it does do something.
+
+I'm having an easier time thinking about explaining this feature when implemented this way than if the new option directly controls the static file generation. "Here's what `mutableUsers` does, and here's a property of IDs which we could enforce for you, and if you put those together then you get this other thing" feels simpler than starting with static file generation and then explaining the preconditions on it.
+
+But I don't feel strongly either way, especially if somebody has a better way to document this.
