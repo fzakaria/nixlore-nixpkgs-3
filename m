@@ -1,27 +1,20 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "HappyEnt" <HappyEnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unityhub: init at 2.2.2
-Date: Wed, 31 Jul 2019 13:30:53 +0000
-Message-ID: <65391.rc309220666@nixpkgs.nixlore.dev>
-In-Reply-To: <65391.patch.0b32fc06aa63@nixpkgs.nixlore.dev>
-References: <65391@nixpkgs.nixlore.dev> <65391.patch.0b32fc06aa63@nixpkgs.nixlore.dev>
+Subject: Re: Chicken scheme doesn't work out of the box
+Date: Wed, 31 Jul 2019 14:13:13 +0000
+Message-ID: <65270.c516866952@nixpkgs.nixlore.dev>
+In-Reply-To: <65270@nixpkgs.nixlore.dev>
+References: <65270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65391#discussion_r309220666
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65270#issuecomment-516866952
+X-GitHub-Login: HappyEnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24103,13 +24103,15 @@ in
-> [...]
-> -    stdenv = stdenv_32bit;
-> -    gcc_32bit = pkgsi686Linux.gcc;
-> -    inherit (gnome2) GConf;
-> +  unity3d-2018-3-0f2 = callPackage ../development/tools/unity3d {
-> +    versionFile = ../development/tools/unity3d/2018.3.0f2.nix;
->    };
->  
-> -  urbit = callPackage ../misc/urbit { };
+The problem seems to be at
+https://github.com/NixOS/nixpkgs/blob/3c9cea748297b78fc90de3ed5b60a9d03842bda9/pkgs/development/compilers/chicken/5/chicken.nix#L25-L26
+https://github.com/NixOS/nixpkgs/blob/3c9cea748297b78fc90de3ed5b60a9d03842bda9/pkgs/development/compilers/chicken/5/chicken.nix#L40-L44
 
-Was this a mistake?
+
+Setting `VARDIR=$(out)/lib` and removing the manual movement of the files from `postInstall` fixes it for me. Is there a reason why it should first be installed into `var/lib`?
