@@ -1,49 +1,35 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "marcosh" <marcosh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOs Unstable channel nixos-19.09 update failed with exit code 2
-Date: Wed, 31 Jul 2019 15:08:19 +0000
-Message-ID: <65665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] add options for build idris package
+Date: Wed, 31 Jul 2019 15:15:48 +0000
+Message-ID: <65666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65665
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65666
+X-GitHub-Login: marcosh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Failure during update
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-nixos-rebuild switch --upgrade
+It could be helpful to provide additional options to `idris` commands while building, testing and install an `idris` package.
 
-**Expected behavior**
-Update packages
+For my specific use case, I need to add a `--log` option to `idris` commands.
 
-**Screenshots**
-nixos-rebuild switch --upgrade 
+###### Things done
 
-unpacking channels...
-/nix/store/gr42yrzyrcrvdhgp8z7ana123wzwpilr-xz-5.2.4-bin/bin/xz: (stdin): Compressed data is corrupt
-/nix/store/0z365v65gma5zakqa58gnzi3m961pk3i-gnutar-1.32/bin/tar: Skipping to next header
-/nix/store/0z365v65gma5zakqa58gnzi3m961pk3i-gnutar-1.32/bin/tar: Exiting with failure status due to previous errors
-builder for '/nix/store/66r1zbxbx6m3xdivv8c2cg4bbk068fcz-nixos-19.09pre186857.239fffc90d7.drv' failed with exit code 2
-error: build of '/nix/store/66r1zbxbx6m3xdivv8c2cg4bbk068fcz-nixos-19.09pre186857.239fffc90d7.drv' failed
-error: program '/nix/store/zsnd2vfw6a1kdwmwrxp4hfbw4fq3wwwn-nix-2.2.2/bin/nix-env' failed with exit code 100
-
-**Additional context**
-Regular daily update
-
-**Metadata**
-nix run nixpkgs.nix-info -c nix-info -m
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.58, NixOS, 19.09pre185259.362be9608c3 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre185259.362be9608c3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ x ] Ensured that relevant documentation is up to date
+- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/65665
+GitHub: https://github.com/NixOS/nixpkgs/pull/65666
+base-commit: ef3b016545dbf8fbe474d1c77fc592037b33d893
