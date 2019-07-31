@@ -1,17 +1,27 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "changlinli" <changlinli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] kde_applications: 19.04.1 -> 19.08.0; kdeFrameworks: 5.58 -> 5.61; plasma-5: 5.15.5 -> 5.16.4
-Date: Wed, 31 Jul 2019 18:29:13 +0000
-Message-ID: <65561.c516966704@nixpkgs.nixlore.dev>
-In-Reply-To: <65561@nixpkgs.nixlore.dev>
-References: <65561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ls4: init at 1.0
+Date: Wed, 31 Jul 2019 18:31:37 +0000
+Message-ID: <65619.rc309370449@nixpkgs.nixlore.dev>
+In-Reply-To: <65619.rc309115771@nixpkgs.nixlore.dev>
+References: <65619@nixpkgs.nixlore.dev> <65619.rc309115771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65561#issuecomment-516966704
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65619#discussion_r309370449
+X-GitHub-Login: changlinli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SDDM is working now.
+> diff --git a/pkgs/applications/science/logic/ls4/default.nix b/pkgs/applications/science/logic/ls4/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  mkdir -p $out/bin
+> +  cp ls4 $out/bin
+> +  '';
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "quickbeam123";
+> +    repo = "ls4";
+> +    rev = "0293895817ede193277b321a38226abdfdf75bef";
 
-I have another problem with akonadi which is not started automatically with kmail, but it was already happening before this update.
+`unstable-*` is a better choice. I noticed that I included four commits not in version 1.0 with that rev. Thanks for pointing this out!
