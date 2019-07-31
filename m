@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx-qt5 fails to build on unstable
-Date: Wed, 31 Jul 2019 14:12:17 +0000
-Message-ID: <65547.c516866508@nixpkgs.nixlore.dev>
-In-Reply-To: <65547@nixpkgs.nixlore.dev>
-References: <65547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5*: Enforce strict compatible version paths
+Date: Wed, 31 Jul 2019 14:29:29 +0000
+Message-ID: <65526.c516873883@nixpkgs.nixlore.dev>
+In-Reply-To: <65526@nixpkgs.nixlore.dev>
+References: <65526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65547#issuecomment-516866508
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65526#issuecomment-516873883
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:confused: Didn't expect that to broken the same way on stable.
-
-@nezumi1503 please open a separate issue requesting some sort of backport for the relevant commit
+Oh, I wasn't aggravated or anything. I, too, am wondering the exact reasons this acts as it does. I would rather know the details to better understand the issue, than using only the observed effects.
