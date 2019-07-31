@@ -1,38 +1,44 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xonsh: Use the package specified in the package option
-Date: Wed, 31 Jul 2019 23:33:50 +0000
-Message-ID: <65702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xonsh: Use the package specified in the package option
+Date: Wed, 31 Jul 2019 23:33:51 +0000
+Message-ID: <65702.patch.42c3eefd778e@nixpkgs.nixlore.dev>
+In-Reply-To: <65702@nixpkgs.nixlore.dev>
+References: <65702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65702/commits/42c3eefd778e37c8602f45cdef89fe001f108aad
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently, NixOS has a `config.programs.xonsh.package` option, but it does not do anything. This patch uses the package specified in the option instead of the default xonsh with no extra options.
-
-There are still several improvements I may make over time, such as allowing xonsh to be used as a login shell or adding an option for extra Python packages, but I'm still working on those and it will have to come into a new pull request
-
-###### Things done
-Replace `pkgs.xonsh` with `cfg.package` in NixOS's xonsh module
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-There don't seem to be maintainers listed in this module.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65702
-base-commit: 06183c2a27e4374eb5f1a7a7abbb1bd96a63e156
+ nixos/modules/programs/xonsh.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/xonsh.nix b/nixos/modules/programs/xonsh.nix
+index ceab9b5db931..5cd2a49f8073 100644
+--- a/nixos/modules/programs/xonsh.nix
++++ b/nixos/modules/programs/xonsh.nix
+@@ -26,6 +26,7 @@ in
+ 
+       package = mkOption {
+         type = types.package;
++        default = pkgs.xonsh;
+         example = literalExample "pkgs.xonsh.override { configFile = \"/path/to/xonshrc\"; }";
+         description = ''
+           xonsh package to use.
+@@ -46,11 +47,11 @@ in
+ 
+     environment.etc."xonshrc".text = cfg.config;
+ 
+-    environment.systemPackages = [ pkgs.xonsh ];
++    environment.systemPackages = [ cfg.package ];
+ 
+     environment.shells =
+       [ "/run/current-system/sw/bin/xonsh"
+-        "${pkgs.xonsh}/bin/xonsh"
++        "${cfg.package}/bin/xonsh"
+       ];
+ 
+   };
