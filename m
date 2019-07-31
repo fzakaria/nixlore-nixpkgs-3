@@ -1,21 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nobody/nogroup shouldn't be used
-Date: Wed, 24 Jul 2019 06:47:13 +0000
-Message-ID: <55370.c514503350@nixpkgs.nixlore.dev>
-In-Reply-To: <55370@nixpkgs.nixlore.dev>
-References: <55370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] PyPy: Update interpreter, unbreak many packages
+Date: Wed, 31 Jul 2019 06:15:41 +0000
+Message-ID: <55182.c516712409@nixpkgs.nixlore.dev>
+In-Reply-To: <55182@nixpkgs.nixlore.dev>
+References: <55182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55370#issuecomment-514503350
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55182#issuecomment-516712409
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also worth mentioning that this list isn't exhaustive as when a group isn't specified in some cases `nogroup` will be used which obviously makes it harder to track them all down.
-
-Correct, something like will help: 
-
-```sh
-sudo grep ' 65534 ' --files-with-matches /proc/**/gid_map
-```
+And…now pypy is marked as broken (8760c695d4e1e98d53cdf410f0f509fa62f4fd41).
