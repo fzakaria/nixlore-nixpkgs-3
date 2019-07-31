@@ -1,53 +1,33 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "vyorkin" <vyorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Permission denied when mounting Android device
-Date: Wed, 31 Jul 2019 07:20:42 +0000
-Message-ID: <65626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.secp256k1: init at 0.4.0
+Date: Wed, 31 Jul 2019 07:25:10 +0000
+Message-ID: <65627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65626
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65627
+X-GitHub-Login: vyorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Following the instructions for MTP with jmtpfs results in a "permission denied" error.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Connect a phone via USB.
-1. Answer "OK" to the "Using USB to transfer files?" prompt
-1. Follow [the instructions](https://nixos.wiki/wiki/MTP):
-    ```
-    $ nix-env -f "<nixpkgs>" -iA jmtpfs
-    installing 'jmtpfs-0.5'
-    these paths will be fetched (0.04 MiB download, 0.14 MiB unpacked):
-      /nix/store/akv80ighdp17hivl0rvf6r81c5s8jk61-jmtpfs-0.5
-    copying path '/nix/store/akv80ighdp17hivl0rvf6r81c5s8jk61-jmtpfs-0.5' from 'https://cache.nixos.org'...
-    building '/nix/store/9vi7gvrygwz972cz2j6fgq0fmqln01xk-user-environment.drv'...
-    created 1 symlinks in user environment
-    $ mkdir mountpoint
-    $ jmtpfs mountpoint
-    Device 0 (VID=2e04 and PID=c026) is a Nokia 6.1.
-    libusb_open() failed!: Permission denied
-    LIBMTP PANIC: Unable to initialize device
-    terminate called after throwing an instance of 'MtpErrorCantOpenDevice'
-      what():  Can't open device
-    Aborted
-    ```
-**Expected behavior**
-The device should be mounted.
+Add [secp256k1](https://github.com/dakk/secp256k1-ml): Elliptic curve library secp256k1 wrapper for Ocaml.
 
-**Metadata**
-```
-$ nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.58, NixOS, 19.03.173085.ecc64b374b2 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/65626
+GitHub: https://github.com/NixOS/nixpkgs/pull/65627
+base-commit: c64c5a3be81163ec304d06ff5aad6bcdf3e309ff
