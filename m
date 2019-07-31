@@ -1,23 +1,21 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.trezor: 0.11.3 -> 0.11.4 and pythonPackages.shamir-mnemonic: init at 0.1.0
+Subject: CVE-2019-9848: libreoffice
 Date: Wed, 31 Jul 2019 18:20:38 +0000
-Message-ID: <65683.rc309365241@nixpkgs.nixlore.dev>
-In-Reply-To: <65683.patch.68b647a3b6fc@nixpkgs.nixlore.dev>
-References: <65683@nixpkgs.nixlore.dev> <65683.patch.68b647a3b6fc@nixpkgs.nixlore.dev>
+Message-ID: <65684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65683#discussion_r309365241
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65684
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shamir-mnemonic/default.nix b/pkgs/development/python-modules/shamir-mnemonic/default.nix
-> @@ -0,0 +1,20 @@
-> +{ lib, fetchPypi, buildPythonPackage, click, colorama }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "shamir-mnemonic";
-> +  version = "0.1.0";
+## Issue description
+https://www.libreoffice.org/about-us/security/advisories/cve-2019-9848
 
-You might want to disable this on Python 2, given it is on ``Python :: 3 :: Only``.
+Both `master` and `release-19.03` need to be updated to 6.2.5 as a potential fix. the `-fresh` variant appears to need bumping in `release-19.03` but not `master`.
+
+cc @alyssais @dtzWill @7c6f434c @AluisioASG @royneary @tohl in case anyone is interested in tackling.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65684
