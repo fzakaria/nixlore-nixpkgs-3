@@ -1,27 +1,27 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
-Date: Wed, 31 Jul 2019 01:38:18 +0000
-Message-ID: <63863.rc309008602@nixpkgs.nixlore.dev>
-In-Reply-To: <63863.rc308844546@nixpkgs.nixlore.dev>
-References: <63863@nixpkgs.nixlore.dev> <63863.rc308844546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: wxPython: init at 4.0.6
+Date: Wed, 31 Jul 2019 01:44:08 +0000
+Message-ID: <64047.rc309009533@nixpkgs.nixlore.dev>
+In-Reply-To: <64047.rc307556068@nixpkgs.nixlore.dev>
+References: <64047@nixpkgs.nixlore.dev> <64047.rc307556068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#discussion_r309008602
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#discussion_r309009533
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
-> @@ -0,0 +1,181 @@
+> diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
+> @@ -22,14 +35,43 @@ buildPythonPackage rec {
 > [...]
-> +      description = "Yggdrasil Network Service";
-> +      path = [ cfg.package ] ++ optional (configProvided && configFileProvided) pkgs.jq;
-> +      bindsTo = [ "network-online.target" ];
-> +      after = [ "network-online.target" ];
-> +      wantedBy = [ "multi-user.target" ];
+> +      gst-plugins-base libnotify freeglut xorg.libSM ncurses
+> +      requests libpng gstreamer libX11
+> +      pathlib2
+> +      (wxGTK.gtk)
+> +  ]
+> +    ++ lib.optional openglSupport pyopengl;
 > +
-> +      preStart = ''
-> +        ${generateConfig} | yggdrasil -normaliseconf -useconf > /run/yggdrasil/yggdrasil.conf
+> +  hardeningDisable = [ "format" ];
 
-yggdrasilctl looks first for `/etc/yggdrasil.conf` and if that is not found then it looks for `/var/run/yggdrasil/yggdrasil.sock`. If you don't have either one of those on your system or if you are running multiple instances of yggdrasil then you can use the `-endpoint` argument to yggdrasilctl to tell it where the socket is.
+Think I copied from https://github.com/NixOS/nixpkgs/blob/3c6ec09222efe40461a5536e5df26f3e7031ae04/pkgs/development/python-modules/wxPython/3.0.nix and it seemed to work
