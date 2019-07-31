@@ -1,12 +1,12 @@
 From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
-Date: Tue, 30 Jul 2019 23:22:39 +0000
-Message-ID: <63863.rc308983810@nixpkgs.nixlore.dev>
-In-Reply-To: <63863.rc308859662@nixpkgs.nixlore.dev>
-References: <63863@nixpkgs.nixlore.dev> <63863.rc308859662@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2019 01:38:18 +0000
+Message-ID: <63863.rc309008602@nixpkgs.nixlore.dev>
+In-Reply-To: <63863.rc308844546@nixpkgs.nixlore.dev>
+References: <63863@nixpkgs.nixlore.dev> <63863.rc308844546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#discussion_r308983810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#discussion_r309008602
 X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
 > @@ -0,0 +1,181 @@
 > [...]
-> +      };
-> +    };
+> +      description = "Yggdrasil Network Service";
+> +      path = [ cfg.package ] ++ optional (configProvided && configFileProvided) pkgs.jq;
+> +      bindsTo = [ "network-online.target" ];
+> +      after = [ "network-online.target" ];
+> +      wantedBy = [ "multi-user.target" ];
 > +
-> +    networking.dhcpcd.denyInterfaces = cfg.denyDhcpcdInterfaces;
-> +    networking.firewall.allowedUDPPorts = mkIf cfg.openMulticastPort [ 9001 ];
-> +
-> +    # Make yggdrasilctl available on the command line.
-> +    environment.systemPackages = [ cfg.package ];
+> +      preStart = ''
+> +        ${generateConfig} | yggdrasil -normaliseconf -useconf > /run/yggdrasil/yggdrasil.conf
 
-One reason to have yggdrasil in the environment is that `yggdrasil -genconf` and `yggdrasil -genconf -json` are useful commands to have available when you are working on your yggdrasil configuration.
+yggdrasilctl looks first for `/etc/yggdrasil.conf` and if that is not found then it looks for `/var/run/yggdrasil/yggdrasil.sock`. If you don't have either one of those on your system or if you are running multiple instances of yggdrasil then you can use the `-endpoint` argument to yggdrasilctl to tell it where the socket is.
