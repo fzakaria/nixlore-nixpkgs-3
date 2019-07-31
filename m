@@ -1,29 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 2.79b -> 2.80
-Date: Wed, 31 Jul 2019 13:03:37 +0000
-Message-ID: <65606.rc309207145@nixpkgs.nixlore.dev>
-In-Reply-To: <65606.patch.67209e1b20ea@nixpkgs.nixlore.dev>
-References: <65606@nixpkgs.nixlore.dev> <65606.patch.67209e1b20ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] parity: 2.4.9 -> 2.5.5, parity-beta: 2.5.4 -> 2.6.0
+Date: Wed, 31 Jul 2019 13:04:12 +0000
+Message-ID: <65628.merged.1564578252@nixpkgs.nixlore.dev>
+In-Reply-To: <65628@nixpkgs.nixlore.dev>
+References: <65628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65606#discussion_r309207145
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65628
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -58,13 +57,10 @@ stdenv.mkDerivation rec {
-> [...]
->        "-DWITH_PYTHON_INSTALL_NUMPY=OFF"
-> +      "-DPYTHON_NUMPY_PATH=${pythonPackages.numpy}/${python.sitePackages}"
->      ]
->      ++ optional jackaudioSupport "-DWITH_JACK=ON"
-> -    ++ optionals cudaSupport
-> -      [ "-DWITH_CYCLES_CUDA_BINARIES=ON"
-> -        # Disable architectures before sm_30 to support new CUDA toolkits.
-> -        "-DCYCLES_CUDA_BINARIES_ARCH=sm_30;sm_35;sm_37;sm_50;sm_52;sm_60;sm_61"
-
-Seems like it isn't needed anymore [1].
-
-[1] https://git.blender.org/gitweb/gitweb.cgi/blender.git/blob/v2.80:/CMakeLists.txt#l410
+Merged into staging as 28effc0819767e135060f35baa5bc08991ae45db.
