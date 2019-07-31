@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] croc: init at 6.1.1
-Date: Wed, 31 Jul 2019 08:31:15 +0000
-Message-ID: <65622.rc309098142@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2019 08:31:40 +0000
+Message-ID: <65622.rc309098319@nixpkgs.nixlore.dev>
 In-Reply-To: <65622.patch.4fa644bceca4@nixpkgs.nixlore.dev>
 References: <65622@nixpkgs.nixlore.dev> <65622.patch.4fa644bceca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65622#discussion_r309098142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65622#discussion_r309098319
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with stdenv.lib; {
 > +    description     = "Easily and securely send things from one computer to another. Written in Go";
 
-Please don't align `=` like this. It's not maintained in the nixpkgs tree
+```suggestion
+    description     = "Easily and securely send things from one computer to another";
+```
+
+No periods in `description`
