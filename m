@@ -1,15 +1,25 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installShellFiles: init
-Date: Tue, 30 Jul 2019 23:43:49 +0000
-Message-ID: <65211.c516637151@nixpkgs.nixlore.dev>
-In-Reply-To: <65211@nixpkgs.nixlore.dev>
-References: <65211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgis: allow on Darwin
+Date: Wed, 31 Jul 2019 02:50:35 +0000
+Message-ID: <65460.rc309020244@nixpkgs.nixlore.dev>
+In-Reply-To: <65460.patch.c1da476a8815@nixpkgs.nixlore.dev>
+References: <65460@nixpkgs.nixlore.dev> <65460.patch.c1da476a8815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-516637151
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65460#discussion_r309020244
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated again because I screwed up the handling of escaped characters in shell completion paths.
+> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+> @@ -64,6 +65,6 @@ stdenv.mkDerivation rec {
+>      homepage = https://postgis.net/;
+>      license = licenses.gpl2;
+>      maintainers = [ maintainers.marcweber ];
+> -    platforms = platforms.linux;
+> +    platforms = platforms.all;
+
+```suggestion
+    platforms = postgresql.meta.platforms;
+```
