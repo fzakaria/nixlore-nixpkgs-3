@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] passff-host: fix native messaging manifest path
-Date: Wed, 31 Jul 2019 15:58:48 +0000
-Message-ID: <65488.rc309302040@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2019 16:09:05 +0000
+Message-ID: <65488.rc309307240@nixpkgs.nixlore.dev>
 In-Reply-To: <65488.rc309197764@nixpkgs.nixlore.dev>
 References: <65488@nixpkgs.nixlore.dev> <65488.rc309197764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65488#discussion_r309302040
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65488#discussion_r309307240
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  nativeMessagingPaths = [
 
-[previous head](https://github.com/NixOS/nixpkgs/commit/c73ff37cd5601c144138e1de57be3575bac8bb8e) is something that I do frequently, lots of uses like that in nixpkgs. So I'd say that's ideal.
+Sure, pushed.
