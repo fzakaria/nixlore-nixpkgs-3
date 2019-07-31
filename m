@@ -1,15 +1,30 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: disable tests
-Date: Wed, 31 Jul 2019 08:29:37 +0000
-Message-ID: <65612.c516751747@nixpkgs.nixlore.dev>
-In-Reply-To: <65612@nixpkgs.nixlore.dev>
-References: <65612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] croc: init at 6.1.1
+Date: Wed, 31 Jul 2019 08:30:47 +0000
+Message-ID: <65622.rc309097930@nixpkgs.nixlore.dev>
+In-Reply-To: <65622.patch.4fa644bceca4@nixpkgs.nixlore.dev>
+References: <65622@nixpkgs.nixlore.dev> <65622.patch.4fa644bceca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65612#issuecomment-516751747
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65622#discussion_r309097930
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reference to dbus could be helpful in the commit or in the code (why `impure`).
+> diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  subPackages = [ "." ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description     = "Easily and securely send things from one computer to another. Written in Go";
+> +    homepage        =  https://schollz.com/software/croc6;
+> +    license         = licenses.mit;
+> +    maintainers     = with maintainers; [ hugoreeves ];
+> +    platforms       = platforms.unix;
+
+```suggestion
+```
+
+already intelligently set
