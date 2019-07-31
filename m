@@ -1,39 +1,36 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromiumDev: fix build
-Date: Wed, 31 Jul 2019 10:19:12 +0000
-Message-ID: <65633.patch.a897743a1357@nixpkgs.nixlore.dev>
-In-Reply-To: <65633@nixpkgs.nixlore.dev>
-References: <65633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11: 2019-07-29
+Date: Wed, 31 Jul 2019 10:25:58 +0000
+Message-ID: <65575.c516791724@nixpkgs.nixlore.dev>
+In-Reply-To: <65575@nixpkgs.nixlore.dev>
+References: <65575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65633/commits/a897743a135751150df3b96b1de8e3e079a616cf
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65575#issuecomment-516791724
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
+Changes for 390.129:
+```
+Improved nvidia-bug-report.sh to grab the output of the `vulkaninfo` command when it is available.
+Updated nvidia-bug-report.sh to search the systemd journal for gdm-x-session logs.
+Added support to nvidia-installer for systems which provide ncurses libraries supporting the ncurses widechar ABI only.
+Updated nvidia-installer to avoid problems with commands whose proper functionality may be dependent on system localization (e.g. via the LANG environment variable.) For example, some kernel configurations may produce unusable kernel modules if LANG is set to a language other than English.
+Updated nvidia-installer for better compatibility with ncurses when libncurses.so.6 exposes the ncurses reentrant ABI, such as on openSUSE Leap 15 and SUSE Linux Enterprise 15.
+```
 
-ERROR Unresolved dependencies.
-//third_party/perfetto/gn:zlib(//build/toolchain/linux:clang_x64)
-  needs //third_party/zlib:zlib_config(//build/toolchain/linux:clang_x64)
+Changes for 430.40:
+```
+Added support for the following GPUs:
+GeForce RTX 2080 SUPER
+Quadro RTX 3000 with Max-Q Design
+Fixed a driver installation failure in Linux kernel configurations with CONFIG_HOTPLUG_CPU.
+Updated nvidia-bug-report.sh to search the systemd journal for gdm-x-session logs.
+Added support to nvidia-installer for systems which provide ncurses libraries supporting the ncurses widechar ABI only.
+```
 
-builder for '/nix/store/iqr4vn2by1yxa7f92jiymvgfsn9mdvwq-chromium-unwrapped-77.0.3860.5.drv' failed with exit code 1
----
- pkgs/applications/networking/browsers/chromium/common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+There are some changes to the installer script, but it is not used here.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index ea0e01843404..3e63389be02d 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -67,7 +67,8 @@ let
-     in attrs: concatStringsSep " " (attrValues (mapAttrs toFlag attrs));
- 
-   gnSystemLibraries = [
--    "flac" "libwebp" "libxslt" "yasm" "opus" "snappy" "libpng" "zlib"
-+    "flac" "libwebp" "libxslt" "yasm" "opus" "snappy" "libpng"
-+    # "zlib" # version 77 reports unresolved dependency on //third_party/zlib:zlib_config
-     # "libjpeg" # fails with multiple undefined references to chromium_jpeg_*
-     # "re2" # fails with linker errors
-     # "ffmpeg" # https://crbug.com/731766
+LGTM :+1:
