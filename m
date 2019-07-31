@@ -1,48 +1,37 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error message does not display option names correctly when path contains a "."
-Date: Wed, 31 Jul 2019 14:15:39 +0000
-Message-ID: <65659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupatch: CVE-2019-13636
+Date: Wed, 31 Jul 2019 14:20:26 +0000
+Message-ID: <65660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65659
-X-GitHub-Login: blargg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65660
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When rebuilding nixos, we display an error message when an option is used but not defined. If the option has a part that contains ".", that part is concatinated with out quotes. This makes it look like there are two parts, when really there is one part that contains a period.
+###### Motivation for this change
 
-For example
-If we show an error message for `security.acme.certs."example.com".webroot` we incorrectly display it as `security.acme.certs.example.com.webroot`
+Fixes #65652.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Edit the nixos configuration. Add security.acme.certs."example.com".email = "example@email.com".
-2. Make sure that security.acme.certs."example.com".webroot is not set (undefined).
-3. Recompile nixos, `nixos-rebuild test`
+###### Things done
 
-This will result in the following error:
-error: The option `security.acme.certs.example.com.webroot' is used but not defined.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-This should error with the following message:
-error: The option `security.acme.certs."example.com".webroot' is used but not defined.
+###### Notify maintainers
 
-
-**Additional context**
-It seems there was a commit to fix this in the past, 059a71a6119d0ef52948ec9e749c46bd1f9aa3d2, but this issue can be reproduced in the unstable channel.
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.60, NixOS, 19.09pre186481.95233e1d390 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(tom): `""`
- - channels(root): `"nixos-19.09pre186481.95233e1d390, unstable-19.09pre182717.b58ada326aa"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/65659
+GitHub: https://github.com/NixOS/nixpkgs/pull/65660
+base-commit: 3c9cea748297b78fc90de3ed5b60a9d03842bda9
