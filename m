@@ -1,20 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passff-host: fix native messaging manifest path
-Date: Wed, 31 Jul 2019 05:29:17 +0000
-Message-ID: <65488.r268791267@nixpkgs.nixlore.dev>
-In-Reply-To: <65488@nixpkgs.nixlore.dev>
-References: <65488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia: init at 0.9.0
+Date: Wed, 31 Jul 2019 05:33:30 +0000
+Message-ID: <65475.c516702724@nixpkgs.nixlore.dev>
+In-Reply-To: <65475@nixpkgs.nixlore.dev>
+References: <65475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65488#pullrequestreview-268791267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65475#issuecomment-516702724
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is already packaged as the tool https://github.com/NixOS/nixpkgs/blob/872b55a8c1c7fa110f26d5f29a8dc45f43bb267d/pkgs/tools/security/sequoia-tool/default.nix.
 
-I do believe it's better to install these manually, but can you make symlinks for
-the other paths as well?
-
-* https://github.com/passff/passff-host/blob/master/src/install_host_app.sh#L31
+Perhaps you can upstream any improvements you can to that expression.
