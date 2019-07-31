@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gelasio: init at unstable-2018-08-13
-Date: Wed, 31 Jul 2019 16:17:15 +0000
-Message-ID: <63273.c516919169@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2019 16:25:15 +0000
+Message-ID: <63273.c516921921@nixpkgs.nixlore.dev>
 In-Reply-To: <63273@nixpkgs.nixlore.dev>
 References: <63273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63273#issuecomment-516919169
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63273#issuecomment-516921921
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I think I had too many synonyms in my head when i wrote that comment :rofl: .
-
-Simple put the commit msg attribute `data/fonts/gelasio` isn't an actual attribute.
+@worldofpeace How about the 'v' in the commit message? Is it okay version since it's not an actual release version, I feel like I've seen `v<date>` before in other packages? Or should I drop it?
