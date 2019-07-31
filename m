@@ -1,27 +1,37 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep-all: init at 0.9.2
-Date: Wed, 31 Jul 2019 21:47:34 +0000
-Message-ID: <65695.rc309446335@nixpkgs.nixlore.dev>
-In-Reply-To: <65695.rc309444591@nixpkgs.nixlore.dev>
-References: <65695@nixpkgs.nixlore.dev> <65695.rc309444591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundlerApp: meta.platforms defaults to platforms of ruby dependency
+Date: Wed, 31 Jul 2019 21:47:48 +0000
+Message-ID: <65697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65695#discussion_r309446335
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65697
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ripgrep-all/default.nix b/pkgs/tools/misc/ripgrep-all/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/rga \
-> +      --prefix PATH ":" "${lib.makeBinPath [ ffmpeg pandoc poppler_utils ]}"
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "rga: ripgrep, but also search in PDFs, E-Books, Office documents, zip, tar.gz, etc.";
+###### Motivation for this change
 
-In that case please either change the description or make sure you don't check that it is compatible with CONTRIBUTING.md when it is not.
+bundlerEnv does this, and it seems like a good default.  Packages that work on fewer platforms can explicitly pass a more restrictive set.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @lilyball
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65697
+base-commit: 06183c2a27e4374eb5f1a7a7abbb1bd96a63e156
