@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "HugoReeves" <HugoReeves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Refactor and fix Mumble
-Date: Wed, 31 Jul 2019 21:42:52 +0000
-Message-ID: <65694.c517033137@nixpkgs.nixlore.dev>
-In-Reply-To: <65694@nixpkgs.nixlore.dev>
-References: <65694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] croc: init at 6.1.1
+Date: Wed, 31 Jul 2019 21:43:00 +0000
+Message-ID: <65622.c517033167@nixpkgs.nixlore.dev>
+In-Reply-To: <65622@nixpkgs.nixlore.dev>
+References: <65622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65694#issuecomment-517033137
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65622#issuecomment-517033167
+X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Helps with https://github.com/NixOS/nixpkgs/issues/65399.
+@worldofpeace I have removed the `go.meta.platforms` statement from the derivation, as I understand it this is the correct choice. I have also made the adjustments to the `go.meta.longDescription` statement.
