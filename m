@@ -1,27 +1,24 @@
 From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python: wxPython: init at 4.0.6
-Date: Wed, 31 Jul 2019 01:45:23 +0000
-Message-ID: <64047.rc309009729@nixpkgs.nixlore.dev>
-In-Reply-To: <64047.rc307559337@nixpkgs.nixlore.dev>
-References: <64047@nixpkgs.nixlore.dev> <64047.rc307559337@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2019 01:49:27 +0000
+Message-ID: <64047.rc309010450@nixpkgs.nixlore.dev>
+In-Reply-To: <64047.rc308009773@nixpkgs.nixlore.dev>
+References: <64047@nixpkgs.nixlore.dev> <64047.rc308009773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#discussion_r309009729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#discussion_r309010450
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
-> @@ -22,14 +35,43 @@ buildPythonPackage rec {
-> [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    ${python.interpreter} setup.py install --skip-build --prefix=$out
-> +    wrapPythonPrograms
-> +  '';
-> +
-> +  passthru = { inherit wxGTK openglSupport; };
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4660,6 +4660,11 @@ in {
+>      inherit (pkgs) pkgconfig;
+>    };
+>  
+> +  wxPython_4_0 = callPackage ../development/python-modules/wxPython/4.0.nix {
 
-Also copied from https://github.com/NixOS/nixpkgs/blob/3c6ec09222efe40461a5536e5df26f3e7031ae04/pkgs/development/python-modules/wxPython/3.0.nix
+@lopsided98 see https://github.com/NixOS/nixpkgs/pull/64047#discussion_r299567157
+
+I agree re pointing wxPython to 4.0 for python3..do you know how to do this? I’m familiar with overrides but not with how to do this in nixpkgs
