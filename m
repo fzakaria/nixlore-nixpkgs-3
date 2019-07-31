@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 73: dbus-1.12.12: 1 advisory
-Date: Wed, 31 Jul 2019 12:47:52 +0000
-Message-ID: <65646.c516833594@nixpkgs.nixlore.dev>
-In-Reply-To: <65646@nixpkgs.nixlore.dev>
-References: <65646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 2.79b -> 2.80
+Date: Wed, 31 Jul 2019 13:01:30 +0000
+Message-ID: <65606.c516838618@nixpkgs.nixlore.dev>
+In-Reply-To: <65606@nixpkgs.nixlore.dev>
+References: <65606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65646#issuecomment-516833594
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65606#issuecomment-516838618
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2019/06/11/2 is pretty everything you need
-to know if someone wants to fix this.
+Well still haven't been able to download the file, although I have reached the `1.0 MiB` mark. Through the git source it builds fine with opencollada `1.6.68`. Derivation output was `/nix/store/fkvwfjsbgs5wqicy3v1i3xqjmbr1wmv0-blender-2.80`.
