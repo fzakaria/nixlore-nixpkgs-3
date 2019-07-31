@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "gcv" <gcv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.datatable: fix darwin build
-Date: Wed, 31 Jul 2019 16:56:17 +0000
-Message-ID: <65613.c516932822@nixpkgs.nixlore.dev>
-In-Reply-To: <65613@nixpkgs.nixlore.dev>
-References: <65613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow GnuPG1 to build on all platforms.
+Date: Wed, 31 Jul 2019 16:58:10 +0000
+Message-ID: <65617.c516933535@nixpkgs.nixlore.dev>
+In-Reply-To: <65617@nixpkgs.nixlore.dev>
+References: <65617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65613#issuecomment-516932822
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65617#issuecomment-516933535
+X-GitHub-Login: gcv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We may be able to edit/remove the buildInputs addition. Nix should be able to detect that there are store paths. Are you able to run this package with a normal workload?
+@mmahut: Done and force-pushed.
