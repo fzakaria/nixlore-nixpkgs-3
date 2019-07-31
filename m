@@ -1,31 +1,44 @@
 From: "Changlin Li" <mail@changlinli.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] ls4: Add comments explaining manual step
-Date: Wed, 31 Jul 2019 02:19:10 +0000
-Message-ID: <65619.patch.4e30f0381a2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] Use gccStdenv instead of stdenv
+Date: Wed, 31 Jul 2019 02:19:11 +0000
+Message-ID: <65619.patch.7a92e77ecac0@nixpkgs.nixlore.dev>
 In-Reply-To: <65619@nixpkgs.nixlore.dev>
 References: <65619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65619/commits/4e30f0381a2e660366c1d6d8b39d80bcd3f80bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65619/commits/7a92e77ecac041e38e1ae3565e2a1951e9748709
 X-GitHub-Login: changlinli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This uses a standard library function instead of a custom override
 ---
- pkgs/applications/science/logic/ls4/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/science/logic/ls4/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/science/logic/ls4/default.nix b/pkgs/applications/science/logic/ls4/default.nix
-index dde98d77ec4a..685a7911eec3 100644
+index 685a7911eec3..536d267a50f7 100644
 --- a/pkgs/applications/science/logic/ls4/default.nix
 +++ b/pkgs/applications/science/logic/ls4/default.nix
-@@ -10,6 +10,8 @@
-   preBuild = ''
-     cd core
-     # These object files were committed into the git repo, perhaps accidentally
-+    # They are also not built by the included Makefile, so we're manually 
-+    # regenerating them here.
-     rm -f aiger.o
-     rm -f aiger.o_32
-     gcc -g -O3 -c aiger.c
+@@ -1,6 +1,9 @@
+-{ zlib, gcc, stdenv, fetchFromGitHub, overrideCC }:
++{ zlib, gcc, fetchFromGitHub, gccStdenv }:
+ 
+-(overrideCC stdenv gcc).mkDerivation rec {
++# We require GCC because the source code uses GCC specific features that e.g.
++# clang lacks, which causes a build failure on darwin (where clang is the C
++# compiler provided by stdenv).
++gccStdenv.mkDerivation rec {
+   pname = "ls4";
+ 
+   version = "unstable-2019-07-31";
+@@ -28,7 +31,7 @@
+     sha256 = "11j34qia9pb9jqfqggzpypi7y6bq7pdhx9pvl845n9cysc8zsdfj";
+   };
+ 
+-  meta = with stdenv.lib; {
++  meta = with gccStdenv.lib; {
+     description = "A solver for temporal logic, in particular a PLTL-prover based on labelled superposition with partial model guidance. Based off of minisat";
+     homepage = "https://github.com/quickbeam123/ls4";
+     license = licenses.mit;
