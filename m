@@ -1,15 +1,37 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupatch: CVE-2019-13636
-Date: Wed, 31 Jul 2019 14:49:52 +0000
-Message-ID: <65660.c516882902@nixpkgs.nixlore.dev>
-In-Reply-To: <65660@nixpkgs.nixlore.dev>
-References: <65660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update Gitlab to 12.1
+Date: Wed, 31 Jul 2019 14:51:27 +0000
+Message-ID: <65663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65660#issuecomment-516882902
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65663
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already merged in ``staging-next`` in commit https://github.com/NixOS/nixpkgs/pull/65498/commits/49c4c4a5b97bbe92011e39b4ca76f9258170b6fb, the CVE was just mispelleted in the commit message therefore I've missed it.
+##### Motivation for this change
+
+Update GitLab to 12.1.2. Also fix an issue where the nixos module failed to start as it tried to delete the `hooks` directories with non-recursive `rm`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fpletz @globin  @roblabla
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65663
+base-commit: 8ea42e7489170e6fdb9562305cb4776efe0479ee
