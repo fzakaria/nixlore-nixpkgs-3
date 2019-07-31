@@ -1,15 +1,33 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] parity: 2.4.9 -> 2.5.5, parity-beta: 2.5.4 -> 2.6.0
-Date: Wed, 31 Jul 2019 10:27:26 +0000
-Message-ID: <65628.c516792159@nixpkgs.nixlore.dev>
-In-Reply-To: <65628@nixpkgs.nixlore.dev>
-References: <65628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin: 10.3.6 -> 10.3.7
+Date: Wed, 31 Jul 2019 10:34:43 +0000
+Message-ID: <65634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65628#issuecomment-516792159
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65634
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xrelkd  Looks good, thank you for your work!
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65634
+base-commit: 05df9cec11e1567c11d1a22b89dac518fb702a38
