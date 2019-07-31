@@ -1,23 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Flatpak updates
-Date: Wed, 31 Jul 2019 13:03:56 +0000
-Message-ID: <65291.c516839538@nixpkgs.nixlore.dev>
-In-Reply-To: <65291@nixpkgs.nixlore.dev>
-References: <65291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unityhub: init at 2.2.2
+Date: Wed, 31 Jul 2019 13:29:36 +0000
+Message-ID: <65391.c516849385@nixpkgs.nixlore.dev>
+In-Reply-To: <65391@nixpkgs.nixlore.dev>
+References: <65391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65291#issuecomment-516839538
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65391#issuecomment-516849385
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I should rebase this branch since that's all been worked out now.
-
-**Edit**: rebased onto https://github.com/NixOS/nixpkgs/pull/65449
-
-**Edit Edit**:
-
-Confirmed that fixed this here.
-
-![Screenshot from 2019-07-31 09 27 08](https://user-images.githubusercontent.com/28888242/62215733-78c17280-b375-11e9-8838-75ba666d34b2.png)
+Unity Hub works on NixOS with appimage-run. It's what I've been using.
