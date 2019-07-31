@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.trezor: 0.11.3 -> 0.11.4 and pythonPackages.shamir-mnemonic: init at 0.1.0
-Date: Wed, 31 Jul 2019 18:10:51 +0000
-Message-ID: <65683.c516960114@nixpkgs.nixlore.dev>
-In-Reply-To: <65683@nixpkgs.nixlore.dev>
-References: <65683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.43.0 -> 1.44.5
+Date: Wed, 31 Jul 2019 18:13:51 +0000
+Message-ID: <65670.c516961192@nixpkgs.nixlore.dev>
+In-Reply-To: <65670@nixpkgs.nixlore.dev>
+References: <65670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65683#issuecomment-516960114
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65670#issuecomment-516961192
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.shamir-mnemonic pythonPackages.trezor
+Also note that this release removes support for some bitmap font formats, which some users can still be relying on:
+
+https://gitlab.gnome.org/GNOME/pango/issues/386
