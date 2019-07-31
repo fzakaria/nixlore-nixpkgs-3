@@ -1,15 +1,19 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sympa: init at 6.2.52 + NixOS module
-Date: Wed, 31 Jul 2019 08:01:48 +0000
-Message-ID: <65397.c516742560@nixpkgs.nixlore.dev>
-In-Reply-To: <65397@nixpkgs.nixlore.dev>
-References: <65397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia: init at 0.9.0
+Date: Wed, 31 Jul 2019 08:06:56 +0000
+Message-ID: <65475.c516744211@nixpkgs.nixlore.dev>
+In-Reply-To: <65475@nixpkgs.nixlore.dev>
+References: <65475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65397#issuecomment-516742560
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65475#issuecomment-516744211
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me, most of the files are not editable from the web ui but I'm fine with just adding them under /var/lib/sympa
+Too bad I missed that.. Proposing changes now seems more complicated. @worldofpeace , perhaps you could help me with some of the concerns I'm having?
+
+It seems that he was concerned with having only the `sq` tool installed and not the rest of the package - he didn't use `make install` as the `installPhase`. This means it doesn't include all of the ffi libraries and the zsh and bash completion which are added to the appropriate paths thanks to upstream's `Makefile`.
+
+I honestly think my expression is much superior. Additionally, I don't see a reason to use the `-tool` suffix at all.. I can open a new PR to make that expression similar to mine but I also wish to change the name, both the `pname` and at `pkgs/top-level/all-packages.nix`. Would that confuse anyone? Perhaps it'll be enough just to @mention him and so he could share his opinion on the matter?
