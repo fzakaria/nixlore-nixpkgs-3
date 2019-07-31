@@ -1,32 +1,15 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-file-transfer: fix building with qt
-Date: Wed, 31 Jul 2019 16:53:42 +0000
-Message-ID: <65676.patch.064ddec59802@nixpkgs.nixlore.dev>
-In-Reply-To: <65676@nixpkgs.nixlore.dev>
-References: <65676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.datatable: fix darwin build
+Date: Wed, 31 Jul 2019 16:56:17 +0000
+Message-ID: <65613.c516932822@nixpkgs.nixlore.dev>
+In-Reply-To: <65613@nixpkgs.nixlore.dev>
+References: <65613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65676/commits/064ddec59802c5d078060c19451b4c3ee53624ad
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65613#issuecomment-516932822
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use mkDerivation has instead of stdenv.mkDerivation (see #54525).
----
- pkgs/tools/filesystems/android-file-transfer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/android-file-transfer/default.nix b/pkgs/tools/filesystems/android-file-transfer/default.nix
-index 3a29d272b15b..001e644b7e7d 100644
---- a/pkgs/tools/filesystems/android-file-transfer/default.nix
-+++ b/pkgs/tools/filesystems/android-file-transfer/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, cmake, fuse, readline, pkgconfig, qtbase }:
-+{ stdenv, mkDerivation, fetchFromGitHub, cmake, fuse, readline, pkgconfig, qtbase }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "android-file-transfer";
-   version = "3.9";
- 
+We may be able to edit/remove the buildInputs addition. Nix should be able to detect that there are store paths. Are you able to run this package with a normal workload?
