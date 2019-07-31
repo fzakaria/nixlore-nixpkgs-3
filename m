@@ -1,59 +1,15 @@
-From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.shamir-mnemonic: init at 0.1.0
-Date: Wed, 31 Jul 2019 17:49:13 +0000
-Message-ID: <65682.patch.caf1d89086b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.shamir-mnemonic: init at 0.1.0
+Date: Wed, 31 Jul 2019 17:51:43 +0000
+Message-ID: <65682.closed.1564595503@nixpkgs.nixlore.dev>
 In-Reply-To: <65682@nixpkgs.nixlore.dev>
 References: <65682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65682/commits/caf1d89086b9288149a4b256533c0507f38aec9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65682
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../shamir-mnemonic/default.nix               | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/shamir-mnemonic/default.nix
-
-diff --git a/pkgs/development/python-modules/shamir-mnemonic/default.nix b/pkgs/development/python-modules/shamir-mnemonic/default.nix
-new file mode 100644
-index 000000000000..d21f3b3dc8e6
---- /dev/null
-+++ b/pkgs/development/python-modules/shamir-mnemonic/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, fetchPypi, buildPythonPackage, click, colorama }:
-+
-+buildPythonPackage rec {
-+  pname = "shamir-mnemonic";
-+  version = "0.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1cc08d276e05b13cd32bd3b0c5d1cb6c30254e0086e0f6857ec106d4cceff121";
-+  };
-+
-+  propagatedBuildInputs = [ click colorama ];
-+
-+  meta = {
-+    description = "Reference implementation of SLIP-0039";
-+    homepage = https://github.com/trezor/python-shamir-mnemonic;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ "1000101" ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68718fe9f6bc..ed47a42e113a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4716,6 +4716,8 @@ in {
- 
-   simplegeneric = callPackage ../development/python-modules/simplegeneric { };
- 
-+  shamir-mnemonic = callPackage ../development/python-modules/shamir-mnemonic { };
-+
-   shodan = callPackage ../development/python-modules/shodan { };
- 
-   should-dsl = callPackage ../development/python-modules/should-dsl { };
+Closed without merging.
