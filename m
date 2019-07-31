@@ -1,36 +1,33 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabian@deal-engine.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mill: 0.4.1 -> 0.5.0
-Date: Wed, 31 Jul 2019 16:47:13 +0000
-Message-ID: <65674.patch.4ee4263fb9d9@nixpkgs.nixlore.dev>
-In-Reply-To: <65674@nixpkgs.nixlore.dev>
-References: <65674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: Fix prebuilt hash
+Date: Wed, 31 Jul 2019 16:48:19 +0000
+Message-ID: <65675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65674/commits/4ee4263fb9d934a88dd4ca35737a57f597889fdb
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65675
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/mill/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like the hash was broken in bc6366b728511cbc01696bb93cc4825e0af21ee2
 
-diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-index ff49bea526a1..f929d3105856 100644
---- a/pkgs/development/tools/build-managers/mill/default.nix
-+++ b/pkgs/development/tools/build-managers/mill/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "mill-${version}";
--  version = "0.4.1";
-+  version = "0.5.0";
- 
-   src = fetchurl {
-     url = "https://github.com/lihaoyi/mill/releases/download/${version}/${version}";
--    sha256 = "17im60ckbd5hbpkl4pb3nr3mg5crln4sphd7d0dgzsrs3p9h194x";
-+    sha256 = "ecf83db96a32024f14b031ce458b1b3eed01e713265e16c42eb4a894a1a0d654";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65675
+base-commit: 7a7cf6faf05faa7751d4ba0b4f0869600ab7e2b3
