@@ -1,15 +1,27 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: tslint: init at 5.16.0
-Date: Tue, 30 Jul 2019 12:46:52 +0000
-Message-ID: <61487.c516403556@nixpkgs.nixlore.dev>
-In-Reply-To: <61487@nixpkgs.nixlore.dev>
-References: <61487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] systemd: 239 -> 242
+Date: Wed, 31 Jul 2019 07:54:02 +0000
+Message-ID: <61321.rc309082952@nixpkgs.nixlore.dev>
+In-Reply-To: <61321.patch.0f93834c5e6e@nixpkgs.nixlore.dev>
+References: <61321@nixpkgs.nixlore.dev> <61321.patch.0f93834c5e6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61487#issuecomment-516403556
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#discussion_r309082952
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm ok.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -207,13 +183,37 @@ in stdenv.mkDerivation rec {
+> [...]
+>    # The interface version prevents NixOS from switching to an
+>    # incompatible systemd at runtime.  (Switching across reboots is
+>    # fine, of course.)  It should be increased whenever systemd changes
+>    # in a backwards-incompatible way.  If the interface version of two
+>    # systemd builds is the same, then we can switch between them at
+>    # runtime; otherwise we can't and we need to reboot.
+> -  passthru.interfaceVersion = 2;
+> +  passthru.interfaceVersion = 3;
+
+What's the reason for bumping `interfaceVersion`? This is really undesirable because it requires every user to reboot.
