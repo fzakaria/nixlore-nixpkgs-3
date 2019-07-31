@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencollada: 1.6.67 -> 1.6.68
-Date: Tue, 30 Jul 2019 19:52:24 +0000
-Message-ID: <52818.c516570407@nixpkgs.nixlore.dev>
-In-Reply-To: <52818@nixpkgs.nixlore.dev>
-References: <52818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Palemoon 28.3.0 (from binary tarball)
+Date: Wed, 31 Jul 2019 05:50:03 +0000
+Message-ID: <52728.c516706079@nixpkgs.nixlore.dev>
+In-Reply-To: <52728@nixpkgs.nixlore.dev>
+References: <52728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52818#issuecomment-516570407
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52728#issuecomment-516706079
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blender 2.80 builds fine with `1.6.68`.
+Palemoon has been updated from source #64499
