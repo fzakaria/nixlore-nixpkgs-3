@@ -1,28 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "changlinli" <changlinli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: modernize derivation
-Date: Wed, 31 Jul 2019 02:14:56 +0000
-Message-ID: <65608.rc309014688@nixpkgs.nixlore.dev>
-In-Reply-To: <65608.patch.2240ddcf8c49@nixpkgs.nixlore.dev>
-References: <65608@nixpkgs.nixlore.dev> <65608.patch.2240ddcf8c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] ls4: init at 1.0
+Date: Wed, 31 Jul 2019 02:19:02 +0000
+Message-ID: <65619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65608#discussion_r309014688
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65619
+X-GitHub-Login: changlinli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
-> @@ -1,34 +1,48 @@
-> [...]
->  
-> -  libPath = stdenv.lib.makeLibraryPath [stdenv.cc.cc openssl libGLU_combined qt5.qtbase zlib ]
-> -          + ":" + stdenv.cc.cc + "/lib64";
-> +  sourceRoot = "makemkv-oss-${version}";
-> +
-> +  nativeBuildInputs = [ autoPatchelfHook pkgconfig ];
-> +
-> +  buildInputs = [openssl qtbase libGLU_combined zlib libav];
+###### Motivation for this change
 
-1. Spaces inside ```[ ]```
-2. ```libGLU_combined``` has been deprecated in favour of ```libGL``` and ```libGLU``` individually
+Adds the ls4 solver.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65619
+base-commit: c28659e2fbe37841bf2528a79759d13bf6ce87ef
