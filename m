@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Flatpak updates
-Date: Wed, 31 Jul 2019 02:57:36 +0000
-Message-ID: <65291.c516673592@nixpkgs.nixlore.dev>
-In-Reply-To: <65291@nixpkgs.nixlore.dev>
-References: <65291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgis: allow on Darwin
+Date: Wed, 31 Jul 2019 03:00:43 +0000
+Message-ID: <65460.rc309021843@nixpkgs.nixlore.dev>
+In-Reply-To: <65460.rc309020244@nixpkgs.nixlore.dev>
+References: <65460@nixpkgs.nixlore.dev> <65460.rc309020244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65291#issuecomment-516673592
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65460#discussion_r309021843
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7f8e106834be69161a4032b430e6d7ebbb4d9586...dba2ca26579635152a5e9d7c5789efa0777dbc01 has more patches than I'd like.
+> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+> @@ -64,6 +65,6 @@ stdenv.mkDerivation rec {
+>      homepage = https://postgis.net/;
+>      license = licenses.gpl2;
+>      maintainers = [ maintainers.marcweber ];
+> -    platforms = platforms.linux;
+> +    platforms = platforms.all;
 
-Which is a problem I noticed with `ostree`, and I didn't really bother to fix the tests there.
+```suggestion
+    inherit (postgresql.meta) platforms;
+```
+
+also works.
