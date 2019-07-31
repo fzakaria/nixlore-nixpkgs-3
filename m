@@ -1,37 +1,32 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update Gitlab to 12.1
-Date: Wed, 31 Jul 2019 14:51:27 +0000
-Message-ID: <65663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gitlab: Delete stale hooks directories with -R
+Date: Wed, 31 Jul 2019 14:51:28 +0000
+Message-ID: <65663.patch.0e6b80583b0b@nixpkgs.nixlore.dev>
+In-Reply-To: <65663@nixpkgs.nixlore.dev>
+References: <65663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65663/commits/0e6b80583b0b4ae1d2ffb50dd95f6adddc4e1ecc
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Update GitLab to 12.1.2. Also fix an issue where the nixos module failed to start as it tried to delete the `hooks` directories with non-recursive `rm`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @fpletz @globin  @roblabla
-
+These can be directories.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65663
-base-commit: 8ea42e7489170e6fdb9562305cb4776efe0479ee
+ nixos/modules/services/misc/gitlab.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 9fce9419a1af..7fb10623d597 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -658,7 +658,7 @@ in {
+         fi
+ 
+         # We remove potentially broken links to old gitlab-shell versions
+-        rm -f ${cfg.statePath}/repositories/**/*.git/hooks
++        rm -Rf ${cfg.statePath}/repositories/**/*.git/hooks
+ 
+         ${pkgs.sudo}/bin/sudo -u ${cfg.user} -H ${pkgs.git}/bin/git config --global core.autocrlf "input"
+       '';
