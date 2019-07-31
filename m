@@ -1,31 +1,32 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-file-transfer: fix building with qt
-Date: Wed, 31 Jul 2019 16:53:41 +0000
-Message-ID: <65676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-file-transfer: fix building with qt
+Date: Wed, 31 Jul 2019 16:53:42 +0000
+Message-ID: <65676.patch.064ddec59802@nixpkgs.nixlore.dev>
+In-Reply-To: <65676@nixpkgs.nixlore.dev>
+References: <65676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65676/commits/064ddec59802c5d078060c19451b4c3ee53624ad
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Import `mkDerivation` instead of using `stdenv.mkDerivation` (see #54525).
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Use mkDerivation has instead of stdenv.mkDerivation (see #54525).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65676
-base-commit: 7a7cf6faf05faa7751d4ba0b4f0869600ab7e2b3
+ pkgs/tools/filesystems/android-file-transfer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/android-file-transfer/default.nix b/pkgs/tools/filesystems/android-file-transfer/default.nix
+index 3a29d272b15b..001e644b7e7d 100644
+--- a/pkgs/tools/filesystems/android-file-transfer/default.nix
++++ b/pkgs/tools/filesystems/android-file-transfer/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchFromGitHub, cmake, fuse, readline, pkgconfig, qtbase }:
++{ stdenv, mkDerivation, fetchFromGitHub, cmake, fuse, readline, pkgconfig, qtbase }:
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "android-file-transfer";
+   version = "3.9";
+ 
