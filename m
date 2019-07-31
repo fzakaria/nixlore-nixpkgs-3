@@ -1,33 +1,31 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
-Date: Wed, 31 Jul 2019 03:32:16 +0000
-Message-ID: <63863.rc309026334@nixpkgs.nixlore.dev>
-In-Reply-To: <63863.rc308849156@nixpkgs.nixlore.dev>
-References: <63863@nixpkgs.nixlore.dev> <63863.rc308849156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chuck: 1.3.5.2 -> 1.4.0.0
+Date: Wed, 31 Jul 2019 06:24:57 +0000
+Message-ID: <64018.rc309055238@nixpkgs.nixlore.dev>
+In-Reply-To: <64018.patch.695749c59dcf@nixpkgs.nixlore.dev>
+References: <64018@nixpkgs.nixlore.dev> <64018.patch.695749c59dcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#discussion_r309026334
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64018#discussion_r309055238
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
-> @@ -0,0 +1,181 @@
+> diff --git a/pkgs/applications/audio/chuck/default.nix b/pkgs/applications/audio/chuck/default.nix
+> @@ -17,14 +17,13 @@ stdenv.mkDerivation rec {
 > [...]
-> +        ExecStart = "${cfg.package}/bin/yggdrasil -useconffile /etc/yggdrasil.conf";
-> +        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-> +        Restart = "always";
-> +
-> +        RuntimeDirectory = "yggdrasil";
-> +        RuntimeDirectoryMode = "0700";
-> +        BindReadOnlyPaths = mkIf configFileProvided
-> +          [ "${cfg.configFile}:/run/yggdrasil/configFile.json" ];
+>    NIX_LDFLAGS = lib.optional stdenv.isDarwin "-framework MultitouchSupport";
+>  
+>    postPatch = ''
+> -    substituteInPlace src/makefile --replace "/usr/bin" "$out/bin"
+> -    substituteInPlace src/makefile.osx \
+> +    substituteInPlace src/core/makefile.x/makefile.osx \
+>        --replace "weak_framework" "framework" \
+>        --replace "MACOSX_DEPLOYMENT_TARGET=10.5" "MACOSX_DEPLOYMENT_TARGET=$MACOSX_DEPLOYMENT_TARGET"
 
-> I don't think DynamicUser=true is compatible with allowing group access to the socket, since the group id might be different on successive restarts of the service
+```suggestion
+      --replace "MACOSX_DEPLOYMENT_TARGET=10.9" "MACOSX_DEPLOYMENT_TARGET=$MACOSX_DEPLOYMENT_TARGET"
+```
 
-Yeah to be fair it is awkward to fix up those permissions, that's what socket units are for more than anything else.
-
-> access could be granted to a group to run yggdrasilctl via a sudoers rule
-
-Eh that's... generally not a good idea for the same reason setuid can go horribly wrong when used with programs that aren't designed to be secure. You could probably make yggdrasilctl do something silly like read out /etc/shadow for you or something.
+This will match the changes in the archive
