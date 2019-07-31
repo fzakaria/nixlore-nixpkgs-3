@@ -1,27 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgis: allow on Darwin
-Date: Wed, 31 Jul 2019 03:00:43 +0000
-Message-ID: <65460.rc309021843@nixpkgs.nixlore.dev>
-In-Reply-To: <65460.rc309020244@nixpkgs.nixlore.dev>
-References: <65460@nixpkgs.nixlore.dev> <65460.rc309020244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Flatpak updates
+Date: Wed, 31 Jul 2019 03:02:54 +0000
+Message-ID: <65291.rc309022191@nixpkgs.nixlore.dev>
+In-Reply-To: <65291.patch.8fbae8c72def@nixpkgs.nixlore.dev>
+References: <65291@nixpkgs.nixlore.dev> <65291.patch.8fbae8c72def@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65460#discussion_r309021843
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65291#discussion_r309022191
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-> @@ -64,6 +65,6 @@ stdenv.mkDerivation rec {
->      homepage = https://postgis.net/;
->      license = licenses.gpl2;
->      maintainers = [ maintainers.marcweber ];
-> -    platforms = platforms.linux;
-> +    platforms = platforms.all;
+> diff --git a/pkgs/development/libraries/libmodulemd/dont-check-docs.patch b/pkgs/development/libraries/libmodulemd/dont-check-docs.patch
+> @@ -0,0 +1,29 @@
+> [...]
+> +-  error('Missing documentation for GLib.')
+> +-endif
+> +-
+> +-ret = run_command ([test, '-e', join_paths(glib_docpath, 'gobject/index.html')])
+> +-if ret.returncode() != 0
+> +-  error('Missing documentation for GObject.')
+> +-endif
+> ++# ret = run_command ([test, '-e', join_paths(glib_docpath, 'glib/index.html')])
 
-```suggestion
-    inherit (postgresql.meta) platforms;
-```
-
-also works.
+Commented because these checks are kinda extra
