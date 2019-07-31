@@ -1,21 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Prebuild /etc/passwd and /etc/group if possible
-Date: Wed, 31 Jul 2019 21:49:07 +0000
-Message-ID: <64594.c517035078@nixpkgs.nixlore.dev>
-In-Reply-To: <64594@nixpkgs.nixlore.dev>
-References: <64594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wrapQtAppsHook: wrap binaries in libexec
+Date: Wed, 31 Jul 2019 22:00:56 +0000
+Message-ID: <64720.c517038666@nixpkgs.nixlore.dev>
+In-Reply-To: <64720@nixpkgs.nixlore.dev>
+References: <64720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64594#issuecomment-517035078
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64720#issuecomment-517038666
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once upon a time `mutableUsers = false` implied that you had to provide static ID assignments, but we got rid of that and switched to doing dynamic ID allocations via `update-users-groups.pl` (1a75958be52f5c2f062ace0935c1a2d43c8f7f55). The reasons were that
+> I have patches in my nixpkgs that may impact this. Adding the issue I'm encountering here just in case it's actually related to this change. Plus, takes a while to build a variation. ;)
 
-* Users shouldn't be required to manually manage ID assignments (just like you don't have to manage inode numbers).
-* Static ID assignments are not compositional (there is no way to prevent out-of-tree NixOS modules from clashing with each other). 
-* We have only one code path to handle the `mutableUsers = false` and `mutableUsers = true` cases.
-
-So bringing back fully static generation feels a bit like a step back to me.
+I've reverted to `nixos-unstable` plus a few necessary patches and am not able to reproduce the above issue. I'll be adding back in QT PRs to see if they repro the issue.
