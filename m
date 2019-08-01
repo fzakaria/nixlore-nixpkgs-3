@@ -1,53 +1,32 @@
-From: "Alex Branham" <alex.branham@gmail.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stow: 2.3.0 -> 2.3.1
-Date: Thu, 01 Aug 2019 20:10:25 +0000
-Message-ID: <65747.patch.c19dba37f3d6@nixpkgs.nixlore.dev>
-In-Reply-To: <65747@nixpkgs.nixlore.dev>
-References: <65747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nilfs2: init module
+Date: Thu, 01 Aug 2019 20:17:20 +0000
+Message-ID: <65748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65747/commits/c19dba37f3d689d48e850ec7575263db7228625f
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65748
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/stow/default.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+###### Motivation for this change
+Stab at implementing proper support for nilfs2 in the `initrd` (see #65548).
 
-diff --git a/pkgs/tools/misc/stow/default.nix b/pkgs/tools/misc/stow/default.nix
-index a4d322ae1841..d5eecff72781 100644
---- a/pkgs/tools/misc/stow/default.nix
-+++ b/pkgs/tools/misc/stow/default.nix
-@@ -1,26 +1,18 @@
--{ stdenv, fetchurl, perl, perlPackages, makeWrapper }:
-+{ stdenv, fetchurl, perl, perlPackages }:
- 
- let
-   pname = "stow";
--  version = "2.3.0";
-+  version = "2.3.1";
- in
- stdenv.mkDerivation {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnu/stow/stow-${version}.tar.bz2";
--    sha256 = "1fnn83wwx3yaxpqkq8xyya3aiibz19fwrfj30nsiikm7igmwgiv5";
-+    sha256 = "0bs2b90wjkk1camcasy8kn403kazq6c7fj5m5msfl3navbgwz9i6";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = with perlPackages; [ perl IOStringy TestOutput HashMerge Clone CloneChoose ];
--
--  postFixup = ''
--    wrapProgram "$out"/bin/stow \
--    --set PERL5LIB "$out/lib/perl5/site_perl:${with perlPackages; makePerlPath [
--      HashMerge Clone CloneChoose
--    ]}"
--  '';
-+  buildInputs = with perlPackages; [ perl IOStringy TestOutput ];
- 
-   doCheck = true;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65748
+base-commit: c2c77e7824b5cde369e9bfb9db1f4f68a88f02aa
