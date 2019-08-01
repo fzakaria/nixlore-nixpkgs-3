@@ -1,16 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solargraph: 0.34.2 -> 0.35.1
-Date: Thu, 01 Aug 2019 17:05:26 +0000
-Message-ID: <65719.c517375137@nixpkgs.nixlore.dev>
-In-Reply-To: <65719@nixpkgs.nixlore.dev>
-References: <65719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metabase: 0.32.9 -> 0.32.10
+Date: Thu, 01 Aug 2019 17:06:42 +0000
+Message-ID: <65734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65719#issuecomment-517375137
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65734
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@angristan Can you prefix the last commit with the attribute `solargraph`.
-Also, it's probably not a good idea to @ yourself in the commit because you might get many more pings than you expected. (people's forks even).
+###### Motivation for this change
+
+metabase: 0.32.9 -> 0.32.10
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @thoughtpolice @schneefux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65734
+base-commit: 8367f3310ec836a05525c3168eabc9ff57e8a2ff
