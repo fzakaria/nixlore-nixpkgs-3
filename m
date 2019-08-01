@@ -1,23 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "matoruru" <matoruru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: 2.46 -> 75.0.3770.8
-Date: Thu, 01 Aug 2019 13:02:24 +0000
-Message-ID: <63034.rc309683975@nixpkgs.nixlore.dev>
-In-Reply-To: <63034.patch.8981fa0d175c@nixpkgs.nixlore.dev>
-References: <63034@nixpkgs.nixlore.dev> <63034.patch.8981fa0d175c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim module: init at 0.3.4
+Date: Thu, 01 Aug 2019 14:20:10 +0000
+Message-ID: <62938.rc309722402@nixpkgs.nixlore.dev>
+In-Reply-To: <62938.rc309480179@nixpkgs.nixlore.dev>
+References: <62938@nixpkgs.nixlore.dev> <62938.rc309480179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63034#discussion_r309683975
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62938#discussion_r309722402
+X-GitHub-Login: matoruru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-> @@ -28,7 +28,7 @@ let
->  in
->  stdenv.mkDerivation rec {
->    name = "chromedriver-${version}";
-> -  version = "2.46";
-> +  version = "75.0.3770.8";
+> diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +        using the EDITOR environment variable.
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.defaultEditor {
+> +    environment.systemPackages = [ pkgs.neovim ];
+> +    environment.variables = { EDITOR = mkOverride 900 "nvim"; };
 
-"76.0.3809.68" was released, would you mind updating it?
+Thank you to show me that way. But I wonder why neovim or other editors do not have the option, defaultEditor, even though emacs and vim have it.
