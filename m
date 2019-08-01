@@ -1,68 +1,91 @@
 From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] Suggested changes
-Date: Thu, 01 Aug 2019 08:56:21 +0000
-Message-ID: <65715.patch.6ef367a5e8cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] Don't use buildOcaml
+Date: Thu, 01 Aug 2019 08:56:22 +0000
+Message-ID: <65715.patch.961b83a99de3@nixpkgs.nixlore.dev>
 In-Reply-To: <65715@nixpkgs.nixlore.dev>
 References: <65715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65715/commits/6ef367a5e8cdad4e9195d027b51c534b0a8d7c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65715/commits/961b83a99de37e31530272cce066ecd2a32a58c5
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/ocaml/oasis.nix                |  2 +-
- pkgs/development/ocaml-modules/tcslib/default.nix | 14 +++++++-------
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/build-support/ocaml/oasis.nix            | 29 ++++++++++++++++---
+ .../ocaml-modules/tcslib/default.nix          |  2 +-
+ pkgs/top-level/ocaml-packages.nix             |  2 +-
+ 3 files changed, 27 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
-index 2ada920338e0..7ad761bde283 100644
+index 7ad761bde283..ad1ba065ef72 100644
 --- a/pkgs/build-support/ocaml/oasis.nix
 +++ b/pkgs/build-support/ocaml/oasis.nix
-@@ -1,6 +1,6 @@
- { buildOcaml, ocaml_oasis }:
+@@ -1,10 +1,24 @@
+-{ buildOcaml, ocaml_oasis }:
++{ stdenv, ocaml_oasis, ocaml, findlib, ocamlbuild, camlp4 }:
  
--{ name, version, buildInputs ? [], ...
-+{ buildInputs ? [], ...
+-{ buildInputs ? [], ...
++{ name, version, buildInputs ? [], meta ? { platforms = ocaml.meta.platforms or []; },
++  minimumOcamlVersion ? null,
++  createFindlibDestdir ? true,
++  dontStrip ? true,
++  hasSharedObjects ? false,
++  setupHook ? null,
++  ...
  }@args:
  
- buildOcaml (args // {
+-buildOcaml (args // {
+-  buildInputs = [ ocaml_oasis ] ++ buildInputs;
++ assert minimumOcamlVersion != null ->
++          stdenv.lib.versionOlder minimumOcamlVersion ocaml.version;
++
++stdenv.mkDerivation (args // {
++  name = "ocaml-${name}-${version}";
++
++  buildInputs = [ ocaml findlib ocamlbuild camlp4 ocaml_oasis ] ++ buildInputs;
++
++  inherit createFindlibDestdir;
++  inherit dontStrip;
+ 
+   buildPhase = ''
+     runHook preBuild
+@@ -28,4 +42,11 @@ buildOcaml (args // {
+     prefix=$OCAMLFIND_DESTDIR ocaml setup.ml -install
+     runHook postInstall
+   '';
++
++  setupHook = if setupHook == null && hasSharedObjects
++              then stdenv.writeText "setupHook.sh" ''
++              export CAML_LD_LIBRARY_PATH="''${CAML_LD_LIBRARY_PATH}''${CAML_LD_LIBRARY_PATH:+:}''$1/lib/ocaml/${ocaml.version}/site-lib/${name}/"
++              ''
++              else setupHook;
++
+ })
 diff --git a/pkgs/development/ocaml-modules/tcslib/default.nix b/pkgs/development/ocaml-modules/tcslib/default.nix
-index 40481c899372..7eafb2e69930 100644
+index 7eafb2e69930..5e7a7864462a 100644
 --- a/pkgs/development/ocaml-modules/tcslib/default.nix
 +++ b/pkgs/development/ocaml-modules/tcslib/default.nix
-@@ -1,25 +1,25 @@
--{ stdenv, fetchFromGitHub, ocamlPackages, buildOasisPackage }:
-+{ lib, fetchFromGitHub, ocamlPackages, buildOasisPackage, ounit, ocaml_extlib, num }:
- 
- buildOasisPackage rec {
+@@ -4,7 +4,7 @@ buildOasisPackage rec {
    name = "tcslib";
--  version = "v0.3";
-+  version = "0.3";
+   version = "0.3";
  
-   minimumSupportedOCamlVersion = "4.03.0";
+-  minimumSupportedOCamlVersion = "4.03.0";
++  minimumOCamlVersion = "4.03.0";
  
    src = fetchFromGitHub {
      owner  = "tcsprojects";
-     repo   = "tcslib";
--    rev    = version;
-+    rev    = "v${version}";
-     sha256 = "05g6m82blsccq8wx8knxv6a5fzww7hi624jx91f9h87nk2fsplhi";
-   };
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 1ca56235c659..8eed3e740923 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -12,7 +12,7 @@ let
  
--  buildInputs = with ocamlPackages; [ ounit ];
--  propagatedBuildInputs = with ocamlPackages; [ ocaml_extlib num ];
-+  buildInputs = [ ounit ];
-+  propagatedBuildInputs = [ ocaml_extlib num ];
+     buildOcaml = callPackage ../build-support/ocaml { };
  
-   meta = {
-     homepage = https://github.com/tcsprojects/tcslib;
-     description = "A multi-purpose library for OCaml";
--    license = stdenv.lib.licenses.bsd3;
--    maintainers = with stdenv.lib.maintainers; [ mgttlinger ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ mgttlinger ];
-   };
- }
+-    buildOasisPackage = callPackage ../build-support/ocaml/oasis.nix { buildOcaml = buildOcaml; };
++    buildOasisPackage = callPackage ../build-support/ocaml/oasis.nix { };
+ 
+     buildDunePackage = callPackage ../build-support/ocaml/dune.nix {};
+ 
