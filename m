@@ -1,15 +1,33 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xgboost: fix the build on Darwin
-Date: Thu, 01 Aug 2019 01:29:12 +0000
-Message-ID: <65703.merged.1564622952@nixpkgs.nixlore.dev>
-In-Reply-To: <65703@nixpkgs.nixlore.dev>
-References: <65703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zoom-us: use flathub desktop integration
+Date: Thu, 01 Aug 2019 01:40:04 +0000
+Message-ID: <65704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65703
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65704
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb2e964012a16c21feb718906b792854243a7ede.
+###### Motivation for this change
+Fixes #65678
+
+###### Things done
+Successfully launched `zoom-us` with the new desktop file.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65704
+base-commit: ac0d7ef8705a493a6284af5b7d8f39d66a212a6b
