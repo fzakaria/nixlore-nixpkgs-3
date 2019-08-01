@@ -1,36 +1,44 @@
-From: "AtkinsChang" <AtkinsChang@users.noreply.github.com>
+From: "Atkins" <atkins@fstk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kustomize: 3.0.0 -> 3.1.0
-Date: Thu, 01 Aug 2019 19:36:18 +0000
-Message-ID: <65746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kustomize: 3.0.0 -> 3.1.0
+Date: Thu, 01 Aug 2019 19:36:19 +0000
+Message-ID: <65746.patch.2fb5993fe77a@nixpkgs.nixlore.dev>
+In-Reply-To: <65746@nixpkgs.nixlore.dev>
+References: <65746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65746/commits/2fb5993fe77ae07c9c2929dd40024634528cbc84
 X-GitHub-Login: AtkinsChang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump to latest release : [release notes](https://github.com/kubernetes-sigs/kustomize/blob/master/docs/v3.1.0.md).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vdemeester
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65746
-base-commit: a8d45e7fc3656895fc26ff334055a8a27327f96f
+ pkgs/development/tools/kustomize/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+index 17147ef7c973..3f1bf29773ba 100644
+--- a/pkgs/development/tools/kustomize/default.nix
++++ b/pkgs/development/tools/kustomize/default.nix
+@@ -2,9 +2,9 @@
+ 
+ buildGoModule rec {
+   name = "kustomize-${version}";
+-  version = "3.0.0";
+-  # rev is the 3.0.0 commit, mainly for kustomize version command output
+-  rev = "e0bac6ad192f33d993f11206e24f6cda1d04c4ec";
++  version = "3.1.0";
++  # rev is the 3.1.0 commit, mainly for kustomize version command output
++  rev = "95f3303493fdea243ae83b767978092396169baf";
+ 
+   goPackagePath = "sigs.k8s.io/kustomize";
+   subPackages = [ "cmd/kustomize" ];
+@@ -17,7 +17,7 @@ buildGoModule rec {
+   '';
+ 
+   src = fetchFromGitHub {
+-    sha256 = "1ywppn97gfgrwlq1nrj4kdvrdanq5ahqaa636ynyp9yiv9ibziq6";
++    sha256 = "0kigcirkjvnj3xi1p28p9yp3s0lff24q5qcvf8ahjwvpbwka14sh";
+     rev = "v${version}";
+     repo = "kustomize";
+     owner = "kubernetes-sigs";
