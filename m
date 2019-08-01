@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_12: 0.12.5 -> 0.12.6
-Date: Thu, 01 Aug 2019 17:30:35 +0000
-Message-ID: <65729.c517384344@nixpkgs.nixlore.dev>
-In-Reply-To: <65729@nixpkgs.nixlore.dev>
-References: <65729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] solargraph: 0.34.2 -> 0.35.1
+Date: Thu, 01 Aug 2019 17:30:46 +0000
+Message-ID: <65719.c517384405@nixpkgs.nixlore.dev>
+In-Reply-To: <65719@nixpkgs.nixlore.dev>
+References: <65719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65729#issuecomment-517384344
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65719#issuecomment-517384405
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build terraform_0_12 terraform_0_12.full
+> I took the liberty of adding myself as a maintainer since I made the last 3 updates 🙂
+
+In the future you can run `nix-shell maintainers/scripts/update.nix --argstr package solargraph`, or after becoming the maintainer `--argstr maintainer angristan`.
