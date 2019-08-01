@@ -1,27 +1,15 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sslsplit: init at 0.5.5
-Date: Thu, 01 Aug 2019 11:16:24 +0000
-Message-ID: <63922.rc309645158@nixpkgs.nixlore.dev>
-In-Reply-To: <63922.rc309626981@nixpkgs.nixlore.dev>
-References: <63922@nixpkgs.nixlore.dev> <63922.rc309626981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant: 2.2.3 -> 2.2.4
+Date: Thu, 01 Aug 2019 11:25:40 +0000
+Message-ID: <64013.c517242840@nixpkgs.nixlore.dev>
+In-Reply-To: <64013@nixpkgs.nixlore.dev>
+References: <64013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63922#discussion_r309645158
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64013#issuecomment-517242840
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/sslsplit/default.nix b/pkgs/tools/networking/sslsplit/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "1zl6058ls591w3qizzgns8nb9d0n7mwygda2l3wis9jlfzj92mis";
-> +  };
-> +
-> +  buildInputs = [ openssl libevent libpcap libnet zlib ];
-> +
-> +  makeFlags = [
-> +    "DESTDIR=$(out)"
-
-I don't quite remember. Sorry. I will try to rebuild it.
+June 30, 2019: Enchant 2.2.5 released.
