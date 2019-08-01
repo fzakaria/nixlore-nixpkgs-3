@@ -1,15 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: htpasswd from thttpd segfaults
-Date: Tue, 30 Jul 2019 17:03:19 +0000
-Message-ID: <27990.c516507062@nixpkgs.nixlore.dev>
-In-Reply-To: <27990@nixpkgs.nixlore.dev>
-References: <27990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS /etc/hosts improvements
+Date: Thu, 01 Aug 2019 17:52:18 +0000
+Message-ID: <27804.c517392155@nixpkgs.nixlore.dev>
+In-Reply-To: <27804@nixpkgs.nixlore.dev>
+References: <27804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27990#issuecomment-516507062
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27804#issuecomment-517392155
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still
+Any update on this pull request?
