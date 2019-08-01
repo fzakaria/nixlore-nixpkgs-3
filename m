@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framac: 18.0 -> 19.0
-Date: Thu, 01 Aug 2019 17:42:10 +0000
-Message-ID: <65664.c517388502@nixpkgs.nixlore.dev>
-In-Reply-To: <65664@nixpkgs.nixlore.dev>
-References: <65664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.datatable: fix darwin build
+Date: Thu, 01 Aug 2019 17:44:47 +0000
+Message-ID: <65613.c517389416@nixpkgs.nixlore.dev>
+In-Reply-To: <65613@nixpkgs.nixlore.dev>
+References: <65613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65664#issuecomment-517388502
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65613#issuecomment-517389416
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build framac
+Removing openmp breaks the build, but I may the add the others since I'm assuming they will be needed at runtime anyway.
+
+Other than that, I don't have a good way to test this package actually works :(
