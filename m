@@ -1,13 +1,13 @@
-From: "matoruru" <matoruru@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim module: init at 0.3.4
-Date: Thu, 01 Aug 2019 16:35:36 +0000
-Message-ID: <62938.rc309790803@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2019 16:46:07 +0000
+Message-ID: <62938.rc309795200@nixpkgs.nixlore.dev>
 In-Reply-To: <62938.rc309480179@nixpkgs.nixlore.dev>
 References: <62938@nixpkgs.nixlore.dev> <62938.rc309480179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62938#discussion_r309790803
-X-GitHub-Login: matoruru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62938#discussion_r309795200
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,23 +24,35 @@ Content-Transfer-Encoding: 8bit
 > +    environment.systemPackages = [ pkgs.neovim ];
 > +    environment.variables = { EDITOR = mkOverride 900 "nvim"; };
 
-But I noticed about this:
+There's nothing special about the string `nvim` that makes it safe though. What if you created an editor whose binary is called "aaaaaaaaaaaaaaaaaa"?
 
-> You don't need a separate module for setting these options. You can just put
-> 
-> ```nix
-> { pkgs, ... }: {
->   environment.systemPackages = [ pkgs.neovim ];
->   environment.variables.EDITOR = "nvim";
-> }
-> ```
-> 
-> in your `configuration.nix` with the same effect
-
-And I tried this:
-
-```
-environment.variables.EDITOR = "aaaaaaaaaaaaaaa";
+With an option like `programs.defaultEditor = pkgs.neovim`, you could mark the `neovim` package itself as an editor where the binary is called `nvim`, like
+```nix
+stdenv.mkDerivation {
+  name = "neovim";
+  # ...
+  passthru = {
+    hasEditor = "nvim";
+  };
+}
 ```
 
-this has done with no error of course. I think it is **unsafe**. if we set both emacs and vim to be the default editor Nix is going to give an error as you said, but it is **safe**.
+Then the module can do an assertion that the options value has the `hasEditor` attribute, and set the `EDITOR` variable to its value, like this:
+
+```nix
+{
+  assertions = [{
+    assertion = programs.defaultEditor ? hasEditor;
+    message = "The package defined in programs.defaultEditor is not an editor";
+  }];
+  
+  environment.systemPackages = [ programs.defaultEditor ];
+  environment.EDITOR = programs.defaultEditor.hasEditor;
+
+}
+```
+
+That would then
+- Be safe, as you can't assign packages that aren't editors
+- Be safe, because it would be obvious that you can't assign different values to a single option
+- Not clutter the module and option listing with a new option for every editor
