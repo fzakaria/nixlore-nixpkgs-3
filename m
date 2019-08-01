@@ -1,27 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim module: init at 0.3.4
-Date: Thu, 01 Aug 2019 00:11:50 +0000
-Message-ID: <62938.rc309480179@nixpkgs.nixlore.dev>
-In-Reply-To: <62938.patch.01143e41c699@nixpkgs.nixlore.dev>
-References: <62938@nixpkgs.nixlore.dev> <62938.patch.01143e41c699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcompare: init at 4.2.10.23938
+Date: Thu, 01 Aug 2019 01:09:16 +0000
+Message-ID: <62708.rc309489367@nixpkgs.nixlore.dev>
+In-Reply-To: <62708.rc309044042@nixpkgs.nixlore.dev>
+References: <62708@nixpkgs.nixlore.dev> <62708.rc309044042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62938#discussion_r309480179
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708#discussion_r309489367
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +        using the EDITOR environment variable.
-> +      '';
-> +    };
-> +  };
+> +    cp -R usr/bin $out/
 > +
-> +  config = mkIf cfg.defaultEditor {
-> +    environment.systemPackages = [ pkgs.neovim ];
-> +    environment.variables = { EDITOR = mkOverride 900 "nvim"; };
+> +    # Remove library that refuses to be autoPatchelf'ed
+> +    rm $out/lib/beyondcompare/ext/bcompare_ext_kde.amd64.so
+> +
+> +    substituteInPlace $out/bin/bcompare \
+> +      --replace "/usr/lib/beyondcompare" "$out/lib/beyondcompare" \
+> +      --replace "/bin/bash" "/usr/bin/env bash"
 
-I personally don't think it's worth having an option just for this. However if this module gained a way to configure neovim as described [in the manual](https://nixos.org/nixpkgs/manual/#users-guide-to-vim-pluginsaddonsbundlesscripts-in-nixpkgs), with options documenting the possible customizations, this would be much more worthwhile.
+In this case we shouldn't use `/usr/bin/env bash` because that's impure.
+
+Please substitute with `runtimeShell`.
