@@ -1,19 +1,15 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.16.2.1321 -> 1.16.3.1402
-Date: Thu, 01 Aug 2019 13:41:02 +0000
-Message-ID: <65384.r269625480@nixpkgs.nixlore.dev>
-In-Reply-To: <65384@nixpkgs.nixlore.dev>
-References: <65384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make nixos.stateVersion mandatory
+Date: Thu, 01 Aug 2019 13:58:42 +0000
+Message-ID: <65314.c517299835@nixpkgs.nixlore.dev>
+In-Reply-To: <65314@nixpkgs.nixlore.dev>
+References: <65314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65384#pullrequestreview-269625480
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65314#issuecomment-517299835
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Checked with `nix-review` :heavy_check_mark:
-
-Reviewed-by: angristan <angristan@users.noreply.github.com>
+@Infinisil Punting a bit, but how about referring to the option documentation and we can try to improve on that? Better than having to cook up a great explanation in multiple places. :)
