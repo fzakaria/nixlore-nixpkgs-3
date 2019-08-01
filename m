@@ -1,28 +1,24 @@
-From: "Matthew Harm Bekkema" <id@mbekkema.name>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghcjs-ng: Enable Hydra builds
-Date: Thu, 01 Aug 2019 12:55:12 +0000
-Message-ID: <65722.patch.511c38c9f65b@nixpkgs.nixlore.dev>
-In-Reply-To: <65722@nixpkgs.nixlore.dev>
-References: <65722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hcloud: 1.11.0 -> 1.13.0
+Date: Thu, 01 Aug 2019 13:05:35 +0000
+Message-ID: <65599.r269603681@nixpkgs.nixlore.dev>
+In-Reply-To: <65599@nixpkgs.nixlore.dev>
+References: <65599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65722/commits/511c38c9f65b3a68346aadd6ef779ce96d29a214
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65599#pullrequestreview-269603681
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghcjs-ng/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/ghcjs-ng/default.nix b/pkgs/development/compilers/ghcjs-ng/default.nix
-index 068d7b578dfe..14a210783896 100644
---- a/pkgs/development/compilers/ghcjs-ng/default.nix
-+++ b/pkgs/development/compilers/ghcjs-ng/default.nix
-@@ -105,5 +105,4 @@ in stdenv.mkDerivation {
- 
-     meta.platforms = passthru.bootPkgs.ghc.meta.platforms;
-     meta.maintainers = [lib.maintainers.elvishjerricco];
--    meta.hydraPlatforms = [];
-   }
+Successful build and run:
+
+```sh
+[nix-shell:~/.cache/nix-review/pr-65599]$ hcloud version
+hcloud 1.13.0
+```
+
+Reviewed-by: angristan <angristan@users.noreply.github.com>
