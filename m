@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy: 2.2.2 -> 2.2.3
-Date: Thu, 01 Aug 2019 06:50:15 +0000
-Message-ID: <65712.merged.1564642215@nixpkgs.nixlore.dev>
-In-Reply-To: <65712@nixpkgs.nixlore.dev>
-References: <65712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] kde_applications: 19.04.1 -> 19.08.0; kdeFrameworks: 5.58 -> 5.61; plasma-5: 5.15.5 -> 5.16.4
+Date: Thu, 01 Aug 2019 07:05:00 +0000
+Message-ID: <65561.c517149993@nixpkgs.nixlore.dev>
+In-Reply-To: <65561@nixpkgs.nixlore.dev>
+References: <65561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65712
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65561#issuecomment-517149993
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff13b6f1acceac062e66a2b0f39a59bcb5570a87.
+> I have another problem with akonadi which is not started automatically with kmail, but it was already happening before this update.
+
+Do you have an error with MySql on start of akonadi and after it crash ?
