@@ -1,23 +1,22 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fractal: 4.0.0 -> 4.2.0
-Date: Thu, 01 Aug 2019 19:09:48 +0000
-Message-ID: <65610.r269822494@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2019 19:13:11 +0000
+Message-ID: <65610.c517420168@nixpkgs.nixlore.dev>
 In-Reply-To: <65610@nixpkgs.nixlore.dev>
 References: <65610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65610#pullrequestreview-269822494
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65610#issuecomment-517420168
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If it works for you I say ship it, works for me :). Does your 2nd commit need fetching/applying or do we just do that ourselves directly?
 
-Eep, something just came up sorry!
+Didn't seem to work.
 
-However i'm running 4.2.0 with the two commits upstream merged that were authored by you, and I'm not 100% (formatting change, this once, makes it hard to spot changes in deps if any).
+> Couldn't get https://gitlab.gnome.org/GNOME/fractal/merge_requests/447 to apply though so we still manually chmod.
 
-If it works for you I say ship it, works for me :).  Does your 2nd commit need fetching/applying or do we just do that ourselves directly?
-
-Reviewed-by: dtzWill <dtzWill@users.noreply.github.com>
+Would that be like binary data need to be applied with `git apply` instead of `patch`?
+Probably not worth the effort since it's just one file we needed.
