@@ -1,29 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: use flathub desktop integration
-Date: Thu, 01 Aug 2019 16:43:46 +0000
-Message-ID: <65704.rc309794119@nixpkgs.nixlore.dev>
-In-Reply-To: <65704.rc309787473@nixpkgs.nixlore.dev>
-References: <65704@nixpkgs.nixlore.dev> <65704.rc309787473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_12: 0.12.5 -> 0.12.6
+Date: Thu, 01 Aug 2019 16:46:18 +0000
+Message-ID: <65729.rc309795287@nixpkgs.nixlore.dev>
+In-Reply-To: <65729.patch.97cadbd9b903@nixpkgs.nixlore.dev>
+References: <65729@nixpkgs.nixlore.dev> <65729.patch.97cadbd9b903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65704#discussion_r309794119
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65729#discussion_r309795287
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-> @@ -66,15 +74,27 @@ in mkDerivation {
-> [...]
-> -  }).buildCommand + ''
-> +  postInstall = ''
-> +    mkdir -p $out/share/{applications,appdata,icons}
-> +
-> +    # Desktop File
-> +    cp ${desktopIntegration}/us.zoom.Zoom.desktop $out/share/applications
-> +    substituteInPlace $out/share/applications/us.zoom.Zoom.desktop \
-> +        --replace "Exec=zoom" "Exec=$out/bin/zoom-us"
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -89,16 +89,16 @@ let
+>  in rec {
+>    terraform_0_11 = pluggable (generic {
+>      version = "0.11.14";
+> -    sha256 = "1bzz5wy13gh8j47mxxp6ij6yh20xmxd9n5lidaln3mf1bil19dmc";
+> +    sha256 = "";
 
-We definitely need some docs on guidelines for freedesktop things, and I think that would be one of them.
-PATH-based Exec's have been a problem in the past when it needs some executable that
-would be in `glib.dev` for example.
+please revert this change.
