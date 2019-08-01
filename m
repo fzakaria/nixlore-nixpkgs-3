@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve sequoia package expression
-Date: Thu, 01 Aug 2019 14:26:11 +0000
-Message-ID: <65724.rc309725797@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2019 14:31:53 +0000
+Message-ID: <65724.rc309729143@nixpkgs.nixlore.dev>
 In-Reply-To: <65724.rc309699132@nixpkgs.nixlore.dev>
 References: <65724@nixpkgs.nixlore.dev> <65724.rc309699132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#discussion_r309725797
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#discussion_r309729143
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  sequoia = toPythonModule (callPackage ../tools/security/sequoia {
 
-I didn't yet figured this out. Could you explain this further? Perhaps using another package as an example?
+See e.g. the attributes `boost`, `caffe` and `libxslt`. Each of them exists in both `all-packages.nix` and `python-packages.nix`.
