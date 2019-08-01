@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus-font: enable characters variants switching
-Date: Thu, 01 Aug 2019 14:59:20 +0000
-Message-ID: <63724.c517324972@nixpkgs.nixlore.dev>
-In-Reply-To: <63724@nixpkgs.nixlore.dev>
-References: <63724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-node-exporter: 0.17.0 -> 0.18.1; set version information
+Date: Thu, 01 Aug 2019 23:25:06 +0000
+Message-ID: <63763.c517492313@nixpkgs.nixlore.dev>
+In-Reply-To: <63763@nixpkgs.nixlore.dev>
+References: <63763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63724#issuecomment-517324972
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63763#issuecomment-517492313
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @astsmtl
+@GrahamcOfBorg test prometheus-exporters.node
