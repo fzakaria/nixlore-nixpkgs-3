@@ -1,17 +1,19 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.zstd: 1.4.0.0 -> 1.4.1.0
-Date: Thu, 01 Aug 2019 17:53:30 +0000
-Message-ID: <65721.r269782076@nixpkgs.nixlore.dev>
-In-Reply-To: <65721@nixpkgs.nixlore.dev>
-References: <65721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.datatable: fix darwin build
+Date: Thu, 01 Aug 2019 17:54:12 +0000
+Message-ID: <65613.c517392805@nixpkgs.nixlore.dev>
+In-Reply-To: <65613@nixpkgs.nixlore.dev>
+References: <65613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65721#pullrequestreview-269782076
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65613#issuecomment-517392805
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Removing openmp breaks the build, but I may the add the others since I'm assuming they will be needed at runtime anyway.
+> 
+> Other than that, I don't have a good way to test this package actually works :(
 
-Reviewed-by: smaret <smaret@users.noreply.github.com>
+The tests pass. I've also checked the linked dynamic libraries and they look good.
