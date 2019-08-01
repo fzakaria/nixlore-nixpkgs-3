@@ -1,17 +1,40 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.43.0 -> 1.44.5
-Date: Thu, 01 Aug 2019 18:15:57 +0000
-Message-ID: <65670.c517400714@nixpkgs.nixlore.dev>
-In-Reply-To: <65670@nixpkgs.nixlore.dev>
-References: <65670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.py: 1.7.0 -> 1.8.0
+Date: Thu, 01 Aug 2019 18:18:03 +0000
+Message-ID: <65739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65670#issuecomment-517400714
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65739
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build lilypond-unstable
+###### Motivation for this change
+Noticed it was out of date on repology.
 
-##### does a newer version not fail to build?
+Made against staging, since this is a significant rebuild of all python packages.
+
+not really sure the difference between staging and staging-next. Just didnt want to push against master.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65739
+base-commit: 4ca8e53e1ddb2f2f1e5520be33654c33481faae0
