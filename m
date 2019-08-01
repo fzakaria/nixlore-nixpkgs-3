@@ -1,52 +1,21 @@
-From: "vedhavyas" <vedhavyas@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Segmentation fault while installing NixOS on travis
-Date: Thu, 01 Aug 2019 10:59:42 +0000
-Message-ID: <65717@nixpkgs.nixlore.dev>
+Subject: Do not set DESTDIR in makeFlags
+Date: Thu, 01 Aug 2019 11:00:09 +0000
+Message-ID: <65718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65717
-X-GitHub-Login: vedhavyas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65718
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-NixOS installation fails randomly with a seg fault
-```
-$ bash <(curl https://nixos.org/nix/install)
-downloading Nix 2.2.2 binary tarball for x86_64-linux from 'https://nixos.org/releases/nix/nix-2.2.2/nix-2.2.2-x86_64-linux.tar.bz2' to '/tmp/nix-binary-tarball-unpack.EKUWFTKp9k'...
-performing a single-user installation of Nix...
-directory /nix does not exist; creating it by running 'mkdir -m 0755 /nix && chown travis /nix' using sudo
-copying Nix to /nix/store.................................
-initialising Nix database...
-Nix: creating /home/travis/.nix-profile
-installing 'nix-2.2.2'
-building '/nix/store/2c4l83wkdfrj7ra9k07l0aqvym1d5z20-user-environment.drv'...
-created 6 symlinks in user environment
-Segmentation fault (core dumped)
-```
-**To Reproduce**
-fails randomly
+[`DESTDIR`](https://www.gnu.org/software/automake/manual/html_node/DESTDIR.html) is used by some package managers as a poor man’s sandbox, transparent to the package. Setting `DESTDIR=$(out) PREFIX=` in `makeFlags`
+will place the files in the correct directory but the program itself will not be aware of the files’ location. For example, if the source code is hardcoding `PREFIX "foo"`, it will try to open `foo` instead of `$out/foo`.
 
-**Expected behavior**
-Installation should not fail
+This is usually done when `make install` tries to create a `$(DESTDIR)/var` directory but as described above, it can have a negative side effect.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-We observed this on TravisCI
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+With `autotools` you can set `installFlags = [ "localstatedir=${placeholder "out"}/var" ];` or `installFlags = [ "sysconfdir=${placeholder "out"}/etc" ];` that should fix most instances of the issue. When the project using hand-written `Makefile`s, you need to check the files to see how to replace them. In the worst case, especially when the paths are hard-coded in the build files, you will need to patch the build files.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/65717
+GitHub: https://github.com/NixOS/nixpkgs/issues/65718
