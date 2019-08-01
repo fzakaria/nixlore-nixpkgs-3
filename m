@@ -1,15 +1,16 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] composer2nix and phpPackages.language-server: init at 5.4.6
-Date: Thu, 01 Aug 2019 10:30:02 +0000
-Message-ID: <58208.c517226471@nixpkgs.nixlore.dev>
-In-Reply-To: <58208@nixpkgs.nixlore.dev>
-References: <58208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] colorls: init at 1.1.1
+Date: Thu, 01 Aug 2019 14:25:43 +0000
+Message-ID: <58289.c517310780@nixpkgs.nixlore.dev>
+In-Reply-To: <58289@nixpkgs.nixlore.dev>
+References: <58289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58208#issuecomment-517226471
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58289#issuecomment-517310780
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse To try to move this forward I've emailed @svanderburg :)
+@SomeDer Can you please git squash?
+@manveru Are you up for some review so we can merge?
