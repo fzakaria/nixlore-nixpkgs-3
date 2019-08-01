@@ -1,15 +1,15 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framac: 18 -> 19 and update why3
-Date: Thu, 01 Aug 2019 05:29:08 +0000
-Message-ID: <63494.c517125619@nixpkgs.nixlore.dev>
-In-Reply-To: <63494@nixpkgs.nixlore.dev>
-References: <63494@nixpkgs.nixlore.dev>
+Subject: Re: Remove dmenu2?
+Date: Thu, 01 Aug 2019 09:27:09 +0000
+Message-ID: <63218.closed.1564651629@nixpkgs.nixlore.dev>
+In-Reply-To: <63218@nixpkgs.nixlore.dev>
+References: <63218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63494#issuecomment-517125619
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63218
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl Sorry for the delay, I think I've addressed all of your comments.
+Closed.
