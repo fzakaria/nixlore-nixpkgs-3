@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UIDs are not assigned for all service module users
-Date: Wed, 31 Jul 2019 22:20:31 +0000
-Message-ID: <60732.c517044121@nixpkgs.nixlore.dev>
-In-Reply-To: <60732@nixpkgs.nixlore.dev>
-References: <60732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: match pre-meson pre-upgrade behavior more closely
+Date: Thu, 01 Aug 2019 05:43:21 +0000
+Message-ID: <60904.c517128665@nixpkgs.nixlore.dev>
+In-Reply-To: <60904@nixpkgs.nixlore.dev>
+References: <60904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60732#issuecomment-517044121
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60904#issuecomment-517128665
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just opened above PR for a move in this direction
+Awesome, thanks for helping wrap these up! My hero! :heart:
