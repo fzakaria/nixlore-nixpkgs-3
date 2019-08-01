@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mariadb: 10.3.15 -> 10.3.17
-Date: Thu, 01 Aug 2019 16:57:17 +0000
-Message-ID: <63355.c517372119@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2019 17:00:19 +0000
+Message-ID: <63355.c517373274@nixpkgs.nixlore.dev>
 In-Reply-To: <63355@nixpkgs.nixlore.dev>
 References: <63355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63355#issuecomment-517372119
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63355#issuecomment-517373274
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mariadb
+@Mic92 need add mariadb 10.4.7 separate package?
