@@ -1,35 +1,70 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] OCaml build support: add oasis build system
-Date: Thu, 01 Aug 2019 08:56:18 +0000
-Message-ID: <65715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] OCaml build support: add oasis build system
+Date: Thu, 01 Aug 2019 08:56:19 +0000
+Message-ID: <65715.patch.2ea2643b1353@nixpkgs.nixlore.dev>
+In-Reply-To: <65715@nixpkgs.nixlore.dev>
+References: <65715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65715/commits/2ea2643b13530b53384adf664e4d6af459e8db30
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some OCaml packages are built using oasis leading to a lot of repetition in the derivation code.
-
-(I will create PRs for pgsolver and its dependencies once this change is merged)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65715
-base-commit: ec3f7e3e54533846ef9d1fba9bd38f9f898bca0f
+ pkgs/build-support/ocaml/oasis.nix | 31 ++++++++++++++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix  |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/build-support/ocaml/oasis.nix
+
+diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
+new file mode 100644
+index 000000000000..2ada920338e0
+--- /dev/null
++++ b/pkgs/build-support/ocaml/oasis.nix
+@@ -0,0 +1,31 @@
++{ buildOcaml, ocaml_oasis }:
++
++{ name, version, buildInputs ? [], ...
++}@args:
++
++buildOcaml (args // {
++  buildInputs = [ ocaml_oasis ] ++ buildInputs;
++
++  buildPhase = ''
++    runHook preBuild
++    oasis setup
++    ocaml setup.ml -configure
++    ocaml setup.ml -build
++    runHook postBuild
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    ocaml setup.ml -test
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out
++    sed -i s+/usr/local+$out+g setup.ml
++    sed -i s+/usr/local+$out+g setup.data
++    prefix=$OCAMLFIND_DESTDIR ocaml setup.ml -install
++    runHook postInstall
++  '';
++})
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 949c5b6a3085..bac8e411bbdd 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -12,6 +12,8 @@ let
+ 
+     buildOcaml = callPackage ../build-support/ocaml { };
+ 
++    buildOasisPackage = callPackage ../build-support/ocaml/oasis.nix { buildOcaml = buildOcaml; };
++
+     buildDunePackage = callPackage ../build-support/ocaml/dune.nix {};
+ 
+     alcotest = callPackage ../development/ocaml-modules/alcotest {};
