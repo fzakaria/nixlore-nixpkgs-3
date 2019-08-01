@@ -1,25 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plymouth shows NixOS version only at shutdown, not at start (when GRUB is used)
-Date: Wed, 31 Jul 2019 11:46:45 +0000
-Message-ID: <59992.c516814509@nixpkgs.nixlore.dev>
-In-Reply-To: <59992@nixpkgs.nixlore.dev>
-References: <59992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: Add discourse package & nixos module
+Date: Thu, 01 Aug 2019 16:27:18 +0000
+Message-ID: <59981.rc309787507@nixpkgs.nixlore.dev>
+In-Reply-To: <59981.patch.75fe04ef94fa@nixpkgs.nixlore.dev>
+References: <59981@nixpkgs.nixlore.dev> <59981.patch.75fe04ef94fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59992#issuecomment-516814509
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59981#discussion_r309787507
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did an update yesterday and bootet the system today and the version was shown. It's a Thinkpad L470. I will see if it fixes it also on the system i used when reporting this issue.
+> diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +        description = ''
+> +          Which Discourse package to use.
+> +        '';
+> +        example = "pkgs.discourse.override { ruby = pkgs.ruby_2_5; }";
+> +      };
+> +
+> +      port = mkOption {
+> +        type = types.int;
 
----
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.62, NixOS, 19.03.173202.31d476b8797 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.173202.31d476b8797, nixos-hardware, nixos-unstable-19.09pre186857.239fffc90d7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+`types.port` exists, can also be used for `database.port`
