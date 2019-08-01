@@ -1,32 +1,55 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nilfs2: init module
-Date: Thu, 01 Aug 2019 20:17:20 +0000
-Message-ID: <65748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nilfs2: init module
+Date: Thu, 01 Aug 2019 20:17:21 +0000
+Message-ID: <65748.patch.7a1a159c8c32@nixpkgs.nixlore.dev>
+In-Reply-To: <65748@nixpkgs.nixlore.dev>
+References: <65748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65748/commits/7a1a159c8c326354151950e62ea1f755c53990f7
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Stab at implementing proper support for nilfs2 in the `initrd` (see #65548).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65748
-base-commit: c2c77e7824b5cde369e9bfb9db1f4f68a88f02aa
+ nixos/modules/module-list.nix              |  1 +
+ nixos/modules/tasks/filesystems/nilfs2.nix | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 nixos/modules/tasks/filesystems/nilfs2.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 15990177d741..026dab29eeac 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -901,6 +901,7 @@
+   ./tasks/filesystems/f2fs.nix
+   ./tasks/filesystems/jfs.nix
+   ./tasks/filesystems/nfs.nix
++  ./tasks/filesystems/nilfs2.nix
+   ./tasks/filesystems/ntfs.nix
+   ./tasks/filesystems/reiserfs.nix
+   ./tasks/filesystems/unionfs-fuse.nix
+diff --git a/nixos/modules/tasks/filesystems/nilfs2.nix b/nixos/modules/tasks/filesystems/nilfs2.nix
+new file mode 100644
+index 000000000000..df4ef17a8f1f
+--- /dev/null
++++ b/nixos/modules/tasks/filesystems/nilfs2.nix
+@@ -0,0 +1,17 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  inInitrd = any (fs: fs == "nilfs2") config.boot.initrd.supportedFilesystems;
++  inSystem = any (fs: fs == "nilfs2") config.boot.supportedFilesystems;
++  enableNilfs2 = inInitrd || inSystem;
++
++in
++{
++  config = mkIf enableNilfs2 {
++    system.fsPackages = [ pkgs.nilfs-utils ];
++    boot.initrd.kernelModules = mkIf inInitrd [ "nilfs2" ];
++  };
++}
