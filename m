@@ -1,15 +1,36 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Permission denied when mounting Android device
-Date: Thu, 01 Aug 2019 19:43:58 +0000
-Message-ID: <65626.c517429926@nixpkgs.nixlore.dev>
-In-Reply-To: <65626@nixpkgs.nixlore.dev>
-References: <65626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stow: 2.3.0 -> 2.3.1
+Date: Thu, 01 Aug 2019 20:10:24 +0000
+Message-ID: <65747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65626#issuecomment-517429926
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65747
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaverdh Huh - works for me too doing that. Is it expected that this behaviour should be different, or should we keep this open to deal with that?
+###### Motivation for this change
+Upstream release
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @the-kenny
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65747
+base-commit: a8d45e7fc3656895fc26ff334055a8a27327f96f
