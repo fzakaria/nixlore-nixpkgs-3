@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: Add discourse package & nixos module
-Date: Thu, 01 Aug 2019 16:33:09 +0000
-Message-ID: <59981.r269736983@nixpkgs.nixlore.dev>
-In-Reply-To: <59981@nixpkgs.nixlore.dev>
-References: <59981@nixpkgs.nixlore.dev>
+Subject: Re: Atom on Pantheon: can't delete file
+Date: Thu, 01 Aug 2019 18:32:11 +0000
+Message-ID: <60000.c517406395@nixpkgs.nixlore.dev>
+In-Reply-To: <60000@nixpkgs.nixlore.dev>
+References: <60000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59981#pullrequestreview-269736983
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60000#issuecomment-517406395
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I hope you don't mind me doing a review of the NixOS module already
+In newer `atom` https://github.com/atom/atom/pull/19419 this issue should be fixed because `electron 3` doesn't use `gvfs-trash` for this.
