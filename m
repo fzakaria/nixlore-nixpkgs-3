@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "andrestylianos" <andrestylianos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mediawiki: init service to replace httpd subservice
-Date: Thu, 01 Aug 2019 02:12:24 +0000
-Message-ID: <62748.merged.1564625544@nixpkgs.nixlore.dev>
-In-Reply-To: <62748@nixpkgs.nixlore.dev>
-References: <62748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joker: 0.12.2 -> 0.12.4
+Date: Thu, 01 Aug 2019 08:35:33 +0000
+Message-ID: <63013.c517185804@nixpkgs.nixlore.dev>
+In-Reply-To: <63013@nixpkgs.nixlore.dev>
+References: <63013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62748
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63013#issuecomment-517185804
+X-GitHub-Login: andrestylianos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1f738ba876adf863d485e84c1c8509a057272ad.
+Thanks for the review @gazally, and sorry for the delay in updating this. I've removed `sum256dir` in the `postBuild` step which seemed to be the correct place to do it, but since I'm not very experienced with nix please let me know if I should have done it another way.
