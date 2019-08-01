@@ -1,15 +1,33 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiera-eyaml: 2.1.0 -> 3.0.0
-Date: Thu, 01 Aug 2019 21:16:25 +0000
-Message-ID: <65692.merged.1564694185@nixpkgs.nixlore.dev>
-In-Reply-To: <65692@nixpkgs.nixlore.dev>
-References: <65692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-postgres-exporter: init at 0.5.1
+Date: Thu, 01 Aug 2019 21:23:27 +0000
+Message-ID: <65751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65692
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65751
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2c77e7824b5cde369e9bfb9db1f4f68a88f02aa.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @WilliButz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65751
+base-commit: c740bbf1ba39d0e90a5b5b8b9d2c9137d1267f9e
