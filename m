@@ -1,17 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgis: allow on Darwin
-Date: Wed, 31 Jul 2019 23:46:47 +0000
-Message-ID: <65460.r269337025@nixpkgs.nixlore.dev>
-In-Reply-To: <65460@nixpkgs.nixlore.dev>
-References: <65460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/xdg: disable portals (again, again)
+Date: Thu, 01 Aug 2019 00:02:46 +0000
+Message-ID: <65449.c517066414@nixpkgs.nixlore.dev>
+In-Reply-To: <65449@nixpkgs.nixlore.dev>
+References: <65449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65460#pullrequestreview-269337025
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65449#issuecomment-517066414
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I use GNOME 3 on some machines and they too had issues with Firefox open file dialog.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+That is no longer a issue
+
+> Also GNOME was very slow to start a session, as if something timeouted. Given that maybe we should disable it for GNOME by default?
+
+I think I've noticed this in https://github.com/NixOS/nixpkgs/pull/65291 so perhaps there was an issue before this. At any rate portals should be enabled for GNOME, so that is just an issue we should be able to fix in #65291. That also makes me assume that you have flatpak enabled in addition to this?
