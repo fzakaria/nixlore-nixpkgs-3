@@ -1,19 +1,19 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] jetbrains.*: 2019.1.3 -> 2019.2 (mostly); jetbrainsjdk: 11.0.2b164 -> 11.0.3b360.2
-Date: Thu, 01 Aug 2019 15:14:34 +0000
-Message-ID: <65383.r269691924@nixpkgs.nixlore.dev>
-In-Reply-To: <65383@nixpkgs.nixlore.dev>
-References: <65383@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/20]_netsurf:_3.5_=E2=86=92_3.9?=
+Date: Thu, 01 Aug 2019 15:27:10 +0000
+Message-ID: <65360.c517336422@nixpkgs.nixlore.dev>
+In-Reply-To: <65360@nixpkgs.nixlore.dev>
+References: <65360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65383#pullrequestreview-269691924
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65360#issuecomment-517336422
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I will update with the accepted-by-upstream patch.
 
-Tested with `nix-review`. Everything builds and each IDE starts correctly. :heavy_check_mark:
+ * http://source.netsurf-browser.org/netsurf.git/commit/?id=87177d8aa109206d131e0d80a2080ce55dab01c7
 
-Reviewed-by: angristan <angristan@users.noreply.github.com>
+This means that we can decisively drop the nixos-specific wrapper with `--ca_bundle` (which I already didn't really like), and no need to add specifics for curl elsewhere.
