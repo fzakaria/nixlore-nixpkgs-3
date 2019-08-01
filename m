@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OSX: fixDarwinDylibNames should be part of stdenv builder
-Date: Thu, 25 Jul 2019 10:27:07 +0000
-Message-ID: <21624.c514990181@nixpkgs.nixlore.dev>
-In-Reply-To: <21624@nixpkgs.nixlore.dev>
-References: <21624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: Add frakti to run kubernetes pods in KVM
+Date: Thu, 01 Aug 2019 17:50:45 +0000
+Message-ID: <21966.c517391528@nixpkgs.nixlore.dev>
+In-Reply-To: <21966@nixpkgs.nixlore.dev>
+References: <21966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21624#issuecomment-514990181
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21966#issuecomment-517391528
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think someone needs to make a branch with the default and rebuild a bunch of darwin packages for sanity check, then we can hook up hydra and see what breaks.
+Any update on this pull request?
