@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: add `system.copySystemConfiguration = true;`
-Date: Wed, 31 Jul 2019 22:42:36 +0000
-Message-ID: <24707.r269319119@nixpkgs.nixlore.dev>
-In-Reply-To: <24707@nixpkgs.nixlore.dev>
-References: <24707@nixpkgs.nixlore.dev>
+Subject: Re: Using clang is impure
+Date: Thu, 01 Aug 2019 17:32:20 +0000
+Message-ID: <24697.c517384935@nixpkgs.nixlore.dev>
+In-Reply-To: <24697@nixpkgs.nixlore.dev>
+References: <24697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24707#pullrequestreview-269319119
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24697#issuecomment-517384935
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I'd like to move this PR forward and merge it soon, this is a very reasonable change, and very useful even if `copySystemConfiguration` only copies `configuration.nix`.
+Bump.
