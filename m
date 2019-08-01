@@ -1,85 +1,29 @@
-From: "Lionello Lunesu" <lio+git@lunesu.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle: declare package major versions
-Date: Thu, 01 Aug 2019 12:23:53 +0000
-Message-ID: <65720.patch.15d5a93d1647@nixpkgs.nixlore.dev>
-In-Reply-To: <65720@nixpkgs.nixlore.dev>
-References: <65720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilutionx: init at unstable-2019-07-28
+Date: Thu, 01 Aug 2019 12:27:05 +0000
+Message-ID: <65567.rc309669718@nixpkgs.nixlore.dev>
+In-Reply-To: <65567.rc308519469@nixpkgs.nixlore.dev>
+References: <65567@nixpkgs.nixlore.dev> <65567.rc308519469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65720/commits/15d5a93d16470d04fbf7827353bfa6e7b30b4f59
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65567#discussion_r309669718
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/gradle/default.nix          | 12 +++++++-----
- pkgs/top-level/all-packages.nix                      | 10 ++++++++--
- 2 files changed, 15 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/diasurgical/devilutionX.git";
+> +    inherit rev;
+> +    sha256 = "0s812km118qq5pzlzvzfndvag0mp6yzvm69ykc97frdiq608zw4f";
+> +  };
+> +
+> +  NIX_CFLAGS_COMPILE = "-I${SDL2_ttf}/include/SDL2";
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index 25ff6d09d420..0ec57cc8b82c 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, unzip, jdk, makeWrapper }:
-+{ stdenv, fetchurl, unzip, jdk, java ? jdk, makeWrapper }:
- 
- rec {
-   gradleGen = {name, src, nativeVersion} : stdenv.mkDerivation rec {
-@@ -12,8 +12,8 @@ rec {
- 
-       gradle_launcher_jar=$(echo $out/lib/gradle/lib/gradle-launcher-*.jar)
-       test -f $gradle_launcher_jar
--      makeWrapper ${jdk}/bin/java $out/bin/gradle \
--        --set JAVA_HOME ${jdk} \
-+      makeWrapper ${java}/bin/java $out/bin/gradle \
-+        --set JAVA_HOME ${java} \
-         --add-flags "-classpath $gradle_launcher_jar org.gradle.launcher.GradleMain"
-     '';
- 
-@@ -33,7 +33,7 @@ rec {
-         echo ${stdenv.cc.cc} > $out/nix-support/manual-runtime-dependencies
-       '';
- 
--    buildInputs = [ unzip jdk makeWrapper ];
-+    buildInputs = [ unzip java makeWrapper ];
- 
-     meta = {
-       description = "Enterprise-grade build system";
-@@ -51,7 +51,9 @@ rec {
-     };
-   };
- 
--  gradle_latest = gradleGen rec {
-+  gradle_latest = gradle_5_3;
-+
-+  gradle_5_3 = gradleGen rec {
-     name = "gradle-5.3.1";
-     nativeVersion = "0.17";
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 964ec4ada26e..c3fc16d7b111 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9414,12 +9414,18 @@ in
- 
-   gputils = callPackage ../development/tools/misc/gputils { };
- 
--  gradleGen = callPackage ../development/tools/build-managers/gradle { };
-+  gradleGen = callPackage ../development/tools/build-managers/gradle {
-+    java = jdk;
-+  };
-   gradle = res.gradleGen.gradle_latest;
--  gradle_2_14 = res.gradleGen.gradle_2_14;
-   gradle_2_5 = res.gradleGen.gradle_2_5;
-+  gradle_2_14 = res.gradleGen.gradle_2_14;
-   gradle_3_5 = res.gradleGen.gradle_3_5;
-   gradle_4_10 = res.gradleGen.gradle_4_10;
-+  gradle_2 = gradle_2_14;
-+  gradle_3 = gradle_3_5;
-+  gradle_4 = gradle_4_10;
-+  gradle_5 = res.gradleGen.gradle_5_3;
- 
-   gperf = callPackage ../development/tools/misc/gperf { };
-   # 3.1 changed some parameters from int to size_t, leading to mismatches.
+Confirmed `SDL2_ttf` is not being included at all using `cmakeFlags = [ "-DCMAKE_VERBOSE_MAKEFILE=ON" ];`:
+
+`/nix/store/hpzj855nkgjvg58nrhq4910sb9q3kss1-gcc-wrapper-7.4.0/bin/g++  -DASIO_STANDALONE -DDEVILUTION_STUB -DFASTER -D_DEBUG -I/build/source/SourceX -I/build/source/3rdParty/asio/include -I/build/source/3rdParty/Radon/Radon/include -I/build/source/3rdParty/libsmacker -I/build/source/Source -I/build/source/SourceS -isystem /nix/store/nrhxlhmrnrvzsj43jia7b75gh5yc6gpg-SDL2-2.0.9-dev/include/SDL2 -isystem /nix/store/gyaz86rz0rxznvphs36cjl86ms4bzqw5-SDL2_mixer-2.0.4/include/SDL2  -O3 -DNDEBUG   -Wall -Wextra -Wno-write-strings -Wno-multichar -Wno-unused-parameter -fsigned-char -fsanitize=address -fsanitize-recover=address -Wno-unknown-pragmas -pthread -std=c++14 -o CMakeFiles/devilutionx.dir/SourceX/miniwin/dsound.cpp.o -c /build/source/SourceX/miniwin/dsound.cpp`
