@@ -1,15 +1,15 @@
-From: "sam-willis" <sam-willis@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mixxx fails to open
-Date: Thu, 01 Aug 2019 00:00:39 +0000
-Message-ID: <65667.c517065986@nixpkgs.nixlore.dev>
-In-Reply-To: <65667@nixpkgs.nixlore.dev>
-References: <65667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Increase the system user id range
+Date: Thu, 01 Aug 2019 00:07:18 +0000
+Message-ID: <65698.c517067282@nixpkgs.nixlore.dev>
+In-Reply-To: <65698@nixpkgs.nixlore.dev>
+References: <65698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65667#issuecomment-517065986
-X-GitHub-Login: sam-willis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#issuecomment-517067282
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm running `env QT_PLUGIN_PATH={qtbase.bin}/${qtbase.qtPluginPrefix} mixxx` for example on my machine `env QT_PLUGIN_PATH=/nix/store/g83143pyn6sc1x1nqqjcamap4c2b1rbw-qtbase-5.12.0-bin/lib/qt-5.12/plugins/ mixxx` works.
+I believe it would be safe to switch services that don't need static uid's to `isSystemUser` (because existing systems will get the same id's from `/var/lib/nixos/{u,g}id-map`). `DynamicUser` might also be safe if systemd can handle this transition, this should be tested first.
