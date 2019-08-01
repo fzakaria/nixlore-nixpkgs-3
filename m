@@ -1,13 +1,13 @@
-From: "matoruru" <matoruru@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim module: init at 0.3.4
-Date: Thu, 01 Aug 2019 14:20:10 +0000
-Message-ID: <62938.rc309722402@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2019 14:41:15 +0000
+Message-ID: <62938.rc309734471@nixpkgs.nixlore.dev>
 In-Reply-To: <62938.rc309480179@nixpkgs.nixlore.dev>
 References: <62938@nixpkgs.nixlore.dev> <62938.rc309480179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62938#discussion_r309722402
-X-GitHub-Login: matoruru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62938#discussion_r309734471
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    environment.systemPackages = [ pkgs.neovim ];
 > +    environment.variables = { EDITOR = mkOverride 900 "nvim"; };
 
-Thank you to show me that way. But I wonder why neovim or other editors do not have the option, defaultEditor, even though emacs and vim have it.
+Ah you're right, `vim` does have such an exact same module without any extra functionality either. But I don't like how this is done, what if I set both emacs and vim to be the default editor? It would give an error. A better way would be to have a single option like `programs.defaultEditor = pkgs.vim`, which would be a generalization I wouldn't mind having.
