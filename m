@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Increase the system user id range
-Date: Thu, 01 Aug 2019 01:06:38 +0000
-Message-ID: <65698.c517077889@nixpkgs.nixlore.dev>
-In-Reply-To: <65698@nixpkgs.nixlore.dev>
-References: <65698@nixpkgs.nixlore.dev>
+Subject: Re: ghostwriter fails to start
+Date: Thu, 01 Aug 2019 01:07:56 +0000
+Message-ID: <65685.c517078115@nixpkgs.nixlore.dev>
+In-Reply-To: <65685@nixpkgs.nixlore.dev>
+References: <65685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#issuecomment-517077889
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65685#issuecomment-517078115
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately moving to `DynamicUser` for many of the existing nixos modules will be difficult because the `dataDir` pattern (or maybe in this case anti-pattern).
+needs fixes for https://github.com/NixOS/nixpkgs/issues/65399.
+
+pretty simple to do
