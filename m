@@ -1,38 +1,28 @@
-From: "mat8913" <mat8913@users.noreply.github.com>
+From: "Matthew Harm Bekkema" <id@mbekkema.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] ghcjs-ng: Enable Hydra builds
-Date: Thu, 01 Aug 2019 12:55:11 +0000
-Message-ID: <65722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghcjs-ng: Enable Hydra builds
+Date: Thu, 01 Aug 2019 12:55:12 +0000
+Message-ID: <65722.patch.511c38c9f65b@nixpkgs.nixlore.dev>
+In-Reply-To: <65722@nixpkgs.nixlore.dev>
+References: <65722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65722/commits/511c38c9f65b3a68346aadd6ef779ce96d29a214
 X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#59567
-ghcjs takes a long time to build so I would like to be able to use a binary cache.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ElvishJerricco
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65722
-base-commit: 4cc5592fe2d264577ca8fb0b4a42f1768030011e
+ pkgs/development/compilers/ghcjs-ng/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ghcjs-ng/default.nix b/pkgs/development/compilers/ghcjs-ng/default.nix
+index 068d7b578dfe..14a210783896 100644
+--- a/pkgs/development/compilers/ghcjs-ng/default.nix
++++ b/pkgs/development/compilers/ghcjs-ng/default.nix
+@@ -105,5 +105,4 @@ in stdenv.mkDerivation {
+ 
+     meta.platforms = passthru.bootPkgs.ghc.meta.platforms;
+     meta.maintainers = [lib.maintainers.elvishjerricco];
+-    meta.hydraPlatforms = [];
+   }
