@@ -1,52 +1,38 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] verilog: Add optional dependencies
-Date: Thu, 01 Aug 2019 15:41:49 +0000
-Message-ID: <65730.patch.9c50ec61895e@nixpkgs.nixlore.dev>
-In-Reply-To: <65730@nixpkgs.nixlore.dev>
-References: <65730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jdupes: 1.13.1 -> 1.13.2
+Date: Thu, 01 Aug 2019 15:50:45 +0000
+Message-ID: <65731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65730/commits/9c50ec61895eee4fe3f9cbcfd566fe95e82c8f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65731
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Increases the closure size by just 4MB.
----
- .../science/electronics/verilog/default.nix         | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/jbruchon/jdupes/releases/tag/v1.13.2
 
-diff --git a/pkgs/applications/science/electronics/verilog/default.nix b/pkgs/applications/science/electronics/verilog/default.nix
-index 1f8f966b33c7..f850a1bf94df 100644
---- a/pkgs/applications/science/electronics/verilog/default.nix
-+++ b/pkgs/applications/science/electronics/verilog/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchFromGitHub, autoconf, gperf, flex, bison }:
-+{ stdenv, fetchFromGitHub, autoconf, gperf, flex, bison, readline, ncurses
-+, bzip2, zlib
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "iverilog";
-@@ -13,12 +15,19 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  prePatch = ''
-+    substituteInPlace configure.in \
-+      --replace "AC_CHECK_LIB(termcap, tputs)" "AC_CHECK_LIB(termcap, tputs)"
-+  '';
-+
-   preConfigure = ''
-     chmod +x $PWD/autoconf.sh
-     $PWD/autoconf.sh
-   '';
- 
--  buildInputs = [ autoconf gperf flex bison ];
-+  nativeBuildInputs = [ autoconf gperf flex bison ];
-+
-+  buildInputs = [ readline ncurses bzip2 zlib ];
- 
-   meta = with stdenv.lib; {
-     description = "Icarus Verilog compiler";
+Tested it and the fix included in this release solves the issue.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @romildo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65731
+base-commit: 386f516fba353a2e4a1df363ae6efa5f5b8d09b8
