@@ -1,44 +1,65 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.sepaxml: 2.0.0 -> 2.1.0
-Date: Thu, 01 Aug 2019 20:31:15 +0000
-Message-ID: <65750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.elementpath: init at 1.1.8
+Date: Thu, 01 Aug 2019 20:31:16 +0000
+Message-ID: <65750.patch.53e1df4e30fa@nixpkgs.nixlore.dev>
+In-Reply-To: <65750@nixpkgs.nixlore.dev>
+References: <65750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65750/commits/53e1df4e30fa095d5f100a2d16115b4860a18afc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed it was out of date. Also, enabled tests.
-
-More work than I was expecting.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @elohmeier
-```
-$ nix build --no-link --keep-going --max-jobs 8 --option build-use-sandbox true -f /home/jon/.cache/nix-review/pr-65750-2/build.nix
-https://github.com/NixOS/nixpkgs/pull/65750
-6 package were build:
-python27Packages.elementpath python27Packages.xmlschema python37Packages.elementpath python37Packages.fints python37Packages.sepaxml python37Packages.xmlschema
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65750
-base-commit: 7fb44be46bcb6d31c430f68b5986ffaa47f95222
+ .../python-modules/elementpath/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/elementpath/default.nix
+
+diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
+new file mode 100644
+index 000000000000..1d2d34541fa6
+--- /dev/null
++++ b/pkgs/development/python-modules/elementpath/default.nix
+@@ -0,0 +1,26 @@
++{ buildPythonPackage
++, lib
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  version = "1.1.8";
++  pname = "elementpath";
++
++  src = fetchFromGitHub {
++    owner = "sissaschool";
++    repo = "elementpath";
++    rev = "v${version}";
++    sha256 = "0krczvf8r6pb3hb8qaxl9h2b4qwg180xk66gyxjf002im7ri75aj";
++  };
++
++  # avoid circular dependency with xmlschema which directly depends on this
++  doCheck = false;
++
++  meta = with lib; {
++    description = "XPath 1.0/2.0 parsers and selectors for ElementTree and lxml";
++    homepage = "https://github.com/sissaschool/elementpath";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7bc682e3da5b..c79605656482 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2178,6 +2178,8 @@ in {
+ 
+   elasticsearch-curator = callPackage ../development/python-modules/elasticsearch-curator { };
+ 
++  elementpath = callPackage ../development/python-modules/elementpath { };
++
+   entrypoints = callPackage ../development/python-modules/entrypoints { };
+ 
+   enzyme = callPackage ../development/python-modules/enzyme {};
