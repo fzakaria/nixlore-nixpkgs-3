@@ -1,17 +1,27 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env uses a ton of memory
-Date: Wed, 31 Jul 2019 19:25:45 +0000
-Message-ID: <38635.c516987042@nixpkgs.nixlore.dev>
-In-Reply-To: <38635@nixpkgs.nixlore.dev>
-References: <38635@nixpkgs.nixlore.dev>
+Subject: Re: Package darling
+Date: Thu, 01 Aug 2019 12:47:01 +0000
+Message-ID: <38628.c517271922@nixpkgs.nixlore.dev>
+In-Reply-To: <38628@nixpkgs.nixlore.dev>
+References: <38628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38635#issuecomment-516987042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38628#issuecomment-517271922
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![Screenshot from 2019-07-31 20-31-56](https://user-images.githubusercontent.com/91113/62237962-4c880f00-b3d2-11e9-87a0-e9e190c6d183.png)
+It seem to be packaged by @matthewbauer, but only for macOS. If i understand the project correctly, that makes no sense. We want it on linux, to run macOS apps.
 
-@edolstra can you give a status update? are there plans to fix the design problems? Maybe is the effort with flakes related? This seem to be a big issue considering that the project should grow in terms of package count.
+Also, the package has no version. That's probably because they havn't tagged a version yet. So this is pre-alpha state software.
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/darwin/darling/default.nix
+
+https://github.com/darlinghq/darling/issues/537
+
+@matthewbauer could you update the package to the commit the "stable" AUR package uses and add a version as described here: https://github.com/NixOS/nixpkgs/blob/1ef7e40a9ce09c35103b4846a78b5dbb190e59c4/doc/coding-conventions.xml#L275 ?
+
+https://aur.archlinux.org/packages/darling/
+
+Then we can close this issue.
