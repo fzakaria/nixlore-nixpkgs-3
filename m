@@ -1,38 +1,49 @@
 From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mediatomb: use recent spidermonkey
-Date: Thu, 01 Aug 2019 22:36:04 +0000
-Message-ID: <65758.patch.4f03f93e3117@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] elinks: use recent spidermonkey version
+Date: Thu, 01 Aug 2019 22:36:05 +0000
+Message-ID: <65758.patch.19c74185431e@nixpkgs.nixlore.dev>
 In-Reply-To: <65758@nixpkgs.nixlore.dev>
 References: <65758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65758/commits/4f03f93e311796023190fca0a075da70ffe030ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65758/commits/19c74185431ea990bc96f2d9a6628d50dab620b1
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mediatomb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/elinks/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/mediatomb/default.nix b/pkgs/servers/mediatomb/default.nix
-index 75d12a5f66fe..33b7674cf9e5 100644
---- a/pkgs/servers/mediatomb/default.nix
-+++ b/pkgs/servers/mediatomb/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchgit
--, sqlite, expat, mp4v2, flac, spidermonkey_1_8_5, taglib, libexif, curl, ffmpeg, file
-+, sqlite, expat, mp4v2, flac, spidermonkey, taglib, libexif, curl, ffmpeg, file
- , pkgconfig, autoreconfHook }:
+diff --git a/pkgs/applications/networking/browsers/elinks/default.nix b/pkgs/applications/networking/browsers/elinks/default.nix
+index b60454c4a42d..4f4741ce0bdf 100644
+--- a/pkgs/applications/networking/browsers/elinks/default.nix
++++ b/pkgs/applications/networking/browsers/elinks/default.nix
+@@ -4,7 +4,7 @@
+   enableGuile        ? false,                                         guile ? null
+ , enablePython       ? false,                                         python ? null
+ , enablePerl         ? (stdenv.hostPlatform == stdenv.buildPlatform), perl ? null
+-, enableSpidermonkey ? (stdenv.hostPlatform == stdenv.buildPlatform), spidermonkey_1_8_5 ? null
++, enableSpidermonkey ? (stdenv.hostPlatform == stdenv.buildPlatform), spidermonkey ? null
+ }:
  
- stdenv.mkDerivation rec {
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1mimslr4q6mky865y6561rr64cbn4gf0qc2dhgb31hxp4rc1kmzd";
-   };
+ assert enableGuile -> guile != null;
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
--  buildInputs = [ sqlite expat spidermonkey_1_8_5 taglib libexif curl ffmpeg file mp4v2 flac
-+  buildInputs = [ sqlite expat spidermonkey taglib libexif curl ffmpeg file mp4v2 flac
-                   pkgconfig autoreconfHook ];
+   patches = [ ./gc-init.patch ];
  
-   meta = with stdenv.lib; {
+-  buildInputs = [ ncurses xlibsWrapper bzip2 zlib openssl spidermonkey_1_8_5 gpm ]
++  buildInputs = [ ncurses xlibsWrapper bzip2 zlib openssl spidermonkey gpm ]
+     ++ stdenv.lib.optional enableGuile guile
+     ++ stdenv.lib.optional enablePython python
+     ++ stdenv.lib.optional enablePerl perl
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+   ] ++ stdenv.lib.optional enableGuile        "--with-guile"
+     ++ stdenv.lib.optional enablePython       "--with-python"
+     ++ stdenv.lib.optional enablePerl         "--with-perl"
+-    ++ stdenv.lib.optional enableSpidermonkey "--with-spidermonkey=${spidermonkey_1_8_5}"
++    ++ stdenv.lib.optional enableSpidermonkey "--with-spidermonkey=${spidermonkey}"
+     ;
+ 
+   meta = {
