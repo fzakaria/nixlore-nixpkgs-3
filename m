@@ -1,15 +1,28 @@
-From: "andrestylianos" <andrestylianos@users.noreply.github.com>
+From: "matoruru" <matoruru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joker: 0.12.2 -> 0.12.4
-Date: Thu, 01 Aug 2019 08:35:33 +0000
-Message-ID: <63013.c517185804@nixpkgs.nixlore.dev>
-In-Reply-To: <63013@nixpkgs.nixlore.dev>
-References: <63013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim module: init at 0.3.4
+Date: Thu, 01 Aug 2019 10:35:22 +0000
+Message-ID: <62938.rc309631498@nixpkgs.nixlore.dev>
+In-Reply-To: <62938.rc309480179@nixpkgs.nixlore.dev>
+References: <62938@nixpkgs.nixlore.dev> <62938.rc309480179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63013#issuecomment-517185804
-X-GitHub-Login: andrestylianos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62938#discussion_r309631498
+X-GitHub-Login: matoruru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @gazally, and sorry for the delay in updating this. I've removed `sum256dir` in the `postBuild` step which seemed to be the correct place to do it, but since I'm not very experienced with nix please let me know if I should have done it another way.
+> diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +        using the EDITOR environment variable.
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.defaultEditor {
+> +    environment.systemPackages = [ pkgs.neovim ];
+> +    environment.variables = { EDITOR = mkOverride 900 "nvim"; };
+
+Thank you maintainer,
+I understand what you mean. But the problem I think is just that programs.neovim module does not exist.
