@@ -1,15 +1,15 @@
-From: "BonBonSlick" <BonBonSlick@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slack: blank screen on startup, nothing happens when using menu
-Date: Wed, 31 Jul 2019 03:57:39 +0000
-Message-ID: <18433.c516684720@nixpkgs.nixlore.dev>
-In-Reply-To: <18433@nixpkgs.nixlore.dev>
-References: <18433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: [WIP] new version and socket activation
+Date: Thu, 01 Aug 2019 17:46:58 +0000
+Message-ID: <18382.c517390149@nixpkgs.nixlore.dev>
+In-Reply-To: <18382@nixpkgs.nixlore.dev>
+References: <18382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18433#issuecomment-516684720
-X-GitHub-Login: BonBonSlick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18382#issuecomment-517390149
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, servers was down, laggy :)
+@peterhoeg Any update on this pull request?
