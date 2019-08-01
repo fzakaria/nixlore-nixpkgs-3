@@ -1,15 +1,21 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Permission denied when mounting Android device
-Date: Thu, 01 Aug 2019 22:31:47 +0000
-Message-ID: <65626.c517481344@nixpkgs.nixlore.dev>
-In-Reply-To: <65626@nixpkgs.nixlore.dev>
-References: <65626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-postgres-exporter: init at 0.5.1
+Date: Thu, 01 Aug 2019 22:32:42 +0000
+Message-ID: <65751.r269910954@nixpkgs.nixlore.dev>
+In-Reply-To: <65751@nixpkgs.nixlore.dev>
+References: <65751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65626#issuecomment-517481344
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65751#pullrequestreview-269910954
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well its sort of expected, in the sense that some things are known to not work perfectly when using nix-env / nix-shell. But I think the general feeling is that if something can be made to work with nix-shell / nix-env, it should be. So I would keep it open, at least until we know what exactly is causing the difference in behaviour.
+Approved.
+
+Neat! The diff appears to be fine, I ran the test locally and deployed the exporter to one of my machines with a postgresql service as this looks pretty interesting :) 
+
+I'd wait for an approval of @WilliButz and ofBorg to finish, but from perspective this is good to go :+1:
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
