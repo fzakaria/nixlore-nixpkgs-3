@@ -1,48 +1,36 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.simplejson: 3.16.0 -> 3.16.1
-Date: Thu, 01 Aug 2019 22:25:10 +0000
-Message-ID: <65755.patch.32bf8daee42b@nixpkgs.nixlore.dev>
-In-Reply-To: <65755@nixpkgs.nixlore.dev>
-References: <65755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwarden-cli: fix build
+Date: Thu, 01 Aug 2019 22:27:18 +0000
+Message-ID: <65756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65755/commits/32bf8daee42b1500ae5b6774bbca7f3747a8c20f
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65756
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/simplejson/default.nix            | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/63158
 
-diff --git a/pkgs/development/python-modules/simplejson/default.nix b/pkgs/development/python-modules/simplejson/default.nix
-index 9e80830f4380..abd4854c73fd 100644
---- a/pkgs/development/python-modules/simplejson/default.nix
-+++ b/pkgs/development/python-modules/simplejson/default.nix
-@@ -1,18 +1,20 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , stdenv
- , pytest
- }:
- 
- buildPythonPackage rec {
-   pname = "simplejson";
--  version = "3.16.0";
-+  version = "3.16.1";
-   doCheck = !stdenv.isDarwin;
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "b1f329139ba647a9548aa05fb95d046b4a677643070dc2afc05fa2e975d09ca5";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1v80dbk3ajhgz7q5cc8k0dd22zj9rrlz838c90l5g3w1i280r1iq";
-   };
- 
-   # Package does not need pytest, but its a bit easier debugging.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox-review --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65756
+base-commit: 4b4be58cdbbb2e37d9ab95eaffecc364e2ae6acc
