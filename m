@@ -1,35 +1,33 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "David McKay" <rawkode@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform_0_12: 0.12.5 -> 0.12.6
-Date: Thu, 01 Aug 2019 15:31:51 +0000
-Message-ID: <65729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform_0_12: 0.12.5 -> 0.12.6
+Date: Thu, 01 Aug 2019 15:31:52 +0000
+Message-ID: <65729.patch.97cadbd9b903@nixpkgs.nixlore.dev>
+In-Reply-To: <65729@nixpkgs.nixlore.dev>
+References: <65729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65729/commits/97cadbd9b903a6ebe2ca1f01e6f1f5291fe57705
 X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @zimbatm @peterhoeg @kalbasit
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65729
-base-commit: 8367f3310ec836a05525c3168eabc9ff57e8a2ff
+ pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index cb192bddcaf6..02803daa219e 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -97,8 +97,8 @@ in rec {
+   terraform_0_11-full = terraform_0_11.full;
+ 
+   terraform_0_12 = pluggable (generic {
+-    version = "0.12.5";
+-    sha256 = "0p064rhaanwx4szs8hv6mdqad8d2bgfd94h2la11j58xbsxc7hap";
++    version = "0.12.6";
++    sha256 = "0vxvciv4amblxx50wivlm60fyj1ardfgdpj3l8cj9fhi79b3khxl";
+     patches = [ ./provider-path.patch ];
+     passthru = { inherit plugins; };
+   });
