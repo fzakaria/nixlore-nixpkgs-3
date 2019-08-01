@@ -1,24 +1,30 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hcloud: 1.11.0 -> 1.13.0
-Date: Thu, 01 Aug 2019 13:05:35 +0000
-Message-ID: <65599.r269603681@nixpkgs.nixlore.dev>
-In-Reply-To: <65599@nixpkgs.nixlore.dev>
-References: <65599@nixpkgs.nixlore.dev>
+Subject: Pueue
+Date: Thu, 01 Aug 2019 13:15:17 +0000
+Message-ID: <65723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65599#pullrequestreview-269603681
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65723
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Pueue is a command line queue management tool for sequential and parallel execution of long running tasks.
 
-Successful build and run:
+![](https://raw.githubusercontent.com/Nukesor/images/master/pueue.png)
 
-```sh
-[nix-shell:~/.cache/nix-review/pr-65599]$ hcloud version
-hcloud 1.13.0
-```
+**Installation Vector**
 
-Reviewed-by: angristan <angristan@users.noreply.github.com>
+This package is conventionally installed through `pip install pueue` or `python setup.py install`, so it should be packaged like other Python programs. 
+
+**Metadata**
+
+* homepage URL: https://github.com/Nukesor/pueue
+* source URL: https://github.com/Nukesor/pueue
+* license: MIT
+* platforms: Unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65723
