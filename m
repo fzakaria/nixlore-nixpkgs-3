@@ -1,22 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vitalii-zinchenko" <vitalii-zinchenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve sequoia package expression
-Date: Thu, 01 Aug 2019 14:31:53 +0000
-Message-ID: <65724.rc309729143@nixpkgs.nixlore.dev>
-In-Reply-To: <65724.rc309699132@nixpkgs.nixlore.dev>
-References: <65724@nixpkgs.nixlore.dev> <65724.rc309699132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupatch: update links to patches
+Date: Thu, 01 Aug 2019 14:34:56 +0000
+Message-ID: <65687.c517314614@nixpkgs.nixlore.dev>
+In-Reply-To: <65687@nixpkgs.nixlore.dev>
+References: <65687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#discussion_r309729143
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65687#issuecomment-517314614
+X-GitHub-Login: vitalii-zinchenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4657,6 +4657,10 @@ in {
->  
->    seqdiag = callPackage ../development/python-modules/seqdiag { };
->  
-> +  sequoia = toPythonModule (callPackage ../tools/security/sequoia {
+> Is it possible to get the patches from https://salsa.debian.org? That should be more stable.
 
-See e.g. the attributes `boost`, `caffe` and `libxslt`. Each of them exists in both `all-packages.nix` and `python-packages.nix`.
+@worldofpeace I am not familiar with this repository. Can you help to find the patch there?
