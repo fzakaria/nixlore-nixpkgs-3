@@ -1,38 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] z-lua: 1.7.1 -> 1.7.2
-Date: Thu, 01 Aug 2019 13:59:04 +0000
-Message-ID: <65727.patch.dad37cbbf8ed@nixpkgs.nixlore.dev>
-In-Reply-To: <65727@nixpkgs.nixlore.dev>
-References: <65727@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome can't read alsa.conf / audio playback fails
+Date: Thu, 01 Aug 2019 13:59:13 +0000
+Message-ID: <65725.c517300053@nixpkgs.nixlore.dev>
+In-Reply-To: <65725@nixpkgs.nixlore.dev>
+References: <65725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65727/commits/dad37cbbf8ed2545025fabb57a4ec4df8a53715a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65725#issuecomment-517300053
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/z-lua/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I attempted this fix, but Chrome is not a happy camper
 
-diff --git a/pkgs/tools/misc/z-lua/default.nix b/pkgs/tools/misc/z-lua/default.nix
-index 9b0f5e477a1c..aed902044f98 100644
---- a/pkgs/tools/misc/z-lua/default.nix
-+++ b/pkgs/tools/misc/z-lua/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "z-lua";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "skywind3000";
-     repo = "z.lua";
-     rev = "v${version}";
--    sha256 = "01n4x84rpmyjyfga90s2s63gdk17z944hz35fk95qnshc5fapfq8";
-+    sha256 = "17klcw2iv7d636mp7fb80kjvqd3xqkzqhwz41ri1l029dxji4zzh";
-   };
- 
-   dontBuild = true;
+```patch
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index b0ae61c761d..2f21484e32a 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -129,6 +129,10 @@ in stdenv.mkDerivation rec {
+       patchelf --set-rpath $rpath $elf
+       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
+     done
++
++    # Let the audio sandbox read alsa.conf
++    # We can't use ${alsaLib}/share/alsa/ because that string is longer than the one we're replacing
++    sed -i -e 's,/usr/share/alsa/,/nix/store/\x00\x00\x00\x00\x00,g' $out/share/google/$appname/chrome
+   '';
+
+   meta = {
+```
+
+```
+[1:4:0801/135507.441816:ERROR:render_media_log.cc(27)] MediaEvent: MEDIA_ERROR_LOG_ENTRY {"error":"audio render error"}
+[1:1:0801/135507.442259:ERROR:render_media_log.cc(27)] MediaEvent: PIPELINE_ERROR AUDIO_RENDERER_ERROR
+[1:4:0801/135508.191290:ERROR:render_media_log.cc(27)] MediaEvent: MEDIA_ERROR_LOG_ENTRY {"error":"audio render error"}
+[1:1:0801/135508.274973:ERROR:render_media_log.cc(27)] MediaEvent: PIPELINE_ERROR AUDIO_RENDERER_ERROR
+```
