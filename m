@@ -1,37 +1,33 @@
-From: "Nick Bathum" <nickbathum@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra 9.0.2 -> 9.0.4
-Date: Thu, 01 Aug 2019 16:14:50 +0000
-Message-ID: <65732.patch.bad033aaa7be@nixpkgs.nixlore.dev>
-In-Reply-To: <65732@nixpkgs.nixlore.dev>
-References: <65732@nixpkgs.nixlore.dev>
+Subject: Re: Do not set DESTDIR in makeFlags
+Date: Thu, 01 Aug 2019 16:16:56 +0000
+Message-ID: <65718.c517357119@nixpkgs.nixlore.dev>
+In-Reply-To: <65718@nixpkgs.nixlore.dev>
+References: <65718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65732/commits/bad033aaa7be98cff202ac7aa5b8336454752dd1
-X-GitHub-Login: addict3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65718#issuecomment-517357119
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghidra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Some documentation on this could also go a long way. I've written up some basic docs:
 
-diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
-index 0878e058c3e2..d68fd5e7e92d 100644
---- a/pkgs/tools/security/ghidra/default.nix
-+++ b/pkgs/tools/security/ghidra/default.nix
-@@ -6,11 +6,11 @@
- 
- in stdenv.mkDerivation {
- 
--  name = "ghidra-9.0.2";
-+  name = "ghidra-9.0.4";
- 
-   src = fetchurl {
--    url = https://ghidra-sre.org/ghidra_9.0.2_PUBLIC_20190403.zip;
--    sha256 = "10ffd65c266e9f5b631c8ed96786c41ef30e2de939c3c42770573bb3548f8e9f";
-+    url = https://ghidra-sre.org/ghidra_9.0.4_PUBLIC_20190516.zip;
-+    sha256 = "1gqqxk57hswwgr97qisqivcfgjdxjipfdshyh4r76dyrfpa0q3d5";
-   };
- 
-   nativeBuildInputs = [
+------
+
+The global configure policy of Nixpkgs (which should be set for you when using autotools, but not necessarily other build systems) is:
+
+- prefix: ```"$(out)"```
+- destdir: ```""```
+- sysconfdir: ```"/etc"```
+- localstatedir: ```"/var"```
+- disable static, enable shared
+
+It's a fairly common mistake to do ```DESTDIR=$(out) PREFIX=$(out)```, which is incorrect and ends up getting you a directory structure that looks like ```/nix/store/...-.../nix/store/...-.../...```.
+
+To make sure installation happens correctly, you sometimes have to override make install flags like so:
+
+```
+installFlags = [ "sysconfdir=$(out)/etc" "localstatedir=$out/var" ];
+```
