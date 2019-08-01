@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vitalii-zinchenko" <vitalii-zinchenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fractal: 4.0.0 -> 4.2.0
-Date: Thu, 01 Aug 2019 15:31:01 +0000
-Message-ID: <65610.c517338159@nixpkgs.nixlore.dev>
-In-Reply-To: <65610@nixpkgs.nixlore.dev>
-References: <65610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupatch: update links to patches
+Date: Thu, 01 Aug 2019 15:31:33 +0000
+Message-ID: <65687.reopened.1564673493@nixpkgs.nixlore.dev>
+In-Reply-To: <65687@nixpkgs.nixlore.dev>
+References: <65687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65610#issuecomment-517338159
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65687
+X-GitHub-Login: vitalii-zinchenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened an issue: https://gitlab.gnome.org/GNOME/fractal/issues/517
+Reopened.
