@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotify: 1.0.96.181 -> 1.1.10.546
-Date: Fri, 02 Aug 2019 14:56:12 +0000
-Message-ID: <65602.c517731983@nixpkgs.nixlore.dev>
-In-Reply-To: <65602@nixpkgs.nixlore.dev>
-References: <65602@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2019-9848: libreoffice
+Date: Fri, 02 Aug 2019 15:08:39 +0000
+Message-ID: <65684.c517736627@nixpkgs.nixlore.dev>
+In-Reply-To: <65684@nixpkgs.nixlore.dev>
+References: <65684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65602#issuecomment-517731983
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65684#issuecomment-517736627
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tested this and unfortunately it doesn't work for me :/ Does apulse need any setup?
+The Document Foundation have been quoted in [The Register](https://www.theregister.co.uk/2019/08/02/document_foundation_defends_libreoffice_security_following_unfortunately_partial_patch/) saying
 
-I built spotify from current master and ran it from the `result` symlink. It doesn't crash at playback, but I don't get any sound either. Pulse audio doesn't report any playback.
+> For this last one we have a patch for version 6.2.5 which is unfortunately partial because there are other ways to trigger the vulnerability. This is going to be patched in version 6.3, which is out next week, and in 6.2.6.
