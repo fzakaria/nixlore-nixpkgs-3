@@ -1,28 +1,44 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sage: add patch to debug transient issue
-Date: Fri, 02 Aug 2019 18:33:31 +0000
-Message-ID: <65802.c517802731@nixpkgs.nixlore.dev>
-In-Reply-To: <65802@nixpkgs.nixlore.dev>
-References: <65802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: expose cc-wrapper script
+Date: Fri, 02 Aug 2019 18:33:39 +0000
+Message-ID: <65813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65802#issuecomment-517802731
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65813
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, that was unexpected. I didn't expect anyone to review this, much less discover a failure. Thanks a lot for testing!
-
-I'm close to 100% sure that the issue isn't caused by this PR. I didn't run the whole test suite, but this only touches one doctest and I ran the doctests for the relevant file.
-
-If you have some spare compute capacity, it would help me a lot if you could run further tests. Its most likely that this is either an impurity issue that manifests itself on your machine or a transient error.
-
-- Can you reproduce this when you run the relevant doctests in isolation? This should take a couple of minutes at most to check. You can run the tests in isolation with this command (executed in a checkout of this commit):
+###### Motivation for this change
+This change exposes the cc-wrapper script as an attribute and environment variable so that compilers with names other than `clang` and `gcc` can be wrapped using the `extraBuildCommands` argument:
+```nix
+wrapCCWith {
+  cc = pkg.newCompiler;
+  extraBuildCommands = ''
+    wrap compute $wrapper $ccPath/compute
+    wrap compute++ $wrapper $ccPath/compute++
+  '';
+}
 ```
-nix-build -E 'with (import ./. {}); sage.tests.override { files = [ "src/sage/manifolds/point.py" "src/sage/plot/plot3d/implicit_plot3d.py" "src/sage/plot/plot3d/shapes2.py" ];}'
-```
+###### Things done
 
-- If you cannot reproduce it in isolation, can you reproduce it at all (just rerun the `sage` build one time)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- If you can reproduce it either in isolation or with a full build, does the same issue occur on current master?
+###### Notify maintainers
+
+cc @Ericson2314 @orivej
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65813
+base-commit: 9daa5b7a6d62b69f59017ce7c4f9eb2b0798be1b
