@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: fix cargo flag for release/debug build
-Date: Wed, 31 Jul 2019 12:19:02 +0000
-Message-ID: <61521.merged.1564575542@nixpkgs.nixlore.dev>
-In-Reply-To: <61521@nixpkgs.nixlore.dev>
-References: <61521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scylladb: init at 3.0.5
+Date: Fri, 02 Aug 2019 00:41:26 +0000
+Message-ID: <61438.c517505503@nixpkgs.nixlore.dev>
+In-Reply-To: <61438@nixpkgs.nixlore.dev>
+References: <61438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61521
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438#issuecomment-517505503
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4403d44763a1f8fb2bae6fd844406a47b99abf3b.
+@workflow Great work! How about you squash this PR into 2 commits: adding yourself to list off maintainers and the package init?
