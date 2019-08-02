@@ -1,22 +1,16 @@
-From: "vyorkin" <vyorkin@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.secp256k1: init at 0.4.0
-Date: Fri, 02 Aug 2019 15:32:29 +0000
-Message-ID: <65627.rc310185352@nixpkgs.nixlore.dev>
-In-Reply-To: <65627.rc310114011@nixpkgs.nixlore.dev>
-References: <65627@nixpkgs.nixlore.dev> <65627.rc310114011@nixpkgs.nixlore.dev>
+Subject: package request: coinomi
+Date: Fri, 02 Aug 2019 15:35:57 +0000
+Message-ID: <65799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65627#discussion_r310185352
-X-GitHub-Login: vyorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65799
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -591,6 +591,8 @@ let
->  
->      result = callPackage ../development/ocaml-modules/ocaml-result { };
->  
-> +    secp256k1 = callPackage ../development/ocaml-modules/secp256k1 { };
+I'm not vouching for this, but it looks like an interesting wallet application: https://www.coinomi.com/en/#
 
-Good catch @vbgl, thank you! I've forgotten that they have the same names.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65799
