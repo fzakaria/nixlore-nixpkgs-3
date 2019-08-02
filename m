@@ -1,37 +1,74 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ocrmypdf: init
-Date: Fri, 02 Aug 2019 07:56:12 +0000
-Message-ID: <65775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.pytest-helpers-namespace: init at 2019.1.8
+Date: Fri, 02 Aug 2019 07:56:13 +0000
+Message-ID: <65775.patch.05f549e857a1@nixpkgs.nixlore.dev>
+In-Reply-To: <65775@nixpkgs.nixlore.dev>
+References: <65775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65775/commits/05f549e857a143345e9ff0fd25d5010042f05c8a
 X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Many people have tried to package this... most have failed. I myself have spent months working on it and a while sitting on it. This is the best I've come up with and the newest version I've been able to make work. I want to get something submitted and feedback before I try again on the newer releases. It works to the extent that I've used it (minimally). Some tests are disabled because of course python has a lot of problems especially on nixos... and they take an excruciatingly long time to run anyway. But most of them pass when you do.
-
-###### Things done
-Added OCRmyPDF and a few dependencies.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65775
-base-commit: d9eeb35588190aa333a71cf32d2bbf379908e43f
+ .../pytest-helpers-namespace/default.nix      | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-helpers-namespace/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-helpers-namespace/default.nix b/pkgs/development/python-modules/pytest-helpers-namespace/default.nix
+new file mode 100644
+index 000000000000..a4e0cb809aec
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-helpers-namespace/default.nix
+@@ -0,0 +1,35 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, pytest
++, stdenv
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-helpers-namespace";
++  version = "2019.1.8";
++
++  src = fetchFromGitHub {
++    owner = "saltstack";
++    repo = "${pname}";
++    rev = "v${version}";
++    sha256 = "0z9f25d2wpf3lnqzmmnrlvl5b1f7kqwjjf4nzs9x2bpf91s5zny1";
++  };
++
++  buildInputs = [ pytest ];
++
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    pytest
++  '';
++
++  # The tests fail with newest pytest. They passed with pytest_3, which no longer exists
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/saltstack/pytest-helpers-namespace";
++    description = "PyTest Helpers Namespace";
++    license = licenses.asl20;
++    maintainers = [ maintainers.kiwi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eada8bf669ec..54e6633e6ceb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1936,6 +1936,8 @@ in {
+     hypothesis = self.hypothesis.override { doCheck = false; };
+   };
+ 
++  pytest-helpers-namespace = callPackage ../development/python-modules/pytest-helpers-namespace { };
++
+   pytest-httpbin = callPackage ../development/python-modules/pytest-httpbin { };
+ 
+   pytest-asyncio = callPackage ../development/python-modules/pytest-asyncio { };
