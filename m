@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules: Add a way to forward submodules definitions to the parent.
-Date: Thu, 01 Aug 2019 17:53:45 +0000
-Message-ID: <30991.c517392648@nixpkgs.nixlore.dev>
-In-Reply-To: <30991@nixpkgs.nixlore.dev>
-References: <30991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd user services shouldn't run as root and other "non-interactive" users
+Date: Fri, 02 Aug 2019 03:58:22 +0000
+Message-ID: <30712.c517538722@nixpkgs.nixlore.dev>
+In-Reply-To: <30712@nixpkgs.nixlore.dev>
+References: <30712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30991#issuecomment-517392648
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30712#issuecomment-517538722
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this pull request?
+This is safe to merge - the 3 mentioned services should not run as root.
