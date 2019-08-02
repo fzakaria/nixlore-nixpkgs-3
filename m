@@ -1,40 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] postgresqlPackages.timescaledb: 1.4.0 -> 1.4.1
-Date: Fri, 02 Aug 2019 05:53:52 +0000
-Message-ID: <65765.patch.b5f09b347db6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] postgresqlPackages.timescaledb: add marsam as maintainer
+Date: Fri, 02 Aug 2019 05:53:53 +0000
+Message-ID: <65765.patch.8ebe63c24600@nixpkgs.nixlore.dev>
 In-Reply-To: <65765@nixpkgs.nixlore.dev>
 References: <65765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65765/commits/b5f09b347db63009d8b5ceeb85fb3b8f9a3d4e0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65765/commits/8ebe63c2460056a95ecf902a5b3ff98b4f8c431a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index c77c01f8d204..6997b5b834aa 100644
+index 6997b5b834aa..77da47b00e0d 100644
 --- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
 +++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "timescaledb-${version}";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner  = "timescale";
-     repo   = "timescaledb";
-     rev    = "refs/tags/${version}";
--    sha256 = "0xjl3pdm36pksbkhl44kixqkfv8qpdm4frfwxv0p4vvjmlhslz48";
-+    sha256 = "1gbca0fyaxjkwijdp2ah4iykwq5xabz9kkf8ak76sif4lz64y54b";
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Scales PostgreSQL for time-series data via automatic partitioning across time and space";
+     homepage    = https://www.timescale.com/;
+-    maintainers = with maintainers; [ volth ];
++    maintainers = with maintainers; [ volth marsam ];
+     platforms   = postgresql.meta.platforms;
+     license     = licenses.asl20;
    };
- 
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" ];
