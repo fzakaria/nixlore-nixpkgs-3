@@ -1,21 +1,22 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msbuild: init at 15.6
-Date: Fri, 02 Aug 2019 17:09:29 +0000
-Message-ID: <43680.c517777493@nixpkgs.nixlore.dev>
-In-Reply-To: <43680@nixpkgs.nixlore.dev>
-References: <43680@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Fri, 02 Aug 2019 20:52:14 +0000
+Message-ID: <43795.c517840678@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680#issuecomment-517777493
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-517840678
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jdanekrh  I'm actually blocked by this error message on vscode:
-````
-Microsoft.Build.Exceptions.InvalidProjectFileException: The imported project "/nix/store/2acc44zvbm4j9dbw2l302sqp8mramda1-mono-5.20.1.27/lib/mono/xbuild/15.0/Microsoft.Common.props" was not found. Confirm that the path in the <Import> declaration is correct, and that the file exists on disk.  /nix/store/ibsaidfbhyw1nwwggh6slqh6zqc2dfmx-dotnet-sdk-2.2.203/sdk/2.2.203/Sdks/Microsoft.NET.Sdk/Sdk/Sdk.props
-````
-Where the directory `15.0` doesn't exist in my mono installation path. I am assuming that msbuild 15.x would solve my problem, but I could be wrong, since the path is referencing `xbuild` instead.
+Thanks for pointing that out @arianvp. I've actually noticed that, after I've left my comment. I've added that binary cache to my `nix.conf` with:
 
-Here's the same issue report in OmniSharp: https://github.com/OmniSharp/omnisharp-vscode/issues/3180. The workaround reported there is to directly edit the `Sdk.props` file and hard code the file path.
+```
+trusted-substituters = https://cache.nixos.org https://static-haskell-nix.cachix.org
+trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= static-haskell-nix.cachix.org-1:Q17HawmAwaM1/BfIxaEDKAxwTOyRVhPG5Ji9K3+FvUU=
+```
+
+But it didn't change what `nix-env -iA nixpkgs.pandoc` did. Is there an override flag I can set to that package so I'll compile it statically and that will make the cachix be used? Or could it be the statically compiled packages are available in a different attribute set?
