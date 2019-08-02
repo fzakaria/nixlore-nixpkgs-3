@@ -1,35 +1,39 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shotcut: use qt's mkDerivation
-Date: Fri, 02 Aug 2019 21:37:54 +0000
-Message-ID: <65818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shotcut: use qt's mkDerivation
+Date: Fri, 02 Aug 2019 21:37:55 +0000
+Message-ID: <65818.patch.bd6cf58c48f6@nixpkgs.nixlore.dev>
+In-Reply-To: <65818@nixpkgs.nixlore.dev>
+References: <65818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65818/commits/bd6cf58c48f6690ada56013edc1e1e7af1547dd9
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65818
-base-commit: 5304191cd70e43a983a4c06d3b7bb2616e50d9eb
+ pkgs/applications/video/shotcut/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+index a683e192f11b..3a47dc451b98 100644
+--- a/pkgs/applications/video/shotcut/default.nix
++++ b/pkgs/applications/video/shotcut/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchFromGitHub, SDL2, frei0r, gettext, mlt, jack1, pkgconfig, qtbase
+-, qtmultimedia, qtwebkit, qtx11extras, qtwebsockets, qtquickcontrols
+-, qtgraphicaleffects, libmlt
++{ stdenv, mkDerivation, fetchFromGitHub, SDL2, frei0r, gettext, mlt
++, jack1, pkgconfig, qtbase, qtmultimedia, qtwebkit, qtx11extras
++, qtwebsockets, qtquickcontrols, qtgraphicaleffects, libmlt
+ , qmake, makeWrapper, qttools }:
+ 
+ assert stdenv.lib.versionAtLeast libmlt.version "6.8.0";
+ assert stdenv.lib.versionAtLeast mlt.version "6.8.0";
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   name = "shotcut-${version}";
+   version = "19.07.15";
+ 
