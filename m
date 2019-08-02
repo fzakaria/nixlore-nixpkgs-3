@@ -1,34 +1,25 @@
-From: "David McKay" <rawkode@pm.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vokoscreen: use qt5's mkDerivation
-Date: Fri, 02 Aug 2019 13:19:45 +0000
-Message-ID: <65788.patch.0a54b3eeb095@nixpkgs.nixlore.dev>
-In-Reply-To: <65788@nixpkgs.nixlore.dev>
-References: <65788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve sequoia package expression
+Date: Fri, 02 Aug 2019 13:21:07 +0000
+Message-ID: <65724.rc310127742@nixpkgs.nixlore.dev>
+In-Reply-To: <65724.patch.701c788c3fe8@nixpkgs.nixlore.dev>
+References: <65724@nixpkgs.nixlore.dev> <65724.patch.701c788c3fe8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65788/commits/0a54b3eeb095b9b56795b7b96393111dd25ef7e4
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#discussion_r310127742
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vokoscreen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4657,6 +4657,10 @@ in {
+>  
+>    seqdiag = callPackage ../development/python-modules/seqdiag { };
+>  
+> +  sequoia = toPythonModule (pkgs.sequoia.override {
+> +    pythonSupport = true;
 
-diff --git a/pkgs/applications/video/vokoscreen/default.nix b/pkgs/applications/video/vokoscreen/default.nix
-index e609c1cd3395..a38a9056c85c 100644
---- a/pkgs/applications/video/vokoscreen/default.nix
-+++ b/pkgs/applications/video/vokoscreen/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, fetchFromGitHub
-+{ stdenv, fetchFromGitHub, mkDerivation
- , pkgconfig, qtbase, qttools, qmake, qtmultimedia, qtx11extras, alsaLib, libv4l, libXrandr
- , ffmpeg
- }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
- 
-   pname = "vokoscreen";
-   version = "2.5.8-beta";
+`python3Packages = python.pkgs;`
+
+How about Python 2 or PyPy? Is it supported? if not, check the `disabledIf` in this file.
