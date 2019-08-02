@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve sequoia package expression
-Date: Fri, 02 Aug 2019 13:21:07 +0000
-Message-ID: <65724.rc310127742@nixpkgs.nixlore.dev>
-In-Reply-To: <65724.patch.701c788c3fe8@nixpkgs.nixlore.dev>
-References: <65724@nixpkgs.nixlore.dev> <65724.patch.701c788c3fe8@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2019 13:32:11 +0000
+Message-ID: <65724.rc310132597@nixpkgs.nixlore.dev>
+In-Reply-To: <65724.rc310127742@nixpkgs.nixlore.dev>
+References: <65724@nixpkgs.nixlore.dev> <65724.rc310127742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#discussion_r310127742
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#discussion_r310132597
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  sequoia = toPythonModule (pkgs.sequoia.override {
 > +    pythonSupport = true;
 
-`python3Packages = python.pkgs;`
-
-How about Python 2 or PyPy? Is it supported? if not, check the `disabledIf` in this file.
+sequoia is not available in PyPi and is not supposed to be supported by Python 2. I've encountered `disabledIf` in the `opencv` definitions. There, the variable passed to the derivation is named `pythonPackages`, not `python3Packages`. Should I switch to that as well? Another question: should I disable `isPyPy` **and** `isPy27` with `disabledIf`? Or would it be better to not pass this variable but only pass and use `python3Packages = python.pkgs;` in `sequoia`'s `default.nix`. There seem to be so many options..
