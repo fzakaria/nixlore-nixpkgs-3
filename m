@@ -1,60 +1,22 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reason: 3.3.7 -> 3.5.0
-Date: Fri, 02 Aug 2019 08:34:12 +0000
-Message-ID: <65778.patch.ea5ce273fb83@nixpkgs.nixlore.dev>
-In-Reply-To: <65778@nixpkgs.nixlore.dev>
-References: <65778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20190701_a -> 20190901_a
+Date: Fri, 02 Aug 2019 08:39:21 +0000
+Message-ID: <65726.c517614187@nixpkgs.nixlore.dev>
+In-Reply-To: <65726@nixpkgs.nixlore.dev>
+References: <65726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65778/commits/ea5ce273fb83100e0020d2ee05aaf352806a054c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65726#issuecomment-517614187
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/reason/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+This builds on Linux, but on Darwin I get the following error:
 
-diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
-index 715b000f323d..5ade7fd6fbae 100644
---- a/pkgs/development/compilers/reason/default.nix
-+++ b/pkgs/development/compilers/reason/default.nix
-@@ -1,23 +1,24 @@
- { stdenv, makeWrapper, fetchFromGitHub, ocaml, findlib, dune
--, menhir, merlin-extend, ppx_tools_versioned, utop
-+, menhir, merlin-extend, ppx_tools_versioned, utop, cppo
-+, ocaml_lwt
- }:
- 
- stdenv.mkDerivation rec {
-   name = "ocaml${ocaml.version}-reason-${version}";
--  version = "3.3.7";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "reason";
--    rev = "4d20e5b535c29c5ef1283e65958b32996e449e5a";
--    sha256 = "0f3pb61wg58g8f3wcnp1h4gpmnwmp7bq0cnqdfwldmh9cs0dqyfk";
-+    rev = "ea207004e021efef5a92ecd011d9d5b9b16bbded";
-+    sha256 = "0cdjy7sw15rlk63prrwy8lavqrz8fqwsgwr19ihvj99x332r98kk";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-   propagatedBuildInputs = [ menhir merlin-extend ppx_tools_versioned ];
- 
--  buildInputs = [ ocaml findlib dune utop menhir ];
-+  buildInputs = [ ocaml findlib dune cppo utop menhir ];
- 
-   buildFlags = [ "build" ]; # do not "make tests" before reason lib is installed
- 
-@@ -26,6 +27,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     wrapProgram $out/bin/rtop \
-       --prefix PATH : "${utop}/bin" \
-+      --set CAML_LD_LIBRARY_PATH ${ocaml_lwt}/lib/ocaml/${ocaml.version}/site-lib:$CAML_LD_LIBRARY_PATH \
-       --set OCAMLPATH $out/lib/ocaml/${ocaml.version}/site-lib:$OCAMLPATH
-   '';
- 
+```
+gildas-src-aug19a/integ/x86_64-darwin-gfortran-openmp/bin/hlp2tex \
+      -L/private/var/folders/r2/zwnv7zsd4bd99mqkn4mhqxn800034l/T/nix-build-gildas-20190801_a.drv-0/gildas-src-aug19a/integ/x86_64-darwin-gfortran-openmp/lib -L/nix/store/7nrhz57r0h1g4avg0ba9m2n8asfwdb61-python-2.7.16/lib   -L/nix/store/d0xg488j5iw4z5zd19cp8a1mjgcjg50n-gtk+-2.24.32/lib -L/nix/store/w9fnipb9ficaz1iv1fryl1pvhvmq9zvc-glib-2.60.4/lib -L/nix/store/gclh8scc9wffh1drbx73yamaksiyrl2z-cairo-1.16.0/lib -L/nix/store/9vkdlyk2nwz2rh7i88881bgp8px5v398-fontconfig-2.12.6-lib/lib -L/nix/store/vwdvgl2dcxyw14plyz9p4517i39m7381-freetype-2.10.0/lib -L/nix/store/sdxb2xv1i7a1vvjmqpcx6rrj1xc5sv3k-pango-1.43.0/lib -L/nix/store/vk2fjbcc34ccr91wqq2hglaymy4x5ixl-gdk-pixbuf-2.38.1/lib -L/nix/store/9789bxxhv5dcs23yiqfgifk8864c026j-atk-2.32.0/lib -lgtk-x11-2.0 -lgdk-x11-2.0 -lpangocairo-1.0 -latk-1.0 -lcairo -lgdk_pixbuf-2.0 -lgio-2.0 -lpangoft2-1.0 -lpango-1.0 -lgobject-2.0 -lfontconfig -lfreetype -lgthread-2.0 -lglib-2.0 -L/nix/store/vvgvamfcrrkj4p57ff1krxnl8l6z5hc3-libpng-apng-1.6.37/lib -lpng16  -L/nix/store/7nrhz57r0h1g4avg0ba9m2n8asfwdb61-python-2.7.16/lib -ldl -framework CoreFoundation -lpython2.7 -L/nix/store/n3r2h80x5n0204vkvkhklpjj6gs4pljr-cfitsio-3.47/lib -L/nix/store/af9phazy6dmyy7zzcxf1rrzadgwgplc7-bzip2-1.0.6.0.1/lib -lcfitsio -lbz2  -lm -ldl
+f951: Warning: unrecognized command line option '-Wno-unused-command-line-argument'
+ld: framework not found CoreFoundation
+```
