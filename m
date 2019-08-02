@@ -1,15 +1,17 @@
-From: "matthias-t" <matthias-t@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vim plugins for the lean theorem prover
-Date: Fri, 02 Aug 2019 08:11:49 +0000
-Message-ID: <65558.c517604616@nixpkgs.nixlore.dev>
-In-Reply-To: <65558@nixpkgs.nixlore.dev>
-References: <65558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ocrmypdf: init
+Date: Fri, 02 Aug 2019 08:12:12 +0000
+Message-ID: <65775.r270037595@nixpkgs.nixlore.dev>
+In-Reply-To: <65775@nixpkgs.nixlore.dev>
+References: <65775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65558#issuecomment-517604616
-X-GitHub-Login: matthias-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65775#pullrequestreview-270037595
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+Changes requested.
+
+if it's just an application, then it needs to be moved out of `python-packages.nix`.
