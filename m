@@ -1,37 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wikidpad package (WIP)
-Date: Fri, 02 Aug 2019 02:30:54 +0000
-Message-ID: <55681.c517524073@nixpkgs.nixlore.dev>
-In-Reply-To: <55681@nixpkgs.nixlore.dev>
-References: <55681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] improve perl shebang lines by switching to `use lib ...;`
+Date: Fri, 02 Aug 2019 08:49:15 +0000
+Message-ID: <55786.closed.1564735755@nixpkgs.nixlore.dev>
+In-Reply-To: <55786@nixpkgs.nixlore.dev>
+References: <55786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55681#issuecomment-517524073
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55786
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Snippet in the interim
-```nix
-{lib, writeShellScript, fetchFromGitHub, stdenv, python37, callPackage}:                                                                                                                                                                                                      
-let
-  wx = (callPackage ./path/to/wxpython/default.nix {}).overridePythonAttrs (old: { doCheck = false; });                                                                                                                                                                                
-  python = python37.withPackages (p: [ wx p.six ]);
-  exe = src: python: writeShellScript "wikidpad" ''                                                                                                                                                                                                                           
-    cd ${src}
-    ${python}/bin/python ${src}/WikidPad.py
-    '';
-  src = fetchFromGitHub {inherit (lib.importJSON ./WikidPad.json) owner repo rev sha256;};
-in
-  exe src python
-```
-Latest WikidPad master:
-```json
-{
-    "owner": "WikidPad",
-    "repo": "WikidPad",
-    "rev": "558109638807bc76b4672922686e416ab2d5f79c",
-    "sha256": "0hrpzv4hhqi859af0zkik9rhwshk18wphvr6vwrs924h0dm3g3qa"
-}
-```
+Closed without merging.
