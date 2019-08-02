@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start 100 nixos-containers
-Date: Fri, 02 Aug 2019 14:55:27 +0000
-Message-ID: <65001.c517731693@nixpkgs.nixlore.dev>
-In-Reply-To: <65001@nixpkgs.nixlore.dev>
-References: <65001@nixpkgs.nixlore.dev>
+Subject: Re: epson es-60W scanner support
+Date: Fri, 02 Aug 2019 15:04:13 +0000
+Message-ID: <64985.c517734940@nixpkgs.nixlore.dev>
+In-Reply-To: <64985@nixpkgs.nixlore.dev>
+References: <64985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65001#issuecomment-517731693
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64985#issuecomment-517734940
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's not a requirement.  Actually it seems more usual to use the scheme that the service is only started once &ndash; when the first connection comes.
+* you can try scanimage as root (to rule out permission errors)
+* also try `sane-find-scanner` as user and root
+* does your scanner show up in lsusb ?
+* does LD_LIRARY_PATH contain a directory containing `libsane-utsushi.so` ?
+* does `$SANE_CONFIG_DIR/dll.conf` mention utsushi ?
+* utsushi contains an executable (`result/bin/utsushi`), maybe try scanning with it ?
+* you can read the `PROBLEMS` section of `man sane` for some other pointers
