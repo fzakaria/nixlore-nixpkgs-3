@@ -1,46 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ipykernel: 5.1.0 -> 5.1.1
-Date: Fri, 02 Aug 2019 21:41:54 +0000
-Message-ID: <65819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ipykernel: 5.1.0 -> 5.1.1
+Date: Fri, 02 Aug 2019 21:41:55 +0000
+Message-ID: <65819.patch.1d5e3c978e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <65819@nixpkgs.nixlore.dev>
+References: <65819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65819/commits/1d5e3c978e6a93b7c5565dc80f89ae91e35c7030
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was out of date
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[45 built (1 failed), 414 copied (2601.3 MiB), 650.7 MiB DL]
-error: build of '/nix/store/03wkq2jzydbb4dfb49q9887fb3xklr6v-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/65819
-1 package failed to build:
-python37Packages.nbval
-
-41 package were build:
-jupyter python37Packages.Nikola...
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65819
-base-commit: 5304191cd70e43a983a4c06d3b7bb2616e50d9eb
+ pkgs/development/python-modules/ipykernel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
+index 043f58cfa5d4..5203047b77fb 100644
+--- a/pkgs/development/python-modules/ipykernel/default.nix
++++ b/pkgs/development/python-modules/ipykernel/default.nix
+@@ -13,12 +13,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "ipykernel";
+-  version = "5.1.0";
++  version = "5.1.1";
+   disabled = pythonOlder "3.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0fc0bf97920d454102168ec2008620066878848fcfca06c22b669696212e292f";
++    sha256 = "173nm29g85w8cac3fg40b27qaq26g41wgg6qn79ql1hq4w2n5sgh";
+   };
+ 
+   checkInputs = [ pytest nose ];
