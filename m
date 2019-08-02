@@ -1,27 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "soundray" <soundray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve sequoia package expression
-Date: Fri, 02 Aug 2019 13:49:09 +0000
-Message-ID: <65724.rc310139626@nixpkgs.nixlore.dev>
-In-Reply-To: <65724.rc310127742@nixpkgs.nixlore.dev>
-References: <65724@nixpkgs.nixlore.dev> <65724.rc310127742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Skype bump
+Date: Fri, 02 Aug 2019 13:49:51 +0000
+Message-ID: <65789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#discussion_r310139626
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65789
+X-GitHub-Login: soundray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4657,6 +4657,10 @@ in {
->  
->    seqdiag = callPackage ../development/python-modules/seqdiag { };
->  
-> +  sequoia = toPythonModule (pkgs.sequoia.override {
-> +    pythonSupport = true;
+###### Motivation for this change
 
-Yes, `disabledIf (isPyPy || !isPy3k) toPythonModule ...` should be sufficient.
+Current upstream binary blob link (version 8.49.0.49) is dead
 
-There are indeed a lot of options. Packaging is difficult, so we try to simplify it with builders for specific ecosystems. Not everything fits in, e.g. polyglot packages like these that provide bindings. As we gain more experience with packaging such packages we can start documenting best practices regarding those as well and try to converge the existing expressions to conform to those best practices.
+###### Things done
 
-Last week I looked at how the package set changed in the last 5 or so years. Back then, many Python packages were defined in `all-packages.nix`. Sometimes they were Python 2, and sometimes a Python 3 version. Bindings were generated sometimes, and if they were, you had to figure out yourself for which Python version they were built and hope they were actually compatible. We've come a long way since but there's definitely room for improvement!
+default.nix: update version string to 8.50.0.38, update sha256 checksum
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65789
+base-commit: c740bbf1ba39d0e90a5b5b8b9d2c9137d1267f9e
