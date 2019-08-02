@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Love 0.7 broken on master and 19.03
-Date: Fri, 02 Aug 2019 22:29:03 +0000
-Message-ID: <65786.c517861908@nixpkgs.nixlore.dev>
-In-Reply-To: <65786@nixpkgs.nixlore.dev>
-References: <65786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xteddy: 2.2 -> 2.2-5 (use debian sources and patches)
+Date: Fri, 02 Aug 2019 22:34:36 +0000
+Message-ID: <65797.c517862834@nixpkgs.nixlore.dev>
+In-Reply-To: <65797@nixpkgs.nixlore.dev>
+References: <65797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65786#issuecomment-517861908
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65797#issuecomment-517862834
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do we have 5 versions of this interpreter?? 0.7 is at least 8 years old by now. I think we can probably remove all but the latest. People can use an older nixpkgs version if they need ancient software
+Pushed changes to use fetchFromGitLab
