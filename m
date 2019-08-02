@@ -1,26 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot override idris-no-deps in idrisPackages for builtin packages
-Date: Fri, 02 Aug 2019 14:48:39 +0000
-Message-ID: <64807.c517729078@nixpkgs.nixlore.dev>
-In-Reply-To: <64807@nixpkgs.nixlore.dev>
-References: <64807@nixpkgs.nixlore.dev>
+Subject: Re: Can't start 100 nixos-containers
+Date: Fri, 02 Aug 2019 14:55:27 +0000
+Message-ID: <65001.c517731693@nixpkgs.nixlore.dev>
+In-Reply-To: <65001@nixpkgs.nixlore.dev>
+References: <65001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64807#issuecomment-517729078
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65001#issuecomment-517731693
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well actually I know it will work, but still.
-
-As a workaround if you don't want to change nixpkgs, an overlay should give no problems too:
-```nix
-import <nixpkgs> {
-  overlays = [(self: super: {
-    idrisPackages = super.idrisPackages.override {
-      idris-no-deps = ...;
-    };
-  })];
-}
-```
+That's not a requirement.  Actually it seems more usual to use the scheme that the service is only started once &ndash; when the first connection comes.
