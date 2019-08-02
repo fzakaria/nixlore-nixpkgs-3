@@ -1,17 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ocrmypdf: init
-Date: Fri, 02 Aug 2019 08:12:12 +0000
-Message-ID: <65775.r270037595@nixpkgs.nixlore.dev>
-In-Reply-To: <65775@nixpkgs.nixlore.dev>
-References: <65775@nixpkgs.nixlore.dev>
+Subject: picard broken at run-time: Could not find the Qt platform plugin "xcb" in ""
+Date: Fri, 02 Aug 2019 08:17:58 +0000
+Message-ID: <65776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65775#pullrequestreview-270037595
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65776
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+~~~
+$ picard 
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+~~~
 
-if it's just an application, then it needs to be moved out of `python-packages.nix`.
+This is Nixpkgs `master` @ a8d45e7fc3656895fc26ff334055a8a27327f96f. Might be an issue similar to https://github.com/NixOS/nixpkgs/issues/42893. Note, however, that `picard` used to work just fine only a few weeks ago (0ad1b80a3b1536c4b373dd1b5fcf42a3e41bbbd8, for example).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65776
