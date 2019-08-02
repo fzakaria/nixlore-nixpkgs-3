@@ -1,13 +1,13 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Use openssl 1.1 by default
-Date: Fri, 02 Aug 2019 08:27:11 +0000
-Message-ID: <22357.rc310031026@nixpkgs.nixlore.dev>
-In-Reply-To: <22357@nixpkgs.nixlore.dev>
-References: <22357@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2019 08:50:24 +0000
+Message-ID: <22357.rc310039545@nixpkgs.nixlore.dev>
+In-Reply-To: <22357.rc310031026@nixpkgs.nixlore.dev>
+References: <22357@nixpkgs.nixlore.dev> <22357.rc310031026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357#discussion_r310031026
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357#discussion_r310039545
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        path = [ "/run/wrappers" ];
 > +      unitConfig.ConditionUser = "!@system";
 
-Can you please explain why?
+I think this only in here because of a funky rebase that brings in lot of unrelated commits.
