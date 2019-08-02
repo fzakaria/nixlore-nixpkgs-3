@@ -1,17 +1,19 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] pythonPackages.cq-editor: init at 0.1RC1
-Date: Fri, 02 Aug 2019 11:05:07 +0000
-Message-ID: <65378.c517660826@nixpkgs.nixlore.dev>
-In-Reply-To: <65378@nixpkgs.nixlore.dev>
-References: <65378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make nixos.stateVersion mandatory
+Date: Fri, 02 Aug 2019 11:40:46 +0000
+Message-ID: <65314.c517669492@nixpkgs.nixlore.dev>
+In-Reply-To: <65314@nixpkgs.nixlore.dev>
+References: <65314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65378#issuecomment-517660826
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65314#issuecomment-517669492
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcus7070 since this PR is most important to you do you mind opening a PR for this package? I will close this one. I am happy to give you any help you might need. I will say that the hardest part of this packaging is qt (which I don't have much experience with). 
+But I expect @edolstra to revert this.
 
-Let me know if this is okay with you and I'll close this PR in favor of yours
+See #39447 and
+https://github.com/NixOS/nixpkgs/commit/1f0b6922d3c2de3da235a7075d0d3cb9255b7cd7#commitcomment-28997477
+and 4d1332e507fe55103bc5ddd0a384447dc7833e12.
