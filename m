@@ -1,46 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.msreset: 0.6.8 -> 0.6.9
-Date: Fri, 02 Aug 2019 15:27:49 +0000
-Message-ID: <65798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.msreset: 0.6.8 -> 0.6.9
+Date: Fri, 02 Aug 2019 15:27:50 +0000
+Message-ID: <65798.patch.456adc0a12e1@nixpkgs.nixlore.dev>
+In-Reply-To: <65798@nixpkgs.nixlore.dev>
+References: <65798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65798/commits/456adc0a12e144d128b49931e1ea64ef33dc307b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed it was out of date according to repology.
-
-nixops_1_6_1 is broken on master, otherwise all other packages build on NixOS
-```
-[148 built (1 failed), 120 copied (416.2 MiB), 32.6 MiB DL]
-error: build of '/nix/store/9ygpv4r7z6mljhr76zwi8dma2jvc9nd1-env.drv' failed
-1 package failed to build:
-nixops_1_6_1
-
-144 package were build:
-python27Packages.azure-applicationinsights ....
-```
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65798
-base-commit: c64c5a3be81163ec304d06ff5aad6bcdf3e309ff
+ pkgs/development/python-modules/msrest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/msrest/default.nix b/pkgs/development/python-modules/msrest/default.nix
+index 4b6a617c0187..ede8e0801df9 100644
+--- a/pkgs/development/python-modules/msrest/default.nix
++++ b/pkgs/development/python-modules/msrest/default.nix
+@@ -18,7 +18,7 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.6.8";
++  version = "0.6.9";
+   pname = "msrest";
+ 
+   # no tests in PyPI tarball
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "Azure";
+     repo = "msrest-for-python";
+     rev = "v${version}";
+-    sha256 = "1vnh0y68vqf7hwhghbf6bjadrzlv98aj4vfz6g592lww3ijpy77w";
++    sha256 = "0540dmxz90jsmwvd4q06cr1ficixknjk8q06f2dqcp06w92vnl8r";
+   };
+ 
+   propagatedBuildInputs = [
