@@ -1,15 +1,15 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: coinomi
-Date: Fri, 02 Aug 2019 19:22:23 +0000
-Message-ID: <65799.c517816494@nixpkgs.nixlore.dev>
-In-Reply-To: <65799@nixpkgs.nixlore.dev>
-References: <65799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsd: 0.15.1 -> 0.16.0
+Date: Fri, 02 Aug 2019 19:24:13 +0000
+Message-ID: <65814.merged.1564773853@nixpkgs.nixlore.dev>
+In-Reply-To: <65814@nixpkgs.nixlore.dev>
+References: <65814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65799#issuecomment-517816494
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65814
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I'll take a look at it next week.
+Merged into master as 41fa251ebceb14c5bed4fa3fe5a0e30b19d17b3f.
