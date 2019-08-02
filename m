@@ -1,39 +1,40 @@
-From: "soundray" <soundray@users.noreply.github.com>
+From: "Rolf Heckemann" <git@soundray.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Skype bump
-Date: Fri, 02 Aug 2019 13:49:51 +0000
-Message-ID: <65789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skypeforlinux: 8.49.0.49 => 8.50.0.38
+Date: Fri, 02 Aug 2019 13:49:52 +0000
+Message-ID: <65789.patch.a0d3143ce552@nixpkgs.nixlore.dev>
+In-Reply-To: <65789@nixpkgs.nixlore.dev>
+References: <65789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65789/commits/a0d3143ce55218d700bdb7470d0b0a8976ba89a6
 X-GitHub-Login: soundray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Current upstream binary blob link (version 8.49.0.49) is dead
-
-###### Things done
-
-default.nix: update version string to 8.50.0.38, update sha256 checksum
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65789
-base-commit: c740bbf1ba39d0e90a5b5b8b9d2c9137d1267f9e
+ .../networking/instant-messengers/skypeforlinux/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+index 8a732de08ce7..9308d581a12e 100644
+--- a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+@@ -7,7 +7,7 @@ let
+ 
+   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
+   # source of the latter disappears much faster.
+-  version = "8.49.0.49";
++  version = "8.50.0.38";
+ 
+   rpath = stdenv.lib.makeLibraryPath [
+     alsaLib
+@@ -58,7 +58,7 @@ let
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       fetchurl {
+         url = "https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb";
+-        sha256 = "0l5q336kkw9i13076qn7fkknypg7cwjp58qi8xd6h0rwha3kkqa2";
++        sha256 = "1g0aacp4qgzp3018w1s685yr3ssqlw0z2x6ifrj01k4ig82jfkn6";
+       }
+     else
+       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
