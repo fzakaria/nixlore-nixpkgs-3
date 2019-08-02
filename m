@@ -1,31 +1,37 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] EmptyEpsilon: add lheckemann as maintainer
-Date: Fri, 02 Aug 2019 08:18:02 +0000
-Message-ID: <65777.patch.bc2a9aca6f70@nixpkgs.nixlore.dev>
-In-Reply-To: <65777@nixpkgs.nixlore.dev>
-References: <65777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reason: 3.3.7 -> 3.5.0
+Date: Fri, 02 Aug 2019 08:34:11 +0000
+Message-ID: <65778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65777/commits/bc2a9aca6f70187de13e2108c43b055e0ecab687
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65778
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/empty-epsilon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/empty-epsilon/default.nix b/pkgs/games/empty-epsilon/default.nix
-index bd2a9d787575..6815041c96b4 100644
---- a/pkgs/games/empty-epsilon/default.nix
-+++ b/pkgs/games/empty-epsilon/default.nix
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
-     description = "Open source bridge simulator based on Artemis";
-     homepage = https://daid.github.io/EmptyEpsilon/;
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ fpletz ];
-+    maintainers = with maintainers; [ fpletz lheckemann ];
-     platforms = platforms.linux;
-   };
- }
+Compatibility with recent ocaml-migrate-parsetree and recent OCaml.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65778
+base-commit: e624d0e471cad87b38169aa6fe799ca956166f32
