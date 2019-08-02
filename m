@@ -1,36 +1,36 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] solr: 7.7.1 -> 7.7.2
-Date: Fri, 02 Aug 2019 14:44:26 +0000
-Message-ID: <65793.patch.458f6ba98130@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] solr: 8.1.1 -> 8.2.0
+Date: Fri, 02 Aug 2019 14:44:27 +0000
+Message-ID: <65793.patch.5bdbfb18201e@nixpkgs.nixlore.dev>
 In-Reply-To: <65793@nixpkgs.nixlore.dev>
 References: <65793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65793/commits/458f6ba981309cb9faabdb969466e27b3120d057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65793/commits/5bdbfb18201e1988e8f4302ef88f1d2d647dbaab
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/search/solr/default.nix | 6 +++---
+ pkgs/servers/search/solr/8.x.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
-index 6a32ce39d5ca..ddd46299a9cb 100644
---- a/pkgs/servers/search/solr/default.nix
-+++ b/pkgs/servers/search/solr/default.nix
+diff --git a/pkgs/servers/search/solr/8.x.nix b/pkgs/servers/search/solr/8.x.nix
+index 3c21a2a77efb..48f5847b1117 100644
+--- a/pkgs/servers/search/solr/8.x.nix
++++ b/pkgs/servers/search/solr/8.x.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
    pname = "solr";
--  version = "7.7.1";
-+  version = "7.7.2";
+-  version = "8.1.1";
++  version = "8.2.0";
  
    src = fetchurl {
-     url = "mirror://apache/lucene/solr/${version}/solr-${version}.tgz";
--    sha256 = "1i189xhlxrpdqx2gx3r8s4dcd7nm74vjynwkrgv2hnq4mw95zf2g";
-+    sha256 = "1pr02d4sw5arig1brjb6j7ir644n8s737qsx6ll46di5iw1y93pb";
+     url = "mirror://apache/lucene/${pname}/${version}/${pname}-${version}.tgz";
+-    sha256 = "18a6pgbvg6z38r3kqkhr152z7sa2hqip2g9fd26y4gzm2665j5dm";
++    sha256 = "0j9lydxlng785h2n1b8avinrkqdpbj5qn4rk897p2pbf4fdv795z";
    };
  
    nativeBuildInputs = [ makeWrapper ];
