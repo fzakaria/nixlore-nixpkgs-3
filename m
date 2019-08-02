@@ -1,17 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox-pro: 1.1.2 -> 1.1.4
-Date: Fri, 02 Aug 2019 00:45:39 +0000
-Message-ID: <63669.c517506126@nixpkgs.nixlore.dev>
-In-Reply-To: <63669@nixpkgs.nixlore.dev>
-References: <63669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: wxPython: init at 4.0.6
+Date: Fri, 02 Aug 2019 02:29:38 +0000
+Message-ID: <64047.c517523853@nixpkgs.nixlore.dev>
+In-Reply-To: <64047@nixpkgs.nixlore.dev>
+References: <64047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63669#issuecomment-517506126
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#issuecomment-517523853
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  but I'm not sure it's ok if the source repo is gone...
+@deliciouslytyped you can use the pytest testrunner, it has more options to disabling certain tests or files.
 
-By that I meant it says `unknown repository` for where the commit is from.
+`pytest --ignore=path/to/file.py` or `-k 'not some_test_substring'`
+
+example can be seen here https://github.com/NixOS/nixpkgs/pull/65750/commits/93ebc61ce3c7773483de65b49c8c3ebc0be74b54
