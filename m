@@ -1,61 +1,50 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.grpcio: 1.18.0 -> 1.22.0
-Date: Fri, 02 Aug 2019 07:01:16 +0000
-Message-ID: <65770.patch.5cae05ecf8ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.grpcio-tools: 1.18.0 -> 1.22.0
+Date: Fri, 02 Aug 2019 07:01:17 +0000
+Message-ID: <65770.patch.368d8bb02e95@nixpkgs.nixlore.dev>
 In-Reply-To: <65770@nixpkgs.nixlore.dev>
 References: <65770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65770/commits/5cae05ecf8ca4979b299e41a11195e9d4df5748f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65770/commits/368d8bb02e953cc6845a50c71ee6ce4c9432b840
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/grpcio/default.nix          | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../python-modules/grpcio-tools/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-index 9d8814e65313..5c85dd343578 100644
---- a/pkgs/development/python-modules/grpcio/default.nix
-+++ b/pkgs/development/python-modules/grpcio/default.nix
-@@ -1,32 +1,30 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, lib, darwin
--, six, protobuf, enum34, futures, isPy27, isPy34, pkgconfig
-+{ stdenv, buildPythonPackage, fetchFromGitHub, darwin
-+, six, protobuf, enum34, futures, isPy27, pkgconfig
- , cython}:
+diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
+index f16a5800bb44..9355db763dcc 100644
+--- a/pkgs/development/python-modules/grpcio-tools/default.nix
++++ b/pkgs/development/python-modules/grpcio-tools/default.nix
+@@ -1,24 +1,24 @@
+-{ stdenv, buildPythonPackage, fetchPypi, lib, grpcio}:
++{ stdenv, buildPythonPackage, fetchPypi, protobuf, grpcio }:
  
--with stdenv.lib;
  buildPythonPackage rec {
-   pname = "grpcio";
+   pname = "grpcio-tools";
 -  version = "1.18.0";
 +  version = "1.22.0";
  
-   src = fetchFromGitHub {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "0cilbhk35gv46mk40jl5f3iqa94x14qyxbavpfq0kh0rld82nx4m";
-+    sha256 = "093w8mgvl8ylqlqnfz06ijkmlnkxcjszf9zg6k5ybjw7dwal0jhz";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "77ec4d3c92ccbbe3de37c457e3c72962e519c36cafb96abe5842bced8eb926fa";
++    sha256 = "b5c0fe51a155625c9d1132ab8deb56b3015e111a6961e48aeb9dd89bd7c670ab";
    };
  
-   nativeBuildInputs = [ cython pkgconfig ]
--                    ++ optional stdenv.isDarwin darwin.cctools;
-+                    ++ stdenv.lib.optional stdenv.isDarwin darwin.cctools;
+   enableParallelBuilding = true;
  
-   propagatedBuildInputs = [ six protobuf ]
--                        ++ lib.optionals (isPy27 || isPy34) [ enum34 ]
--                        ++ lib.optionals (isPy27) [ futures ];
-+                        ++ stdenv.lib.optionals (isPy27) [ enum34 futures ];
+-  propagatedBuildInputs = [ grpcio ];
++  propagatedBuildInputs = [ protobuf grpcio ];
  
--  preBuild = optionalString stdenv.isDarwin "unset AR";
-+  preBuild = stdenv.lib.optionalString stdenv.isDarwin "unset AR";
+   # no tests in the package
+   doCheck = false;
  
    meta = with stdenv.lib; {
-     description = "HTTP/2-based RPC framework";
+     description = "Protobuf code generator for gRPC";
 -    license = lib.licenses.asl20;
 +    license = licenses.asl20;
      homepage = "https://grpc.io/grpc/python/";
