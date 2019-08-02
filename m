@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Fri, 02 Aug 2019 19:24:41 +0000
-Message-ID: <65222.c517817093@nixpkgs.nixlore.dev>
-In-Reply-To: <65222@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/20]_netsurf:_3.5_=E2=86=92_3.9?=
+Date: Fri, 02 Aug 2019 21:16:55 +0000
+Message-ID: <65360.c517846871@nixpkgs.nixlore.dev>
+In-Reply-To: <65360@nixpkgs.nixlore.dev>
+References: <65360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-517817093
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65360#issuecomment-517846871
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mariadb-galera_26 mariadb-connector-c_3_0 mariadb-connector-c_3_1
+Nice, thank you for talking to upstream about it. Have you had a chance to look at the other changes?
