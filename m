@@ -1,37 +1,42 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Running `nixos-rebuild switch` twice can produce different results due to dependence on current system state
-Date: Fri, 02 Aug 2019 16:07:06 +0000
-Message-ID: <65803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyload: fix build
+Date: Fri, 02 Aug 2019 16:07:24 +0000
+Message-ID: <65804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65803
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65804
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Quoting from the [NixOS homepage](https://nixos.org/nixos/)
+###### Motivation for this change
+noticed it was broken while doing a review of #65745
 
-> NixOS has a completely declarative approach to configuration management: you write a specification of the desired configuration of your system in NixOS’s modular language, and NixOS takes care of making it happen.
+cleaned up the meta info a bit.
+```
+nix-review wip
+...
+[2 built, 0.0 MiB DL]
+1 package were build:
+pyload
+```
+###### Things done
 
-The problem is that the system/environment in which `nixos-rebuild` is run can have a huge effect on the result. This is especially noticeable when setting Nix configuration options such as the `nixPath`. The first `nixos-rebuild` will use the existing `/etc/nix/nix.conf`. If the build + switch results in changes to `/etc/nix/nix.conf`, then the next `nixos-rebuild` will potentially produce a completely different result.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I am wondering whether:
-1. Is it possible to detect changes to the configuration which could affect the output in this way?
-2. Is it possible to avoid the issue by e.g. first building things like `/etc/nix/nix.conf`, then using  them in subsequent stages instead of the current generation's.
-3. I think that it's converging (hopefully) on some sort of 'fixed point'? However, is it guaranteed to converge, or is there enough freedom that it might flip-flop between two states or diverge?
-
-**To Reproduce**
-As an example, on a fresh system set to use a channel:
-1. Edit `/etc/nixos/configuration.nix` to set `nix.nixPath` to include something like `nixpkgs=/path/to/local/nixpkgs`
-2. Run `nixos-rebuild`: It will rebuild everything using the channel
-3. Run `nixos-rebuild` again: It will rebuild everything using the local nixpkgs in `/path/to/local/nixpkgs`
-
-Note that I am aware that you can override various nix options on the command line or by setting environment variables. What I am interested in, is whether we can get closer to the idea of a simple "define the system" -> "realise the system".
-
-**Expected behavior**
-It would be nice to be able to define your system configuration, run nixos-rebuild once, and be fairly sure that the result was what you defined.
+###### Notify maintainers
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/65803
+GitHub: https://github.com/NixOS/nixpkgs/pull/65804
+base-commit: 3aed444d5711cd1ef6e656652d3d2de1bc6fdeeb
