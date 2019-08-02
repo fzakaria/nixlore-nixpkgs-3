@@ -1,27 +1,49 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromGitLab does not know how to unpack source
-Date: Fri, 02 Aug 2019 20:08:06 +0000
-Message-ID: <65796.c517829019@nixpkgs.nixlore.dev>
-In-Reply-To: <65796@nixpkgs.nixlore.dev>
-References: <65796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify: 1.0.96.181 -> 1.1.10.546
+Date: Fri, 02 Aug 2019 20:25:19 +0000
+Message-ID: <65602.c517833663@nixpkgs.nixlore.dev>
+In-Reply-To: <65602@nixpkgs.nixlore.dev>
+References: <65602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65796#issuecomment-517829019
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65602#issuecomment-517833663
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an issue with the archiving api of GitLab. See: https://github.com/NixOS/nixpkgs/issues/48215 https://gitlab.com/gitlab-org/gitlab-ce/issues/38537. As a workaround can you try the following?
-```diff
---- /tmp/orig.nix	2019-08-02 15:02:03.000000000 -0500
-+++ /tmp/new.nix	2019-08-02 15:02:44.000000000 -0500
-@@ -2,6 +2,6 @@
-   domain = "salsa.debian.org";
-   owner = "games-team";
-   repo = "xteddy";
--  rev = "debian/${version}";
-+  rev = "debian%2F${version}"; # %2F = urlquote("/")
-   sha256 = "0rm7w78d6qajq4fvi4agyqm0c70f3c1i0cy2jdb6kqql2k8w78qy";
- }
+I doubt this would work for people with alsa, but for me, this patch works on a networked pulseaudio setup:
+```
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 4c08a8d285d..9327a8e124c 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, stdenv, squashfsTools, xorg, alsaLib, makeWrapper, openssl, freetype
+ , glib, pango, cairo, atk, gdk_pixbuf, gtk2, cups, nspr, nss, libpng, libnotify
+ , libgcrypt, systemd, fontconfig, dbus, expat, ffmpeg_3, curl, zlib, gnome3
+-, at-spi2-atk, at-spi2-core, apulse
++, at-spi2-atk, at-spi2-core, libpulseaudio
+ }:
+ 
+ let
+@@ -21,8 +21,8 @@ let
+ 
+ 
+   deps = [
++    libpulseaudio
+     alsaLib
+-    apulse
+     atk
+     at-spi2-atk
+     at-spi2-core
+@@ -136,8 +136,6 @@ stdenv.mkDerivation {
+       librarypath="${stdenv.lib.makeLibraryPath deps}:$libdir"
+       wrapProgram $out/share/spotify/spotify \
+         --prefix LD_LIBRARY_PATH : "$librarypath" \
+-        --prefix LD_LIBRARY_PATH : "${apulse}/lib/apulse" \
+-        --set APULSE_PLAYBACK_DEVICE plug:dmix \
+         --prefix PATH : "${gnome3.zenity}/bin"
+ 
+       # fix Icon line in the desktop file (#48062)
 ```
