@@ -1,27 +1,34 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blender: 2.79b -> 2.80
-Date: Fri, 02 Aug 2019 11:00:06 +0000
-Message-ID: <65606.rc310083584@nixpkgs.nixlore.dev>
-In-Reply-To: <65606.patch.67209e1b20ea@nixpkgs.nixlore.dev>
-References: <65606@nixpkgs.nixlore.dev> <65606.patch.67209e1b20ea@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2019 11:03:34 +0000
+Message-ID: <65606.c517660386@nixpkgs.nixlore.dev>
+In-Reply-To: <65606@nixpkgs.nixlore.dev>
+References: <65606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65606#discussion_r310083584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65606#issuecomment-517660386
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17227,8 +17227,10 @@ in
-> [...]
->  
->    blender = callPackage  ../applications/misc/blender {
-> -    pythonPackages = python35Packages;
-> -    stdenv = gcc6Stdenv;
-> +    # https://developer.blender.org/diffusion/B/browse/master/build_files/build_environment/cmake/versions.cmake;v2.80$146
-> +    pythonPackages = python37Packages;
-> +    # https://wiki.blender.org/wiki/Building_Blender#Compiler_Versions
-> +    stdenv = gcc7Stdenv;
+Some changes from my blender-2.80 Nix expression that you may want to copy:
+```
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 353cf620ee7..6d9aa7a4384 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -46,10 +57,7 @@ stdenv.mkDerivation rec {
+       "-DWITH_INSTALL_PORTABLE=OFF"
+       "-DWITH_FFTW3=ON"
+       #"-DWITH_SDL=ON"
+-      "-DWITH_GAMEENGINE=ON"
+       "-DWITH_OPENCOLORIO=ON"
+-      "-DWITH_SYSTEM_OPENJPEG=ON"
+-      "-DWITH_PLAYER=ON"
+       "-DWITH_OPENSUBDIV=ON"
+       "-DPYTHON_LIBRARY=${python.libPrefix}m"
+       "-DPYTHON_LIBPATH=${python}/lib"
+```
 
-Since Python 3.7 and GCC 7 are the default these lines can be removed.
+Also I did still need the `wrapProgram` to set the `PYTHONPATH` to `numpy` but that was a couple of months ago.
