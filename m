@@ -1,38 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pth: fix cross-compilation support
-Date: Fri, 02 Aug 2019 09:07:27 +0000
-Message-ID: <65780.patch.d0887921b3ed@nixpkgs.nixlore.dev>
-In-Reply-To: <65780@nixpkgs.nixlore.dev>
-References: <65780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-qt: 0.2.11 -> 0.2.12
+Date: Fri, 02 Aug 2019 09:09:46 +0000
+Message-ID: <65762.c517625345@nixpkgs.nixlore.dev>
+In-Reply-To: <65762@nixpkgs.nixlore.dev>
+References: <65762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65780/commits/d0887921b3ed3d488c1e2cff9fc1fe9c98daed60
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65762#issuecomment-517625345
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pth/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/pth/default.nix b/pkgs/development/libraries/pth/default.nix
-index c315cb8f72b4..b2173ec21ee1 100644
---- a/pkgs/development/libraries/pth/default.nix
-+++ b/pkgs/development/libraries/pth/default.nix
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = stdenv.lib.optionalString stdenv.isAarch32 ''
-     configureFlagsArray=("CFLAGS=-DJB_SP=8 -DJB_PC=9")
-+  '' + stdenv.lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
-+    configureFlagsArray+=("ac_cv_check_sjlj=ssjlj")
-   '';
- 
-   meta = with stdenv.lib; {
-@@ -17,6 +19,5 @@ stdenv.mkDerivation rec {
-     homepage = https://www.gnu.org/software/pth;
-     license = licenses.lgpl21Plus;
-     platforms = platforms.all;
--    broken = stdenv.hostPlatform != stdenv.buildPlatform && stdenv.hostPlatform.isAarch64;
-   };
- }
+ran a nix-review and it worked. Waiting for input on my other comment though,
