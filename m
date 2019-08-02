@@ -1,17 +1,15 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kustomize: 3.0.0 -> 3.1.0
-Date: Fri, 02 Aug 2019 14:36:14 +0000
-Message-ID: <65746.r270216537@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2019 14:36:25 +0000
+Message-ID: <65746.merged.1564756585@nixpkgs.nixlore.dev>
 In-Reply-To: <65746@nixpkgs.nixlore.dev>
 References: <65746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65746#pullrequestreview-270216537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65746
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+Merged into master as c64c5a3be81163ec304d06ff5aad6bcdf3e309ff.
