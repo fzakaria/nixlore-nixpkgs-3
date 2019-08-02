@@ -1,13 +1,13 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python: wxPython: init at 4.0.6
-Date: Fri, 02 Aug 2019 16:04:38 +0000
-Message-ID: <64047.rc310198274@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2019 18:00:46 +0000
+Message-ID: <64047.rc310238929@nixpkgs.nixlore.dev>
 In-Reply-To: <64047.rc309940536@nixpkgs.nixlore.dev>
 References: <64047@nixpkgs.nixlore.dev> <64047.rc309940536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#discussion_r310198274
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#discussion_r310238929
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  wxPython_4_0 = callPackage ../development/python-modules/wxPython/4.0.nix {
 > +    inherit (pkgs) pkgconfig;
 
-Ok so pkgs has a pkgconfig and a pkg-config, and pyhtonPackages has a pkgconfig.
+Okay, so my explanation was wrong. The `callPackage` will also substitute arguments from `pkgs`, but `self` (`pythonPackages`) takes priority. And, indeed we already have `pkgconfig` attribute in `pythonPackages`, but we don't want to get the "pkgconfig" python package, we want just the regular pkgconfig. And this is why we need to explicitly state that it must come from `pkgs`.
