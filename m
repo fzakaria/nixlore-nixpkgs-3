@@ -1,15 +1,15 @@
-From: "rjpcasalino" <rjpcasalino@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: light is not working withough root
-Date: Thu, 01 Aug 2019 17:42:46 +0000
-Message-ID: <48623.c517388698@nixpkgs.nixlore.dev>
-In-Reply-To: <48623@nixpkgs.nixlore.dev>
-References: <48623@nixpkgs.nixlore.dev>
+Subject: Re: zotero can't open pdf/open links
+Date: Fri, 02 Aug 2019 03:54:10 +0000
+Message-ID: <48814.c517538018@nixpkgs.nixlore.dev>
+In-Reply-To: <48814@nixpkgs.nixlore.dev>
+References: <48814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48623#issuecomment-517388698
-X-GitHub-Login: rjpcasalino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48814#issuecomment-517538018
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I know the issue is closed but I was wondering if it'd be worth it to update https://nixos.wiki/wiki/Backlight with the `video` group info? Or is that doc dead now?
+i don't use zotero anymore, I suppose this has been fixed.
