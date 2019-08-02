@@ -1,15 +1,15 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: podman doesn't work well
-Date: Fri, 02 Aug 2019 15:40:50 +0000
-Message-ID: <65202.c517748343@nixpkgs.nixlore.dev>
-In-Reply-To: <65202@nixpkgs.nixlore.dev>
-References: <65202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix string misuse
+Date: Fri, 02 Aug 2019 15:52:05 +0000
+Message-ID: <65367.c517752222@nixpkgs.nixlore.dev>
+In-Reply-To: <65367@nixpkgs.nixlore.dev>
+References: <65367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65202#issuecomment-517748343
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65367#issuecomment-517752222
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having the same problems with podman. Why doesn't this work out of the box?
+What's the best way forward? Should we wait for a `git` update? Do the changes look acceptable other than the large number of rebuilds?
