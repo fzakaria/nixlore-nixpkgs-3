@@ -1,36 +1,41 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/release-notes: add note about prometheus-exporters
-Date: Fri, 02 Aug 2019 17:23:30 +0000
-Message-ID: <65810.patch.370370aa2c00@nixpkgs.nixlore.dev>
-In-Reply-To: <65810@nixpkgs.nixlore.dev>
-References: <65810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qmapshack: use Qt mkDerivation
+Date: Fri, 02 Aug 2019 17:24:11 +0000
+Message-ID: <65811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65810/commits/370370aa2c00a6d17465d33d4dedef7a24d906eb
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65811
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1909.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 049d21d01b25..6f049005ab69 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -219,6 +219,13 @@
-        Nodejs 8 is scheduled EOL under the lifetime of 19.09 and has been dropped.
-      </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       By default, prometheus exporters are now run with <literal>DynamicUser</literal> enabled.
-+       Exporters that need a real user, now run under a seperate user and group which follow the pattern <literal>&lt;exporter-name&gt;-exporter</literal>, instead of the previous default <literal>nobody</literal> and <literal>nogroup</literal>.
-+       Only some exporters are affected by the latter, namely the exporters <literal>dovecot</literal>, <literal>node</literal>, <literal>postfix</literal> and <literal>varnish</literal>.
-+     </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+Fix runtime error:
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+```
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dotlambda
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65811
+base-commit: c221f9fdf2775010384c995ff26bf2da683aaa43
