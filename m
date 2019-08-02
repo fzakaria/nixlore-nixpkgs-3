@@ -1,27 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ocrmypdf: init
-Date: Fri, 02 Aug 2019 20:50:03 +0000
-Message-ID: <65775.rc310293507@nixpkgs.nixlore.dev>
-In-Reply-To: <65775.rc310024917@nixpkgs.nixlore.dev>
-References: <65775@nixpkgs.nixlore.dev> <65775.rc310024917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.sepaxml: 2.0.0 -> 2.1.0
+Date: Fri, 02 Aug 2019 20:50:27 +0000
+Message-ID: <65750.c517840258@nixpkgs.nixlore.dev>
+In-Reply-To: <65750@nixpkgs.nixlore.dev>
+References: <65750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65775#discussion_r310293507
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65750#issuecomment-517840258
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace src/ocrmypdf/leptonica.py \
-> +      --replace "ffi.dlopen(find_library('lept'))" \
-> +      'ffi.dlopen("${stdenv.lib.makeLibraryPath [leptonica]}/liblept${stdenv.hostPlatform.extensions.sharedLibrary}")'
-> +  '';
-> +
-> +  doCheck = false;
+On macos 10.13 `xmlschema`'s automatic check to disable "remote tests" fails to detect the lack of network access and `test_remote_schemas_loading` fails.
 
-20 minutes is a bit long. I think that's a good reason not it enable them.
+You can either add this test to the `-k 'not ...'` clause or add to `checkPhase`:
+
+```
+substituteInPlace xmlschema/tests/__init__.py --replace "SKIP_REMOTE_TESTS = " "SKIP_REMOTE_TESTS = True #"
+```
+
+Not sure which is more likely to prove robust.
+
+(Other than that, WFM on non-nixos linux x86_64 and macos 10.13)
