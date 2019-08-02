@@ -1,15 +1,17 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arc-theme depends on gnome-shell
-Date: Fri, 02 Aug 2019 16:44:02 +0000
-Message-ID: <65779.c517769227@nixpkgs.nixlore.dev>
-In-Reply-To: <65779@nixpkgs.nixlore.dev>
-References: <65779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-postgres-exporter: init at 0.5.1
+Date: Fri, 02 Aug 2019 16:45:06 +0000
+Message-ID: <65751.r270284562@nixpkgs.nixlore.dev>
+In-Reply-To: <65751@nixpkgs.nixlore.dev>
+References: <65751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65779#issuecomment-517769227
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65751#pullrequestreview-270284562
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like it wants it formatted like `3.32.2` and then strips the last number in [this](https://github.com/NicoHood/arc-theme/blob/master/m4/arc-gnome-shell.m4#L31-L36)
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
