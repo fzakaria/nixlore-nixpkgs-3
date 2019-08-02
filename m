@@ -1,31 +1,49 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zsync: fix cross-build by setting AR
-Date: Fri, 02 Aug 2019 09:07:25 +0000
-Message-ID: <65780.patch.4e99e554b094@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zsh: fix cross-compiling support
+Date: Fri, 02 Aug 2019 09:07:26 +0000
+Message-ID: <65780.patch.84d2202a4613@nixpkgs.nixlore.dev>
 In-Reply-To: <65780@nixpkgs.nixlore.dev>
 References: <65780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65780/commits/4e99e554b094071046be12b9611035f96c3a129b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65780/commits/84d2202a4613a116494f61b8cafd2be08acd0b22
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/zsync/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/shells/zsh/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/compression/zsync/default.nix b/pkgs/tools/compression/zsync/default.nix
-index 89016b3ff40f..830e5f10ef6d 100644
---- a/pkgs/tools/compression/zsync/default.nix
-+++ b/pkgs/tools/compression/zsync/default.nix
-@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1wjslvfy76szf0mgg2i9y9q30858xyjn6v2acc24zal76d1m778b";
-   };
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index b74b2fc43f30..e9458520bb49 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, ncurses, pcre }:
++{ stdenv, fetchurl, ncurses, pcre, buildPackages }:
  
-+  makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
-+
-   meta = {
-     homepage = http://zsync.moria.org.uk/;
-     description = "File distribution system using the rsync algorithm";
+ let
+   version = "5.7.1";
+@@ -7,7 +7,6 @@ let
+     url = "mirror://sourceforge/zsh/zsh-${version}-doc.tar.xz";
+     sha256 = "1d1r88n1gfdavx4zy3svl1gljrvzim17jb2r834hafg2a016flrh";
+   };
+-
+ in
+ 
+ stdenv.mkDerivation {
+@@ -61,7 +60,11 @@ else
+   fi
+ fi
+ EOF
+-    $out/bin/zsh -c "zcompile $out/etc/zprofile"
++    ${if stdenv.hostPlatform == stdenv.buildPlatform then ''
++      $out/bin/zsh -c "zcompile $out/etc/zprofile"
++    '' else ''
++      ${stdenv.lib.getBin buildPackages.zsh}/bin/zsh -c "zcompile $out/etc/zprofile"
++    ''}
+     mv $out/etc/zprofile $out/etc/zprofile_zwc_is_used
+   '';
+   # XXX: patch zsh to take zwc if newer _or equal_
