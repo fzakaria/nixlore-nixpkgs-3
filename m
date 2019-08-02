@@ -1,31 +1,41 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/phpfpm: module cleanup
-Date: Fri, 02 Aug 2019 02:08:25 +0000
-Message-ID: <65706.rc309958949@nixpkgs.nixlore.dev>
-In-Reply-To: <65706.rc309928692@nixpkgs.nixlore.dev>
-References: <65706@nixpkgs.nixlore.dev> <65706.rc309928692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl: fix errant references when cross-compiling
+Date: Fri, 02 Aug 2019 02:19:50 +0000
+Message-ID: <65761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65706#discussion_r309958949
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65761
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
-> @@ -48,6 +31,83 @@ let
-> [...]
-> +            See the documentation on <literal>php-fpm.conf</literal> for
-> +            details on configuration directives.
-> +          '';
-> +        };
-> +      };
-> +
-> +      config = {
-> +        socket = if poolOpts.listen == "" then "${stateDir}/${name}.sock" else poolOpts.listen;
+###### Motivation for this change
 
-One motivation I had in doing so was to provide a smooth transition from running `phpfpm` as `root` to non `root`.
+Cross-compiled Perl ends up with references to its source tarball and build `coreutils`.
 
-If we keep the `listen` option it seems we can't easily continue to use `/run/phpfpm` as a directory to store sockets, but instead would need to switch to something like `/run/phpfpm/${poolName}` so that each individual `phpfpm` service can own its own directory for sockets. By keeping `listen` we either have to determine that `listen` is a socket (and not tcp) and then create the required directories (and potentially even the socket file itself to account for permissions) *or* tell the user if they are using a non standard directory they have to ensure the appropriate permissions themselves. Regardless this ends up in a situation where existing code can break without much warning to the user, unless we go through what I would consider an unmatched amount of effort in module code for little reward.
+###### Things done
 
-Or maybe I just haven't considered all the options for keeping things working with little inconvenience (and no possibility of runtime breakage) to the user :thinking:
+The source tarball reference was a bit perplexing, but it turns out that Perl's build system uses the `src` environment variable, and writes its value into a header in the output. For native builds, some part of the config ends up of overwriting this variable, but this does not happen when cross-compiling.
+
+The `coreutils` reference was simply an assumption that the correct binary would be in `PATH`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65761
+base-commit: acd2d19484e5c79306110463fe621436fb228d4e
