@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Skype bump
-Date: Fri, 02 Aug 2019 16:26:54 +0000
-Message-ID: <65789.c517763840@nixpkgs.nixlore.dev>
-In-Reply-To: <65789@nixpkgs.nixlore.dev>
-References: <65789@nixpkgs.nixlore.dev>
+Subject: Re: package request: coinomi
+Date: Fri, 02 Aug 2019 16:29:39 +0000
+Message-ID: <65799.c517764689@nixpkgs.nixlore.dev>
+In-Reply-To: <65799@nixpkgs.nixlore.dev>
+References: <65799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65789#issuecomment-517763840
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65799#issuecomment-517764689
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 19.03: 9ca57dc9171ca4547abf076a8987ed73c46f2e15
+Wouldn't it need to be patched like most pre-built binaries running on a NixOS system? Also, I don't have labeling permission and it was auto-labeled.
