@@ -1,15 +1,15 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "flowerornament" <flowerornament@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/20]_netsurf:_3.5_=E2=86=92_3.9?=
-Date: Fri, 02 Aug 2019 21:16:55 +0000
-Message-ID: <65360.c517846871@nixpkgs.nixlore.dev>
-In-Reply-To: <65360@nixpkgs.nixlore.dev>
-References: <65360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: 0.7.4 -> 0.8.0
+Date: Fri, 02 Aug 2019 22:39:05 +0000
+Message-ID: <65301.c517863645@nixpkgs.nixlore.dev>
+In-Reply-To: <65301@nixpkgs.nixlore.dev>
+References: <65301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65360#issuecomment-517846871
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65301#issuecomment-517863645
+X-GitHub-Login: flowerornament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, thank you for talking to upstream about it. Have you had a chance to look at the other changes?
+This now needs to be bumped to `0.8.1`
