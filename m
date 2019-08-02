@@ -1,37 +1,31 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-pushgateway: remove myself from list of maintainers
-Date: Fri, 02 Aug 2019 06:09:56 +0000
-Message-ID: <65767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-pushgateway: remove myself from list of maintainers
+Date: Fri, 02 Aug 2019 06:09:57 +0000
+Message-ID: <65767.patch.8b72021519b1@nixpkgs.nixlore.dev>
+In-Reply-To: <65767@nixpkgs.nixlore.dev>
+References: <65767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65767/commits/8b72021519b126ce325d52fc3d3054e3294944c8
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove myself from maintainers; I stopped trying to use pushgateway when I learned it doesn't function as a distributed counter.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65767
-base-commit: f2639566b59152b6273cda3df3c329c1db4f3933
+ pkgs/servers/monitoring/prometheus/pushgateway.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/pushgateway.nix b/pkgs/servers/monitoring/prometheus/pushgateway.nix
+index 3c3835913865..1c00f734c19e 100644
+--- a/pkgs/servers/monitoring/prometheus/pushgateway.nix
++++ b/pkgs/servers/monitoring/prometheus/pushgateway.nix
+@@ -43,7 +43,7 @@ buildGoPackage rec {
+     description = "Allows ephemeral and batch jobs to expose metrics to Prometheus";
+     homepage = https://github.com/prometheus/pushgateway;
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ benley fpletz ivan ];
++    maintainers = with maintainers; [ benley fpletz ];
+     platforms = platforms.unix;
+   };
+ }
