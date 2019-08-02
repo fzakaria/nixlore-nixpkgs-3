@@ -1,36 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solr: 7.6.0 -> 7.7.2 [backport]
-Date: Fri, 02 Aug 2019 14:52:34 +0000
-Message-ID: <65795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solr: 7.6.0 -> 7.7.2
+Date: Fri, 02 Aug 2019 14:52:35 +0000
+Message-ID: <65795.patch.699a58864528@nixpkgs.nixlore.dev>
+In-Reply-To: <65795@nixpkgs.nixlore.dev>
+References: <65795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65795/commits/699a58864528c71c631f8f94e12640375e628385
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://lucene.apache.org/solr/7_7_2/changes/Changes.html#v7.7.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65795
-base-commit: 9ca57dc9171ca4547abf076a8987ed73c46f2e15
+ pkgs/servers/search/solr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
+index 8e72605b834f..0c9a83daa2ac 100644
+--- a/pkgs/servers/search/solr/default.nix
++++ b/pkgs/servers/search/solr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "solr-${version}";
+-  version = "7.6.0";
++  version = "7.7.2";
+ 
+   src = fetchurl {
+     url = "mirror://apache/lucene/solr/${version}/solr-${version}.tgz";
+-    sha256 = "1marwyn7r85k5j28vwkl9n942gp52kjh6s1hbm357w8gnfh2bd1c";
++    sha256 = "1pr02d4sw5arig1brjb6j7ir644n8s737qsx6ll46di5iw1y93pb";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
