@@ -1,33 +1,37 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] php73: 7.3.7 -> 7.3.8
-Date: Sat, 03 Aug 2019 14:31:54 +0000
-Message-ID: <65846.patch.cb9846c2dcf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] phpPackages.composer: 1.8.6 -> 1.9.0
+Date: Sat, 03 Aug 2019 14:31:55 +0000
+Message-ID: <65846.patch.60d61749b17b@nixpkgs.nixlore.dev>
 In-Reply-To: <65846@nixpkgs.nixlore.dev>
 References: <65846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846/commits/cb9846c2dcf0bd377178e927942cdd3f85d8239e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846/commits/60d61749b17bce630f0f7f99ca2c46e79faae2cf
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/default.nix | 4 ++--
+ pkgs/top-level/php-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 71e528696954..17a56665c5a8 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -262,8 +262,8 @@ in {
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 3b7bb5692a22..5066501f281f 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -73,12 +73,12 @@ let
    };
  
-   php73 = generic {
--    version = "7.3.7";
--    sha256 = "065z2q6imjxlbh6w1r7565ygqhigfbzcz70iaic74hj626kqyq63";
-+    version = "7.3.8";
-+    sha256 = "1xbndimrfamf97m3vln842g9w1ikq071gjfkk15ai7sx2wqccrnm";
+   composer = mkDerivation rec {
+-    version = "1.8.6";
++    version = "1.9.0";
+     pname = "composer";
  
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
+     src = pkgs.fetchurl {
+       url = "https://getcomposer.org/download/${version}/composer.phar";
+-      sha256 = "0hnm7njab9nsifpb1qbwx54yfpsi00g8mzny11s13ibjvd9rnvxn";
++      sha256 = "0x88bin1c749ajymz2cqjx8660a3wxvndpv4xr6w3pib16fzdpy9";
+     };
+ 
+     dontUnpack = true;
