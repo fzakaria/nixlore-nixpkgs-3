@@ -1,45 +1,54 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] phpPackages.pthreads: 3.1.5 -> 3.2.0
-Date: Sat, 03 Aug 2019 14:31:59 +0000
-Message-ID: <65846.patch.b864d2dc29a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] phpPackages.pthreads: init at 3.2.0-dev
+Date: Sat, 03 Aug 2019 14:32:00 +0000
+Message-ID: <65846.patch.39da057b4c55@nixpkgs.nixlore.dev>
 In-Reply-To: <65846@nixpkgs.nixlore.dev>
 References: <65846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846/commits/b864d2dc29a043c2a9842a1c53791a29783f9413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846/commits/39da057b4c55a6dad3dae0e38352ee8ae501e9f0
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/top-level/php-packages.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 5c7fb516859e..2d23c51398aa 100644
+index 2d23c51398aa..79a17acd46a5 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -493,13 +493,18 @@ let
+@@ -493,7 +493,9 @@ let
      };
    };
  
--  pthreads = assert (pkgs.config.php.zts or false); buildPecl rec {
--    version = "3.1.5";
-+  pthreads = assert (pkgs.config.php.zts or false); assert !isPhp73; buildPecl rec {
-+    version = "3.2.0";
+-  pthreads = assert (pkgs.config.php.zts or false); assert !isPhp73; buildPecl rec {
++  pthreads = if isPhp73 then pthreads32-dev else pthreads32;
++
++  pthreads32 = assert (pkgs.config.php.zts or false); assert !isPhp73; buildPecl rec {
+     version = "3.2.0";
      pname = "pthreads";
  
--    sha256 = "1ziap0py3zrc7qj9lw4nzq6wx1viyj8v9y1babchizzan014x6p5";
+@@ -507,6 +509,20 @@ let
+     buildInputs = with pkgs; [ pcre.dev ];
+   };
+ 
++  pthreads32-dev = assert (pkgs.config.php.zts or false); assert isPhp73; buildPecl rec {
++    version = "3.2.0-dev";
++    pname = "pthreads";
++
 +    src = pkgs.fetchFromGitHub {
 +      owner = "krakjoe";
 +      repo = "pthreads";
-+      rev = "v${version}";
-+      sha256 = "17hypm75d4w7lvz96jb7s0s87018yzmmap0l125d5fd7abnhzfvv";
++      rev = "4d1c2483ceb459ea4284db4eb06646d5715e7154";
++      sha256 = "07kdxypy0bgggrfav2h1ccbv67lllbvpa3s3zsaqci0gq4fyi830";
 +    };
- 
--    meta.broken = true;
-+    buildInputs = with pkgs; [ pcre.dev ];
-   };
- 
++
++    buildInputs = with pkgs; [ pcre2.dev ];
++  };
++
    redis = buildPecl rec {
+     version = "4.3.0";
+     pname = "redis";
