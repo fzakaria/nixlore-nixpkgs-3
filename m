@@ -1,16 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: run tests in separate derivation
-Date: Sun, 28 Jul 2019 16:38:59 +0000
-Message-ID: <26400.c515776871@nixpkgs.nixlore.dev>
-In-Reply-To: <26400@nixpkgs.nixlore.dev>
-References: <26400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Generalize notion of arch-dependent modules
+Date: Sat, 03 Aug 2019 14:41:17 +0000
+Message-ID: <26287.c517929393@nixpkgs.nixlore.dev>
+In-Reply-To: <26287@nixpkgs.nixlore.dev>
+References: <26287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26400#issuecomment-515776871
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287#issuecomment-517929393
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's also very annoying during packaging / nix package development when a test fails after an hour long build and you have to go through the whole process again just to work on fixing the tests.
-(Ok, you _can_ use nix-shell)
+What is the status of this pull request?
