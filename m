@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Documenting the fact that overrideAttr doesn't work on recursive sets
-Date: Sat, 03 Aug 2019 14:38:09 +0000
-Message-ID: <31698.c517929177@nixpkgs.nixlore.dev>
-In-Reply-To: <31698@nixpkgs.nixlore.dev>
-References: <31698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add isInStore and isPath, slighly change isStorePath
+Date: Sat, 03 Aug 2019 14:38:22 +0000
+Message-ID: <31715.c517929189@nixpkgs.nixlore.dev>
+In-Reply-To: <31715@nixpkgs.nixlore.dev>
+References: <31715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31698#issuecomment-517929177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31715#issuecomment-517929189
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
