@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fractal panics at runtime
-Date: Sat, 03 Aug 2019 13:51:18 +0000
-Message-ID: <65843.c517926230@nixpkgs.nixlore.dev>
-In-Reply-To: <65843@nixpkgs.nixlore.dev>
-References: <65843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-personalization-gui: use qt wrapped mkDerivation
+Date: Sat, 03 Aug 2019 13:53:58 +0000
+Message-ID: <65840.c517926377@nixpkgs.nixlore.dev>
+In-Reply-To: <65840@nixpkgs.nixlore.dev>
+References: <65840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65843#issuecomment-517926230
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65840#issuecomment-517926377
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gtk-rs/gtk/pull/296#issue-65709442 I guess we have to change how we build things to accommodate this.
-
-I must mention I don't think I encountered this.
+I see, those were always the guidelines and it kind of worked by accident. But with the new changes that is not the case anymore. Thank you for the clarification, I haven't looked into the details of the recent "qt-breakage".
