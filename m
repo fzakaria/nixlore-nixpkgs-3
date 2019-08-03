@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser doesn't start
+Subject: Re: [PATCH 0/1] smartgithg: 18.2.4 -> 18.2.9
 Date: Sat, 03 Aug 2019 12:25:19 +0000
-Message-ID: <65290.c517920846@nixpkgs.nixlore.dev>
-In-Reply-To: <65290@nixpkgs.nixlore.dev>
-References: <65290@nixpkgs.nixlore.dev>
+Message-ID: <65473.c517920845@nixpkgs.nixlore.dev>
+In-Reply-To: <65473@nixpkgs.nixlore.dev>
+References: <65473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65290#issuecomment-517920846
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65473#issuecomment-517920845
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix in https://github.com/NixOS/nixpkgs/pull/65836
+@worldofpeace I've done a bunch of other changes and modernized the derivation a bit.
+Please have a look!
