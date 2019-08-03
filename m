@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sage: add patch to debug transient issue
-Date: Sat, 03 Aug 2019 19:30:31 +0000
-Message-ID: <65802.c517949018@nixpkgs.nixlore.dev>
-In-Reply-To: <65802@nixpkgs.nixlore.dev>
-References: <65802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpiod: unstable-2018-10-07 -> 1.4
+Date: Sat, 03 Aug 2019 19:36:29 +0000
+Message-ID: <65862.merged.1564860989@nixpkgs.nixlore.dev>
+In-Reply-To: <65862@nixpkgs.nixlore.dev>
+References: <65862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65802#issuecomment-517949018
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65862
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[hs_err_pid10643.log](https://github.com/NixOS/nixpkgs/files/3464230/hs_err_pid10643.log)   EDIT: I have basically no Java knowledge, so perhaps we'd need someone like that, possibly through upstream sage.  From the log it seems very likely that `CompressedOops` is involved, though.
+Merged into master as e1f14ce8235c7577d4f744ccf55da590312e816c.
