@@ -1,15 +1,15 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
-Date: Wed, 26 Jun 2019 05:35:50 +0000
-Message-ID: <30391.c505725926@nixpkgs.nixlore.dev>
-In-Reply-To: <30391@nixpkgs.nixlore.dev>
-References: <30391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] docbook: put DTDs in $out/share/xml instead of $out/xml
+Date: Sat, 03 Aug 2019 14:40:29 +0000
+Message-ID: <30428.c517929343@nixpkgs.nixlore.dev>
+In-Reply-To: <30428@nixpkgs.nixlore.dev>
+References: <30428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-505725926
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30428#issuecomment-517929343
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndrewMorsillo useful. Thanks for sharing, was unaware!
+What is the status of this pull request?
