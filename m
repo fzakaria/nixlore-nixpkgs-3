@@ -1,25 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fractal panics at runtime
-Date: Sat, 03 Aug 2019 14:04:35 +0000
-Message-ID: <65843.c517927075@nixpkgs.nixlore.dev>
-In-Reply-To: <65843@nixpkgs.nixlore.dev>
-References: <65843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] man: use man-db everywhere
+Date: Sat, 03 Aug 2019 14:06:58 +0000
+Message-ID: <65844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65843#issuecomment-517927075
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65844
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so we need to manually add
-* https://gitlab.gnome.org/GNOME/gtk/blob/gtk-3-24/configure.ac#L522
+man-db now works correctly on Darwin, so let’s make things more
+consistent and use it there as well.
 
+###### Motivation for this change
 
-to the `CFLAGS` because you can't do this in meson.
+###### Things done
 
-For glib we should also do
-* https://gitlab.gnome.org/GNOME/glib/blob/master/meson.build#L217
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I guess it makes sense that this won't happen since we've switched to `plain` buildtype.
-That's for when you want the most control over these types of things.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65844
+base-commit: cceab5257fc3bca0113b042d7913a408bd5514ac
