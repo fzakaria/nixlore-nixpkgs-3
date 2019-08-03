@@ -1,15 +1,16 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: use ssh-keysign from PATH
-Date: Sat, 03 Aug 2019 08:46:01 +0000
-Message-ID: <63585.c517907177@nixpkgs.nixlore.dev>
-In-Reply-To: <63585@nixpkgs.nixlore.dev>
-References: <63585@nixpkgs.nixlore.dev>
+Subject: Re: mariadb: duplicating binary files in client and server packages
+Date: Sat, 03 Aug 2019 15:49:42 +0000
+Message-ID: <63723.c517934426@nixpkgs.nixlore.dev>
+In-Reply-To: <63723@nixpkgs.nixlore.dev>
+References: <63723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63585#issuecomment-517907177
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63723#issuecomment-517934426
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm expecting using `PATH` to be fairly uncontroversial, and will default to merging in a week (2019-08-10) if nobody objects.
+Fixed, mariadb package includes server and client binaries.
+https://github.com/NixOS/nixpkgs/pull/63355
