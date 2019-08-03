@@ -1,15 +1,15 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] pythonPackages.cq-editor: init at 0.1RC1
-Date: Sat, 03 Aug 2019 05:24:45 +0000
-Message-ID: <65378.c517895934@nixpkgs.nixlore.dev>
-In-Reply-To: <65378@nixpkgs.nixlore.dev>
-References: <65378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Use upstream units for mdadm
+Date: Sat, 03 Aug 2019 06:06:08 +0000
+Message-ID: <65376.merged.1564812368@nixpkgs.nixlore.dev>
+In-Reply-To: <65376@nixpkgs.nixlore.dev>
+References: <65376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65378#issuecomment-517895934
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65376
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@costrouc Sure. I'm going to start an issue for this instead of going straight to a pull request, just in case I hand it off to someone else again.
+Merged into staging as 7560e2d64f2a367c128f4baf76155bc33f13a77d.
