@@ -1,32 +1,33 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] glib: drop define BSD_COMP
-Date: Sat, 03 Aug 2019 15:19:37 +0000
-Message-ID: <65850.patch.f2eddec042da@nixpkgs.nixlore.dev>
-In-Reply-To: <65850@nixpkgs.nixlore.dev>
-References: <65850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-commenter: init at 0.5.0
+Date: Sat, 03 Aug 2019 15:20:21 +0000
+Message-ID: <65851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65850/commits/f2eddec042da1d6bf38106565f0ee5c33c23c062
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65851
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fail to see where or for what it is useful for.
----
- pkgs/development/libraries/glib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index ed7c66946faa..7b226f9fc80b 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -103,7 +103,7 @@ stdenv.mkDerivation rec {
-     # Default for release buildtype but passed manually because
-     # we're using plain
-     "-DG_DISABLE_CAST_CHECKS"
--  ] ++ optional stdenv.isSunOS "-DBSD_COMP";
-+  ];
- 
-   postPatch = ''
-     # substitute fix-gio-launch-desktop-path.patch
+init at 0.5.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65851
+base-commit: fb8b7f605ff96250f9365f8845e59d7c5844b524
