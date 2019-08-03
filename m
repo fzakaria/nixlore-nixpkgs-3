@@ -1,31 +1,46 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] haskell-hsdev: update override for the latest version
-Date: Sat, 03 Aug 2019 15:39:19 +0000
-Message-ID: <65852.patch.04abf153ef02@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] haskell-dhall-to-cabal: update override for the latest version
+Date: Sat, 03 Aug 2019 15:39:20 +0000
+Message-ID: <65852.patch.41ff1335e9e8@nixpkgs.nixlore.dev>
 In-Reply-To: <65852@nixpkgs.nixlore.dev>
 References: <65852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65852/commits/04abf153ef02c6535779e0e333f731393627dce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65852/commits/41ff1335e9e867596b21447af947d18c49442e00
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ pkgs/development/haskell-modules/configuration-nix.nix    | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 559ca9dec70e..5cd0ad2cd7bb 100644
+index 5cd0ad2cd7bb..752d7ccc3d37 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1111,7 +1111,7 @@ self: super: {
-     '';
-   });
+@@ -1299,8 +1299,8 @@ self: super: {
+   temporary-resourcet = doJailbreak super.temporary-resourcet;
  
--  hsdev_0_3_3_1 = super.hsdev_0_3_3_1.overrideScope (self: super: {
-+  hsdev_0_3_3_2 = super.hsdev_0_3_3_2.overrideScope (self: super: {
-     haskell-names = self.haskell-names_0_9_6;
-     network = self.network_3_0_1_1;
-   });
+   # Requires dhall >= 1.23.0
+-  ats-pkg = super.ats-pkg.override { dhall = self.dhall_1_24_0; };
+-  dhall-to-cabal = super.dhall-to-cabal.override { dhall = self.dhall_1_24_0; };
++  ats-pkg = super.ats-pkg.override { dhall = self.dhall_1_25_0; };
++  dhall-to-cabal = super.dhall-to-cabal.override { dhall = self.dhall_1_25_0; };
+ 
+   # Test suite doesn't work with current QuickCheck
+   # https://github.com/pruvisto/heap/issues/11
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 9d40b8d98a2c..23cbf15e51b3 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -584,6 +584,6 @@ self: super: builtins.intersectAttrs super {
+   snap-server = dontCheck super.snap-server;
+ 
+   # Tests require internet
+-  dhall_1_24_0 = dontCheck super.dhall_1_24_0;
++  dhall_1_25_0 = dontCheck super.dhall_1_25_0;
+ 
+ }
