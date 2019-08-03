@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOs Unstable channel nixos-19.09 update failed with exit code 2
-Date: Sat, 03 Aug 2019 16:13:17 +0000
-Message-ID: <65665.c517936105@nixpkgs.nixlore.dev>
-In-Reply-To: <65665@nixpkgs.nixlore.dev>
-References: <65665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sagittarius-scheme: init at 0.9.6
+Date: Sat, 03 Aug 2019 16:15:06 +0000
+Message-ID: <65853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65665#issuecomment-517936105
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65853
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would try again.  It might be just another instance of download problems: https://discourse.nixos.org/t/nixos-cache-fetching-issue/3575/13
+###### Motivation for this change
+
+Add package for Sagittarius Scheme
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65853
+base-commit: 12a7cc0d1fd50c3e9d82e94a57afce32c16ba83a
