@@ -1,15 +1,15 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: file 5.33 confuses ELF shared libraries as executables [was: patchelf: cannot find section .interp on Citrix Receiver after some upgrades]
-Date: Thu, 11 Jul 2019 03:44:55 +0000
-Message-ID: <41729.c510317338@nixpkgs.nixlore.dev>
-In-Reply-To: <41729@nixpkgs.nixlore.dev>
-References: <41729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: fix autostart service
+Date: Sat, 03 Aug 2019 14:43:33 +0000
+Message-ID: <41841.c517929565@nixpkgs.nixlore.dev>
+In-Reply-To: <41841@nixpkgs.nixlore.dev>
+References: <41841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41729#issuecomment-510317338
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41841#issuecomment-517929565
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz not anymore.  I was misusing the package and I thought that the `.so`s under lib needed patching.  I eventually figured it out.  Thanks for circling back though.  Confirmed "wtf why am I dumb."
+What is the status of this pull request?
