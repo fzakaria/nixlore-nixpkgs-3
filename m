@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom on Pantheon: can't delete file
-Date: Thu, 01 Aug 2019 18:32:11 +0000
-Message-ID: <60000.c517406395@nixpkgs.nixlore.dev>
-In-Reply-To: <60000@nixpkgs.nixlore.dev>
-References: <60000@nixpkgs.nixlore.dev>
+Subject: Re: plymouth shows NixOS version only at shutdown, not at start (when GRUB is used)
+Date: Sat, 03 Aug 2019 22:42:21 +0000
+Message-ID: <59992.c517959494@nixpkgs.nixlore.dev>
+In-Reply-To: <59992@nixpkgs.nixlore.dev>
+References: <59992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60000#issuecomment-517406395
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59992#issuecomment-517959494
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In newer `atom` https://github.com/atom/atom/pull/19419 this issue should be fixed because `electron 3` doesn't use `gvfs-trash` for this.
+Doesn't work here on latest unstable.
