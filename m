@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coquelicot: 3.0.2 -> 3.0.3
-Date: Sat, 03 Aug 2019 06:16:55 +0000
-Message-ID: <65424.merged.1564813015@nixpkgs.nixlore.dev>
-In-Reply-To: <65424@nixpkgs.nixlore.dev>
-References: <65424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.13.1 -> 1.17.0
+Date: Sat, 03 Aug 2019 06:55:40 +0000
+Message-ID: <65336.merged.1564815340@nixpkgs.nixlore.dev>
+In-Reply-To: <65336@nixpkgs.nixlore.dev>
+References: <65336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65424
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65336
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58e0c7b8ced63971b3bb4e65f0592e06655b83bc.
+Merged into master as 7b0df3c654111f66d9a3e61a84c557b304588c6d.
