@@ -1,31 +1,15 @@
-From: "Terje Larsen" <terlar@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yubikey-personalization-gui: use qt wrapped mkDerivation
-Date: Sat, 03 Aug 2019 11:21:25 +0000
-Message-ID: <65840.patch.47c63da51d09@nixpkgs.nixlore.dev>
-In-Reply-To: <65840@nixpkgs.nixlore.dev>
-References: <65840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.pyqt5: upgrade and solve qml issue
+Date: Sat, 03 Aug 2019 11:21:29 +0000
+Message-ID: <65836.c517917202@nixpkgs.nixlore.dev>
+In-Reply-To: <65836@nixpkgs.nixlore.dev>
+References: <65836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65840/commits/47c63da51d09cc26ef1cc7ddadd56a7a7b28c833
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65836#issuecomment-517917202
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yubikey-personalization-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/yubikey-personalization-gui/default.nix b/pkgs/tools/misc/yubikey-personalization-gui/default.nix
-index 405ff745baaf..5b0ad830b197 100644
---- a/pkgs/tools/misc/yubikey-personalization-gui/default.nix
-+++ b/pkgs/tools/misc/yubikey-personalization-gui/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, pkgconfig, yubikey-personalization, qtbase, qmake, libyubikey }:
-+{ stdenv, fetchurl, mkDerivation, pkgconfig, yubikey-personalization, qtbase, qmake, libyubikey }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   name = "yubikey-personalization-gui-3.1.25";
- 
-   src = fetchurl {
+I can imagine we can have collisions with sip as well because for each variant we create `sipconfig.py` at the same location.
