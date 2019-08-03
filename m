@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Samba failing to start
-Date: Thu, 25 Jul 2019 06:11:37 +0000
-Message-ID: <34743.closed.1564035097@nixpkgs.nixlore.dev>
-In-Reply-To: <34743@nixpkgs.nixlore.dev>
-References: <34743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspellWithDicts: don't --set ASPELL_CONFIG but use --add-flags
+Date: Sat, 03 Aug 2019 14:39:05 +0000
+Message-ID: <34856.c517929242@nixpkgs.nixlore.dev>
+In-Reply-To: <34856@nixpkgs.nixlore.dev>
+References: <34856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34743
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34856#issuecomment-517929242
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What is the status of this pull request?
