@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam chrootenv: add lsb-release
-Date: Sat, 03 Aug 2019 10:09:26 +0000
-Message-ID: <65822.r270454792@nixpkgs.nixlore.dev>
-In-Reply-To: <65822@nixpkgs.nixlore.dev>
-References: <65822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Sat, 03 Aug 2019 10:09:31 +0000
+Message-ID: <65834.c517913329@nixpkgs.nixlore.dev>
+In-Reply-To: <65834@nixpkgs.nixlore.dev>
+References: <65834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65822#pullrequestreview-270454792
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65834#issuecomment-517913329
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+It could, if someone would build the infrastructure and review the PRs daily. Currently the "infrastructure" is a weekly recurring entry in my todo list.
