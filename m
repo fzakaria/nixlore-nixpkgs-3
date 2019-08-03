@@ -1,67 +1,37 @@
-From: "amazari" <amazari@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bitwarden_rs 1.9.1: build failure
-Date: Sat, 03 Aug 2019 11:20:52 +0000
-Message-ID: <65839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yubikey-personalization-gui: use qt wrapped mkDerivation
+Date: Sat, 03 Aug 2019 11:21:24 +0000
+Message-ID: <65840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65839
-X-GitHub-Login: amazari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65840
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Trying to install bitwarden_rs from master channel, lettre_email, a dependencies pulled by cargo, fails to compile:
-```
-error[E0283]: type annotations required: cannot resolve std::string::String: std::convert::AsRef<_>
-   --> /build/bitwarden_rs-1.9.0-vendor/lettre_email/src/lib.rs:139:66
-    |
-139 |         self.header(("Content-Type", format!("{}", content_type).as_ref()))
-    |                                                                  ^^^^^^
+###### Motivation for this change
+`yubikey-personalization-gui` is currently broken due to not using the new QT guidelines.
 
-error: aborting due to previous error
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add
-```
-services.bitwarden_rs = {
-  enable = true;
-};
-```
-to configuration.nix or
-```
-nix-env -iA bitwarden_rs
-```
-2. Rebuild configuration
+###### Things done
+Using the new mkDerivation wrapper for QT apps.
 
-**Expected behavior**
-the `bitwarden_rs` binary is build and made available in PATH. Optionaly, it is ran as a systemd service.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.2.4, NixOS, 19.09pre186857.239fffc90d7 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre186857.239fffc90d7, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- - system: `"x86_64-linux"`
- - host os: `Linux 5.2.4, NixOS, 19.09pre186857.239fffc90d7 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre186857.239fffc90d7, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Notify maintainers
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: services.bitwarden_rs
-```
-@marsam @msteen @elseym @c0bw3b @arcnmx
+None
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/65839
+GitHub: https://github.com/NixOS/nixpkgs/pull/65840
+base-commit: 48a72e1979a3868b0164ba28897a554ade182a84
