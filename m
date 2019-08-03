@@ -1,68 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitterBootstrap3: drop
-Date: Sat, 03 Aug 2019 15:16:17 +0000
-Message-ID: <65849.patch.6600dd177be2@nixpkgs.nixlore.dev>
-In-Reply-To: <65849@nixpkgs.nixlore.dev>
-References: <65849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] glib,gtk: correct CLAGS for plain buildtype
+Date: Sat, 03 Aug 2019 15:19:32 +0000
+Message-ID: <65850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65849/commits/6600dd177be265044f0caba8b5beb3dbc7e3be1a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65850
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bootstrap 3 has reached EOL in July 24, 2019. See: https://blog.getbootstrap.com/2019/07/24/lts-plan/
----
- pkgs/development/web/twitter-bootstrap/3.nix | 26 --------------------
- pkgs/top-level/all-packages.nix              |  4 +--
- 2 files changed, 1 insertion(+), 29 deletions(-)
- delete mode 100644 pkgs/development/web/twitter-bootstrap/3.nix
+###### Motivation for this change
+A little fallout from #58310 but this should correct things to what
+I believe they were or should have been.
 
-diff --git a/pkgs/development/web/twitter-bootstrap/3.nix b/pkgs/development/web/twitter-bootstrap/3.nix
-deleted file mode 100644
-index 71cda3d3d9fc..000000000000
---- a/pkgs/development/web/twitter-bootstrap/3.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv, fetchurl, unzip }:
--
--stdenv.mkDerivation rec {
--  name = "bootstrap-${version}";
--  version = "3.4.1";
--
--  src = fetchurl {
--    url = "https://github.com/twbs/bootstrap/releases/download/v${version}/bootstrap-${version}-dist.zip";
--    sha256 = "0bnrxyryl4kyq250k4n2lxgkddfs9lxhqd6gq8x3kg9wfz7r75yl";
--  };
--
--  buildInputs = [ unzip ];
--
--  dontBuild = true;
--  installPhase = ''
--    mkdir $out
--    cp -r * $out/
--  '';
--
--  meta = {
--    description = "Front-end framework for faster and easier web development";
--    homepage = https://getbootstrap.com/;
--    license = stdenv.lib.licenses.mit;
--  };
--
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f9235c30ffb8..1a2a88705d8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6481,9 +6481,7 @@ in
-     libX11 = xorg.libX11;
-   };
- 
--  twitterBootstrap3 = callPackage ../development/web/twitter-bootstrap/3.nix {};
--  twitterBootstrap4 = callPackage ../development/web/twitter-bootstrap {};
--  twitterBootstrap = twitterBootstrap3;
-+  twitterBootstrap = callPackage ../development/web/twitter-bootstrap {};
- 
-   txr = callPackage ../tools/misc/txr { stdenv = clangStdenv; };
- 
+Noticed this fairly quickly because of https://github.com/NixOS/nixpkgs/issues/65843.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65850
+base-commit: 7fb3510e3cd83313f4cc421bdadc09e52d8359fc
