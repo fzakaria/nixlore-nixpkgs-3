@@ -1,15 +1,15 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "spotify: 1.0.96.181 -> 1.1.10.546"
-Date: Sat, 03 Aug 2019 10:07:43 +0000
-Message-ID: <65833.c517913225@nixpkgs.nixlore.dev>
-In-Reply-To: <65833@nixpkgs.nixlore.dev>
-References: <65833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Sat, 03 Aug 2019 10:08:27 +0000
+Message-ID: <65834.c517913268@nixpkgs.nixlore.dev>
+In-Reply-To: <65834@nixpkgs.nixlore.dev>
+References: <65834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65833#issuecomment-517913225
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65834#issuecomment-517913268
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure! No problem.
+couldn't this be run as a daliy job instead ?
