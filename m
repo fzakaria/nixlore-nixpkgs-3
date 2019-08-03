@@ -1,17 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.pyqt5: upgrade and solve qml issue
-Date: Sat, 03 Aug 2019 12:58:12 +0000
-Message-ID: <65836.c517922844@nixpkgs.nixlore.dev>
-In-Reply-To: <65836@nixpkgs.nixlore.dev>
-References: <65836@nixpkgs.nixlore.dev>
+Subject: fractal panics at runtime
+Date: Sat, 03 Aug 2019 13:26:38 +0000
+Message-ID: <65843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65836#issuecomment-517922844
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65843
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am wondering if adding the target dependencies to nativeBuildInputs really is the right thing, it detected qml just fine before, so what broke it?
+```
+[cole@xeep:~]$ fractal
+thread 'main' panicked at 'libgtk-3 was configured with `--enable-debug=no`. See https://github.com/gtk-rs/gtk/issues/270 for details', /build/fractal-4.0.0-vendor/gtk/src/rt.rs:137:13
+note: Run with `RUST_BACKTRACE=1` environment variable to display a backtrace.
+```
 
-Yes, I don't like it either. Maybe `strictDeps = true;`? I have not checked it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65843
