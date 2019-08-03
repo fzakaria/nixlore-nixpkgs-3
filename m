@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Separate truely top-level code from per-bootstrapping-stage code
-Date: Thu, 01 Aug 2019 18:59:59 +0000
-Message-ID: <21209.closed.1564685999@nixpkgs.nixlore.dev>
-In-Reply-To: <21209@nixpkgs.nixlore.dev>
-References: <21209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] releaseTools.debBuild: split checkinstall into separate phase
+Date: Sat, 03 Aug 2019 14:39:10 +0000
+Message-ID: <21531.c517929245@nixpkgs.nixlore.dev>
+In-Reply-To: <21531@nixpkgs.nixlore.dev>
+References: <21531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21209
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21531#issuecomment-517929245
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What is the status of this pull request?
