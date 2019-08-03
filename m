@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jirkadanek" <jirkadanek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Sat, 03 Aug 2019 09:50:55 +0000
-Message-ID: <65222.c517911923@nixpkgs.nixlore.dev>
-In-Reply-To: <65222@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jetbrains.*: 2019.1.3 -> 2019.2 (mostly); jetbrainsjdk: 11.0.2b164 -> 11.0.3b360.2
+Date: Sat, 03 Aug 2019 10:07:48 +0000
+Message-ID: <65383.c517913229@nixpkgs.nixlore.dev>
+In-Reply-To: <65383@nixpkgs.nixlore.dev>
+References: <65383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-517911923
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65383#issuecomment-517913229
+X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mariadb-galera_26 mariadb-connector-c_3_0 mariadb-connector-c_3_1
+/cc maintainers @Mic92 @loskutov @miltador @baldo
