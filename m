@@ -1,874 +1,755 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] melpa-packages: Add ability to ovveride melpa JSON archive location
-Date: Sat, 03 Aug 2019 22:02:17 +0000
-Message-ID: <65874.patch.47d3b98b4b3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] emacs-packages.nix: Fix indent
+Date: Sat, 03 Aug 2019 22:02:18 +0000
+Message-ID: <65874.patch.b88c30579a16@nixpkgs.nixlore.dev>
 In-Reply-To: <65874@nixpkgs.nixlore.dev>
 References: <65874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65874/commits/47d3b98b4b3f52e862fe62186ec5dcbb0a233202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65874/commits/b88c30579a16499ad76ebc333e5d9df625aef854
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables using the melpa json generator in an overlay
 ---
- .../editors/emacs-modes/melpa-packages.nix    | 482 ++++++++++--------
- .../emacs-modes/melpa-stable-packages.nix     | 235 ---------
- pkgs/top-level/emacs-packages.nix             |  30 +-
- 3 files changed, 281 insertions(+), 466 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+ pkgs/top-level/emacs-packages.nix | 678 +++++++++++++++---------------
+ 1 file changed, 339 insertions(+), 339 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index 7f8ac548653e..5f05d3b26955 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -12,124 +12,115 @@ env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPac
- 
- */
- 
--{ lib, external }:
-+{ lib, external }: variant: self: let
- 
--self:
--
--  let
--    inherit (import ./libgenerated.nix lib self) melpaDerivation;
--    imported = lib.listToAttrs (map (melpaDerivation "unstable")
--                                    (lib.importJSON ./recipes-archive-melpa.json));
--    super = builtins.removeAttrs imported [
--      "swbuff-x" # required dependency swbuff is missing
--    ];
--
--    dontConfigure = pkg: pkg.override (args: {
--      melpaBuild = drv: args.melpaBuild (drv // {
--        configureScript = "true";
--      });
-+  dontConfigure = pkg: if pkg != null then pkg.override (args: {
-+    melpaBuild = drv: args.melpaBuild (drv // {
-+      configureScript = "true";
-     });
-+  }) else null;
- 
--    markBroken = pkg: pkg.override (args: {
--      melpaBuild = drv: args.melpaBuild (drv // {
--        meta = (drv.meta or {}) // { broken = true; };
--      });
-+  markBroken = pkg: if pkg != null then pkg.override (args: {
-+    melpaBuild = drv: args.melpaBuild (drv // {
-+      meta = (drv.meta or {}) // { broken = true; };
-     });
-+  }) else null;
- 
--    overrides = {
--      # Expects bash to be at /bin/bash
--      ac-rtags = markBroken super.ac-rtags;
-+  generateMelpa = lib.makeOverridable ({
-+    archiveJson ? ./recipes-archive-melpa.json
-+  }: let
- 
--      # upstream issue: mismatched filename
--      ack-menu = markBroken super.ack-menu;
-+    inherit (import ./libgenerated.nix lib self) melpaDerivation;
-+    super = lib.listToAttrs (map (melpaDerivation variant) (lib.importJSON archiveJson));
- 
--      airline-themes = super.airline-themes.override {
--        inherit (self.melpaPackages) powerline;
--      };
-+    generic = import ./melpa-generic.nix;
- 
--      # upstream issue: missing file header
--      bufshow = markBroken super.bufshow;
-+    overrides = rec {
-+      shared = {
-+        # Expects bash to be at /bin/bash
-+        ac-rtags = markBroken super.ac-rtags;
- 
--      # part of a larger package
--      caml = dontConfigure super.caml;
-+        airline-themes = super.airline-themes.override {
-+          inherit (self.melpaPackages) powerline;
-+        };
- 
--      # Expects bash to be at /bin/bash
--      company-rtags = markBroken super.company-rtags;
-+        # upstream issue: missing file header
-+        bufshow = markBroken super.bufshow;
- 
--      easy-kill-extras = super.easy-kill-extras.override {
--        inherit (self.melpaPackages) easy-kill;
--      };
-+        # part of a larger package
-+        caml = dontConfigure super.caml;
- 
--      editorconfig = super.editorconfig.overrideAttrs (attrs: {
--        propagatedUserEnvPkgs = [ external.editorconfig-core-c ];
--      });
-+        # Expects bash to be at /bin/bash
-+        company-rtags = markBroken super.company-rtags;
- 
--      egg = super.egg.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        easy-kill-extras = super.easy-kill-extras.override {
-+          inherit (self.melpaPackages) easy-kill;
-+        };
- 
--      # upstream issue: missing file header
--      elmine = markBroken super.elmine;
-+        # upstream issue: missing file header
-+        elmine = markBroken super.elmine;
- 
--      ess-R-data-view = super.ess-R-data-view.override {
--        inherit (self.melpaPackages) ess ctable popup;
--      };
-+        evil-magit = super.evil-magit.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
- 
--      evil-magit = super.evil-magit.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        ess-R-data-view = super.ess-R-data-view.override {
-+          inherit (self.melpaPackages) ess ctable popup;
-+        };
- 
--      # missing dependencies
--      evil-search-highlight-persist = super.evil-search-highlight-persist.overrideAttrs (attrs: {
--        packageRequires = with self; [ evil highlight ];
--      });
-+        # Expects bash to be at /bin/bash
-+        flycheck-rtags = markBroken super.flycheck-rtags;
- 
--      # Expects bash to be at /bin/bash
--      flycheck-rtags = markBroken super.flycheck-rtags;
-+        # build timeout
-+        graphene = markBroken super.graphene;
- 
--      forge = super.forge.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        # Build same version as Haskell package
-+        hindent = super.hindent.overrideAttrs (attrs: {
-+          version = external.hindent.version;
-+          src = external.hindent.src;
-+          packageRequires = [ self.haskell-mode ];
-+          propagatedUserEnvPkgs = [ external.hindent ];
-+        });
- 
--      # build timeout
--      graphene = markBroken super.graphene;
-+        # upstream issue: missing file header
-+        ido-complete-space-or-hyphen = markBroken super.ido-complete-space-or-hyphen;
- 
--      # upstream issue: mismatched filename
--      helm-lobsters = markBroken super.helm-lobsters;
-+        # upstream issue: missing file header
-+        initsplit = markBroken super.initsplit;
- 
--      # Expects bash to be at /bin/bash
--      helm-rtags = markBroken super.helm-rtags;
-+        # tries to write a log file to $HOME
-+        insert-shebang = super.insert-shebang.overrideAttrs (attrs: {
-+          HOME = "/tmp";
-+        });
- 
--      # Build same version as Haskell package
--      hindent = super.hindent.overrideAttrs (attrs: {
--        version = external.hindent.version;
--        src = external.hindent.src;
--        packageRequires = [ self.haskell-mode ];
--        propagatedUserEnvPkgs = [ external.hindent ];
--      });
-+        # Expects bash to be at /bin/bash
-+        ivy-rtags = markBroken super.ivy-rtags;
- 
--      # upstream issue: missing file header
--      ido-complete-space-or-hyphen = markBroken super.ido-complete-space-or-hyphen;
-+        # upstream issue: missing file header
-+        jsfmt = markBroken super.jsfmt;
- 
--      # upstream issue: missing file header
--      initsplit = super.initsplit;
-+        # upstream issue: missing file header
-+        maxframe = markBroken super.maxframe;
- 
--      # tries to write a log file to $HOME
--      insert-shebang = super.insert-shebang.overrideAttrs (attrs: {
--        HOME = "/tmp";
--      });
-+        magit = super.magit.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
- 
--      # Expects bash to be at /bin/bash
--      ivy-rtags = markBroken super.ivy-rtags;
-+        magit-todos = super.magit-todos.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
- 
--      # upstream issue: missing file header
--      jsfmt = markBroken super.jsfmt;
-+        magit-filenotify = super.magit-filenotify.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
- 
-       kubernetes = super.kubernetes.overrideAttrs (attrs: {
-         # searches for Git at build time
-@@ -138,169 +129,224 @@ self:
-       });
- 
-       # upstream issue: missing file header
--      maxframe = markBroken super.maxframe;
-+        mhc = super.mhc.override {
-+          inherit (self.melpaPackages) calfw;
-+        };
- 
--      magit =
--        super.magit.overrideAttrs (attrs: {
--          # searches for Git at build time
-+        # missing .NET
-+        nemerle = markBroken super.nemerle;
-+
-+        # part of a larger package
-+        notmuch = dontConfigure super.notmuch;
-+
-+        # missing OCaml
-+        ocp-indent = markBroken super.ocp-indent;
-+
-+        # upstream issue: missing file header
-+        qiita = markBroken super.qiita;
-+
-+        # upstream issue: missing file header
-+        speech-tagger = markBroken super.speech-tagger;
-+
-+        # upstream issue: missing file header
-+        stgit = markBroken super.stgit;
-+
-+        # upstream issue: missing file header
-+        tawny-mode = markBroken super.tawny-mode;
-+
-+        # upstream issue: missing file header
-+        textmate = markBroken super.textmate;
-+
-+        # missing OCaml
-+        utop = markBroken super.utop;
-+
-+        vdiff-magit = super.vdiff-magit.overrideAttrs (attrs: {
-           nativeBuildInputs =
-             (attrs.nativeBuildInputs or []) ++ [ external.git ];
-         });
- 
--      magit-annex = super.magit-annex.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        # upstream issue: missing file header
-+        voca-builder = markBroken super.voca-builder;
-+
-+        # upstream issue: missing file header
-+        window-numbering = markBroken super.window-numbering;
-+
-+        # Map legacy renames from emacs2nix since code generation was ported to emacs lisp
-+        _0blayout = super."0blayout";
-+        _0xc = super."0xc";
-+        _2048-game = super."2048-game";
-+        _4clojure = super."4clojure";
-+        at = super."@";
-+        desktop-plus = super."desktop+";
-+        ghub-plus = super."ghub+";
-+        git-gutter-plus = super."git-gutter+";
-+        git-gutter-fringe-plus = super."git-gutter-fringe+";
-+        ido-completing-read-plus = super."ido-completing-read+";
-+        image-plus = super."image+";
-+        image-dired-plus = super."image-dired+";
-+        markdown-mode-plus = super."markdown-mode+";
-+        package-plus = super."package+";
-+        rect-plus = super."rect+";
-+        term-plus = super."term+";
-+        term-plus-key-intercept = super."term+key-intercept";
-+        term-plus-mux = super."term+mux";
-+        xml-plus = super."xml+";
-+      };
- 
--      magit-gitflow = super.magit-gitflow.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+      stable = {
-+        # part of a larger package
-+        # upstream issue: missing package version
-+        cmake-mode = markBroken (dontConfigure super.cmake-mode);
- 
--      magithub = super.magithub.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        # upstream issue: missing file header
-+        connection = markBroken super.connection;
- 
--      magit-svn = super.magit-svn.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        # upstream issue: missing file header
-+        dictionary = markBroken super.dictionary;
- 
--      magit-todos = super.magit-todos.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        # missing git
-+        egg = markBroken super.egg;
- 
--      magit-filenotify = super.magit-filenotify.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        # upstream issue: missing dependency redshank
-+        emr = markBroken super.emr;
- 
--      mhc = super.mhc.override {
--        inherit (self.melpaPackages) calfw;
--      };
-+        # upstream issue: doesn't build
-+        eterm-256color = markBroken super.eterm-256color;
- 
--      # missing .NET
--      nemerle = markBroken super.nemerle;
-+        # upstream issue: missing dependency highlight
-+        evil-search-highlight-persist = markBroken super.evil-search-highlight-persist;
- 
--      # part of a larger package
--      notmuch = dontConfigure super.notmuch;
-+        # upstream issue: missing dependency highlight
-+        floobits  = markBroken super.floobits;
- 
--      # missing OCaml
--      ocp-indent = markBroken super.ocp-indent;
-+        # missing OCaml
-+        flycheck-ocaml = markBroken super.flycheck-ocaml;
- 
--      orgit =
--        (super.orgit.overrideAttrs (attrs: {
--          # searches for Git at build time
--          nativeBuildInputs =
--            (attrs.nativeBuildInputs or []) ++ [ external.git ];
--         }));
-+        # upstream issue: missing dependency
-+        fold-dwim-org = markBroken super.fold-dwim-org;
- 
--      # tries to write to $HOME
--      php-auto-yasnippets = super.php-auto-yasnippets.overrideAttrs (attrs: {
--        HOME = "/tmp";
--      });
-+        # build timeout
-+        graphene = markBroken super.graphene;
- 
--      # upstream issue: mismatched filename
--      processing-snippets = markBroken super.processing-snippets;
-+        # Expects bash to be at /bin/bash
-+        helm-rtags = markBroken super.helm-rtags;
- 
--      # upstream issue: missing file header
--      qiita = markBroken super.qiita;
-+        # upstream issue: missing file header
-+        link = markBroken super.link;
- 
--      racer = super.racer.overrideAttrs (attrs: {
--        postPatch = attrs.postPatch or "" + ''
--          substituteInPlace racer.el \
--            --replace /usr/local/src/rust/src ${external.rustPlatform.rustcSrc}
--        '';
--      });
-+        # missing OCaml
-+        merlin = markBroken super.merlin;
- 
--      # upstream issue: missing file footer
--      seoul256-theme = markBroken super.seoul256-theme;
-+        # upstream issue: missing file header
-+        po-mode = markBroken super.po-mode;
- 
--      spaceline = super.spaceline.override {
--        inherit (self.melpaPackages) powerline;
-+        # upstream issue: truncated file
-+        powershell = markBroken super.powershell;
-       };
- 
--      # upstream issue: missing file header
--      speech-tagger = markBroken super.speech-tagger;
-+      unstable = shared // {
-+        # upstream issue: mismatched filename
-+        ack-menu = markBroken super.ack-menu;
- 
--      # upstream issue: missing file header
--      stgit = markBroken super.stgit;
-+        editorconfig = super.editorconfig.overrideAttrs (attrs: {
-+          propagatedUserEnvPkgs = [ external.editorconfig-core-c ];
-+        });
- 
--      # upstream issue: missing file header
--      tawny-mode = markBroken super.tawny-mode;
-+        egg = super.egg.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
- 
--      # upstream issue: missing file header
--      textmate = markBroken super.textmate;
-+        # missing dependencies
-+        evil-search-highlight-persist = super.evil-search-highlight-persist.overrideAttrs (attrs: {
-+          packageRequires = with self; [ evil highlight ];
-+        });
- 
--      treemacs-magit = super.treemacs-magit.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
-+        forge = super.forge.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
-+
-+        # upstream issue: mismatched filename
-+        helm-lobsters = markBroken super.helm-lobsters;
- 
--      # missing OCaml
--      utop = markBroken super.utop;
-+        # Expects bash to be at /bin/bash
-+        helm-rtags = markBroken super.helm-rtags;
- 
--      vdiff-magit =
--        (super.vdiff-magit.overrideAttrs (attrs: {
-+        magit-annex = super.magit-annex.overrideAttrs (attrs: {
-+          # searches for Git at build time
-           nativeBuildInputs =
-             (attrs.nativeBuildInputs or []) ++ [ external.git ];
--        }));
-+        });
- 
--      # upstream issue: missing file header
--      voca-builder = markBroken super.voca-builder;
-+        magit-gitflow = super.magit-gitflow.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
- 
--      # upstream issue: missing file header
--      window-numbering = markBroken super.window-numbering;
--
--      w3m = super.w3m.override (args: {
--        melpaBuild = drv: args.melpaBuild (drv // {
--          prePatch =
--            let w3m = "${lib.getBin external.w3m}/bin/w3m"; in ''
--              substituteInPlace w3m.el \
--                --replace 'defcustom w3m-command nil' \
--                          'defcustom w3m-command "${w3m}"'
--            '';
-+        magithub = super.magithub.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-         });
--      });
- 
--      # Map legacy renames from emacs2nix since code generation was ported to emacs lisp
--      _0blayout = super."0blayout";
--      _0xc = super."0xc";
--      _2048-game = super."2048-game";
--      _4clojure = super."4clojure";
--      at = super."@";
--      desktop-plus = super."desktop+";
--      # filesets-plus = super."filesets+";
--      ghub-plus = super."ghub+";
--      git-gutter-plus = super."git-gutter+";
--      git-gutter-fringe-plus = super."git-gutter-fringe+";
--      ido-completing-read-plus = super."ido-completing-read+";
--      image-plus = super."image+";
--      image-dired-plus = super."image-dired+";
--      markdown-mode-plus = super."markdown-mode+";
--      package-plus = super."package+";
--      rect-plus = super."rect+";
--      term-plus = super."term+";
--      term-plus-key-intercept = super."term+key-intercept";
--      term-plus-mux = super."term+mux";
--      xml-plus = super."xml+";
-+        magit-svn = super.magit-svn.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
-+
-+        orgit =
-+          (super.orgit.overrideAttrs (attrs: {
-+            # searches for Git at build time
-+            nativeBuildInputs =
-+              (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+           }));
-+
-+        # tries to write to $HOME
-+        php-auto-yasnippets = super.php-auto-yasnippets.overrideAttrs (attrs: {
-+          HOME = "/tmp";
-+        });
-+
-+        # upstream issue: mismatched filename
-+        processing-snippets = markBroken super.processing-snippets;
-+
-+        racer = super.racer.overrideAttrs (attrs: {
-+          postPatch = attrs.postPatch or "" + ''
-+            substituteInPlace racer.el \
-+              --replace /usr/local/src/rust/src ${external.rustPlatform.rustcSrc}
-+          '';
-+        });
-+
-+        # upstream issue: missing file footer
-+        seoul256-theme = markBroken super.seoul256-theme;
-+
-+        spaceline = super.spaceline.override {
-+          inherit (self.melpaPackages) powerline;
-+        };
- 
-+        treemacs-magit = super.treemacs-magit.overrideAttrs (attrs: {
-+          # searches for Git at build time
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        });
-+
-+        w3m = super.w3m.override (args: {
-+          melpaBuild = drv: args.melpaBuild (drv // {
-+            prePatch =
-+              let w3m = "${lib.getBin external.w3m}/bin/w3m"; in ''
-+                substituteInPlace w3m.el \
-+                  --replace 'defcustom w3m-command nil' \
-+                            'defcustom w3m-command "${w3m}"'
-+              '';
-+          });
-+        });
-+      };
-     };
- 
--    melpaPackages =
--      removeAttrs (super // overrides)
--      [
--        "show-marks"  # missing dependency: fm
--        "lenlen-theme"  # missing dependency: color-theme-solarized
--      ];
--  in
--    melpaPackages // { inherit melpaPackages; }
-+  in super // overrides."${variant}");
-+
-+in generateMelpa { }
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-deleted file mode 100644
-index 8f52f2d3489f..000000000000
---- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-+++ /dev/null
-@@ -1,235 +0,0 @@
--/*
--
--# Updating
--
--To update the list of packages from MELPA,
--
--
--1. Run ./update-melpa
--2. Check for evaluation errors:
--env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPackagesNg.melpaStablePackages
--env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPackagesNg.melpaPackages
--3. `git commit -m "melpa-packages: $(date -Idate)" recipes-archive-melpa.json`
--
--*/
--
--{ lib, external }:
--
--self:
--
--  let
--    inherit (import ./libgenerated.nix lib self) melpaDerivation;
--    imported = lib.listToAttrs (map (melpaDerivation "stable")
--                                    (lib.importJSON ./recipes-archive-melpa.json));
--    super = imported;
--
--    dontConfigure = pkg: pkg.override (args: {
--      melpaBuild = drv: args.melpaBuild (drv // {
--        configureScript = "true";
--      });
--    });
--
--    markBroken = pkg: if pkg != null then pkg.override (args: {
--      melpaBuild = drv: args.melpaBuild (drv // {
--        meta = (drv.meta or {}) // { broken = true; };
--      });
--    }) else null;
--
--    overrides = {
--      # Expects bash to be at /bin/bash
--      ac-rtags = markBroken super.ac-rtags;
--
--      airline-themes = super.airline-themes.override {
--        inherit (self.melpaPackages) powerline;
--      };
--
--      # upstream issue: missing file header
--      bufshow = markBroken super.bufshow;
--
--      # part of a larger package
--      caml = dontConfigure super.caml;
--
--      # part of a larger package
--      # upstream issue: missing package version
--      cmake-mode = markBroken (dontConfigure super.cmake-mode);
--
--      # Expects bash to be at /bin/bash
--      company-rtags = markBroken super.company-rtags;
--
--      # upstream issue: missing file header
--      connection = markBroken super.connection;
--
--      # upstream issue: missing file header
--      dictionary = markBroken super.dictionary;
--
--      easy-kill-extras = super.easy-kill-extras.override {
--        inherit (self.melpaPackages) easy-kill;
--      };
--
--      # missing git
--      egg = markBroken super.egg;
--
--      # upstream issue: missing file header
--      elmine = markBroken super.elmine;
--
--      # upstream issue: missing dependency redshank
--      emr = markBroken super.emr;
--
--      ess-R-data-view = super.ess-R-data-view.override {
--        inherit (self.melpaPackages) ess ctable popup;
--      };
--
--      # upstream issue: doesn't build
--      eterm-256color = markBroken super.eterm-256color;
--
--      # upstream issue: missing dependency highlight
--      evil-search-highlight-persist = markBroken super.evil-search-highlight-persist;
--
--      # upstream issue: missing dependency highlight
--      floobits  = markBroken super.floobits;
--
--      # missing OCaml
--      flycheck-ocaml = markBroken super.flycheck-ocaml;
--
--      # Expects bash to be at /bin/bash
--      flycheck-rtags = markBroken super.flycheck-rtags;
--
--      # upstream issue: missing dependency
--      fold-dwim-org = markBroken super.fold-dwim-org;
--
--      # build timeout
--      graphene = markBroken super.graphene;
--
--      # Expects bash to be at /bin/bash
--      helm-rtags = markBroken super.helm-rtags;
--
--      # Build same version as Haskell package
--      hindent = super.hindent.overrideAttrs (attrs: {
--        version = external.hindent.version;
--        src = external.hindent.src;
--        packageRequires = [ self.haskell-mode ];
--        propagatedUserEnvPkgs = [ external.hindent ];
--      });
--
--      # upstream issue: missing file header
--      ido-complete-space-or-hyphen = markBroken super.ido-complete-space-or-hyphen;
--
--      # upstream issue: missing file header
--      initsplit = markBroken super.initsplit;
--
--      # upstream issue: recipe fails
--      insert-shebang = markBroken super.insert-shebang;
--
--      # Expects bash to be at /bin/bash
--      ivy-rtags = markBroken super.ivy-rtags;
--
--      # upstream issue: missing file header
--      jsfmt = markBroken super.jsfmt;
--
--      # upstream issue: missing file header
--      link = markBroken super.link;
--
--      # upstream issue: missing file header
--      maxframe = markBroken super.maxframe;
--
--      magit =
--        (super.magit.override {
--          # version of magit-popup needs to match magit
--          # https://github.com/magit/magit/issues/3286
--          inherit (self.melpaStablePackages) magit-popup;
--        }).overrideAttrs (attrs: {
--          # searches for Git at build time
--          nativeBuildInputs =
--            (attrs.nativeBuildInputs or []) ++ [ external.git ];
--        });
--
--      magit-todos = super.magit-todos.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
--
--      magit-filenotify = super.magit-filenotify.overrideAttrs (attrs: {
--        # searches for Git at build time
--        nativeBuildInputs =
--          (attrs.nativeBuildInputs or []) ++ [ external.git ];
--      });
--
--      # missing OCaml
--      merlin = markBroken super.merlin;
--
--      mhc = super.mhc.override {
--        inherit (self.melpaPackages) calfw;
--      };
--
--      # missing .NET
--      nemerle = markBroken super.nemerle;
--
--      # part of a larger package
--      notmuch = dontConfigure super.notmuch;
--
--      # missing OCaml
--      ocp-indent = markBroken super.ocp-indent;
--
--      # upstream issue: missing file header
--      po-mode = markBroken super.po-mode;
--
--      # upstream issue: truncated file
--      powershell = markBroken super.powershell;
--
--      # upstream issue: missing file header
--      qiita = markBroken super.qiita;
--
--      # upstream issue: missing file header
--      speech-tagger = markBroken super.speech-tagger;
--
--      # upstream issue: missing file header
--      stgit = markBroken super.stgit;
--
--      # upstream issue: missing file header
--      tawny-mode = markBroken super.tawny-mode;
--
--      # upstream issue: missing file header
--      textmate = markBroken super.textmate;
--
--      # missing OCaml
--      utop = markBroken super.utop;
--
--      vdiff-magit =
--        (super.vdiff-magit.overrideAttrs (attrs: {
--          nativeBuildInputs =
--            (attrs.nativeBuildInputs or []) ++ [ external.git ];
--        }));
--
--      # upstream issue: missing file header
--      voca-builder = markBroken super.voca-builder;
--
--      # upstream issue: missing file header
--      window-numbering = markBroken super.window-numbering;
--
--      # Map legacy renames from emacs2nix since code generation was ported to emacs lisp
--      _0blayout = super."0blayout";
--      _0xc = super."0xc";
--      _2048-game = super."2048-game";
--      _4clojure = super."4clojure";
--      at = super."@";
--      desktop-plus = super."desktop+";
--      ghub-plus = super."ghub+";
--      git-gutter-plus = super."git-gutter+";
--      git-gutter-fringe-plus = super."git-gutter-fringe+";
--      ido-completing-read-plus = super."ido-completing-read+";
--      image-plus = super."image+";
--      image-dired-plus = super."image-dired+";
--      markdown-mode-plus = super."markdown-mode+";
--      package-plus = super."package+";
--      rect-plus = super."rect+";
--      term-plus = super."term+";
--      term-plus-key-intercept = super."term+key-intercept";
--      term-plus-mux = super."term+mux";
--      xml-plus = super."xml+";
--
--    };
--
--    melpaStablePackages = super // overrides;
--  in
--    melpaStablePackages // { inherit melpaStablePackages; }
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index e1b939544484..23e00708949f 100644
+index 23e00708949f..900cd3e01cab 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -49,13 +49,18 @@ let
-     inherit lib stdenv texinfo;
-   };
+@@ -70,393 +70,393 @@ let
  
--  melpaStablePackages = import ../applications/editors/emacs-modes/melpa-stable-packages.nix {
-+  # Contains both melpa stable & unstable
-+  melpaGeneric = import ../applications/editors/emacs-modes/melpa-packages.nix {
-     inherit external lib;
-   };
+   packagesFun = self: with self; {
  
--  melpaPackages = import ../applications/editors/emacs-modes/melpa-packages.nix {
--    inherit external lib;
--  };
-+  melpaStablePackages = self: let
-+    m = melpaGeneric "stable" self;
-+  in {melpaStablePackages = m;} // m;
+-  inherit emacs melpaBuild trivialBuild;
+-
+-  emacsWithPackages = emacsWithPackages self;
+-
+-  ## START HERE
+-
+-  pdf-tools = melpaBuild rec {
+-    pname = "pdf-tools";
+-    version = "0.90";
+-    src = fetchFromGitHub {
+-      owner = "politza";
+-      repo = "pdf-tools";
+-      rev = "v${version}";
+-      sha256 = "0iv2g5kd14zk3r5dzdw7b7hk4b5w7qpbilcqkja46jgxbb6xnpl9";
+-    };
+-    nativeBuildInputs = [ external.pkgconfig ];
+-    buildInputs = with external; [ autoconf automake libpng zlib poppler ];
+-    preBuild = "make server/epdfinfo";
+-    recipe = writeText "recipe" ''
+-      (pdf-tools
+-       :repo "politza/pdf-tools" :fetcher github
+-       :files ("lisp/pdf-*.el" "server/epdfinfo"))
+-    '';
+-    packageRequires = [ tablist let-alist ];
+-    meta = {
+-      description = "Emacs support library for PDF files";
+-      license = gpl3;
++    inherit emacs melpaBuild trivialBuild;
 +
-+  melpaPackages = self: let
-+    m = melpaGeneric "unstable" self;
-+  in {melpaPackages = m;} // m;
++    emacsWithPackages = emacsWithPackages self;
++
++    ## START HERE
++
++    pdf-tools = melpaBuild rec {
++      pname = "pdf-tools";
++      version = "0.90";
++      src = fetchFromGitHub {
++        owner = "politza";
++        repo = "pdf-tools";
++        rev = "v${version}";
++        sha256 = "0iv2g5kd14zk3r5dzdw7b7hk4b5w7qpbilcqkja46jgxbb6xnpl9";
++      };
++      nativeBuildInputs = [ external.pkgconfig ];
++      buildInputs = with external; [ autoconf automake libpng zlib poppler ];
++      preBuild = "make server/epdfinfo";
++      recipe = writeText "recipe" ''
++        (pdf-tools
++        :repo "politza/pdf-tools" :fetcher github
++        :files ("lisp/pdf-*.el" "server/epdfinfo"))
++      '';
++      packageRequires = [ tablist let-alist ];
++      meta = {
++        description = "Emacs support library for PDF files";
++        license = gpl3;
++      };
+     };
+-  };
  
-   orgPackages = import ../applications/editors/emacs-modes/org-packages.nix { };
+-  elisp-ffi = melpaBuild rec {
+-    pname = "elisp-ffi";
+-    version = "1.0.0";
+-    src = fetchFromGitHub {
++    elisp-ffi = melpaBuild rec {
++      pname = "elisp-ffi";
++      version = "1.0.0";
++      src = fetchFromGitHub {
+         owner = "skeeto";
+         repo = "elisp-ffi";
+         rev = "${version}";
+         sha256 = "0z2n3h5l5fj8wl8i1ilfzv11l3zba14sgph6gz7dx7q12cnp9j22";
+-    };
+-    buildInputs = [ external.libffi ];
+-    preBuild = "make";
+-    recipe = writeText "recipe" ''
+-      (elisp-ffi
+-      :repo "skeeto/elisp-ffi"
+-      :fetcher github
+-      :files ("ffi-glue" "ffi.el"))
+-    '';
+-    meta = {
+-      description = "Emacs Lisp Foreign Function Interface";
+-      longDescription = ''
+-      This library provides an FFI for Emacs Lisp so that Emacs
+-      programs can invoke functions in native libraries. It works by
+-      driving a subprocess to do the heavy lifting, passing result
+-      values on to Emacs.
++      };
++      buildInputs = [ external.libffi ];
++      preBuild = "make";
++      recipe = writeText "recipe" ''
++        (elisp-ffi
++        :repo "skeeto/elisp-ffi"
++        :fetcher github
++        :files ("ffi-glue" "ffi.el"))
+       '';
+-      license = publicDomain;
++      meta = {
++        description = "Emacs Lisp Foreign Function Interface";
++        longDescription = ''
++          This library provides an FFI for Emacs Lisp so that Emacs
++          programs can invoke functions in native libraries. It works by
++          driving a subprocess to do the heavy lifting, passing result
++          values on to Emacs.
++        '';
++        license = publicDomain;
++      };
+     };
+-  };
  
-@@ -455,12 +460,11 @@ let
+-  agda2-mode = with external; trivialBuild {
+-    pname = "agda-mode";
+-    version = Agda.version;
++    agda2-mode = with external; trivialBuild {
++      pname = "agda-mode";
++      version = Agda.version;
+ 
+-    phases = [ "buildPhase" "installPhase" ];
++      phases = [ "buildPhase" "installPhase" ];
+ 
+-    # already byte-compiled by Agda builder
+-    buildPhase = ''
+-      agda=`${Agda}/bin/agda-mode locate`
+-      cp `dirname $agda`/*.el* .
+-    '';
+-
+-    meta = {
+-      description = "Agda2-mode for Emacs extracted from Agda package";
+-      longDescription = ''
+-        Wrapper packages that liberates init.el from `agda-mode locate` magic.
+-        Simply add this to user profile or systemPackages and do `(require 'agda2)` in init.el.
++      # already byte-compiled by Agda builder
++      buildPhase = ''
++        agda=`${Agda}/bin/agda-mode locate`
++        cp `dirname $agda`/*.el* .
+       '';
+-      homepage = Agda.meta.homepage;
+-      license = Agda.meta.license;
+-    };
+-  };
+ 
+-  emacsql-sqlite = melpaBuild rec {
+-    pname = "emacsql-sqlite";
+-    ename = "emacsql-sqlite";
+-    version = "20180128.1252";
+-    src = fetchFromGitHub {
+-      owner = "skeeto";
+-      repo = "emacsql";
+-      rev = "62d39157370219a1680265fa593f90ccd51457da";
+-      sha256 = "0ghl3g8n8wlw8rnmgbivlrm99wcwn93bv8flyalzs0z9j7p7fdq9";
+-    };
+-    recipe = fetchurl {
+-      url = "https://raw.githubusercontent.com/milkypostman/melpa/3cfa28c7314fa57fa9a3aaaadf9ef83f8ae541a9/recipes/emacsql-sqlite";
+-      sha256 = "1y81nabzzb9f7b8azb9giy23ckywcbrrg4b88gw5qyjizbb3h70x";
+-      name = "recipe";
++      meta = {
++        description = "Agda2-mode for Emacs extracted from Agda package";
++        longDescription = ''
++          Wrapper packages that liberates init.el from `agda-mode locate` magic.
++          Simply add this to user profile or systemPackages and do `(require 'agda2)` in init.el.
++        '';
++        homepage = Agda.meta.homepage;
++        license = Agda.meta.license;
++      };
+     };
+-    preBuild = ''
+-      cd sqlite
+-      make
+-    '';
+-    stripDebugList = [ "share" ];
+-    packageRequires = [ emacs emacsql ];
+-    meta = {
+-      homepage = "https://melpa.org/#/emacsql-sqlite";
+-      license = lib.licenses.free;
+-    };
+-  };
+ 
+-  elpy = melpaBuild rec {
+-    pname   = "elpy";
+-    version = external.elpy.version;
+-    src = fetchFromGitHub {
+-      owner  = "jorgenschaefer";
+-      repo   = pname;
+-      rev    = "39ea47c73f040ce8dcc1c2d2639ebc0eb57ab8c8";
+-      sha256 = "0q3av1qv4m6aj4bil608f688hjpr5px8zqnnrdqx784nz98rpjrs";
+-    };
+-    recipe = writeText "recipe" ''
+-      (elpy :repo "jorgenschaefer/elpy" :fetcher github)
+-    '';
+-
+-    patchPhase = ''
+-      for file in elpy.el elpy-pkg.el; do
+-        substituteInPlace $file \
+-            --replace "company \"0.8.2\"" "company \"${company.version}\"" \
+-            --replace "find-file-in-project \"3.3\"" "find-file-in-project \"${(melpaPackages self).find-file-in-project.version}\"" \
+-            --replace "highlight-indentation \"0.5.0\"" "highlight-indentation \"${highlight-indentation.version}\"" \
+-            --replace "pyvenv \"1.3\"" "pyvenv \"${pyvenv.version}\"" \
+-            --replace "yasnippet \"0.8.0\"" "yasnippet \"${yasnippet.version}\""
+-     done
+-    '';
+-
+-    packageRequires = [
+-      company find-file-in-project highlight-indentation pyvenv yasnippet
+-    ];
+-
+-    propagatedUserEnvPkgs = [ external.elpy ] ++ packageRequires;
+-
+-    meta = {
+-      description = "Emacs Python Development Environment";
+-      longDescription = ''
+-        Elpy is an Emacs package to bring powerful Python editing to Emacs.
+-        It combines a number of other packages, both written in Emacs Lisp as
+-        well as Python.
++    emacsql-sqlite = melpaBuild rec {
++      pname = "emacsql-sqlite";
++      ename = "emacsql-sqlite";
++      version = "20180128.1252";
++      src = fetchFromGitHub {
++        owner = "skeeto";
++        repo = "emacsql";
++        rev = "62d39157370219a1680265fa593f90ccd51457da";
++        sha256 = "0ghl3g8n8wlw8rnmgbivlrm99wcwn93bv8flyalzs0z9j7p7fdq9";
++      };
++      recipe = fetchurl {
++        url = "https://raw.githubusercontent.com/milkypostman/melpa/3cfa28c7314fa57fa9a3aaaadf9ef83f8ae541a9/recipes/emacsql-sqlite";
++        sha256 = "1y81nabzzb9f7b8azb9giy23ckywcbrrg4b88gw5qyjizbb3h70x";
++        name = "recipe";
++      };
++      preBuild = ''
++        cd sqlite
++        make
+       '';
+-      license = gpl3Plus;
++      stripDebugList = [ "share" ];
++      packageRequires = [ emacs emacsql ];
++      meta = {
++        homepage = "https://melpa.org/#/emacsql-sqlite";
++        license = lib.licenses.free;
++      };
+     };
+-  };
+ 
+-  emacs-libvterm = callPackage ../applications/editors/emacs-modes/emacs-libvterm { };
++    elpy = melpaBuild rec {
++      pname   = "elpy";
++      version = external.elpy.version;
++      src = fetchFromGitHub {
++        owner  = "jorgenschaefer";
++        repo   = pname;
++        rev    = "39ea47c73f040ce8dcc1c2d2639ebc0eb57ab8c8";
++        sha256 = "0q3av1qv4m6aj4bil608f688hjpr5px8zqnnrdqx784nz98rpjrs";
++      };
++      recipe = writeText "recipe" ''
++        (elpy :repo "jorgenschaefer/elpy" :fetcher github)
++      '';
+ 
+-  evil-jumper = melpaBuild rec {
+-    pname   = "evil-jumper";
+-    version = "20151017";
+-    src = fetchFromGitHub {
+-      owner  = "bling";
+-      repo   = pname;
+-      rev    = "fcadf2d93aaea3ba88a2ae63a860b9c1f0568167";
+-      sha256 = "0axx6cc9z9c1wh7qgm6ya54dsp3bn82bnb0cwj1rpv509qqmwgsj";
+-    };
+-    recipe = writeText "recipe" ''
+-      (evil-jumper :repo "bling/evil-jumper" :fetcher github)
+-    '';
+-    packageRequires = [ evil ];
+-    meta = {
+-      description = "Jump across buffer boundaries and revive dead buffers if necessary";
+-      license = gpl3Plus;
+-    };
+-  };
++      patchPhase = ''
++        for file in elpy.el elpy-pkg.el; do
++          substituteInPlace $file \
++              --replace "company \"0.8.2\"" "company \"${company.version}\"" \
++              --replace "find-file-in-project \"3.3\"" "find-file-in-project \"${(melpaPackages self).find-file-in-project.version}\"" \
++              --replace "highlight-indentation \"0.5.0\"" "highlight-indentation \"${highlight-indentation.version}\"" \
++              --replace "pyvenv \"1.3\"" "pyvenv \"${pyvenv.version}\"" \
++              --replace "yasnippet \"0.8.0\"" "yasnippet \"${yasnippet.version}\""
++       done
++      '';
+ 
+-  ess-R-object-popup =
+-    callPackage ../applications/editors/emacs-modes/ess-R-object-popup { };
+-
+-  filesets-plus = callPackage ../applications/editors/emacs-modes/filesets-plus { };
+-
+-  font-lock-plus = callPackage ../applications/editors/emacs-modes/font-lock-plus { };
+-
+-  ghc-mod = melpaBuild rec {
+-    pname = "ghc";
+-    version = external.ghc-mod.version;
+-    src = external.ghc-mod.src;
+-    packageRequires = [ haskell-mode ];
+-    propagatedUserEnvPkgs = [ external.ghc-mod ];
+-    recipe = writeText "recipe" ''
+-      (ghc-mod :repo "DanielG/ghc-mod" :fetcher github :files ("elisp/*.el"))
+-    '';
+-    fileSpecs = [ "elisp/*.el" ];
+-    meta = {
+-      description = "An extension of haskell-mode that provides completion of symbols and documentation browsing";
+-      license = bsd3;
++      packageRequires = [
++        company find-file-in-project highlight-indentation pyvenv yasnippet
++      ];
++
++      propagatedUserEnvPkgs = [ external.elpy ] ++ packageRequires;
++
++      meta = {
++        description = "Emacs Python Development Environment";
++        longDescription = ''
++          Elpy is an Emacs package to bring powerful Python editing to Emacs.
++          It combines a number of other packages, both written in Emacs Lisp as
++          well as Python.
++        '';
++        license = gpl3Plus;
++      };
+     };
+-  };
+ 
+-  haskell-unicode-input-method = melpaBuild rec {
+-    pname = "emacs-haskell-unicode-input-method";
+-    version = "20110905.2307";
+-    src = fetchFromGitHub {
+-      owner = "roelvandijk";
+-      repo = "emacs-haskell-unicode-input-method";
+-      rev = "d8d168148c187ed19350bb7a1a190217c2915a63";
+-      sha256 = "09b7bg2s9aa4s8f2kdqs4xps3jxkq5wsvbi87ih8b6id38blhf78";
+-    };
+-    recipe = writeText "recipe" ''
+-      (haskell-unicode-input-method
+-       :repo "roelvandijk/emacs-haskell-unicode-input-method"
+-       :fetcher github)
+-    '';
+-    packageRequires = [];
+-    meta = {
+-      homepage = "https://melpa.org/#haskell-unicode-input-method/";
+-      license = lib.licenses.free;
++    emacs-libvterm = callPackage ../applications/editors/emacs-modes/emacs-libvterm { };
++
++    evil-jumper = melpaBuild rec {
++      pname   = "evil-jumper";
++      version = "20151017";
++      src = fetchFromGitHub {
++        owner  = "bling";
++        repo   = pname;
++        rev    = "fcadf2d93aaea3ba88a2ae63a860b9c1f0568167";
++        sha256 = "0axx6cc9z9c1wh7qgm6ya54dsp3bn82bnb0cwj1rpv509qqmwgsj";
++      };
++      recipe = writeText "recipe" ''
++        (evil-jumper :repo "bling/evil-jumper" :fetcher github)
++      '';
++      packageRequires = [ evil ];
++      meta = {
++        description = "Jump across buffer boundaries and revive dead buffers if necessary";
++        license = gpl3Plus;
++      };
+     };
+-  };
+ 
+-  hexrgb = callPackage ../applications/editors/emacs-modes/hexrgb { };
++    ess-R-object-popup =
++      callPackage ../applications/editors/emacs-modes/ess-R-object-popup { };
+ 
+-  header2 = callPackage ../applications/editors/emacs-modes/header2 { };
++    filesets-plus = callPackage ../applications/editors/emacs-modes/filesets-plus { };
+ 
+-  helm-words = callPackage ../applications/editors/emacs-modes/helm-words { };
++    font-lock-plus = callPackage ../applications/editors/emacs-modes/font-lock-plus { };
+ 
+-  icicles = callPackage ../applications/editors/emacs-modes/icicles { };
+-
+-  irony = melpaBuild rec {
+-    pname = "irony";
+-    ename = "irony";
+-    version = "20190516";
+-    src = fetchFromGitHub {
+-      owner = "Sarcasm";
+-      repo = "irony-mode";
+-      rev = "c3ae899b61124a747ebafc705086345e460ac08e";
+-      sha256 = "06ld83vzyklfmrfi6pp893mvlnhacv9if75c9pbipjvy6nwfb63r";
+-    };
+-    recipe = fetchurl {
+-      url = "https://raw.githubusercontent.com/milkypostman/melpa/3cfa28c7314fa57fa9a3aaaadf9ef83f8ae541a9/recipes/irony";
+-      sha256 = "1xcxrdrs7imi31nxpszgpaywq4ivni75hrdl4zzrf103xslqpl8a";
+-      name = "recipe";
++    ghc-mod = melpaBuild rec {
++      pname = "ghc";
++      version = external.ghc-mod.version;
++      src = external.ghc-mod.src;
++      packageRequires = [ haskell-mode ];
++      propagatedUserEnvPkgs = [ external.ghc-mod ];
++      recipe = writeText "recipe" ''
++        (ghc-mod :repo "DanielG/ghc-mod" :fetcher github :files ("elisp/*.el"))
++      '';
++      fileSpecs = [ "elisp/*.el" ];
++      meta = {
++        description = "An extension of haskell-mode that provides completion of symbols and documentation browsing";
++        license = bsd3;
++      };
+     };
+-    preConfigure = ''
+-      cd server
+-    '';
+-    preBuild = ''
+-      make
+-    '';
+-    postInstall = ''
+-      mkdir -p $out
+-      mv $out/share/emacs/site-lisp/elpa/*/server/bin $out
+-      rm -rf $out/share/emacs/site-lisp/elpa/*/server
+-    '';
+-    preCheck = ''
+-      cd source/server
+-    '';
+-    dontUseCmakeBuildDir = true;
+-    doCheck = true;
+-    packageRequires = [ emacs ];
+-    nativeBuildInputs = [ external.cmake external.llvmPackages.llvm external.llvmPackages.clang ];
+-    meta = {
+-      homepage = "https://melpa.org/#/irony";
+-      license = lib.licenses.gpl3;
++
++    haskell-unicode-input-method = melpaBuild rec {
++      pname = "emacs-haskell-unicode-input-method";
++      version = "20110905.2307";
++      src = fetchFromGitHub {
++        owner = "roelvandijk";
++        repo = "emacs-haskell-unicode-input-method";
++        rev = "d8d168148c187ed19350bb7a1a190217c2915a63";
++        sha256 = "09b7bg2s9aa4s8f2kdqs4xps3jxkq5wsvbi87ih8b6id38blhf78";
++      };
++      recipe = writeText "recipe" ''
++        (haskell-unicode-input-method
++         :repo "roelvandijk/emacs-haskell-unicode-input-method"
++         :fetcher github)
++      '';
++      packageRequires = [];
++      meta = {
++        homepage = "https://melpa.org/#haskell-unicode-input-method/";
++        license = lib.licenses.free;
++      };
+     };
+-  };
+ 
+-  redshank = callPackage ../applications/editors/emacs-modes/redshank { };
++    hexrgb = callPackage ../applications/editors/emacs-modes/hexrgb { };
++
++    header2 = callPackage ../applications/editors/emacs-modes/header2 { };
++
++    helm-words = callPackage ../applications/editors/emacs-modes/helm-words { };
++
++    icicles = callPackage ../applications/editors/emacs-modes/icicles { };
++
++    irony = melpaBuild rec {
++      pname = "irony";
++      ename = "irony";
++      version = "20190516";
++      src = fetchFromGitHub {
++        owner = "Sarcasm";
++        repo = "irony-mode";
++        rev = "c3ae899b61124a747ebafc705086345e460ac08e";
++        sha256 = "06ld83vzyklfmrfi6pp893mvlnhacv9if75c9pbipjvy6nwfb63r";
++      };
++      recipe = fetchurl {
++        url = "https://raw.githubusercontent.com/milkypostman/melpa/3cfa28c7314fa57fa9a3aaaadf9ef83f8ae541a9/recipes/irony";
++        sha256 = "1xcxrdrs7imi31nxpszgpaywq4ivni75hrdl4zzrf103xslqpl8a";
++        name = "recipe";
++      };
++      preConfigure = ''
++        cd server
++      '';
++      preBuild = ''
++        make
++      '';
++      postInstall = ''
++        mkdir -p $out
++        mv $out/share/emacs/site-lisp/elpa/*/server/bin $out
++        rm -rf $out/share/emacs/site-lisp/elpa/*/server
++      '';
++      preCheck = ''
++        cd source/server
++      '';
++      dontUseCmakeBuildDir = true;
++      doCheck = true;
++      packageRequires = [ emacs ];
++      nativeBuildInputs = [ external.cmake external.llvmPackages.llvm external.llvmPackages.clang ];
++      meta = {
++        homepage = "https://melpa.org/#/irony";
++        license = lib.licenses.gpl3;
++      };
++    };
+ 
+-  rtags = melpaBuild rec {
+-    pname = "rtags";
+-    version = "2.12";
+-    src = external.rtags.src;
++    redshank = callPackage ../applications/editors/emacs-modes/redshank { };
+ 
+-    dontConfigure = true;
++    rtags = melpaBuild rec {
++      pname = "rtags";
++      version = "2.12";
++      src = external.rtags.src;
+ 
+-    propagatedUserEnvPkgs = [ external.rtags ];
+-    recipe = writeText "recipe" ''
+-      (rtags
+-       :repo "andersbakken/rtags" :fetcher github
+-       :files ("src/*.el"))
+-    '';
+-    inherit (external.rtags) meta;
+-  };
++      dontConfigure = true;
+ 
+-  lcs = melpaBuild rec {
+-    pname   = "lcs";
+-    version = circe.version;
+-    src     = circe.src;
+-    recipe  = writeText "recipe" ''
+-      (lcs :repo "jorgenschaefer/circe" :fetcher github :files ("lcs.el"))
+-    '';
+-    meta = {
+-      description = "Longest Common Sequence (LCS) library for Emacs";
+-      license = gpl3Plus;
++      propagatedUserEnvPkgs = [ external.rtags ];
++      recipe = writeText "recipe" ''
++        (rtags
++         :repo "andersbakken/rtags" :fetcher github
++         :files ("src/*.el"))
++      '';
++      inherit (external.rtags) meta;
+     };
+-  };
+ 
+-  lib-requires =
+-    callPackage ../applications/editors/emacs-modes/lib-requires { };
+-
+-  lui = melpaBuild rec {
+-    pname   = "lui";
+-    version = circe.version;
+-    src     = circe.src;
+-    packageRequires = [ tracking ];
+-    recipe  = writeText "recipe" ''
+-      (lcs :repo "jorgenschaefer/circe" :fetcher github :files ("lui*.el"))
+-    '';
+-    meta = {
+-      description = "User interface library for Emacs";
+-      license = gpl3Plus;
++    lcs = melpaBuild rec {
++      pname   = "lcs";
++      version = circe.version;
++      src     = circe.src;
++      recipe  = writeText "recipe" ''
++        (lcs :repo "jorgenschaefer/circe" :fetcher github :files ("lcs.el"))
++      '';
++      meta = {
++        description = "Longest Common Sequence (LCS) library for Emacs";
++        license = gpl3Plus;
++      };
+     };
+-  };
+-
+-  nyan-mode = callPackage ../applications/editors/emacs-modes/nyan-mode {
+-    inherit lib;
+-  };
+-
+-  org-mac-link =
+-    callPackage ../applications/editors/emacs-modes/org-mac-link { };
+-
+-  perl-completion =
+-    callPackage ../applications/editors/emacs-modes/perl-completion { };
+-
+-  railgun = callPackage ../applications/editors/emacs-modes/railgun { };
+ 
+-  gn = callPackage ../applications/editors/emacs-modes/gn { };
++    lib-requires =
++      callPackage ../applications/editors/emacs-modes/lib-requires { };
+ 
+-  shorten = melpaBuild rec {
+-    pname   = "shorten";
+-    version = circe.version;
+-    src     = circe.src;
+-    recipe  = writeText "recipe" ''
+-      (shorten :repo "jorgenschaefer/circe" :fetcher github :files ("shorten.el"))
+-    '';
+-    meta = {
+-      description = "String shortening to unique prefix library for Emacs";
+-      license = gpl3Plus;
++    lui = melpaBuild rec {
++      pname   = "lui";
++      version = circe.version;
++      src     = circe.src;
++      packageRequires = [ tracking ];
++      recipe  = writeText "recipe" ''
++        (lcs :repo "jorgenschaefer/circe" :fetcher github :files ("lui*.el"))
++      '';
++      meta = {
++        description = "User interface library for Emacs";
++        license = gpl3Plus;
++      };
+     };
+-  };
+-
+-  stgit = callPackage ../applications/editors/emacs-modes/stgit { };
+ 
+-  structured-haskell-mode = self.shm;
+-  shm = (melpaPackages self).shm.overrideAttrs (attrs: {
+-    propagatedUserEnvPkgs = [ external.structured-haskell-mode ];
+-  });
++    nyan-mode = callPackage ../applications/editors/emacs-modes/nyan-mode {
++      inherit lib;
++    };
+ 
+-  thingatpt-plus = callPackage ../applications/editors/emacs-modes/thingatpt-plus { };
++    org-mac-link =
++      callPackage ../applications/editors/emacs-modes/org-mac-link { };
+ 
+-  tramp = callPackage ../applications/editors/emacs-modes/tramp { };
++    perl-completion =
++      callPackage ../applications/editors/emacs-modes/perl-completion { };
+ 
+-  yaoddmuse = callPackage ../applications/editors/emacs-modes/yaoddmuse { };
++    railgun = callPackage ../applications/editors/emacs-modes/railgun { };
+ 
+-  zeitgeist = callPackage ../applications/editors/emacs-modes/zeitgeist { };
++    gn = callPackage ../applications/editors/emacs-modes/gn { };
+ 
+-  zmq = melpaBuild rec {
+-    pname = "zmq";
+-    ename = "zmq";
+-    version = "0.10.10";
+-    src = fetchFromGitHub {
+-      owner = "dzop";
+-      repo = "emacs-zmq";
+-      rev = "v0.10.10";
+-      sha256 = "0ngxm5mm0kqgvn8977ryrngamx0khzlw86d8vz5s0jhm2kgwnqp8";
+-    };
+-    recipe = fetchurl {
+-      url = "https://raw.githubusercontent.com/milkypostman/melpa/72f4dcc2723de826bf1af7235ac6d9119a243c63/recipes/zmq";
+-      sha256 = "14bbh00a58xgxyxl8zjxl57rf6351fnwsnk4cvvy341fvf86dklc";
+-      name = "recipe";
++    shorten = melpaBuild rec {
++      pname   = "shorten";
++      version = circe.version;
++      src     = circe.src;
++      recipe  = writeText "recipe" ''
++        (shorten :repo "jorgenschaefer/circe" :fetcher github :files ("shorten.el"))
++      '';
++      meta = {
++        description = "String shortening to unique prefix library for Emacs";
++        license = gpl3Plus;
++      };
+     };
+-    stripDebugList = [ "share" ];
+-    packageRequires = [ emacs ];
+-    nativeBuildInputs = [
+-      external.autoconf external.automake external.pkgconfig external.libtool
+-      (external.zeromq.override { enableDrafts = true; })
+-    ];
+-    preBuild = ''
+-      make
+-    '';
+-    postInstall = ''
+-      mv $out/share/emacs/site-lisp/elpa/zmq-*/src/.libs/emacs-zmq.so $out/share/emacs/site-lisp/elpa/zmq-*
+-      rm -r $out/share/emacs/site-lisp/elpa/zmq-*/src
+-      rm $out/share/emacs/site-lisp/elpa/zmq-*/Makefile
+-    '';
+-    meta = {
+-      homepage = "https://melpa.org/#/zmq";
+-      description = "Emacs bindings to ØMQ";
+-      license = lib.licenses.gpl2;
++
++    stgit = callPackage ../applications/editors/emacs-modes/stgit { };
++
++    structured-haskell-mode = self.shm;
++    shm = (melpaPackages self).shm.overrideAttrs (attrs: {
++      propagatedUserEnvPkgs = [ external.structured-haskell-mode ];
++    });
++
++    thingatpt-plus = callPackage ../applications/editors/emacs-modes/thingatpt-plus { };
++
++    tramp = callPackage ../applications/editors/emacs-modes/tramp { };
++
++    yaoddmuse = callPackage ../applications/editors/emacs-modes/yaoddmuse { };
++
++    zeitgeist = callPackage ../applications/editors/emacs-modes/zeitgeist { };
++
++    zmq = melpaBuild rec {
++      pname = "zmq";
++      ename = "zmq";
++      version = "0.10.10";
++      src = fetchFromGitHub {
++        owner = "dzop";
++        repo = "emacs-zmq";
++        rev = "v0.10.10";
++        sha256 = "0ngxm5mm0kqgvn8977ryrngamx0khzlw86d8vz5s0jhm2kgwnqp8";
++      };
++      recipe = fetchurl {
++        url = "https://raw.githubusercontent.com/milkypostman/melpa/72f4dcc2723de826bf1af7235ac6d9119a243c63/recipes/zmq";
++        sha256 = "14bbh00a58xgxyxl8zjxl57rf6351fnwsnk4cvvy341fvf86dklc";
++        name = "recipe";
++      };
++      stripDebugList = [ "share" ];
++      packageRequires = [ emacs ];
++      nativeBuildInputs = [
++        external.autoconf external.automake external.pkgconfig external.libtool
++        (external.zeromq.override { enableDrafts = true; })
++      ];
++      preBuild = ''
++        make
++      '';
++      postInstall = ''
++        mv $out/share/emacs/site-lisp/elpa/zmq-*/src/.libs/emacs-zmq.so $out/share/emacs/site-lisp/elpa/zmq-*
++        rm -r $out/share/emacs/site-lisp/elpa/zmq-*/src
++        rm $out/share/emacs/site-lisp/elpa/zmq-*/Makefile
++      '';
++      meta = {
++        homepage = "https://melpa.org/#/zmq";
++        description = "Emacs bindings to ØMQ";
++        license = lib.licenses.gpl2;
++      };
+     };
+-  };
  
    };
  
--in
--  lib.makeScope newScope (self:
--    {}
--    // elpaPackages self
--    // melpaStablePackages self
--    // melpaPackages self
--    // orgPackages self
--    // packagesFun self
--  )
-+in lib.makeScope newScope (self:
-+  removeAttrs ({}
-+  // elpaPackages self
-+  // melpaStablePackages self
-+  // melpaPackages self
-+  // orgPackages self
-+  // packagesFun self) [ "override" "overrideDerivation" ]
-+)
