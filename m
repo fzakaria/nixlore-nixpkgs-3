@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-db: macOS
-Date: Sat, 03 Aug 2019 14:01:24 +0000
-Message-ID: <65792.merged.1564840884@nixpkgs.nixlore.dev>
-In-Reply-To: <65792@nixpkgs.nixlore.dev>
-References: <65792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.pyqt5: upgrade and solve qml issue
+Date: Sat, 03 Aug 2019 14:04:35 +0000
+Message-ID: <65836.merged.1564841075@nixpkgs.nixlore.dev>
+In-Reply-To: <65836@nixpkgs.nixlore.dev>
+References: <65836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65792
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65836
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ffe0dce2bb1b95f6691f11f9881b98ac932c7e7.
+Merged into master as 33a876e61955e641bd805b187bf164df60e15644.
