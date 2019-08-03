@@ -1,64 +1,72 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.jupyter_client: 5.2.4 -> 5.3.1
-Date: Sat, 03 Aug 2019 00:44:50 +0000
-Message-ID: <65824.patch.3613ce043b20@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.jupytext: 1.1.7 -> 1.2.1
+Date: Sat, 03 Aug 2019 00:44:51 +0000
+Message-ID: <65824.patch.f314fdb7a174@nixpkgs.nixlore.dev>
 In-Reply-To: <65824@nixpkgs.nixlore.dev>
 References: <65824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65824/commits/3613ce043b204e3398404390a751ad7feaa1a369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65824/commits/f314fdb7a174d1001a8dc60f3c21638100a691f0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter_client/default.nix | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ .../python-modules/jupytext/default.nix       | 24 +++++++------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
-index c3643e674c3b..01830514b46b 100644
---- a/pkgs/development/python-modules/jupyter_client/default.nix
-+++ b/pkgs/development/python-modules/jupyter_client/default.nix
-@@ -7,10 +7,6 @@
- , dateutil
- , isPyPy
- , py
--, ipykernel
--, ipython
--, mock
--, pytest
- , tornado
+diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
+index 66e792276971..ae6796825f1c 100644
+--- a/pkgs/development/python-modules/jupytext/default.nix
++++ b/pkgs/development/python-modules/jupytext/default.nix
+@@ -1,41 +1,33 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, testfixtures
+-, pyyaml
++{ lib, buildPythonPackage, fetchPypi, isPy27
+ , mock
+ , nbformat
+ , pytest
++, pyyaml
  }:
  
-@@ -20,15 +16,16 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "jupytext";
+-  version = "1.1.7";
++  version = "1.2.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "98e8af5edff5d24e4d31e73bc21043130ae9d955a91aa93fc0bc3b1d0f7b5880";
-+    sha256 = "102qgc7isfxwq0zsj6m9apcyj2hk8c8c4fz7656lxlpmvxgazs4q";
+-    sha256 = "0g365j22gbmq4x60l06id5930aywzy1dx2s25109nqq2l2cxc7ws";
++    sha256 = "05vwxgjh7pzxgdzj0775562bfps8j7w3p7dcf1zfh169whqw9vg8";
    };
  
--  checkInputs = [ ipykernel ipython mock pytest ];
--  propagatedBuildInputs = [traitlets jupyter_core pyzmq dateutil tornado ] ++ lib.optional isPyPy py;
--
--  checkPhase = ''
--    py.test
--  '';
-+  propagatedBuildInputs = [
-+    traitlets
-+    jupyter_core
-+    pyzmq
-+    dateutil
-+    tornado
-+  ] ++ lib.optional isPyPy py;
+   propagatedBuildInputs = [
+     pyyaml
+     nbformat
+-    testfixtures
+-  ];
++  ] ++ lib.optionals isPy27 [ mock ]; # why they put it in install_requires, who knows
++
+   checkInputs = [
+     pytest
+   ];
+-  # setup.py checks for those even though they're not needed at runtime (only
+-  # for tests), thus not propagated
+-  buildInputs = [
+-    mock
+-    pytest
+-  ];
  
-   # Circular dependency with ipykernel
+   # requires test notebooks which are not shipped with the pypi release
++  # also, pypi no longer includes tests
    doCheck = false;
-@@ -39,4 +36,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fridh ];
-   };
--}
-\ No newline at end of file
-+}
+   checkPhase = ''
+-    py.test
++    pytest
+   '';
+ 
+   meta = with lib; {
