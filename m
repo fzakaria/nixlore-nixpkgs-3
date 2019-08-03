@@ -1,44 +1,63 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/20] emacs-packages: Drop package `lui`
-Date: Sat, 03 Aug 2019 22:02:25 +0000
-Message-ID: <65874.patch.1236d2d7f53f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/20] emacs-packages: Drop `redshank` package
+Date: Sat, 03 Aug 2019 22:02:26 +0000
+Message-ID: <65874.patch.7d1c5e84caf3@nixpkgs.nixlore.dev>
 In-Reply-To: <65874@nixpkgs.nixlore.dev>
 References: <65874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65874/commits/1236d2d7f53f049a0068477b69baffccf0026077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65874/commits/7d1c5e84caf3a9bd11981daca014586823a54e49
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's in the melpa generated package `circe`
+Use melpa generated package instead
 ---
- pkgs/top-level/emacs-packages.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+ .../editors/emacs-modes/redshank/default.nix  | 23 -------------------
+ pkgs/top-level/emacs-packages.nix             |  2 --
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/redshank/default.nix
 
+diff --git a/pkgs/applications/editors/emacs-modes/redshank/default.nix b/pkgs/applications/editors/emacs-modes/redshank/default.nix
+deleted file mode 100644
+index e03d2fdc90f6..000000000000
+--- a/pkgs/applications/editors/emacs-modes/redshank/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ stdenv, fetchgit }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "redshank";
+-  name = "${pname}-20120510";
+-
+-  src = fetchgit {
+-    url = "http://www.foldr.org/~michaelw/projects/redshank.git";
+-    rev = "f98e68f532e622bcd464292ca4a9cf5fbea14ebb";
+-    sha256 = "1jdkgvd5xy9hl5q611jwah2n05abjp7qcy9sj4k1z11x0ii62b6p";
+-  };
+-
+-  installPhase = ''
+-    mkdir -p $out/share/emacs/site-lisp
+-    cp *.el *.elc $out/share/emacs/site-lisp/
+-  '';
+-
+-  meta = {
+-    description = "Common Lisp Editing Extensions (for Emacs)";
+-    homepage = http://www.foldr.org/~michaelw/emacs/redshank/;
+-    platforms = stdenv.lib.platforms.all;
+-  };
+-}
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 4916a226be5e..32fe0085e4b5 100644
+index 32fe0085e4b5..30adef9ff795 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -307,20 +307,6 @@ let
-     lib-requires =
-       callPackage ../applications/editors/emacs-modes/lib-requires { };
+@@ -286,8 +286,6 @@ let
+       };
+     };
  
--    lui = melpaBuild rec {
--      pname   = "lui";
--      version = circe.version;
--      src     = circe.src;
--      packageRequires = [ tracking ];
--      recipe  = writeText "recipe" ''
--        (lcs :repo "jorgenschaefer/circe" :fetcher github :files ("lui*.el"))
--      '';
--      meta = {
--        description = "User interface library for Emacs";
--        license = gpl3Plus;
--      };
--    };
+-    redshank = callPackage ../applications/editors/emacs-modes/redshank { };
 -
-     org-mac-link =
-       callPackage ../applications/editors/emacs-modes/org-mac-link { };
- 
+     rtags = melpaBuild rec {
+       pname = "rtags";
+       version = "2.12";
