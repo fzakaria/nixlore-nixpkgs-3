@@ -1,33 +1,38 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sagittarius-scheme: init at 0.9.6
-Date: Sat, 03 Aug 2019 16:15:06 +0000
-Message-ID: <65853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add abbe
+Date: Sat, 03 Aug 2019 16:15:07 +0000
+Message-ID: <65853.patch.3aa7b21b34ae@nixpkgs.nixlore.dev>
+In-Reply-To: <65853@nixpkgs.nixlore.dev>
+References: <65853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65853/commits/3aa7b21b34aee42e963d8c64dcb5c53f49208742
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add package for Sagittarius Scheme
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65853
-base-commit: 12a7cc0d1fd50c3e9d82e94a57afce32c16ba83a
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2312f3fe7558..5a4ebf7df094 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -85,6 +85,15 @@
+     github = "baldo";
+     name = "Andreas Baldeau";
+   };
++  abbe = {
++    email = "ashish.is@lostca.se";
++    github = "wahjava";
++    name = "Ashish SHUKLA";
++    keys = [{
++      longkeyid = "rsa4096/0xC746CFA9E74FA4B0";
++      fingerprint = "F682 CDCC 39DC 0FEA E116  20B6 C746 CFA9 E74F A4B0";
++    }];
++  };
+   abbradar = {
+     email = "ab@fmap.me";
+     github = "abbradar";
