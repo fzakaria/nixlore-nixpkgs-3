@@ -1,23 +1,33 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotify: 1.0.96.181 -> 1.1.10.546
-Date: Sat, 03 Aug 2019 09:37:01 +0000
-Message-ID: <65602.c517910888@nixpkgs.nixlore.dev>
-In-Reply-To: <65602@nixpkgs.nixlore.dev>
-References: <65602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update
+Date: Sat, 03 Aug 2019 09:44:10 +0000
+Message-ID: <65834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65602#issuecomment-517910888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65834
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, just dropping alsa support entirely would be a bit of a cop out in that case. On the other hand, I don't feel like supporting it when upstream apparently doesn't care for it.
+###### Motivation for this change
 
-Let's do the revert first to take the urgency out of it: https://github.com/NixOS/nixpkgs/pull/65833
+Regular update.
 
-I did some debugging. Apparently `plug:dmix` plays on `hw:0,0` by default. I use my HDMI output though, which is `hw:1,3`.
+###### Things done
 
-If I set the output device to `plug:'dmix:CARD=1,DEV=3'` I can get it to work. But that differs per user of course. You can probably change the default alsa device somehow, but that would mean that pulseaudio users (which are probably the majority of users) would have to configure alsa to get spotify to work.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Any ideas how we can have the cake and eat it too? Maybe detect an available pulseaudio daemon at runtime and only use apluse if it can't be found (would be nice if apluse had a mode to do that automatically). But then I'm still not sure if `plug:dmix` would work for every alsa user, I just don't know enough about alsa/pulseaudio.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65834
+base-commit: d02ead41f87a0709879a522a809223b2665b06ff
