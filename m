@@ -1,35 +1,55 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] glib,gtk: correct CLAGS for plain buildtype
-Date: Sat, 03 Aug 2019 15:19:32 +0000
-Message-ID: <65850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gtk3: defines for debugging, disable cast checks
+Date: Sat, 03 Aug 2019 15:19:33 +0000
+Message-ID: <65850.patch.27a71a19ed67@nixpkgs.nixlore.dev>
+In-Reply-To: <65850@nixpkgs.nixlore.dev>
+References: <65850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65850/commits/27a71a19ed6748177c073fe8dfad95849e9f5058
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A little fallout from #58310 but this should correct things to what
-I believe they were or should have been.
+Because we're using plain buildtype these have to be
+passed manually.
 
-Noticed this fairly quickly because of https://github.com/NixOS/nixpkgs/issues/65843.
+See: https://gitlab.gnome.org/GNOME/gtk/blob/3.24.10/meson.build#L59
 
-###### Things done
+With autotools the mapping for the the options to the defines was:
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+yes:     G_ENABLE_DEBUG G_ENABLE_CONSISTENCY_CHECKS
+minimum: G_ENABLE_DEBUG G_DISABLE_CAST_CHECKS
+no:      G_DISABLE_CAST_CHECKS G_DISABLE_ASSERT G_DISABLE_CHECKS
 
+So we're passing the exact ones that would've been used for minimum.
+
+Additionally it isn't a good idea to pass the equivalents used for "no"
+as it eliminates G_ENABLE_DEBUG which disables pre-condition checks and
+assertions. The actual option only existed to serve people who needed a
+specific build of GTK for very specific environments. And now they are
+much better served with meson's plain buildtype and figuring out what to
+pass themselves.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65850
-base-commit: 7fb3510e3cd83313f4cc421bdadc09e52d8359fc
+ pkgs/development/libraries/gtk+/3.x.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+index 94b745794f1e..40be17fcac7c 100644
+--- a/pkgs/development/libraries/gtk+/3.x.nix
++++ b/pkgs/development/libraries/gtk+/3.x.nix
+@@ -77,6 +77,13 @@ stdenv.mkDerivation rec {
+     "-Dtests=false"
+   ];
+ 
++  # These are the defines that'd you'd get with --enable-debug=minimum (default).
++  # See: https://developer.gnome.org/gtk3/stable/gtk-building.html#extra-configuration-options
++  NIX_CFLAGS_COMPILE = [
++    "-DG_ENABLE_DEBUG"
++    "-DG_DISABLE_CAST_CHECKS"
++  ];
++
+   postPatch = ''
+     files=(
+       build-aux/meson/post-install.py
