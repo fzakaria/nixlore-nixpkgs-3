@@ -1,44 +1,33 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Update php packages
-Date: Sat, 03 Aug 2019 14:31:52 +0000
-Message-ID: <65846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] php72: 7.2.20 -> 7.2.21
+Date: Sat, 03 Aug 2019 14:31:53 +0000
+Message-ID: <65846.patch.7819d3f62154@nixpkgs.nixlore.dev>
+In-Reply-To: <65846@nixpkgs.nixlore.dev>
+References: <65846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846/commits/7819d3f621548e06e1968d2be49bd258a50a5cfc
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update php packages:
-- php 7.2.21
-- php 7.3.8
-- composer 1.9.0
-- event 2.5.3
-- ast 1.0.3
-- protobuf 3.9.0
-- pthreads 3.2.0
-- redis 5.0.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65846
-base-commit: 42d4680fdc3e2fbf55bf2413139b2ecfe45416a2
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index ea314789ce78..71e528696954 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -254,8 +254,8 @@ let
+ 
+ in {
+   php72 = generic {
+-    version = "7.2.20";
+-    sha256 = "116a1m0xjn2yi8d5kwzjk335q4brgl7xplcji2p87i2l9vjjkf4z";
++    version = "7.2.21";
++    sha256 = "1vqldc2namfblwyv87fgpfffkjpzawfpcp48f40nfdl3pshq6c9l";
+ 
+     # https://bugs.php.net/bug.php?id=76826
+     extraPatches = optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
