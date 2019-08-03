@@ -1,15 +1,19 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 10.9.5 -> 11.1.1
-Date: Sat, 03 Aug 2019 09:05:37 +0000
-Message-ID: <65832.c517908406@nixpkgs.nixlore.dev>
-In-Reply-To: <65832@nixpkgs.nixlore.dev>
-References: <65832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "spotify: 1.0.96.181 -> 1.1.10.546"
+Date: Sat, 03 Aug 2019 09:31:18 +0000
+Message-ID: <65833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65832#issuecomment-517908406
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65833
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build drawio
+Reverts NixOS/nixpkgs#65602
+
+Issues with apulse mentioned in the PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65833
+base-commit: d02ead41f87a0709879a522a809223b2665b06ff
