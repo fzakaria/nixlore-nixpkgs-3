@@ -1,45 +1,37 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "jonasnick" <jonasnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cairocffi: correct gdk-pixbuf substitution
-Date: Sat, 03 Aug 2019 19:07:32 +0000
-Message-ID: <65864.patch.b7ecab3d179f@nixpkgs.nixlore.dev>
-In-Reply-To: <65864@nixpkgs.nixlore.dev>
-References: <65864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lnd: 0.7.0-beta -> 0.7.1-beta
+Date: Sat, 03 Aug 2019 19:15:29 +0000
+Message-ID: <65865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65864/commits/b7ecab3d179f53fe80da2af20d7ec6bf032a59a8
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65865
+X-GitHub-Login: jonasnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/cairocffi/dlopen-paths-0.9.patch | 2 +-
- pkgs/development/python-modules/cairocffi/dlopen-paths.patch    | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
+changelog: https://github.com/lightningnetwork/lnd/releases/tag/v0.7.1-beta
 
-diff --git a/pkgs/development/python-modules/cairocffi/dlopen-paths-0.9.patch b/pkgs/development/python-modules/cairocffi/dlopen-paths-0.9.patch
-index a1018e6eb33b..307cb428c078 100644
---- a/pkgs/development/python-modules/cairocffi/dlopen-paths-0.9.patch
-+++ b/pkgs/development/python-modules/cairocffi/dlopen-paths-0.9.patch
-@@ -19,7 +19,7 @@ index 718aa7f..1a1dcff 100644
- +    'cairo': '@cairo@/lib/libcairo@ext@',
- +    'glib-2.0': '@glib@/lib/libglib-2.0@ext@',
- +    'gobject-2.0': '@glib@/lib/libgobject-2.0@ext@',
--+    'gdk-pixbuf-2.0': '@gdk_pixbuf@/lib/libgdk_pixbuf-2.0@ext@',
-++    'gdk_pixbuf-2.0': '@gdk_pixbuf@/lib/libgdk_pixbuf-2.0@ext@',
- +}
- 
- -def dlopen(ffi, *names):
-diff --git a/pkgs/development/python-modules/cairocffi/dlopen-paths.patch b/pkgs/development/python-modules/cairocffi/dlopen-paths.patch
-index 9fd2832b323f..10e2294981d4 100644
---- a/pkgs/development/python-modules/cairocffi/dlopen-paths.patch
-+++ b/pkgs/development/python-modules/cairocffi/dlopen-paths.patch
-@@ -19,7 +19,7 @@ index 6061973..3538a58 100644
- +    'cairo': '@cairo@/lib/libcairo@ext@',
- +    'glib-2.0': '@glib@/lib/libglib-2.0@ext@',
- +    'gobject-2.0': '@glib@/lib/libgobject-2.0@ext@',
--+    'gdk-pixbuf-2.0': '@gdk_pixbuf@/lib/libgdk_pixbuf-2.0@ext@',
-++    'gdk_pixbuf-2.0': '@gdk_pixbuf@/lib/libgdk_pixbuf-2.0@ext@',
- +}
- 
- -def dlopen(ffi, *names):
+###### Things done
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (Arch Linux)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @cypherpunk2140
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65865
+base-commit: 020685de8524bf2eada49fe080e33ea3f178a2fa
