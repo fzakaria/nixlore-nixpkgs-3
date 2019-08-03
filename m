@@ -1,47 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_auto_failover: 1.0.2 -> 1.0.3
-Date: Sat, 03 Aug 2019 17:19:20 +0000
-Message-ID: <65859.patch.3b43d99e70bd@nixpkgs.nixlore.dev>
-In-Reply-To: <65859@nixpkgs.nixlore.dev>
-References: <65859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Surf display kiosk session
+Date: Sat, 03 Aug 2019 17:25:52 +0000
+Message-ID: <65860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65859/commits/3b43d99e70bdb02b6ee4844de13f6f747ee192af
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Adds surf-display as a package which is kiosk browser session using the surf browser.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-index 87a54471eca7..f37e347e89a1 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-@@ -1,20 +1,20 @@
--{ stdenv, fetchFromGitHub, postgresql, openssl }:
-+{ stdenv, fetchFromGitHub, postgresql, openssl, zlib, readline }:
- 
- if stdenv.lib.versionOlder postgresql.version "10"
- then throw "pg_auto_failover not supported for PostgreSQL ${postgresql.version}"
- else
- stdenv.mkDerivation rec {
-   pname = "pg_auto_failover";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "citusdata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1296zk143y9fvmcg2hjbrjdjfhi5rrd0clh16vblkghcvxrzfyvy";
-+    sha256 = "0mggf5h6gh2mck75dmz5w63gi7d10pqs58fdp2jdpv3am75picll";
-   };
- 
--  buildInputs = [ postgresql openssl ];
-+  buildInputs = [ postgresql openssl zlib readline ];
- 
-   installPhase = ''
-     install -D -t $out/bin src/bin/pg_autoctl/pg_autoctl
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @talyz @adisbladis @aanderse
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65860
+base-commit: 29cde60208ce6cf343c68394cff5bd84b6e6944d
