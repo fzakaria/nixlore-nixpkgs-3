@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update php packages
-Date: Sat, 03 Aug 2019 14:33:22 +0000
-Message-ID: <65846.c517928862@nixpkgs.nixlore.dev>
-In-Reply-To: <65846@nixpkgs.nixlore.dev>
-References: <65846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litecli: 1.0.0 -> 1.1.0
+Date: Sat, 03 Aug 2019 14:35:38 +0000
+Message-ID: <65809.merged.1564842938@nixpkgs.nixlore.dev>
+In-Reply-To: <65809@nixpkgs.nixlore.dev>
+References: <65809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846#issuecomment-517928862
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65809
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @etu
+Merged into master as 8251b83e6a2078b89cc32d53dbf0fbd44239fac0.
