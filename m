@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] haskell-ip: update override for the latest version
-Date: Sat, 03 Aug 2019 15:39:18 +0000
-Message-ID: <65852.patch.d9efb3584283@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] haskell-hsdev: update override for the latest version
+Date: Sat, 03 Aug 2019 15:39:19 +0000
+Message-ID: <65852.patch.04abf153ef02@nixpkgs.nixlore.dev>
 In-Reply-To: <65852@nixpkgs.nixlore.dev>
 References: <65852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65852/commits/d9efb3584283d099c9f9b24314ebcb60742fd8be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65852/commits/04abf153ef02c6535779e0e333f731393627dce7
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9b7e99cf212a..559ca9dec70e 100644
+index 559ca9dec70e..5cd0ad2cd7bb 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1313,7 +1313,7 @@ self: super: {
-   constraints-deriving = dontCheck super.constraints-deriving;
+@@ -1111,7 +1111,7 @@ self: super: {
+     '';
+   });
  
-   # The old LTS-13.x version does not compile.
--  ip = self.ip_1_5_0;
-+  ip = self.ip_1_5_1;
- 
-   # Needs deque >= 0.3, but latest version on stackage is 2.7
-   butcher = super.butcher.override { deque = self.deque_0_4_2_3; };
+-  hsdev_0_3_3_1 = super.hsdev_0_3_3_1.overrideScope (self: super: {
++  hsdev_0_3_3_2 = super.hsdev_0_3_3_2.overrideScope (self: super: {
+     haskell-names = self.haskell-names_0_9_6;
+     network = self.network_3_0_1_1;
+   });
