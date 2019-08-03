@@ -1,42 +1,61 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goldendict: 2018-06-13 -> 2019-08-01
-Date: Sat, 03 Aug 2019 02:31:13 +0000
-Message-ID: <65829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goldendict: 2018-06-13 -> 2019-08-01
+Date: Sat, 03 Aug 2019 02:31:14 +0000
+Message-ID: <65829.patch.537f3621c616@nixpkgs.nixlore.dev>
+In-Reply-To: <65829@nixpkgs.nixlore.dev>
+References: <65829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65829/commits/537f3621c6161f11f3afbac0d2a7f70d52919709
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-1. Fix runtime error:
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-```
-2. Add Chinese conversion support
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @gebner, @astsmtl
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65829
-base-commit: f8de2286751a713eeaca9530c7f604300809bea5
+ pkgs/applications/misc/goldendict/default.nix | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/misc/goldendict/default.nix b/pkgs/applications/misc/goldendict/default.nix
+index 42d5d83f7bdb..6a5f4c9ce034 100644
+--- a/pkgs/applications/misc/goldendict/default.nix
++++ b/pkgs/applications/misc/goldendict/default.nix
+@@ -1,25 +1,29 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, libXtst, libvorbis, hunspell
+-, libao, ffmpeg, libeb, lzo, xz, libtiff
++{ mkDerivation, lib, fetchFromGitHub, pkgconfig, libXtst, libvorbis, hunspell
++, libao, ffmpeg, libeb, lzo, xz, libtiff, opencc
+ , qtbase, qtsvg, qtwebkit, qtx11extras, qttools, qmake }:
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+ 
+-  name = "goldendict-2018-06-13";
++  name = "goldendict-2019-08-01";
+   src = fetchFromGitHub {
+     owner = "goldendict";
+     repo = "goldendict";
+-    rev = "48e850c7ec11d83cba7499f7fdce377ef3849bbb";
+-    sha256 = "0i4q4waqjv45hgwillvjik97pg26kwlmz4925djjkx8s6hxgjlq9";
++    rev = "0f951b06a55f3a201891cf645a556e773bda5f52";
++    sha256 = "1d1hn95vhvsmbq9q96l5adn90g0hg25dl01knb4y4v6v9x4yrl2x";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig qmake ];
+   buildInputs = [
+     qtbase qtsvg qtwebkit qtx11extras qttools
+-    libXtst libvorbis hunspell libao ffmpeg libeb lzo xz libtiff
++    libXtst libvorbis hunspell libao ffmpeg libeb lzo xz libtiff opencc
+   ];
+ 
+-  qmakeFlags = [ "CONFIG+=zim_support" ];
++  qmakeFlags = [
++    "goldendict.pro"
++    "CONFIG+=zim_support"
++    "CONFIG+=chinese_conversion_support"
++  ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     homepage = http://goldendict.org/;
+     description = "A feature-rich dictionary lookup program";
+     platforms = platforms.linux;
