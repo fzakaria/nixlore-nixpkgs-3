@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] doc: fix passthru.updateScript help command
-Date: Sat, 03 Aug 2019 01:50:26 +0000
-Message-ID: <65790.c517884881@nixpkgs.nixlore.dev>
-In-Reply-To: <65790@nixpkgs.nixlore.dev>
-References: <65790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update jupyter
+Date: Sat, 03 Aug 2019 01:54:34 +0000
+Message-ID: <65824.c517885153@nixpkgs.nixlore.dev>
+In-Reply-To: <65824@nixpkgs.nixlore.dev>
+References: <65824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65790#issuecomment-517884881
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65824#issuecomment-517885153
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, can you use `cherry-pick -xe` per the docs?
-
-> https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches
-
-Also updated the PR title for clarity.
+I had to remove the jupyterlab* packages because they depended on jsonschema>=3, which is largely incompatible with the rest of python packages.
