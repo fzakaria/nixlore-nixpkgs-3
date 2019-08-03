@@ -1,17 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pinning nixpkgs in configuration.nix?
-Date: Fri, 02 Aug 2019 16:34:13 +0000
-Message-ID: <62832.c517766198@nixpkgs.nixlore.dev>
-In-Reply-To: <62832@nixpkgs.nixlore.dev>
-References: <62832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ledger-live-desktop: init at 1.12.0
+Date: Sat, 03 Aug 2019 13:48:01 +0000
+Message-ID: <62753.rc310352192@nixpkgs.nixlore.dev>
+In-Reply-To: <62753.patch.cbf9b5df75d6@nixpkgs.nixlore.dev>
+References: <62753@nixpkgs.nixlore.dev> <62753.patch.cbf9b5df75d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-517766198
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62753#discussion_r310352192
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have sort of hacked my way though this. It's more complicated than "just pinning nixpkgs in nixos-configuration.nix" but it works. https://github.com/colemickens/nixcfg I actually have my imports and overlays effectively pinned as well, along with a `update.sh` that updates those references. See `lib.nix` for how I eval nixpkgs with overlays applied, and follow `default.nix` to see how it all works together. Finally, `nixup.sh` builds the system and activates it without using `nixos-rebuild`.
+> diff --git a/pkgs/applications/altcoins/ledger-live-desktop/default.nix b/pkgs/applications/altcoins/ledger-live-desktop/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = ''
+> +    The companion to your Ledger hardware wallet
+> +    Easily set up and manage your Ledger device
+> +    '';
 
-(It looks like I still have nixPath set inside, but it's effectively not used, anywhere I do rebuilds you'll see that I unset `NIX_PATH`.)
+`description` should probably fit a single line. This is what https://nixos.org/nixos/packages.html will end up rendering.
