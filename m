@@ -1,26 +1,36 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update php packages
-Date: Sun, 04 Aug 2019 08:18:11 +0000
-Message-ID: <65846.rc310376030@nixpkgs.nixlore.dev>
-In-Reply-To: <65846.rc310353447@nixpkgs.nixlore.dev>
-References: <65846@nixpkgs.nixlore.dev> <65846.rc310353447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Update pantheon appcenter apps
+Date: Sun, 04 Aug 2019 08:19:00 +0000
+Message-ID: <65914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846#discussion_r310376030
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -493,20 +493,41 @@ let
->      };
->    };
->  
-> -  pthreads = assert (pkgs.config.php.zts or false); buildPecl rec {
-> -    version = "3.1.5";
-> +  pthreads = if isPhp73 then pthreads32-dev else pthreads32;
-> +
-> +  pthreads32 = assert (pkgs.config.php.zts or false); assert !isPhp73; buildPecl rec {
+###### Motivation for this change
+See commits for changelog/release notes
 
-to php 7.3 need pthreads 3.2.0-dev
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65914
+base-commit: 8fee8e4f5786ee93d8304d21611682c8d533db20
