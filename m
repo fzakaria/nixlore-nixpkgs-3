@@ -1,29 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Surf display kiosk session
-Date: Sun, 04 Aug 2019 14:03:55 +0000
-Message-ID: <65860.rc310388623@nixpkgs.nixlore.dev>
-In-Reply-To: <65860.rc310386778@nixpkgs.nixlore.dev>
-References: <65860@nixpkgs.nixlore.dev> <65860.rc310386778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminus_font: 4.47 -> 4.48
+Date: Sun, 04 Aug 2019 14:05:53 +0000
+Message-ID: <65934.merged.1564927553@nixpkgs.nixlore.dev>
+In-Reply-To: <65934@nixpkgs.nixlore.dev>
+References: <65934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#discussion_r310388623
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65934
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/surf-display.nix b/nixos/modules/services/x11/desktop-managers/surf-display.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  cfg = config.services.xserver.desktopManager.surf-display;
-> +
-> +  surfDisplayConf = ''
-> +    # Surf Kiosk Display: Wrap around surf browser and turn your
-> +    # system into a browser screen in KIOSK-mode.
-> +
-> +    # default download URI for all display screens if not configured individually
-> +    DEFAULT_WWW_URI="${cfg.defaultWwwUri}"
-
-For `DISPLAYS` it looks a little complicated, not sure what it does.
-
-I'd leave that one up to `extraConfig`.
+Merged into master as b8cd553dcf633bbfa33abf30b7d885d9bf651e90.
