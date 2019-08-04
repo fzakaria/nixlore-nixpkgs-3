@@ -1,15 +1,19 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.8.6 -> 1.10.1
-Date: Sun, 04 Aug 2019 11:10:13 +0000
-Message-ID: <65922.merged.1564917013@nixpkgs.nixlore.dev>
-In-Reply-To: <65922@nixpkgs.nixlore.dev>
-References: <65922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Surf display kiosk session
+Date: Sun, 04 Aug 2019 11:11:21 +0000
+Message-ID: <65860.r270492129@nixpkgs.nixlore.dev>
+In-Reply-To: <65860@nixpkgs.nixlore.dev>
+References: <65860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65922
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#pullrequestreview-270492129
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fdfdbf613d8b82d06b6902a80412fc2fd7695a4.
+Changes requested.
+
+Looks pretty good, left some comments to make it ideal.
+
+Note I haven't verified the `buildInputs` yet.
