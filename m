@@ -1,27 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Surf display kiosk session
-Date: Sun, 04 Aug 2019 11:04:06 +0000
-Message-ID: <65860.rc310381953@nixpkgs.nixlore.dev>
-In-Reply-To: <65860.patch.406fbdd67e4c@nixpkgs.nixlore.dev>
-References: <65860@nixpkgs.nixlore.dev> <65860.patch.406fbdd67e4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: 0.9.72 -> 0.9.73
+Date: Sun, 04 Aug 2019 11:05:48 +0000
+Message-ID: <65915.c517994053@nixpkgs.nixlore.dev>
+In-Reply-To: <65915@nixpkgs.nixlore.dev>
+References: <65915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#discussion_r310381953
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65915#issuecomment-517994053
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/surf-display/default.nix b/pkgs/desktops/surf-display/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +    substituteInPlace $out/bin/surf-display --replace /usr/share $out/share
-> +
-> +    patchShebangs $out/bin/surf-display
-> +    wrapProgram $out/bin/surf-display \
-> +       --prefix PATH ':' ${stdenv.lib.makeBinPath buildInputs}
-> +  '';
-> +  buildPhase = "make man";
+Would not open files if not given as command line argument. This has been an issue before so this might not be a consequence of this update, sadly updating to the newer electron didn't help here.
 
-Couldn't we do `buildFlags = [ "man" ];`?
+Also the program shows errors regarding mismatching node versions hindering it from auto reloading files.
+
+![image](https://user-images.githubusercontent.com/7040031/62422805-89951f80-b6b8-11e9-80f0-8713d607155c.png)
