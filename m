@@ -1,13 +1,13 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Surf display kiosk session
-Date: Sun, 04 Aug 2019 13:55:44 +0000
-Message-ID: <65860.rc310388314@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2019 14:03:55 +0000
+Message-ID: <65860.rc310388623@nixpkgs.nixlore.dev>
 In-Reply-To: <65860.rc310386778@nixpkgs.nixlore.dev>
 References: <65860@nixpkgs.nixlore.dev> <65860.rc310386778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#discussion_r310388314
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#discussion_r310388623
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # default download URI for all display screens if not configured individually
 > +    DEFAULT_WWW_URI="${cfg.defaultWwwUri}"
 
-It's the default config from their repository, there is no more documentation than the comments in this config as far as I know.
+For `DISPLAYS` it looks a little complicated, not sure what it does.
 
-I'm not sure how to define a type for those options where they are an array (the DISPLAYS option), if you know how to do that that would be great :)
+I'd leave that one up to `extraConfig`.
