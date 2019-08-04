@@ -1,60 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] notejot: 1.5.5 -> 1.5.8
-Date: Sun, 04 Aug 2019 08:19:01 +0000
-Message-ID: <65914.patch.71239d59e40c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ephemeral: 5.1.1 -> 5.2.1
+Date: Sun, 04 Aug 2019 08:19:02 +0000
+Message-ID: <65914.patch.644a9dcb663f@nixpkgs.nixlore.dev>
 In-Reply-To: <65914@nixpkgs.nixlore.dev>
 References: <65914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914/commits/71239d59e40c3214457ec26e4cff98bc125dcd7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914/commits/644a9dcb663f8329f2e45cb415a4e27fa639967d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lainsce/notejot/releases/tag/1.5.6
+https://github.com/cassidyjames/ephemeral/releases/tag/5.2.0
 ---
- pkgs/applications/misc/notejot/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/browsers/ephemeral/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/notejot/default.nix b/pkgs/applications/misc/notejot/default.nix
-index a732a5ed536e..b359088d6ba1 100644
---- a/pkgs/applications/misc/notejot/default.nix
-+++ b/pkgs/applications/misc/notejot/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, fetchFromGitHub, pkgconfig, meson, ninja, python3, pantheon
--, gtk3, gtksourceview, json-glib, gnome3, wrapGAppsHook }:
-+, gtk3, gtksourceview, json-glib, libgee, wrapGAppsHook }:
+diff --git a/pkgs/applications/networking/browsers/ephemeral/default.nix b/pkgs/applications/networking/browsers/ephemeral/default.nix
+index ce6a89f2997f..6226cb338d95 100644
+--- a/pkgs/applications/networking/browsers/ephemeral/default.nix
++++ b/pkgs/applications/networking/browsers/ephemeral/default.nix
+@@ -19,13 +19,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "notejot";
--  version = "1.5.5";
-+  version = "1.5.8";
+   pname = "ephemeral";
+-  version = "5.1.1";
++  version = "5.2.1";
  
    src = fetchFromGitHub {
-     owner = "lainsce";
-     repo = pname;
+     owner = "cassidyjames";
+     repo = "ephemeral";
      rev = version;
--    sha256 = "0khf6mwidybfgnq4zmhf3af4w6aicipmi12fvs722fqlf1lrkdmd";
-+    sha256 = "1v7f4xy5iwdjyf4416qpiwzifi68n466faia1hxzsq18fb1ri0af";
+-    sha256 = "1mfg3iksk4z65qkc652vbc6pl34vxw5s560flhcj9g87n6444hqw";
++    sha256 = "01mj5gksz2qcwhp28zyk8qswmrw93db1g7mw3mg4klz99vzcry74";
    };
  
    nativeBuildInputs = [
-@@ -22,16 +22,15 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    gnome3.libgee
-     gtk3
-     gtksourceview
-     json-glib
-+    libgee
-     pantheon.elementary-icon-theme
-     pantheon.granite
-   ];
- 
-   postPatch = ''
--    chmod +x meson/post_install.py
-     patchShebangs meson/post_install.py
-   '';
- 
