@@ -1,36 +1,60 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Update pantheon appcenter apps
-Date: Sun, 04 Aug 2019 08:19:00 +0000
-Message-ID: <65914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] notejot: 1.5.5 -> 1.5.8
+Date: Sun, 04 Aug 2019 08:19:01 +0000
+Message-ID: <65914.patch.71239d59e40c@nixpkgs.nixlore.dev>
+In-Reply-To: <65914@nixpkgs.nixlore.dev>
+References: <65914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914/commits/71239d59e40c3214457ec26e4cff98bc125dcd7a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See commits for changelog/release notes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+https://github.com/lainsce/notejot/releases/tag/1.5.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65914
-base-commit: 8fee8e4f5786ee93d8304d21611682c8d533db20
+ pkgs/applications/misc/notejot/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/notejot/default.nix b/pkgs/applications/misc/notejot/default.nix
+index a732a5ed536e..b359088d6ba1 100644
+--- a/pkgs/applications/misc/notejot/default.nix
++++ b/pkgs/applications/misc/notejot/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, fetchFromGitHub, pkgconfig, meson, ninja, python3, pantheon
+-, gtk3, gtksourceview, json-glib, gnome3, wrapGAppsHook }:
++, gtk3, gtksourceview, json-glib, libgee, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "notejot";
+-  version = "1.5.5";
++  version = "1.5.8";
+ 
+   src = fetchFromGitHub {
+     owner = "lainsce";
+     repo = pname;
+     rev = version;
+-    sha256 = "0khf6mwidybfgnq4zmhf3af4w6aicipmi12fvs722fqlf1lrkdmd";
++    sha256 = "1v7f4xy5iwdjyf4416qpiwzifi68n466faia1hxzsq18fb1ri0af";
+   };
+ 
+   nativeBuildInputs = [
+@@ -22,16 +22,15 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    gnome3.libgee
+     gtk3
+     gtksourceview
+     json-glib
++    libgee
+     pantheon.elementary-icon-theme
+     pantheon.granite
+   ];
+ 
+   postPatch = ''
+-    chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
+   '';
+ 
