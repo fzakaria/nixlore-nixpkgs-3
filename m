@@ -1,39 +1,48 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] sequeler: 0.7.0 -> 0.7.1
-Date: Sun, 04 Aug 2019 08:19:03 +0000
-Message-ID: <65914.patch.5122702087ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] quilter: 1.9.2 -> 1.9.3
+Date: Sun, 04 Aug 2019 08:19:04 +0000
+Message-ID: <65914.patch.66ba3c583bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <65914@nixpkgs.nixlore.dev>
 References: <65914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914/commits/5122702087ef52e6e53b0c7c3c1f10680a52a407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914/commits/66ba3c583bf4940e06eb50d80a7aeda9f41f047d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Alecaddd/sequeler/releases/tag/v0.7.1
+https://github.com/lainsce/quilter/releases/tag/1.9.3
 ---
- pkgs/applications/misc/sequeler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/quilter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
-index 4947bcf60bd9..764e6c0048e8 100644
---- a/pkgs/applications/misc/sequeler/default.nix
-+++ b/pkgs/applications/misc/sequeler/default.nix
-@@ -11,13 +11,13 @@ let
+diff --git a/pkgs/applications/editors/quilter/default.nix b/pkgs/applications/editors/quilter/default.nix
+index 43ff16deb2d2..f5c62b6f36ed 100644
+--- a/pkgs/applications/editors/quilter/default.nix
++++ b/pkgs/applications/editors/quilter/default.nix
+@@ -4,13 +4,13 @@
  
- in stdenv.mkDerivation rec {
-   pname = "sequeler";
--  version = "0.7.0";
-+  version = "0.7.1";
+ stdenv.mkDerivation rec {
+   pname = "quilter";
+-  version = "1.9.2";
++  version = "1.9.3";
  
    src = fetchFromGitHub {
-     owner = "Alecaddd";
+     owner = "lainsce";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "1x2ikagjsgnhhhwkj09ihln17mq4wjq3wwbnf02j2p3jpp4i8w1i";
-+    sha256 = "1803bhw20vb6w4s9phab95mgi2n0g30n57mc07h3xg3p114qxwir";
+     rev = version;
+-    sha256 = "10r6d695avxj31yghb82ymgnd7f1dawwbqz3gfy0rycjza9dxvv8";
++    sha256 = "09acknajbkfpw8f5pay2qj69dzhwbiplsvpp1hy9ma6msmxkr6cm";
    };
  
-   nativeBuildInputs = [ meson ninja pkgconfig pantheon.vala gettext wrapGAppsHook python3 desktop-file-utils ];
+   nativeBuildInputs = [
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+     description = "Focus on your writing - designed for elementary OS";
+     homepage = https://github.com/lainsce/quilter;
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ worldofpeace ];
++    maintainers = pantheon.maintainers;
+     platforms = platforms.linux;
+   };
+ }
