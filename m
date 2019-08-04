@@ -1,45 +1,45 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] quilter: 1.9.2 -> 1.9.3
-Date: Sun, 04 Aug 2019 08:19:04 +0000
-Message-ID: <65914.patch.66ba3c583bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] aesop: 1.1.1 -> 1.1.2
+Date: Sun, 04 Aug 2019 08:19:05 +0000
+Message-ID: <65914.patch.ac17e43d8d6d@nixpkgs.nixlore.dev>
 In-Reply-To: <65914@nixpkgs.nixlore.dev>
 References: <65914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914/commits/66ba3c583bf4940e06eb50d80a7aeda9f41f047d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914/commits/ac17e43d8d6d9632bd0a5f6f067829f1cb3f9dcd
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lainsce/quilter/releases/tag/1.9.3
+https://github.com/lainsce/aesop/releases/tag/1.1.2
 ---
- pkgs/applications/editors/quilter/default.nix | 6 +++---
+ pkgs/applications/office/aesop/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/quilter/default.nix b/pkgs/applications/editors/quilter/default.nix
-index 43ff16deb2d2..f5c62b6f36ed 100644
---- a/pkgs/applications/editors/quilter/default.nix
-+++ b/pkgs/applications/editors/quilter/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/applications/office/aesop/default.nix b/pkgs/applications/office/aesop/default.nix
+index 470eabdf6e47..b71334a6a726 100644
+--- a/pkgs/applications/office/aesop/default.nix
++++ b/pkgs/applications/office/aesop/default.nix
+@@ -3,13 +3,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "quilter";
--  version = "1.9.2";
-+  version = "1.9.3";
+   pname = "aesop";
+-  version = "1.1.1";
++  version = "1.1.2";
  
    src = fetchFromGitHub {
      owner = "lainsce";
      repo = pname;
      rev = version;
--    sha256 = "10r6d695avxj31yghb82ymgnd7f1dawwbqz3gfy0rycjza9dxvv8";
-+    sha256 = "09acknajbkfpw8f5pay2qj69dzhwbiplsvpp1hy9ma6msmxkr6cm";
+-    sha256 = "191azshc2z9pzc61fhmzv5cxnihh5wh3nj803kvi3rnk6nl9mhzh";
++    sha256 = "1vadm8295jb7jaah2qykf3h9zvl5c013sanmxqi4snmmq4pa32ax";
    };
  
    nativeBuildInputs = [
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-     description = "Focus on your writing - designed for elementary OS";
-     homepage = https://github.com/lainsce/quilter;
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     description = "The simplest PDF viewer around";
+     homepage = https://github.com/lainsce/aesop;
      license = licenses.gpl2Plus;
 -    maintainers = with maintainers; [ worldofpeace ];
 +    maintainers = pantheon.maintainers;
