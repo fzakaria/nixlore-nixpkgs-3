@@ -1,27 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [throttled] Enable custom config
-Date: Sun, 04 Aug 2019 18:32:26 +0000
-Message-ID: <65861.rc310398646@nixpkgs.nixlore.dev>
-In-Reply-To: <65861.rc310386603@nixpkgs.nixlore.dev>
-References: <65861@nixpkgs.nixlore.dev> <65861.rc310386603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 2.79b -> 2.80
+Date: Sun, 04 Aug 2019 18:33:35 +0000
+Message-ID: <65606.merged.1564943615@nixpkgs.nixlore.dev>
+In-Reply-To: <65606@nixpkgs.nixlore.dev>
+References: <65606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65861#discussion_r310398646
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65606
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/throttled.nix b/nixos/modules/services/hardware/throttled.nix
-> @@ -4,10 +4,21 @@ with lib;
-> [...]
-> +  customConfigFile =
-> +    if cfg.customConfig != null
-> +    then pkgs.writeText "lenovo_fix.conf" cfg.customConfig
-> +    else null;
->  in {
->    options = {
->      services.throttled = {
->        enable = mkEnableOption "fix for Intel CPU throttling";
-
-Good point! I've simplified the code!
+Merged into master as 597f6de15fb59ab706f0d2075fe8c5d9e91af3f5.
