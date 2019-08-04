@@ -1,13 +1,13 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Update php packages
-Date: Sun, 04 Aug 2019 08:15:20 +0000
-Message-ID: <65846.rc310375941@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2019 08:17:37 +0000
+Message-ID: <65846.rc310376017@nixpkgs.nixlore.dev>
 In-Reply-To: <65846.rc310353447@nixpkgs.nixlore.dev>
 References: <65846@nixpkgs.nixlore.dev> <65846.rc310353447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846#discussion_r310375941
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846#discussion_r310376017
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pthreads32 = assert (pkgs.config.php.zts or false); assert !isPhp73; buildPecl rec {
 
-But not if it's not php73 I assume?
+yes
