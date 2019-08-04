@@ -1,45 +1,72 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] aesop: 1.1.1 -> 1.1.2
-Date: Sun, 04 Aug 2019 08:19:05 +0000
-Message-ID: <65914.patch.ac17e43d8d6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] hashit: 1.0.0 -> 1.1.0
+Date: Sun, 04 Aug 2019 08:19:06 +0000
+Message-ID: <65914.patch.c91d616881aa@nixpkgs.nixlore.dev>
 In-Reply-To: <65914@nixpkgs.nixlore.dev>
 References: <65914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914/commits/ac17e43d8d6d9632bd0a5f6f067829f1cb3f9dcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65914/commits/c91d616881aa57486cdfc88ffae1208ef3bacc29
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lainsce/aesop/releases/tag/1.1.2
+https://github.com/artemanufrij/hashit/blob/1.1.0/data/com.github.artemanufrij.hashit.appdata.xml.in#L36
 ---
- pkgs/applications/office/aesop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/hashit/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/office/aesop/default.nix b/pkgs/applications/office/aesop/default.nix
-index 470eabdf6e47..b71334a6a726 100644
---- a/pkgs/applications/office/aesop/default.nix
-+++ b/pkgs/applications/office/aesop/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/tools/misc/hashit/default.nix b/pkgs/tools/misc/hashit/default.nix
+index b773fc5d6804..6d9285247133 100644
+--- a/pkgs/tools/misc/hashit/default.nix
++++ b/pkgs/tools/misc/hashit/default.nix
+@@ -1,32 +1,31 @@
+-{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, pantheon, python3, gnome3, gtk3, gobject-introspection, desktop-file-utils, wrapGAppsHook }:
++{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, pantheon, python3, libgee, gtk3, desktop-file-utils, wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   pname = "aesop";
--  version = "1.1.1";
-+  version = "1.1.2";
+   pname = "hashit";
+-  version = "1.0.0";
++  version = "1.1.0";
  
    src = fetchFromGitHub {
-     owner = "lainsce";
+     owner = "artemanufrij";
      repo = pname;
      rev = version;
--    sha256 = "191azshc2z9pzc61fhmzv5cxnihh5wh3nj803kvi3rnk6nl9mhzh";
-+    sha256 = "1vadm8295jb7jaah2qykf3h9zvl5c013sanmxqi4snmmq4pa32ax";
+-    sha256 = "1ba38qmwdk7vkarsxqn89irbymzx52gbks4isx0klg880xm2z4dv";
++    sha256 = "1s8fbzg1z2ypn55xg1pfm5xh15waq55fkp49j8rsqiq8flvg6ybf";
    };
  
    nativeBuildInputs = [
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-     description = "The simplest PDF viewer around";
-     homepage = https://github.com/lainsce/aesop;
+     desktop-file-utils
+-    gobject-introspection
+     meson
+     ninja
++    pantheon.vala
+     pkgconfig
+     python3
+-    pantheon.vala
+     wrapGAppsHook
+   ];
+ 
+   buildInputs = [
++    gtk3
++    libgee
+     pantheon.elementary-icon-theme
+-    gnome3.libgee
+     pantheon.granite
+-    gtk3
+   ];
+ 
+   postPatch = ''
+@@ -35,10 +34,10 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "A simple app for checking usual checksums";
++    description = "A simple app for checking usual checksums - Designed for elementary OS";
+     homepage = https://github.com/artemanufrij/hashit;
      license = licenses.gpl2Plus;
 -    maintainers = with maintainers; [ worldofpeace ];
 +    maintainers = pantheon.maintainers;
