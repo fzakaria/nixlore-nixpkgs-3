@@ -1,55 +1,42 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] adwaita-qt: 1.0 -> 1.1.0
-Date: Sun, 04 Aug 2019 08:15:17 +0000
-Message-ID: <65913.patch.e62be3ebf0c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qgnomeplatform: correct qt packaging
+Date: Sun, 04 Aug 2019 08:15:18 +0000
+Message-ID: <65913.patch.327a4d58799d@nixpkgs.nixlore.dev>
 In-Reply-To: <65913@nixpkgs.nixlore.dev>
 References: <65913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65913/commits/e62be3ebf0c6b5a4a6cd99849c4232c6f65c3143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65913/commits/327a4d58799d50b7bfb77640e9aae0cc8c1bb70b
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for the new refreshed Adwaita theme.
-
-https://github.com/FedoraQt/adwaita-qt/releases/tag/1.1.0
 ---
- pkgs/misc/themes/adwaita-qt/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/qgnomeplatform/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/themes/adwaita-qt/default.nix b/pkgs/misc/themes/adwaita-qt/default.nix
-index f2a682bcf7dc..9b979a11b93b 100644
---- a/pkgs/misc/themes/adwaita-qt/default.nix
-+++ b/pkgs/misc/themes/adwaita-qt/default.nix
-@@ -1,16 +1,14 @@
--{ stdenv, fetchFromGitHub, cmake, ninja, qtbase }:
-+{ mkDerivation, lib, fetchFromGitHub, cmake, ninja, qtbase }:
+diff --git a/pkgs/development/libraries/qgnomeplatform/default.nix b/pkgs/development/libraries/qgnomeplatform/default.nix
+index 1fb3a415dc6c..94c69a4a14b3 100644
+--- a/pkgs/development/libraries/qgnomeplatform/default.nix
++++ b/pkgs/development/libraries/qgnomeplatform/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, gtk3, qtbase, qmake }:
++{ mkDerivation, lib, fetchFromGitHub, pkgconfig, gtk3, qtbase, qmake }:
  
 -stdenv.mkDerivation rec {
+-  name = "qgnomeplatform-${version}";
 +mkDerivation rec {
-   pname = "adwaita-qt";
--  version = "1.0";
--
--  name = "${pname}-${version}";
-+  version = "1.1.0";
++  pname = "qgnomeplatform";
+   version = "0.5";
  
    src = fetchFromGitHub {
-     owner = "FedoraQt";
-     repo = pname;
-     rev = version;
--    sha256 = "0xn8bianmdj15k11mnw52by9vxkmvpqr2s304kl3dbjj1l7v4cd7";
-+    sha256 = "1jlh4l3sxiwglgx6h4aqi364gr4xipmn09bk88cp997r9sm8jcp9";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,7 +26,7 @@ stdenv.mkDerivation rec {
-        --replace "DESTINATION \"\''${QT_PLUGINS_DIR}/styles" "DESTINATION \"$qtPluginPrefix/styles"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+       --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
    '';
  
 -  meta = with stdenv.lib; {
 +  meta = with lib; {
-     description = "A style to bend Qt applications to look like they belong into GNOME Shell";
-     homepage = https://github.com/FedoraQt/adwaita-qt;
-     license = licenses.gpl2Plus;
+     description = "QPlatformTheme for a better Qt application inclusion in GNOME";
+     homepage = https://github.com/FedoraQt/QGnomePlatform;
+     license = licenses.lgpl21Plus;
