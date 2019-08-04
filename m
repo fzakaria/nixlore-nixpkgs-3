@@ -1,10 +1,12 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoneminder: fix nginx config
-Date: Sun, 04 Aug 2019 18:59:29 +0000
-Message-ID: <65971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoneminder: fix nginx config
+Date: Sun, 04 Aug 2019 18:59:30 +0000
+Message-ID: <65971.patch.8a24d2ba448a@nixpkgs.nixlore.dev>
+In-Reply-To: <65971@nixpkgs.nixlore.dev>
+References: <65971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65971/commits/8a24d2ba448a474324f543578311513959069c4e
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,25 +20,24 @@ Looks like this regression may have been introduced in:
   commit 19851ec1fce3fabec3c6f951c3fb7d5814d24691
   nixos/zoneminder: Fix nginx config check
 
-###### Things done
+Cc: Daniel Schaefer <git@danielschaefer.me>
+Cc: Peter Hoeg <peter@hoeg.com>
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @peterhoeg 
-cc @JohnAZoidberg
-
+Signed-off-by: William Casarin <jb55@jb55.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65971
-base-commit: 0dcdcfff46e9ea21f338b85ca106f9a4d8706d7b
+ nixos/modules/services/misc/zoneminder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
+index cf56ae89b399..315d6bb901e1 100644
+--- a/nixos/modules/services/misc/zoneminder.nix
++++ b/nixos/modules/services/misc/zoneminder.nix
+@@ -263,7 +263,7 @@ in {
+                 }
+ 
+                 location /cache/ {
+-                  alias /var/cache/${dirName};
++                  alias /var/cache/${dirName}/;
+                 }
+ 
+                 location ~ \.php$ {
