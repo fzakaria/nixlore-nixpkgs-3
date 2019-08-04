@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: 1.0.1 -> 1.2.0
-Date: Sun, 04 Aug 2019 17:30:00 +0000
-Message-ID: <65412.merged.1564939800@nixpkgs.nixlore.dev>
-In-Reply-To: <65412@nixpkgs.nixlore.dev>
-References: <65412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] countdown: init at 1.0.0
+Date: Sun, 04 Aug 2019 18:58:31 +0000
+Message-ID: <65411.c518027499@nixpkgs.nixlore.dev>
+In-Reply-To: <65411@nixpkgs.nixlore.dev>
+References: <65411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65412
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65411#issuecomment-518027499
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dc218e83c9b4542e9c5a8e2ef4f9d4a63b92397.
+Please squash your commits, thank you.
+
+@GrahamcOfBorg build countdown
