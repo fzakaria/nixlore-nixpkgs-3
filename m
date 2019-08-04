@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smlnjBootstrap: 110.84 -> 110.91
-Date: Sun, 04 Aug 2019 15:31:43 +0000
-Message-ID: <57916.merged.1564932703@nixpkgs.nixlore.dev>
-In-Reply-To: <57916@nixpkgs.nixlore.dev>
-References: <57916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] mpd: 0.20.13 -> 0.21.16
+Date: Sun, 04 Aug 2019 23:59:31 +0000
+Message-ID: <57608.c518046873@nixpkgs.nixlore.dev>
+In-Reply-To: <57608@nixpkgs.nixlore.dev>
+References: <57608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57916
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57608#issuecomment-518046873
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b5b41a1253fb9500368a85939c2a053cc079533.
+>This PR has been open for more than 4 months, and none of them commented on it. Maybe I should remove them and add myself?
+
+You could add yourself, I don't know about removing others.
