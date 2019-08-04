@@ -1,38 +1,32 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml-migrate-parsetree: 1.2.0 -> 1.4.0
-Date: Sun, 04 Aug 2019 12:34:40 +0000
-Message-ID: <65935.patch.165fc31f6a06@nixpkgs.nixlore.dev>
-In-Reply-To: <65935@nixpkgs.nixlore.dev>
-References: <65935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] highlight: 3.52 -> 3.53
+Date: Sun, 04 Aug 2019 12:39:16 +0000
+Message-ID: <65936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65935/commits/165fc31f6a064ab0ac7fae68db7d6e84bb690771
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65936
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/ocaml-migrate-parsetree/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+[New release](https://gitlab.com/saalen/highlight/-/tags/v3.53)
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-index 38050bc09a12..23940ef14995 100644
---- a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-@@ -2,13 +2,13 @@
- 
- buildDunePackage rec {
-    pname = "ocaml-migrate-parsetree";
--   version = "1.2.0";
-+   version = "1.4.0";
- 
-    src = fetchFromGitHub {
-      owner = "ocaml-ppx";
-      repo = pname;
-      rev = "v${version}";
--     sha256 = "16kas19iwm4afijv3yxd250s08absabmdcb4yj57wc8r4fmzv5dm";
-+     sha256 = "0sv1p4615l8gpbah4ya2c40yr6fbvahvv3ks7zhrsgcwcq2ljyr2";
-    };
- 
-    propagatedBuildInputs = [ ppx_derivers result ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/65936
+base-commit: 48d832dc3df87124146872811e266c58cb6dfa00
