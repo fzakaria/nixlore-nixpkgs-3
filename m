@@ -1,32 +1,47 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] highlight: 3.52 -> 3.53
-Date: Sun, 04 Aug 2019 12:39:16 +0000
-Message-ID: <65936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] highlight: 3.52 -> 3.53
+Date: Sun, 04 Aug 2019 12:39:17 +0000
+Message-ID: <65936.patch.f3d53023d831@nixpkgs.nixlore.dev>
+In-Reply-To: <65936@nixpkgs.nixlore.dev>
+References: <65936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65936/commits/f3d53023d831a68bf07366c9ec4d724067167d5f
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[New release](https://gitlab.com/saalen/highlight/-/tags/v3.53)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (x86_64-linux & aarch64-linux)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65936
-base-commit: 48d832dc3df87124146872811e266c58cb6dfa00
+ pkgs/tools/text/highlight/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/highlight/default.nix b/pkgs/tools/text/highlight/default.nix
+index 34dacc80d926..46fe9ab1cd72 100644
+--- a/pkgs/tools/text/highlight/default.nix
++++ b/pkgs/tools/text/highlight/default.nix
+@@ -4,13 +4,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "highlight-${version}";
+-  version = "3.52";
++  version = "3.53";
+ 
+   src = fetchFromGitLab {
+     owner = "saalen";
+     repo = "highlight";
+     rev = "v${version}";
+-    sha256 = "0zhn1k70ck82ks7ckzsy1yiz686ym2ps7c28wjmkgxfpyjanilrq";
++    sha256 = "11szws4q6qyffq2fsvh1vksh1d0kcwg6smyyba9yr61hzx6zmzgr";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Source code highlighting tool";
+-    homepage = http://www.andre-simon.de/doku/highlight/en/highlight.php;
++    homepage = "http://www.andre-simon.de/doku/highlight/en/highlight.php";
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ ndowens willibutz ];
+   };
