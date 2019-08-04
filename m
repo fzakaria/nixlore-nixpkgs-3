@@ -1,12 +1,12 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Update php packages
-Date: Sun, 04 Aug 2019 08:17:37 +0000
-Message-ID: <65846.rc310376017@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2019 08:18:11 +0000
+Message-ID: <65846.rc310376030@nixpkgs.nixlore.dev>
 In-Reply-To: <65846.rc310353447@nixpkgs.nixlore.dev>
 References: <65846@nixpkgs.nixlore.dev> <65846.rc310353447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846#discussion_r310376017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65846#discussion_r310376030
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pthreads32 = assert (pkgs.config.php.zts or false); assert !isPhp73; buildPecl rec {
 
-yes
+to php 7.3 need pthreads 3.2.0-dev
