@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.60.4 -> 2.60.6
-Date: Sun, 04 Aug 2019 13:20:32 +0000
-Message-ID: <65930.c518003348@nixpkgs.nixlore.dev>
-In-Reply-To: <65930@nixpkgs.nixlore.dev>
-References: <65930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-netlib: 0.12.0 -> 0.13.0-final
+Date: Sun, 04 Aug 2019 13:26:06 +0000
+Message-ID: <65858.c518003706@nixpkgs.nixlore.dev>
+In-Reply-To: <65858@nixpkgs.nixlore.dev>
+References: <65858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65930#issuecomment-518003348
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65858#issuecomment-518003706
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should coordinate with https://github.com/NixOS/nixpkgs/pull/65850.
-
-News: https://gitlab.gnome.org/GNOME/glib/blob/2.60.6/NEWS
+It passed nix-review on my machine
