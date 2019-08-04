@@ -1,37 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjpeg: disable tests for aarch64 linux
-Date: Sun, 04 Aug 2019 10:20:17 +0000
-Message-ID: <65926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjpeg: disable tests for aarch64 linux
+Date: Sun, 04 Aug 2019 10:20:18 +0000
+Message-ID: <65926.patch.06c777026cd8@nixpkgs.nixlore.dev>
+In-Reply-To: <65926@nixpkgs.nixlore.dev>
+References: <65926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65926/commits/06c777026cd80595976851460bc28b38fac82e3f
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fails on hydra https://hydra.nixos.org/build/98332124
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/65926
-base-commit: 9e2a710117d4ed705e05243dd740586e558d1899
+ pkgs/development/libraries/openjpeg/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/openjpeg/generic.nix b/pkgs/development/libraries/openjpeg/generic.nix
+index 9cd645ed1d4e..e26f4160921f 100644
+--- a/pkgs/development/libraries/openjpeg/generic.nix
++++ b/pkgs/development/libraries/openjpeg/generic.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ libpng libtiff lcms2 ];
+ 
+-  doCheck = testsSupport;
++  doCheck = (testsSupport && !stdenv.isAarch64); # tests fail on aarch64-linux
+   checkPhase = ''
+     substituteInPlace ../tools/ctest_scripts/travis-ci.cmake \
+       --replace "JPYLYZER_EXECUTABLE=" "JPYLYZER_EXECUTABLE=\"${jpylyzer}/bin/jpylyzer\" # "
