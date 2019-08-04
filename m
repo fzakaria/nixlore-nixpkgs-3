@@ -1,17 +1,15 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Service request: Signal DBus Service
-Date: Sat, 03 Aug 2019 21:16:21 +0000
-Message-ID: <62102.c517955273@nixpkgs.nixlore.dev>
-In-Reply-To: <62102@nixpkgs.nixlore.dev>
-References: <62102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: 1.19.1 -> 1.21.1
+Date: Sun, 04 Aug 2019 19:23:28 +0000
+Message-ID: <62428.closed.1564946608@nixpkgs.nixlore.dev>
+In-Reply-To: <62428@nixpkgs.nixlore.dev>
+References: <62428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62102#issuecomment-517955273
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62428
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In testing I got `Missing native library dependency for dbus service: no unix-java in java.library.path`.
-
-How do I satisfy this dependency on NixOS?
+Closed without merging.
