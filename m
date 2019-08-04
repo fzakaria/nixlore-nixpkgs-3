@@ -1,15 +1,15 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Sun, 04 Aug 2019 12:32:19 +0000
-Message-ID: <65283.c517999935@nixpkgs.nixlore.dev>
-In-Reply-To: <65283@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deepin: use qt5.mkDerivation where needed, cleanup wrappers
+Date: Sun, 04 Aug 2019 14:24:10 +0000
+Message-ID: <65248.merged.1564928650@nixpkgs.nixlore.dev>
+In-Reply-To: <65248@nixpkgs.nixlore.dev>
+References: <65248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#issuecomment-517999935
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65248
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse This has run stable for me for another week, so if you gave this a go again, that'd be great.
+Merged into master as c0a57b7854bb912126f05b9747c5e8edd0d255c5.
