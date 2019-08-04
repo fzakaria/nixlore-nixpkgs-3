@@ -1,28 +1,20 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Sun, 04 Aug 2019 20:10:30 +0000
-Message-ID: <65283.rc310401821@nixpkgs.nixlore.dev>
-In-Reply-To: <65283.rc310395343@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev> <65283.rc310395343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crawl: use static config for data files
+Date: Sun, 04 Aug 2019 20:16:07 +0000
+Message-ID: <65494.c518032901@nixpkgs.nixlore.dev>
+In-Reply-To: <65494@nixpkgs.nixlore.dev>
+References: <65494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r310401821
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65494#issuecomment-518032901
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/x2goserver/default.nix b/pkgs/applications/networking/remote/x2goserver/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    substituteInPlace X2Go/Server/DB.pm \
-> +      --replace '$x2go_lib_path/libx2go-server-db-sqlite3-wrapper' \
-> +                '/run/wrappers/bin/x2gosqliteWrapper'
-> +    substituteInPlace x2goserver/sbin/x2godbadmin --replace 'user="x2gouser"' 'user="x2go"'
-> +    substituteInPlace X2Go/Server/DB/SQLite3.pm --replace "user='x2gouser'" "user='x2go'"
-> +  '';
-> +
-> +  makeFlags = [ "PREFIX=/" "NXLIBDIR=${nx-libs}/lib/nx" "PERL=${perl}/bin/perl" "PERL_INSTALLDIRS=vendor" ];
 
-It's done, at least most bundled binaries don't need an extra PERL5LIB. Unfortunately this app also bundles it's own perl module, so I had to extract that to an extra derivation, which I can put in the perl.withPackages to avoid circular dependencies.
-But it looks a lot cleaner this way in any case.
+> > Yes, relative to the CWD when it was executed (not where the binary itself lives, which would have also solved the problem).
+> 
+> So I guess it would be okay to do this for linux also?
+
+Ok, i've removed the conditional check for `darwin` on this as well.  I don't have a great way to check this on linux (no linux box), but perhaps i can grab a docker image or something to test it.
