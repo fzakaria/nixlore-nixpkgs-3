@@ -1,63 +1,63 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.webrtcvad: init at 2.0.10
-Date: Sun, 04 Aug 2019 21:31:22 +0000
-Message-ID: <65984.patch.12a22535e8ad@nixpkgs.nixlore.dev>
-In-Reply-To: <65984@nixpkgs.nixlore.dev>
-References: <65984@nixpkgs.nixlore.dev>
+Subject: sshguard has a startup race condition
+Date: Sun, 04 Aug 2019 21:42:25 +0000
+Message-ID: <65985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65984/commits/12a22535e8ad4e34ea690239e68a5f008f7150ec
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65985
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/webrtcvad/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/webrtcvad/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/development/python-modules/webrtcvad/default.nix b/pkgs/development/python-modules/webrtcvad/default.nix
-new file mode 100644
-index 000000000000..7bd0f20bfa13
---- /dev/null
-+++ b/pkgs/development/python-modules/webrtcvad/default.nix
-@@ -0,0 +1,24 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "webrtcvad";
-+  version = "2.0.10";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "f1bed2fb25b63fb7b1a55d64090c993c9c9167b28485ae0bcdd81cf6ede96aea";
-+  };
-+
-+  # required WAV files for testing are not included in the tarball
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Interface to the Google WebRTC Voice Activity Detector (VAD)";
-+    homepage = https://github.com/wiseman/py-webrtcvad;
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ prusnak ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0896322e5105..e0a96a0dac83 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6094,6 +6094,8 @@ in {
-   fastapi = callPackage ../development/python-modules/fastapi { };
- 
-   stringcase = callPackage ../development/python-modules/stringcase { };
-+
-+  webrtcvad = callPackage ../development/python-modules/webrtcvad { };
- });
- 
- in fix' (extends overrides packages)
+the sshguard module includes a post-start script that adds firewall rules to match the `ipset` that sshguard creates on startup. This script races with sshguard actually creating the `ipsets`s, and when it loses, the entire unit fails to start with:
+
+```
+Aug 04 14:27:06 iris systemd[1]: Starting SSHGuard brute-force attacks protection system...
+Aug 04 14:27:06 iris pbb1a60wshiwn3k25zxxhdqaml752l67-unit-script-sshguard-post-start[32088]: iptables v1.8.2 (legacy): Set sshguard4 doesn't exist.
+Aug 04 14:27:06 iris pbb1a60wshiwn3k25zxxhdqaml752l67-unit-script-sshguard-post-start[32088]: Try `iptables -h' or 'iptables --help' for more information.
+Aug 04 14:27:06 iris systemd[1]: sshguard.service: Control process exited, code=exited status=2
+```
+
+This leads sshguard to crashloop a non-deterministic number of times before starting correctly. If especially unlucky, it crashloops enough times that systemd gives up trying to start it, and sshguard doesn't come up at all until an admin fixes it.
+
+**To Reproduce**
+
+1. Add `services.sshguard.enable = true;` to `configuration.nix`.
+2. `nixos-rebuild test`
+3. Using `systemctl status sshguard` and `journalctl -u sshguard`, observe crashloop. It may take a few attempts to trigger depending on your machine and luck.
+
+**Expected behavior**
+
+sshguard should start cleanly without relying on winning races.
+
+**Additional context**
+
+This is a secondary effect of fixing #62874 with aeeb30a3b298d4b3ff930f55cb278f8d6c232da2 . In the old world, sshguard didn't create the ipset so nixos's post-start script did both the ipset creation and firewall config. Now, sshguard creates the ipset itself, but we still rely on a post-start script to create firewall rules that depend on the ipsets existing.
+
+I believe a correct fix would be to go back to creating the ipset from outside sshguard, and putting both ipset creation and firewall configuration in pre-start, rather than post-start. This way, the system state would already be satisfactory to sshguard, and it would not need to do anything itself.
+
+**Metadata**
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.1.21, NixOS, 19.03.173230.90b1b55e3e1 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173230.90b1b55e3e1, nixos-unstable-19.09pre187507.525eaf407d4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: services/security/sshguard.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/65985
