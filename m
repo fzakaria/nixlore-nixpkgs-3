@@ -1,69 +1,31 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mysql57: 5.7.25 -> 5.7.27
-Date: Sun, 04 Aug 2019 15:06:15 +0000
-Message-ID: <65950.patch.88770b01d539@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mysql: test the mysql package, not just mariadb
+Date: Sun, 04 Aug 2019 15:06:16 +0000
+Message-ID: <65950.patch.f1faec8249eb@nixpkgs.nixlore.dev>
 In-Reply-To: <65950@nixpkgs.nixlore.dev>
 References: <65950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65950/commits/88770b01d5399c987e539896f28b38609d93e8f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65950/commits/f1faec8249eb74ee7a8a74e52cbffb50386cab25
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mysql/5.7.x.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ nixos/tests/mysql.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
-index 249a5af5d480..6636c099e832 100644
---- a/pkgs/servers/sql/mysql/5.7.x.nix
-+++ b/pkgs/servers/sql/mysql/5.7.x.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake, bison
-+{ stdenv, fetchurl, cmake, bison, pkgconfig
- , boost, libedit, libevent, lz4, ncurses, openssl, protobuf, readline, zlib, perl
- , cctools, CoreServices, developer_cmds }:
+diff --git a/nixos/tests/mysql.nix b/nixos/tests/mysql.nix
+index abf9606aa366..05bd968de02d 100644
+--- a/nixos/tests/mysql.nix
++++ b/nixos/tests/mysql.nix
+@@ -19,7 +19,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+         services.mysql.initialScript = pkgs.writeText "mysql-init.sql" ''
+           CREATE USER 'passworduser'@'localhost' IDENTIFIED BY 'password123';
+         '';
+-        services.mysql.package = pkgs.mysql;
++        services.mysql.package = pkgs.mysql57;
+       };
  
-@@ -6,12 +6,12 @@
- 
- let
- self = stdenv.mkDerivation rec {
--  name = "mysql-${version}";
--  version = "5.7.25";
-+  pname = "mysql";
-+  version = "5.7.27";
- 
-   src = fetchurl {
--    url = "mirror://mysql/MySQL-5.7/${name}.tar.gz";
--    sha256 = "0gvjcdnba7nf2dx3fbqk1qyg49zclfvaihb78l8h6qc08di1qxak";
-+    url = "mirror://mysql/MySQL-5.7/${pname}-${version}.tar.gz";
-+    sha256 = "1fhv16zr46pxm1j8vb8x8mh3nwzglg01arz8gnazbmjqldr5idpq";
-   };
- 
-   preConfigure = stdenv.lib.optional stdenv.isDarwin ''
-@@ -19,13 +19,11 @@ self = stdenv.mkDerivation rec {
-     export PATH=$PATH:$TMPDIR
-   '';
- 
--  nativeBuildInputs = [ cmake bison ];
-+  nativeBuildInputs = [ cmake bison pkgconfig ];
- 
-   buildInputs = [ boost libedit libevent lz4 ncurses openssl protobuf readline zlib ]
-      ++ stdenv.lib.optionals stdenv.isDarwin [ perl cctools CoreServices developer_cmds ];
- 
--  enableParallelBuilding = true;
--
-   outputs = [ "out" "static" ];
- 
-   cmakeFlags = [
-@@ -76,7 +74,7 @@ self = stdenv.mkDerivation rec {
-   };
- 
-   meta = with stdenv.lib; {
--    homepage = https://www.mysql.com/;
-+    homepage = "https://www.mysql.com/";
-     description = "The world's most popular open source database";
-     platforms = platforms.unix;
-     license = with licenses; [
+     mariadb =
