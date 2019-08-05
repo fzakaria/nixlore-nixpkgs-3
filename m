@@ -1,18 +1,29 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Sun, 04 Aug 2019 21:03:45 +0000
-Message-ID: <65283.c518036014@nixpkgs.nixlore.dev>
-In-Reply-To: <65283@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2019 00:13:36 +0000
+Message-ID: <65283.rc310410682@nixpkgs.nixlore.dev>
+In-Reply-To: <65283.rc307458552@nixpkgs.nixlore.dev>
+References: <65283@nixpkgs.nixlore.dev> <65283.rc307458552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#issuecomment-518036014
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r310410682
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @averelld Sorry I've been less responsive on this than you probably would have liked. A few more issues I'd like to work through.
+> diff --git a/nixos/modules/programs/x2goserver.nix b/nixos/modules/programs/x2goserver.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      source = "${pkgs.x2goserver}/bin/x2goprint";
+> +      owner = "root";
+> +      group = "x2goprint";
+> +      setgid = true;
+> +    };
+> +    # x2goclient sends SSH commands with preset PATH set to
+> +    # "/usr/local/bin;/usr/bin;/bin". Since we cannot filter arbitrary ssh
+> +    # commands, we have to make the following executables available.
 
-I appreciate your comments, I'm learning a lot :+1: 
-Everything should be addressed.
+Because you didn't link to it, here is the bug report: https://bugs.x2go.org/cgi-bin/bugreport.cgi?bug=1398
+
+I think you should give `buildFHSUserEnv` a try to get around this restriction for sure. I personally don't want to merge this PR if it screws with `/usr/bin`.
