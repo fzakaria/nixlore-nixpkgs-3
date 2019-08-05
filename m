@@ -1,27 +1,18 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Mon, 05 Aug 2019 12:52:34 +0000
-Message-ID: <65222.rc310588461@nixpkgs.nixlore.dev>
-In-Reply-To: <65222.rc310498022@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev> <65222.rc310498022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: 12.2.7 -> 14.2.1
+Date: Mon, 05 Aug 2019 13:07:14 +0000
+Message-ID: <65470.c518226627@nixpkgs.nixlore.dev>
+In-Reply-To: <65470@nixpkgs.nixlore.dev>
+References: <65470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r310588461
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65470#issuecomment-518226627
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14653,8 +14653,18 @@ in
-> [...]
->    rpcbind = callPackage ../servers/rpcbind { };
->  
-> -  mariadb = callPackage ../servers/sql/mariadb {
-> +  libmysql = mariadb-connector-c;
-> +  mariadb-connector-c = mariadb-connector-c_2_3;
-> +  mariadb-connector-c_2_3 = callPackage ../servers/sql/mariadb/connector-c/2_3.nix { };
-> +  mariadb-connector-c_3_0 = callPackage ../servers/sql/mariadb/connector-c/3_0.nix { };
-> +  mariadb-connector-c_3_1 = callPackage ../servers/sql/mariadb/connector-c/3_1.nix { };
+@srhb 
+> Refresh my memory though; if we decided not to ship the dashboard for now, do we even need the cerrypy hackery?
 
-@Mic92 automatic build of packages that depend on libmysql
+`Module 'prometheus' has failed dependency: No module named 'cherrypy'` #sadface :(
