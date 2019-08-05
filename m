@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-qt: 0.2.11 -> 0.2.12
-Date: Mon, 05 Aug 2019 05:42:44 +0000
-Message-ID: <65762.c518093451@nixpkgs.nixlore.dev>
-In-Reply-To: <65762@nixpkgs.nixlore.dev>
-References: <65762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orcania: 2.0.0 -> 2.0.1
+Date: Mon, 05 Aug 2019 05:49:19 +0000
+Message-ID: <66004.c518094752@nixpkgs.nixlore.dev>
+In-Reply-To: <66004@nixpkgs.nixlore.dev>
+References: <66004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65762#issuecomment-518093451
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66004#issuecomment-518094752
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks
+Included in #65966
