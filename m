@@ -1,27 +1,27 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Mon, 05 Aug 2019 10:49:00 +0000
-Message-ID: <65283.rc310545224@nixpkgs.nixlore.dev>
-In-Reply-To: <65283.rc310411719@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev> <65283.rc310411719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: update packages
+Date: Mon, 05 Aug 2019 12:52:34 +0000
+Message-ID: <65222.rc310588461@nixpkgs.nixlore.dev>
+In-Reply-To: <65222.rc310498022@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev> <65222.rc310498022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r310545224
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r310588461
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/x2goserver.nix b/nixos/modules/programs/x2goserver.nix
-> @@ -0,0 +1,121 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14653,8 +14653,18 @@ in
 > [...]
-> +      if [ ! -f /var/lib/x2go/x2go_sessions ]
-> +      then
-> +        ${x2goserver}/bin/x2godbadmin --createdb
-> +      fi
-> +      cp -r ${x2goserver}/etc/x2go/* /var/lib/x2go/conf/
-> +      ln -sf ${x2goServerConf} /var/lib/x2go/conf/x2goserver.conf
-> +      ln -sf ${x2goAgentOptions} /var/lib/x2go/conf/x2goagent.options
-> +      chmod o+rx /var/lib/x2go
+>    rpcbind = callPackage ../servers/rpcbind { };
+>  
+> -  mariadb = callPackage ../servers/sql/mariadb {
+> +  libmysql = mariadb-connector-c;
+> +  mariadb-connector-c = mariadb-connector-c_2_3;
+> +  mariadb-connector-c_2_3 = callPackage ../servers/sql/mariadb/connector-c/2_3.nix { };
+> +  mariadb-connector-c_3_0 = callPackage ../servers/sql/mariadb/connector-c/3_0.nix { };
+> +  mariadb-connector-c_3_1 = callPackage ../servers/sql/mariadb/connector-c/3_1.nix { };
 
-This is actually a fix for a chmod in `--createdb` earlier. I'll change the home directory (which is where the sqlite db is put) to `/var/lib/x2go/db` and put `/var/lib/x2go` in tmpfiles.
+@Mic92 automatic build of packages that depend on libmysql
