@@ -1,60 +1,64 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unittest-data-providers: init at 1.0.1
-Date: Mon, 05 Aug 2019 21:08:31 +0000
-Message-ID: <66118.patch.66cefce002a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doh-proxy: 0.0.8 -> 0.0.9
+Date: Mon, 05 Aug 2019 21:08:32 +0000
+Message-ID: <66118.patch.7729e1fd783a@nixpkgs.nixlore.dev>
 In-Reply-To: <66118@nixpkgs.nixlore.dev>
 References: <66118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66118/commits/66cefce002a8641b00a24963d3e2e0f7aa1fb6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66118/commits/7729e1fd783aaf740f6b292d15c3eb4495cdddbd
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../unittest-data-provider/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/unittest-data-provider/default.nix
+ pkgs/servers/dns/doh-proxy/default.nix | 30 ++++++++++++++++++++------
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unittest-data-provider/default.nix b/pkgs/development/python-modules/unittest-data-provider/default.nix
-new file mode 100644
-index 000000000000..ec34a451156d
---- /dev/null
-+++ b/pkgs/development/python-modules/unittest-data-provider/default.nix
-@@ -0,0 +1,21 @@
-+{ buildPythonPackage
-+, lib
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  version = "1.0.1";
-+  pname = "unittest-data-provider";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1gn2ka4vqpayx4cpbp8712agqjh3wdpk9smdxnp709ccc2v7zg46";
-+  };
-+
-+  meta = with lib; {
-+    description = "PHPUnit-like @dataprovider decorator for unittest";
-+    homepage = https://github.com/yourlabs/unittest-data-provider;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonringer ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 180de8ed8a5b..4ba10d1aae11 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5247,6 +5247,8 @@ in {
+diff --git a/pkgs/servers/dns/doh-proxy/default.nix b/pkgs/servers/dns/doh-proxy/default.nix
+index ac44dbbf04d1..d94f34ebd21f 100644
+--- a/pkgs/servers/dns/doh-proxy/default.nix
++++ b/pkgs/servers/dns/doh-proxy/default.nix
+@@ -1,17 +1,35 @@
+ { lib, python3Packages }:
  
-   units = callPackage ../development/python-modules/units { };
+-python3Packages.buildPythonApplication rec {
++with python3Packages;
++buildPythonApplication rec {
+   pname = "doh-proxy";
+-  version = "0.0.8";
++  version = "0.0.9";
  
-+  unittest-data-provider = callPackage ../development/python-modules/unittest-data-provider { };
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0mfl84mcklby6cnsw29kpcxj7mh1cx5yw6mjs4sidr1psyni7x6c";
++    sha256 = "1fxzxipzdvk75yrcr78mpdz8lwpisba67lk4jcwxdnkv6997dwfp";
+   };
+ 
+-  propagatedBuildInputs = with python3Packages;
+-    [ aioh2 dnspython aiohttp-remotes pytestrunner flake8 ];
+-  doCheck = false; # Trouble packaging unittest-data-provider
++  nativeBuildInputs = [ pytestrunner flake8];
 +
-   unittest2 = callPackage ../development/python-modules/unittest2 { };
++  propagatedBuildInputs = [
++    aioh2
++    dnspython
++    aiohttp-remotes
++  ];
++
++  checkInputs = [
++    asynctest
++    unittest-data-provider
++    pytest
++    pytestcov
++    pytest-aiohttp
++  ];
++
++  # attempts to resolve address
++  checkPhase = ''
++    pytest -k 'not servers'
++  '';
  
-   unittest-xml-reporting = callPackage ../development/python-modules/unittest-xml-reporting { };
+   meta = with lib; {
+     homepage = https://facebookexperimental.github.io/doh-proxy/;
