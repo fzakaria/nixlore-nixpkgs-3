@@ -1,57 +1,23 @@
-From: "Rakesh Gupta" <50867187+Rakesh4G@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Create default.nix for tiledb library
-Date: Mon, 05 Aug 2019 05:56:14 +0000
-Message-ID: <66017.patch.d78e97ad6cb4@nixpkgs.nixlore.dev>
-In-Reply-To: <66017@nixpkgs.nixlore.dev>
-References: <66017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve sequoia package expression
+Date: Mon, 05 Aug 2019 06:00:15 +0000
+Message-ID: <65724.rc310447205@nixpkgs.nixlore.dev>
+In-Reply-To: <65724.rc310127742@nixpkgs.nixlore.dev>
+References: <65724@nixpkgs.nixlore.dev> <65724.rc310127742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66017/commits/d78e97ad6cb470d2bbfb522b6c22a9b466895eca
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#discussion_r310447205
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tiledb/default.nix | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/tiledb/default.nix
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4657,6 +4657,10 @@ in {
+>  
+>    seqdiag = callPackage ../development/python-modules/seqdiag { };
+>  
+> +  sequoia = toPythonModule (pkgs.sequoia.override {
+> +    pythonSupport = true;
 
-diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
-new file mode 100644
-index 000000000000..50de6a00b88e
---- /dev/null
-+++ b/pkgs/development/libraries/tiledb/default.nix
-@@ -0,0 +1,32 @@
-+{ pkgs ? import ./pkgs.nix }:
-+
-+with pkgs;
-+
-+  stdenv.mkDerivation rec {
-+    name = "tiledb";
-+    version = "1.5.1";
-+
-+    src = pkgs.fetchFromGitHub {
-+      owner = "TileDB-Inc";
-+      repo = "TileDB";
-+      rev = "7236bb29f2aa1ac4de489f0791e9265cb257184d";
-+      sha256 = "sha256:0ky0dcv1w1jn1cjn3819aq9xyd2wg80aagf2flxmd916flgr9zjl";
-+  };
-+
-+  makeTarget = "tiledb";
-+  outputs = ["py" "out"];
-+
-+  nativeBuildInputs = [ doxygen cmake zlib lz4 bzip2 zstd spdlog tbb openssl];
-+ 
-+  buildInputs = with pkgs; [ boost libpqxx catch python];
-+
-+ 
-+  cmakeFlags = [
-+  "-DCATCH_INCLUDE_DIR=${catch}/include/catch"
-+  "-DTILEDB_SUPERBUILD=OFF"
-+  ];
-+  
-+   meta = with stdenv.lib; {
-+  };
-+
-+}
+Looks good.
