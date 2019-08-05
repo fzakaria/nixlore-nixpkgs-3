@@ -1,29 +1,30 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Surf display kiosk session
-Date: Mon, 05 Aug 2019 15:38:38 +0000
-Message-ID: <65860.rc310667398@nixpkgs.nixlore.dev>
-In-Reply-To: <65860.patch.792da0c4d4c0@nixpkgs.nixlore.dev>
-References: <65860@nixpkgs.nixlore.dev> <65860.patch.792da0c4d4c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve sequoia package expression
+Date: Mon, 05 Aug 2019 15:38:44 +0000
+Message-ID: <65724.rc310667451@nixpkgs.nixlore.dev>
+In-Reply-To: <65724.patch.701c788c3fe8@nixpkgs.nixlore.dev>
+References: <65724@nixpkgs.nixlore.dev> <65724.patch.701c788c3fe8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#discussion_r310667398
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#discussion_r310667451
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/surf-display.nix b/nixos/modules/services/x11/desktop-managers/surf-display.nix
-> @@ -0,0 +1,127 @@
+> diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
+> @@ -0,0 +1,81 @@
 > [...]
-> +
-> +      pointerButtonMap = mkOption {
-> +        type = types.string;
-> +        default = "1 0 0 4 5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0";
-> +        description = ''
-> +          Disable right and middle pointer device click in browser sessions
-> +          while keeping scrolling wheels' functionality intact. See pointer
-> +          subcommand on "man xmodmap" for details.
+> +  nativeBuildInputs = [
+> +    pkgconfig
+> +    cargo
+> +    rustc
+> +    git
+> +    llvmPackages.libclang
+> +    llvmPackages.clang
+> +  ];
 
+should fix @worldofpeace comment
 ```suggestion
-          subcommand on <literal>man xmodmap</literal> for details.
+  ] ++ lib.optionals pythonSupport [ pythonPackages.setuptools ];
 ```
