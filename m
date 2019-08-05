@@ -1,29 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Mon, 05 Aug 2019 09:26:11 +0000
-Message-ID: <65222.rc310513543@nixpkgs.nixlore.dev>
-In-Reply-To: <65222.rc310498022@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev> <65222.rc310498022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add x2goserver module
+Date: Mon, 05 Aug 2019 10:01:02 +0000
+Message-ID: <65283.rc310527702@nixpkgs.nixlore.dev>
+In-Reply-To: <65283.rc310411651@nixpkgs.nixlore.dev>
+References: <65283@nixpkgs.nixlore.dev> <65283.rc310411651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r310513543
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r310527702
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14653,8 +14653,18 @@ in
+> diff --git a/pkgs/applications/networking/remote/x2goserver/xsession-nixos-support.patch b/pkgs/applications/networking/remote/x2goserver/xsession-nixos-support.patch
+> @@ -0,0 +1,22 @@
 > [...]
->    rpcbind = callPackage ../servers/rpcbind { };
->  
-> -  mariadb = callPackage ../servers/sql/mariadb {
-> +  libmysql = mariadb-connector-c;
-> +  mariadb-connector-c = mariadb-connector-c_2_3;
-> +  mariadb-connector-c_2_3 = callPackage ../servers/sql/mariadb/connector-c/2_3.nix { };
-> +  mariadb-connector-c_3_0 = callPackage ../servers/sql/mariadb/connector-c/3_0.nix { };
-> +  mariadb-connector-c_3_1 = callPackage ../servers/sql/mariadb/connector-c/3_1.nix { };
+> + 	# define a fallback... (should never be needed). The XSESSION_EXEC var gets set in
+> + 	# X2Go's x2goruncommand script and can be used with obsolete switchdesk or with
+> +@@ -232,7 +232,7 @@ elif [ -f /etc/redhat-release ] || [ -f /etc/gentoo-release ] || [ -f /etc/SUSE-
+> + 	#	exec /bin/bash -c "exec -l \"$SHELL\" -c \"$SWITCHDESKPATH/Xclients.${XSESSION_EXEC}\""
+> + 	#fi
+> + 
+> +-	exec $CK_XINIT_SESSION $SSH_AGENT /bin/bash -c "exec -l \"$SHELL\" -c \"$STARTUP\""
+> ++	exec $CK_XINIT_SESSION $SSH_AGENT /run/current-system/sw/bin/bash -c "exec -l \"$SHELL\" -c \"$STARTUP\""
 
-with
-`nix-review pr -p mariadb-connector-c -p libmysql 65222`
-checked only mariadb-connector-c libmysql
+I'll replace this with ${bash}/bin/bash and take out the patch as well.
