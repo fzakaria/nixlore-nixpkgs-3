@@ -1,31 +1,38 @@
-From: "Chris Hodapp" <hodapp87@gmail.com>
+From: "jirkadanek" <jirkadanek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python*Packages.msgpack-numpy: Update wrong description
-Date: Mon, 05 Aug 2019 22:16:51 +0000
-Message-ID: <66130.patch.eb69c899e8fb@nixpkgs.nixlore.dev>
-In-Reply-To: <66130@nixpkgs.nixlore.dev>
-References: <66130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnetPackages.Nuget: 3.4.3 -> 4.9.1
+Date: Mon, 05 Aug 2019 22:24:35 +0000
+Message-ID: <66131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66130/commits/eb69c899e8fbe1299981f232594ece51f5a07d3e
-X-GitHub-Login: Hodapp87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66131
+X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msgpack-numpy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Required to build msbuild without silly workarounds to do `nuget restore` successfully. Packages added with older `nuget add` are then not found by newer nuget that is used in the msbuild build scripts.
 
-diff --git a/pkgs/development/python-modules/msgpack-numpy/default.nix b/pkgs/development/python-modules/msgpack-numpy/default.nix
-index 45b64355e45b..c23f0b6572eb 100644
---- a/pkgs/development/python-modules/msgpack-numpy/default.nix
-+++ b/pkgs/development/python-modules/msgpack-numpy/default.nix
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "Practical Machine Learning for NLP in Python";
-+    description = "Numpy data type serialization using msgpack";
-     homepage = https://github.com/lebedov/msgpack-numpy;
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ aborsu ];
+There are newer versions of nuget, just not in the mono/nuget-binary repo from which this package was originally built. The downloads from https://www.nuget.org/downloads ran for me in mono just fine, but I did not test extensively, so I'll stick to mono/nuget-binary for now.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @obadz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66131
+base-commit: f8d83938a757b26802535af14ab1281d369f0fe4
