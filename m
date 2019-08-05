@@ -1,18 +1,17 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 12.2.7 -> 14.2.1
-Date: Mon, 05 Aug 2019 13:07:14 +0000
-Message-ID: <65470.c518226627@nixpkgs.nixlore.dev>
-In-Reply-To: <65470@nixpkgs.nixlore.dev>
-References: <65470@nixpkgs.nixlore.dev>
+Subject: Re: Calibre expression got broken recently
+Date: Mon, 05 Aug 2019 13:19:38 +0000
+Message-ID: <65313.c518230969@nixpkgs.nixlore.dev>
+In-Reply-To: <65313@nixpkgs.nixlore.dev>
+References: <65313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65470#issuecomment-518226627
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65313#issuecomment-518230969
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb 
-> Refresh my memory though; if we decided not to ship the dashboard for now, do we even need the cerrypy hackery?
+~~With `--prefix` fixed, it builds, but fails to find msgpack at runtime:~~
 
-`Module 'prometheus' has failed dependency: No module named 'cherrypy'` #sadface :(
+@averelld 's suggestion seems to have fixed it, going to run the server for a bit and see if it explodes.
