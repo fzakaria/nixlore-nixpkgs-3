@@ -1,39 +1,50 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "angristan" <angristan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dogecoin: 1.10.0 -> 1.14.1
-Date: Mon, 05 Aug 2019 13:22:37 +0000
-Message-ID: <66071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dogecoin: 1.10.0 -> 1.14.1
+Date: Mon, 05 Aug 2019 13:22:38 +0000
+Message-ID: <66071.patch.0aebddba72cf@nixpkgs.nixlore.dev>
+In-Reply-To: <66071@nixpkgs.nixlore.dev>
+References: <66071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66071/commits/0aebddba72cfb41109cfad3624ecba7d7a0d1c8d
 X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/dogecoin/dogecoin/releases
-
-###### Things done
-
-`update-source-version altcoins.dogecoin 1.14.1` + add libevent
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @edwtjo @offline @AndersonTorres
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66071
-base-commit: 5aeab0b2ddb554a22f49a7a446ed53b7ce87ab29
+ pkgs/applications/altcoins/dogecoin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/altcoins/dogecoin.nix b/pkgs/applications/altcoins/dogecoin.nix
+index 0452f4013345..1332e53964b8 100644
+--- a/pkgs/applications/altcoins/dogecoin.nix
++++ b/pkgs/applications/altcoins/dogecoin.nix
+@@ -2,23 +2,23 @@
+ , pkgconfig, autoreconfHook
+ , db5, openssl, boost, zlib, miniupnpc
+ , protobuf, utillinux, qt4, qrencode
+-, withGui }:
++, withGui, libevent }:
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "dogecoin" + (toString (optional (!withGui) "d")) + "-" + version;
+-  version = "1.10.0";
++  version = "1.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dogecoin";
+     repo = "dogecoin";
+     rev = "v${version}";
+-    sha256 = "04rddx20d4fps2w3h1jxa2j8iyqpjv2fh897z0z3r06qjvjzf7rr";
++    sha256 = "0nmbi5gmms16baqs3fmdp2xm0yf8wawnyz80gcmca4j5ph2zka1v";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = [ openssl db5 openssl utillinux
+-                  protobuf boost zlib miniupnpc ]
++                  protobuf boost zlib miniupnpc libevent ]
+                   ++ optionals withGui [ qt4 qrencode ];
+ 
+   configureFlags = [ "--with-incompatible-bdb"
