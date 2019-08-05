@@ -1,15 +1,18 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-agent: fix extraIntegrations
-Date: Mon, 05 Aug 2019 00:07:28 +0000
-Message-ID: <63864.c518047567@nixpkgs.nixlore.dev>
-In-Reply-To: <63864@nixpkgs.nixlore.dev>
-References: <63864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deepin.startdde: init at 5.0.1
+Date: Mon, 05 Aug 2019 15:46:07 +0000
+Message-ID: <63813.c518288916@nixpkgs.nixlore.dev>
+In-Reply-To: <63813@nixpkgs.nixlore.dev>
+References: <63813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63864#issuecomment-518047567
-X-GitHub-Login: cransom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63813#issuecomment-518288916
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anything else to address?
+ping @romildo.
+
+I think we can integrate this after figuring out the default font names for deepin :crossed_fingers: 
+After that I plan to write a simple test.
