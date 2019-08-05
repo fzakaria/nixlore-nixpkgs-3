@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Surf display kiosk session
-Date: Mon, 05 Aug 2019 09:16:04 +0000
-Message-ID: <65860.rc310509361@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2019 09:16:12 +0000
+Message-ID: <65860.rc310509427@nixpkgs.nixlore.dev>
 In-Reply-To: <65860.patch.792da0c4d4c0@nixpkgs.nixlore.dev>
 References: <65860@nixpkgs.nixlore.dev> <65860.patch.792da0c4d4c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#discussion_r310509361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#discussion_r310509427
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,12 +18,12 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      };
 > +
-> +      screensaverSettings = mkOption {
+> +      hideIdlePointer = mkOption {
 > +        type = types.string;
-> +        default = "";
-> +        description = ''
-> +          Screensaver settings, see "man 1 xset" for possible options
+> +        default = "yes";
+> +        example = "no";
+> +        description = "Hide idle mouse pointer";
 
 ```suggestion
-          Screensaver settings, see "man 1 xset" for possible options.
+        description = "Hide idle mouse pointer.";
 ```
