@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sun, 04 Aug 2019 22:28:19 +0000
-Message-ID: <56255.rc310406385@nixpkgs.nixlore.dev>
-In-Reply-To: <56255.rc310406242@nixpkgs.nixlore.dev>
-References: <56255@nixpkgs.nixlore.dev> <56255.rc310406242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mnist: init at 0.2.2
+Date: Mon, 05 Aug 2019 02:04:40 +0000
+Message-ID: <56518.c518059921@nixpkgs.nixlore.dev>
+In-Reply-To: <56518@nixpkgs.nixlore.dev>
+References: <56518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r310406385
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56518#issuecomment-518059921
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -632,22 +627,35 @@ in
-> [...]
->        stopIfChanged = false;
-> -      preStart =
-> -        ''
-> +      preStart = ''
->          ${cfg.preStart}
-> -        ${cfg.package}/bin/nginx -c ${configFile} -p ${cfg.stateDir} -t
-> -        '';
-> +        ${cfg.package}/bin/nginx -c '${configFile}' -p '${cfg.stateDir}' -t
-
-Ah sorry, the escaping rules are different for systemd unit files than for shells.
+@dmrauh are you able to address the comments above and continue with this PR?
