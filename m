@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sage: add patch to debug transient issue
-Date: Mon, 05 Aug 2019 17:48:33 +0000
-Message-ID: <65802.c518332378@nixpkgs.nixlore.dev>
-In-Reply-To: <65802@nixpkgs.nixlore.dev>
-References: <65802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pagemon: 0.01.15 -> 0.01.16
+Date: Mon, 05 Aug 2019 17:50:42 +0000
+Message-ID: <66016.r270914384@nixpkgs.nixlore.dev>
+In-Reply-To: <66016@nixpkgs.nixlore.dev>
+References: <66016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65802#issuecomment-518332378
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66016#pullrequestreview-270914384
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-in-distress/3604/2
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
