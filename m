@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.betamax-serializers: 0.2.0 -> 0.2.1
-Date: Mon, 05 Aug 2019 18:04:29 +0000
-Message-ID: <66070.c518338038@nixpkgs.nixlore.dev>
-In-Reply-To: <66070@nixpkgs.nixlore.dev>
-References: <66070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytrends: init at 4.6.0
+Date: Mon, 05 Aug 2019 18:04:33 +0000
+Message-ID: <66069.rc310725260@nixpkgs.nixlore.dev>
+In-Reply-To: <66069.rc310715612@nixpkgs.nixlore.dev>
+References: <66069@nixpkgs.nixlore.dev> <66069.rc310715612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66070#issuecomment-518338038
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66069#discussion_r310725260
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.betamax-serializers python27Packages.praw python27Packages.prawcore python27Packages.sopel python37Packages.betamax-serializers python37Packages.praw python37Packages.prawcore python37Packages.sopel
+> diff --git a/pkgs/development/python-modules/pytrends/default.nix b/pkgs/development/python-modules/pytrends/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  version = "4.6.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "03gnn2mgjvpc7pbcijy7xilrhgjg7x2pp6ci96pdyqnhkqv02d3n";
+> +  };
+> +
+> +  # Disabling integration tests
+
+I agree with you, but someone has asked me before to always comment why I disable tests :) but in this case it's probably obvious.
