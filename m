@@ -1,19 +1,23 @@
-From: "oscarcarlsson" <oscarcarlsson@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] countdown: init at 1.0.0
-Date: Mon, 05 Aug 2019 06:13:30 +0000
-Message-ID: <65411.c518099865@nixpkgs.nixlore.dev>
-In-Reply-To: <65411@nixpkgs.nixlore.dev>
-References: <65411@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser doesn't start
+Date: Mon, 05 Aug 2019 08:01:53 +0000
+Message-ID: <65290.c518129742@nixpkgs.nixlore.dev>
+In-Reply-To: <65290@nixpkgs.nixlore.dev>
+References: <65290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65411#issuecomment-518099865
-X-GitHub-Login: oscarcarlsson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65290#issuecomment-518129742
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please squash your commits, thank you.
+> Does anyone know a way to work around this bug, and get a working Qutebrowser, without having to compile it?
 
-I did, but no matter what I do I fail to make my maintainer-list.nix file and have it merge successfully. My latest attempt was to checkout the relevant file from master, add my changes and then squash everything together into one commit.
-
-What would be a better way to fix this?
+You can install a qutebrowser version from an old nixpkgs revision to your user profile. 
+If you have cloned nixpkgs somewhere:
+```
+git checkout 2b28e4c~1 # one revision before it broke
+nix-build . -A qutebrowser
+nix-env -i result/
+```
