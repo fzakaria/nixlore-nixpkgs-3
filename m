@@ -1,33 +1,40 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Philipp Middendorf" <middendorf@plapadoo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcppt: 3.0.0 -> 3.2.2
-Date: Mon, 05 Aug 2019 11:44:43 +0000
-Message-ID: <66058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcppt: 3.0.0 -> 3.2.2
+Date: Mon, 05 Aug 2019 11:44:44 +0000
+Message-ID: <66058.patch.8c1f24ca6683@nixpkgs.nixlore.dev>
+In-Reply-To: <66058@nixpkgs.nixlore.dev>
+References: <66058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66058/commits/8c1f24ca6683e7426a98fe1134a3b590b631edc0
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Regular update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66058
-base-commit: 4e795680bef5fb8740442451496f890c301d8592
+ pkgs/development/libraries/fcppt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/fcppt/default.nix b/pkgs/development/libraries/fcppt/default.nix
+index a37ebe7c5e06..77e26f6b5dc2 100644
+--- a/pkgs/development/libraries/fcppt/default.nix
++++ b/pkgs/development/libraries/fcppt/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, cmake, boost, brigand, catch2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "fcppt-${version}";
+-  version = "3.0.0";
++  pname = "fcppt";
++  version = "3.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "freundlich";
+     repo = "fcppt";
+     rev = version;
+-    sha256 = "0l78fjhy9nl3afrf0da9da4wzp1sx3kcyc2j6b71i60kvk44v4in";
++    sha256 = "09mah52m3lih2n0swpsh8qb72yzl4nixaq99xp7wxyxxprhf4bpa";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
