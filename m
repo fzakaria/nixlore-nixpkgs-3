@@ -1,39 +1,45 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.aws-lambda-builders: 0.3.0 -> 0.4.0
-Date: Mon, 05 Aug 2019 21:56:27 +0000
-Message-ID: <66125.patch.b7f21d319c30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.serverlessrepo: 0.1.8 -> 0.1.9
+Date: Mon, 05 Aug 2019 21:56:28 +0000
+Message-ID: <66125.patch.b20971987e19@nixpkgs.nixlore.dev>
 In-Reply-To: <66125@nixpkgs.nixlore.dev>
 References: <66125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66125/commits/b7f21d319c301d4bd21abf172ed66827a26c607f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66125/commits/b20971987e1927502751f407537f8a337ae23ee7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/serverlessrepo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index 4554fe98c1b7..e170970821d6 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/serverlessrepo/default.nix b/pkgs/development/python-modules/serverlessrepo/default.nix
+index c6795f172064..44deaf51ac2f 100644
+--- a/pkgs/development/python-modules/serverlessrepo/default.nix
++++ b/pkgs/development/python-modules/serverlessrepo/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "0.3.0";
-+  version = "0.4.0";
+   pname = "serverlessrepo";
+-  version = "0.1.8";
++  version = "0.1.9";
  
-   # No tests available in PyPI tarball
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     rev = "v${version}";
--    sha256 = "1c3r3iz29s68mlmdsxbl65x5zqx25b89d40rir6729ck4gll4dyd";
-+    sha256 = "1z2l9qm6mxp90zl64i9j2cmlzn8n7sc8yfpqh14fi9ay887ayjs1";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "533389d41a51450e50cc01405ab766550170149c08e1c85b3a1559b0fab4cb25";
++    sha256 = "1xf0g97jym4607kikkiassrnmcfniz5syaigxlz09d9p8h70sd0c";
    };
  
-   # Package is not compatible with Python 3.5
+   propagatedBuildInputs = [
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+       A Python library with convenience helpers for working with the
+       AWS Serverless Application Repository.
+     '';
+-    license = lib.licenses.asl20;
++    license = licenses.asl20;
+     maintainers = with maintainers; [ dhkl ];
+   };
+ }
