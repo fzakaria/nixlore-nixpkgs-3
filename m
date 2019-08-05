@@ -1,27 +1,30 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluejeans-gui: use patchShebangs, add me to maintainers
-Date: Mon, 05 Aug 2019 18:11:41 +0000
-Message-ID: <66091.rc310728101@nixpkgs.nixlore.dev>
-In-Reply-To: <66091.rc310708324@nixpkgs.nixlore.dev>
-References: <66091@nixpkgs.nixlore.dev> <66091.rc310708324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] v2ray: init at 4.21.3
+Date: Mon, 05 Aug 2019 18:11:49 +0000
+Message-ID: <66089.rc310728145@nixpkgs.nixlore.dev>
+In-Reply-To: <66089.patch.3e1fc7ac1e1d@nixpkgs.nixlore.dev>
+References: <66089@nixpkgs.nixlore.dev> <66089.patch.3e1fc7ac1e1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66091#discussion_r310728101
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66089#discussion_r310728145
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
-> @@ -36,14 +36,15 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/networking/v2ray/default.nix b/pkgs/tools/networking/v2ray/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    patchShebangs $out
->    '';
->  
-> -  meta = {
-> +  meta = with stdenv.lib; {
->      description = "Video, audio, and web conferencing that works together with the collaboration tools you use every day.";
-> -    license = stdenv.lib.licenses.unfree;
-> +    homepage = http://www.bluejeans.com;
+> +    runHook preBuild
+> +    go build -o v2ray v2ray.com/core/main
+> +    go build -o v2ctl v2ray.com/core/infra/control/main
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $bin/bin
+> +    mv v2ray v2ctl $bin/bin
 
-@srhb Oh thanks! This was copypasta from my very old failed attempt to implement this bluejeans package. Also switched to https.
+if you want, both lines can be shortened to:
+```suggestion
+    install -Dm755 v2ray v2ctl -t $bin/bin
+```
