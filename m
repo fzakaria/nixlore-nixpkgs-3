@@ -1,33 +1,68 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pytrends: init at 4.6.0
-Date: Mon, 05 Aug 2019 13:18:53 +0000
-Message-ID: <66069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pytrends: init at 4.6.0
+Date: Mon, 05 Aug 2019 13:18:54 +0000
+Message-ID: <66069.patch.fd4545f35bcb@nixpkgs.nixlore.dev>
+In-Reply-To: <66069@nixpkgs.nixlore.dev>
+References: <66069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66069/commits/fd4545f35bcbbeb9a95c5c289aa22f68a9d3ff1f
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pythonPackages.pytrends: init at 4.6.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66069
-base-commit: 40e3191a6a0eb955d3f538a146af46ea4db3ee0c
+ .../python-modules/pytrends/default.nix       | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytrends/default.nix
+
+diff --git a/pkgs/development/python-modules/pytrends/default.nix b/pkgs/development/python-modules/pytrends/default.nix
+new file mode 100644
+index 000000000000..b3ada6247e3c
+--- /dev/null
++++ b/pkgs/development/python-modules/pytrends/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, requests
++, lxml
++, pandas
++}:
++
++buildPythonPackage rec {
++  pname = "pytrends";
++  version = "4.6.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "03gnn2mgjvpc7pbcijy7xilrhgjg7x2pp6ci96pdyqnhkqv02d3n";
++  };
++
++  doCheck = false;
++
++  propagatedBuildInputs = [ requests lxml pandas ];
++
++  meta = with stdenv.lib; {
++    description = "Pseudo API for Google Trends";
++    homepage = "https://github.com/GeneralMills/pytrends";
++    license = [ licenses.asl20 ];
++    maintainers = [ maintainers.mmahut ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0896322e5105..cdfb9db05b99 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1063,6 +1063,8 @@ in {
+ 
+   pytricia =  callPackage ../development/python-modules/pytricia { };
+ 
++  pytrends = callPackage ../development/python-modules/pytrends { };
++
+   py-vapid = callPackage ../development/python-modules/py-vapid { };
+ 
+   PyWebDAV = callPackage ../development/python-modules/pywebdav { };
