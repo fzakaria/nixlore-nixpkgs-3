@@ -1,30 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] v2ray: init at 4.21.3
-Date: Mon, 05 Aug 2019 18:11:49 +0000
-Message-ID: <66089.rc310728145@nixpkgs.nixlore.dev>
-In-Reply-To: <66089.patch.3e1fc7ac1e1d@nixpkgs.nixlore.dev>
-References: <66089@nixpkgs.nixlore.dev> <66089.patch.3e1fc7ac1e1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluejeans-gui: use patchShebangs, add me to maintainers
+Date: Mon, 05 Aug 2019 18:14:16 +0000
+Message-ID: <66091.r270926106@nixpkgs.nixlore.dev>
+In-Reply-To: <66091@nixpkgs.nixlore.dev>
+References: <66091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66089#discussion_r310728145
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66091#pullrequestreview-270926106
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/v2ray/default.nix b/pkgs/tools/networking/v2ray/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    runHook preBuild
-> +    go build -o v2ray v2ray.com/core/main
-> +    go build -o v2ctl v2ray.com/core/infra/control/main
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $bin/bin
-> +    mv v2ray v2ctl $bin/bin
+Approved.
 
-if you want, both lines can be shortened to:
-```suggestion
-    install -Dm755 v2ray v2ctl -t $bin/bin
-```
+Reviewed-by: srhb <srhb@users.noreply.github.com>
