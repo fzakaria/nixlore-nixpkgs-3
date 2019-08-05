@@ -1,17 +1,17 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdbook: 0.1.8 -> 0.3.1
-Date: Mon, 05 Aug 2019 13:28:22 +0000
-Message-ID: <65890.c518234094@nixpkgs.nixlore.dev>
-In-Reply-To: <65890@nixpkgs.nixlore.dev>
-References: <65890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.43.0 -> 1.44.5
+Date: Mon, 05 Aug 2019 13:34:00 +0000
+Message-ID: <65670.c518236152@nixpkgs.nixlore.dev>
+In-Reply-To: <65670@nixpkgs.nixlore.dev>
+References: <65670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65890#issuecomment-518234094
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65670#issuecomment-518236152
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr As far as I can tell, our Rust builds do not depend on `mdbook` (in fact nothing does, as per `rg -i 'mdbook'`). The Rust documentation that we do build as part of the standard platform is just what `rustdoc` creates, which is separate from the book(s).
+@jtojnar fails even with harfbuzz included.
 
-Hence I don't think this comment is relevant for `nixpkgs`, but if a Nix user wants to contribute to upstream Rust books they will need to get an older version of the tool to build them.
+```pango-font.cc:99:42: error: invalid conversion from 'gpointer {aka void*}' to 'FT_Face {aka FT_FaceRec_*}' [-fpermissive]```
