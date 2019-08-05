@@ -1,49 +1,32 @@
-From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mathematica: build fails when sandbox is enabled
-Date: Mon, 05 Aug 2019 21:37:33 +0000
-Message-ID: <66123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jenkins: Copy plugins as .jpi instead of .hpi
+Date: Mon, 05 Aug 2019 21:38:31 +0000
+Message-ID: <66124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66123
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66124
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mathematica 12.0 won't build when sandboxing is enabled (but works fine after I set `nix.useSandbox = false`).
+###### Motivation for this change
+Resolves #65580
 
-```
-$ nix-env -iA nixos-unstable.mathematica
-installing 'mathematica-12.0.0'
-these derivations will be built:
-  /nix/store/a9hm1nrxg910lpfx3ylbi5d2vb2549qg-mathematica-12.0.0.drv
-building '/nix/store/a9hm1nrxg910lpfx3ylbi5d2vb2549qg-mathematica-12.0.0.drv'...
-unpacking sources
-=== Extracting makeself archive ===
-490761+1 records in
-8618040+0 records out
-4412436480 bytes (4.4 GB, 4.1 GiB) copied, 6.00982 s, 734 MB/s
-patching sources
-configuring
-no configure script, doing nothing
-glibPreInstallPhase
-installing
-=== Running MathInstaller ===
-/nix/store/f74zj9535vgk9nlrskk1qgk3v6m7w6n4-stdenv-linux/setup: line 1328: cd: /nix/store/vfczgsldk12q9hjcm97c2ga2g4ip48ah-mathematica-12.0.0/libexec/Mathematica/Executables: No such file or directory
-builder for '/nix/store/a9hm1nrxg910lpfx3ylbi5d2vb2549qg-mathematica-12.0.0.drv' failed with exit code 1
-error: build of '/nix/store/a9hm1nrxg910lpfx3ylbi5d2vb2549qg-mathematica-12.0.0.drv' failed
-```
+###### Things done
 
-```
-$ nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.63, NixOS, 19.03.173228.93ea6db29cc (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(dfranke): `"nixos-unstable-19.09pre187587.57d65085125"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/66123
+GitHub: https://github.com/NixOS/nixpkgs/pull/66124
+base-commit: 63bdef75915299a44441bc71ca5d29faaba6689e
