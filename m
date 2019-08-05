@@ -1,37 +1,61 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [19.03] pythonPackages.python-vipaccess: init at 0.10.3
-Date: Mon, 05 Aug 2019 20:49:30 +0000
-Message-ID: <66116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.oath: init at 1.4.3
+Date: Mon, 05 Aug 2019 20:49:31 +0000
+Message-ID: <66116.patch.313414f08f2d@nixpkgs.nixlore.dev>
+In-Reply-To: <66116@nixpkgs.nixlore.dev>
+References: <66116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66116/commits/313414f08f2d3b7f0238318f3184b171945e23c7
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This allows provisioning of Symantec VIP Access software OTP tokens.  Using this, it is possible to use TOTP with PayPal.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace
-
+(cherry picked from commit 7dfa1f842e6c27b6744f496f703bb8c29c5131ee)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66116
-base-commit: 981fdb42074fe961b30624b3b738e3c77a2d0a96
+ .../python-modules/oath/default.nix           | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/oath/default.nix
+
+diff --git a/pkgs/development/python-modules/oath/default.nix b/pkgs/development/python-modules/oath/default.nix
+new file mode 100644
+index 000000000000..a64eeb8e1036
+--- /dev/null
++++ b/pkgs/development/python-modules/oath/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "oath";
++  version = "1.4.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1xqgcqgx6aa0j21hwsdb3aqpqhviwj756bcqjjjcm1h1aij11p6m";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Python implementation of the three main OATH specifications: HOTP, TOTP and OCRA";
++    homepage = "https://github.com/bdauvergne/python-oath";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ aw ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a9fd5d0aab3d..73c715918a9c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -529,6 +529,8 @@ in {
+ 
+   numericalunits = callPackage ../development/python-modules/numericalunits { };
+ 
++  oath = callPackage ../development/python-modules/oath { };
++
+   oauthenticator = callPackage ../development/python-modules/oauthenticator { };
+ 
+   ordered-set = callPackage ../development/python-modules/ordered-set { };
