@@ -1,42 +1,78 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ase: 3.17.0 -> 3.18.0
-Date: Mon, 05 Aug 2019 08:45:52 +0000
-Message-ID: <66038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python2Packages.ase: freeze at 3.17
+Date: Mon, 05 Aug 2019 08:45:53 +0000
+Message-ID: <66038.patch.016cc8e7901c@nixpkgs.nixlore.dev>
+In-Reply-To: <66038@nixpkgs.nixlore.dev>
+References: <66038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66038/commits/016cc8e7901c75250bb736f5cdc1f447c565923e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed the python2 build was broken in #66023
-
-froze python2 version at 3.17, as 3.18 dropped support of python<3.5
-
-the boltztrap2 package is being fixed here: #66035
-and scikit-learn is broken on master (and I don't want to touch that), so i can't fix dtffit package.
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @costrouc
-
-closes #66023
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66038
-base-commit: c72fff2e030d843cd6d50a34ced4ec3c85d2cef3
+ pkgs/development/python-modules/ase/3.17.nix | 36 ++++++++++++++++++++
+ pkgs/top-level/python-packages.nix           |  5 ++-
+ 2 files changed, 40 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/ase/3.17.nix
+
+diff --git a/pkgs/development/python-modules/ase/3.17.nix b/pkgs/development/python-modules/ase/3.17.nix
+new file mode 100644
+index 000000000000..3a466170c77c
+--- /dev/null
++++ b/pkgs/development/python-modules/ase/3.17.nix
+@@ -0,0 +1,36 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, numpy
++, scipy
++, matplotlib
++, flask
++, pillow
++, psycopg2
++}:
++
++buildPythonPackage rec {
++  pname = "ase";
++  version = "3.17.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1d4gxypaahby45zcpl0rffcn2z7n55dg9lcd8sv6jjsmbbf9vr4g";
++  };
++
++  propagatedBuildInputs = [ numpy scipy matplotlib flask pillow psycopg2 ];
++
++  checkPhase = ''
++    $out/bin/ase test
++  '';
++
++  # tests just hang most likely due to something with subprocesses and cli
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Atomic Simulation Environment";
++    homepage = https://wiki.fysik.dtu.dk/ase/;
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0896322e5105..224075a528ee 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -183,7 +183,10 @@ in {
+ 
+   asciitree = callPackage ../development/python-modules/asciitree { };
+ 
+-  ase = callPackage ../development/python-modules/ase { };
++  ase = if isPy27 then
++          callPackage ../development/python-modules/ase/3.17.nix { }
++        else
++          callPackage ../development/python-modules/ase { };
+ 
+   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
+ 
