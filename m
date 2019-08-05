@@ -1,35 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dsvpn: 0.1.0 -> 0.1.2
-Date: Mon, 05 Aug 2019 23:44:07 +0000
-Message-ID: <66138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dsvpn: 0.1.0 -> 0.1.2
+Date: Mon, 05 Aug 2019 23:44:08 +0000
+Message-ID: <66138.patch.24a9e88d8b0d@nixpkgs.nixlore.dev>
+In-Reply-To: <66138@nixpkgs.nixlore.dev>
+References: <66138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66138/commits/24a9e88d8b0df35913d5449a0a922338710fe051
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66138
-base-commit: c9091c1d9d7a174ab5517403ece89ab654e46e53
+ pkgs/applications/networking/dsvpn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/dsvpn/default.nix b/pkgs/applications/networking/dsvpn/default.nix
+index 68198ae14e20..dd564fc754c3 100644
+--- a/pkgs/applications/networking/dsvpn/default.nix
++++ b/pkgs/applications/networking/dsvpn/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dsvpn";
+-  version = "0.1.0";
++  version = "0.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jedisct1";
+     repo = pname;
+     rev = version;
+-    sha256 = "1g747197zpg83ba9l9vxg8m3jv13wcprhnyr8asdxq745kzmynsr";
++    sha256 = "0vvvm664lkhnqyc03ylz8acz24dgpzyhwdlci5bc68s6wzsba549";
+   };
+ 
+   installPhase = ''
