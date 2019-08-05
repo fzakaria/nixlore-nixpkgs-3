@@ -1,21 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (WIP) Package Gnome-Pie
-Date: Mon, 05 Aug 2019 21:59:07 +0000
-Message-ID: <65737.c518416875@nixpkgs.nixlore.dev>
-In-Reply-To: <65737@nixpkgs.nixlore.dev>
-References: <65737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proot-termux: init at 20190505 (termux fork of proot)
+Date: Mon, 05 Aug 2019 22:06:26 +0000
+Message-ID: <65831.c518419219@nixpkgs.nixlore.dev>
+In-Reply-To: <65831@nixpkgs.nixlore.dev>
+References: <65831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65737#issuecomment-518416875
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65831#issuecomment-518419219
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, did not we already have a PR for this? Cannot find it though. cc @worldofpeace
-
-I think that might have been ulauncher, easy to mix up though since they offer similar functionality.
-
-> The libpcre warning is glib/cmake issue, see #15046
-
-Nice find, I've always wondered what that was.
+Sorry, I don't use nix on proot anymore, but maybe @jorsn can test if upstream proot master works well ?
