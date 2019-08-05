@@ -1,15 +1,22 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mnist: init at 0.2.2
-Date: Mon, 05 Aug 2019 02:04:40 +0000
-Message-ID: <56518.c518059921@nixpkgs.nixlore.dev>
-In-Reply-To: <56518@nixpkgs.nixlore.dev>
-References: <56518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] horizon: 20190716 -> 1.0.0
+Date: Mon, 05 Aug 2019 02:07:29 +0000
+Message-ID: <56497.rc310419547@nixpkgs.nixlore.dev>
+In-Reply-To: <56497.patch.3107ec755bf2@nixpkgs.nixlore.dev>
+References: <56497@nixpkgs.nixlore.dev> <56497.patch.3107ec755bf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56518#issuecomment-518059921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56497#discussion_r310419547
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dmrauh are you able to address the comments above and continue with this PR?
+> diff --git a/pkgs/applications/science/electronics/horizon-eda/default.nix b/pkgs/applications/science/electronics/horizon-eda/default.nix
+> @@ -0,0 +1,43 @@
+> +{ stdenv, fetchFromGitHub, pkgconfig, sqlite, libyamlcpp, libuuid, gnome3, epoxy, librsvg, zeromq, cppzmq, glm, libgit2, curl, boost, python3, opencascade, libzip, podofo, wrapGAppsHook }:
+> +
+> +stdenv.mkDerivation rec {
+> +	name = "horizon-eda-${version}";
+
+Please use `pname = "horizon-eda";` instead as `name = "${pname}-${version}";` is already implied.
