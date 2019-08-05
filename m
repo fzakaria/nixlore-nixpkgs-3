@@ -1,38 +1,39 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnetPackages.Nuget: 3.4.3 -> 4.9.1
-Date: Mon, 05 Aug 2019 22:24:35 +0000
-Message-ID: <66131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnetPackages.Nuget: 3.4.3 -> 4.9.1
+Date: Mon, 05 Aug 2019 22:24:36 +0000
+Message-ID: <66131.patch.c2066beff549@nixpkgs.nixlore.dev>
+In-Reply-To: <66131@nixpkgs.nixlore.dev>
+References: <66131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66131/commits/c2066beff5499941f6260645f611e7da0e3f1236
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Required to build msbuild without silly workarounds to do `nuget restore` successfully. Packages added with older `nuget add` are then not found by newer nuget that is used in the msbuild build scripts.
-
-There are newer versions of nuget, just not in the mono/nuget-binary repo from which this package was originally built. The downloads from https://www.nuget.org/downloads ran for me in mono just fine, but I did not test extensively, so I'll stick to mono/nuget-binary for now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @obadz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66131
-base-commit: f8d83938a757b26802535af14ab1281d369f0fe4
+ pkgs/top-level/dotnet-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 1740b3278097..1da3968cd9fa 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -848,13 +848,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+ 
+   Nuget = buildDotnetPackage {
+     baseName = "Nuget";
+-    version = "3.4.3";
++    version = "4.9.1";
+ 
+     src = fetchFromGitHub {
+       owner = "mono";
+       repo = "nuget-binary";
+-      rev = "1f3025c2eb13bfcb56b47ddd77329ac3d9911d1c";
+-      sha256 = "01snk05hcrp5i2ys3p1y34r05q1b460q6wb8p3vwpba2q2czdax5";
++      rev = "7871fa26914593fdb2f2500df1196df7b8aecb1c";
++      sha256 = "07r63xam6icm17pf6amh1qkmna13nxa3ncdan7a3ql307i5isriz";
+     };
+ 
+     buildInputs = [ unzip ];
