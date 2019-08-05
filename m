@@ -1,52 +1,35 @@
-From: "edef" <edef@edef.eu>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pgcli: 2.0.2 -> 2.1.1
-Date: Mon, 05 Aug 2019 08:47:43 +0000
-Message-ID: <66039.patch.12812f50b055@nixpkgs.nixlore.dev>
-In-Reply-To: <66039@nixpkgs.nixlore.dev>
-References: <66039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mininet: 2.3.0d4 -> 2.3.0d6
+Date: Mon, 05 Aug 2019 08:58:40 +0000
+Message-ID: <66040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66039/commits/12812f50b0556c56957184397d3d338ec7f58d07
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66040
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/pgcli/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/database/pgcli/default.nix b/pkgs/development/tools/database/pgcli/default.nix
-index 31ffff3804f0..a1270b6c531d 100644
---- a/pkgs/development/tools/database/pgcli/default.nix
-+++ b/pkgs/development/tools/database/pgcli/default.nix
-@@ -2,7 +2,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pgcli";
--  version = "2.0.2";
-+  version = "2.1.1";
- 
-   # Python 2 won't have prompt_toolkit 2.x.x
-   # See: https://github.com/NixOS/nixpkgs/blob/f49e2ad3657dede09dc998a4a98fd5033fb52243/pkgs/top-level/python-packages.nix#L3408
-@@ -10,19 +10,9 @@ python3Packages.buildPythonApplication rec {
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "1p4j2dbcfxd3kz86qi519jkqjx1mg5wdgn1gxdjx3lk1vpsd7x04";
-+    sha256 = "1jmnb8izsdjmq9cgajhfapr31wlhvcml4lakz2mcmjn355x83q44";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # TODO: Remove with next pgcli release. Fixes TypeError in tests
--      # https://github.com/dbcli/pgcli/pull/1006
--      url = https://github.com/dbcli/pgcli/commit/351135b61ef9ad3184c49a406544708daf589fe3.patch;
--      sha256 = "08131y0lv1v760i0ypcx2hljx066ks93kp96xkv3bycxnavvcl53";
--      excludes = [ "changelog.rst" ];
--    })
--  ];
--
-   propagatedBuildInputs = with python3Packages; [
-     cli-helpers click configobj humanize prompt_toolkit psycopg2
-     pygments sqlparse pgspecial setproctitle keyring
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66040
+base-commit: 554b6ea25e7d6e84d2f5f69648a3796829525b80
