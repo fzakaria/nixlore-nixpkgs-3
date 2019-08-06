@@ -1,80 +1,35 @@
-From: "lambda-11235" <lambda-11235@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kdenlive should be have frei0r as a build input
-Date: Tue, 06 Aug 2019 05:02:50 +0000
-Message-ID: <66157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qpdfview: 0.4.16 -> 0.4.18
+Date: Tue, 06 Aug 2019 05:11:25 +0000
+Message-ID: <66158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66157
-X-GitHub-Login: lambda-11235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66158
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Without frei0r none of the effects operate. Installing frei0r separately does not work.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-Try to use an effect in Kdenlive. You'll get an inoperable UI element.
+###### Things done
 
-**Expected behavior**
-The appropriate UI element should appear.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-Fixed by changing buildInputs to
-```
-  buildInputs = [
-    breeze-gtk
-    breeze-icons
-    breeze-qt5
-    frei0r
-  
-    kconfig
-    kcrash
-    kdbusaddons
-    kfilemetadata
-    kguiaddons
-    ki18n
-    kiconthemes
-    kinit
-    knotifications
-    knewstuff
-    karchive
-    knotifyconfig
-    kplotting
-    ktextwidgets
-    mlt
-    phonon-backend-gstreamer
-    qtdeclarative
-    qtquickcontrols
-    qtscript
-    qtwebkit
-    shared-mime-info
-    libv4l
-    ffmpeg
-    rttr
-    kpurpose
-    kdeclarative
-  ];
-```
+###### Notify maintainers
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.1.21, NixOS, 19.03.173238.4b6dd53b90a (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.173238.4b6dd53b90a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: kdenlive
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/66157
+GitHub: https://github.com/NixOS/nixpkgs/pull/66158
+base-commit: 458fde245b1995bc2e91b1a81183ba87670029ea
