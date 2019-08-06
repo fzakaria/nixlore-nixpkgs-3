@@ -1,27 +1,23 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Surf display kiosk session
-Date: Tue, 06 Aug 2019 12:59:13 +0000
-Message-ID: <65860.rc311047250@nixpkgs.nixlore.dev>
-In-Reply-To: <65860.rc310667214@nixpkgs.nixlore.dev>
-References: <65860@nixpkgs.nixlore.dev> <65860.rc310667214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve sequoia package expression
+Date: Tue, 06 Aug 2019 13:29:19 +0000
+Message-ID: <65724.c518669684@nixpkgs.nixlore.dev>
+In-Reply-To: <65724@nixpkgs.nixlore.dev>
+References: <65724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#discussion_r311047250
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#issuecomment-518669684
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/surf-display.nix b/nixos/modules/services/x11/desktop-managers/surf-display.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +        '';
-> +      };
-> +
-> +      screensaverSettings = mkOption {
-> +        type = types.string;
-> +        default = "";
-> +        description = ''
-> +          Screensaver settings, see "man 1 xset" for possible options.
+> What do you think about the matter @worldofpeace?
 
-Yeah, I figured if anything this could be fixed in a small commit direct to master - it's not worth opening a PR over. :)
+I think wrapped and unwrapped packages are confusing to users because they the paradigm isn't documented. However I'm not sure I can follow here what the issue was?
+
+> "What make target to use in each phase?", perhaps we should never the less override the phases?
+
+The `buildPhase` does the [`all`](https://gitlab.com/sequoia-pgp/sequoia/blob/master/Makefile#L44) goal first, and `checkPhase` [here](https://gitlab.com/sequoia-pgp/sequoia/blob/master/Makefile#L54), and then lastly  [`installPhase`](https://gitlab.com/sequoia-pgp/sequoia/blob/master/Makefile#L85).
+I think `all` should switch `build` with `build-release`, it'd be an interesting MR. 
+In any case, if that's the issue, you'd only need to override the `buildPhase` to do what we expect the first goal to do anyway.
