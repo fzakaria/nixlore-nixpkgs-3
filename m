@@ -1,15 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devilutionx: init at unstable-2019-07-28
-Date: Tue, 06 Aug 2019 15:38:05 +0000
-Message-ID: <65567.merged.1565105885@nixpkgs.nixlore.dev>
-In-Reply-To: <65567@nixpkgs.nixlore.dev>
-References: <65567@nixpkgs.nixlore.dev>
+Subject: Re: Very slow evaluation and huge RAM usage with many nixos-containers
+Date: Tue, 06 Aug 2019 15:39:08 +0000
+Message-ID: <65690.c518724987@nixpkgs.nixlore.dev>
+In-Reply-To: <65690@nixpkgs.nixlore.dev>
+References: <65690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65567
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65690#issuecomment-518724987
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 185782486e8d0e097070f41cf5c3533dfc52aa8e.
+`nixpkgs.pkgs = lib.mkOverride 0 pkgs;` don't work in my container configuration.
+
+I get: `error: infinite recursion encountered, at /home/davidak/code/nixpkgs/lib/modules.nix:338:9`
+
+@danbst any idea why this is?
+
+log: https://gist.github.com/davidak/330d9baf772581408709ca8c53bca958
