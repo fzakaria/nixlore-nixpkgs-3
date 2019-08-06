@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshguard has a startup race condition
-Date: Tue, 06 Aug 2019 15:11:38 +0000
-Message-ID: <65985.c518713149@nixpkgs.nixlore.dev>
-In-Reply-To: <65985@nixpkgs.nixlore.dev>
-References: <65985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify: 1.0.96.181 -> 1.1.10.546
+Date: Tue, 06 Aug 2019 15:19:30 +0000
+Message-ID: <65602.c518716581@nixpkgs.nixlore.dev>
+In-Reply-To: <65602@nixpkgs.nixlore.dev>
+References: <65602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65985#issuecomment-518713149
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65602#issuecomment-518716581
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am experiencing the same issue on several servers running 19.03.
+I have been battling this for months now lol.
+I've gone through such absurd Alsa/Pulse setups trying to get Brave to work (Pulse) and Spotify to work (Alsa).
+I sincerely hope y'all crack the case <3
