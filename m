@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tixati: 2.61 -> 2.62
-Date: Tue, 06 Aug 2019 19:11:28 +0000
-Message-ID: <66155.merged.1565118688@nixpkgs.nixlore.dev>
-In-Reply-To: <66155@nixpkgs.nixlore.dev>
-References: <66155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmr-stak: 2.10.5 -> 2.10.7
+Date: Tue, 06 Aug 2019 19:12:30 +0000
+Message-ID: <66197.merged.1565118750@nixpkgs.nixlore.dev>
+In-Reply-To: <66197@nixpkgs.nixlore.dev>
+References: <66197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66197
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9aeec4af29af9764772bb71ea0bea97094aa6a2.
+Merged into master as 282dc5a92a222422dc41a09e5ebda91b6ce38fc0.
