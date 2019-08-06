@@ -1,33 +1,37 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.camlp5: 7.07 -> 7.08
-Date: Tue, 06 Aug 2019 15:32:46 +0000
-Message-ID: <66212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.camlp5: 7.07 -> 7.08
+Date: Tue, 06 Aug 2019 15:32:47 +0000
+Message-ID: <66212.patch.6ddca5a1036f@nixpkgs.nixlore.dev>
+In-Reply-To: <66212@nixpkgs.nixlore.dev>
+References: <66212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66212/commits/6ddca5a1036f80e1fdcb46268f4b66cc05998716
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.08
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66212
-base-commit: 4c7dcfddb8b055c58c7902a84a48fcfc25fe899e
+ pkgs/development/tools/ocaml/camlp5/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
+index efd6e562c29a..19432843218c 100644
+--- a/pkgs/development/tools/ocaml/camlp5/default.nix
++++ b/pkgs/development/tools/ocaml/camlp5/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation {
+ 
+-  name = "camlp5-7.07";
++  name = "camlp5-7.08";
+ 
+   src = fetchzip {
+-    url = "https://github.com/camlp5/camlp5/archive/rel707.tar.gz";
+-    sha256 = "1c8v45553ccbqha2ypfranqlgw06rr5wjr2hlnrx5bf9jfq0h0dn";
++    url = "https://github.com/camlp5/camlp5/archive/rel708.tar.gz";
++    sha256 = "0b39bvr1aa7kzjhbyycmvcrwil2yjbxc84cb43zfzahx4p2aqr76";
+   };
+ 
+   buildInputs = [ ocaml ];
