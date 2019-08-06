@@ -1,17 +1,27 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make nixos.stateVersion mandatory
-Date: Mon, 05 Aug 2019 22:36:10 +0000
-Message-ID: <65314.c518427054@nixpkgs.nixlore.dev>
-In-Reply-To: <65314@nixpkgs.nixlore.dev>
-References: <65314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sympa: init at 6.2.52 + NixOS module
+Date: Tue, 06 Aug 2019 00:03:37 +0000
+Message-ID: <65397.rc310836541@nixpkgs.nixlore.dev>
+In-Reply-To: <65397.rc309767676@nixpkgs.nixlore.dev>
+References: <65397@nixpkgs.nixlore.dev> <65397.rc309767676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65314#issuecomment-518427054
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65397#discussion_r310836541
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One can use NixOS without `systemd-timesyncd`. There are, at the very least, `ntpd` and `chrony` modules doing the same thing (the latter one is much simpler source-vise, yet also much more advanced, with automatic clock drift calculations and etc, btw).
+> diff --git a/nixos/modules/services/mail/sympa.nix b/nixos/modules/services/mail/sympa.nix
+> @@ -0,0 +1,524 @@
+> [...]
+> +  ###### interface
+> +  options.services.sympa = with types; {
+> +
+> +    enable = mkEnableOption "Sympa mailing list manager";
+> +
+> +    dataDir = mkOption {
+> +      type = path;
+> +      default = "/var/lib/sympa";
 
-Thus, I still vote for per-module warning (regardless of the actual implementation, the list proposal above sounds nice, though).
+Removed. I wonder if it's worth it to keep `user` and `group` configurable?
