@@ -1,15 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] Backport mtxclient and nheko to 19.03
-Date: Tue, 06 Aug 2019 18:55:29 +0000
-Message-ID: <65982.c518798617@nixpkgs.nixlore.dev>
-In-Reply-To: <65982@nixpkgs.nixlore.dev>
-References: <65982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimageio2: 2.0.9 -> 2.0.10
+Date: Tue, 06 Aug 2019 21:27:43 +0000
+Message-ID: <66015.merged.1565126863@nixpkgs.nixlore.dev>
+In-Reply-To: <66015@nixpkgs.nixlore.dev>
+References: <66015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65982#issuecomment-518798617
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66015
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No particular reason, I'm sometimes very bad at git :)
+Merged into master as 2ea8d578e069f571365a6acd26cb099bef85a0e6.
