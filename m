@@ -1,15 +1,38 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: fix build on darwin
-Date: Tue, 06 Aug 2019 22:31:09 +0000
-Message-ID: <66154.c518867938@nixpkgs.nixlore.dev>
-In-Reply-To: <66154@nixpkgs.nixlore.dev>
-References: <66154@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Reorganize GNOME tests, re-enable LightDM for release-combined
+Date: Tue, 06 Aug 2019 22:39:24 +0000
+Message-ID: <66236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66154#issuecomment-518867938
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66236
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying this edit allowed me to build packages that rely on xcbuild on Darwin. 👍
+###### Motivation for this change
+Other than the name changes ~all the GNOME3 tests use GDM and~ we re-enabled the LightDM test
+and GNOME and Pantheons tests are enabled for all platforms.
+
+###### Things done
+~quick hack, haven't tested anything yet~
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66236
+base-commit: 347a5d92756f8ff8145aca7ea1d6b0db9636f607
