@@ -1,37 +1,68 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] nixos-containers: add TimeoutStartSec option
-Date: Tue, 06 Aug 2019 14:30:48 +0000
-Message-ID: <66205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-containers: add TimeoutStartSec option
+Date: Tue, 06 Aug 2019 14:30:49 +0000
+Message-ID: <66205.patch.6a040614c4ff@nixpkgs.nixlore.dev>
+In-Reply-To: <66205@nixpkgs.nixlore.dev>
+References: <66205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66205/commits/6a040614c4ffcbda9dc9624d79d83ed2e55577d3
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
+Default is now 1m instead of global default of 15sec. It is also
+configurable.
 
-Backport https://github.com/NixOS/nixpkgs/pull/65661 to fix https://github.com/NixOS/nixpkgs/issues/65001 on stable too!
+Fixes issue where start of many containers (40+) fail
+https://github.com/NixOS/nixpkgs/issues/65001
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit eba686ddfad91d8f59d61e3ca0e26f1360ff9a81)
+Reason: Problem exists in stable too
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66205
-base-commit: 51e1e3ceaf0e6958933701c231c6ab561784dc61
+ nixos/modules/virtualisation/containers.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index d10c4feecb43..88a3ccc655b7 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -253,6 +253,10 @@ let
+     RestartForceExitStatus = "133";
+     SuccessExitStatus = "133";
+ 
++    # Some containers take long to start
++    # especially when you automatically start many at once
++    TimeoutStartSec = cfg.timeoutStartSec;
++
+     Restart = "on-failure";
+ 
+     Slice = "machine.slice";
+@@ -419,6 +423,7 @@ let
+     {
+       extraVeths = {};
+       additionalCapabilities = [];
++      timeoutStartSec = "15s";
+       allowedDevices = [];
+       hostAddress = null;
+       hostAddress6 = null;
+@@ -567,6 +572,18 @@ in
+               '';
+             };
+ 
++		    timeoutStartSec = mkOption {
++		      type = types.str;
++		      default = "1min";
++		      description = ''
++		        Time for the container to start. In case of a timeout,
++		        the container processes get killed.
++		        See <citerefentry><refentrytitle>systemd.time</refentrytitle>
++		        <manvolnum>7</manvolnum></citerefentry>
++		        for more information about the format.
++		       '';
++		    };
++
+             bindMounts = mkOption {
+               type = with types; loaOf (submodule bindMountOpts);
+               default = {};
