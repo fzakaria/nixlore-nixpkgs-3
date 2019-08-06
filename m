@@ -1,15 +1,24 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: fix to be compatible with wrapQtAppsHook
-Date: Tue, 06 Aug 2019 03:17:48 +0000
-Message-ID: <66044.c518481121@nixpkgs.nixlore.dev>
-In-Reply-To: <66044@nixpkgs.nixlore.dev>
-References: <66044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] OCaml build support: add oasis build system
+Date: Tue, 06 Aug 2019 04:39:46 +0000
+Message-ID: <65715.rc310878470@nixpkgs.nixlore.dev>
+In-Reply-To: <65715.rc310764612@nixpkgs.nixlore.dev>
+References: <65715@nixpkgs.nixlore.dev> <65715.rc310764612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66044#issuecomment-518481121
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65715#discussion_r310878470
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace, how about ```name``` -> ```pname``` ?
+> diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
+> @@ -0,0 +1,31 @@
+> +{ buildOcaml, ocaml_oasis }:
+> +
+> +{ name, version, buildInputs ? [], ...
+> +}@args:
+> +
+> +buildOcaml (args // {
+
+But then I would duplicate the code in `buildOcaml`. Is that intended? If so could you quickly tell me the reasoning behind that?
