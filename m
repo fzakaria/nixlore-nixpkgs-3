@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradle: declare package major versions
-Date: Tue, 06 Aug 2019 18:07:14 +0000
-Message-ID: <65720.merged.1565114834@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2019 18:36:22 +0000
+Message-ID: <65720.c518792059@nixpkgs.nixlore.dev>
 In-Reply-To: <65720@nixpkgs.nixlore.dev>
 References: <65720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65720
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65720#issuecomment-518792059
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06260734de9452871e6700c4e4614647f0c1c2dd.
+Sorry, I had actually looked at this, must have forgotten to approve. :+1:
