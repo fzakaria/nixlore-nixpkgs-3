@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix-cli: 2.0.1 -> 2.1.1
-Date: Tue, 06 Aug 2019 16:23:22 +0000
-Message-ID: <66198.merged.1565108602@nixpkgs.nixlore.dev>
-In-Reply-To: <66198@nixpkgs.nixlore.dev>
-References: <66198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simgear: 2018.3.1 -> 2019.1.1
+Date: Tue, 06 Aug 2019 16:30:29 +0000
+Message-ID: <66149.c518745201@nixpkgs.nixlore.dev>
+In-Reply-To: <66149@nixpkgs.nixlore.dev>
+References: <66149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66198
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66149#issuecomment-518745201
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1290ffdce0b18d137ee04d34467fd174ce31963b.
+Anyoine willing to test FlightGear build?
