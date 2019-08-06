@@ -1,38 +1,42 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "xvello" <xvello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.application: 2.0.2 -> 2.7
-Date: Tue, 06 Aug 2019 20:44:40 +0000
-Message-ID: <66230.patch.9deacd6cec59@nixpkgs.nixlore.dev>
-In-Reply-To: <66230@nixpkgs.nixlore.dev>
-References: <66230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdeFrameworks.ktexteditor: compile with editorconfig-core-c
+Date: Tue, 06 Aug 2019 20:44:43 +0000
+Message-ID: <66231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66230/commits/9deacd6cec5938e2bb1bfcf2ba5734c4903c1414
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66231
+X-GitHub-Login: xvello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/application/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/application/default.nix b/pkgs/development/python-modules/application/default.nix
-index 520e01723e6c..654567cc23fc 100644
---- a/pkgs/development/python-modules/application/default.nix
-+++ b/pkgs/development/python-modules/application/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "python-application";
--  version = "2.0.2";
-+  version = "2.7.0";
-   disabled = isPy3k;
- 
-   src = fetchdarcs {
-     url = "http://devel.ag-projects.com/repositories/${pname}";
-     rev = "release-${version}";
--    sha256 = "19dszv44py8qrq0jcjdycxpa7z2p8hi3ijq9gnqdsazbbjzf9svn";
-+    sha256 = "1xpyk2v3naxkjhpyris58dxg1lxbraxgjd6f7w1sah5j0sk7psla";
-   };
- 
-   buildInputs = [ zope_interface ];
+Add this new dependency to ktexteditor to make it support the [.editorconfig configuration format](https://editorconfig.org/).
+
+This should propagate the feature to the editors using this lib, namely kate, kile and kdevelop. I tested it by building kate from this branch via:
+
+> nix-env -i kate -f ~/git/nixpkgs/
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ttuegel , I hope I'm not pinging you too much :bowing_man:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66231
+base-commit: 38f3c6afa110131d36c269dd6a08fec7fd847151
