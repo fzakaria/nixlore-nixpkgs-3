@@ -1,36 +1,60 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] openscenegraph: drop 3.4.x
-Date: Tue, 06 Aug 2019 20:15:38 +0000
-Message-ID: <66227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] simgear: 2018.3.1 -> 2019.1.1
+Date: Tue, 06 Aug 2019 20:15:39 +0000
+Message-ID: <66227.patch.58b1a92f0825@nixpkgs.nixlore.dev>
+In-Reply-To: <66227@nixpkgs.nixlore.dev>
+References: <66227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66227/commits/58b1a92f0825f729875cd874c5eef4ae604f91f0
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/66149
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-review pr 66227`
-- [x] Tested execution of ~all~ some binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @7c6f434c - will ping you after testing is complete
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66227
-base-commit: 56b452be4bf923bdc36ff7fe93c87095faf71a1f
+ .../development/libraries/simgear/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/simgear/default.nix b/pkgs/development/libraries/simgear/default.nix
+index 11612eeb2884..471bcb222347 100644
+--- a/pkgs/development/libraries/simgear/default.nix
++++ b/pkgs/development/libraries/simgear/default.nix
+@@ -3,26 +3,29 @@
+ , openscenegraph, openal, expat, cmake, apr
+ , curl
+ }:
+-
++let
++  version = "2019.1.1";
++  shortVersion = builtins.substring 0 6 version;
++in
+ stdenv.mkDerivation rec {
+-  name = "simgear-${version}";
+-  version = "2018.3.1";
+-  shortVersion = "2018.3";
++  pname = "simgear";
++  inherit version;
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/flightgear/release-${shortVersion}/${name}.tar.bz2";
+-    sha256 = "0sm0v8v1sw5xzkzhf0gzh6fwx93hd62h5lm9s9hgci40x7480i99";
++    url = "mirror://sourceforge/flightgear/release-${shortVersion}/${pname}-${version}.tar.bz2";
++    sha256 = "12sl18limlj61hlwl3bcv5ysfdpsjmd07cxchhf9xa8shk6d87i0";
+   };
+ 
++  nativeBuildInputs = [ cmake ];
+   buildInputs = [ plib freeglut xorgproto libX11 libXext libXi
+                   libICE libSM libXt libXmu libGLU_combined boost zlib libjpeg freealut
+-                  openscenegraph openal expat cmake apr curl ];
++                  openscenegraph openal expat apr curl ];
+ 
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
+     description = "Simulation construction toolkit";
+-    homepage = https://gitorious.org/fg/simgear;
++    homepage = "https://gitorious.org/fg/simgear";
+     maintainers = with maintainers; [ raskin ];
+     platforms = platforms.linux;
+     license = licenses.lgpl2;
