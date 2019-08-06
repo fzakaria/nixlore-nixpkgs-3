@@ -1,42 +1,42 @@
-From: "xvello" <xvello@users.noreply.github.com>
+From: "Xavier Vello" <xavier.vello@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdeFrameworks.ktexteditor: compile with editorconfig-core-c
-Date: Tue, 06 Aug 2019 20:44:43 +0000
-Message-ID: <66231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeFrameworks.ktexteditor: compile with editorconfig-core-c
+Date: Tue, 06 Aug 2019 20:44:44 +0000
+Message-ID: <66231.patch.2780e0b6cb3a@nixpkgs.nixlore.dev>
+In-Reply-To: <66231@nixpkgs.nixlore.dev>
+References: <66231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66231/commits/2780e0b6cb3a7109e6959497548a220e9850a41c
 X-GitHub-Login: xvello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add this new dependency to ktexteditor to make it support the [.editorconfig configuration format](https://editorconfig.org/).
-
-This should propagate the feature to the editors using this lib, namely kate, kile and kdevelop. I tested it by building kate from this branch via:
-
-> nix-env -i kate -f ~/git/nixpkgs/
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ttuegel , I hope I'm not pinging you too much :bowing_man:
-
+Add one small dependency to ktexteditor to make it
+support the .editorconfig configuration format.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66231
-base-commit: 38f3c6afa110131d36c269dd6a08fec7fd847151
+ pkgs/development/libraries/kde-frameworks/ktexteditor.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/kde-frameworks/ktexteditor.nix b/pkgs/development/libraries/kde-frameworks/ktexteditor.nix
+index c633aee30a1b..98f9b3f82ca2 100644
+--- a/pkgs/development/libraries/kde-frameworks/ktexteditor.nix
++++ b/pkgs/development/libraries/kde-frameworks/ktexteditor.nix
+@@ -2,7 +2,8 @@
+   mkDerivation, lib,
+   extra-cmake-modules, perl,
+   karchive, kconfig, kguiaddons, ki18n, kiconthemes, kio, kparts, libgit2,
+-  qtscript, qtxmlpatterns, sonnet, syntax-highlighting, qtquickcontrols
++  qtscript, qtxmlpatterns, sonnet, syntax-highlighting, qtquickcontrols,
++  editorconfig-core-c
+ }:
+ 
+ mkDerivation {
+@@ -12,6 +13,7 @@ mkDerivation {
+   buildInputs = [
+     karchive kconfig kguiaddons ki18n kiconthemes kio libgit2 qtscript
+     qtxmlpatterns sonnet syntax-highlighting qtquickcontrols
++    editorconfig-core-c
+   ];
+   propagatedBuildInputs = [ kparts ];
+ }
