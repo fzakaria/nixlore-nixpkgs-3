@@ -1,15 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve sequoia package expression
-Date: Tue, 06 Aug 2019 09:29:49 +0000
-Message-ID: <65724.c518590275@nixpkgs.nixlore.dev>
-In-Reply-To: <65724@nixpkgs.nixlore.dev>
-References: <65724@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config generates duplicate fileSystems entries and swapDevices
+Date: Tue, 06 Aug 2019 09:32:00 +0000
+Message-ID: <65773.c518591139@nixpkgs.nixlore.dev>
+In-Reply-To: <65773@nixpkgs.nixlore.dev>
+References: <65773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65724#issuecomment-518590275
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65773#issuecomment-518591139
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the unwrapped package would have the build outputs the rust compilation. seeing as that takes a significant amount of time to recompile if we do an override.
+You're right, options in `hardware-configuration.nix` should be set with `lib.mkDefault`: https://github.com/NixOS/nixpkgs/issues/33018#issuecomment-435437270
+
+Until this is fixed, you can use
+```
+{ lib, config, pkgs, ... }: {
+...
+  fileSystems = {
+    "/".device = lib.mkForce "/dev/mapper/vg-root";
+    "/home".device = lib.mkForce "/dev/mapper/vg-home";
+  };
+  # this may break zramSwap module if you use it, so uncomment with care
+  # swapDevices = lib.mkForce [ { device = "/dev/mapper/vg-swap"; } ];
+...
+}
+```
