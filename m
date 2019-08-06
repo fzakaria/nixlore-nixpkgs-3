@@ -1,88 +1,36 @@
-From: =?utf-8?q?G=C3=BCrkan_G=C3=BCr?= <gurkan.gur@innogames.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] django-postgresql-netfields: init at 1.2.2
-Date: Tue, 06 Aug 2019 14:58:54 +0000
-Message-ID: <66208.patch.36af8d34c929@nixpkgs.nixlore.dev>
-In-Reply-To: <66208@nixpkgs.nixlore.dev>
-References: <66208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kube3d: 1.1.0 -> 1.3.1
+Date: Tue, 06 Aug 2019 15:02:32 +0000
+Message-ID: <66209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66208/commits/36af8d34c92924ed9ce91733640a782d239a4e19
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66209
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-postgresql-netfields/default.nix   | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-postgresql-netfields/default.nix
+###### Motivation for this change
+Update kube3d to 1.3.1
 
-diff --git a/pkgs/development/python-modules/django-postgresql-netfields/default.nix b/pkgs/development/python-modules/django-postgresql-netfields/default.nix
-new file mode 100644
-index 000000000000..35be6f76147c
---- /dev/null
-+++ b/pkgs/development/python-modules/django-postgresql-netfields/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv
-+, buildPythonPackage
-+, django
-+, netaddr
-+, six
-+, fetchFromGitHub
-+# required for tests
-+#, djangorestframework
-+#, psycopg2
-+#, unittest2
-+}:
-+
-+buildPythonPackage rec {
-+  version = "1.2.2";
-+  pname = "django-postgresql-netfields";
-+
-+  src = fetchFromGitHub {
-+    owner = "jimfunk";
-+    repo = "${pname}";
-+    rev = "v${version}";
-+    sha256 = "1rrh38f3zl3jk5ijs6g75dxxvxygf4lczbgc7ahrgzf58g4a48lm";
-+  };
-+
-+  # tests need a postgres database
-+  doCheck = false;
-+
-+  # keeping the dependencies below as comment for reference
-+  # checkPhase = ''
-+    # python manage.py test
-+  # '';
-+
-+  # buildInputs = [
-+    # djangorestframework
-+    # psycopg2
-+    # unittest2
-+  # ];
-+
-+  propagatedBuildInputs = [
-+    django
-+    netaddr
-+    six
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Django PostgreSQL netfields implementation";
-+    homepage = https://github.com/jimfunk/django-postgresql-netfields;
-+    license = licenses.bsd2;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe8f6c98a525..cd535c9f3d61 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3160,6 +3160,8 @@ in {
- 
-   django_polymorphic = callPackage ../development/python-modules/django-polymorphic { };
- 
-+  django-postgresql-netfields = callPackage ../development/python-modules/django-postgresql-netfields { };
-+
-   django-rest-auth = callPackage ../development/python-modules/django-rest-auth { };
- 
-   django-sampledatahelper = callPackage ../development/python-modules/django-sampledatahelper { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @kuznero
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66209
+base-commit: f3ea1c8238bea544eac14607ac3bdee386718bce
