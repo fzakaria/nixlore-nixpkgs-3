@@ -1,17 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Flatpak updates
-Date: Tue, 06 Aug 2019 17:54:59 +0000
-Message-ID: <65291.c518776460@nixpkgs.nixlore.dev>
-In-Reply-To: <65291@nixpkgs.nixlore.dev>
-References: <65291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] utsushi: init at 3.57.0
+Date: Tue, 06 Aug 2019 19:39:31 +0000
+Message-ID: <65223.c518813875@nixpkgs.nixlore.dev>
+In-Reply-To: <65223@nixpkgs.nixlore.dev>
+References: <65223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65291#issuecomment-518776460
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65223#issuecomment-518813875
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've confirmed that the issue I had with the wayland session and flatpak was a problem before this, and I believe I have another reporters confirmation of this https://github.com/NixOS/nixpkgs/pull/65449#issuecomment-517034146.
-
-I will undraft this.
+I won't have time to try other things this week, unfortunately. Try what @yegortimoshenko said, or attach a debugger on xsane, break on `execve` and or `system` and figure out what exactly is calling convert.
+I checked quickly that no library in the dependency tree of libsane-utsushi.so contains the string convert except in human readable sentences or as an absolute path.
