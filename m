@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql57: 5.7.25 -> 5.7.27 [backport]
-Date: Tue, 06 Aug 2019 10:04:42 +0000
-Message-ID: <65954.c518603628@nixpkgs.nixlore.dev>
-In-Reply-To: <65954@nixpkgs.nixlore.dev>
-References: <65954@nixpkgs.nixlore.dev>
+Subject: Re: Very slow evaluation and huge RAM usage with many nixos-containers
+Date: Tue, 06 Aug 2019 10:09:49 +0000
+Message-ID: <65690.c518605515@nixpkgs.nixlore.dev>
+In-Reply-To: <65690@nixpkgs.nixlore.dev>
+References: <65690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65954#issuecomment-518603628
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65690#issuecomment-518605515
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir I'm hoping to solve the `darwin` build problem (which is not the same as the `mysql` update to `master`) in the next few days. Of course if anyone has a mac and wants to help that would be appreciated :smile:
+Wouldn't switching nixos containers to `types.submodule` help here a bit too? we would at least not pay the price of evaluating `pkgs` over and over again I think?
