@@ -1,39 +1,38 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "angristan" <angristan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shaarli-material: 0.9.5 -> 0.10.4
-Date: Tue, 06 Aug 2019 12:09:31 +0000
-Message-ID: <66201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shaarli-material: 0.9.5 -> 0.10.4
+Date: Tue, 06 Aug 2019 12:09:32 +0000
+Message-ID: <66201.patch.921ab87ce8fe@nixpkgs.nixlore.dev>
+In-Reply-To: <66201@nixpkgs.nixlore.dev>
+References: <66201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66201/commits/921ab87ce8fee89565d989b17b9d8985c2cd8b0b
 X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/kalvn/Shaarli-Material/releases
-
-###### Things done
-```
-update-source-version shaarli-material 0.10.4
-```
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @schneefux
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66201
-base-commit: 06996d382e2175429ee895bfd83675d3d4517991
+ pkgs/servers/web-apps/shaarli/material-theme.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/shaarli/material-theme.nix b/pkgs/servers/web-apps/shaarli/material-theme.nix
+index 939976b0a269..5fd941e9467c 100644
+--- a/pkgs/servers/web-apps/shaarli/material-theme.nix
++++ b/pkgs/servers/web-apps/shaarli/material-theme.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "shaarli-material-${version}";
+-  version = "0.9.5";
++  version = "0.10.4";
+ 
+   src = fetchFromGitHub {
+     owner = "kalvn";
+     repo = "Shaarli-Material";
+     rev = "v${version}";
+-    sha256 = "1bxw74ksvfv46995iwc7jhvl78hd84lcq3h9iyxvs8gpkhkapv55";
++    sha256 = "161kf7linyl2l2d7y60v96xz3fwa572fqm1vbm58mjgkzkfndhrv";
+   };
+ 
+   patchPhase = ''
