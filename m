@@ -1,17 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql57: 5.7.25 -> 5.7.27 [backport]
-Date: Tue, 06 Aug 2019 08:41:29 +0000
-Message-ID: <65954.r271196665@nixpkgs.nixlore.dev>
-In-Reply-To: <65954@nixpkgs.nixlore.dev>
-References: <65954@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkmanager.appendNameservers doesn't do anything
+Date: Tue, 06 Aug 2019 08:50:06 +0000
+Message-ID: <65925.c518575506@nixpkgs.nixlore.dev>
+In-Reply-To: <65925@nixpkgs.nixlore.dev>
+References: <65925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65954#pullrequestreview-271196665
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65925#issuecomment-518575506
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+I can link related issues:
+- in master a `resolvconf` service was added recently https://github.com/NixOS/nixpkgs/pull/62955
+- there is also an issue https://github.com/NixOS/nixpkgs/issues/44972
