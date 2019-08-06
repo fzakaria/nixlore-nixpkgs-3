@@ -1,55 +1,49 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] gnome3.gnome-software: disable fwupd aarch64
-Date: Tue, 06 Aug 2019 22:39:32 +0000
-Message-ID: <66236.patch.5ee8efb7c500@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] nixosTests.gnome{xorg}: re-enable on aarch64
+Date: Tue, 06 Aug 2019 22:39:33 +0000
+Message-ID: <66236.patch.63a1787ed535@nixpkgs.nixlore.dev>
 In-Reply-To: <66236@nixpkgs.nixlore.dev>
 References: <66236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66236/commits/5ee8efb7c500ba2226172b8e6c9e50cd9b54600e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66236/commits/63a1787ed53595fd0e9857ac4c589f906805581c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed temporarily because of #66277.
 ---
- .../gnome-3/core/gnome-software/default.nix         | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ nixos/release-combined.nix | 4 ++--
+ nixos/tests/all-tests.nix  | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-software/default.nix b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-index e301305d405d..6d4875979007 100644
---- a/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-@@ -3,6 +3,12 @@
- , gtk3, gsettings-desktop-schemas, gnome-desktop, libxmlb, gnome-online-accounts, hicolor-icon-theme
- , json-glib, libsecret, valgrind-light, docbook_xsl, docbook_xml_dtd_42, docbook_xml_dtd_43, gtk-doc, desktop-file-utils }:
- 
-+let
-+
-+  withFwupd = stdenv.isx86_64 || stdenv.isi686;
-+
-+in
-+
- stdenv.mkDerivation rec {
-   name = "gnome-software-${version}";
-   version = "3.32.4";
-@@ -29,13 +35,16 @@ stdenv.mkDerivation rec {
-     gtk3 glib packagekit appstream-glib libsoup
-     gsettings-desktop-schemas gnome-desktop
-     gspell json-glib libsecret ostree
--    polkit flatpak fwupd
--    libxmlb gnome-online-accounts
-+    polkit flatpak libxmlb gnome-online-accounts
-+  ] ++ stdenv.lib.optionals withFwupd [
-+    fwupd
-   ];
- 
-   mesonFlags = [
-     "-Dubuntu_reviews=false"
-     "-Dgudev=false"
-+  ] ++ stdenv.lib.optionals (!withFwupd) [
-+    "-Dfwupd=false"
-   ];
- 
-   passthru = {
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index e4f1736f1a79..fc2b288a0424 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -68,8 +68,8 @@ in rec {
+         nixos.tests.chromium.x86_64-linux or []
+         (all nixos.tests.firefox)
+         (all nixos.tests.firewall)
+-        (except ["aarch64-linux"] nixos.tests.gnome3-xorg)
+-        (except ["aarch64-linux"] nixos.tests.gnome3)
++        (all nixos.tests.gnome3-xorg)
++        (all nixos.tests.gnome3)
+         (except ["aarch64-linux"] nixos.tests.pantheon)
+         nixos.tests.installer.zfsroot.x86_64-linux or [] # ZFS is 64bit only
+         (except ["aarch64-linux"] nixos.tests.installer.lvm)
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9e426a1acda3..eee48dd079e9 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -93,8 +93,8 @@ in
+   gitlab = handleTest ./gitlab.nix {};
+   gitolite = handleTest ./gitolite.nix {};
+   gjs = handleTest ./gjs.nix {};
+-  gnome3-xorg = handleTestOn ["x86_64-linux"] ./gnome3-xorg.nix {}; # libsmbios is unsupported on aarch64
+-  gnome3 = handleTestOn ["x86_64-linux"] ./gnome3.nix {}; # libsmbios is unsupported on aarch64
++  gnome3-xorg = handleTest ./gnome3-xorg.nix {};
++  gnome3 = handleTest ./gnome3.nix {};
+   gocd-agent = handleTest ./gocd-agent.nix {};
+   gocd-server = handleTest ./gocd-server.nix {};
+   google-oslogin = handleTest ./google-oslogin {};
