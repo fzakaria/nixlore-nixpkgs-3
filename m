@@ -1,15 +1,38 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 6.2.5 -> 6.3.0
-Date: Tue, 06 Aug 2019 15:53:43 +0000
-Message-ID: <66211.c518730969@nixpkgs.nixlore.dev>
-In-Reply-To: <66211@nixpkgs.nixlore.dev>
-References: <66211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ejabberd: 19.05 -> 19.08
+Date: Tue, 06 Aug 2019 15:57:45 +0000
+Message-ID: <66215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66211#issuecomment-518730969
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66215
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 314e2acfe83827b0946492aa620d8e37f0f29602.
+###### Motivation for this change
+New upstream release.
+
+This probably has some conflicts with #63150.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @abbradar @svanderburg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66215
+base-commit: fa12335f425808f53121713f501f3335878e6901
