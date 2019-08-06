@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lambda-11235" <lambda-11235@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-tools: 1.1.106.0 -> 1.1.114.0
-Date: Tue, 06 Aug 2019 21:02:54 +0000
-Message-ID: <66178.c518843023@nixpkgs.nixlore.dev>
-In-Reply-To: <66178@nixpkgs.nixlore.dev>
-References: <66178@nixpkgs.nixlore.dev>
+Subject: Re: Kdenlive should be have frei0r as a build input
+Date: Tue, 06 Aug 2019 21:11:36 +0000
+Message-ID: <66157.c518845764@nixpkgs.nixlore.dev>
+In-Reply-To: <66157@nixpkgs.nixlore.dev>
+References: <66157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66178#issuecomment-518843023
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66157#issuecomment-518845764
+X-GitHub-Login: lambda-11235
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all of the vulkan packages need to be updated at the same time.
+Fixed with merge of PR #66220.
