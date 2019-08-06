@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kdenlive should be have frei0r as a build input
-Date: Tue, 06 Aug 2019 13:40:39 +0000
-Message-ID: <66157.c518674125@nixpkgs.nixlore.dev>
-In-Reply-To: <66157@nixpkgs.nixlore.dev>
-References: <66157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3lock: 2.10 -> 2.12
+Date: Tue, 06 Aug 2019 13:47:29 +0000
+Message-ID: <66180.c518676789@nixpkgs.nixlore.dev>
+In-Reply-To: <66180@nixpkgs.nixlore.dev>
+References: <66180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66157#issuecomment-518674125
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66180#issuecomment-518676789
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds correct to me @lambda-11235, care to PR?
+Built and tested locally :+1:
