@@ -1,8 +1,8 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfcpu: 0.2.1 -> 0.2.2
-Date: Tue, 06 Aug 2019 10:12:59 +0000
-Message-ID: <66192.closed.1565086379@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2019 10:14:42 +0000
+Message-ID: <66192.reopened.1565086482@nixpkgs.nixlore.dev>
 In-Reply-To: <66192@nixpkgs.nixlore.dev>
 References: <66192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
