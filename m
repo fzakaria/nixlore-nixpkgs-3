@@ -1,17 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Very slow evaluation and huge RAM usage with many nixos-containers
-Date: Tue, 06 Aug 2019 16:13:29 +0000
-Message-ID: <65690.c518738801@nixpkgs.nixlore.dev>
-In-Reply-To: <65690@nixpkgs.nixlore.dev>
-References: <65690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] OCaml build support: add oasis build system
+Date: Tue, 06 Aug 2019 16:16:20 +0000
+Message-ID: <65715.rc311152804@nixpkgs.nixlore.dev>
+In-Reply-To: <65715.patch.b1f0e3ebc55e@nixpkgs.nixlore.dev>
+References: <65715@nixpkgs.nixlore.dev> <65715.patch.b1f0e3ebc55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65690#issuecomment-518738801
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65715#discussion_r311152804
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it still uses the imported config. Now i understand what you mean. Thanks!
+> diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
+> @@ -1,10 +1,24 @@
+> [...]
+>  
+> -buildOcaml (args // {
+> -  buildInputs = [ ocaml_oasis ] ++ buildInputs;
+> + assert minimumOcamlVersion != null ->
+> +          stdenv.lib.versionOlder minimumOcamlVersion ocaml.version;
+> +
+> +stdenv.mkDerivation (args // {
+> +  name = "ocaml-${name}-${version}";
 
-Build takes now only 1m42.618s and uses less than 20 GB RAM!
+Please include the version of OCaml in the name attribute.
