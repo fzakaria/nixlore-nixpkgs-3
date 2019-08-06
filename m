@@ -1,36 +1,36 @@
-From: "Xavier Vello" <xavier.vello@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add bluez-qt as an explicit dependency of plasma5
-Date: Tue, 06 Aug 2019 19:56:17 +0000
-Message-ID: <66226.patch.e383d992449d@nixpkgs.nixlore.dev>
-In-Reply-To: <66226@nixpkgs.nixlore.dev>
-References: <66226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openscenegraph: drop 3.4.x
+Date: Tue, 06 Aug 2019 20:15:38 +0000
+Message-ID: <66227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66226/commits/e383d992449db46444237422b316e6b37d528217
-X-GitHub-Login: xvello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66227
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When bluetooth is enabled, we install bluedevil, but
-its applet cannot work without the qml components in
-bluez-qt.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/66149
 
-Superseedes #65440 that failed to address the issue.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-review pr 66227`
+- [x] Tested execution of ~all~ some binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @7c6f434c - will ping you after testing is complete
+
 ---
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 6d148fba8954..94a307ae1007 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -178,7 +178,7 @@ in
-         ++ lib.optional (cfg.phononBackend == "vlc" && cfg.enableQt4Support) pkgs.phonon-backend-vlc
- 
-         # Optional hardware support features
--        ++ lib.optional config.hardware.bluetooth.enable bluedevil
-+        ++ lib.optionals config.hardware.bluetooth.enable [ bluedevil bluez-qt ]
-         ++ lib.optional config.networking.networkmanager.enable plasma-nm
-         ++ lib.optional config.hardware.pulseaudio.enable plasma-pa
-         ++ lib.optional config.powerManagement.enable powerdevil
+GitHub: https://github.com/NixOS/nixpkgs/pull/66227
+base-commit: 56b452be4bf923bdc36ff7fe93c87095faf71a1f
