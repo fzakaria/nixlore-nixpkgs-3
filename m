@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsvpn: 0.1.0 -> 0.1.2
-Date: Tue, 06 Aug 2019 00:31:10 +0000
-Message-ID: <66138.r271065656@nixpkgs.nixlore.dev>
-In-Reply-To: <66138@nixpkgs.nixlore.dev>
-References: <66138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.Nuitka: 0.6.4 -> 0.6.5
+Date: Tue, 06 Aug 2019 00:31:21 +0000
+Message-ID: <66098.merged.1565051481@nixpkgs.nixlore.dev>
+In-Reply-To: <66098@nixpkgs.nixlore.dev>
+References: <66098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66138#pullrequestreview-271065656
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66098
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-binary seem to work :)
-leaf package
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/66138
-1 package were build:
-dsvpn
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as fd1c7cdc5d7be2668d773811071b5d7d314f997a.
