@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.flocq: 3.1.0 -> 3.2.0
-Date: Mon, 05 Aug 2019 09:21:03 +0000
-Message-ID: <65544.merged.1564996863@nixpkgs.nixlore.dev>
-In-Reply-To: <65544@nixpkgs.nixlore.dev>
-References: <65544@nixpkgs.nixlore.dev>
+Subject: Re: nix store on nilfs2 does not work out of the box
+Date: Tue, 06 Aug 2019 14:34:57 +0000
+Message-ID: <65548.c518696745@nixpkgs.nixlore.dev>
+In-Reply-To: <65548@nixpkgs.nixlore.dev>
+References: <65548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65544
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65548#issuecomment-518696745
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b0fdad5dfa736dfe06932fe537d188d4b29a505.
+>that doesn't seem to survive (is that expected?).
+
+Yes: https://www.freedesktop.org/wiki/Software/systemd/RootStorageDaemons/
+So either:
+ - start it with an `@` at the beginning of `argv[0]`, e.g. using `( exec -a @nilfs_cleanerd nilfs_cleanerd ) &`
+ - if it doesn't need to run in the initramfs, prefer running it from the root filesystem, probably using a systemd service like [btrfs does for scrubbing](https://github.com/NixOS/nixpkgs/blob/b3a88b8d10625e097d6da9cb6a7dca797f9f8f8e/nixos/modules/tasks/filesystems/btrfs.nix#L116-L12).
