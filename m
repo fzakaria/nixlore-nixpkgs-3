@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdo: 1.9.0 -> 1.9.7.1
-Date: Tue, 06 Aug 2019 17:26:53 +0000
-Message-ID: <66190.c518766189@nixpkgs.nixlore.dev>
-In-Reply-To: <66190@nixpkgs.nixlore.dev>
-References: <66190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: Update CRAN and bioconductor packages
+Date: Tue, 06 Aug 2019 17:28:22 +0000
+Message-ID: <66204.r271499488@nixpkgs.nixlore.dev>
+In-Reply-To: <66204@nixpkgs.nixlore.dev>
+References: <66204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66190#issuecomment-518766189
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66204#pullrequestreview-271499488
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now builds on all platforms, ready to merge :)
+Test builds are running at https://hydra.nixos.org/jobset/nixpkgs/r-updates.
