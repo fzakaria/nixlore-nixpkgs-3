@@ -1,15 +1,40 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshot: use wrapQtAppsHook
-Date: Tue, 06 Aug 2019 10:44:17 +0000
-Message-ID: <66185.c518616770@nixpkgs.nixlore.dev>
-In-Reply-To: <66185@nixpkgs.nixlore.dev>
-References: <66185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Add support for cmt (Chromium Multitouch drivers), custom drivers for chromebooks.
+Date: Tue, 06 Aug 2019 10:53:13 +0000
+Message-ID: <66195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66185#issuecomment-518616770
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66195
+X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM!
+###### Motivation for this change
+Add support for custom Chromebook drivers.
+
+###### Things done
+Added following cmt dependencies to pkgs: libgestures, libevdevc, and chromium-xorg-conf to pkgs
+Added cmt.nix to nixpkgs/nixos/modules/servers/x11/hardware/
+
+Known bug: Can't adjust acceleration or sensitivity from system touchpad settings (tested on samus).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @yegortimoshenko
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66195
+base-commit: 938a7e5fe197e13e698def373a220fe7c29d5a47
