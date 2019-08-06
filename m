@@ -1,88 +1,67 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pythonPackages.pybids: init at 0.9.2
-Date: Tue, 06 Aug 2019 02:18:40 +0000
-Message-ID: <66150.patch.5b5cabc03511@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pythonPackages.nibabel: 2.4.1 -> 2.5.0
+Date: Tue, 06 Aug 2019 02:18:41 +0000
+Message-ID: <66150.patch.02dc996698c2@nixpkgs.nixlore.dev>
 In-Reply-To: <66150@nixpkgs.nixlore.dev>
 References: <66150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66150/commits/5b5cabc0351115c1df3544ec676bcb61dcf4a697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66150/commits/02dc996698c2dc0e740cd716ba5c2330fe1269aa
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pybids/default.nix         | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybids/default.nix
+ .../python-modules/nibabel/default.nix        | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
-new file mode 100644
-index 000000000000..8779ad36ca2a
---- /dev/null
-+++ b/pkgs/development/python-modules/pybids/default.nix
-@@ -0,0 +1,49 @@
-+{ buildPythonPackage
-+, lib
-+, fetchPypi
-+, isPy27
-+, num2words
+diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
+index 76494c70b2ea..365f741c57fa 100644
+--- a/pkgs/development/python-modules/nibabel/default.nix
++++ b/pkgs/development/python-modules/nibabel/default.nix
+@@ -2,20 +2,20 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy3k
+-, numpy
+-, six
+ , bz2file
+-, nose
+ , mock
++, nose
 +, numpy
-+, scipy
-+, pandas
-+, nibabel
-+, patsy
-+, bids-validator
-+, sqlalchemy
-+, pytest
-+, pathlib
-+}:
-+
-+buildPythonPackage rec {
-+  version = "0.9.2";
-+  pname = "pybids";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "16c0v800yklp043prbrx1357vx1mq5gddxz5zqlcnf4akhzcqrxs";
-+  };
-+
-+  propagatedBuildInputs = [
-+    num2words
-+    numpy
-+    scipy
-+    pandas
-+    nibabel
-+    patsy
-+    bids-validator
-+    sqlalchemy
-+  ];
-+
-+  checkInputs = [ pytest ] ++ lib.optionals isPy27 [ pathlib ];
-+
++, six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "nibabel";
+-  version = "2.4.1";
++  version = "2.5.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f165ff1cb4464902d6594eb2694e2cfb6f8b9fe233b856c976c3cff623ee0e17";
++    sha256 = "07v1gsq1v43v0z06cnp82ij9sqx3972c9bc6vsdj7pa9ddpa2yjw";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -25,16 +25,8 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ nose mock ];
+ 
+-  checkPhase = let
+-    excludeTests = lib.optionals isPy3k [
+-      # https://github.com/nipy/nibabel/issues/691
+-      "nibabel.gifti.tests.test_giftiio.test_read_deprecated"
+-      "nibabel.gifti.tests.test_parse_gifti_fast.test_parse_dataarrays"
+-      "nibabel.tests.test_minc1.test_old_namespace"
+-    ];
+-  # TODO: Add --with-doctest once all doctests pass
+-  in ''
+-    nosetests ${lib.concatMapStrings (test: "-e '${test}' ") excludeTests}
 +  checkPhase = ''
-+    pytest
-+  '';
-+
-+  meta = with lib; {
-+    description = "Python tools for querying and manipulating BIDS datasets";
-+    homepage = https://github.com/bids-standard/pybids;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonringer ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc06e5ec5b3c..a5de7d5eb7a5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -828,6 +828,8 @@ in {
++    nosetests
+   '';
  
-   pyaxmlparser = callPackage ../development/python-modules/pyaxmlparser { };
- 
-+  pybids = callPackage ../development/python-modules/pybids { };
-+
-   pybind11 = callPackage ../development/python-modules/pybind11 { };
- 
-   pybullet = callPackage ../development/python-modules/pybullet { };
+   meta = with lib; {
