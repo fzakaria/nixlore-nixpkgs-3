@@ -1,15 +1,36 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: 4.16.1 -> 4.17
-Date: Tue, 06 Aug 2019 16:05:14 +0000
-Message-ID: <66184.c518735659@nixpkgs.nixlore.dev>
-In-Reply-To: <66184@nixpkgs.nixlore.dev>
-References: <66184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arduino: fix incorrect sha256 in Darwin build
+Date: Tue, 06 Aug 2019 16:06:18 +0000
+Message-ID: <66216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66184#issuecomment-518735659
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66216
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test i3wm
+###### Motivation for this change
+
+Fix #66176
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+cc @antono @auntie @robberer @bjornfor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66216
+base-commit: 0f6faf630ffff1fc3a6c3381c7bdf9e19bce331b
