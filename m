@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdfview: 0.4.16 -> 0.4.18
-Date: Tue, 06 Aug 2019 00:35:45 +0000
-Message-ID: <66137.r271066563@nixpkgs.nixlore.dev>
-In-Reply-To: <66137@nixpkgs.nixlore.dev>
-References: <66137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pika: 1.0.1 -> 1.1.0
+Date: Tue, 06 Aug 2019 00:36:46 +0000
+Message-ID: <66095.merged.1565051806@nixpkgs.nixlore.dev>
+In-Reply-To: <66095@nixpkgs.nixlore.dev>
+References: <66095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66137#pullrequestreview-271066563
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66095
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to be broken, needs wrapQtAppsHook
-
-```
-[nix-shell:~/.cache/nix-review/pr-66137]$ ./results/qpdfview/bin/qpdfview --help
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Aborted
-```
+Merged into master as 0112070df830a27405c6b2d027cc1f53e065700d.
