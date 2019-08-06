@@ -1,49 +1,44 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] spirv-tools: 2019.1 -> 2019.3
-Date: Tue, 06 Aug 2019 22:58:07 +0000
-Message-ID: <66238.patch.96a64ff735c6@nixpkgs.nixlore.dev>
-In-Reply-To: <66238@nixpkgs.nixlore.dev>
-References: <66238@nixpkgs.nixlore.dev>
+Subject: Re: coq_8_10 broken on darwin
+Date: Tue, 06 Aug 2019 22:59:02 +0000
+Message-ID: <66217.c518874114@nixpkgs.nixlore.dev>
+In-Reply-To: <66217@nixpkgs.nixlore.dev>
+References: <66217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66238/commits/96a64ff735c61be49f42aa6ae5e44998658a7d65
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66217#issuecomment-518874114
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/spirv-tools/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
-index c9df2703daa5..85b82318439b 100644
---- a/pkgs/development/tools/spirv-tools/default.nix
-+++ b/pkgs/development/tools/spirv-tools/default.nix
-@@ -1,10 +1,9 @@
--{ stdenv, fetchFromGitHub, cmake, python, spirv-headers }:
-+{ stdenv, fetchFromGitHub, cmake, python3, spirv-headers }:
- let
-   # Update spirv-headers rev in lockstep according to DEPs file
--  version = "2019.1";
-+  version = "2019.3";
- in
- 
--assert version == spirv-headers.version;
- stdenv.mkDerivation rec {
-   name = "spirv-tools-${version}";
-   inherit version;
-@@ -13,11 +12,11 @@ stdenv.mkDerivation rec {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
-     rev = "v${version}";
--    sha256 = "0vddjzhkrhrm3l3i57nxmq2smv3r1s0ka5ff2kziaahr4hqb479r";
-+    sha256 = "1wvipjcjsi815ls08s3dz9hwlbb59dbl4syxkskg1k9d5jjph1a8";
-   };
-   enableParallelBuilding = true;
- 
--  buildInputs = [ cmake python ];
-+  buildInputs = [ cmake python3 ];
- 
-   cmakeFlags = [ "-DSPIRV-Headers_SOURCE_DIR=${spirv-headers.src}" ];
- 
+Not sure how to solve the next problem, adding `gtk3` is not enough, I suspect there has to be some linker flag setup that I am not aware of. Current error is:
+```shell
+OCAMLOPT -o bin/coqide
+Undefined symbols for architecture x86_64:
+  "_GTK_SOCKET", referenced from:
+      _ml_gtk_socket_add_id in liblablgtk3_stubs.a(ml_gtk.o)
+      _ml_gtk_socket_get_id in liblablgtk3_stubs.a(ml_gtk.o)
+      _ml_gtk_socket_get_plug_window in liblablgtk3_stubs.a(ml_gtk.o)
+  "_gtk_plug_get_type", referenced from:
+      _ml_gtkwindow_init in liblablgtk3_stubs.a(ml_gtk.o)
+  "_gtk_plug_new", referenced from:
+      _ml_gtk_plug_new in liblablgtk3_stubs.a(ml_gtk.o)
+     (maybe you meant: _ml_gtk_plug_new)
+  "_gtk_socket_add_id", referenced from:
+      _ml_gtk_socket_add_id in liblablgtk3_stubs.a(ml_gtk.o)
+     (maybe you meant: _ml_gtk_socket_add_id)
+  "_gtk_socket_get_id", referenced from:
+      _ml_gtk_socket_get_id in liblablgtk3_stubs.a(ml_gtk.o)
+     (maybe you meant: _ml_gtk_socket_get_id)
+  "_gtk_socket_get_plug_window", referenced from:
+      _ml_gtk_socket_get_plug_window in liblablgtk3_stubs.a(ml_gtk.o)
+     (maybe you meant: _ml_gtk_socket_get_plug_window)
+  "_gtk_socket_get_type", referenced from:
+      _ml_gtkwindow_init in liblablgtk3_stubs.a(ml_gtk.o)
+ld: symbol(s) not found for architecture x86_64
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+File "caml_startup", line 1:
+Error: Error during linking
+make[1]: *** [Makefile.ide:108: bin/coqide] Error 2
+```
