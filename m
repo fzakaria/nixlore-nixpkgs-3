@@ -1,94 +1,103 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] speed-dreams: 2.2.1-r6404 -> 2.2.2-r6553
-Date: Tue, 06 Aug 2019 20:15:41 +0000
-Message-ID: <66227.patch.ad9e905ecc58@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] openscenegraph: drop 3.4.x
+Date: Tue, 06 Aug 2019 20:15:42 +0000
+Message-ID: <66227.patch.d2a1ae92442e@nixpkgs.nixlore.dev>
 In-Reply-To: <66227@nixpkgs.nixlore.dev>
 References: <66227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66227/commits/ad9e905ecc581997152752c590b2636e3f067f1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66227/commits/d2a1ae92442e2662b7a4198c82622ece371f0fd8
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/speed-dreams/default.nix | 36 ++++++++++++++---------------
- 1 file changed, 17 insertions(+), 19 deletions(-)
+ .../libraries/openscenegraph/3.4.0.nix        | 39 -------------------
+ pkgs/top-level/all-packages.nix               |  6 +--
+ 2 files changed, 2 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/libraries/openscenegraph/3.4.0.nix
 
-diff --git a/pkgs/games/speed-dreams/default.nix b/pkgs/games/speed-dreams/default.nix
-index 2556aa49b4c1..17cb57d3fdbc 100644
---- a/pkgs/games/speed-dreams/default.nix
-+++ b/pkgs/games/speed-dreams/default.nix
-@@ -1,29 +1,33 @@
- { fetchurl, stdenv, libGLU_combined, freeglut, libX11, plib, openal, freealut, libXrandr, xorgproto,
- libXext, libSM, libICE, libXi, libXt, libXrender, libXxf86vm, openscenegraph, expat,
--libpng, zlib, bash, SDL2, enet, libjpeg, cmake, pkgconfig, libvorbis, runtimeShell }:
-+libpng, zlib, bash, SDL2, enet, libjpeg, cmake, pkgconfig, libvorbis, runtimeShell, curl }:
- 
-+let
-+  version = "2.2.2-r6553";
-+  shortVersion = builtins.substring 0 5 version;
-+in
- stdenv.mkDerivation rec {
--  version = "2.2.1-r6404";
--  name = "speed-dreams-${version}";
-+  inherit version;
-+  pname = "speed-dreams";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/speed-dreams/2.2.1/speed-dreams-src-base-${version}.tar.xz";
--    sha256 = "0347sk8xbdsyvl48qybbycd7hvzsx5b37zzjx1yx73nzddhmlpbx";
-+    url = "mirror://sourceforge/speed-dreams/${shortVersion}/speed-dreams-src-base-${version}.tar.xz";
-+    sha256 = "1l47d2619kpfkvdwbkwr311qss6jjfwvgl5h9z2w3bwdgz0mbaij";
-   };
- 
-   cars-and-tracks = fetchurl {
--    url = "mirror://sourceforge/speed-dreams/2.2.1/speed-dreams-src-hq-cars-and-tracks-${version}.tar.xz";
--    sha256 = "1h50l110n42nrq6j3kcyhi3swgmrjcg979vb6h0zsf46afwv0z3q";
-+    url = "mirror://sourceforge/speed-dreams/${shortVersion}/speed-dreams-src-hq-cars-and-tracks-${version}.tar.xz";
-+    sha256 = "0l8ba5pzqqcfy4inyxy2lrrhhgfs43xab7fy751xz2xqpqpfksyq";
-   };
- 
-   more-cars-and-tracks = fetchurl {
--    url = "mirror://sourceforge/speed-dreams/2.2.1/speed-dreams-src-more-hq-cars-and-tracks-${version}.tar.xz";
--    sha256 = "03m3gwd03jqgsfjdglzmrv613cp4gh50i63fwmnwl282zhxydcwd";
-+    url = "mirror://sourceforge/speed-dreams/${shortVersion}/speed-dreams-src-more-hq-cars-and-tracks-${version}.tar.xz";
-+    sha256 = "10w180mhhk6dw4cza6mqa0hp5qgym9lcizfwykqbgcvs01yl2yqb";
-   };
- 
-   wip-cars-and-tracks = fetchurl {
--    url = "mirror://sourceforge/speed-dreams/2.2.1/speed-dreams-src-wip-cars-and-tracks-${version}.tar.xz";
--    sha256 = "0ysk756rd294xzpwvmjh0mb229ngzrc4ry9lpyhyak98rbcp9hxm";
-+    url = "mirror://sourceforge/speed-dreams/${shortVersion}/speed-dreams-src-wip-cars-and-tracks-${version}.tar.xz";
-+    sha256 = "1wad9yaydaryhyi7ckyaii124h0z7kziqgcl475a5jr7ggbxc24q";
-   };
- 
-   sourceRoot = ".";
-@@ -35,12 +39,6 @@ stdenv.mkDerivation rec {
-     tar -xf ${wip-cars-and-tracks}
-   '';
- 
--  prePatch = ''
--    # https://sourceforge.net/p/speed-dreams/mailman/message/35665539/
--    sed -i "s|lastSlash = '\\\0'|lastSlash = NULL|" src/libs/tgf/params.cpp
--    sed -i "s|const char\* error = '\\\0'|const char\* error = NULL|" src/libs/tgfclient/openalmusicplayer.cpp
--  '';
+diff --git a/pkgs/development/libraries/openscenegraph/3.4.0.nix b/pkgs/development/libraries/openscenegraph/3.4.0.nix
+deleted file mode 100644
+index 8d0839041890..000000000000
+--- a/pkgs/development/libraries/openscenegraph/3.4.0.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ stdenv, lib, fetchurl, cmake, pkgconfig, doxygen, unzip
+-, freetype, libjpeg, jasper, libxml2, zlib, gdal, curl, libX11
+-, cairo, poppler, librsvg, libpng, libtiff, libXrandr
+-, xineLib, boost
+-, withApps ? false
+-, withSDL ? false, SDL
+-, withQt4 ? false, qt4
+-}:
 -
-   preBuild = ''
-     make -C src/libs/portability
-     make -C src/libs/portability portability.o
-@@ -62,11 +60,11 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
+-  name = "openscenegraph-${version}";
+-  version = "3.4.0";
+-
+-  src = fetchurl {
+-    url = "http://trac.openscenegraph.org/downloads/developer_releases/OpenSceneGraph-${version}.zip";
+-    sha256 = "03h4wfqqk7rf3mpz0sa99gy715cwpala7964z2npd8jxfn27swjw";
+-  };
+-
+-  nativeBuildInputs = [ pkgconfig cmake doxygen unzip ];
+-
+-  buildInputs = [
+-    freetype libjpeg jasper libxml2 zlib gdal curl libX11
+-    cairo poppler librsvg libpng libtiff libXrandr boost
+-    xineLib
+-  ] ++ lib.optional withSDL SDL
+-    ++ lib.optional withQt4 qt4;
+-
+-  enableParallelBuilding = true;
+-
+-  cmakeFlags = lib.optional (!withApps) "-DBUILD_OSG_APPLICATIONS=OFF";
+-
+-  meta = with stdenv.lib; {
+-    description = "A 3D graphics toolkit";
+-    homepage = http://www.openscenegraph.org/;
+-    maintainers = [ maintainers.raskin ];
+-    platforms = platforms.linux;
+-    license = "OpenSceneGraph Public License - free LGPL-based license";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 405835df1fa2..4bc5cffc9846 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12730,7 +12730,6 @@ in
+   opensaml-cpp = callPackage ../development/libraries/opensaml-cpp { };
  
-   buildInputs = [ libpng libGLU_combined freeglut libX11 plib openal freealut libXrandr xorgproto
-     libXext libSM libICE libXi libXt libXrender libXxf86vm zlib bash expat
--    SDL2 enet libjpeg openscenegraph libvorbis ];
-+    SDL2 enet libjpeg openscenegraph libvorbis curl ];
+   openscenegraph = callPackage ../development/libraries/openscenegraph { };
+-  openscenegraph_3_4 = callPackage ../development/libraries/openscenegraph/3.4.0.nix { };
  
-   meta = {
-     description = "Car racing game - TORCS fork with more experimental approach";
--    homepage = http://speed-dreams.sourceforge.net/;
-+    homepage = "http://speed-dreams.sourceforge.net/";
-     license = stdenv.lib.licenses.gpl2Plus;
-     maintainers = with stdenv.lib.maintainers; [raskin];
-     platforms = stdenv.lib.platforms.linux;
+   openslp = callPackage ../development/libraries/openslp {};
+ 
+@@ -13342,7 +13341,7 @@ in
+     inherit (darwin.apple_sdk.frameworks) GLUT;
+   };
+ 
+-  simgear = callPackage ../development/libraries/simgear { openscenegraph = openscenegraph_3_4; };
++  simgear = callPackage ../development/libraries/simgear { };
+ 
+   simp_le = callPackage ../tools/admin/simp_le { };
+ 
+@@ -21804,7 +21803,7 @@ in
+ 
+   fish-fillets-ng = callPackage ../games/fish-fillets-ng {};
+ 
+-  flightgear = libsForQt5.callPackage ../games/flightgear { openscenegraph = openscenegraph_3_4; };
++  flightgear = libsForQt5.callPackage ../games/flightgear { };
+ 
+   flock = callPackage ../development/tools/flock { };
+ 
+@@ -22282,7 +22281,6 @@ in
+     # Torcs wants to make shared libraries linked with plib libraries (it provides static).
+     # i686 is the only platform I know than can do that linking without plib built with -fPIC
+     libpng = libpng12;
+-    openscenegraph = openscenegraph_3_4;
+   };
+ 
+   torcs = callPackage ../games/torcs { };
