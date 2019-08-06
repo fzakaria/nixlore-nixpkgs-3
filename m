@@ -1,46 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilt: 0.9.4 -> 0.9.7
-Date: Tue, 06 Aug 2019 14:50:53 +0000
-Message-ID: <66206.patch.cd105f02a8ca@nixpkgs.nixlore.dev>
-In-Reply-To: <66206@nixpkgs.nixlore.dev>
-References: <66206@nixpkgs.nixlore.dev>
+Subject: Doc: use authentic example for cherry-picking for stable
+Date: Tue, 06 Aug 2019 14:51:51 +0000
+Message-ID: <66207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66206/commits/cd105f02a8ca017e57a61f528a33a24125c35a92
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66207
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tilt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Current example is "nixos: Refactor the world."
 
-diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-index f3361f30b219..c40750752996 100644
---- a/pkgs/applications/networking/cluster/tilt/default.nix
-+++ b/pkgs/applications/networking/cluster/tilt/default.nix
-@@ -5,20 +5,20 @@ buildGoPackage rec {
-   /* Do not use "dev" as a version. If you do, Tilt will consider itself
-      running in development environment and try to serve assets from the
-      source tree, which is not there once build completes.  */
--  version = "0.9.4";
-+  version = "0.9.7";
- 
-   src = fetchFromGitHub {
-     owner  = "windmilleng";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "1n1hys9mwqr4jiwl2z5bi2lgbw4rp800hsavih87xzrda1gzvmad";
-+    sha256 = "0b7jk7iwjzdsb2wp9qx4gs9g3gi2vcqw5ilkax3gfz7wsplm0n65";
-   };
- 
-   goPackagePath = "github.com/windmilleng/tilt";
- 
-   subPackages = [ "cmd/tilt" ];
- 
--  buildFlagsArray = ("-ldflags=-X main.version=${version} -X main.date=2019-07-23");
-+  buildFlagsArray = ("-ldflags=-X main.version=${version} -X main.date=2019-07-30");
- 
-   meta = with stdenv.lib; {
-     description = "Local development tool to manage your developer instance when your team deploys to Kubernetes in production";
+I think such a change should in most cases not be backported. I think most of the time, backports are fixes or package updates which fixes problems.
+
+Also use a reason in example that can in most cases just be copy and pasted, like:
+
+"Reason: Fix needed in stable release too"
+
+The current example says that, but in a funny or offensive manner:
+
+"Reason: I just had a gut feeling that this would also be wanted by people from
+the stone age."
+
+This don't add any value here, might even confuse users and should probably not be accepted in a real PR.
+
+https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66207
