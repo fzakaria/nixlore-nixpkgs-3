@@ -1,27 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sympa: init at 6.2.52 + NixOS module
-Date: Tue, 06 Aug 2019 15:20:01 +0000
-Message-ID: <65397.rc311123957@nixpkgs.nixlore.dev>
-In-Reply-To: <65397.rc309921415@nixpkgs.nixlore.dev>
-References: <65397@nixpkgs.nixlore.dev> <65397.rc309921415@nixpkgs.nixlore.dev>
+Subject: Re: Request for fail-safe rollback feature
+Date: Tue, 06 Aug 2019 15:22:05 +0000
+Message-ID: <65477.c518717685@nixpkgs.nixlore.dev>
+In-Reply-To: <65477@nixpkgs.nixlore.dev>
+References: <65477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65397#discussion_r311123957
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65477#issuecomment-518717685
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/sympa/default.nix b/pkgs/servers/mail/sympa/default.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +    "--with-confdir=${dataDir}/etc"
-> +    "--sysconfdir=${dataDir}/etc"
-> +    "--with-spooldir=${dataDir}/spool"
-> +    "--with-expldir=${dataDir}/list_data"
-> +  ];
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +  buildInputs = [ perlPackages.perl makeWrapper ];
-> +  propagatedBuildInputs = with perlPackages; [
+@lheckemann Yeah, I wrote that a while ago. One of the main benefits is that the condition of whether a switch was "good" is made by humans. A human has to tell the system that the upgrade was successful, otherwise it will automatically rollback after 20 minutes. This has saved us from being locked out of our systems quite a few times.
 
-https://github.com/NixOS/nixpkgs/pull/64646 is a simple example which should help.
+Some serious downsides to our system have prevented us from releasing it properly:
+- Specific to our systems, requires some effort to migrate code to a more generic implementation
+- It depends on nixos switch version numbers, which sometimes go funny ways when you're going back and forth between versions
+- Rollback is done with `nixos-rebuild switch --rollback`. It would be more stable to switch using `nixos-rebuild test` and just reboot after 20 minutes, since switching configurations puts the device in a state "between" configurations. By that I mean services that aren't restarted, and a very specific Hetzner issue where switching would just kill the network under some circumstances. We had had that problem for quite a while, but it went away for us. I think @nh2 might still suffer from this problem.
