@@ -1,38 +1,48 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ejabberd: 19.05 -> 19.08
-Date: Tue, 06 Aug 2019 15:57:45 +0000
-Message-ID: <66215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ejabberd: 19.05 -> 19.08
+Date: Tue, 06 Aug 2019 15:57:46 +0000
+Message-ID: <66215.patch.40b2fa6a1042@nixpkgs.nixlore.dev>
+In-Reply-To: <66215@nixpkgs.nixlore.dev>
+References: <66215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66215/commits/40b2fa6a10421c1b52b2dbb5d9a9286bd5f1032b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream release.
-
-This probably has some conflicts with #63150.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @abbradar @svanderburg
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66215
-base-commit: fa12335f425808f53121713f501f3335878e6901
+ pkgs/servers/xmpp/ejabberd/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/xmpp/ejabberd/default.nix b/pkgs/servers/xmpp/ejabberd/default.nix
+index 5db000e7a4a2..7e092c523493 100644
+--- a/pkgs/servers/xmpp/ejabberd/default.nix
++++ b/pkgs/servers/xmpp/ejabberd/default.nix
+@@ -24,12 +24,12 @@ let
+   ctlpath = lib.makeBinPath [ bash gnused gnugrep coreutils utillinux procps ];
+ 
+ in stdenv.mkDerivation rec {
+-  version = "19.05";
+-  name = "ejabberd-${version}";
++  version = "19.08";
++  pname = "ejabberd";
+ 
+   src = fetchurl {
+-    url = "https://www.process-one.net/downloads/ejabberd/${version}/${name}.tgz";
+-    sha256 = "1lczck2760bcsl7vqc5xv4rizps0scdmss2zc4b1l59wzlmnfg7h";
++    url = "https://www.process-one.net/downloads/ejabberd/${version}/${pname}-${version}.tgz";
++    sha256 = "0ivkw31civcznv9k645hvrzn1yc6a4qsrsywjrakniwaaxlsnj8w";
+   };
+ 
+   nativeBuildInputs = [ fakegit ];
+@@ -75,7 +75,7 @@ in stdenv.mkDerivation rec {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "1bdghq8vsr8y4rka4c8vbcmazw1avs2nlcp5id1cihvnscmyjbc3";
++    outputHash = "0h1amqp2x6ir29bdh9x8bm0abj67k81nmkqi8gidwccsa5z94s2c";
+   };
+ 
+   configureFlags =
