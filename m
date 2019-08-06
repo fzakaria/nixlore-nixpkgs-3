@@ -1,38 +1,32 @@
-From: "MetaDark" <kira.bruneau@gmail.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protontricks: 1.2.3 -> 1.2.4
-Date: Tue, 06 Aug 2019 23:54:30 +0000
-Message-ID: <66240.patch.a0e09b9542d8@nixpkgs.nixlore.dev>
-In-Reply-To: <66240@nixpkgs.nixlore.dev>
-References: <66240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.vdf: 3.1 -> 3.2
+Date: Tue, 06 Aug 2019 23:59:25 +0000
+Message-ID: <66241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66240/commits/a0e09b9542d8329c39d245f5bd712e13c659bcc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66241
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/protontricks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upgrade vdf (dependency of protontricks)
 
-diff --git a/pkgs/tools/package-management/protontricks/default.nix b/pkgs/tools/package-management/protontricks/default.nix
-index ae8dfc590750..2683192c89e3 100644
---- a/pkgs/tools/package-management/protontricks/default.nix
-+++ b/pkgs/tools/package-management/protontricks/default.nix
-@@ -4,13 +4,13 @@
- 
- buildPythonApplication rec {
-   pname = "protontricks";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "Matoking";
-     repo = pname;
-     rev = version;
--    sha256 = "1v7bgr1rkm8j99s5bv45cslw01qcx8i8zb6ysfrb53qz86zgkgsn";
-+    sha256 = "0kwf2m62v4w7ds9y2fpcb8scazirkj114rn8y0ak62ph7lav8ma4";
-   };
- 
-   propagatedBuildInputs = [ vdf ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66241
+base-commit: a4c6a7b336bc859fab81a3fe926b7468cc46a911
