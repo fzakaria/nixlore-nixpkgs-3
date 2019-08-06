@@ -1,28 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlp5: 7.07 -> 7.08
-Date: Tue, 06 Aug 2019 20:34:11 +0000
-Message-ID: <66212.r271598538@nixpkgs.nixlore.dev>
-In-Reply-To: <66212@nixpkgs.nixlore.dev>
-References: <66212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Profanity 0.7.0
+Date: Tue, 06 Aug 2019 20:37:20 +0000
+Message-ID: <66119.rc311263085@nixpkgs.nixlore.dev>
+In-Reply-To: <66119.rc311125980@nixpkgs.nixlore.dev>
+References: <66119@nixpkgs.nixlore.dev> <66119.rc311125980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66212#pullrequestreview-271598538
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66119#discussion_r311263085
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+> @@ -8,25 +8,27 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    name = "profanity-${version}";
+> -  version = "0.6.0";
+> +  version = "0.7.0";
+>  
+>    src = fetchFromGitHub {
+> -    owner = "boothj5";
+> +    owner = "profanity-im";
 
-`nix-review` passes on NixOS
-diff  LGTM
-binaries seem to work
-
-```
-[29 built, 72 copied (1571.9 MiB), 315.9 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/66212
-16 package were build:
-compcert coqPackages.contribs.aac-tactics coqPackages.contribs.containers coqPackages.contribs.zfc coqPackages.contribs.zorns-lemma coq_8_10 coq_8_5 coq_8_6 coq_8_7 coq_8_8 coq_8_9 framac hol_light prooftree satallax why3
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@toon23 No need, that is sufficient. I just like to encourage people to provide that information in their PRs. Thanks :smile:
