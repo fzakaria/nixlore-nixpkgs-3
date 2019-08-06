@@ -1,37 +1,22 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "totten" <totten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compton: 6.2 -> 7
-Date: Tue, 06 Aug 2019 23:14:52 +0000
-Message-ID: <65090.rc311313235@nixpkgs.nixlore.dev>
-In-Reply-To: <65090.patch.23ae47a2d040@nixpkgs.nixlore.dev>
-References: <65090@nixpkgs.nixlore.dev> <65090.patch.23ae47a2d040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mysql80: init at 8.0.17
+Date: Tue, 06 Aug 2019 23:22:45 +0000
+Message-ID: <65221.rc311314759@nixpkgs.nixlore.dev>
+In-Reply-To: <65221.rc311281075@nixpkgs.nixlore.dev>
+References: <65221@nixpkgs.nixlore.dev> <65221.rc311281075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65090#discussion_r311313235
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65221#discussion_r311314759
+X-GitHub-Login: totten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/compton.nix b/nixos/modules/services/x11/compton.nix
-> @@ -236,30 +214,56 @@ in {
-> [...]
-> -      '';
-> +    settings = let
-> +      configTypes = with types; either bool (either int (either float str));
-> +      # types.loaOf converts lists to sets
-> +      loaOf = t: with types; either (listOf t) (attrsOf t);
-> +    in mkOption {
-> +      type = loaOf (types.either configTypes (loaOf (types.either configTypes (loaOf configTypes))));
-> +      default = {};
+> diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
+> @@ -45,6 +45,7 @@ self = stdenv.mkDerivation rec {
+>      "-DWITH_ARCHIVE_STORAGE_ENGINE=yes"
+>      "-DWITH_BLACKHOLE_STORAGE_ENGINE=yes"
+>      "-DWITH_FEDERATED_STORAGE_ENGINE=yes"
+> +    "-DWITH_ROUTER=no" ## mysqlrouter is new addition in 8.0 source-tree, but it currently fails to build on Darwin (tested: macOS 10.12.6 + mysql 8.0.17)
 
-Should `settings` contain an example like `extraOptions` did?
-
-Something like:
-```nix
-''
-  {
-    unredir-if-possible = true;
-    dbe = true;
-  };
-''
-```
+If it's dealer's-choice, then I'd lean toward clean "off" since I don't use `mysqlrouter` but do rely on portability between nix's Linux/Darwin environments. But that opinion isn't super-strong - if it's general-practice round here to do a toggle like that, then I'm happy to put the toggle in.
