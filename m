@@ -1,22 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sauce-connect: 4.5.3 -> 4.5.4
-Date: Tue, 06 Aug 2019 19:15:11 +0000
-Message-ID: <66152.r271558738@nixpkgs.nixlore.dev>
-In-Reply-To: <66152@nixpkgs.nixlore.dev>
-References: <66152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgpool: 3.4.14 -> 4.0.5
+Date: Tue, 06 Aug 2019 19:18:49 +0000
+Message-ID: <66224.c518806886@nixpkgs.nixlore.dev>
+In-Reply-To: <66224@nixpkgs.nixlore.dev>
+References: <66224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66152#pullrequestreview-271558738
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66224#issuecomment-518806886
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As for patch itself - wouldn't it be more safe to use absolute path only if `pool_config->pool_passwd` starts with `/`, and resolve relative in other cases? 
 
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+In general, we avoid patches which change logic too much, and this change requires package documentation changes. This restriction can be lifted if patch is submitted upstream.
