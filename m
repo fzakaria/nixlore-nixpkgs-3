@@ -1,35 +1,51 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qpdfview: 0.4.16 -> 0.4.18
-Date: Tue, 06 Aug 2019 05:11:25 +0000
-Message-ID: <66158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qpdfview: 0.4.16 -> 0.4.18
+Date: Tue, 06 Aug 2019 05:11:26 +0000
+Message-ID: <66158.patch.85d4a57c3ab2@nixpkgs.nixlore.dev>
+In-Reply-To: <66158@nixpkgs.nixlore.dev>
+References: <66158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66158/commits/85d4a57c3ab29d5feb24a2fadcfe3da02f5ccca3
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66158
-base-commit: 458fde245b1995bc2e91b1a81183ba87670029ea
+ pkgs/applications/misc/qpdfview/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/qpdfview/default.nix b/pkgs/applications/misc/qpdfview/default.nix
+index 263bc37660c9..81aa18c9f240 100644
+--- a/pkgs/applications/misc/qpdfview/default.nix
++++ b/pkgs/applications/misc/qpdfview/default.nix
+@@ -1,22 +1,23 @@
+-{stdenv, fetchurl, qmake, qtbase, qtsvg, pkgconfig, poppler, djvulibre, libspectre, cups
++{stdenv, mkDerivation, fetchurl, qmake, qtbase, qtsvg, pkgconfig, poppler, djvulibre, libspectre, cups
+ , file, ghostscript
+ }:
+ let
+   s = # Generated upstream information
+   rec {
+     baseName="qpdfview";
+-    version = "0.4.16";
++    version = "0.4.18";
+     name="${baseName}-${version}";
+     url="https://launchpad.net/qpdfview/trunk/${version}/+download/qpdfview-${version}.tar.gz";
+-    sha256 = "0zysjhr58nnmx7ba01q3zvgidkgcqxjdj4ld3gx5fc7wzvl1dm7s";
++    sha256 = "0v1rl126hvblajnph2hkansgi0s8vjdc5yxrm4y3faa0lxzjwr6c";
+   };
+   nativeBuildInputs = [ qmake pkgconfig ];
+   buildInputs = [
+     qtbase qtsvg poppler djvulibre libspectre cups file ghostscript
+   ];
+ in
+-stdenv.mkDerivation {
+-  inherit (s) name version;
++mkDerivation {
++  pname = s.baseName;
++  inherit (s) version;
+   inherit nativeBuildInputs buildInputs;
+   src = fetchurl {
+     inherit (s) url sha256;
