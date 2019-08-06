@@ -1,15 +1,15 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: 5.16.0.220 -> 5.18.1.0
-Date: Tue, 06 Aug 2019 06:16:35 +0000
-Message-ID: <58797.c518520316@nixpkgs.nixlore.dev>
-In-Reply-To: <58797@nixpkgs.nixlore.dev>
-References: <58797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: openjdk: 11.0.2 -> 12
+Date: Tue, 06 Aug 2019 08:29:48 +0000
+Message-ID: <58602.c518567560@nixpkgs.nixlore.dev>
+In-Reply-To: <58602@nixpkgs.nixlore.dev>
+References: <58602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58797#issuecomment-518520316
-X-GitHub-Login: jirkadanek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58602#issuecomment-518567560
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@avnik that seems to be the case. I included removing it in https://github.com/NixOS/nixpkgs/pull/65875
+Works for me.  AFAICT all objections have been addressed.  The question of what LTS releases we should keep in nixpkgs should be discussed somewhere else.  I'll merge this later today unless anybody complains.
