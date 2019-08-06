@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: fix incorrect sha256 in Darwin build
-Date: Tue, 06 Aug 2019 17:25:39 +0000
-Message-ID: <66216.c518765711@nixpkgs.nixlore.dev>
-In-Reply-To: <66216@nixpkgs.nixlore.dev>
-References: <66216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdo: 1.9.0 -> 1.9.7.1
+Date: Tue, 06 Aug 2019 17:26:53 +0000
+Message-ID: <66190.c518766189@nixpkgs.nixlore.dev>
+In-Reply-To: <66190@nixpkgs.nixlore.dev>
+References: <66190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66216#issuecomment-518765711
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66190#issuecomment-518766189
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears `arduino` wouldn't evaluate on darwin.
+now builds on all platforms, ready to merge :)
