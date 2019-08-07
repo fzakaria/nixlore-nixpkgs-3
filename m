@@ -1,23 +1,18 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Wed, 07 Aug 2019 20:48:35 +0000
-Message-ID: <65222.rc311756485@nixpkgs.nixlore.dev>
-In-Reply-To: <65222.patch.329a88efa781@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev> <65222.patch.329a88efa781@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Wed, 07 Aug 2019 21:32:11 +0000
+Message-ID: <65399.c519276913@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r311756485
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-519276913
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdbi-drivers/default.nix b/pkgs/development/libraries/libdbi-drivers/default.nix
-> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
->      sha256 = "0m680h8cc4428xin4p733azysamzgzcmv4psjvraykrsaz6ymlj3";
->    };
->  
-> -  buildInputs = [ libdbi sqlite postgresql ] ++ optional (mysql != null) mysql.connector-c;
-> +  buildInputs = [ libdbi sqlite postgresql ] ++ optional (mysql != null) libmysql;
-
-`(mysql != null)` -> `(libmysql != null)`
+I'm using the following command to find the remaining packages that need fixing:
+```
+find . -type f -exec grep -q 'qt5' {} \; -exec grep -l 'stdenv.mkDerivation' {} +
+```
