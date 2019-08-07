@@ -1,22 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
-Date: Wed, 07 Aug 2019 21:23:29 +0000
-Message-ID: <66274.rc311769437@nixpkgs.nixlore.dev>
-In-Reply-To: <66274.rc311653037@nixpkgs.nixlore.dev>
-References: <66274@nixpkgs.nixlore.dev> <66274.rc311653037@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2019 21:24:08 +0000
+Message-ID: <66274.rc311769664@nixpkgs.nixlore.dev>
+In-Reply-To: <66274.rc311654931@nixpkgs.nixlore.dev>
+References: <66274@nixpkgs.nixlore.dev> <66274.rc311654931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r311769437
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r311769664
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
-> @@ -263,12 +263,37 @@ in rec {
->        description = "Shell commands executed as the service's main process.";
->      };
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -339,9 +404,29 @@ in {
+>        };
 >  
-> +    scriptFullPrivileges = mkOption {
+>        initialRootPassword = mkOption {
 
-If we buckle down on this I think we could get it done in time for `19.09` in a declarative way, without the need for escalated scripts. I'm happy to chip in.
+Okay, then I'll just remove the old options.
