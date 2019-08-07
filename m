@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] msbuild: init at 16.3
-Date: Wed, 07 Aug 2019 09:38:53 +0000
-Message-ID: <66134.c519022608@nixpkgs.nixlore.dev>
-In-Reply-To: <66134@nixpkgs.nixlore.dev>
-References: <66134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.jug: 1.6.7 -> 1.6.8
+Date: Wed, 07 Aug 2019 09:40:48 +0000
+Message-ID: <66078.c519023311@nixpkgs.nixlore.dev>
+In-Reply-To: <66078@nixpkgs.nixlore.dev>
+References: <66078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66134#issuecomment-519022608
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66078#issuecomment-519023311
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jdanekrh maybe you can have an unwrapped version that is passed to rider and then you set MSBuildExtensionsPath in rider itself.
+@jonringer This is an issue with numpy 1.17.0 (which should be gone in 1.17.1, when that gets released). In the meanwhile, Jug 1.6.9 (just uploaded to pypi) introduces a hack to get around this limitation.
