@@ -1,17 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: don't bundle prebuilt docker images
-Date: Wed, 07 Aug 2019 19:16:05 +0000
-Message-ID: <66225.c519232948@nixpkgs.nixlore.dev>
-In-Reply-To: <66225@nixpkgs.nixlore.dev>
-References: <66225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: init at 1.0.M1c alpha
+Date: Wed, 07 Aug 2019 19:16:31 +0000
+Message-ID: <66249.rc311720307@nixpkgs.nixlore.dev>
+In-Reply-To: <66249.rc311720028@nixpkgs.nixlore.dev>
+References: <66249@nixpkgs.nixlore.dev> <66249.rc311720028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66225#issuecomment-519232948
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66249#discussion_r311720307
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I did not verify in depth that they get loaded from the above location or not. But they get only downloaded if the docker executor is used. So it will reduce the size for everybody else.
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    }
+> +  else
+> +    fetchurl {
+> +      url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/unison-linux64.tar.gz";
+> +      sha256 = "1iwynqnp1i39pyq9wc01x7y22y1qa0rrjlx40jjdgnj23y1r6jk4";
+> +    };
+> +
+> +  phases = "installPhase";
 
-Also neither [Debian](https://packages.debian.org/sid/amd64/gitlab-runner/filelist) nor [Archlinux](https://www.archlinux.org/packages/community/x86_64/gitlab-runner/) ship them in their packages, so I think it's safe to remove them.
+we'd like to deprecate explicitly defining `phases`
