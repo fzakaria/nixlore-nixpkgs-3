@@ -1,18 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Profanity 0.7.0
-Date: Wed, 07 Aug 2019 22:31:29 +0000
-Message-ID: <66119.c519292419@nixpkgs.nixlore.dev>
-In-Reply-To: <66119@nixpkgs.nixlore.dev>
-References: <66119@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_=F0=9F=90=89=F0=9F=94=A5=F0=9F=92=80_(draft)_(W?= =?utf-8?q?IP)_wireguard:_allow_whole-internet_VPN_configuration_(do_not_m?= =?utf-8?q?erge)_=F0=9F=92=80=F0=9F=94=A5=F0=9F=90=89?=
+Date: Wed, 07 Aug 2019 22:32:33 +0000
+Message-ID: <66300.c519292665@nixpkgs.nixlore.dev>
+In-Reply-To: <66300@nixpkgs.nixlore.dev>
+References: <66300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66119#issuecomment-519292419
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300#issuecomment-519292665
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam If @toon23 rebases on the latest master (see https://github.com/NixOS/nixpkgs/pull/66154) will `profanity` build on `darwin`?
-
-> ../Libraries/libcar/Sources/Rendition.cpp:29:10: fatal error: 'compression.h' file not found
-#include <compression.h>
+cc @zx2c4
