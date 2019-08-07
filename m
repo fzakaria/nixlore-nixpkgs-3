@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Reorganize GNOME tests, re-enable LightDM for release-combined
-Date: Wed, 07 Aug 2019 18:48:53 +0000
-Message-ID: <66236.rc311708708@nixpkgs.nixlore.dev>
-In-Reply-To: <66236.patch.5ee8efb7c500@nixpkgs.nixlore.dev>
-References: <66236@nixpkgs.nixlore.dev> <66236.patch.5ee8efb7c500@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2019 18:51:11 +0000
+Message-ID: <66236.rc311709713@nixpkgs.nixlore.dev>
+In-Reply-To: <66236.rc311708708@nixpkgs.nixlore.dev>
+References: <66236@nixpkgs.nixlore.dev> <66236.rc311708708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66236#discussion_r311708708
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66236#discussion_r311709713
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ stdenv.lib.optionals (!withFwupd) [
 > +    "-Dfwupd=false"
 
-Why this? Should not fwupd now build on aarch64?
+I only pushed this so I could see if it would build on the aarch64 builder, or there wasn't other things broken. Currently building fwupd needs ghc which samueldr informed my was broken for him.
