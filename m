@@ -1,79 +1,114 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/55] emacs-packages: Remove cask from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:22 +0000
-Message-ID: <66301.patch.d3bc11da929c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/55] emacs-packages: Remove color-theme from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:23 +0000
+Message-ID: <66301.patch.6dc2d9645cac@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/d3bc11da929c0126ea442abb115efb167b602b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/6dc2d9645cac7b7e4fc0110615c13dc483aad5ff
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/cask/default.nix      | 54 -------------------
- 1 file changed, 54 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/cask/default.nix
+ .../emacs-modes/color-theme/default.nix       | 26 -----------------
+ .../emacs-modes/color-theme/fix-build.patch   | 19 -------------
+ .../emacs-modes/color-theme/gnus-bug.diff     | 28 -------------------
+ 3 files changed, 73 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/color-theme/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/color-theme/fix-build.patch
+ delete mode 100644 pkgs/applications/editors/emacs-modes/color-theme/gnus-bug.diff
 
-diff --git a/pkgs/applications/editors/emacs-modes/cask/default.nix b/pkgs/applications/editors/emacs-modes/cask/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/color-theme/default.nix b/pkgs/applications/editors/emacs-modes/color-theme/default.nix
 deleted file mode 100644
-index 34120db6aa70..000000000000
---- a/pkgs/applications/editors/emacs-modes/cask/default.nix
+index 407b9e58f0bf..000000000000
+--- a/pkgs/applications/editors/emacs-modes/color-theme/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
--{ stdenv, fetchFromGitHub, emacs, python }:
+@@ -1,26 +0,0 @@
+-{stdenv, fetchurl, emacs}:
 -
 -stdenv.mkDerivation rec {
--  version = "0.8.4";
--  name = "cask-${version}";
+-  name = "color-theme-6.6.0";
 -
--  src = fetchFromGitHub {
--    owner = "cask";
--    repo = "cask";
--    rev = "v${version}";
--    sha256 = "1p37lq8xpyq0rc7phxgsw3b73h8vf9rkpa5959rb5k46w6ps9686";
+-  src = fetchurl {
+-    url = "mirror://savannah/color-theme/${name}.tar.gz";
+-    sha256 = "0yx1ghcjc66s1rl0v3d4r1k88ifw591hf814ly3d73acvh15zlsn";
 -  };
 -
--  buildInputs = [ emacs python ];
+-  # patches from http://aur.archlinux.org/packages.php?ID=54883
+-  patches = [ ./fix-build.patch ./gnus-bug.diff ];
 -
--  # byte-compiling emacs files automatically triggers cask's bootstrap
--  # mechanism, what we don't want.
--  dontBuild = true;
+-  buildInputs = [ emacs ];
 -
--  installPhase = ''
--    install -d "$out/share/emacs/site-lisp"
--    install cask*.el* "$out/share/emacs/site-lisp"
+-  installFlags = [ "ELISPDIR=$(out)/share/emacs/site-lisp" ];
+-  installTargets = "install-bin";
 -
--    install -d "$out/bin"
--    install bin/cask "$out/bin"
+-  meta = {
+-    description = "Emacs-lisp mode for skinning your Emacs";
+-    homepage = https://www.nongnu.org/color-theme;
+-    license = stdenv.lib.licenses.gpl2Plus;
 -
--    # We also need to install cask's templates in order for 'cask
--    # init' to work properly.
--    install -d "$out/templates"
--    install templates/* "$out/templates"
--
--    # In order to work with cask's hard coded file paths (during bootstrap),
--    # we have to create these links.
--    ln -s "$out/share/emacs/site-lisp/"* "$out"
--
--    # This file disables cask's self-updating function.
--    touch "$out/.no-upgrade"
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Project management tool for Emacs";
--    longDescription =
--      ''
--        Cask is a project management tool for Emacs that helps automate the
--        package development cycle; development, dependencies, testing,
--        building, packaging and more. Cask can also be used to manage
--        dependencies for your local Emacs configuration.
--      '';
--    homepage = https://github.com/cask/cask;
--    license = licenses.gpl3Plus;
--    platforms = platforms.all;
--    maintainers = [ ];
+-    platforms = stdenv.lib.platforms.all;
 -  };
 -}
+diff --git a/pkgs/applications/editors/emacs-modes/color-theme/fix-build.patch b/pkgs/applications/editors/emacs-modes/color-theme/fix-build.patch
+deleted file mode 100644
+index cfc237c8cdc1..000000000000
+--- a/pkgs/applications/editors/emacs-modes/color-theme/fix-build.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+---- a/Makefile	2009-05-15 18:22:49.000000000 +0200
+-+++ b/Makefile	2009-05-16 08:59:36.000000000 +0200
+-@@ -15,6 +15,7 @@
+- TARGET	= $(patsubst %.el,%.elc,$(SPECIAL) $(SOURCE))
+- MANUAL  = color-theme
+- MISC	= AUTHORS COPYING ChangeLog Makefile.defs Makefile $(AUTOLOADFILE).in
+-+LOADPATH = "$(shell pwd)" "$(shell pwd)/themes"
+- #AUTHORS CREDITS HISTORY NEWS README Makefile ChangeLog \
+- #ChangeLog.2005 ChangeLog.2004 ChangeLog.2003 ChangeLog.2002 \
+- #ChangeLog.2001 servers.pl color-theme-auto.in color-theme.texi
+-@@ -47,7 +48,7 @@
+- 
+- %.elc: %.el
+- 	@$(EMACS) $(OPTIONCOMPILE) \
+--	--eval '(setq load-path (cons "." load-path))' \
+-+	--eval '(setq load-path (append load-path (list $(LOADPATH))))' \
+- 	-f batch-byte-compile $<
+- 
+- %.info: %.texi
+diff --git a/pkgs/applications/editors/emacs-modes/color-theme/gnus-bug.diff b/pkgs/applications/editors/emacs-modes/color-theme/gnus-bug.diff
+deleted file mode 100644
+index 9d227df562e1..000000000000
+--- a/pkgs/applications/editors/emacs-modes/color-theme/gnus-bug.diff
++++ /dev/null
+@@ -1,28 +0,0 @@
+-diff -Naur color-theme-6.6.0.orig/color-theme.el color-theme-6.6.0.new/color-theme.el
+---- color-theme-6.6.0.orig/color-theme.el	2011-11-18 01:17:29.000000000 +0100
+-+++ color-theme-6.6.0.new/color-theme.el	2011-11-18 01:24:07.000000000 +0100
+-@@ -73,9 +73,10 @@
+-   "Non-nil if running XEmacs.")
+- 
+- ;; Add this since it appears to miss in emacs-2x
+--(or (fboundp 'replace-in-string)
+--    (defun replace-in-string (target old new)
+--      (replace-regexp-in-string old new  target)))
+-+(if (fboundp 'replace-in-string)
+-+    (defalias 'color-theme-replace-in-string 'replace-in-string)
+-+  (defsubst color-theme-replace-in-string (target old new &optional literal)
+-+    (replace-regexp-in-string old new target nil literal)))
+- 
+- ;; face-attr-construct has a problem in Emacs 20.7 and older when
+- ;; dealing with inverse-video faces.  Here is a short test to check
+-@@ -1626,8 +1627,8 @@
+-        (add-to-list 'color-themes
+-                     (list ',n
+-                           (upcase-initials
+--                           (replace-in-string
+--                            (replace-in-string 
+-+                           (color-theme-replace-in-string
+-+                            (color-theme-replace-in-string 
+-                              (symbol-name ',n) "^color-theme-" "") "-" " "))
+-                           ,author))
+-        (defun ,n ()
