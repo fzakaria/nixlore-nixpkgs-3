@@ -1,33 +1,63 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocaml-sat-solvers: init at 0.4
-Date: Wed, 07 Aug 2019 14:49:48 +0000
-Message-ID: <66275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocaml-sat-solvers: init at 0.4
+Date: Wed, 07 Aug 2019 14:49:49 +0000
+Message-ID: <66275.patch.53f0783ebf87@nixpkgs.nixlore.dev>
+In-Reply-To: <66275@nixpkgs.nixlore.dev>
+References: <66275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66275/commits/53f0783ebf87e35d92fb0c12afb2bcd30858385b
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ocaml-sat-solvers was missing from nixpkgs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66275
-base-commit: d62e11739c88849e5b22272a7d605b6e5b2ff4ad
+ .../ocaml-modules/sat-solvers/default.nix     | 24 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/sat-solvers/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/sat-solvers/default.nix b/pkgs/development/ocaml-modules/sat-solvers/default.nix
+new file mode 100644
+index 000000000000..12f1440118af
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/sat-solvers/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitHub, buildOasisPackage, minisat }:
++
++buildOasisPackage rec {
++  pname = "ocaml-sat-solvers";
++  version = "0.4";
++
++  minimumOCamlVersion = "4.03.0";
++
++  src = fetchFromGitHub {
++    owner  = "tcsprojects";
++    repo   = "ocaml-sat-solvers";
++    rev    = "v${version}";
++    sha256 = "1hxr16cyl1p1k1cik848mqrysq95wxmlykpm93a99pn55mp28938";
++  };
++
++  propagatedBuildInputs = [ minisat ];
++
++  meta = {
++    homepage = https://github.com/tcsprojects/ocaml-sat-solvers;
++    description = "SAT Solvers For OCaml";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ mgttlinger ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index f363d0f1b315..02a3ad4db87f 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -519,6 +519,8 @@ let
+ 
+     pgocaml = callPackage ../development/ocaml-modules/pgocaml {};
+ 
++    ocaml_sat_solvers = callPackage ../development/ocaml-modules/sat-solvers { };
++
+     ocamlscript = callPackage ../development/tools/ocaml/ocamlscript { };
+ 
+     ocamlsdl= callPackage ../development/ocaml-modules/ocamlsdl { };
