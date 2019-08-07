@@ -1,41 +1,23 @@
-From: "Stanislav-Lapata" <Stanislav-Lapata@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wasm-pack-0.8.1 broken on darwin
-Date: Wed, 07 Aug 2019 21:01:09 +0000
-Message-ID: <66298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firestarter: init at 1.7.3
+Date: Wed, 07 Aug 2019 21:03:33 +0000
+Message-ID: <66294.rc311762048@nixpkgs.nixlore.dev>
+In-Reply-To: <66294.patch.c5eaef0ab9da@nixpkgs.nixlore.dev>
+References: <66294@nixpkgs.nixlore.dev> <66294.patch.c5eaef0ab9da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66298
-X-GitHub-Login: Stanislav-Lapata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66294#discussion_r311762048
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/applications/misc/firestarter/default.nix b/pkgs/applications/misc/firestarter/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, fetchFromGitHub, python3, cudatoolkit,
+> +  withCuda ? true
+> +}:
+> +
+> +with stdenv.lib;
 
-`ld: library not found for -lcurl`
-`ld: framework not found Security`
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-env -i wasm-pack
-
-**Expected behavior**
-Should install wasm-pack
-
-**Additional context**
-After add `curl` and `darwin.apple_sdk.frameworks.Security` to buildInputs works well
-
-**Metadata**
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.7.0, macOS 10.14.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixpkgs-19.09pre184777.df738814d1b"`
- - channels(stanislavlapata): `"unstable-19.09pre187222.002b853782e, darwin"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/66298
+Can you please try to use ```buildPythonPackage```?
