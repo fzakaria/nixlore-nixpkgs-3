@@ -1,22 +1,43 @@
-From: "reanimus" <reanimus@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] roon-server: disable DynamicUser
-Date: Wed, 07 Aug 2019 19:38:04 +0000
-Message-ID: <66291.rc311728344@nixpkgs.nixlore.dev>
-In-Reply-To: <66291.rc311726391@nixpkgs.nixlore.dev>
-References: <66291@nixpkgs.nixlore.dev> <66291.rc311726391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv: dont try cuda on 32 bit
+Date: Wed, 07 Aug 2019 19:41:05 +0000
+Message-ID: <66292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66291#discussion_r311728344
-X-GitHub-Login: reanimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66292
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -340,6 +340,7 @@
->        cockroachdb = 313;
->        zoneminder = 314;
->        paperless = 315;
-> +      roon-server = 316;
+config.cudaSupport can be true and cudatoolkit doesn't work with i686,
+which can happen inside pkgsi686Linux wrapping.
 
-I'm curious: what scenario would specifically require a fixed predefined UID/GID for everyone if nix can just assign one? o:
+###### Motivation for this change
+
+`enableCuda` is dependent on a global `config.cudaSupport` flag, but the pulled cudatoolkit only works with x86_64.
+This is incompatible as a dependency via wine (defaulting to pkgsi686Linux wrapping) -> gstreamer (plugins bad) -> opencv.
+
+This should rebuild nothing unless it's already broken, so it's probably somewhat safe.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66292
+base-commit: 347a5d92756f8ff8145aca7ea1d6b0db9636f607
