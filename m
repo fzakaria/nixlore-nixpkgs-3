@@ -1,31 +1,35 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gopass: space-nit
-Date: Wed, 07 Aug 2019 02:31:49 +0000
-Message-ID: <66244.patch.d6ce9977939e@nixpkgs.nixlore.dev>
-In-Reply-To: <66244@nixpkgs.nixlore.dev>
-References: <66244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chicken: fixes for chicken 5.1.0
+Date: Wed, 07 Aug 2019 02:50:18 +0000
+Message-ID: <66245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66244/commits/d6ce9977939ecf7719a01457507a0edc36e37b3a
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66245
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gopass/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- fix incorrect binaryVersion
+- upgrade chicken-5 eggs
+- fix repository path
 
-diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
-index 7d7757c57047..41a0d6eb7a5a 100644
---- a/pkgs/tools/security/gopass/default.nix
-+++ b/pkgs/tools/security/gopass/default.nix
-@@ -19,7 +19,7 @@ buildGoPackage rec {
-     git
-     gnupg
-     xclip
--  ] ++ stdenv.lib.optional stdenv.isLinux wl-clipboard );
-+  ] ++ stdenv.lib.optional stdenv.isLinux wl-clipboard);
- 
-   postInstall = ''
-     mkdir -p \
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66245
+base-commit: 79c9533e39b0cf1840da48bf6e18538ed4b94df8
