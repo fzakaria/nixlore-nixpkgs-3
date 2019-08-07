@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add bluez-qt as an explicit dependency of plasma5
-Date: Wed, 07 Aug 2019 13:46:14 +0000
-Message-ID: <66226.c519103985@nixpkgs.nixlore.dev>
-In-Reply-To: <66226@nixpkgs.nixlore.dev>
-References: <66226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport "Remove default value for nixpkgs.system" to release-19.03
+Date: Wed, 07 Aug 2019 13:59:35 +0000
+Message-ID: <66273.r271982638@nixpkgs.nixlore.dev>
+In-Reply-To: <66273@nixpkgs.nixlore.dev>
+References: <66273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66226#issuecomment-519103985
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66273#pullrequestreview-271982638
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :+1:
+Approved.
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
