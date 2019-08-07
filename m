@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuapl: 1.7 -> 1.8
-Date: Wed, 07 Aug 2019 04:53:34 +0000
-Message-ID: <64037.merged.1565153614@nixpkgs.nixlore.dev>
-In-Reply-To: <64037@nixpkgs.nixlore.dev>
-References: <64037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-networkd: Add wireguard-related options.
+Date: Wed, 07 Aug 2019 07:49:56 +0000
+Message-ID: <64040.c518983109@nixpkgs.nixlore.dev>
+In-Reply-To: <64040@nixpkgs.nixlore.dev>
+References: <64040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64037
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64040#issuecomment-518983109
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e275a6c2f38d20a0bd9c5c113fb9d19b479a89fa.
+Note that there is a PrivateKeyFile option in 242
