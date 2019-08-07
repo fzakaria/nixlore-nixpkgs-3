@@ -1,86 +1,98 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/55] emacs-packages: Remove emacs-w3m from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:28 +0000
-Message-ID: <66301.patch.ff92c81d9056@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/55] emacs-packages: Remove emms from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:29 +0000
+Message-ID: <66301.patch.ffd0fb4c8e38@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/ff92c81d905617560c74d43a0711e756f1dd1f71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/ffd0fb4c8e38d5e724c982834e02e48bf2687c74
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/emacs-w3m/default.nix | 61 -------------------
- 1 file changed, 61 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix
+ .../editors/emacs-modes/emms/default.nix      | 73 -------------------
+ 1 file changed, 73 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/emms/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix b/pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/emms/default.nix b/pkgs/applications/editors/emacs-modes/emms/default.nix
 deleted file mode 100644
-index 8e1d7092e6a1..000000000000
---- a/pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix
+index f966989b5a30..000000000000
+--- a/pkgs/applications/editors/emacs-modes/emms/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
--{ fetchcvs, stdenv, emacs, w3m, imagemagick, texinfo, autoreconfHook }:
+@@ -1,73 +0,0 @@
+-{ stdenv, fetchurl, emacs, texinfo
+-, mpg321, vorbis-tools, taglib, mp3info, alsaUtils }:
 -
--let date = "2013-03-21"; in
+-# XXX: EMMS also supports Xine, MPlayer, Jack, etc.
+-
 -stdenv.mkDerivation rec {
--  name = "emacs-w3m-cvs${date}";
+-  name = "emms-3.0";
 -
--  # Get the source from CVS because the previous release (1.4.4) is old and
--  # doesn't work with GNU Emacs 23.
--  src = fetchcvs {
--    inherit date;
--    cvsRoot = ":pserver:anonymous@cvs.namazu.org:/storage/cvsroot";
--    module = "emacs-w3m";
--    sha256 = "1lmcj8rf83w13q8q68hh7sa1abc2m6j2zmfska92xdp7hslhdgc5";
+-  src = fetchurl {
+-    # These guys don't use ftp.gnu.org...
+-    url = "https://www.gnu.org/software/emms/download/${name}.tar.gz";
+-    sha256 = "151mfx97x15lfpd1qc2sqbvhwhvg46axgh15qyqmdy42vh906xav";
 -  };
 -
--  nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ emacs w3m texinfo ];
+-  buildInputs = [ emacs texinfo ];
 -
--  # XXX: Should we do the same for xpdf/evince, gv, gs, etc.?
--  patchPhase = ''
--    sed -i "w3m.el" \
--        -e 's|defcustom w3m-command nil|defcustom w3m-command "${w3m}/bin/w3m"|g ;
--            s|(w3m-which-command "display")|"${imagemagick.out}/bin/display"|g'
+-  configurePhase = ''
+-    sed -i "Makefile" -e "s|PREFIX *=.*\$|PREFIX = $out|g ;
+-                          s|/usr/sbin/install-info|install-info|g ;
+-                          s|/usr/include/taglib|${taglib}/include/taglib|g ;
+-                          s|/usr/lib|${taglib}/lib|g ;
+-                          s|^all:\(.*\)\$|all:\1 emms-print-metadata|g"
+-    mkdir -p "$out/share/man/man1"
 -
--    sed -i "w3m-image.el" \
--        -e 's|(w3m-which-command "convert")|"${imagemagick.out}/bin/convert"|g ;
--            s|(w3m-which-command "identify")|"${imagemagick.out}/bin/identify"|g'
+-    sed -i "emms-player-mpg321-remote.el" \
+-        -e 's|emms-player-mpg321-remote-command[[:blank:]]\+"mpg321"|emms-player-mpg321-remote-command "${mpg321}/bin/mpg321"|g'
+-    sed -i "emms-player-simple.el" \
+-        -e 's|"ogg123"|"${vorbis-tools}/bin/ogg123"|g'
+-    sed -i "emms-info-ogginfo.el" \
+-        -e 's|emms-info-ogginfo-program-name[[:blank:]]\+"ogginfo"|emms-info-ogginfo-program-name "${vorbis-tools}/bin/ogginfo"|g'
+-    sed -i "emms-info-libtag.el" \
+-        -e "s|\"emms-print-metadata\"|\"$out/bin/emms-print-metadata\"|g"
+-    sed -i "emms-volume-amixer.el" \
+-        -e 's|"amixer"|"${alsaUtils}/bin/amixer"|g'
+-
+-    # Use the libtag info back-end for MP3s since we're building it.
+-    sed -i "emms-setup.el" \
+-        -e 's|emms-info-mp3info|emms-info-libtag|g'
+-
+-    # But use mp3info for the tag editor.
+-    sed -i "emms-info-mp3info.el" \
+-        -e 's|emms-info-mp3info-program-name[[:blank:]]\+"mp3info"|emms-info-mp3info-program-name "${mp3info}/bin/mp3info"|g'
+-    sed -i "emms-tag-editor.el" \
+-        -e 's|"mp3info"|"${mp3info}/bin/mp3info"|g'
 -  '';
 -
--  configureFlags = [
--    "--with-lispdir=$(out)/share/emacs/site-lisp"
--    "--with-icondir=$(out)/share/emacs/site-lisp/images/w3m"
--  ];
--
 -  postInstall = ''
--    cd "$out/share/emacs/site-lisp"
--    for i in ChangeLog*
--    do
--      mv -v "$i" "w3m-$i"
--    done
+-    mkdir -p "$out/bin" && cp emms-print-metadata "$out/bin"
 -  '';
 -
 -  meta = {
--    description = "Emacs-w3m, a simple Emacs interface to the w3m web browser";
+-    description = "GNU EMMS, The Emacs Multimedia System";
 -
 -    longDescription = ''
--      Emacs/W3 used to be known as the most popular WEB browser on Emacs, but
--      it worked so slowly that we wanted a simple and speedy alternative.
+-      EMMS is the Emacs Multimedia System.  It tries to be a clean and
+-      small application to play multimedia files from Emacs using
+-      external players.  Many of it's ideas are derived from
+-      MpthreePlayer, but it tries to be more general and cleaner.
 -
--      w3m is a pager with WWW capability, developed by Akinori ITO. Although
--      it is a pager, it can be used as a text-mode WWW browser. Then we
--      developed a simple Emacs interface to w3m.
+-      The fact that EMMS is based on external players makes it
+-      powerful, because it supports all formats that those players
+-      support, with no effort from your side.
 -    '';
 -
--    license = stdenv.lib.licenses.gpl2Plus;
+-    homepage = https://www.gnu.org/software/emms/;
 -
--    homepage = http://emacs-w3m.namazu.org/;
+-    license = stdenv.lib.licenses.gpl3Plus;
 -
 -    maintainers = [ ];
+-    platforms = stdenv.lib.platforms.unix;
+-    broken = true;
 -  };
 -}
