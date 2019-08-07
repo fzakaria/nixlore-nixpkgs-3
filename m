@@ -1,61 +1,46 @@
-From: "magenbluten" <magenbluten@codemonkey.cc>
+From: "BenSchZA" <BenSchZA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ofp-dpdk: use dpdk 17.11.6 LTS
-Date: Wed, 07 Aug 2019 06:18:29 +0000
-Message-ID: <66250.patch.fde6c31f7592@nixpkgs.nixlore.dev>
-In-Reply-To: <66250@nixpkgs.nixlore.dev>
-References: <66250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifyd: update cargoSha256 hash
+Date: Wed, 07 Aug 2019 06:20:17 +0000
+Message-ID: <66233.c518957286@nixpkgs.nixlore.dev>
+In-Reply-To: <66233@nixpkgs.nixlore.dev>
+References: <66233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66250/commits/fde6c31f75921467b30bcc918356feb673d65ef0
-X-GitHub-Login: magenbluten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66233#issuecomment-518957286
+X-GitHub-Login: BenSchZA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/odp-dpdk/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+Hmm. I'm using a Dell XPS 13, x86_64 machine. I'm happy to send any more
+debug information, and will take a look at those links. I'll also try
+install it in a pure shell without other dependencies maybe?
 
-diff --git a/pkgs/os-specific/linux/odp-dpdk/default.nix b/pkgs/os-specific/linux/odp-dpdk/default.nix
-index 4040d70260c5..2d1e59668aa5 100644
---- a/pkgs/os-specific/linux/odp-dpdk/default.nix
-+++ b/pkgs/os-specific/linux/odp-dpdk/default.nix
-@@ -1,8 +1,16 @@
- { stdenv, fetchurl, autoreconfHook, pkgconfig
- , dpdk, libconfig, libpcap, numactl, openssl
--}:
-+}: let
- 
--stdenv.mkDerivation rec {
-+  dpdk_17_11 = dpdk.overrideAttrs (old: rec {
-+    version = "17.11.6";
-+    src = fetchurl {
-+      url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
-+      sha256 = "0g4l6yjcn17n18c7q1pxkmnj4fg2kiv0krz7n2vjjsb8s6gmbps2";
-+    };
-+  });
-+
-+in stdenv.mkDerivation rec {
-   pname = "odp-dpdk";
-   version = "1.19.0.0_DPDK_17.11";
- 
-@@ -12,16 +20,16 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ dpdk libconfig libpcap numactl openssl ];
-+  buildInputs = [ dpdk_17_11 libconfig libpcap numactl openssl ];
- 
--  RTE_SDK = "${dpdk}/share/dpdk";
-+  RTE_SDK = "${dpdk_17_11}/share/dpdk";
-   RTE_TARGET = "x86_64-native-linuxapp-gcc";
- 
-   dontDisableStatic = true;
- 
-   configureFlags = [
-     "--disable-shared"
--    "--with-dpdk-path=${dpdk}"
-+    "--with-dpdk-path=${dpdk_17_11}"
-   ];
- 
-   meta = with stdenv.lib; {
+On Wed, 7 Aug 2019, 01:11 Anders Lundstedt, <notifications@github.com>
+wrote:
+
+> Are you on a Raspberry Pi or any other AArch64? I experienced the same
+> problem on my Raspberry Pi 3, but not on my x86_64 machine. I do not think
+> the solution is to change the hash, because then the package will be broken
+> on x86_64 machines. I have meant to investigate it further but have not had
+> the time yet. Hear are some readings I had planned to check out:
+>
+>    -
+>
+>
+>    https://discourse.nixos.org/t/does-cargo-tooling-pick-up-wrong-crate-name-or-is-it-just-me/2769
+>    -
+>
+>    #60668 <https://github.com/NixOS/nixpkgs/issues/60668>
+>    -
+>
+>    #62935 <https://github.com/NixOS/nixpkgs/pull/62935>
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/66233?email_source=notifications&email_token=ADDZDVUIYGNWYDFBASAJFR3QDIAJRA5CNFSM4IJ2FZDKYY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOD3WW5EI#issuecomment-518876817>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/ADDZDVWDQCHVJHYB6T3NIZLQDIAJRANCNFSM4IJ2FZDA>
+> .
+>
