@@ -1,19 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdirstat: 1.5.90 -> 1.6
-Date: Wed, 07 Aug 2019 16:42:28 +0000
-Message-ID: <66142.r272090954@nixpkgs.nixlore.dev>
-In-Reply-To: <66142@nixpkgs.nixlore.dev>
-References: <66142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
+Date: Wed, 07 Aug 2019 16:45:16 +0000
+Message-ID: <66274.rc311654931@nixpkgs.nixlore.dev>
+In-Reply-To: <66274.patch.240649a5100f@nixpkgs.nixlore.dev>
+References: <66274@nixpkgs.nixlore.dev> <66274.patch.240649a5100f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66142#pullrequestreview-272090954
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r311654931
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -339,9 +404,29 @@ in {
+>        };
+>  
+>        initialRootPassword = mkOption {
 
-Works fine for me. Thanks
+I think `password` options don't provide much value, even for testing. Were a `passwordFile` option to document how easy it is to write something like `passwordFile = pkgs.writeText "insecure-password.txt" "just-for-testing";` I think that should be sufficient.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+That being said, I have no idea how popular/unpopular my idea is :man_shrugging:
