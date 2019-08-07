@@ -1,50 +1,67 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/55] emacs-packages: Remove graphviz-dot from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:36 +0000
-Message-ID: <66301.patch.f6350284d21c@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/55] emacs-packages: Remove haskell from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:37 +0000
+Message-ID: <66301.patch.84a09cad680d@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/f6350284d21c17a2a48518c2c4159e3a32705d76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/84a09cad680d2f1c73398ccafa1ed275807de6bf
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs-modes/graphviz-dot/default.nix      | 25 -------------------
- 1 file changed, 25 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/graphviz-dot/default.nix
+ .../editors/emacs-modes/haskell/default.nix   | 42 -------------------
+ 1 file changed, 42 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/haskell/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/graphviz-dot/default.nix b/pkgs/applications/editors/emacs-modes/graphviz-dot/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/haskell/default.nix b/pkgs/applications/editors/emacs-modes/haskell/default.nix
 deleted file mode 100644
-index a08f138bed95..000000000000
---- a/pkgs/applications/editors/emacs-modes/graphviz-dot/default.nix
+index 6b10766bedb7..000000000000
+--- a/pkgs/applications/editors/emacs-modes/haskell/default.nix
 +++ /dev/null
-@@ -1,25 +0,0 @@
--{ stdenv, fetchurl, emacs }:
+@@ -1,42 +0,0 @@
+-{ stdenv, fetchFromGitHub, emacs, texinfo }:
 -
--stdenv.mkDerivation rec {
--  name = "graphviz-dot-mode-0.3.3";
+-# Use "emacsMelpa.haskell-mode" instead.
 -
--  src = fetchurl {
--    url = "http://www.graphviz.org/Misc/graphviz-dot-mode.el";
--    sha256 = "6465c18cfaa519a063cf664207613f70b0a17ac5eabcfaa949b3c4c289842953";
+-let
+-  version = "13.14-169-g0d3569d";      # git describe --tags
+-in
+-stdenv.mkDerivation {
+-  name = "haskell-mode-${version}";
+-
+-  src = fetchFromGitHub {
+-    owner = "haskell";
+-    repo = "haskell-mode";
+-    rev = "v${version}";
+-    sha256 = "0v5iy9wy05hf44wy7qs0c9q0v34m4k6wrqg4kyvji61568k1yx3k";
 -  };
 -
--  buildInputs = [ emacs ];
+-  buildInputs = [ emacs texinfo ];
 -
--  dontUnpack = true;
+-  makeFlags = "VERSION=v${version} GIT_VERSION=v${version}";
 -
 -  installPhase = ''
--    mkdir -p "$out/share/emacs/site-lisp"
--    cp -v ${src} "$out/share/emacs/site-lisp/graphviz-dot-mode.el"
--    emacs -batch --eval '(setq load-path (cons "." load-path))' -f batch-byte-compile "$out/share/emacs/site-lisp/graphviz-dot-mode.el"
+-    mkdir -p $out/share/emacs/site-lisp
+-    cp *.el *.elc *.hs $out/share/emacs/site-lisp/
+-    mkdir -p $out/share/info
+-    cp -v *.info* $out/share/info/
 -  '';
 -
+-  # The test suite must run *after* copying the generated files to $out
+-  # because "make check" implies "make clean".
+-  doInstallCheck = true;
+-  installCheckTarget = "check";
+-
 -  meta = {
--    homepage = http://www.graphviz.org/;
--    description = "An emacs mode for the DOT Language, used by graphviz";
+-    homepage = https://github.com/haskell/haskell-mode;
+-    description = "Haskell mode for Emacs";
+-
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ stdenv.lib.maintainers.peti ];
+-    broken = true;  # no longer compiles and this package is obsolete anyway
 -  };
 -}
