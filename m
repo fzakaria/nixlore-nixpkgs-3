@@ -1,30 +1,32 @@
-From: "Alex Guzman" <alex@guzman.io>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] roon-server: add back state directory
-Date: Wed, 07 Aug 2019 19:05:13 +0000
-Message-ID: <66291.patch.9fec6dfa39e3@nixpkgs.nixlore.dev>
-In-Reply-To: <66291@nixpkgs.nixlore.dev>
-References: <66291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
+Date: Wed, 07 Aug 2019 19:09:49 +0000
+Message-ID: <66274.rc311717499@nixpkgs.nixlore.dev>
+In-Reply-To: <66274.rc311651449@nixpkgs.nixlore.dev>
+References: <66274@nixpkgs.nixlore.dev> <66274.rc311651449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66291/commits/9fec6dfa39e3a9a0deab6713d2626c7a95b3437f
-X-GitHub-Login: reanimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r311717499
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/roon-server.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -626,46 +891,91 @@ in {
+> [...]
+> +        ${gitlab-rake}/bin/gitlab-rake gitlab:db:configure GITLAB_ROOT_PASSWORD="$initial_root_password" \
+> +                                                           GITLAB_ROOT_EMAIL='${cfg.initialRootEmail}'
+> +
+> +        ${pkgs.git}/bin/git config --global core.autocrlf "input"
+> +      '';
+> 
+> -          ${pkgs.sudo}/bin/sudo -u ${cfg.user} -H ${gitlab-rake}/bin/gitlab-rake db:schema:load
+> +      preStartFullPrivileges = ''
 
-diff --git a/nixos/modules/services/audio/roon-server.nix b/nixos/modules/services/audio/roon-server.nix
-index ba995ab93ec4..d4b0b098b78e 100644
---- a/nixos/modules/services/audio/roon-server.nix
-+++ b/nixos/modules/services/audio/roon-server.nix
-@@ -49,6 +49,7 @@ in {
-         LimitNOFILE = 8192;
-         User = cfg.user;
-         Group = cfg.group;
-+        StateDirectory = name;
-       };
-     };
-     
+While I do agree that it would be preferable to do everything in a declarative way, I'm not entirely sure this is possible. I'll just reply to the points in the same order:
+- I'm not sure what this is in reference to?
+- The problem is that there's no way, afaict, to create a user with a password in a secure fashion using the existing postgres service options. Maybe the postgres module should provide a way, though?
+- Same here, as you say, it's not currently possible, but maybe it could be implemented?
+
+Yeah, I guess we could introduce a `createLocally` option and rely on it instead of checking `databaseHost`.
