@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_=F0=9F=90=89=F0=9F=94=A5=F0=9F=92=80_(draft)_(WIP)_?= =?utf-8?q?wireguard:_allow_whole-internet_VPN_configuration_(do_not_merge?= =?utf-8?q?)_=F0=9F=92=80=F0=9F=94=A5=F0=9F=90=89?=
-Date: Wed, 07 Aug 2019 22:21:02 +0000
-Message-ID: <66300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wireguard: allow whole-internet VPN configuration
+Date: Wed, 07 Aug 2019 22:21:03 +0000
+Message-ID: <66300.patch.739af5d260a4@nixpkgs.nixlore.dev>
+In-Reply-To: <66300@nixpkgs.nixlore.dev>
+References: <66300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300/commits/739af5d260a425960a9caf7303017a45a22043e6
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,13 +20,13 @@ To setup a whole-internet VPN with Wireguard after this commit, on
 your "client" peer, add these settings:
 
     networking.nameservers = [ "4.2.2.2" "4.2.2.3" ];
-    networking.wireguard.wg0.fwmark = 51820;
-    networking.wireguard.wg0.table = "51820";
+    networking.wireguard.interfaces.wg0.fwmark = 51820;
+    networking.wireguard.interfaces.wg0.table = "51820";
 
 and still on your client's configuration, set your "server" peer's
 entry to:
 
-    networking.wireguard.wg0.peers = [
+    networking.wireguard.interfaces.wg0.peers = [
       ...
       {
         ...
@@ -39,27 +41,62 @@ On your server, you need:
 and to run (not sure how to best represent it in NixOS config):
 
     sudo iptables -t nat -A POSTROUTING -j MASQUERADE
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66300
-base-commit: 47b551c6a854a049045455f8ab1b8750e7b00625
+ .../modules/services/networking/wireguard.nix | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index 4176da2c8cb8..2a1f9d986030 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -98,6 +98,19 @@ let
+         "main".'';
+       };
+ 
++      fwmark = mkOption {
++        default = null;
++        example = 51820;
++        type = types.nullOr types.int;
++        description = ''
++          Mark packets with this value in fwmark.
++
++          Useful for whole-internet VPNs to allow all traffic to go
++          through wireguard, except for packets destined to the
++          wireguard endpoint.
++        '';
++      };
++
+       peers = mkOption {
+         default = [];
+         description = "Peers linked to the interface.";
+@@ -316,12 +329,22 @@ let
+           wg set ${name} private-key ${privKey} ${
+             optionalString (values.listenPort != null) " listen-port ${toString values.listenPort}"}
+ 
++          ${optionalString (values.fwmark != null) ''
++            wg set ${name} fwmark "${toString values.fwmark}"
++            ip rule add not fwmark "${toString values.fwmark}" table "${toString values.table}"
++            ip rule add table "${values.table}" suppress_prefixlength 0
++          ''}
++
+           ip link set up dev ${name}
+ 
+           ${values.postSetup}
+         '';
+ 
+         postStop = ''
++          ${optionalString (values.fwmark != null) ''
++            ip rule delete not fwmark "${toString values.fwmark}" table "${toString values.table}"
++            ip rule delete table "${values.table}" suppress_prefixlength 0
++          ''}
+           ip link del dev ${name}
+           ${values.postShutdown}
+         '';
+@@ -391,6 +414,7 @@ in
+           message = "networking.wireguard.interfaces.${interfaceName} peer «${peer.publicKey}» has both presharedKey and presharedKeyFile set, but only one can be used.";
+         }) all_peers;
+ 
++    networking.firewall.checkReversePath = "loose";
+     boot.extraModulePackages = [ kernel.wireguard ];
+     environment.systemPackages = [ pkgs.wireguard-tools ];
+ 
