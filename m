@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update vulkan packages
-Date: Wed, 07 Aug 2019 00:43:37 +0000
-Message-ID: <66238.rc311329698@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2019 00:51:56 +0000
+Message-ID: <66238.rc311331071@nixpkgs.nixlore.dev>
 In-Reply-To: <66238.rc311327605@nixpkgs.nixlore.dev>
 References: <66238@nixpkgs.nixlore.dev> <66238.rc311327605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66238#discussion_r311329698
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66238#discussion_r311331071
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    });
 > -  };
 
-The glslang already has overrides of spirv-tools and spirv-headers to known good versions. Seemed redundant.
+"known good" refers not just to the revisions of the dependencies themselves, but the package's requirements. For example, if a version earlier than the one identified by the package's known-good file is used, it supplied, it might be missing a critical interface, or worse, have silently incorrect behavior.
