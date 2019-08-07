@@ -1,15 +1,30 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport] hedgewars: 0.9.25 -> 1.0.0-beta1
-Date: Wed, 07 Aug 2019 19:14:24 +0000
-Message-ID: <66290.c519232367@nixpkgs.nixlore.dev>
-In-Reply-To: <66290@nixpkgs.nixlore.dev>
-References: <66290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: init at 1.0.M1c alpha
+Date: Wed, 07 Aug 2019 19:15:44 +0000
+Message-ID: <66249.rc311720028@nixpkgs.nixlore.dev>
+In-Reply-To: <66249.patch.4673896662e1@nixpkgs.nixlore.dev>
+References: <66249@nixpkgs.nixlore.dev> <66249.patch.4673896662e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66290#issuecomment-519232367
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66249#discussion_r311720028
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build hedgewars
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    }
+> +  else
+> +    fetchurl {
+> +      url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/unison-linux64.tar.gz";
+> +      sha256 = "1iwynqnp1i39pyq9wc01x7y22y1qa0rrjlx40jjdgnj23y1r6jk4";
+> +    };
+> +
+> +  phases = "installPhase";
+
+```suggestion
+  dontBuild = true;
+  dontConfigure = true;
+```
