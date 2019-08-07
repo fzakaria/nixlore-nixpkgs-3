@@ -1,33 +1,61 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml-minisat: init at 0.2
-Date: Wed, 07 Aug 2019 10:31:17 +0000
-Message-ID: <66264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocaml-minisat: init at 0.2
+Date: Wed, 07 Aug 2019 10:31:18 +0000
+Message-ID: <66264.patch.c76a84656e81@nixpkgs.nixlore.dev>
+In-Reply-To: <66264@nixpkgs.nixlore.dev>
+References: <66264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66264/commits/c76a84656e8123b8930de359490dfbd9ff5cba17
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The OCaml lib for minisat was not available yet.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66264
-base-commit: 7a6a27b9c4615257bbbf4fc3716e0e825ea1d5ad
+ .../ocaml-modules/minisat/default.nix         | 22 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/minisat/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/minisat/default.nix b/pkgs/development/ocaml-modules/minisat/default.nix
+new file mode 100644
+index 000000000000..79820b16e6ca
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/minisat/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildDunePackage, fetchFromGitHub }:
++
++buildDunePackage rec {
++  pname = "minisat";
++  version = "0.2";
++
++  minimumOCamlVersion = "4.05";
++
++  src = fetchFromGitHub {
++    owner  = "c-cube";
++    repo   = "ocaml-minisat";
++    rev    = version;
++    sha256 = "1jibylmb1ww0x42n6wl8bdwicaysgxp0ag244x7w5m3jifq3xs6q";
++  };
++
++  meta = {
++    homepage = https://c-cube.github.io/ocaml-minisat/;
++    description = "Simple bindings to Minisat-C";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ mgttlinger ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 5249f848d01b..f363d0f1b315 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -444,6 +444,8 @@ let
+ 
+     mezzo = callPackage ../development/compilers/mezzo { };
+ 
++    minisat = callPackage ../development/ocaml-modules/minisat { };
++
+     mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
+ 
+     mlgmpidl =  callPackage ../development/ocaml-modules/mlgmpidl { };
