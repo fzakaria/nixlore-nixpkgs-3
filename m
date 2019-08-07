@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Move printing of warnings out of nix-evaluation
-Date: Thu, 01 Aug 2019 17:51:21 +0000
-Message-ID: <23592.c517391795@nixpkgs.nixlore.dev>
-In-Reply-To: <23592@nixpkgs.nixlore.dev>
-References: <23592@nixpkgs.nixlore.dev>
+Subject: Re: postgres initdb doesn't work from command line on Nixos
+Date: Wed, 07 Aug 2019 11:17:37 +0000
+Message-ID: <23655.closed.1565176657@nixpkgs.nixlore.dev>
+In-Reply-To: <23655@nixpkgs.nixlore.dev>
+References: <23655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23592#issuecomment-517391795
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23655
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this pull request?
+Closed.
