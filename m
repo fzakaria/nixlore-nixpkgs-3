@@ -1,15 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rename several GNOME3 options
-Date: Wed, 07 Aug 2019 23:14:37 +0000
-Message-ID: <66302.c519301956@nixpkgs.nixlore.dev>
-In-Reply-To: <66302@nixpkgs.nixlore.dev>
-References: <66302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: init at 1.0.M1c alpha
+Date: Wed, 07 Aug 2019 23:17:42 +0000
+Message-ID: <66249.rc311800894@nixpkgs.nixlore.dev>
+In-Reply-To: <66249.rc311720855@nixpkgs.nixlore.dev>
+References: <66249@nixpkgs.nixlore.dev> <66249.rc311720855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66302#issuecomment-519301956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66249#discussion_r311800894
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @hedning @jtojnar
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  phases = "installPhase";
+> +
+> +  # There must be a simpler "just unpack and copy, dammit" standard derivation.
+> +  installPhase = ''
+> +    mkdir -p ${placeholder "out"}/bin
+> +
+> +    ${gnutar}/bin/tar -zxf $src -C ${placeholder "out"}/bin
+
+```
+cp ucm $out/bin
+```
