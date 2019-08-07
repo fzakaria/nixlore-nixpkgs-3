@@ -1,72 +1,85 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/55] emacs-packages: Remove ecb from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:27 +0000
-Message-ID: <66301.patch.d12e80ca4a07@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/55] emacs-packages: Remove emacs-w3m from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:28 +0000
+Message-ID: <66301.patch.ff92c81d9056@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/d12e80ca4a07d914ff3a258e1fd1bf5d1821aade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/ff92c81d905617560c74d43a0711e756f1dd1f71
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/ecb/default.nix       | 48 -------------------
- 1 file changed, 48 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/ecb/default.nix
+ .../editors/emacs-modes/emacs-w3m/default.nix | 61 -------------------
+ 1 file changed, 61 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/ecb/default.nix b/pkgs/applications/editors/emacs-modes/ecb/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix b/pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix
 deleted file mode 100644
-index 807bb91f850c..000000000000
---- a/pkgs/applications/editors/emacs-modes/ecb/default.nix
+index 8e1d7092e6a1..000000000000
+--- a/pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
--{ fetchurl, stdenv, emacs, cedet, jdee, texinfo }:
+@@ -1,61 +0,0 @@
+-{ fetchcvs, stdenv, emacs, w3m, imagemagick, texinfo, autoreconfHook }:
 -
+-let date = "2013-03-21"; in
 -stdenv.mkDerivation rec {
--  name = "ecb-2.40";
+-  name = "emacs-w3m-cvs${date}";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/ecb/${name}.tar.gz";
--    sha256 = "0gp56ixfgnyk2j1fps4mk1yv1vpz81kivb3gq9f56jw4kdlhjrjs";
+-  # Get the source from CVS because the previous release (1.4.4) is old and
+-  # doesn't work with GNU Emacs 23.
+-  src = fetchcvs {
+-    inherit date;
+-    cvsRoot = ":pserver:anonymous@cvs.namazu.org:/storage/cvsroot";
+-    module = "emacs-w3m";
+-    sha256 = "1lmcj8rf83w13q8q68hh7sa1abc2m6j2zmfska92xdp7hslhdgc5";
 -  };
 -
--  buildInputs = [ emacs ];
--  propagatedBuildInputs = [ cedet jdee ];
--  propagatedUserEnvPkgs = propagatedBuildInputs;
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = [ emacs w3m texinfo ];
 -
+-  # XXX: Should we do the same for xpdf/evince, gv, gs, etc.?
 -  patchPhase = ''
--    sed -i "Makefile" \
--        -e 's|CEDET[[:blank:]]*=.*$|CEDET = ${cedet}/share/emacs/site-lisp|g ;
--            s|INSTALLINFO[[:blank:]]*=.*$|INSTALLINFO = ${texinfo}/bin/install-info|g ;
--            s|MAKEINFO[[:blank:]]*=.*$|MAKEINFO = ${texinfo}/bin/makeinfo|g ;
--            s|common/cedet.el|cedet.el|g'
+-    sed -i "w3m.el" \
+-        -e 's|defcustom w3m-command nil|defcustom w3m-command "${w3m}/bin/w3m"|g ;
+-            s|(w3m-which-command "display")|"${imagemagick.out}/bin/display"|g'
+-
+-    sed -i "w3m-image.el" \
+-        -e 's|(w3m-which-command "convert")|"${imagemagick.out}/bin/convert"|g ;
+-            s|(w3m-which-command "identify")|"${imagemagick.out}/bin/identify"|g'
 -  '';
 -
--  installPhase = ''
--    mkdir -p "$out/share/emacs/site-lisp"
--    cp -rv *.el *.elc ecb-images "$out/share/emacs/site-lisp"
+-  configureFlags = [
+-    "--with-lispdir=$(out)/share/emacs/site-lisp"
+-    "--with-icondir=$(out)/share/emacs/site-lisp/images/w3m"
+-  ];
 -
--    mkdir -p "$out/share/info"
--    cp -v info-help/*.info* "$out/share/info"
+-  postInstall = ''
+-    cd "$out/share/emacs/site-lisp"
+-    for i in ChangeLog*
+-    do
+-      mv -v "$i" "w3m-$i"
+-    done
 -  '';
 -
 -  meta = {
--    description = "ECB, the Emacs Code browser";
+-    description = "Emacs-w3m, a simple Emacs interface to the w3m web browser";
 -
 -    longDescription = ''
--      ECB stands for "Emacs Code Browser".  While Emacs already has
--      good editing support for many modes, its browsing support is
--      somewhat lacking.  That's where ECB comes in: it displays a
--      number of informational windows that allow for easy source code
--      navigation and overview.
+-      Emacs/W3 used to be known as the most popular WEB browser on Emacs, but
+-      it worked so slowly that we wanted a simple and speedy alternative.
+-
+-      w3m is a pager with WWW capability, developed by Akinori ITO. Although
+-      it is a pager, it can be used as a text-mode WWW browser. Then we
+-      developed a simple Emacs interface to w3m.
 -    '';
 -
 -    license = stdenv.lib.licenses.gpl2Plus;
 -
--    homepage = http://ecb.sourceforge.net/;
+-    homepage = http://emacs-w3m.namazu.org/;
 -
 -    maintainers = [ ];
 -  };
