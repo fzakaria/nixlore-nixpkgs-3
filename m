@@ -1,51 +1,40 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bosatsu
-Date: Wed, 07 Aug 2019 16:12:08 +0000
-Message-ID: <66281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tilix: 1.9.3 -> 2019-08-03
+Date: Wed, 07 Aug 2019 16:18:40 +0000
+Message-ID: <66282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66281
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66282
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Mainly switch to meson, this requried upstream contributions
+because of various issues.
 
-Bosatsu is a simple, non-turing complete language designed for configuration, queries and scripting.
+###### Motivation for this change
+Mainly didn't want `LD_LIBRARY_PATH` to be set on the terminal since
+it introduces an impurity.
 
-Here is a working Bosatsu program to solve the first Project Euler problem:
-```
-package Euler/One
+###### Things done
 
-# see:
-# https://projecteuler.net/problem=1
-# Find the sum of all the multiples of 3 or 5 below 1000.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-operator == = eq_Int
-operator % = mod_Int
+###### Notify maintainers
 
-def operator ||(x, y):
-  True if x else y
-
-def keep(i):
-  (i % 3 == 0) || (i % 5 == 0)
-
-def sum(as): as.foldLeft(0, add)
-
-# >>> sum(i for i in xrange(1000) if keep_fn(i))
-# 233168
-computed = [i for i in range(1000) if keep(i)].sum
-
-test = Assertion(computed == 233168, "expected 233168")
-```
-
-**Metadata**
-
-* homepage URL: https://github.com/johnynek/bosatsu
-* source URL: https://github.com/johnynek/bosatsu
-* license: Apache License Version 2.0
-* platforms: Unix
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/66281
+GitHub: https://github.com/NixOS/nixpkgs/pull/66282
+base-commit: 541690a0345acade6907521f75a8cc0c1aa3e458
