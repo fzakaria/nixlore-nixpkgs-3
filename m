@@ -1,36 +1,30 @@
-From: "sam-willis" <sam-willis@users.noreply.github.com>
+From: "Sam Willis" <gh@mail.samw.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] added QT_PLUGIN_PATH env to mixxx package
-Date: Wed, 07 Aug 2019 16:32:58 +0000
-Message-ID: <66284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] added QT_PLUGIN_PATH env to mixxx package
+Date: Wed, 07 Aug 2019 16:32:59 +0000
+Message-ID: <66284.patch.921da42bde35@nixpkgs.nixlore.dev>
+In-Reply-To: <66284@nixpkgs.nixlore.dev>
+References: <66284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66284/commits/921da42bde359b6a750d6a7c789612e0d1ffb6b3
 X-GitHub-Login: sam-willis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/65667
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66284
-base-commit: 541690a0345acade6907521f75a8cc0c1aa3e458
+ pkgs/applications/audio/mixxx/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+index d0c8f4d9ebec..0c0f94366120 100644
+--- a/pkgs/applications/audio/mixxx/default.nix
++++ b/pkgs/applications/audio/mixxx/default.nix
+@@ -36,6 +36,7 @@ mkDerivation rec {
+ 
+   fixupPhase = ''
+     wrapProgram $out/bin/mixxx \
++      --set QT_PLUGIN_PATH "${qtbase.bin}/${qtbase.qtPluginPrefix}" \
+       --set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive;
+   '';
+ 
