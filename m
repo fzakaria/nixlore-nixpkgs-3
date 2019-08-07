@@ -1,41 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_smtube:_use_qt5=E2=80=99s_mkDerivation?=
-Date: Wed, 07 Aug 2019 16:06:24 +0000
-Message-ID: <66279.patch.1699b216fea5@nixpkgs.nixlore.dev>
-In-Reply-To: <66279@nixpkgs.nixlore.dev>
-References: <66279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.git-revise: init at 0.4.2
+Date: Wed, 07 Aug 2019 16:08:41 +0000
+Message-ID: <66280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66279/commits/1699b216fea5cca93ff05dceed79b6992c446ccb
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66280
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #65399
----
- pkgs/applications/video/smtube/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/smtube/default.nix b/pkgs/applications/video/smtube/default.nix
-index 41f82a8bdd5c..59e541892eef 100644
---- a/pkgs/applications/video/smtube/default.nix
-+++ b/pkgs/applications/video/smtube/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, qmake, qtscript, qtwebkit }:
-+{ lib, mkDerivation, fetchurl, qmake, qtscript, qtwebkit }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   version = "19.6.0";
-   name = "smtube-${version}";
- 
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ qmake ];
-   buildInputs = [ qtscript qtwebkit ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Play and download Youtube videos";
-     homepage = http://smplayer.sourceforge.net/smtube.php;
-     license = licenses.gpl2Plus;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66280
+base-commit: 541690a0345acade6907521f75a8cc0c1aa3e458
