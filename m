@@ -1,61 +1,50 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/55] emacs-packages: Remove gist from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:35 +0000
-Message-ID: <66301.patch.cec46692f62c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/55] emacs-packages: Remove graphviz-dot from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:36 +0000
+Message-ID: <66301.patch.f6350284d21c@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/cec46692f62c8c4f5aebe8ec5c026be31734eacb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/f6350284d21c17a2a48518c2c4159e3a32705d76
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/gist/default.nix      | 36 -------------------
- 1 file changed, 36 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/gist/default.nix
+ .../emacs-modes/graphviz-dot/default.nix      | 25 -------------------
+ 1 file changed, 25 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/graphviz-dot/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/gist/default.nix b/pkgs/applications/editors/emacs-modes/gist/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/graphviz-dot/default.nix b/pkgs/applications/editors/emacs-modes/graphviz-dot/default.nix
 deleted file mode 100644
-index 08471247f081..000000000000
---- a/pkgs/applications/editors/emacs-modes/gist/default.nix
+index a08f138bed95..000000000000
+--- a/pkgs/applications/editors/emacs-modes/graphviz-dot/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ stdenv, fetchgit, emacs, gh, pcache, logito }:
+@@ -1,25 +0,0 @@
+-{ stdenv, fetchurl, emacs }:
 -
 -stdenv.mkDerivation rec {
--  name = "gist-1.0";
+-  name = "graphviz-dot-mode-0.3.3";
 -
--  src = fetchgit {
--    url = "https://github.com/sigma/gist.el.git";
--    rev = "bbb457e4eaaf5f96cfaaa4f63021e3e542bfbfed";
--    sha256 = "469f9df52076d0c6038183cff4b9415bca98de66c08814a60b69729b44bdf294";
+-  src = fetchurl {
+-    url = "http://www.graphviz.org/Misc/graphviz-dot-mode.el";
+-    sha256 = "6465c18cfaa519a063cf664207613f70b0a17ac5eabcfaa949b3c4c289842953";
 -  };
 -
 -  buildInputs = [ emacs ];
 -
--  buildPhase = ''
--    emacs -L ${gh}/share/emacs/site-lisp \
--          -L ${pcache}/share/emacs/site-lisp \
--          -L ${logito}/share/emacs/site-lisp \
--          --eval '(setq user-emacs-directory "./")' \
--          --batch -f batch-byte-compile gist.el
--  '';
--
--  propagatedUserEnvPkgs = [ gh pcache logito ];
+-  dontUnpack = true;
 -
 -  installPhase = ''
--    install -d $out/share/emacs/site-lisp
--    install gist.el gist.elc $out/share/emacs/site-lisp
+-    mkdir -p "$out/share/emacs/site-lisp"
+-    cp -v ${src} "$out/share/emacs/site-lisp/graphviz-dot-mode.el"
+-    emacs -batch --eval '(setq load-path (cons "." load-path))' -f batch-byte-compile "$out/share/emacs/site-lisp/graphviz-dot-mode.el"
 -  '';
 -
 -  meta = {
--    description = "Emacs integration for gist.github.com";
--    homepage = https://github.com/sigma/gist.el;
--    license = stdenv.lib.licenses.gpl2Plus;
--
--    platforms = stdenv.lib.platforms.all;
+-    homepage = http://www.graphviz.org/;
+-    description = "An emacs mode for the DOT Language, used by graphviz";
 -  };
 -}
