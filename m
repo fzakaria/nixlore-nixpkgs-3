@@ -1,35 +1,27 @@
-From: "Uma Zalakain" <uma@gisa-elkartea.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coq-equations: 1.2-beta2-8.8 -> 1.2-8.8
-Date: Wed, 07 Aug 2019 16:56:45 +0000
-Message-ID: <66286.patch.40c9ebfe02d0@nixpkgs.nixlore.dev>
-In-Reply-To: <66286@nixpkgs.nixlore.dev>
-References: <66286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doh-proxy: 0.0.8 -> 0.0.9
+Date: Wed, 07 Aug 2019 16:59:07 +0000
+Message-ID: <66118.rc311660969@nixpkgs.nixlore.dev>
+In-Reply-To: <66118.rc311581146@nixpkgs.nixlore.dev>
+References: <66118@nixpkgs.nixlore.dev> <66118.rc311581146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66286/commits/40c9ebfe02d027bafd486adb60649e664a5605a2
-X-GitHub-Login: umazalakain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66118#discussion_r311660969
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/equations/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/unittest-data-provider/default.nix b/pkgs/development/python-modules/unittest-data-provider/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "1gn2ka4vqpayx4cpbp8712agqjh3wdpk9smdxnp709ccc2v7zg46";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "PHPUnit-like @dataprovider decorator for unittest";
+> +    homepage = https://github.com/yourlabs/unittest-data-provider;
+> +    license = licenses.free;
 
-diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
-index b31fcde1b80b..dd11a5c0b72d 100644
---- a/pkgs/development/coq-modules/equations/default.nix
-+++ b/pkgs/development/coq-modules/equations/default.nix
-@@ -15,9 +15,9 @@ let
-     };
- 
-     "8.8" = {
--      version = "1.2beta2";
--      rev = "v1.2-beta2-8.8";
--      sha256 = "1v9asdlhhks25ngnjn4dafx7nrcc5p0lhriqckh3y79nxbgpq4lx";
-+      version = "1.2";
-+      rev = "v1.2-8.8";
-+      sha256 = "06452fyzalz7zcjjp73qb7d6xvmqb6skljkivf8pfm55fsc8s7kx";
-     };
- 
-     "8.9" = {
+hmm, guess I overlooked that, used to seeing a LICENSE file
