@@ -1,40 +1,46 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/55] emacs-packages: Remove cryptol from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:24 +0000
-Message-ID: <66301.patch.743b468cdd5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/55] emacs-packages: Remove d from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:25 +0000
+Message-ID: <66301.patch.c6c316eb2f11@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/743b468cdd5bcd005fd402c69e1e908204c1e54a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/c6c316eb2f112a0d3a2a4205a594f1d7b2a8f04b
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/cryptol/default.nix   | 26 -------------------
- 1 file changed, 26 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/cryptol/default.nix
+ .../editors/emacs-modes/d/default.nix         | 32 -------------------
+ 1 file changed, 32 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/d/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/cryptol/default.nix b/pkgs/applications/editors/emacs-modes/cryptol/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/d/default.nix b/pkgs/applications/editors/emacs-modes/d/default.nix
 deleted file mode 100644
-index 5b408ad7999d..000000000000
---- a/pkgs/applications/editors/emacs-modes/cryptol/default.nix
+index 28736acded2f..000000000000
+--- a/pkgs/applications/editors/emacs-modes/d/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv, fetchurl, emacs }:
+@@ -1,32 +0,0 @@
+-{stdenv, fetchurl, emacs}:
 -
--stdenv.mkDerivation rec {
--  name    = "cryptol-mode-${version}";
--  version = "0.1.0";
+-# Note: Don't have a version, using date as fallback.
+-let version = "20150111";
+-
+-in stdenv.mkDerivation {
+-  name = "emacs-d-${version}";
 -
 -  src = fetchurl {
--    url    = "https://github.com/thoughtpolice/cryptol-mode/archive/v${version}.tar.gz";
--    sha256 = "1qyrqvfgpg1nyk1clv7v94r3amm02613hrak5732xzn6iak81cc0";
+-    url = "https://github.com/Emacs-D-Mode-Maintainers/Emacs-D-Mode/archive/53efec4d83c7cee8227597f010fe7fc400ff05f1.tar.gz";
+-    sha256 = "0vb0za51lc6qf1qgqisap4vzk36caa5k17zajjn034rhjsqfw0w7";
 -  };
 -
 -  buildInputs = [ emacs ];
+-
+-  buildPhase = ''
+-    emacs -L . --batch -f batch-byte-compile *.el
+-  '';
 -
 -  installPhase = ''
 -    install -d $out/share/emacs/site-lisp
@@ -42,10 +48,10 @@ index 5b408ad7999d..000000000000
 -  '';
 -
 -  meta = {
--    description = "Emacs major mode for Cryptol";
--    homepage    = "https://thoughtpolice/cryptol-mode";
--    license     = stdenv.lib.licenses.gpl3Plus;
--    platforms   = stdenv.lib.platforms.all;
--    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
+-    description = "Major mode for editing D code";
+-    homepage = https://github.com/Emacs-D-Mode-Maintainers/Emacs-D-Mode;
+-    license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.all;
 -  };
+-
 -}
