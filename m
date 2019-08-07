@@ -1,96 +1,44 @@
-From: "Marcus Boyd" <mwb@geosol.com.au>
+From: "jirkadanek" <jirkadanek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] cq-editor: init at 0.1RC1
-Date: Wed, 07 Aug 2019 07:34:26 +0000
-Message-ID: <66254.patch.f033c3470fcf@nixpkgs.nixlore.dev>
-In-Reply-To: <66254@nixpkgs.nixlore.dev>
-References: <66254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-sharp: mono4 -> mono5
+Date: Wed, 07 Aug 2019 07:35:19 +0000
+Message-ID: <66255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254/commits/f033c3470fcfccb4cad462fd555e1a2849373eb9
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66255
+X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/cq-editor/default.nix            | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/applications/graphics/cq-editor/default.nix
+###### Motivation for this change
+Eliminate use of mono4 in gnome-sharp library.
 
-diff --git a/pkgs/applications/graphics/cq-editor/default.nix b/pkgs/applications/graphics/cq-editor/default.nix
-new file mode 100644
-index 000000000000..32d079d85ff3
---- /dev/null
-+++ b/pkgs/applications/graphics/cq-editor/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, mkDerivationWith
-+, python3Packages
-+, fetchFromGitHub
-+}:
-+
-+mkDerivationWith python3Packages.buildPythonApplication rec {
-+  pname = "cq-editor";
-+  version = "0.1RC1";
-+
-+  src = fetchFromGitHub {
-+    owner = "CadQuery";
-+    repo = "CQ-editor";
-+    rev = version;
-+    sha256 = "0iwcpnj15s64k16948sakvkn1lb4mqwrhmbxk3r03bczs0z33zax";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    cadquery
-+    Logbook
-+    pyqt5
-+    pyparsing
-+    pyqtgraph
-+    spyder
-+    pathpy
-+    qtconsole
-+    requests
-+  ];
-+
-+  postFixup = ''
-+    wrapQtApp "$out/bin/cq-editor"
-+  '';
-+
-+  checkInputs = with python3Packages; [
-+    pytest
-+    pytest-xvfb
-+    pytest-mock
-+    pytestcov
-+    pytest-repeat
-+    pytest-qt
-+  ];
-+
-+  checkPhase = ''
-+    pytest --no-xvfb
-+  '';
-+
-+  # requires X server
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "CadQuery GUI editor based on PyQT";
-+    homepage = "https://github.com/CadQuery/CQ-editor";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ costrouc marcus7070 ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f49075972e0..c2ffac980de3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18282,6 +18282,8 @@ in
- 
-   coyim = callPackage ../applications/networking/instant-messengers/coyim {};
- 
-+  cq-editor = libsForQt5.callPackage ../applications/graphics/cq-editor { };
-+
-   cpp_ethereum = callPackage ../applications/misc/cpp-ethereum { };
- 
-   crun = callPackage ../applications/virtualization/crun {};
+Tested with
+
+    % nix-env -i gconf
+    nix-review ...
+    open some PDF in pdfmod, open tomboy
+
+Both applications would segfault on close, but other than that seemed to work ok. Same result I got with version in 19.03 release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @vbgl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66255
+base-commit: e275a6c2f38d20a0bd9c5c113fb9d19b479a89fa
