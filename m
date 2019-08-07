@@ -1,42 +1,38 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-bloat: 0.7.2 -> 0.8.2
-Date: Wed, 07 Aug 2019 08:30:47 +0000
-Message-ID: <66256.patch.fb91d00c40b4@nixpkgs.nixlore.dev>
-In-Reply-To: <66256@nixpkgs.nixlore.dev>
-References: <66256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make hostname in tests overridable
+Date: Wed, 07 Aug 2019 08:34:55 +0000
+Message-ID: <66257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66256/commits/fb91d00c40b402737fb986d94e89c8fa77038d7f
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66257
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-bloat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The original form effectively forbade any NixOS configuration that is under
+test to explicitly set the hostname.
 
-diff --git a/pkgs/development/tools/rust/cargo-bloat/default.nix b/pkgs/development/tools/rust/cargo-bloat/default.nix
-index 71633a8a885e..e7c8e869c87e 100644
---- a/pkgs/development/tools/rust/cargo-bloat/default.nix
-+++ b/pkgs/development/tools/rust/cargo-bloat/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-bloat";
--  version = "0.7.2";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "RazrFalcon";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1g011c98vix0285ws8xby5v50272v15zfyaj948vazsb4zl0gxbm";
-+    sha256 = "1r8d3mqzaiasvhxmry8va55ggq817y82x8yb3vzih84lxq134y8n";
-   };
- 
--  cargoSha256 = "0bpy8888zbqy9b8hkbfsdxqcs88dn2r7p3qnhfn7a6ri4bw7ihhw";
-+  cargoSha256 = "1ys3wd1k39vkll25c56sfv767rcd53yb46adwgzdkkyl2pjphf1r";
- 
-   meta = with lib; {
-     description = "A tool and Cargo subcommand that helps you find out what takes most of the space in your executable";
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66257
+base-commit: 8ac6b77eff2975f4d0fef2d8c8f6b927cdd300ed
