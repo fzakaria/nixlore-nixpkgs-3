@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edex-ui: init at 2.2.2
-Date: Thu, 01 Aug 2019 14:21:55 +0000
-Message-ID: <51006.closed.1564669315@nixpkgs.nixlore.dev>
-In-Reply-To: <51006@nixpkgs.nixlore.dev>
-References: <51006@nixpkgs.nixlore.dev>
+Subject: Re: Electron 3.0.5 crashes out with GLib-GIO-ERROR when launching open file dialog.
+Date: Wed, 07 Aug 2019 22:32:13 +0000
+Message-ID: <50985.c519292580@nixpkgs.nixlore.dev>
+In-Reply-To: <50985@nixpkgs.nixlore.dev>
+References: <50985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51006
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50985#issuecomment-519292580
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I believe this is fixed for all versions of electron.
