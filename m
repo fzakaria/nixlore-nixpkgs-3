@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapian: 1.4.11 -> 1.4.12
-Date: Wed, 07 Aug 2019 04:07:19 +0000
-Message-ID: <66189.merged.1565150839@nixpkgs.nixlore.dev>
-In-Reply-To: <66189@nixpkgs.nixlore.dev>
-References: <66189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tortoisehg: untie from mercurial and update to 5.0.2
+Date: Wed, 07 Aug 2019 04:15:30 +0000
+Message-ID: <66173.c518932575@nixpkgs.nixlore.dev>
+In-Reply-To: <66173@nixpkgs.nixlore.dev>
+References: <66173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66173#issuecomment-518932575
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07cd2c735b7275029c0c30693e0531257a41c6b3.
+@danbst I unfortunately don't have a good suggestion for how to make this work with nixpkgs-update right now. I opened an issue to track handling this kind of thing https://github.com/ryantm/nixpkgs-update/issues/124
