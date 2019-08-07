@@ -1,76 +1,39 @@
 From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mono6: init at 6.0.0.313
-Date: Wed, 07 Aug 2019 22:17:12 +0000
-Message-ID: <66299.patch.3916f79ce57b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dotnetPackages.Nuget: 3.4.3 -> 4.9.1
+Date: Wed, 07 Aug 2019 22:17:13 +0000
+Message-ID: <66299.patch.4e71b7ca93cb@nixpkgs.nixlore.dev>
 In-Reply-To: <66299@nixpkgs.nixlore.dev>
 References: <66299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66299/commits/3916f79ce57b211542a95f29b8a117cba0a13f21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66299/commits/4e71b7ca93cb6791da4e0c8d4f76a401f4a0ea20
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mono/6.nix       | 9 +++++++++
- pkgs/development/compilers/mono/generic.nix | 8 +++++---
- pkgs/top-level/all-packages.nix             | 5 +++++
- 3 files changed, 19 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/compilers/mono/6.nix
+ pkgs/top-level/dotnet-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/mono/6.nix b/pkgs/development/compilers/mono/6.nix
-new file mode 100644
-index 000000000000..ec91d7e979c1
---- /dev/null
-+++ b/pkgs/development/compilers/mono/6.nix
-@@ -0,0 +1,9 @@
-+{ callPackage, Foundation, libobjc }:
-+
-+callPackage ./generic.nix (rec {
-+  inherit Foundation libobjc;
-+  version = "6.0.0.313";
-+  srcArchiveSuffix = "tar.xz";
-+  sha256 = "0l0cd6q5xh1vdm6zr78rkfqdsmrgzanjgpxvgig0pyd3glfyjim9";
-+  enableParallelBuilding = true;
-+})
-diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
-index 43ef5d4b62d1..6b5c15642a5c 100644
---- a/pkgs/development/compilers/mono/generic.nix
-+++ b/pkgs/development/compilers/mono/generic.nix
-@@ -1,14 +1,16 @@
--{ stdenv, fetchurl, bison, pkgconfig, glib, gettext, perl, libgdiplus, libX11, callPackage, ncurses, zlib, withLLVM ? false, cacert, Foundation, libobjc, python, version, sha256, autoconf, libtool, automake, cmake, which, enableParallelBuilding ? true }:
-+{ stdenv, fetchurl, bison, pkgconfig, glib, gettext, perl, libgdiplus, libX11, callPackage, ncurses, zlib, withLLVM ? false, cacert, Foundation, libobjc, python, version, sha256, autoconf, libtool, automake, cmake, which
-+, enableParallelBuilding ? true
-+, srcArchiveSuffix ? "tar.bz2"
-+}:
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 1740b3278097..1da3968cd9fa 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -848,13 +848,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
  
- let
-   llvm     = callPackage ./llvm.nix { };
- in
- stdenv.mkDerivation rec {
-   name = "mono-${version}";
--
-   src = fetchurl {
-     inherit sha256;
--    url = "https://download.mono-project.com/sources/mono/${name}.tar.bz2";
-+    url = "https://download.mono-project.com/sources/mono/${name}.${srcArchiveSuffix}";
-   };
+   Nuget = buildDotnetPackage {
+     baseName = "Nuget";
+-    version = "3.4.3";
++    version = "4.9.1";
  
-   buildInputs =
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31b0622d656f..60abd188a5fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8105,6 +8105,11 @@ in
-     inherit (darwin.apple_sdk.frameworks) Foundation;
-   };
+     src = fetchFromGitHub {
+       owner = "mono";
+       repo = "nuget-binary";
+-      rev = "1f3025c2eb13bfcb56b47ddd77329ac3d9911d1c";
+-      sha256 = "01snk05hcrp5i2ys3p1y34r05q1b460q6wb8p3vwpba2q2czdax5";
++      rev = "7871fa26914593fdb2f2500df1196df7b8aecb1c";
++      sha256 = "07r63xam6icm17pf6amh1qkmna13nxa3ncdan7a3ql307i5isriz";
+     };
  
-+  mono6 = callPackage ../development/compilers/mono/6.nix {
-+    inherit (darwin) libobjc;
-+    inherit (darwin.apple_sdk.frameworks) Foundation;
-+  };
-+
-   monoDLLFixer = callPackage ../build-support/mono-dll-fixer { };
- 
-   mosml = callPackage ../development/compilers/mosml { };
+     buildInputs = [ unzip ];
