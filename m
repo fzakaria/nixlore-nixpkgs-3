@@ -1,33 +1,27 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wireguard: if the table is created wrong, this teardown fails and then startup fails again.
-Date: Wed, 07 Aug 2019 22:21:04 +0000
-Message-ID: <66300.patch.9c70692ce04b@nixpkgs.nixlore.dev>
-In-Reply-To: <66300@nixpkgs.nixlore.dev>
-References: <66300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_=F0=9F=90=89=F0=9F=94=A5=F0=9F=92=80_(draft)_(W?= =?utf-8?q?IP)_wireguard:_allow_whole-internet_VPN_configuration_(do_not_m?= =?utf-8?q?erge)_=F0=9F=92=80=F0=9F=94=A5=F0=9F=90=89?=
+Date: Wed, 07 Aug 2019 22:22:45 +0000
+Message-ID: <66300.rc311787875@nixpkgs.nixlore.dev>
+In-Reply-To: <66300.patch.9c70692ce04b@nixpkgs.nixlore.dev>
+References: <66300@nixpkgs.nixlore.dev> <66300.patch.9c70692ce04b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300/commits/9c70692ce04b281a9d8c7cdad4937dacfd2bc558
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300#discussion_r311787875
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wireguard.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -98,6 +98,19 @@ let
+> [...]
+> +        default = null;
+> +        example = 51820;
+> +        type = types.nullOr types.int;
+> +        description = ''
+> +          Mark packets with this value in fwmark.
+> +
+> +          Useful for whole-internet VPNs to allow all traffic to go
+> +          through wireguard, except for packets destined to the the
 
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index 2a1f9d986030..a1e2ef16eb61 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -342,8 +342,8 @@ let
- 
-         postStop = ''
-           ${optionalString (values.fwmark != null) ''
--            ip rule delete not fwmark "${toString values.fwmark}" table "${toString values.table}"
--            ip rule delete table "${values.table}" suppress_prefixlength 0
-+            ip rule delete not fwmark "${toString values.fwmark}" table "${toString values.table}" || true
-+            ip rule delete table "${values.table}" suppress_prefixlength 0 || true
-           ''}
-           ip link del dev ${name}
-           ${values.postShutdown}
+> the the
