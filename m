@@ -1,55 +1,56 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/55] emacs-packages: Remove flymake-cursor from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:33 +0000
-Message-ID: <66301.patch.c9ff69ec3d5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/55] emacs-packages: Remove gh from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:34 +0000
+Message-ID: <66301.patch.f42f46f682ba@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/c9ff69ec3d5e8836a3c6414adc9d5d6fa3368c02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/f42f46f682bad24e8762b69f8a89f8a2089bbe13
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs-modes/flymake-cursor/default.nix    | 30 -------------------
- 1 file changed, 30 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/flymake-cursor/default.nix
+ .../editors/emacs-modes/gh/default.nix        | 31 -------------------
+ 1 file changed, 31 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/gh/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/flymake-cursor/default.nix b/pkgs/applications/editors/emacs-modes/flymake-cursor/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/gh/default.nix b/pkgs/applications/editors/emacs-modes/gh/default.nix
 deleted file mode 100644
-index eae338d241de..000000000000
---- a/pkgs/applications/editors/emacs-modes/flymake-cursor/default.nix
+index aa59eace2ae3..000000000000
+--- a/pkgs/applications/editors/emacs-modes/gh/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchurl, emacs }:
+@@ -1,31 +0,0 @@
+-{ stdenv, fetchgit, emacs, pcache, logito }:
 -
 -stdenv.mkDerivation rec {
--  name = "flymake-cursor-0.1.5";
+-  name = "gh-0.5.3";
 -
--  src = fetchurl {
--    url = "http://www.emacswiki.org/emacs/download/flymake-cursor.el";
--    sha256 = "10cpzrd588ya52blghxss5zkn6x8hc7bx1h0qbcdlybbmkjgpkxr";
+-  src = fetchgit {
+-    url = "https://github.com/sigma/gh.el.git";
+-    rev = "ef03b63d063ec22f03af449aa955c98dfad7f80e";
+-    sha256 = "1pciq16vl5l4kvj08q4ib1jzk2bb2y1makcsyaw8k9jblqviw756";
 -  };
 -
--  phases = [ "buildPhase" "installPhase"];
--
 -  buildInputs = [ emacs ];
+-  propagatedUserEnvPkgs = [ pcache logito ];
 -
--  buildPhase = ''
--    cp $src flymake-cursor.el
--    emacs --batch -f batch-byte-compile flymake-cursor.el
+-  patchPhase = ''
+-    sed -i Makefile \
+-      -e "s|^ *EFLAGS *=|& -L ${pcache}/share/emacs/site-lisp -L ${logito}/share/emacs/site-lisp --eval '(setq user-emacs-directory \"./\")'|" \
+-      -e "s|/usr/local|$out|" \
+-      -e "s|/site-lisp/\$(PKGNAME)|/site-lisp|"
 -  '';
 -
--  installPhase = ''
--    install -d $out/share/emacs/site-lisp
--    install flymake-cursor.el flymake-cursor.elc $out/share/emacs/site-lisp
--  '';
+-  buildPhase = "make lisp";
 -
 -  meta = {
--    description = "Displays flymake error msg in minibuffer after delay";
--    homepage = http://www.emacswiki.org/emacs/flymake-cursor.el;
--    license = stdenv.lib.licenses.publicDomain;
+-    description = "A (very early) GitHub client library for Emacs";
+-    homepage = https://github.com/sigma/gh.el;
+-    license = stdenv.lib.licenses.gpl2Plus;
+-
+-    platforms = stdenv.lib.platforms.all;
 -  };
 -}
