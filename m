@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] setup.sh: rewrite stripHash
-Date: Wed, 07 Aug 2019 21:48:11 +0000
-Message-ID: <66161.rc311777759@nixpkgs.nixlore.dev>
-In-Reply-To: <66161.patch.b549b1400187@nixpkgs.nixlore.dev>
-References: <66161@nixpkgs.nixlore.dev> <66161.patch.b549b1400187@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2019 21:48:43 +0000
+Message-ID: <66161.rc311777934@nixpkgs.nixlore.dev>
+In-Reply-To: <66161.rc311777759@nixpkgs.nixlore.dev>
+References: <66161@nixpkgs.nixlore.dev> <66161.rc311777759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66161#discussion_r311777759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66161#discussion_r311777934
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    local strippedName
 > +    local strippedName casematchOpt=0
 
-I think you can use ```oldOpts=$(shopt -p nocasematch)``` to match how runHook works above.
+Then ```eval $oldOpts``` at the end
