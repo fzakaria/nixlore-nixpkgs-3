@@ -1,67 +1,78 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] pythonPackages.pytest-xvfb: init at 1.2.0
-Date: Wed, 07 Aug 2019 07:34:21 +0000
-Message-ID: <66254.patch.7fcc79d4b7f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] pythonPackages.pytest-qt: init at 3.2.2
+Date: Wed, 07 Aug 2019 07:34:22 +0000
+Message-ID: <66254.patch.41d28d0ca4e9@nixpkgs.nixlore.dev>
 In-Reply-To: <66254@nixpkgs.nixlore.dev>
 References: <66254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254/commits/7fcc79d4b7f8bf7ae7fab13b04010b30243ad736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254/commits/41d28d0ca4e9100e79baa21019a3ba21bb42ebbc
 X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-xvfb/default.nix    | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-xvfb/default.nix
+ .../python-modules/pytest-qt/default.nix      | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-qt/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-xvfb/default.nix b/pkgs/development/python-modules/pytest-xvfb/default.nix
+diff --git a/pkgs/development/python-modules/pytest-qt/default.nix b/pkgs/development/python-modules/pytest-qt/default.nix
 new file mode 100644
-index 000000000000..b9ae9be428d3
+index 000000000000..4ce0241f415b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-xvfb/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/pytest-qt/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, setuptools_scm
 +, pytest
-+, virtual-display
++, pyqt5
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-xvfb";
-+  version = "1.2.0";
++  pname = "pytest-qt";
++  version = "3.2.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "a7544ca8d0c7c40db4b40d7a417a7b071c68d6ef6bdf9700872d7a167302f979";
++    sha256 = "f6ecf4b38088ae1092cbd5beeaf714516d1f81f8938626a2eac546206cdfe7fa";
 +  };
++
++  nativeBuildInputs = [
++    setuptools_scm
++  ];
 +
 +  propagatedBuildInputs = [
 +    pytest
-+    virtual-display
 +  ];
 +
++  checkInputs = [
++    pyqt5
++  ];
++
++  # tests require X server
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "A pytest plugin to run Xvfb for tests";
-+    homepage = "https://github.com/The-Compiler/pytest-xvfb";
++    description = "pytest support for PyQt and PySide applications";
++    homepage = "https://github.com/pytest-dev/pytest-qt";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 81e0f2e469e1..557a30df63df 100644
+index 557a30df63df..1b7bd53802b9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1165,6 +1165,8 @@ in {
+@@ -1159,6 +1159,8 @@ in {
  
-   pytest-xprocess = callPackage ../development/python-modules/pytest-xprocess { };
+   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
  
-+  pytest-xvfb = callPackage ../development/python-modules/pytest-xvfb { };
++  pytest-qt = callPackage ../development/python-modules/pytest-qt { };
 +
-   pytmx = callPackage ../development/python-modules/pytmx { };
+   pytest-testmon = callPackage ../development/python-modules/pytest-testmon { };
  
-   python-binance = callPackage ../development/python-modules/python-binance { };
+   pytest-tornado = callPackage ../development/python-modules/pytest-tornado { };
