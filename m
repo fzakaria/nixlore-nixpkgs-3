@@ -1,15 +1,27 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep-all: init at 0.9.2
+Subject: Re: [PATCH 0/6] OCaml build support: add oasis build system
 Date: Wed, 07 Aug 2019 07:44:33 +0000
-Message-ID: <65695.c518981422@nixpkgs.nixlore.dev>
-In-Reply-To: <65695@nixpkgs.nixlore.dev>
-References: <65695@nixpkgs.nixlore.dev>
+Message-ID: <65715.rc311410570@nixpkgs.nixlore.dev>
+In-Reply-To: <65715.patch.b1f0e3ebc55e@nixpkgs.nixlore.dev>
+References: <65715@nixpkgs.nixlore.dev> <65715.patch.b1f0e3ebc55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65695#issuecomment-518981422
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65715#discussion_r311410570
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc @Mic92 @ivan just bumping this PR. I think it got lost over the weekend. All the comments have been resolved.
+> diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  minimumOcamlVersion ? null,
+> +  createFindlibDestdir ? true,
+> +  dontStrip ? true,
+> +  ...
+> +}@args:
+> +
+> + assert minimumOcamlVersion != null ->
+> +          stdenv.lib.versionOlder minimumOcamlVersion ocaml.version;
+
+Please provide a more explicit error message in case of assertion failure.
