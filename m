@@ -1,142 +1,115 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/utils: Handle arbitrary secrets in JSON output files
-Date: Wed, 07 Aug 2019 14:42:03 +0000
-Message-ID: <66274.patch.64358cb0e9dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/gitlab: Extract arbitrary secrets from extraConfig
+Date: Wed, 07 Aug 2019 14:42:04 +0000
+Message-ID: <66274.patch.240649a5100f@nixpkgs.nixlore.dev>
 In-Reply-To: <66274@nixpkgs.nixlore.dev>
 References: <66274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274/commits/64358cb0e9dce1d2032e4feaae02f8f59d892b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274/commits/240649a5100fcb5ea6f18bc5bc87acc3ce216646
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce new functions which allows modules to define options where,
-if the input is an attrset and the output is JSON, the user can define
-arbitrary secrets.
+Adds the ability to make any parameter specified in extraConfig secret
+by defining it an attrset containing the attr _secret, which in turn
+is a path to a file containing the actual secret.
 ---
- nixos/lib/utils.nix | 112 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 112 insertions(+)
+ nixos/modules/services/misc/gitlab.nix | 62 ++++++++++++++++++++++----
+ 1 file changed, 53 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index b68e55a40b90..a522834e4294 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -24,4 +24,116 @@ rec {
-       throw "${shell} is not a shell package"
-     else
-       shell;
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index b4588fa67d80..9cb4b0d6884e 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
+ 
+ # TODO: support non-postgresql
+ 
+@@ -492,16 +492,56 @@ in {
+       extraConfig = mkOption {
+         type = types.attrs;
+         default = {};
+-        example = {
+-          gitlab = {
+-            default_projects_features = {
+-              builds = false;
++        example = literalExample ''
++          {
++            gitlab = {
++              default_projects_features = {
++                builds = false;
++              };
++            };
++            omniauth = {
++              enabled = true;
++              auto_sign_in_with_provider = "openid_connect";
++              allow_single_sign_on = ["openid_connect"];
++              block_auto_created_users = false;
++              providers = [
++                {
++                  name = "openid_connect";
++                  label = "OpenID Connect";
++                  args = {
++                    name = "openid_connect";
++                    scope = ["openid" "profile"];
++                    response_type = "code";
++                    issuer = "https://keycloak.example.com/auth/realms/My%20Realm";
++                    discovery = true;
++                    client_auth_method = "query";
++                    uid_field = "preferred_username";
++                    client_options = {
++                      identifier = "gitlab";
++                      secret = { _secret = "/var/keys/gitlab_oidc_secret"; };
++                      redirect_uri = "https://git.example.com/users/auth/openid_connect/callback";
++                    };
++                  };
++                }
++              ];
+             };
+           };
+-        };
++        '';
+         description = ''
+-          Extra options to be merged into config/gitlab.yml as nix
+-          attribute set.
++          Extra options to be added under
++          <literal>production</literal> in
++          <filename>config/gitlab.yml</filename>, as a nix attribute
++          set.
 +
-+  /* Recurse into a list or an attrset, searching for attrs named like
-+     the value of the "attr" parameter, and return an attrset where the
-+     names are the corresponding jq path where the attrs were found and
-+     the values are the values of the attrs.
++          Options containing secret data should be set to an attribute
++          set containing the attribute <literal>_secret</literal> - a
++          string pointing to a file containing the value the option
++          should be set to. See the example to get a better picture of
++          this: in the resulting
++          <filename>config/gitlab.yml</filename> file, the
++          <literal>production.omniauth.providers[0].args.client_options.secret</literal>
++          key will be set to the contents of the
++          <filename>/var/keys/gitlab_oidc_secret</filename> file.
+         '';
+       };
+     };
+@@ -620,7 +660,6 @@ in {
+ 
+       "L+ /run/gitlab/shell-config.yml - - - - ${pkgs.writeText "config.yml" (builtins.toJSON gitlabShellConfig)}"
+ 
+-      "L+ ${cfg.statePath}/config/gitlab.yml - - - - ${pkgs.writeText "gitlab.yml" (builtins.toJSON gitlabConfig)}"
+       "L+ ${cfg.statePath}/config/unicorn.rb - - - - ${./defaultUnicornConfig.rb}"
+       "L+ ${cfg.statePath}/config/initializers/extra-gitlab.rb - - - - ${extraGitlabRb}"
+     ];
+@@ -753,6 +792,11 @@ in {
+             ''
+           }
+ 
++          ${utils.genJqSecretsReplacementSnippet
++              gitlabConfig
++              "${cfg.statePath}/config/gitlab.yml"
++          }
 +
-+     Example:
-+       recursiveGetAttrWithJqPrefix {
-+         example = [
-+           {
-+             irrelevant = "not interesting";
-+           }
-+           {
-+             ignored = "ignored attr";
-+             relevant = {
-+               secret = {
-+                 _secret = "/path/to/secret";
-+               };
-+             };
-+           }
-+         ];
-+       } "_secret" -> { ".example[1].relevant.secret" = "/path/to/secret"; }
-+  */
-+  recursiveGetAttrWithJqPrefix = item: attr:
-+    let
-+      recurse = prefix: item:
-+        if item ? ${attr} then
-+          nameValuePair prefix item.${attr}
-+        else if isAttrs item then
-+          map (name: recurse (prefix + "." + name) item.${name}) (attrNames item)
-+        else if isList item then
-+          imap0 (index: item: recurse (prefix + "[${toString index}]") item) item
-+        else
-+          [];
-+    in listToAttrs (flatten (recurse "" item));
-+
-+  /* Takes an attrset and a file path and generates a bash snippet that
-+     outputs a JSON file at the file path with all instances of
-+
-+     { _secret = "/path/to/secret" }
-+
-+     in the attrset replaced with the contents of the file
-+     "/path/to/secret" in the output JSON.
-+
-+     When a configuration option accepts an attrset that is finally
-+     converted to JSON, this makes it possible to let the user define
-+     arbitrary secret values.
-+
-+     Example:
-+       If the file "/path/to/secret" contains the string
-+       "topsecretpassword1234",
-+
-+       genJqSecretsReplacementSnippet {
-+         example = [
-+           {
-+             irrelevant = "not interesting";
-+           }
-+           {
-+             ignored = "ignored attr";
-+             relevant = {
-+               secret = {
-+                 _secret = "/path/to/secret";
-+               };
-+             };
-+           }
-+         ];
-+       } "/path/to/output.json"
-+
-+       would generate a snippet that, when run, outputs the following
-+       JSON file at "/path/to/output.json":
-+
-+       {
-+         "example": [
-+           {
-+             "irrelevant": "not interesting"
-+           },
-+           {
-+             "ignored": "ignored attr",
-+             "relevant": {
-+               "secret": "topsecretpassword1234"
-+             }
-+           }
-+         ]
-+       }
-+  */
-+  genJqSecretsReplacementSnippet = genJqSecretsReplacementSnippet' "_secret";
-+
-+  # Like genJqSecretsReplacementSnippet, but allows the name of the
-+  # attr which identifies the secret to be changed.
-+  genJqSecretsReplacementSnippet' = attr: set: output:
-+    let
-+      secrets = recursiveGetAttrWithJqPrefix set attr;
-+    in ''
-+      if [[ -h '${output}' ]]; then
-+        rm '${output}'
-+      fi
-+    ''
-+    + concatStringsSep
-+        "\n"
-+        (imap1 (index: name: "export secret${toString index}=$(<'${secrets.${name}}')")
-+               (attrNames secrets))
-+    + "\n"
-+    + "${pkgs.jq}/bin/jq >'${output}' '"
-+    + concatStringsSep
-+      " | "
-+      (imap1 (index: name: ''${name} = $ENV.secret${toString index}'')
-+             (attrNames secrets))
-+    + ''
-+      ' <<'EOF'
-+      ${builtins.toJSON set}
-+      EOF
-+    '';
- }
+           if [[ -h '${cfg.statePath}/config/secrets.yml' ]]; then
+             rm '${cfg.statePath}/config/secrets.yml'
+           fi
