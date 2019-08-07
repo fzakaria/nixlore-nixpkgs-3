@@ -1,27 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update vulkan packages
-Date: Wed, 07 Aug 2019 00:42:48 +0000
-Message-ID: <66238.rc311329575@nixpkgs.nixlore.dev>
-In-Reply-To: <66238.rc311327545@nixpkgs.nixlore.dev>
-References: <66238@nixpkgs.nixlore.dev> <66238.rc311327545@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2019 00:43:37 +0000
+Message-ID: <66238.rc311329698@nixpkgs.nixlore.dev>
+In-Reply-To: <66238.rc311327605@nixpkgs.nixlore.dev>
+References: <66238@nixpkgs.nixlore.dev> <66238.rc311327605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66238#discussion_r311329575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66238#discussion_r311329698
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/spirv-headers/default.nix b/pkgs/development/libraries/spirv-headers/default.nix
-> @@ -1,13 +1,14 @@
->  { stdenv, fetchFromGitHub, cmake }:
-> +
->  stdenv.mkDerivation rec {
-> -  name = "spirv-headers-${version}";
-> -  version = "2019.1"; # spirv-tools version whose DEPS file calls for this commit
-> +  pname = "spirv-headers";
-> +  version = "1.4.1";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13775,33 +13775,7 @@ in
+> [...]
+> -      src = fetchFromGitHub {
+> -        owner = "KhronosGroup";
+> -        repo = "glslang";
+> -        rev = "e06c7e9a515b716c731bda13f507546f107775d1";
+> -        sha256 = "04y4dd1cqdkd4qffmhgmg3agf9j07ii2w38vpp4jw53ir818bqdq";
+> -      };
+> -    });
+> -  };
 
-LunarG seem to be adhering to SemVer, as long as a major version isn't publish, it should be compatible.
-
-[It's about the vulkan-headers, but I think it's still relevant](https://www.lunarg.com/wp-content/uploads/2018/05/1.1-Compatibility-Statement_05_18.pdf)
+The glslang already has overrides of spirv-tools and spirv-headers to known good versions. Seemed redundant.
