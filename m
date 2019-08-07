@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pylibgen: 2.0.1 -> 2.0.2
-Date: Wed, 07 Aug 2019 14:45:54 +0000
-Message-ID: <66242.rc311594777@nixpkgs.nixlore.dev>
-In-Reply-To: <66242.patch.cbb40892ca8e@nixpkgs.nixlore.dev>
-References: <66242@nixpkgs.nixlore.dev> <66242.patch.cbb40892ca8e@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2019 14:47:52 +0000
+Message-ID: <66242.rc311595929@nixpkgs.nixlore.dev>
+In-Reply-To: <66242.rc311594777@nixpkgs.nixlore.dev>
+References: <66242@nixpkgs.nixlore.dev> <66242.rc311594777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66242#discussion_r311594777
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66242#discussion_r311595929
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  # no tests in PyPI tarball
 > +  # too lazy to add pre-commit package
 
-what does this mean, we have `gitAndTools.pre-commit` maybe you can use `toPythonModule`?
+there's a seperate pypi package with the same name. I was trying to go home and just wanted to push the progress. I guess i didn't have to open a pr... xD
