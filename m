@@ -1,38 +1,76 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fsharp41: 4.1.7 -> 4.1.34; mono = mono6
-Date: Wed, 07 Aug 2019 22:17:11 +0000
-Message-ID: <66299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mono6: init at 6.0.0.313
+Date: Wed, 07 Aug 2019 22:17:12 +0000
+Message-ID: <66299.patch.3916f79ce57b@nixpkgs.nixlore.dev>
+In-Reply-To: <66299@nixpkgs.nixlore.dev>
+References: <66299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66299/commits/3916f79ce57b211542a95f29b8a117cba0a13f21
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update another consumer of mono4. Together with https://github.com/NixOS/nixpkgs/pull/66255, there should be no uses of mono4 left in the nixpkgs tree.
-
-Depends on https://github.com/NixOS/nixpkgs/pull/66134 for msbuild.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @thoughtpolice @7c6f434c
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66299
-base-commit: 47b551c6a854a049045455f8ab1b8750e7b00625
+ pkgs/development/compilers/mono/6.nix       | 9 +++++++++
+ pkgs/development/compilers/mono/generic.nix | 8 +++++---
+ pkgs/top-level/all-packages.nix             | 5 +++++
+ 3 files changed, 19 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/compilers/mono/6.nix
+
+diff --git a/pkgs/development/compilers/mono/6.nix b/pkgs/development/compilers/mono/6.nix
+new file mode 100644
+index 000000000000..ec91d7e979c1
+--- /dev/null
++++ b/pkgs/development/compilers/mono/6.nix
+@@ -0,0 +1,9 @@
++{ callPackage, Foundation, libobjc }:
++
++callPackage ./generic.nix (rec {
++  inherit Foundation libobjc;
++  version = "6.0.0.313";
++  srcArchiveSuffix = "tar.xz";
++  sha256 = "0l0cd6q5xh1vdm6zr78rkfqdsmrgzanjgpxvgig0pyd3glfyjim9";
++  enableParallelBuilding = true;
++})
+diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+index 43ef5d4b62d1..6b5c15642a5c 100644
+--- a/pkgs/development/compilers/mono/generic.nix
++++ b/pkgs/development/compilers/mono/generic.nix
+@@ -1,14 +1,16 @@
+-{ stdenv, fetchurl, bison, pkgconfig, glib, gettext, perl, libgdiplus, libX11, callPackage, ncurses, zlib, withLLVM ? false, cacert, Foundation, libobjc, python, version, sha256, autoconf, libtool, automake, cmake, which, enableParallelBuilding ? true }:
++{ stdenv, fetchurl, bison, pkgconfig, glib, gettext, perl, libgdiplus, libX11, callPackage, ncurses, zlib, withLLVM ? false, cacert, Foundation, libobjc, python, version, sha256, autoconf, libtool, automake, cmake, which
++, enableParallelBuilding ? true
++, srcArchiveSuffix ? "tar.bz2"
++}:
+ 
+ let
+   llvm     = callPackage ./llvm.nix { };
+ in
+ stdenv.mkDerivation rec {
+   name = "mono-${version}";
+-
+   src = fetchurl {
+     inherit sha256;
+-    url = "https://download.mono-project.com/sources/mono/${name}.tar.bz2";
++    url = "https://download.mono-project.com/sources/mono/${name}.${srcArchiveSuffix}";
+   };
+ 
+   buildInputs =
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 31b0622d656f..60abd188a5fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8105,6 +8105,11 @@ in
+     inherit (darwin.apple_sdk.frameworks) Foundation;
+   };
+ 
++  mono6 = callPackage ../development/compilers/mono/6.nix {
++    inherit (darwin) libobjc;
++    inherit (darwin.apple_sdk.frameworks) Foundation;
++  };
++
+   monoDLLFixer = callPackage ../build-support/mono-dll-fixer { };
+ 
+   mosml = callPackage ../development/compilers/mosml { };
