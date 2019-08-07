@@ -1,17 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitlbee-mastodon: init at 1.4.2
-Date: Wed, 07 Aug 2019 14:28:47 +0000
-Message-ID: <64584.r272003367@nixpkgs.nixlore.dev>
-In-Reply-To: <64584@nixpkgs.nixlore.dev>
-References: <64584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syncthing: 1.1.4 -> 1.2.0
+Date: Wed, 07 Aug 2019 15:53:04 +0000
+Message-ID: <64730.c519158325@nixpkgs.nixlore.dev>
+In-Reply-To: <64730@nixpkgs.nixlore.dev>
+References: <64730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64584#pullrequestreview-272003367
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64730#issuecomment-519158325
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+@emmanuelrosa why was this closed?
