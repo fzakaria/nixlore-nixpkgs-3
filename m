@@ -1,13 +1,13 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update noweb (and icon-lang)
-Date: Wed, 07 Aug 2019 21:17:16 +0000
-Message-ID: <53734.rc311767095@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2019 21:22:57 +0000
+Message-ID: <53734.rc311769232@nixpkgs.nixlore.dev>
 In-Reply-To: <53734.rc311746377@nixpkgs.nixlore.dev>
 References: <53734@nixpkgs.nixlore.dev> <53734.rc311746377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r311767095
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r311769232
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -}
 > +}; in noweb // { passthru.pkgs = [ noweb.tex ]; }
 
-If you ever need a recursive attrset where a `let` binding is awkward you can also use `lib.fix`:
-
-```nix
-lib.fix (self: stdenv.mkDerivation rec {
-  # …
-  passthru.pkgs = [ self.tex ];
-  # …
-})
-```
-
-But in this case the `let` binding is probably easier to understand.
+Awesome! Thanks so much for all this feedback. I'll definitely add that pattern to my repertoire.
