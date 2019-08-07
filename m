@@ -1,47 +1,56 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/55] emacs-packages: Remove htmlize from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:38 +0000
-Message-ID: <66301.patch.6b2f17773730@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/55] emacs-packages: Remove idris from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:39 +0000
+Message-ID: <66301.patch.26af6f335bde@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/6b2f177737305a03095685a0615055b7c4b61083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/26af6f335bdeb92bf25f75ad7d6e5678501f4dfc
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/htmlize/default.nix   | 22 -------------------
- 1 file changed, 22 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/htmlize/default.nix
+ .../editors/emacs-modes/idris/default.nix     | 31 -------------------
+ 1 file changed, 31 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/idris/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/htmlize/default.nix b/pkgs/applications/editors/emacs-modes/htmlize/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/idris/default.nix b/pkgs/applications/editors/emacs-modes/idris/default.nix
 deleted file mode 100644
-index c16f449c3a24..000000000000
---- a/pkgs/applications/editors/emacs-modes/htmlize/default.nix
+index 2e168b3abf7f..000000000000
+--- a/pkgs/applications/editors/emacs-modes/idris/default.nix
 +++ /dev/null
-@@ -1,22 +0,0 @@
--{ stdenv, fetchFromGitHub }:
+@@ -1,31 +0,0 @@
+-{ stdenv, fetchurl, emacs }:
 -
--stdenv.mkDerivation {
--  name = "htmlize-1.47";
+-stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
+-  pname = "idris-mode";
+-  version = "0.9.18";
 -
--  src = fetchFromGitHub {
--    owner = "emacsmirror";
--    repo = "htmlize";
--    rev = "release/1.47";
--    name = "htmlize-1.47-src";
--    sha256 = "1vkqxgirc82vc44g7xhhr041arf93yirjin3h144kjyfkgkplnkp";
+-  src = fetchurl {
+-    url = "https://github.com/idris-hackers/${pname}/archive/${version}.tar.gz";
+-    sha256 = "06rw5lrxqqnw0kni3x9jm73x352d1vb683d41v8x3yzqfa2sxmwg";
 -  };
 -
+-  buildInputs = [ emacs ];
+-
+-  buildPhase = ''
+-    emacs -L . --batch -f batch-byte-compile *.el
+-  '';
+-
 -  installPhase = ''
--     mkdir -p $out/share/emacs/site-lisp
--     cp htmlize.el $out/share/emacs/site-lisp/
+-    install -d $out/share/emacs/site-lisp
+-    install *.el *.elc $out/share/emacs/site-lisp
 -  '';
 -
 -  meta = {
--    description = "Convert buffer text and decorations to HTML";
+-    description = "Emacs major mode for Idris";
+-    homepage = https://github.com/idris-hackers/idris-mode;
+-    license = stdenv.lib.licenses.gpl3;
+-
+-    platforms = stdenv.lib.platforms.all;
 -  };
 -}
