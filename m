@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] linuxkit-builder
-Date: Sat, 03 Aug 2019 15:04:26 +0000
-Message-ID: <29628.c517931219@nixpkgs.nixlore.dev>
-In-Reply-To: <29628@nixpkgs.nixlore.dev>
-References: <29628@nixpkgs.nixlore.dev>
+Subject: Re: structured-haskell-mode is missing the elisp files
+Date: Wed, 07 Aug 2019 20:40:25 +0000
+Message-ID: <29929.c519260506@nixpkgs.nixlore.dev>
+In-Reply-To: <29929@nixpkgs.nixlore.dev>
+References: <29929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29628#issuecomment-517931219
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29929#issuecomment-519260506
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this pull request?
+This is no longer the case.
