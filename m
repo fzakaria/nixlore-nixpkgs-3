@@ -1,15 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_gui broken at run-time: Could not find the Qt platform plugin "xcb" in ""
-Date: Wed, 07 Aug 2019 09:52:15 +0000
-Message-ID: <66259.c519027225@nixpkgs.nixlore.dev>
-In-Reply-To: <66259@nixpkgs.nixlore.dev>
-References: <66259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.jug: 1.6.8 -> 1.6.9
+Date: Wed, 07 Aug 2019 09:54:20 +0000
+Message-ID: <66261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66259#issuecomment-519027225
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66261
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is due to #65399 cc @MarcWeber . Fix is probably to just replace `stdenv.mkDerivation` by an explicitly imported  `mkDerivation`.
+Removes the need to patch the code for NumPy 1.17.0
+
+
+See the discussion at https://github.com/NixOS/nixpkgs/pull/66078
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66261
+base-commit: 8b85de318dbd8733cd89076f7c1a9678cd188235
