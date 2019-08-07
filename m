@@ -1,33 +1,64 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgsolver: init at 4.1
-Date: Wed, 07 Aug 2019 17:38:57 +0000
-Message-ID: <66287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgsolver: init at 4.1
+Date: Wed, 07 Aug 2019 17:38:58 +0000
+Message-ID: <66287.patch.378228397817@nixpkgs.nixlore.dev>
+In-Reply-To: <66287@nixpkgs.nixlore.dev>
+References: <66287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66287/commits/378228397817a31563b5576db3098514dd313de8
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New package for nixpkgs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66287
-base-commit: 55aa81a5c5d4d2d342bef8c25fd08a337027c76f
+ .../ocaml-modules/pgsolver/default.nix        | 25 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/pgsolver/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/pgsolver/default.nix b/pkgs/development/ocaml-modules/pgsolver/default.nix
+new file mode 100644
+index 000000000000..df4b103196aa
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/pgsolver/default.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchFromGitHub, buildOasisPackage, ounit, minisat, tcslib, ocaml-sat-solvers, num, ocaml_extlib }:
++
++buildOasisPackage rec {
++  pname = "pgsolver";
++  version = "4.1";
++
++  minimumSupportedOCamlVersion = "4.03.0";
++
++  src = fetchFromGitHub {
++    owner  = "tcsprojects";
++    repo   = "pgsolver";
++    rev    = "v${version}";
++    sha256 = "16skrn8qql9djpray25xv66rjgfl20js5wqnxyq1763nmyizyj8a";
++  };
++
++  buildInputs = [ ounit ];
++  propagatedBuildInputs = [ num tcslib ocaml_extlib ocaml-sat-solvers minisat ];
++
++  meta = {
++    homepage = https://github.com/tcsprojects/pgsolver;
++    description = "A collection of tools for generating, manipulating and - most of all - solving parity games";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ mgttlinger ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 525f417a5b4c..b5ec6ed335b2 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -577,6 +577,8 @@ let
+ 
+     ounit = callPackage ../development/ocaml-modules/ounit { };
+ 
++    pgsolver = callPackage ../development/ocaml-modules/pgsolver { };
++
+     piqi = callPackage ../development/ocaml-modules/piqi {
+       base64 = base64_2;
+     };
