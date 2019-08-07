@@ -1,15 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjfx: fix build
-Date: Wed, 07 Aug 2019 10:39:22 +0000
-Message-ID: <66228.merged.1565174362@nixpkgs.nixlore.dev>
-In-Reply-To: <66228@nixpkgs.nixlore.dev>
-References: <66228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexibee: init at 2019.2.5
+Date: Wed, 07 Aug 2019 10:39:24 +0000
+Message-ID: <66258.rc311484874@nixpkgs.nixlore.dev>
+In-Reply-To: <66258.patch.202399f34e82@nixpkgs.nixlore.dev>
+References: <66258@nixpkgs.nixlore.dev> <66258.patch.202399f34e82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66228
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66258#discussion_r311484874
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de5b58a1a4455f6704d243ac18d943aa4a08207f.
+> diff --git a/pkgs/applications/office/flexibee/default.nix b/pkgs/applications/office/flexibee/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  installPhase = ''
+> +    cp -R usr/share/flexibee/ $out/
+> +    install -Dm 755 usr/bin/flexibee $out/bin/.flexibee-wrapped
+> +    makeWrapper $out/bin/.flexibee-wrapped $out/bin/flexibee \
+> +        --set JAVA_HOME "${jre}"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+
+Please add `platforms`.
