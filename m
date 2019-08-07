@@ -1,59 +1,79 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/55] emacs-packages: Remove calfw from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:21 +0000
-Message-ID: <66301.patch.588adcc20e7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/55] emacs-packages: Remove cask from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:22 +0000
+Message-ID: <66301.patch.d3bc11da929c@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/588adcc20e7ba9788ceb8c5c27a68f76d136f60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/d3bc11da929c0126ea442abb115efb167b602b75
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/calfw/default.nix     | 34 -------------------
- 1 file changed, 34 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/calfw/default.nix
+ .../editors/emacs-modes/cask/default.nix      | 54 -------------------
+ 1 file changed, 54 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/cask/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/calfw/default.nix b/pkgs/applications/editors/emacs-modes/calfw/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/cask/default.nix b/pkgs/applications/editors/emacs-modes/cask/default.nix
 deleted file mode 100644
-index b8c61bb97af6..000000000000
---- a/pkgs/applications/editors/emacs-modes/calfw/default.nix
+index 34120db6aa70..000000000000
+--- a/pkgs/applications/editors/emacs-modes/cask/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{ fetchgit, stdenv, emacs }:
--
--# TODO: byte-compile in build phase - a buildEmacsPackage that does
--# that would be nice
+@@ -1,54 +0,0 @@
+-{ stdenv, fetchFromGitHub, emacs, python }:
 -
 -stdenv.mkDerivation rec {
--  name = "calfw-1.3-5-ga9b6615";
+-  version = "0.8.4";
+-  name = "cask-${version}";
 -
--  src = fetchgit {
--    url = "git://github.com/kiwanami/emacs-calfw.git";
--    rev = "a9b6615b6666bbebe78257c557fd9a2e3a325d8d";
--    sha256 = "524acc8fec7e64ebe0d370ddb1d96eee6a409d650b79011fa910c35225a7f393";
+-  src = fetchFromGitHub {
+-    owner = "cask";
+-    repo = "cask";
+-    rev = "v${version}";
+-    sha256 = "1p37lq8xpyq0rc7phxgsw3b73h8vf9rkpa5959rb5k46w6ps9686";
 -  };
 -
--  buildInputs = [ emacs ];
+-  buildInputs = [ emacs python ];
 -
--  installPhase =
--    ''
--       mkdir -p "$out/share/doc/${name}"
--       cp -v readme.md "$out/share/doc/${name}"
+-  # byte-compiling emacs files automatically triggers cask's bootstrap
+-  # mechanism, what we don't want.
+-  dontBuild = true;
 -
--       mkdir -p "$out/share/emacs/site-lisp/"
--       cp *.el "$out/share/emacs/site-lisp/"
--    '';
+-  installPhase = ''
+-    install -d "$out/share/emacs/site-lisp"
+-    install cask*.el* "$out/share/emacs/site-lisp"
 -
--  meta = {
--    description = "A calendar framework for Emacs";
+-    install -d "$out/bin"
+-    install bin/cask "$out/bin"
 -
--    license = stdenv.lib.licenses.gpl3Plus;
+-    # We also need to install cask's templates in order for 'cask
+-    # init' to work properly.
+-    install -d "$out/templates"
+-    install templates/* "$out/templates"
 -
--    maintainers = with stdenv.lib.maintainers; [ ];
--    platforms = stdenv.lib.platforms.unix;
+-    # In order to work with cask's hard coded file paths (during bootstrap),
+-    # we have to create these links.
+-    ln -s "$out/share/emacs/site-lisp/"* "$out"
+-
+-    # This file disables cask's self-updating function.
+-    touch "$out/.no-upgrade"
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Project management tool for Emacs";
+-    longDescription =
+-      ''
+-        Cask is a project management tool for Emacs that helps automate the
+-        package development cycle; development, dependencies, testing,
+-        building, packaging and more. Cask can also be used to manage
+-        dependencies for your local Emacs configuration.
+-      '';
+-    homepage = https://github.com/cask/cask;
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.all;
+-    maintainers = [ ];
 -  };
 -}
