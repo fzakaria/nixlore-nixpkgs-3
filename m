@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calls: init at 0.0.1
-Date: Wed, 07 Aug 2019 21:36:13 +0000
-Message-ID: <65362.c519278093@nixpkgs.nixlore.dev>
-In-Reply-To: <65362@nixpkgs.nixlore.dev>
-References: <65362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
+Date: Wed, 07 Aug 2019 22:13:23 +0000
+Message-ID: <65247.rc311785365@nixpkgs.nixlore.dev>
+In-Reply-To: <65247.rc311605592@nixpkgs.nixlore.dev>
+References: <65247@nixpkgs.nixlore.dev> <65247.rc311605592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65362#issuecomment-519278093
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#discussion_r311785365
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+> @@ -87,32 +57,16 @@ let result = stdenv.mkDerivation rec {
+> [...]
+> -    find $out -type f -perm -0100 \
+> -        -exec patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+> -        --set-rpath "$rpath" {} \;
+> -
+> -    find $out -name "*.so" -exec patchelf --set-rpath "$rpath" {} \;
+> -  '';
+> -
+> -  rpath = stdenv.lib.strings.makeLibraryPath libraries;
 
-https://discourse.nixos.org/t/github-label-for-prs-for-librem-5-related-packages/3653/3
+`autoPatchelfHook` does this now
