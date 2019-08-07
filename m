@@ -1,44 +1,84 @@
 From: "magenbluten" <magenbluten@codemonkey.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dpdk: 17.11.2 -> 19.05
-Date: Wed, 07 Aug 2019 06:18:27 +0000
-Message-ID: <66250.patch.3812fc96b54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pktgen: 3.5.0 -> 3.7.2
+Date: Wed, 07 Aug 2019 06:18:28 +0000
+Message-ID: <66250.patch.7c534798a673@nixpkgs.nixlore.dev>
 In-Reply-To: <66250@nixpkgs.nixlore.dev>
 References: <66250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66250/commits/3812fc96b54dcf3e3410ba12509204486312c2f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66250/commits/7c534798a6739e122e20692d10ab8d22f84a9872
 X-GitHub-Login: magenbluten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/dpdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/pktgen/default.nix | 32 ++++++-----------------
+ 1 file changed, 8 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index 13614493f610..888f446175da 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -8,11 +8,11 @@ let
+diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
+index 0d92c7c69098..157bd02a06c6 100644
+--- a/pkgs/os-specific/linux/pktgen/default.nix
++++ b/pkgs/os-specific/linux/pktgen/default.nix
+@@ -1,33 +1,23 @@
+ { stdenv, lib, fetchurl, pkgconfig
+-, dpdk, libpcap, numactl, utillinux
+-, gtk2, withGtk ? false
++, dpdk, libpcap, lua5_3, numactl, utillinux
++, gtk2, which, withGtk ? false
+ }:
  
+ let
+ 
+-  # pktgen needs a specific version of lua to apply its patch (see lib/lua/Makefile).
+-  lua = rec {
+-    name = "lua-5.3.4";
+-    basename = name + ".tar.gz";
+-    src = fetchurl {
+-      url = "https://www.lua.org/ftp/${basename}";
+-      sha256 = "0320a8dg3aci4hxla380dx1ifkw8gj4gbw5c4dz41g1kh98sm0gn";
+-    };
+-  };
+-
  in stdenv.mkDerivation rec {
-   name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
--  version = "17.11.2";
-+  version = "19.05";
+   pname = "pktgen";
+-  version = "3.5.0";
++  version = "3.7.2";
  
    src = fetchurl {
-     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
--    sha256 = "19m5l3jkrns8r1zbjb6ry18w50ff36kbl5b5g6pfcp9p57sfisd2";
-+    sha256 = "1pvxyjx2fpsf15fi8vz7zfkaywihck2yd4ck525w76fl15irw3f8";
+-    url = "http://dpdk.org/browse/apps/pktgen-dpdk/snapshot/pktgen-${version}.tar.xz";
+-    sha256 = "1gy99jr9dbwzi9pd3w5k673h3pfnbkz6rbzmrkwcyis72pnphy5z";
++    url = "http://dpdk.org/browse/apps/pktgen-dpdk/snapshot/${pname}-${version}.tar.xz";
++    sha256 = "03k7h4j2lsrh6b7477hgn87ljrjh2673ncffx9v261bx1ns54y7w";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
-@@ -59,6 +59,6 @@ EOF
-     homepage = http://dpdk.org/;
-     license = with licenses; [ lgpl21 gpl2 bsd2 ];
-     platforms =  [ "x86_64-linux" ];
--    maintainers = with maintainers; [ domenkozar orivej ];
-+    maintainers = with maintainers; [ domenkozar magenbluten orivej ];
-   };
- }
+-  nativeBuildInputs = stdenv.lib.optionals withGtk [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ];
+ 
+   buildInputs =
+-    [ dpdk libpcap numactl ]
++    [ dpdk libpcap lua5_3 numactl which ]
+     ++ stdenv.lib.optionals withGtk [gtk2];
+ 
+   RTE_SDK = "${dpdk}/share/dpdk";
+@@ -37,19 +27,13 @@ in stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = [ "-msse3" ];
+ 
+   postPatch = let dpdkMajor = lib.versions.major dpdk.version; in ''
+-    substituteInPlace app/Makefile --replace 'yy :=' 'yy := ${dpdkMajor} #'
+     substituteInPlace lib/common/lscpu.h --replace /usr/bin/lscpu ${utillinux}/bin/lscpu
+-
+-    ln -s ${lua.src} lib/lua/${lua.basename}
+-    make -C lib/lua get_tarball # unpack and patch
+-    substituteInPlace lib/lua/${lua.name}/src/luaconf.h --replace /usr/local $out
+   '';
+ 
+   installPhase = ''
+     install -d $out/bin
+     install -m 0755 app/${RTE_TARGET}/pktgen $out/bin
+-    install -d $out/lib/lua/5.3
+-    install -m 0644 Pktgen.lua $out/lib/lua/5.3
++    install -m 0644 Pktgen.lua $out/bin
+   '';
+ 
+   enableParallelBuilding = true;
