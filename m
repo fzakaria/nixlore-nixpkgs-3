@@ -1,27 +1,35 @@
 From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: init at 1.0.M1c alpha
-Date: Wed, 07 Aug 2019 20:41:16 +0000
-Message-ID: <66249.rc311753690@nixpkgs.nixlore.dev>
-In-Reply-To: <66249.rc311720028@nixpkgs.nixlore.dev>
-References: <66249@nixpkgs.nixlore.dev> <66249.rc311720028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add virusdave
+Date: Wed, 07 Aug 2019 20:48:25 +0000
+Message-ID: <66297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66249#discussion_r311753690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66297
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    }
-> +  else
-> +    fetchurl {
-> +      url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/unison-linux64.tar.gz";
-> +      sha256 = "1iwynqnp1i39pyq9wc01x7y22y1qa0rrjlx40jjdgnj23y1r6jk4";
-> +    };
-> +
-> +  phases = "installPhase";
+###### Motivation for this change
 
-This doesn't work.  It fails in "unpacking sources" phase, since no directory is actually created.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66297
+base-commit: b75a2e436071835bf3c5b1bd2720cb1c3bf5c7f7
