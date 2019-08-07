@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_gui broken at run-time: Could not find the Qt platform plugin "xcb" in ""
-Date: Wed, 07 Aug 2019 10:04:11 +0000
-Message-ID: <66259.c519031406@nixpkgs.nixlore.dev>
-In-Reply-To: <66259@nixpkgs.nixlore.dev>
-References: <66259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make hostname in tests overridable
+Date: Wed, 07 Aug 2019 10:12:16 +0000
+Message-ID: <66257.merged.1565172736@nixpkgs.nixlore.dev>
+In-Reply-To: <66257@nixpkgs.nixlore.dev>
+References: <66257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66259#issuecomment-519031406
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66257
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, opened #66262
+Merged into master as 69c7aee5fd14a03d38f2eed05f680779b74ee9fb.
