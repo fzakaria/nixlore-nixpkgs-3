@@ -1,15 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] roon-server: disable DynamicUser
-Date: Wed, 07 Aug 2019 19:12:12 +0000
-Message-ID: <66291.c519231478@nixpkgs.nixlore.dev>
-In-Reply-To: <66291@nixpkgs.nixlore.dev>
-References: <66291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: init at 1.0.M1c alpha
+Date: Wed, 07 Aug 2019 19:12:29 +0000
+Message-ID: <66249.rc311718716@nixpkgs.nixlore.dev>
+In-Reply-To: <66249.patch.4673896662e1@nixpkgs.nixlore.dev>
+References: <66249@nixpkgs.nixlore.dev> <66249.patch.4673896662e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66291#issuecomment-519231478
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66249#discussion_r311718716
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should use a normal NixOS user declaration instead then. How it is now the service would run as `root` which is no good
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -0,0 +1,43 @@
+> +{ stdenv, fetchurl, gnutar }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "unison-code-manager-${version}";
+
+```suggestion
+  pname = "unison-code-manager";
+```
