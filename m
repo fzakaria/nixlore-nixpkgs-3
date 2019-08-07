@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update noweb (and icon-lang)
-Date: Wed, 07 Aug 2019 20:03:23 +0000
-Message-ID: <53734.rc311738377@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2019 20:07:41 +0000
+Message-ID: <53734.rc311740114@nixpkgs.nixlore.dev>
 In-Reply-To: <53734.rc311502589@nixpkgs.nixlore.dev>
 References: <53734@nixpkgs.nixlore.dev> <53734.rc311502589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r311738377
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r311740114
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub {
 
-...but that's under the new url. It isn't in the README under the old url.
-
-Is this a fork or continuation? If this is the same authors then there should be some mention on the site how to get the source, right?
+It's a continuation. I guess we could try to ping Norman. Here's a relevant commit, written by Norman, the author of noweb: https://github.com/nrnrnr/noweb/commit/a2c919eb74fffea9789bb3084e9312abcc4f65d4
