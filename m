@@ -1,74 +1,73 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/55] emacs-packages: Remove darcsum from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:26 +0000
-Message-ID: <66301.patch.9ff83498eec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/55] emacs-packages: Remove ecb from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:27 +0000
+Message-ID: <66301.patch.d12e80ca4a07@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/9ff83498eec17fb1f7ca7e6a17825e2a3df10951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/d12e80ca4a07d914ff3a258e1fd1bf5d1821aade
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/darcsum/darcs_context |  7 ----
- .../editors/emacs-modes/darcsum/default.nix   | 34 -------------------
- 2 files changed, 41 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/darcsum/darcs_context
- delete mode 100644 pkgs/applications/editors/emacs-modes/darcsum/default.nix
+ .../editors/emacs-modes/ecb/default.nix       | 48 -------------------
+ 1 file changed, 48 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/ecb/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/darcsum/darcs_context b/pkgs/applications/editors/emacs-modes/darcsum/darcs_context
+diff --git a/pkgs/applications/editors/emacs-modes/ecb/default.nix b/pkgs/applications/editors/emacs-modes/ecb/default.nix
 deleted file mode 100644
-index 7e9de1ed80b5..000000000000
---- a/pkgs/applications/editors/emacs-modes/darcsum/darcs_context
+index 807bb91f850c..000000000000
+--- a/pkgs/applications/editors/emacs-modes/ecb/default.nix
 +++ /dev/null
-@@ -1,7 +0,0 @@
+@@ -1,48 +0,0 @@
+-{ fetchurl, stdenv, emacs, cedet, jdee, texinfo }:
 -
--Context:
+-stdenv.mkDerivation rec {
+-  name = "ecb-2.40";
 -
--[TAG 1.3
--Simon Michael <simon@joyful.com>**20131103203640
-- Ignore-this: d12bac373e4aa0e5ffe6c390e1dfe269
--] 
-diff --git a/pkgs/applications/editors/emacs-modes/darcsum/default.nix b/pkgs/applications/editors/emacs-modes/darcsum/default.nix
-deleted file mode 100644
-index 0a1c2c77b2a2..000000000000
---- a/pkgs/applications/editors/emacs-modes/darcsum/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--# To automatically load darcsum when needed, add the following to your emacs init file:
--#
--#   (autoload 'darcsum-changes "darcsum" nil t)
--#   (autoload 'darcsum-whatsnew "darcsum" nil t)
--#   (autoload 'darcsum-view "darcsum" nil t)
--#
--# (These lines were copied from 50darcsum.el in the darcsum repository.)
--
--
--{ fetchdarcs, stdenv }:
--
--stdenv.mkDerivation {
--  name = "darcsum-1.3";
--
--  src = fetchdarcs {
--    url = http://hub.darcs.net/simon/darcsum;
--    context = ./darcs_context;
--    sha256 = "18dyk2apmnjapd604a5njfqwjri1mc7lgjaajy9phicpibgdrwzh";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/ecb/${name}.tar.gz";
+-    sha256 = "0gp56ixfgnyk2j1fps4mk1yv1vpz81kivb3gq9f56jw4kdlhjrjs";
 -  };
 -
--  phases = [ "unpackPhase" "installPhase" ];
+-  buildInputs = [ emacs ];
+-  propagatedBuildInputs = [ cedet jdee ];
+-  propagatedUserEnvPkgs = propagatedBuildInputs;
+-
+-  patchPhase = ''
+-    sed -i "Makefile" \
+-        -e 's|CEDET[[:blank:]]*=.*$|CEDET = ${cedet}/share/emacs/site-lisp|g ;
+-            s|INSTALLINFO[[:blank:]]*=.*$|INSTALLINFO = ${texinfo}/bin/install-info|g ;
+-            s|MAKEINFO[[:blank:]]*=.*$|MAKEINFO = ${texinfo}/bin/makeinfo|g ;
+-            s|common/cedet.el|cedet.el|g'
+-  '';
 -
 -  installPhase = ''
--    install -d "$out/share/emacs/site-lisp"
--    install darcsum.el "$out/share/emacs/site-lisp"
+-    mkdir -p "$out/share/emacs/site-lisp"
+-    cp -rv *.el *.elc ecb-images "$out/share/emacs/site-lisp"
+-
+-    mkdir -p "$out/share/info"
+-    cp -v info-help/*.info* "$out/share/info"
 -  '';
 -
 -  meta = {
--    description = "A pcl-cvs like interface for managing darcs patches";
--    homepage = http://hub.darcs.net/simon/darcsum;
+-    description = "ECB, the Emacs Code browser";
+-
+-    longDescription = ''
+-      ECB stands for "Emacs Code Browser".  While Emacs already has
+-      good editing support for many modes, its browsing support is
+-      somewhat lacking.  That's where ECB comes in: it displays a
+-      number of informational windows that allow for easy source code
+-      navigation and overview.
+-    '';
+-
 -    license = stdenv.lib.licenses.gpl2Plus;
--    maintainers = [ stdenv.lib.maintainers.falsifian ];
+-
+-    homepage = http://ecb.sourceforge.net/;
+-
+-    maintainers = [ ];
 -  };
 -}
