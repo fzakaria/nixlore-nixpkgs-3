@@ -1,19 +1,15 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgewars: 0.9.25 -> 1.0.0-beta1
-Date: Wed, 07 Aug 2019 19:11:34 +0000
-Message-ID: <66289.r272172284@nixpkgs.nixlore.dev>
-In-Reply-To: <66289@nixpkgs.nixlore.dev>
-References: <66289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ideogram: init at 1.2.2
+Date: Wed, 07 Aug 2019 19:11:55 +0000
+Message-ID: <66283.c519231372@nixpkgs.nixlore.dev>
+In-Reply-To: <66283@nixpkgs.nixlore.dev>
+References: <66283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66289#pullrequestreview-272172284
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66283#issuecomment-519231372
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-this looks good to me
-
-Reviewed-by: kragniz <kragniz@users.noreply.github.com>
+emojis for everyone @teto :rofl:
