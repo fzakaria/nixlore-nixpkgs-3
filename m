@@ -1,24 +1,36 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: fix build
-Date: Wed, 07 Aug 2019 04:42:58 +0000
-Message-ID: <66229.rc311366344@nixpkgs.nixlore.dev>
-In-Reply-To: <66229.patch.f349b792ca50@nixpkgs.nixlore.dev>
-References: <66229@nixpkgs.nixlore.dev> <66229.patch.f349b792ca50@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unison-ucm: init at 1.0.M1c alpha
+Date: Wed, 07 Aug 2019 04:44:48 +0000
+Message-ID: <66249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66229#discussion_r311366344
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66249
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-> @@ -49,8 +49,7 @@ stdenv.mkDerivation rec {
->    ]);
->  
->    qtWrapperArgs = [
-> -    "--prefix PYTHONPATH: $PYTHONPATH"
-> -    "--prefix PATH: ${poppler_utils.out}/bin}"
-> +    "--prefix PATH : ${poppler_utils.out}/bin}"
+###### Motivation for this change
+Introducing the unison code manager.  Previously available via homebrew only.
 
-What is the `}` after `bin` for?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66249
+base-commit: 4ff9a48398f1e3ebf8e6ea315b326f66bfd6ae0e
