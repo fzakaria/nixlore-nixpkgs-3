@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Optionalize more kernel features
-Date: Wed, 10 Jul 2019 06:48:03 +0000
-Message-ID: <19194.closed.1562741283@nixpkgs.nixlore.dev>
-In-Reply-To: <19194@nixpkgs.nixlore.dev>
-References: <19194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: deprecation, warnRenamed, release constants
+Date: Wed, 07 Aug 2019 21:14:36 +0000
+Message-ID: <19315.c519271698@nixpkgs.nixlore.dev>
+In-Reply-To: <19315@nixpkgs.nixlore.dev>
+References: <19315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19194
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19315#issuecomment-519271698
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any updates on this pull request, please?
