@@ -1,22 +1,31 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
-Date: Wed, 07 Aug 2019 19:21:35 +0000
-Message-ID: <66274.rc311722283@nixpkgs.nixlore.dev>
-In-Reply-To: <66274.rc311653037@nixpkgs.nixlore.dev>
-References: <66274@nixpkgs.nixlore.dev> <66274.rc311653037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: init at 1.0.M1c alpha
+Date: Wed, 07 Aug 2019 19:23:42 +0000
+Message-ID: <66249.rc311723102@nixpkgs.nixlore.dev>
+In-Reply-To: <66249.patch.4673896662e1@nixpkgs.nixlore.dev>
+References: <66249@nixpkgs.nixlore.dev> <66249.patch.4673896662e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r311722283
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66249#discussion_r311723102
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
-> @@ -263,12 +263,37 @@ in rec {
->        description = "Shell commands executed as the service's main process.";
->      };
->  
-> +    scriptFullPrivileges = mkOption {
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      {
+> +        email = "dave.nicponski@gmail.com";
+> +        github = "virusdave";
+> +        name = "Dave Nicponski";
+> +      }
+> +    ];
+> +
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-My fear was that without it, it would lead to module local hacks instead - this is how I personally solved it in a yet-to-be-finished module that I worked on before this. Maybe I'm wrong, though. I would of course prefer if these options weren't needed at all.
+```suggestion
+    platforms = [ "x86_64-darwin" "x86_64-linux" ];
+```
+
+binary package that only supports these platforms
