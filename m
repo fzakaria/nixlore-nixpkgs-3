@@ -1,35 +1,44 @@
-From: "magenbluten" <magenbluten@users.noreply.github.com>
+From: "magenbluten" <magenbluten@codemonkey.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dpdk update and dpdk 17.11 lts init
-Date: Wed, 07 Aug 2019 06:18:26 +0000
-Message-ID: <66250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dpdk: 17.11.2 -> 19.05
+Date: Wed, 07 Aug 2019 06:18:27 +0000
+Message-ID: <66250.patch.3812fc96b54d@nixpkgs.nixlore.dev>
+In-Reply-To: <66250@nixpkgs.nixlore.dev>
+References: <66250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66250/commits/3812fc96b54dcf3e3410ba12509204486312c2f1
 X-GitHub-Login: magenbluten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update `dpdk` to the current version. in order to not break the `odp-dpdk` package an aditional dpdk_17_11 package was introduced.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @abuibrahim @Lassulus
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66250
-base-commit: 8040e5c13b7dbf65c8fc9b55330ed96dc91175f1
+ pkgs/os-specific/linux/dpdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index 13614493f610..888f446175da 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -8,11 +8,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
+-  version = "17.11.2";
++  version = "19.05";
+ 
+   src = fetchurl {
+     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "19m5l3jkrns8r1zbjb6ry18w50ff36kbl5b5g6pfcp9p57sfisd2";
++    sha256 = "1pvxyjx2fpsf15fi8vz7zfkaywihck2yd4ck525w76fl15irw3f8";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -59,6 +59,6 @@ EOF
+     homepage = http://dpdk.org/;
+     license = with licenses; [ lgpl21 gpl2 bsd2 ];
+     platforms =  [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ domenkozar orivej ];
++    maintainers = with maintainers; [ domenkozar magenbluten orivej ];
+   };
+ }
