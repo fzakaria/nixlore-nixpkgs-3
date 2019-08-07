@@ -1,53 +1,55 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/55] emacs-packages: Remove tuareg from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:58:03 +0000
-Message-ID: <66301.patch.8a6932bc3d4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/55] emacs-packages: Remove writegood from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:58:04 +0000
+Message-ID: <66301.patch.38edd7b05a9f@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/8a6932bc3d4fcf9e3c929373068a4fc831a4e1a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/38edd7b05a9f173094436162c76c3c931bdc4c4d
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/tuareg/default.nix    | 28 -------------------
- 1 file changed, 28 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/tuareg/default.nix
+ .../editors/emacs-modes/writegood/default.nix | 30 -------------------
+ 1 file changed, 30 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/writegood/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/tuareg/default.nix b/pkgs/applications/editors/emacs-modes/tuareg/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/writegood/default.nix b/pkgs/applications/editors/emacs-modes/writegood/default.nix
 deleted file mode 100644
-index be03938f8a53..000000000000
---- a/pkgs/applications/editors/emacs-modes/tuareg/default.nix
+index 6d0631a4cb83..000000000000
+--- a/pkgs/applications/editors/emacs-modes/writegood/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--{ stdenv, fetchzip, emacs }:
+@@ -1,30 +0,0 @@
+-{stdenv, fetchurl, emacs}:
 -
--# this package installs the emacs-mode which
--# resides in the ocaml compiler sources.
--
--let version = "2.0.9";
+-let version = "2.0.2";
 -
 -in stdenv.mkDerivation {
--  name = "tuareg-mode-${version}";
--  src = fetchzip {
--    url = "https://github.com/ocaml/tuareg/releases/download/${version}/tuareg-${version}.tar.gz";
--    sha256 = "13rh5ddwvwwz5jf0n3wagc5m9zq4cbaylnsknzjalryyvipwfyh3";
--  }; 
+-  name = "writegood-mode-${version}";
+-  src = fetchurl {
+-    url = "https://github.com/bnbeckwith/writegood-mode/archive/v${version}.tar.gz";
+-    sha256 = "1ilbqj24vzpfh9n1wph7idj0914ga290jkpv9kr1pff3a0v5hf6k";
+-  };
 -
 -  buildInputs = [ emacs ];
 -
+-  buildPhase = ''
+-    emacs -L . --batch -f batch-byte-compile *.el
+-  '';
+-
 -  installPhase = ''
--    mkdir -p "$out/share/emacs/site-lisp"
--    cp *.el *.elc  "$out/share/emacs/site-lisp"
+-    install -d $out/share/emacs/site-lisp
+-    install *.el *.elc $out/share/emacs/site-lisp
 -  '';
 -
 -  meta = {
--    homepage =  https://github.com/ocaml/tuareg;
--    description = "OCaml mode package for Emacs";
--    platforms = stdenv.lib.platforms.unix;
--    license = stdenv.lib.licenses.gpl2Plus;
+-    description = "Emacs minor mode that aids in finding common writing problems";
+-    homepage = https://github.com/bnbeckwith/writegood-mode;
+-    platforms = stdenv.lib.platforms.all;
+-    maintainers = [ stdenv.lib.maintainers.pSub ];
+-    license = stdenv.lib.licenses.gpl3;
 -  };
 -}
