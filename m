@@ -1,63 +1,26 @@
-From: "Manuel Mendez" <mmendez534@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.git-revise: init at 0.4.2
-Date: Wed, 07 Aug 2019 16:08:42 +0000
-Message-ID: <66280.patch.55f2e5e69892@nixpkgs.nixlore.dev>
-In-Reply-To: <66280@nixpkgs.nixlore.dev>
-References: <66280@nixpkgs.nixlore.dev>
+Subject: Re: Setting CPU freq has no effect
+Date: Wed, 07 Aug 2019 16:10:16 +0000
+Message-ID: <66278.c519165060@nixpkgs.nixlore.dev>
+In-Reply-To: <66278@nixpkgs.nixlore.dev>
+References: <66278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66280/commits/55f2e5e69892c160af2a95491897ba3918f19e27
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66278#issuecomment-519165060
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/git-revise/default.nix     | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/git-revise/default.nix
+It works with a i7-7500U (2.70GHz base freq, 3.50GHz turbo boost).
 
-diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
-new file mode 100644
-index 000000000000..2df835ff8320
---- /dev/null
-+++ b/pkgs/development/python-modules/git-revise/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchPypi, buildPythonPackage
-+, black, pylint, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "git-revise";
-+  version = "0.4.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1mq1fh8m6jxl052d811cgpl378hiq20a8zrhdjn0i3dqmxrcb8vs";
-+  };
-+
-+  checkInputs = [
-+    black pylint pytest
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/mystor/git-revise;
-+    license = [ licenses.mit ];
-+    description = "A handy tool for doing efficient in-memory commit rebases & fixups";
-+    maintainers = [ maintainers.mmlb ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d782de82e4d6..30a1064507a8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2306,6 +2306,8 @@ in {
-     inherit (pkgs.gitAndTools) git-annex;
-   };
- 
-+  git-revise = callPackage ../development/python-modules/git-revise { };
-+
-   python-gitlab = callPackage ../development/python-modules/python-gitlab { };
- 
-   google-cloud-sdk = callPackage ../tools/admin/google-cloud-sdk { };
+11% -> 400 MHz (min freq)
+20% -> 700 MHz
+40% -> 1400 MHz
+60% -> 2100 MHz
+80% -> 2800 MHz
+100% -> 2630 - 2750 MHz (base freq)
+
+I think it should be documented somewhere which CPUs support that. I havn't found anything on the internet. Probably in the linux kernel doc.
+
+So, can someone confirm that i'm right that lower-end Intel CPUs don't support this or is it a bug that we can fix?
