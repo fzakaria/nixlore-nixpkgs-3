@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim fails to build on aarch64
-Date: Sat, 13 Jul 2019 21:45:42 +0000
-Message-ID: <45026.closed.1563054342@nixpkgs.nixlore.dev>
-In-Reply-To: <45026@nixpkgs.nixlore.dev>
-References: <45026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: set broadcast address
+Date: Wed, 07 Aug 2019 21:14:40 +0000
+Message-ID: <45003.c519271725@nixpkgs.nixlore.dev>
+In-Reply-To: <45003@nixpkgs.nixlore.dev>
+References: <45003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45026
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45003#issuecomment-519271725
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any updates on this pull request, please?
