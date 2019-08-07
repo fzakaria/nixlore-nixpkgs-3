@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] error message honores nested dots in attribute path elements
-Date: Wed, 31 Jul 2019 05:53:49 +0000
-Message-ID: <39060.closed.1564552429@nixpkgs.nixlore.dev>
-In-Reply-To: <39060@nixpkgs.nixlore.dev>
-References: <39060@nixpkgs.nixlore.dev>
+Subject: Re: kubernetes support is missing some documentation
+Date: Wed, 07 Aug 2019 07:24:12 +0000
+Message-ID: <39327.c518974886@nixpkgs.nixlore.dev>
+In-Reply-To: <39327@nixpkgs.nixlore.dev>
+References: <39327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39060
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39327#issuecomment-518974886
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've been wondering this as well
