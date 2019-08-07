@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add mapDir and mapDirFiles
-Date: Wed, 07 Aug 2019 03:39:34 +0000
-Message-ID: <63871.c518926796@nixpkgs.nixlore.dev>
-In-Reply-To: <63871@nixpkgs.nixlore.dev>
-References: <63871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuapl: 1.7 -> 1.8
+Date: Wed, 07 Aug 2019 04:53:26 +0000
+Message-ID: <64037.c518939215@nixpkgs.nixlore.dev>
+In-Reply-To: <64037@nixpkgs.nixlore.dev>
+References: <64037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871#issuecomment-518926796
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64037#issuecomment-518939215
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't think about this much, mostly note to self: but maybe `filterMapDir` should be changed to `(Path -> String -> (Bool, a)) -> Path -> { Path = a }`
+Darwin is already failing on Hydra
