@@ -1,27 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
-Date: Wed, 07 Aug 2019 21:12:36 +0000
-Message-ID: <66274.rc311765353@nixpkgs.nixlore.dev>
-In-Reply-To: <66274.rc311656826@nixpkgs.nixlore.dev>
-References: <66274@nixpkgs.nixlore.dev> <66274.rc311656826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 4.1.6 -> 4.1.7
+Date: Wed, 07 Aug 2019 21:16:47 +0000
+Message-ID: <66246.merged.1565212607@nixpkgs.nixlore.dev>
+In-Reply-To: <66246@nixpkgs.nixlore.dev>
+References: <66246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r311765353
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66246
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -402,43 +506,113 @@ in {
-> [...]
-> +          This should not be used in production, since it's stored in
-> +          the world-readable nix store. Use
-> +          <option>services.gitlab.secrets.secretFile</option>
-> +          instead.
-> +        '';
-> +      };
-> +
-> +      secrets.secretFile = mkOption {
-
-What I was hinting at was that the backups done using the rake tasks would backup everything _but_ the secrets. I'm guessing that's why they weren't just automatically generated like the `gitlab_shell_secret` is. To always generate them also seems a bit contradictory to what you want with `createLocally`, or do you just want nothing to be created at all if `createLocally` is false?
+Merged into master as 2242527c9c7315d04d66ecfb146c92d53a355332.
