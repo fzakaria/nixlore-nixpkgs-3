@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: owncloud-client and nextcloud-client prompt for password despite that the keyring is unlocked
-Date: Tue, 06 Aug 2019 13:28:18 +0000
-Message-ID: <38266.c518669291@nixpkgs.nixlore.dev>
-In-Reply-To: <38266@nixpkgs.nixlore.dev>
-References: <38266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: do not set ZSH prompt to the 'walters' style
+Date: Wed, 07 Aug 2019 21:14:48 +0000
+Message-ID: <38535.c519271765@nixpkgs.nixlore.dev>
+In-Reply-To: <38535@nixpkgs.nixlore.dev>
+References: <38535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38266#issuecomment-518669291
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#issuecomment-519271765
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I use it every day without any issues. I suggest opening a separate issue for that.
+Any updates on this pull request, please?
