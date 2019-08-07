@@ -1,68 +1,68 @@
-From: "magenbluten" <magenbluten@codemonkey.cc>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksdb: 6.1.2 -> 6.2.2
+Subject: [PATCH 1/9] pythonPackages.pyscreenshot: init at 0.5.1
 Date: Wed, 07 Aug 2019 07:34:18 +0000
-Message-ID: <66253.patch.7ea1d15fc029@nixpkgs.nixlore.dev>
-In-Reply-To: <66253@nixpkgs.nixlore.dev>
-References: <66253@nixpkgs.nixlore.dev>
+Message-ID: <66254.patch.30f8203dd5e8@nixpkgs.nixlore.dev>
+In-Reply-To: <66254@nixpkgs.nixlore.dev>
+References: <66254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66253/commits/7ea1d15fc029cd1f65e93d9d6d1d1cf72876bdc0
-X-GitHub-Login: magenbluten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254/commits/30f8203dd5e8282e97b1034660f7a69eb11b6e50
+X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/rocksdb/0001-findzlib.patch           | 13 -------------
- pkgs/development/libraries/rocksdb/default.nix      |  8 +++++---
- 2 files changed, 5 insertions(+), 16 deletions(-)
- delete mode 100644 pkgs/development/libraries/rocksdb/0001-findzlib.patch
+ .../python-modules/pyscreenshot/default.nix   | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyscreenshot/default.nix
 
-diff --git a/pkgs/development/libraries/rocksdb/0001-findzlib.patch b/pkgs/development/libraries/rocksdb/0001-findzlib.patch
-deleted file mode 100644
-index eb532620773e..000000000000
---- a/pkgs/development/libraries/rocksdb/0001-findzlib.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 132d3b0..37fec63 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -92,7 +92,7 @@ else()
--   endif()
-- 
--   if(WITH_ZLIB)
---    find_package(zlib REQUIRED)
--+	  find_package(ZLIB REQUIRED)
--     add_definitions(-DZLIB)
--     if(ZLIB_INCLUDE_DIRS)
--       # CMake 3
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index 05ecf0f8f257..1b6b5b1b57bf 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -2,19 +2,21 @@
+diff --git a/pkgs/development/python-modules/pyscreenshot/default.nix b/pkgs/development/python-modules/pyscreenshot/default.nix
+new file mode 100644
+index 000000000000..9e9d15e52956
+--- /dev/null
++++ b/pkgs/development/python-modules/pyscreenshot/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, EasyProcess
++}:
++
++buildPythonPackage rec {
++  pname = "pyscreenshot";
++  version = "0.5.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "19ec6d17a61c0cd4e7fcf3ab2685598a54b53dc781755393cc5f76dcb7bf359c";
++  };
++
++  propagatedBuildInputs = [
++    EasyProcess
++  ];
++
++  # recursive dependency on pyvirtualdisplay
++  doCheck = false;
++
++  meta = with lib; {
++    description = "python screenshot";
++    homepage = "https://github.com/ponty/pyscreenshot";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fd583c54a8a8..f4d60a56d9bd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1101,6 +1101,8 @@ in {
  
- stdenv.mkDerivation rec {
-   pname = "rocksdb";
--  version = "6.1.2";
-+  version = "6.2.2";
+   pyschedule = callPackage ../development/python-modules/pyschedule { };
  
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0gy2zjga3r8k9pbn2b0b5fzv4m0h2ip3zmyja1i7fli9n56civ3y";
-+    sha256 = "0wz9rfj8gk6gyabh9anl67fqm5dw2z866y1a0k0j2lmcaag537r2";
++  pyscreenshot = callPackage ../development/python-modules/pyscreenshot { };
++
+   pyside = callPackage ../development/python-modules/pyside {
+     inherit (pkgs) mesa;
    };
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ bzip2 lz4 snappy zlib zstd ];
- 
--  patches = [ ./0001-findzlib.patch ];
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
-+  '';
- 
-   cmakeFlags = [
-     "-DPORTABLE=1"
