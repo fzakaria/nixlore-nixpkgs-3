@@ -1,27 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
-Date: Wed, 07 Aug 2019 22:13:23 +0000
-Message-ID: <65247.rc311785365@nixpkgs.nixlore.dev>
-In-Reply-To: <65247.rc311605592@nixpkgs.nixlore.dev>
-References: <65247@nixpkgs.nixlore.dev> <65247.rc311605592@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Wed, 07 Aug 2019 23:03:40 +0000
+Message-ID: <65399.c519299651@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#discussion_r311785365
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-519299651
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-> @@ -87,32 +57,16 @@ let result = stdenv.mkDerivation rec {
-> [...]
-> -    find $out -type f -perm -0100 \
-> -        -exec patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> -        --set-rpath "$rpath" {} \;
-> -
-> -    find $out -name "*.so" -exec patchelf --set-rpath "$rpath" {} \;
-> -  '';
-> -
-> -  rpath = stdenv.lib.strings.makeLibraryPath libraries;
-
-`autoPatchelfHook` does this now
+Something that is still not completely clear to me: Should all Qt applications be changed to not use `stdenv.mkDerivation` or only those that are broken by the most recent changes? I did try to run a few Qt-applications that still use `stdenv.mkDerivation` but I couldn't get them to crash, so I'm wondering if they are fine already or if my NixOS machine is in a state that by chance has the right qt versions? Do I need to first install some older version of qt to make them reliable crash?
