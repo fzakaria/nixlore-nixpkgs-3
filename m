@@ -1,17 +1,24 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make hostname in tests overridable
-Date: Wed, 07 Aug 2019 10:01:58 +0000
-Message-ID: <66257.c519030646@nixpkgs.nixlore.dev>
-In-Reply-To: <66257@nixpkgs.nixlore.dev>
-References: <66257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: fix build
+Date: Wed, 07 Aug 2019 10:02:09 +0000
+Message-ID: <66229.rc311470507@nixpkgs.nixlore.dev>
+In-Reply-To: <66229.rc311366344@nixpkgs.nixlore.dev>
+References: <66229@nixpkgs.nixlore.dev> <66229.rc311366344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66257#issuecomment-519030646
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66229#discussion_r311470507
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately `mysqlReplication` fails because of an unrelated error (it also fails on `master`). Trying another test:
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -49,8 +49,7 @@ stdenv.mkDerivation rec {
+>    ]);
+>  
+>    qtWrapperArgs = [
+> -    "--prefix PYTHONPATH: $PYTHONPATH"
+> -    "--prefix PATH: ${poppler_utils.out}/bin}"
+> +    "--prefix PATH : ${poppler_utils.out}/bin}"
 
-@GrahamcOfBorg test proxy
+Oops, good catch, pdf conversion was broken. Fixed.
