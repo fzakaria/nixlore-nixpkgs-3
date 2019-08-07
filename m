@@ -1,45 +1,56 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/55] emacs-packages: Remove maude from old emacs package infrastructure
-Date: Wed, 07 Aug 2019 22:57:48 +0000
-Message-ID: <66301.patch.ea726bf65808@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/55] emacs-packages: Remove metaweblog from old emacs package infrastructure
+Date: Wed, 07 Aug 2019 22:57:49 +0000
+Message-ID: <66301.patch.07e7cf853ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <66301@nixpkgs.nixlore.dev>
 References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/ea726bf658080a673da4e5d060146b02ad06ba64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301/commits/07e7cf853ac2c986888e0892bb4c09a7557644c0
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/maude/default.nix     | 20 -------------------
- 1 file changed, 20 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/maude/default.nix
+ .../emacs-modes/metaweblog/default.nix        | 31 -------------------
+ 1 file changed, 31 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/metaweblog/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/maude/default.nix b/pkgs/applications/editors/emacs-modes/maude/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/metaweblog/default.nix b/pkgs/applications/editors/emacs-modes/metaweblog/default.nix
 deleted file mode 100644
-index 9b737a938a12..000000000000
---- a/pkgs/applications/editors/emacs-modes/maude/default.nix
+index a5633cdfabaa..000000000000
+--- a/pkgs/applications/editors/emacs-modes/metaweblog/default.nix
 +++ /dev/null
-@@ -1,20 +0,0 @@
--{stdenv, fetchurl, emacs}:
+@@ -1,31 +0,0 @@
+-{ stdenv, fetchgit, emacs, xmlRpc }:
 -
--stdenv.mkDerivation {
--  name = "maude-mode-0.2";
+-stdenv.mkDerivation rec {
+-  name = "metaweblog-0.1";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/maude-mode/maude-mode-0.2.tar.gz";
--    sha256 = "19jdd7la0bxxxnnq4ryckf63jykg0r3v92z126x6djaigi3xn1yx";
+-  src = fetchgit {
+-    url = https://github.com/punchagan/metaweblog.git;
+-    rev = "ceda65048afaa4c7596c7f50ced998c59ef41167";
+-    sha256 = "a4c10bb1b4be574e560f87d5f07da4e24e5fffe9ecc83e6d4f9325f3a7eb1e2f";
 -  };
 -
--  buildInputs = [emacs];
--  configureFlags = [ "--with-lispdir=$$out/share/emacs/site-lisp" ];
+-  buildInputs = [ emacs ];
+-  propagatedUserEnvPkgs = [ xmlRpc ];
+-
+-  buildPhase = ''
+-    emacs -L . -L ${xmlRpc}/share/emacs/site-lisp --batch -f batch-byte-compile *.el
+-  '';
+-
+-  installPhase = ''
+-    install -d $out/share/emacs/site-lisp
+-    install *.el* $out/share/emacs/site-lisp
+-  '';
 -
 -  meta = {
--    description = "Emacs mode for the programming language Maude";
--    license = stdenv.lib.licenses.gpl2;
+-    description = "An emacs library to access metaweblog based weblogs";
+-    homepage = https://github.com/punchagan/metaweblog;
+-    license = stdenv.lib.licenses.gpl3Plus;
+-
 -    platforms = stdenv.lib.platforms.all;
--    maintainers = [ stdenv.lib.maintainers.peti ];
 -  };
 -}
