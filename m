@@ -1,19 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] scikits-odes: init at 2.4.0
-Date: Thu, 08 Aug 2019 15:10:00 +0000
-Message-ID: <64195.c519560293@nixpkgs.nixlore.dev>
-In-Reply-To: <64195@nixpkgs.nixlore.dev>
-References: <64195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CNVkit: init 0.9.6
+Date: Thu, 08 Aug 2019 15:26:25 +0000
+Message-ID: <64321.c519566881@nixpkgs.nixlore.dev>
+In-Reply-To: <64321@nixpkgs.nixlore.dev>
+References: <64321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64195#issuecomment-519560293
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64321#issuecomment-519566881
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. It would have been nice if we heard back from LLNL/sundials about the patches we sent upstream, but their repo seems to be only code dumps of release snapshots so far, so I don't really see if and how patches are merged in :cry:
-
-I did not yet include the patch from https://github.com/LLNL/sundials/pull/21 to remove test flakiness into this PR. It doesn't apply cleanly on `sundials_3` (which we need for scikits-odes until https://github.com/bmcage/odes/issues/98 is solved).
-
-I really hope LLNL/sundials is moving development to github soon as indicated on https://github.com/LLNL/sundials/pull/8#issuecomment-458289025 - a sundials 3 branch containing a rebased patch would be really cool - nixpkgs policy is to not include patches into nixpkgs directly, but fetch them if possible…
+There is a missing numpy dependency:
+```
+$ cnvkit.py 
+Traceback (most recent call last):
+  File "/nix/store/yg84ycby64dwgw3pznqvyrinvdfbyx5j-python2.7-CNVkit-0.9.6/bin/.cnvkit.py-wrapped", line 9, in <module>
+    from cnvlib import commands
+  File "/nix/store/yg84ycby64dwgw3pznqvyrinvdfbyx5j-python2.7-CNVkit-0.9.6/lib/python2.7/site-packages/cnvlib/__init__.py", line 1, in <module>
+    from skgenome.tabio import write
+  File "/nix/store/yg84ycby64dwgw3pznqvyrinvdfbyx5j-python2.7-CNVkit-0.9.6/lib/python2.7/site-packages/skgenome/__init__.py", line 1, in <module>
+    from . import tabio
+  File "/nix/store/yg84ycby64dwgw3pznqvyrinvdfbyx5j-python2.7-CNVkit-0.9.6/lib/python2.7/site-packages/skgenome/tabio/__init__.py", line 13, in <module>
+    import pandas as pd
+  File "/nix/store/qh3j9z3hb7jvxclbgl1rzs95wg289v5a-python2.7-pandas-0.24.2/lib/python2.7/site-packages/pandas/__init__.py", line 19, in <module>
+    "Missing required dependencies {0}".format(missing_dependencies))
+ImportError: Missing required dependencies ['numpy']
+```
+Also commit messages in our convention should contain the full attribute name: `pythonPackages.pomegranate`, `pythonPackages.pyfaidx`, `pythonPackages.cnvkit` instead of just `pomegranate`, `pyfaidx`, `CNVkit`
