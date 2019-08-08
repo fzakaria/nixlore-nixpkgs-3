@@ -1,21 +1,36 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Replay Qt 5.12.3 version bump
-Date: Thu, 08 Aug 2019 22:09:10 +0000
-Message-ID: <66266.r272863709@nixpkgs.nixlore.dev>
-In-Reply-To: <66266@nixpkgs.nixlore.dev>
-References: <66266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django-anymail: init at 6.1.0
+Date: Thu, 08 Aug 2019 22:17:36 +0000
+Message-ID: <66350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66266#pullrequestreview-272863709
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66350
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+I'd like to build my project with Nix, and this package is needed.
 
-Validated that (1) by reverting #65526 this bump would fail, and that (2) it doesn't fail as it is.
+###### Things done
 
-This is good to go.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66350
+base-commit: c78fead2069a6df49e18f0b4db4c833bba1b2902
