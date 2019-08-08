@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extract NixOS options documentation generation to a function
-Date: Thu, 08 Aug 2019 14:16:06 +0000
-Message-ID: <66328.c519537041@nixpkgs.nixlore.dev>
-In-Reply-To: <66328@nixpkgs.nixlore.dev>
-References: <66328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.3.0 -> 0.3.1
+Date: Thu, 08 Aug 2019 14:21:48 +0000
+Message-ID: <66309.c519539598@nixpkgs.nixlore.dev>
+In-Reply-To: <66309@nixpkgs.nixlore.dev>
+References: <66309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66328#issuecomment-519537041
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66309#issuecomment-519539598
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/documentation-improvements/3111/42
+@markus1189  @marsam Thank you!!
