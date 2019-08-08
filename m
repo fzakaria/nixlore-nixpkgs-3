@@ -1,39 +1,82 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] curaPlugins.octoprint: 3.5.5 -> 3.5.8
-Date: Thu, 08 Aug 2019 07:10:53 +0000
-Message-ID: <66315.patch.7246d5cfe60b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] cura: add myself as maintainer
+Date: Thu, 08 Aug 2019 07:10:54 +0000
+Message-ID: <66315.patch.9e0e36b9d9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <66315@nixpkgs.nixlore.dev>
 References: <66315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66315/commits/7246d5cfe60b561dd83c43388881798f043c2ddd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66315/commits/9e0e36b9d9b84ad97d0dc19e3adf4bc93068ce7b
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cura/plugins.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/cura/default.nix                | 2 +-
+ pkgs/applications/misc/curaengine/default.nix          | 2 +-
+ pkgs/development/python-modules/libarcus/default.nix   | 2 +-
+ pkgs/development/python-modules/libsavitar/default.nix | 2 +-
+ pkgs/development/python-modules/uranium/default.nix    | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/cura/plugins.nix b/pkgs/applications/misc/cura/plugins.nix
-index a5a196a78100..bdbf8f24136e 100644
---- a/pkgs/applications/misc/cura/plugins.nix
-+++ b/pkgs/applications/misc/cura/plugins.nix
-@@ -6,13 +6,13 @@ let
- 
-     octoprint = stdenv.mkDerivation rec {
-       pname = "Cura-OctoPrintPlugin";
--      version = "3.5.5";
-+      version = "3.5.8";
- 
-       src = fetchFromGitHub {
-         owner = "fieldOfView";
-         repo = pname;
--        rev = "d05a9a4c1a01c584d5cec4f4b7d170077235467a";
--        sha256 = "0ik69g3kbn7rz2wh0cfq9ww8x222kagd8jvsd4xlqgq4yrf0jk7x";
-+        rev = "46548cbb8d32d10fe3aee12f272d5d8f34271738";
-+        sha256 = "0pllba8qx1746pnf5ccbkqn2j6f8hhknpgyrrv244ykvigrlczx0";
-       };
- 
-       nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
+index 67e3924ca18a..c211879c3e20 100644
+--- a/pkgs/applications/misc/cura/default.nix
++++ b/pkgs/applications/misc/cura/default.nix
+@@ -57,6 +57,6 @@ mkDerivation rec {
+     homepage = https://github.com/Ultimaker/Cura;
+     license = licenses.lgpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ abbradar ];
++    maintainers = with maintainers; [ abbradar gebner ];
+   };
+ }
+diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
+index ae433ebf52e6..823e6d6e2e99 100644
+--- a/pkgs/applications/misc/curaengine/default.nix
++++ b/pkgs/applications/misc/curaengine/default.nix
+@@ -21,6 +21,6 @@ stdenv.mkDerivation rec {
+     homepage = https://github.com/Ultimaker/CuraEngine;
+     license = licenses.agpl3;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ abbradar ];
++    maintainers = with maintainers; [ abbradar gebner ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
+index e3ae5626e2ce..54d9193c25b4 100644
+--- a/pkgs/development/python-modules/libarcus/default.nix
++++ b/pkgs/development/python-modules/libarcus/default.nix
+@@ -28,6 +28,6 @@ buildPythonPackage rec {
+     homepage = https://github.com/Ultimaker/libArcus;
+     license = licenses.lgpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ abbradar ];
++    maintainers = with maintainers; [ abbradar gebner ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/libsavitar/default.nix b/pkgs/development/python-modules/libsavitar/default.nix
+index 93490d6f449a..657df2dfb7cd 100644
+--- a/pkgs/development/python-modules/libsavitar/default.nix
++++ b/pkgs/development/python-modules/libsavitar/default.nix
+@@ -27,6 +27,6 @@ buildPythonPackage rec {
+     homepage = https://github.com/Ultimaker/libSavitar;
+     license = licenses.lgpl3Plus;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ abbradar orivej ];
++    maintainers = with maintainers; [ abbradar orivej gebner ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/uranium/default.nix b/pkgs/development/python-modules/uranium/default.nix
+index c245ac0b5654..aec0f7315547 100644
+--- a/pkgs/development/python-modules/uranium/default.nix
++++ b/pkgs/development/python-modules/uranium/default.nix
+@@ -32,6 +32,6 @@ buildPythonPackage rec {
+     homepage = https://github.com/Ultimaker/Uranium;
+     license = licenses.lgpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ abbradar ];
++    maintainers = with maintainers; [ abbradar gebner ];
+   };
+ }
