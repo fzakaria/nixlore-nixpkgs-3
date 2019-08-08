@@ -1,19 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installer: Don't run as root
-Date: Thu, 08 Aug 2019 19:59:07 +0000
-Message-ID: <66338.c519665716@nixpkgs.nixlore.dev>
-In-Reply-To: <66338@nixpkgs.nixlore.dev>
-References: <66338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] roon-server: disable DynamicUser
+Date: Thu, 08 Aug 2019 20:02:20 +0000
+Message-ID: <66291.rc312218427@nixpkgs.nixlore.dev>
+In-Reply-To: <66291.rc311745993@nixpkgs.nixlore.dev>
+References: <66291@nixpkgs.nixlore.dev> <66291.rc311745993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66338#issuecomment-519665716
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66291#discussion_r312218427
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It sounds like the name then was something with a hyphen, but I can't see what it was. I still like `nixos` as the name, but man_shrugging wink .
-> 
-> One thing I spotted in that linked PR is the suggestion of `sudo -i`, which we probably should document.
+> diff --git a/nixos/modules/services/audio/roon-server.nix b/nixos/modules/services/audio/roon-server.nix
+> @@ -33,9 +47,7 @@ in {
+>        serviceConfig = {
+>          ExecStart = "${pkgs.roon-server}/opt/start.sh";
+>          LimitNOFILE = 8192;
+> -        DynamicUser = true;
+> -        SupplementaryGroups = "audio";
+> -        StateDirectory = name;
+> +        User = cfg.user;
 
-I think I'll do this :+1:
+Actually, I believe systemd sets the group to be the primary group of the user by default. But I also prefer having it set here
