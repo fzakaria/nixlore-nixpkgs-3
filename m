@@ -1,15 +1,18 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt plugin error on VirtualBox
-Date: Thu, 08 Aug 2019 11:27:40 +0000
-Message-ID: <66314.c519479349@nixpkgs.nixlore.dev>
-In-Reply-To: <66314@nixpkgs.nixlore.dev>
-References: <66314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtpass: use qt5's mkDerivation
+Date: Thu, 08 Aug 2019 11:27:42 +0000
+Message-ID: <66318.r272507179@nixpkgs.nixlore.dev>
+In-Reply-To: <66318@nixpkgs.nixlore.dev>
+References: <66318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66314#issuecomment-519479349
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66318#pullrequestreview-272507179
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, I didn't see that ticket in search, since I updated my channels today, I tought that commit was also included. I'll try again soon. I used a different channel to get an older working version of VirtualBox.
+Changes requested.
+
+Please remove the custom `wrapProgram` call and supply the same arguments to
+`qtWrapperArgs`.
