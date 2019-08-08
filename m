@@ -1,23 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
-Date: Thu, 08 Aug 2019 10:12:11 +0000
-Message-ID: <66274.rc311958751@nixpkgs.nixlore.dev>
-In-Reply-To: <66274.rc311657881@nixpkgs.nixlore.dev>
-References: <66274@nixpkgs.nixlore.dev> <66274.rc311657881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: fix man pages collisions
+Date: Thu, 08 Aug 2019 10:16:49 +0000
+Message-ID: <66317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r311958751
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66317
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -613,7 +877,8 @@ in {
->      };
->  
->      systemd.services.gitlab = {
-> -      after = [ "gitlab-workhorse.service" "gitaly.service" "network.target" "postgresql.service" "redis.service" ];
-> +      after = [ "gitlab-workhorse.service" "gitaly.service" "network.target" "postgresql.service" "redis.service" "keys.target" ];
+###### Motivation for this change
 
-@lheckemann I understand but had a poor choice of wording in this case. Sorry. When I said "depends" I didn't mean it in the `systemd` sense of the word, I just meant it was listed, when though not being used. Always nice to have clear and concise code.
+This avoids conflicts between man pages of openssl subcommands (for example 'ts' and 'err') man pages and their equivalent top-level command in other packages (respectively man-pages and moreutils).
+
+This is done in ubuntu and archlinux, and possibly many other distros.
+
+###### Things done
+
+- Built on platform(s)
+   - [X] NixOS
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66317
+base-commit: 2c55b3256c1becb61d76fcea1ecde05d3148a3f6
