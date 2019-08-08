@@ -1,39 +1,65 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dask: disable the package for Python older than 3.5
-Date: Thu, 08 Aug 2019 21:38:30 +0000
-Message-ID: <66348.patch.ed898bf0f408@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.fsspec: init at 0.4.1
+Date: Thu, 08 Aug 2019 21:38:31 +0000
+Message-ID: <66348.patch.cfb84a0ee64a@nixpkgs.nixlore.dev>
 In-Reply-To: <66348@nixpkgs.nixlore.dev>
 References: <66348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66348/commits/ed898bf0f408be6afc100ebdaf98db11908a7c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66348/commits/cfb84a0ee64a64c3ab3476c0ac3fc9e8174be666
 X-GitHub-Login: pierothebear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../python-modules/fsspec/default.nix         | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fsspec/default.nix
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index cd38c8f137c5..5ae749f93736 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pytest
+diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+new file mode 100644
+index 000000000000..8f4b9cf8c890
+--- /dev/null
++++ b/pkgs/development/python-modules/fsspec/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
 +, pythonOlder
- , cloudpickle
- , numpy
- , toolz
-@@ -14,6 +15,8 @@ buildPythonPackage rec {
-   pname = "dask";
-   version = "1.2.2";
- 
++}:
++
++buildPythonPackage rec {
++  pname = "fsspec";
++  version = "0.4.1";
++
 +  disabled = pythonOlder "3.5";
 +
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "5e7876bae2a01b355d1969b73aeafa23310febd8c353163910b73e93dc7e492c";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0fvm1kdnnbf0pppv23mlfdqh220gcldmv72w2rdxp6ks1rcphzg3";
++  };
++
++  # no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A specification that python filesystems should adhere to.";
++    homepage = "https://github.com/intake/filesystem_spec";
++    license = licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6b89401cb958..a89c4bf837b8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -579,6 +579,8 @@ in {
+ 
+   filemagic = callPackage ../development/python-modules/filemagic { };
+ 
++  fsspec = callPackage ../development/python-modules/fsspec { };
++
+   fuse = callPackage ../development/python-modules/fuse-python {
+     inherit (pkgs) fuse pkgconfig;
+   };
