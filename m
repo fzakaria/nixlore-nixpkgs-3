@@ -1,37 +1,52 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "Chris Rendle-Short" <chris@killred.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtpass: use qt5's mkDerivation
-Date: Thu, 08 Aug 2019 10:19:44 +0000
-Message-ID: <66318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtpass: use qt5's mkDerivation
+Date: Thu, 08 Aug 2019 10:19:45 +0000
+Message-ID: <66318.patch.da346db5de32@nixpkgs.nixlore.dev>
+In-Reply-To: <66318@nixpkgs.nixlore.dev>
+References: <66318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66318/commits/da346db5de32364465c28f1b5de46fc0e7beb6d9
 X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See #65399
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @hrdinka
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66318
-base-commit: c2d881ff06823dc1d3aacf7aee5b9816ce7c9da3
+ pkgs/applications/misc/qtpass/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
+index 15cd426f1b3f..462114ed2721 100644
+--- a/pkgs/applications/misc/qtpass/default.nix
++++ b/pkgs/applications/misc/qtpass/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchFromGitHub, git, gnupg, pass, qtbase, qtsvg, qttools, qmake, makeWrapper }:
++{ stdenv, mkDerivation, fetchFromGitHub, git, gnupg, pass, qtbase, qtsvg, qttools, qmake, makeWrapper }:
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "qtpass";
+   version = "1.2.3";
+ 
+@@ -17,13 +17,15 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  qtWrapperArgs = [
++    "--suffix PATH : ${git}/bin"
++    "--suffix PATH : ${gnupg}/bin"
++    "--suffix PATH : ${pass}/bin"
++  ];
++
+   postInstall = ''
+     install -D qtpass.desktop $out/share/applications/qtpass.desktop
+     install -D artwork/icon.svg $out/share/icons/hicolor/scalable/apps/qtpass-icon.svg
+-    wrapProgram $out/bin/qtpass \
+-      --suffix PATH : ${git}/bin \
+-      --suffix PATH : ${gnupg}/bin \
+-      --suffix PATH : ${pass}/bin
+   '';
+ 
+   meta = with stdenv.lib; {
