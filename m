@@ -1,27 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: enable overriding configuration.nix
-Date: Thu, 08 Aug 2019 13:42:25 +0000
-Message-ID: <66327.rc312041398@nixpkgs.nixlore.dev>
-In-Reply-To: <66327.rc312034366@nixpkgs.nixlore.dev>
-References: <66327@nixpkgs.nixlore.dev> <66327.rc312034366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notepadqq: use qt5's mkDerivation
+Date: Thu, 08 Aug 2019 13:42:41 +0000
+Message-ID: <66324.rc312041551@nixpkgs.nixlore.dev>
+In-Reply-To: <66324.patch.6b1d73f5e6da@nixpkgs.nixlore.dev>
+References: <66324@nixpkgs.nixlore.dev> <66324.patch.6b1d73f5e6da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66327#discussion_r312041398
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66324#discussion_r312041551
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -61,8 +64,111 @@ in
-> [...]
-> +        #   extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-> +        # };
-> +
-> +        # This value determines the NixOS release with which your system is to be
-> +        # compatible, in order to avoid breaking some software such as database
-> +        # servers. You should change this only after NixOS release notes say you
-> +        # should.
-> +        system.stateVersion = "''${\(qw(@release@))}"; # Did you read the comment?
+> diff --git a/pkgs/applications/editors/notepadqq/default.nix b/pkgs/applications/editors/notepadqq/default.nix
+> @@ -13,7 +12,7 @@ in stdenv.mkDerivation {
+>    };
+>  
+>    nativeBuildInputs = [
+> -    pkgconfig which qttools
+> +    pkgconfig which qttools wrapQtAppsHook
 
-Actually that seems worse, because then we have *two* kinds of substitution going on in this file.
+```suggestion
+    pkgconfig which qttools
+```
+
+is added automatically
