@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installShellFiles: init
-Date: Thu, 08 Aug 2019 18:50:17 +0000
-Message-ID: <65211.c519643276@nixpkgs.nixlore.dev>
-In-Reply-To: <65211@nixpkgs.nixlore.dev>
-References: <65211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.mongodb: init at 1.5.5
+Date: Thu, 08 Aug 2019 19:44:57 +0000
+Message-ID: <65401.c519661082@nixpkgs.nixlore.dev>
+In-Reply-To: <65401@nixpkgs.nixlore.dev>
+References: <65401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-519643276
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65401#issuecomment-519661082
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/38
+@GrahamcOfBorg build php72Packages.mongodb
