@@ -1,23 +1,21 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Thu, 08 Aug 2019 00:16:30 +0000
-Message-ID: <65222.rc311812475@nixpkgs.nixlore.dev>
-In-Reply-To: <65222.patch.edf389d92b06@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev> <65222.patch.edf389d92b06@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2019 00:21:55 +0000
+Message-ID: <65222.r272219706@nixpkgs.nixlore.dev>
+In-Reply-To: <65222@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r311812475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#pullrequestreview-272219706
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13656,7 +13656,7 @@ in
->  
->    unixODBC = callPackage ../development/libraries/unixODBC { };
->  
-> -  unixODBCDrivers = recurseIntoAttrs (callPackages ../development/libraries/unixODBCDrivers {});
-> +  unixODBCDrivers = recurseIntoAttrs (callPackages ../development/libraries/unixODBCDrivers { libmysql = mariadb-connector-c_2_3; });
+Changes requested.
 
-Why are you inconsistently referring to the package? Shouldn't it be `libmysql` everywhere?
+If we're renaming the package to `libmysql` I think the directory structure should reflect that. I might even suggest putting a `libmysql` folder alongside `mariadb`.
+
+Speaking of which, why are we renaming it to `libmysql`? Upstream, Debian, and Arch all call it `libmysqlclient`.
+
+We're getting closer to `19.09` and this change will almost certainly cause some minor breakage. Do we feel like we have enough breathing room to deal with any problems that might come up from this PR? Given past history I would say we have just under 2 months... so I think that is enough time.
