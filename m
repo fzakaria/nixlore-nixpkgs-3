@@ -1,19 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rename several GNOME3 options
-Date: Thu, 08 Aug 2019 00:16:03 +0000
-Message-ID: <66302.c519313951@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2019 00:59:11 +0000
+Message-ID: <66302.c519321700@nixpkgs.nixlore.dev>
 In-Reply-To: <66302@nixpkgs.nixlore.dev>
 References: <66302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66302#issuecomment-519313951
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66302#issuecomment-519321700
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agree that `programs.` namespace makes more sense for these options. I would keep sushi in services since it is not really usable on its own.
+Actually, why do these modules need `services.dbus.packages` when `config.system.path` is already added already?
+* https://github.com/NixOS/nixpkgs/blob/47b551c6a854a049045455f8ab1b8750e7b00625/nixos/modules/services/system/dbus.nix#L96
 
-Renaming options is actually less intrusive than the package renames since we have `mkRenamedOptionModule` so I would not fear it.
+> We could make automatic service registration for all packages installed to one of NIX_PROFILES but for packages run directly from result directory, we would need some sort of daemon watching profiles. We were talking about it on IRC few days ago.
 
-We could make automatic service registration for all packages installed to one of `NIX_PROFILES` but for packages run directly from result directory, we would need some sort of daemon watching profiles. We were [talking](https://logs.nix.samueldr.com/nixos/2019-08-05#2456128) about it on IRC few days ago.
+That would be much more intuitive.
