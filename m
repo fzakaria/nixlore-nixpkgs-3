@@ -1,25 +1,25 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add GNOME3 ISO, Don't run graphical installer ISOs as root
-Date: Thu, 08 Aug 2019 16:49:58 +0000
-Message-ID: <66313.rc312138342@nixpkgs.nixlore.dev>
-In-Reply-To: <66313.rc311967523@nixpkgs.nixlore.dev>
-References: <66313@nixpkgs.nixlore.dev> <66313.rc311967523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/qt: add note about wrapQtAppsHook ignoring scripts
+Date: Thu, 08 Aug 2019 16:56:43 +0000
+Message-ID: <66325.rc312141183@nixpkgs.nixlore.dev>
+In-Reply-To: <66325.rc312043986@nixpkgs.nixlore.dev>
+References: <66325@nixpkgs.nixlore.dev> <66325.rc312043986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66313#discussion_r312138342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325#discussion_r312141183
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-> @@ -8,6 +8,30 @@ with lib;
->  {
->    imports = [ ./installation-cd-base.nix ];
->  
-> +  users.extraUsers.live = {
-> +    isNormalUser = true;
-> +    uid = 1000;
-> +    extraGroups = [ "wheel" "networkmanager" "video" ];
+> diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
+> @@ -113,6 +113,16 @@ mkDerivation {
+>  </programlisting>
+>   </para>
+> 
+> + <note>
+> +  <para>
+> +    <literal>wrapQtAppsHook</literal> ignores files that are not ELF
 
-I tried this in a vm and it caused it to require authentication to initiate a connection with networkmanager. Not sure about `video` though but perhaps it's fine to leave it.
+I switched it to `non-ELF executables` but I don't think we should just make it one sentence.
+Usually really terse sentences like that are glazed over by non-experts.
