@@ -1,65 +1,53 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "Piero Cinquegrana" <piero.cinquegrana@keeptruckin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.fsspec: init at 0.4.1
-Date: Thu, 08 Aug 2019 21:38:31 +0000
-Message-ID: <66348.patch.cfb84a0ee64a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.dask: 1.2.2 -> 2.2.0
+Date: Thu, 08 Aug 2019 21:38:32 +0000
+Message-ID: <66348.patch.c9d4a6963a3f@nixpkgs.nixlore.dev>
 In-Reply-To: <66348@nixpkgs.nixlore.dev>
 References: <66348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66348/commits/cfb84a0ee64a64c3ab3476c0ac3fc9e8174be666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66348/commits/c9d4a6963a3f4c41df7433b108c56771dc37efc5
 X-GitHub-Login: pierothebear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fsspec/default.nix         | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/fsspec/default.nix
+ pkgs/development/python-modules/dask/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
-new file mode 100644
-index 000000000000..8f4b9cf8c890
---- /dev/null
-+++ b/pkgs/development/python-modules/fsspec/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fsspec";
-+  version = "0.4.1";
-+
-+  disabled = pythonOlder "3.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0fvm1kdnnbf0pppv23mlfdqh220gcldmv72w2rdxp6ks1rcphzg3";
-+  };
-+
-+  # no tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A specification that python filesystems should adhere to.";
-+    homepage = "https://github.com/intake/filesystem_spec";
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b89401cb958..a89c4bf837b8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -579,6 +579,8 @@ in {
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 5ae749f93736..ba8c06f73f2e 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -1,6 +1,8 @@
+ { lib
++, bokeh
+ , buildPythonPackage
+ , fetchPypi
++, fsspec
+ , pytest
+ , pythonOlder
+ , cloudpickle
+@@ -13,17 +15,18 @@
  
-   filemagic = callPackage ../development/python-modules/filemagic { };
+ buildPythonPackage rec {
+   pname = "dask";
+-  version = "1.2.2";
++  version = "2.2.0";
  
-+  fsspec = callPackage ../development/python-modules/fsspec { };
-+
-   fuse = callPackage ../development/python-modules/fuse-python {
-     inherit (pkgs) fuse pkgconfig;
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5e7876bae2a01b355d1969b73aeafa23310febd8c353163910b73e93dc7e492c";
++    sha256 = "0wkiqkckwy7fv6m86cs3m3g6jdikkkw84ki9hiwp60xpk5xngnf0";
    };
+ 
+   checkInputs = [ pytest ];
+-  propagatedBuildInputs = [ cloudpickle  numpy toolz dill pandas partd ];
++  propagatedBuildInputs = [
++    bokeh cloudpickle dill fsspec numpy pandas partd toolz ];
+ 
+   checkPhase = ''
+     py.test dask
