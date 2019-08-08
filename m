@@ -1,17 +1,17 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [RFC/RDY] flent: add manpage + init http-getter
-Date: Thu, 08 Aug 2019 03:43:05 +0000
-Message-ID: <41614.c519350704@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2019 04:34:01 +0000
+Message-ID: <41614.c519359169@nixpkgs.nixlore.dev>
 In-Reply-To: <41614@nixpkgs.nixlore.dev>
 References: <41614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41614#issuecomment-519350704
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41614#issuecomment-519359169
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->In the end I removed the wrapping since it might pull too much otherwise and wouldn't work in python development mode which was my interest.
-
-hey @teto what did you mean by python-development mode, do you recall? Maybe we should do 2 packages here, flent and flent-full or something? I'd like to have all the needed tools depended on and brought in somehow.
+@mmlb I meant I was using flent in a nix-shell (equivalent to `python setup.py develop`).  So the executable is not wrapped (maybe there is some trick to wrap it).
+I think we should add an extraLibs settings like in i3pystatus
+https://github.com/NixOS/nixpkgs/blob/47b551c6a854a049045455f8ab1b8750e7b00625/pkgs/applications/window-managers/i3/pystatus.nix#L1 , default it to a full setting that people can override.
