@@ -1,19 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sage: add patch to debug transient issue
-Date: Thu, 08 Aug 2019 04:31:19 +0000
-Message-ID: <65802.c519358646@nixpkgs.nixlore.dev>
-In-Reply-To: <65802@nixpkgs.nixlore.dev>
-References: <65802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] kde_applications: 19.04.1 -> 19.08.0; kdeFrameworks: 5.58 -> 5.61; plasma-5: 5.15.5 -> 5.16.4
+Date: Thu, 08 Aug 2019 05:42:38 +0000
+Message-ID: <65561.c519373318@nixpkgs.nixlore.dev>
+In-Reply-To: <65561@nixpkgs.nixlore.dev>
+References: <65561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65802#issuecomment-519358646
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65561#issuecomment-519373318
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So basically overcommit is unlimited and the kernel only stops if the actual physical memory is exhausted. Am I misunderstanding something?
+CVE on KDE framework < 5.61
 
-No, I don't think that really means unlimited.
+https://nvd.nist.gov/vuln/detail/CVE-2019-14744
 
-> But the global `CommitLimit` in `/proc/meminfo` only shows 50G, which doesn't seem too unlimited, given 32G physical RAM.
+**PR updated**
