@@ -1,18 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] emacs-packages: Drop deprecated package sets
-Date: Thu, 08 Aug 2019 12:47:32 +0000
-Message-ID: <66301.c519503421@nixpkgs.nixlore.dev>
-In-Reply-To: <66301@nixpkgs.nixlore.dev>
-References: <66301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notepadqq: use qt5's mkDerivation
+Date: Thu, 08 Aug 2019 12:48:52 +0000
+Message-ID: <66324.r272546251@nixpkgs.nixlore.dev>
+In-Reply-To: <66324@nixpkgs.nixlore.dev>
+References: <66324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301#issuecomment-519503421
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66324#pullrequestreview-272546251
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea (and simplicity) of dropping `emacsPackages` and renaming `emacsPackagesNg -> emacsPackages` in a single PR, but
+Changes requested.
 
-- I see some `emacsPackages` vanishing without a trace from attrsets (e.g. `scalaMode*`) while their nix files are left in the working tree (I assume they just have different names in MELPA, but then this PR leaves garbage around),
-- also, I think, there should be aliases for all the old names.
+This is because the executable is a bash script and `wrapQtAppsHook` only wraps ELF headers.
+
+You should use `wrapQtApp $out/bin/notepadqq` in `preFixup`.
