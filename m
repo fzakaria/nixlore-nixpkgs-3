@@ -1,15 +1,27 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] cura: 4.1.0 -> 4.2.1
-Date: Thu, 08 Aug 2019 08:02:55 +0000
-Message-ID: <66315.merged.1565251375@nixpkgs.nixlore.dev>
-In-Reply-To: <66315@nixpkgs.nixlore.dev>
-References: <66315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update vulkan packages
+Date: Thu, 08 Aug 2019 08:07:28 +0000
+Message-ID: <66238.rc311904996@nixpkgs.nixlore.dev>
+In-Reply-To: <66238.rc311327605@nixpkgs.nixlore.dev>
+References: <66238@nixpkgs.nixlore.dev> <66238.rc311327605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66315
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66238#discussion_r311904996
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8febac00c377abab92dc81771f97c31ea14d0bb7.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13775,33 +13775,7 @@ in
+> [...]
+> -      src = fetchFromGitHub {
+> -        owner = "KhronosGroup";
+> -        repo = "glslang";
+> -        rev = "e06c7e9a515b716c731bda13f507546f107775d1";
+> -        sha256 = "04y4dd1cqdkd4qffmhgmg3agf9j07ii2w38vpp4jw53ir818bqdq";
+> -      };
+> -    });
+> -  };
+
+added back the overrides, should be  back to a "valid" state now.
