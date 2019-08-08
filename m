@@ -1,23 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsi686Linux.qt5.qtbase: fix build
-Date: Thu, 08 Aug 2019 18:07:41 +0000
-Message-ID: <66335.rc312172754@nixpkgs.nixlore.dev>
-In-Reply-To: <66335.rc312165679@nixpkgs.nixlore.dev>
-References: <66335@nixpkgs.nixlore.dev> <66335.rc312165679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python.pkgs.tensorflow: fix hash for gpu build
+Date: Thu, 08 Aug 2019 18:12:40 +0000
+Message-ID: <66219.rc312175022@nixpkgs.nixlore.dev>
+In-Reply-To: <66219.patch.201967725fc2@nixpkgs.nixlore.dev>
+References: <66219@nixpkgs.nixlore.dev> <66219.patch.201967725fc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66335#discussion_r312172754
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66219#discussion_r312175022
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-> @@ -146,6 +146,11 @@ stdenv.mkDerivation {
->              sed -i mkspecs/common/linux.conf \
->                  -e "/^QMAKE_INCDIR_OPENGL/ s|$|${libGL.dev or libGL}/include|" \
->                  -e "/^QMAKE_LIBDIR_OPENGL/ s|$|${libGL.out}/lib|"
-> +          '' +
-> +        lib.optionalString (!stdenv.hostPlatform.isx86_64)
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -267,7 +267,7 @@ let
+>  
+>        # cudaSupport causes fetch of ncclArchive, resulting in different hashes
+>        sha256 = if cudaSupport then
+> -        "1rbzvir569ch33bpvm47byx954vr80rjnzrbgs4rg3bqww73hr3k"
+> +        "1dpfyagcx1p4vzfabsl9v5i75332vv2mhk90897i75k6ciq292qs"
 
-`stdenv.hostPlatform.isx86_32` looks good to me.
+I got a different hash :(
+```
+hash mismatch in fixed-output derivation '/nix/store/khcwjcxv7l1w2n5w4rxipj0qrpqqy0ma-tensorflow-gpu-1.14.0-deps':
+  wanted: sha256:1dpfyagcx1p4vzfabsl9v5i75332vv2mhk90897i75k6ciq292qs
+  got:    sha256:1jrf5m1daazwawgvlv0z21qyf1l5aa4l19bfh961pll325xrh76h
+cannot build derivation '/nix/store/rc1jhdpgd0wckwqmh5javig2cca419yr-tensorflow-gpu-1.14.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/djpai7nalflmdmx5cry9z1wizb30ivbg-python3.7-tensorflow-gpu-1.14.0.drv': 1 dependencies couldn't be built
+```
+```suggestion
+        "1jrf5m1daazwawgvlv0z21qyf1l5aa4l19bfh961pll325xrh76h"
+```
