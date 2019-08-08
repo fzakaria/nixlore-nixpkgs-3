@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gsctl: init at 0.15.4
-Date: Thu, 08 Aug 2019 19:55:32 +0000
-Message-ID: <63960.c519664534@nixpkgs.nixlore.dev>
-In-Reply-To: <63960@nixpkgs.nixlore.dev>
-References: <63960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-networkd: Add wireguard-related options.
+Date: Thu, 08 Aug 2019 19:58:24 +0000
+Message-ID: <64040.c519665485@nixpkgs.nixlore.dev>
+In-Reply-To: <64040@nixpkgs.nixlore.dev>
+References: <64040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63960#issuecomment-519664534
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64040#issuecomment-519665485
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JosephSalisbury Why'd you drop adding yourself to the maintainers list?
-
-Hope I didn't confuse you.
+@arianvp this PR adds it already - I still think we shouldn't artificially limit what a user can do. Warning if sb shoots into is food should probably be enough ;-)
