@@ -1,25 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/qt: add note about wrapQtAppsHook ignoring scripts
-Date: Thu, 08 Aug 2019 16:56:43 +0000
-Message-ID: <66325.rc312141183@nixpkgs.nixlore.dev>
-In-Reply-To: <66325.rc312043986@nixpkgs.nixlore.dev>
-References: <66325@nixpkgs.nixlore.dev> <66325.rc312043986@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2019 17:19:09 +0000
+Message-ID: <66325.r272719674@nixpkgs.nixlore.dev>
+In-Reply-To: <66325@nixpkgs.nixlore.dev>
+References: <66325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325#discussion_r312141183
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325#pullrequestreview-272719674
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
-> @@ -113,6 +113,16 @@ mkDerivation {
->  </programlisting>
->   </para>
-> 
-> + <note>
-> +  <para>
-> +    <literal>wrapQtAppsHook</literal> ignores files that are not ELF
+Approved.
 
-I switched it to `non-ELF executables` but I don't think we should just make it one sentence.
-Usually really terse sentences like that are glazed over by non-experts.
+Agreed about more examples, however, this still seem like valuable information :) :+1:
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
