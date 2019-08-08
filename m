@@ -1,24 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/qt: add note about wrapQtAppsHook ignoring scripts
-Date: Thu, 08 Aug 2019 13:51:56 +0000
-Message-ID: <66325.rc312046483@nixpkgs.nixlore.dev>
-In-Reply-To: <66325.rc312043986@nixpkgs.nixlore.dev>
-References: <66325@nixpkgs.nixlore.dev> <66325.rc312043986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Extract NixOS options documentation generation to a function
+Date: Thu, 08 Aug 2019 14:14:12 +0000
+Message-ID: <66328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325#discussion_r312046483
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66328
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
-> @@ -113,6 +113,16 @@ mkDerivation {
->  </programlisting>
->   </para>
-> 
-> + <note>
-> +  <para>
-> +    <literal>wrapQtAppsHook</literal> ignores files that are not ELF
+Motivation is to support other repositories containing nixos
+modules that would like to generate options documentation:
 
-What about "non-ELF binaries"? Or should we not `ELF` at all since it's possible people don't know what that means?
+- nix-darwin
+- private repos
+- arion
+- ??
+ 
+Refs https://github.com/hercules-ci/arion/issues/10
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66328
+base-commit: 52453006a7023ab903491f3368848323edeffc34
