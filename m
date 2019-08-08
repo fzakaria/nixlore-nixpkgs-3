@@ -1,19 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: use ld.gold only on Linux
-Date: Thu, 08 Aug 2019 09:22:20 +0000
-Message-ID: <66310.r272445686@nixpkgs.nixlore.dev>
-In-Reply-To: <66310@nixpkgs.nixlore.dev>
-References: <66310@nixpkgs.nixlore.dev>
+Subject: Re: Java version shipped with android studio not runnable
+Date: Thu, 08 Aug 2019 09:22:31 +0000
+Message-ID: <66293.c519441012@nixpkgs.nixlore.dev>
+In-Reply-To: <66293@nixpkgs.nixlore.dev>
+References: <66293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66310#pullrequestreview-272445686
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66293#issuecomment-519441012
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It's not usually meant for user-interaction, but you could enter it like this (or use the built-in shell in android-studio):
+```
+[nix-shell:~/nixpkgs]$ cat $(which android-studio)
+#!/nix/store/xfghy8ixrhz3kyy6p724iv3cxji088dx-bash-4.4-p23/bin/bash
+/nix/store/86dvnjwrfs9vvwdn77gvs2r6b0ni6jjg-android-studio-stable-3.4.2.0-fhs-env/bin/android-studio-stable-3.4.2.0-fhs-env /nix/store/nzk9d8lrf834rpnf6kyfnx9p2llhxf1g-android-studio-stable-3.4.2.0/bin/studio.sh
 
-Oh, a binary cache hit on darwin :-)  I thought we couldn't get that due to some (other) changes in the meantime.  Well, I can't see why wait.
+[nix-shell:~/nixpkgs]$ /nix/store/86dvnjwrfs9vvwdn77gvs2r6b0ni6jjg-android-studio-stable-3.4.2.0-fhs-env/bin/android-studio-stable-3.4.2.0-fhs-env
+android-studio-stable-3.4.2.0-fhs-env-chrootenv:ec@reidar:~/nixpkgs$ /nix/store/nzk9d8lrf834rpnf6kyfnx9p2llhxf1g-android-studio-stable-3.4.2.0/jre/bin/java -version
+openjdk version "1.8.0_152-release"
+```
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Ah yes, that channel tag is enough, so I take everything back :)
