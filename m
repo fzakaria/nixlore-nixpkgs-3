@@ -1,25 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add GNOME3 ISO, Don't run graphical installer ISOs as root
-Date: Thu, 08 Aug 2019 10:36:49 +0000
-Message-ID: <66313.rc311967523@nixpkgs.nixlore.dev>
-In-Reply-To: <66313.patch.d181cc636da6@nixpkgs.nixlore.dev>
-References: <66313@nixpkgs.nixlore.dev> <66313.patch.d181cc636da6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
+Date: Thu, 08 Aug 2019 10:38:25 +0000
+Message-ID: <66274.rc311968043@nixpkgs.nixlore.dev>
+In-Reply-To: <66274.rc311651449@nixpkgs.nixlore.dev>
+References: <66274@nixpkgs.nixlore.dev> <66274.rc311651449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66313#discussion_r311967523
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r311968043
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-> @@ -8,6 +8,30 @@ with lib;
->  {
->    imports = [ ./installation-cd-base.nix ];
->  
-> +  users.extraUsers.live = {
-> +    isNormalUser = true;
-> +    uid = 1000;
-> +    extraGroups = [ "wheel" "networkmanager" "video" ];
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -626,46 +891,91 @@ in {
+> [...]
+> +        ${gitlab-rake}/bin/gitlab-rake gitlab:db:configure GITLAB_ROOT_PASSWORD="$initial_root_password" \
+> +                                                           GITLAB_ROOT_EMAIL='${cfg.initialRootEmail}'
+> +
+> +        ${pkgs.git}/bin/git config --global core.autocrlf "input"
+> +      '';
+> 
+> -          ${pkgs.sudo}/bin/sudo -u ${cfg.user} -H ${gitlab-rake}/bin/gitlab-rake db:schema:load
+> +      preStartFullPrivileges = ''
 
-Are `networkmanager` and `video` needed? NetworkManager should work for locally logged-in users without it, and likewise logged-in users get access for /dev/video* via an ACL.
+I managed to get gitlab up and running using peer authentication and pushed a quick draft using it. The extension stuff is still TBD and I'll probably rebase this to get rid of the old stuff, but still, if you could take a look and see if it aligns with your expectations, that would be great. :)
