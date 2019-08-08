@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala_0_40: 0.40.15 -> 0.40.16
-Date: Thu, 08 Aug 2019 13:19:54 +0000
-Message-ID: <66210.merged.1565270394@nixpkgs.nixlore.dev>
-In-Reply-To: <66210@nixpkgs.nixlore.dev>
-References: <66210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.vala: 0.44.5 -> 0.44.6
+Date: Thu, 08 Aug 2019 13:20:14 +0000
+Message-ID: <66196.merged.1565270414@nixpkgs.nixlore.dev>
+In-Reply-To: <66196@nixpkgs.nixlore.dev>
+References: <66196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66196
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f65e24f7e3adc2a2ca4da9980c6fcc9faf58906d.
+Merged into staging as d7541528a1779500b5684d7d2affe76d2738c6a4.
