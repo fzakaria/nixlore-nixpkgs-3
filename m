@@ -1,23 +1,45 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] emacs-packages: Drop deprecated package sets
-Date: Thu, 08 Aug 2019 13:02:02 +0000
-Message-ID: <66301.c519508246@nixpkgs.nixlore.dev>
-In-Reply-To: <66301@nixpkgs.nixlore.dev>
-References: <66301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/qt: add note about wrapQtAppsHook ignoring scripts
+Date: Thu, 08 Aug 2019 13:05:59 +0000
+Message-ID: <66325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301#issuecomment-519508246
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij I made a note of that `Note that I've left all derivations on purpose. I will make a follow up PR taking care of those once this one is merged.`
+###### Motivation for this change
+This should be documented while we have to do this.
 
-I see this as an excellent opportunity to clean up years of ad-hoc hacks and derivations.
-While I'm a fan of aliases for backwards compat the current names we have are not matching well to the emacs ecosystem and I would rather drop them once and for all than having to keep aliases around for an eternity.
-Personally I think the release notes as the correct place for this (and the release notes contains a warning about attribute names changing).
+###### Screenshot
+Before:
+![Screenshot from 2019-08-08 09 05 04](https://user-images.githubusercontent.com/28888242/62705592-ab91e900-b9bb-11e9-90a5-e31fd24ccd5e.png)
 
-`scalaMode` for example becomes `scala-mode`. I've taken care to ensure that all packages that were previously available in `emacsPackages` are still available, just not under the same attribute names.
+After:
+![Screenshot from 2019-08-08 09 00 40](https://user-images.githubusercontent.com/28888242/62705440-68d01100-b9bb-11e9-821f-a9822f4f1490.png)
 
-I'm open to keeping aliases for packages if people are vehemently for it but I really don't want to.
+###### Things done
+
+I've build the manual.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66325
+base-commit: 5c0567dcc688ee0663e06393b0f7ac02a1724738
