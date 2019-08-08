@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "toon23" <toon23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq-equations: 1.2-beta2-8.8 -> 1.2-8.8
-Date: Thu, 08 Aug 2019 08:11:00 +0000
-Message-ID: <66286.closed.1565251860@nixpkgs.nixlore.dev>
-In-Reply-To: <66286@nixpkgs.nixlore.dev>
-References: <66286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Profanity 0.7.0
+Date: Thu, 08 Aug 2019 09:07:59 +0000
+Message-ID: <66119.c519435859@nixpkgs.nixlore.dev>
+In-Reply-To: <66119@nixpkgs.nixlore.dev>
+References: <66119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66286
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66119#issuecomment-519435859
+X-GitHub-Login: toon23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@aanderse: I've rebased the branch to current master.
