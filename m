@@ -1,15 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlandkartegt: init at 1.8.1
-Date: Thu, 08 Aug 2019 19:20:06 +0000
-Message-ID: <66337.c519653126@nixpkgs.nixlore.dev>
-In-Reply-To: <66337@nixpkgs.nixlore.dev>
-References: <66337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installer: Don't run as root
+Date: Thu, 08 Aug 2019 19:26:38 +0000
+Message-ID: <66338.rc312205405@nixpkgs.nixlore.dev>
+In-Reply-To: <66338.patch.397c7d26fcb0@nixpkgs.nixlore.dev>
+References: <66338@nixpkgs.nixlore.dev> <66338.patch.397c7d26fcb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66337#issuecomment-519653126
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66338#discussion_r312205405
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QLandkarte GT is not under active development anymore for quite a while. The official successor, which is in nixpkgs, is [QMapShack](https://github.com/NixOS/nixpkgs/blob/19180dfd5b6fcd50d84922438c7bf646e0fcb4ac/pkgs/applications/misc/qmapshack/default.nix).
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+> @@ -8,6 +8,16 @@ with lib;
+>  {
+>    imports = [ ./installation-cd-base.nix ];
+>  
+> +  # Whitelist wheel users to do anything
+> +  # This is useful for things like pkexec
+
+Maybe should add a caution here that this is explicitly dangerous, and should only be used for livecds. ... Just in case it gets copy-pasted somewhere.
