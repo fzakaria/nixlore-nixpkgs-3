@@ -1,15 +1,20 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for wrapQtAppsHook
-Date: Wed, 07 Aug 2019 23:03:40 +0000
-Message-ID: <65399.c519299651@nixpkgs.nixlore.dev>
-In-Reply-To: <65399@nixpkgs.nixlore.dev>
-References: <65399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: update packages
+Date: Thu, 08 Aug 2019 00:05:50 +0000
+Message-ID: <65222.rc311810594@nixpkgs.nixlore.dev>
+In-Reply-To: <65222.patch.329a88efa781@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev> <65222.patch.329a88efa781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-519299651
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r311810594
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something that is still not completely clear to me: Should all Qt applications be changed to not use `stdenv.mkDerivation` or only those that are broken by the most recent changes? I did try to run a few Qt-applications that still use `stdenv.mkDerivation` but I couldn't get them to crash, so I'm wondering if they are fine already or if my NixOS machine is in a state that by chance has the right qt versions? Do I need to first install some older version of qt to make them reliable crash?
+> diff --git a/pkgs/development/libraries/libdbi-drivers/default.nix b/pkgs/development/libraries/libdbi-drivers/default.nix
+> @@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
+>      "--with-dbi-libdir=${libdbi}/lib"
+>    ] ++ optionals (mysql != null) [
+
+-> `(libmysql != null)`
