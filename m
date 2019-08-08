@@ -1,44 +1,46 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromedriver: 2.46 -> 76.0.3809.68
-Date: Thu, 08 Aug 2019 14:24:42 +0000
-Message-ID: <66330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromedriver: 2.46 -> 76.0.3809.68
+Date: Thu, 08 Aug 2019 14:24:43 +0000
+Message-ID: <66330.patch.dba881e30e2a@nixpkgs.nixlore.dev>
+In-Reply-To: <66330@nixpkgs.nixlore.dev>
+References: <66330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66330/commits/dba881e30e2a0e0123ac8922830aecaa94128a34
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Chromium was updated past the supported range of versions for chromedriver 2.46 and that broke the usage of Selenium on NixOS 19.03.
-```py3tb
-selenium.common.exceptions.SessionNotCreatedException: Message: session not created: Chrome version must be between 71 and 75
-  (Driver info: chromedriver=2.46.628388 (4a34a70827ac54148e092aafb70504c4ea7ae926),platform=Linux 5.1.21 x86_64)
-```
-Therefore bump chromedriver to support Chromium 76.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @cillianderoiste
-
-This PR supersedes https://github.com/NixOS/nixpkgs/pull/63034.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66330
-base-commit: a0d54b2e5f72ee537e791c534825472f22581481
+ pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index 178bfc2dc178..f91285820923 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -6,12 +6,12 @@ let
+   allSpecs = {
+     "x86_64-linux" = {
+       system = "linux64";
+-      sha256 = "0iq015nyhdn1z50aj6k2d38cf1vbp59x7qi48aikb4z1h3h1j6a6";
++      sha256 = "04wb6h57daxmnv3a3xrcsznawbx7r8wyi1vk1g26z2l2ppcnsbzv";
+     };
+ 
+     "x86_64-darwin" = {
+       system = "mac64";
+-      sha256 = "0bf59g7vx7qbz9lx6wgk82zjbf8isag1n3lbi0gw4b2bgv8md8ia";
++      sha256 = "0f8j7m8ardaaw8pv02vxhwkqbcm34366bln0np0j0ig21d4fag09";
+     };
+   };
+ 
+@@ -28,7 +28,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "chromedriver-${version}";
+-  version = "2.46";
++  version = "76.0.3809.68";
+ 
+   src = fetchurl {
+     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
