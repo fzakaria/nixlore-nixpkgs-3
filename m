@@ -1,36 +1,15 @@
-From: "Lionello Lunesu" <lio+git@lunesu.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pygments: 2.3.1 -> 2.4.2
-Date: Thu, 08 Aug 2019 13:07:57 +0000
-Message-ID: <66326.patch.a99d38535a97@nixpkgs.nixlore.dev>
-In-Reply-To: <66326@nixpkgs.nixlore.dev>
-References: <66326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/qt: add note about wrapQtAppsHook ignoring scripts
+Date: Thu, 08 Aug 2019 13:10:39 +0000
+Message-ID: <66325.c519511246@nixpkgs.nixlore.dev>
+In-Reply-To: <66325@nixpkgs.nixlore.dev>
+References: <66325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66326/commits/a99d38535a97fec41bd902fcf489a5b658f24816
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325#issuecomment-519511246
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Pygments/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/Pygments/default.nix b/pkgs/development/python-modules/Pygments/default.nix
-index 75fceb7deedc..cb0986e1d7f0 100644
---- a/pkgs/development/python-modules/Pygments/default.nix
-+++ b/pkgs/development/python-modules/Pygments/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "Pygments";
--  version = "2.3.1";
-+  version = "2.4.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5ffada19f6203563680669ee7f53b64dabbeb100eb51b61996085e99c03b284a";
-+    sha256 = "15v2sqm5g12bqa0c7wikfh9ck2nl97ayizy1hpqhmws5gqalq748";
-   };
- 
-   propagatedBuildInputs = [ docutils ];
+It might be a good idea to make the example for `mkDerivationWith myDeriver` to be `mkDerivationWith buildPythonApplication` or maybe we should just add a portion for that.
