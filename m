@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update jupyter
-Date: Thu, 08 Aug 2019 08:29:33 +0000
-Message-ID: <65824.merged.1565252973@nixpkgs.nixlore.dev>
-In-Reply-To: <65824@nixpkgs.nixlore.dev>
-References: <65824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [throttled] Enable custom config
+Date: Thu, 08 Aug 2019 09:20:50 +0000
+Message-ID: <65861.c519440377@nixpkgs.nixlore.dev>
+In-Reply-To: <65861@nixpkgs.nixlore.dev>
+References: <65861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65824
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65861#issuecomment-519440377
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f8221c98e0890aac47c32a1124d41c27fd771f9.
+@teto & @globin i will merge this in next 24h if no other changes requested.
