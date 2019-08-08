@@ -1,25 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjpeg: disable tests for aarch64 linux
-Date: Thu, 08 Aug 2019 12:09:40 +0000
-Message-ID: <65926.c519491491@nixpkgs.nixlore.dev>
-In-Reply-To: <65926@nixpkgs.nixlore.dev>
-References: <65926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cmdliner: 1.0.3 -> 1.0.4
+Date: Thu, 08 Aug 2019 12:40:12 +0000
+Message-ID: <66009.c519500900@nixpkgs.nixlore.dev>
+In-Reply-To: <66009@nixpkgs.nixlore.dev>
+References: <66009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65926#issuecomment-519491491
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66009#issuecomment-519500900
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Care to explain what a tested binary is in this context?
-
-Well first the log says
-```
-Error(s) when building project
-```
-And then
-```
-Unable to find executable: /build/source/build/build/bin/opj_compress
-```
-So to me it sounds like the `openjpg` binaries failed to compile and the tests failed because the binaries were not present.
+@GrahamcOfBorg build ocamlPackages.cmdliner
