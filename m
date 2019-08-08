@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add GNOME3 ISO, Don't run graphical installer ISOs as root
-Date: Thu, 08 Aug 2019 15:09:53 +0000
-Message-ID: <66313.c519560255@nixpkgs.nixlore.dev>
-In-Reply-To: <66313@nixpkgs.nixlore.dev>
-References: <66313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ctrtool update
+Date: Thu, 08 Aug 2019 15:20:47 +0000
+Message-ID: <66079.rc312095976@nixpkgs.nixlore.dev>
+In-Reply-To: <66079.rc311126560@nixpkgs.nixlore.dev>
+References: <66079@nixpkgs.nixlore.dev> <66079.rc311126560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66313#issuecomment-519560255
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66079#discussion_r312095976
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr Ah I overlooked that, I will move that to `installation-device.nix` etc.
+> diff --git a/pkgs/tools/archivers/ctrtool/default.nix b/pkgs/tools/archivers/ctrtool/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "ctrtool";
+> -  version = "0.15";
+> +  version = "0.16";
+>  
+>    src = fetchFromGitHub {
+> -    owner  = "profi200";
+> +    owner  = "jakcron";
 
-Note I think the ova image uses a `demo` user already, but that was inconsistent before this.
+github redirect the url : https://github.com/profi200/Project_CTR/ -> https://github.com/jakcron/Project_CTR
