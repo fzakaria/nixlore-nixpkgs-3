@@ -1,15 +1,26 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: enable overriding configuration.nix
-Date: Thu, 08 Aug 2019 13:44:14 +0000
-Message-ID: <66327.c519524035@nixpkgs.nixlore.dev>
-In-Reply-To: <66327@nixpkgs.nixlore.dev>
-References: <66327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/qt: add note about wrapQtAppsHook ignoring scripts
+Date: Thu, 08 Aug 2019 13:47:20 +0000
+Message-ID: <66325.rc312043986@nixpkgs.nixlore.dev>
+In-Reply-To: <66325.patch.d10639517127@nixpkgs.nixlore.dev>
+References: <66325@nixpkgs.nixlore.dev> <66325.patch.d10639517127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66327#issuecomment-519524035
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325#discussion_r312043986
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, the problem with `system.nixos-generate-config.configuration` is that it's very tightly coupled with the implementation details of `nixos-generate-config`. Thus it exposes variable names like `$bootLoaderConfig` and requires `nixos-generate-config` to be written in Perl. So the existence of this option would make future changes to `nixos-generate-config` much harder.
+> diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
+> @@ -113,6 +113,16 @@ mkDerivation {
+>  </programlisting>
+>   </para>
+> 
+> + <note>
+> +  <para>
+> +    <literal>wrapQtAppsHook</literal> ignores files that are not ELF
+
+```suggestion
+    <literal>wrapQtAppsHook</literal> ignores files without ELF
+```
