@@ -1,24 +1,38 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build bazel on non-NixOS
-Date: Thu, 08 Aug 2019 16:35:09 +0000
-Message-ID: <66311.c519594304@nixpkgs.nixlore.dev>
-In-Reply-To: <66311@nixpkgs.nixlore.dev>
-References: <66311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsi686Linux.qt5.qtbase: fix build
+Date: Thu, 08 Aug 2019 16:40:11 +0000
+Message-ID: <66335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66311#issuecomment-519594304
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66335
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't use the sandboxed builds (I believe it has something to do with user namespaces being disabled due to an RH Enterprise security policy I can do nothing about):
+###### Motivation for this change
 
-```
-installing 'bazel-0.28.0'
-these derivations will be built:
-  /nix/store/lklxx2jnrx3ad7h78ic18vda66p17g7w-bazel-0.28.0.drv
-error: cloning builder process: Invalid argument
-error: unable to start build process
-```
-As I mentioned no other package from nixpkgs I installed (a lot) has this problem on my system. On the other hand I am not customizing bazel in any way so the binary cache would solve the issue for me. Is there a way to diagnose why it is not available for bazel?
+Makes pkgsi686Linux.qt5.qtbase build again (and dependents, such as wine / lutris), while leaving most everything else alone.
+
+Resolves: #63829
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66335
+base-commit: aaf6f0971794d3ea0b7f9ec8717c488793a679d9
