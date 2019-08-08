@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-wmiplus: init at 1.64
-Date: Mon, 22 Jul 2019 07:25:30 +0000
-Message-ID: <34250.c513673299@nixpkgs.nixlore.dev>
-In-Reply-To: <34250@nixpkgs.nixlore.dev>
-References: <34250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sacad: init at 2.0.6
+Date: Thu, 08 Aug 2019 22:30:25 +0000
+Message-ID: <34458.c519710794@nixpkgs.nixlore.dev>
+In-Reply-To: <34458@nixpkgs.nixlore.dev>
+References: <34458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34250#issuecomment-513673299
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34458#issuecomment-519710794
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After fixing the merge conflicts of course...
+This has been sitting idle for 18 months, close? @FRidh @ayyess
