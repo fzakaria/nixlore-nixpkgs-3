@@ -1,39 +1,43 @@
-From: "sam-willis" <sam-willis@users.noreply.github.com>
+From: "Sam Willis" <gh@mail.samw.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbittorrent: use qt5's mkDerivation
-Date: Thu, 08 Aug 2019 19:35:22 +0000
-Message-ID: <66340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbittorrent: use qt5's mkDerivation
+Date: Thu, 08 Aug 2019 19:35:23 +0000
+Message-ID: <66340.patch.d81a46364fb0@nixpkgs.nixlore.dev>
+In-Reply-To: <66340@nixpkgs.nixlore.dev>
+References: <66340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66340/commits/d81a46364fb06155eb6186d8c75663a7eb2721f0
 X-GitHub-Login: sam-willis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See
-https://github.com/NixOS/nixpkgs/issues/66339
+Fixes #66339
 
-###### Things done
-See
-https://github.com/NixOS/nixpkgs/issues/65399
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+See: #65399
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66340
-base-commit: c64106f64cc910fb4b12ff318e8df793a88a6c74
+ pkgs/applications/networking/p2p/qbittorrent/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+index 9d2ac8ed3843..7ffd79edba43 100644
+--- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
++++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, pkgconfig
++{ mkDerivation, lib, fetchFromGitHub, pkgconfig
+ , boost, libtorrentRasterbar, qtbase, qttools, qtsvg
+ , debugSupport ? false # Debugging
+ , guiSupport ? true, dbus ? null # GUI (disable to run headless)
+@@ -6,9 +6,9 @@
+ }:
+ 
+ assert guiSupport -> (dbus != null);
+-with stdenv.lib;
++with lib;
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   name = "qbittorrent-${version}";
+   version = "4.1.7";
+ 
