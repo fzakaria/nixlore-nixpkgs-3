@@ -1,35 +1,40 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "Benjamin Esham" <benjamin@esham.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinboard-notes-backup: init at 1.0.4.1
-Date: Thu, 08 Aug 2019 16:06:02 +0000
-Message-ID: <66334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinboard-notes-backup: init at 1.0.4.1
+Date: Thu, 08 Aug 2019 16:06:03 +0000
+Message-ID: <66334.patch.832808458dde@nixpkgs.nixlore.dev>
+In-Reply-To: <66334@nixpkgs.nixlore.dev>
+References: <66334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66334/commits/832808458dde496f9872a24a73ebe5911906a625
 X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds [pinboard-notes-backup](https://github.com/bdesham/pinboard-notes-backup), a CLI utility to back up the notes you’ve saved to the Pinboard bookmarking service.
-
-The derivation for this program will automatically track the Hackage information in development/haskell-modules/hackage-packages.nix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The derivation for this program will automatically track the Hackage
+information in development/haskell-modules/hackage-packages.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66334
-base-commit: aaf6f0971794d3ea0b7f9ec8717c488793a679d9
+ pkgs/top-level/all-packages.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 64388b08b2c8..86fe1c352a51 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18661,6 +18661,15 @@ in
+ 
+   leftwm = callPackage ../applications/window-managers/leftwm { };
+ 
++  pinboard-notes-backup = haskell.lib.overrideCabal
++    (haskell.lib.generateOptparseApplicativeCompletion "pnbackup"
++      haskellPackages.pinboard-notes-backup)
++    (drv: {
++      postInstall = ''
++        install -D man/pnbackup.1 $out/share/man/man1/pnbackup.1
++      '' + (drv.postInstall or "");
++    });
++
+   slack = callPackage ../applications/networking/instant-messengers/slack { };
+   slack-theme-black = callPackage ../applications/networking/instant-messengers/slack/dark-theme.nix { };
+   slack-dark = pkgs.slack.override { theme = slack-theme-black; };
