@@ -1,23 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlandkartegt: init at 1.8.1
-Date: Thu, 08 Aug 2019 21:05:45 +0000
-Message-ID: <66337.rc312242972@nixpkgs.nixlore.dev>
-In-Reply-To: <66337.rc312210359@nixpkgs.nixlore.dev>
-References: <66337@nixpkgs.nixlore.dev> <66337.rc312210359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: init at 2019.07.31-alpha
+Date: Thu, 08 Aug 2019 21:15:07 +0000
+Message-ID: <66344.c519690149@nixpkgs.nixlore.dev>
+In-Reply-To: <66344@nixpkgs.nixlore.dev>
+References: <66344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66337#discussion_r312242972
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66344#issuecomment-519690149
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qlandkartegt/51-garmin.rules b/pkgs/applications/misc/qlandkartegt/51-garmin.rules
-> @@ -0,0 +1 @@
-> +ATTR{idVendor}=="091e", ATTR{idProduct}=="0003", GROUP="uucp", MODE="660"
-
-http://www.the-sz.com/products/usbid/index.php?v=0x091E&p=0003&n=:
-> 0x091E
-0x0003
-Garmin International
-GPS (various models)
+No idea why I'm getting that error from grahamcofborg, locally works
