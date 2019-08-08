@@ -1,46 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromedriver: 2.46 -> 76.0.3809.68
-Date: Thu, 08 Aug 2019 14:46:40 +0000
-Message-ID: <66331.patch.45fd93a358f6@nixpkgs.nixlore.dev>
-In-Reply-To: <66331@nixpkgs.nixlore.dev>
-References: <66331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.gtimelog: 0.9.1 -> unstable-2020-05-16
+Date: Thu, 08 Aug 2019 14:48:27 +0000
+Message-ID: <66332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66331/commits/45fd93a358f6a32a4b8412456b91c12410e6b4a3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66332
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+The content of this PR is the update of the gtimelog package.
 
-diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-index 50aad7a013a9..e4744b01b0bb 100644
---- a/pkgs/development/tools/selenium/chromedriver/default.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/default.nix
-@@ -6,12 +6,12 @@ let
-   allSpecs = {
-     "x86_64-linux" = {
-       system = "linux64";
--      sha256 = "0iq015nyhdn1z50aj6k2d38cf1vbp59x7qi48aikb4z1h3h1j6a6";
-+      sha256 = "04wb6h57daxmnv3a3xrcsznawbx7r8wyi1vk1g26z2l2ppcnsbzv";
-     };
- 
-     "x86_64-darwin" = {
-       system = "mac64";
--      sha256 = "0bf59g7vx7qbz9lx6wgk82zjbf8isag1n3lbi0gw4b2bgv8md8ia";
-+      sha256 = "0f8j7m8ardaaw8pv02vxhwkqbcm34366bln0np0j0ig21d4fag09";
-     };
-   };
- 
-@@ -28,7 +28,7 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "chromedriver-${version}";
--  version = "2.46";
-+  version = "76.0.3809.68";
- 
-   src = fetchurl {
-     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
+Here it was updated from the outdated 0.9.1 version to the current HEAD, because the last release is a bit old and in the meantime SMTP support has been added. As soon as the next stable version is released, I would again set a release as a version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ocharles
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66332
+base-commit: 99d379c45c793c078af4bb5d6c85459f72b1f30b
