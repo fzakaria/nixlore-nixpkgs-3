@@ -1,47 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/prometheus-wireguard-exporter: add support for `-r` switch
-Date: Thu, 08 Aug 2019 19:53:29 +0000
-Message-ID: <66341.patch.41b9c5f1da02@nixpkgs.nixlore.dev>
-In-Reply-To: <66341@nixpkgs.nixlore.dev>
-References: <66341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installer: Don't run as root
+Date: Thu, 08 Aug 2019 19:56:37 +0000
+Message-ID: <66338.c519664893@nixpkgs.nixlore.dev>
+In-Reply-To: <66338@nixpkgs.nixlore.dev>
+References: <66338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66341/commits/41b9c5f1da020762f559e8a11c79fa7604d6c058
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66338#issuecomment-519664893
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this switch activated, the exporter also exposes the remote IP of
-each active WireGuard peer.
----
- .../monitoring/prometheus/exporters/wireguard.nix        | 9 +++++++++
- 1 file changed, 9 insertions(+)
+It sounds like the name then was something with a hyphen, but I can't see what it was. I still like `nixos` as the name, but :man_shrugging:  :wink: .
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix b/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
-index aee7cba26384..8ae2c927b58c 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
-@@ -34,6 +34,14 @@ in {
-         <literal>allowed_ip_1</literal> and so on.
-       '';
-     };
-+
-+    withRemoteIp = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Whether or not the remote IP of a WireGuard peer should be exposed via prometheus.
-+      '';
-+    };
-   };
-   serviceOpts = {
-     path = [ pkgs.wireguard-tools ];
-@@ -45,6 +53,7 @@ in {
-           -p ${toString cfg.port} \
-           ${optionalString cfg.verbose "-v"} \
-           ${optionalString cfg.singleSubnetPerField "-s"} \
-+          ${optionalString cfg.withRemoteIp "-r"} \
-           ${optionalString (cfg.wireguardConfig != null) "-n ${cfg.wireguardConfig}"}
-       '';
-     };
+One thing I spotted in that linked PR is the suggestion of `sudo -i`, which we probably should document.
