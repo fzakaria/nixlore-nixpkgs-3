@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solargraph: 0.35.1 -> 0.35.2
-Date: Thu, 08 Aug 2019 11:26:04 +0000
-Message-ID: <66321.merged.1565263564@nixpkgs.nixlore.dev>
-In-Reply-To: <66321@nixpkgs.nixlore.dev>
-References: <66321@nixpkgs.nixlore.dev>
+Subject: Re: Qt plugin error on VirtualBox
+Date: Thu, 08 Aug 2019 11:26:30 +0000
+Message-ID: <66314.c519479019@nixpkgs.nixlore.dev>
+In-Reply-To: <66314@nixpkgs.nixlore.dev>
+References: <66314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66321
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66314#issuecomment-519479019
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c1b24dff9daa7f26a330c421462f07114958a5e.
+:thinking: Weird, with `19.09pre188002.e275a6c2f38` I'm also getting the issue, although when rebuilding from master (`19.09.git.9175a20`), Virtualbox starts correctly.
