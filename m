@@ -1,36 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazelisk: 0.0.8 -> 1.0
-Date: Thu, 08 Aug 2019 23:23:43 +0000
-Message-ID: <66353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazelisk: 0.0.8 -> 1.0
+Date: Thu, 08 Aug 2019 23:23:44 +0000
+Message-ID: <66353.patch.6c6ffaf8644c@nixpkgs.nixlore.dev>
+In-Reply-To: <66353@nixpkgs.nixlore.dev>
+References: <66353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66353/commits/6c6ffaf8644ca9d37932deaef7df2475cc104872
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog: https://github.com/bazelbuild/bazelisk/releases/tag/v1.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66353
-base-commit: 63fa75e34c12a296f2468e533407bca7c726b034
+ pkgs/development/tools/bazelisk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
+index 27db701ef546..6c0532eac48d 100644
+--- a/pkgs/development/tools/bazelisk/default.nix
++++ b/pkgs/development/tools/bazelisk/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "bazelisk";
+-  version = "0.0.8";
++  version = "1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bazelbuild";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "16jiy71x8zr3x94p3qms3xbl8632avhwi66i82wv03n4ahkyb6qr";
++    sha256 = "0516rx3qx6nxavy0a1qxjx2rcvdfb2ggig0q4n7fkmrxbnwxh2c9";
+   };
+ 
+   modSha256 = "1f73j6ryidzi3kfy3rhsqx047vzwvzaqcsl7ykhg87rn2l2s7fdl";
