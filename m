@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylibgen: 2.0.1 -> 2.0.2
-Date: Thu, 08 Aug 2019 19:10:18 +0000
-Message-ID: <66242.c519650128@nixpkgs.nixlore.dev>
-In-Reply-To: <66242@nixpkgs.nixlore.dev>
-References: <66242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlandkartegt: init at 1.8.1
+Date: Thu, 08 Aug 2019 19:20:06 +0000
+Message-ID: <66337.c519653126@nixpkgs.nixlore.dev>
+In-Reply-To: <66337@nixpkgs.nixlore.dev>
+References: <66337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66242#issuecomment-519650128
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66337#issuecomment-519653126
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nico202 thanks for the response. Wish you the best :)
+QLandkarte GT is not under active development anymore for quite a while. The official successor, which is in nixpkgs, is [QMapShack](https://github.com/NixOS/nixpkgs/blob/19180dfd5b6fcd50d84922438c7bf646e0fcb4ac/pkgs/applications/misc/qmapshack/default.nix).
