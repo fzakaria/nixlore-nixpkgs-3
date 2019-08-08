@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtpass: use qt5's mkDerivation
-Date: Thu, 08 Aug 2019 11:27:42 +0000
-Message-ID: <66318.r272507179@nixpkgs.nixlore.dev>
-In-Reply-To: <66318@nixpkgs.nixlore.dev>
-References: <66318@nixpkgs.nixlore.dev>
+Subject: Re: Qt plugin error on VirtualBox
+Date: Thu, 08 Aug 2019 11:30:00 +0000
+Message-ID: <66314.c519479993@nixpkgs.nixlore.dev>
+In-Reply-To: <66314@nixpkgs.nixlore.dev>
+References: <66314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66318#pullrequestreview-272507179
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66314#issuecomment-519479993
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please remove the custom `wrapProgram` call and supply the same arguments to
-`qtWrapperArgs`.
+`unstable` seems to be on https://github.com/NixOS/nixpkgs/commit/e275a6c2f38, https://github.com/NixOS/nixpkgs/commit/9f82497e3632b2df1fad950cbb99c7fdde405dcd is newer, so that's why you didn't get the fix yet.
