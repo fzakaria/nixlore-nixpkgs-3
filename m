@@ -1,52 +1,25 @@
-From: "Chris Rendle-Short" <chris@killred.net>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtpass: use qt5's mkDerivation
-Date: Thu, 08 Aug 2019 10:19:45 +0000
-Message-ID: <66318.patch.da346db5de32@nixpkgs.nixlore.dev>
-In-Reply-To: <66318@nixpkgs.nixlore.dev>
-References: <66318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add GNOME3 ISO, Don't run graphical installer ISOs as root
+Date: Thu, 08 Aug 2019 10:24:31 +0000
+Message-ID: <66313.rc311963113@nixpkgs.nixlore.dev>
+In-Reply-To: <66313.patch.3ea02066872a@nixpkgs.nixlore.dev>
+References: <66313@nixpkgs.nixlore.dev> <66313.patch.3ea02066872a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66318/commits/da346db5de32364465c28f1b5de46fc0e7beb6d9
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66313#discussion_r311963113
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #65399
----
- pkgs/applications/misc/qtpass/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -149,9 +149,15 @@ in rec {
+>      inherit system;
+>    });
+>  
+> -  iso_graphical = forMatchingSystems [ "x86_64-linux" ] (system: makeIso {
+> -    module = ./modules/installer/cd-dvd/installation-cd-graphical-kde.nix;
+> -    type = "graphical";
+> +  iso_graphical_plasma5 = forMatchingSystems [ "x86_64-linux" ] (system: makeIso {
 
-diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
-index 15cd426f1b3f..462114ed2721 100644
---- a/pkgs/applications/misc/qtpass/default.nix
-+++ b/pkgs/applications/misc/qtpass/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, git, gnupg, pass, qtbase, qtsvg, qttools, qmake, makeWrapper }:
-+{ stdenv, mkDerivation, fetchFromGitHub, git, gnupg, pass, qtbase, qtsvg, qttools, qmake, makeWrapper }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "qtpass";
-   version = "1.2.3";
- 
-@@ -17,13 +17,15 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  qtWrapperArgs = [
-+    "--suffix PATH : ${git}/bin"
-+    "--suffix PATH : ${gnupg}/bin"
-+    "--suffix PATH : ${pass}/bin"
-+  ];
-+
-   postInstall = ''
-     install -D qtpass.desktop $out/share/applications/qtpass.desktop
-     install -D artwork/icon.svg $out/share/icons/hicolor/scalable/apps/qtpass-icon.svg
--    wrapProgram $out/bin/qtpass \
--      --suffix PATH : ${git}/bin \
--      --suffix PATH : ${gnupg}/bin \
--      --suffix PATH : ${pass}/bin
-   '';
- 
-   meta = with stdenv.lib; {
+Note that renaming `iso_graphical` will break the NixOS channel generation script.
