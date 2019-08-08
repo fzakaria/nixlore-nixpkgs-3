@@ -1,22 +1,35 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_=F0=9F=90=89=F0=9F=94=A5=F0=9F=92=80_(draft)_(W?= =?utf-8?q?IP)_wireguard:_allow_whole-internet_VPN_configuration_(do_not_m?= =?utf-8?q?erge)_=F0=9F=92=80=F0=9F=94=A5=F0=9F=90=89?=
-Date: Thu, 08 Aug 2019 12:11:35 +0000
-Message-ID: <66300.r272526723@nixpkgs.nixlore.dev>
-In-Reply-To: <66300@nixpkgs.nixlore.dev>
-References: <66300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] flent: 1.2.2 -> 1.3.0
+Date: Thu, 08 Aug 2019 12:28:55 +0000
+Message-ID: <66323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300#pullrequestreview-272526723
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66323
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Apart from what has already been commented, I don't really have anything to add :slightly_smiling_face: 
+###### Things done
 
-For myself I put toghether a 'works-for-me' setup to route everything through my vpn, I only have static default routes through my wireguard tunnel and use a stripped down dhcpcd which isn't allowed to add routes, dns servers or default gateways and instead only replaces the /32 and /128 routes to my wireguard endpoint with `networking.dhcpcd.runHook`.
-This is certainly not for everyone, especially when it comes to weird hotel or train networks, so I appreciate the work on more viable built-in solutions like this and what @lheckemann mentioned :+1: .
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66323
+base-commit: 26663f75a55c44d7b0d699fc2b67b8bb5ba1483c
