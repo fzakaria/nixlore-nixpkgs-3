@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texFunctions: Fix lhs2tex helper derivation
-Date: Thu, 08 Aug 2019 06:31:44 +0000
-Message-ID: <46513.c519385882@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2019 07:02:07 +0000
+Message-ID: <46513.c519394494@nixpkgs.nixlore.dev>
 In-Reply-To: <46513@nixpkgs.nixlore.dev>
 References: <46513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46513#issuecomment-519385882
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46513#issuecomment-519394494
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could try rebase it on master and see if it works! I think it should. Then we can get this merged.
-
-I currently don't actively use LaTeX anymore so I had totally forgotten about this pr
+Thank you. If anyone is interested in this, feel free to re-open this pull request.
