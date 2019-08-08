@@ -1,24 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/qt: add note about wrapQtAppsHook ignoring scripts
-Date: Thu, 08 Aug 2019 14:58:51 +0000
-Message-ID: <66325.rc312084005@nixpkgs.nixlore.dev>
-In-Reply-To: <66325.rc312043986@nixpkgs.nixlore.dev>
-References: <66325@nixpkgs.nixlore.dev> <66325.rc312043986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fsharp41: 4.1.7 -> 4.1.34; mono = mono6
+Date: Thu, 08 Aug 2019 14:59:33 +0000
+Message-ID: <66299.r272634730@nixpkgs.nixlore.dev>
+In-Reply-To: <66299@nixpkgs.nixlore.dev>
+References: <66299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325#discussion_r312084005
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66299#pullrequestreview-272634730
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
-> @@ -113,6 +113,16 @@ mkDerivation {
->  </programlisting>
->   </para>
-> 
-> + <note>
-> +  <para>
-> +    <literal>wrapQtAppsHook</literal> ignores files that are not ELF
+Approved.
 
-Let's say "non-ELF executables (for example, scripts)": that presents all the technical information an expert needs, but it also presents the information that a non-expert most likely needs (that their script is intentionally not wrapped).
+It's a pity that apparently there is no trivial-to-verify way to make sure that `myget.org` references go to the proper builds of the dependencies, but apparently this is hard to avoid.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
