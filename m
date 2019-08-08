@@ -1,110 +1,208 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/release: add GNOME3 ISO
-Date: Thu, 08 Aug 2019 04:25:05 +0000
-Message-ID: <66313.patch.6c5dd0bbe17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/release: rename iso_graphical to iso_graphical_plasma5
+Date: Thu, 08 Aug 2019 04:25:06 +0000
+Message-ID: <66313.patch.3ea02066872a@nixpkgs.nixlore.dev>
 In-Reply-To: <66313@nixpkgs.nixlore.dev>
 References: <66313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66313/commits/6c5dd0bbe17a946426ee61e0d77969b4168e6269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66313/commits/3ea02066872aa9d2117068aa68e3df49ea82d9a4
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note we're not using wayland default in the graphical media because it
-could cause headaches for Nvidia users. But the session is still available.
+And all the other things and paths to match it
 ---
- nixos/doc/manual/installation/installing.xml      |  2 +-
- nixos/doc/manual/release-notes/rl-1909.xml        |  5 +++++
- .../cd-dvd/installation-cd-graphical-gnome.nix    | 15 +++++++++++----
- nixos/release-combined.nix                        |  1 +
- nixos/release.nix                                 |  6 ++++++
- 5 files changed, 24 insertions(+), 5 deletions(-)
+ ...stallation-cd-graphical-kde-new-kernel.nix |  7 ---
+ .../cd-dvd/installation-cd-graphical-kde.nix  | 56 -------------------
+ ...lation-cd-graphical-plasma5-new-kernel.nix |  7 +++
+ .../installation-cd-graphical-plasma5.nix     | 56 +++++++++++++++++++
+ nixos/release-combined.nix                    |  2 +-
+ nixos/release.nix                             |  6 +-
+ 6 files changed, 67 insertions(+), 67 deletions(-)
+ delete mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-kde-new-kernel.nix
+ delete mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
+ create mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix
+ create mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
 
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index 63dc036747c9..db494727ae56 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -36,7 +36,7 @@
- 
-   <para>
-    If you downloaded the graphical ISO image, you can run <command>systemctl
--   start display-manager</command> to start KDE. If you want to continue on the
-+   start display-manager</command> to start the DE. If you want to continue on the
-    terminal, you can use <command>loadkeys</command> to switch to your
-    preferred keyboard layout. (We even provide neo2 via <command>loadkeys de
-    neo</command>!)
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index e177f88cb914..ad7edd761612 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -39,6 +39,11 @@
-      To gain root privileges in the graphical session use <literal>sudo</literal> without a password.
-     </para>
-   </listitem>
-+  <listitem>
-+    <para>
-+      We now distribute a GNOME3 graphical ISO.
-+    </para>
-+  </listitem>
-   </itemizedlist>
-  </section>
- 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-index 0b813bbf37b4..1a44a27f3528 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-@@ -10,12 +10,19 @@ with lib;
- 
-   services.xserver.desktopManager.gnome3.enable = true;
- 
--  services.xserver.displayManager.slim.enable = mkForce false;
-+  services.xserver.displayManager.slim.enable = lib.mkForce false;
- 
--  # Auto-login as root.
--  services.xserver.displayManager.gdm.autoLogin = {
-+  # wayland can be problematic for some hardware
-+  services.xserver.desktopManager.default = "gnome-xorg";
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde-new-kernel.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde-new-kernel.nix
+deleted file mode 100644
+index 3336d512cfd8..000000000000
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde-new-kernel.nix
++++ /dev/null
+@@ -1,7 +0,0 @@
+-{ pkgs, ... }:
+-
+-{
+-  imports = [ ./installation-cd-graphical-kde.nix ];
+-
+-  boot.kernelPackages = pkgs.linuxPackages_latest;
+-}
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
+deleted file mode 100644
+index d010f5264ffd..000000000000
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-# This module defines a NixOS installation CD that contains X11 and
+-# KDE 5.
+-
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-
+-{
+-  imports = [ ./installation-cd-graphical-base.nix ];
+-
+-  services.xserver = {
+-    desktopManager.plasma5 = {
+-      enable = true;
+-      enableQt4Support = false;
+-    };
+-
+-    # Enable touchpad support for many laptops.
+-    synaptics.enable = true;
+-  };
+-
+-  environment.systemPackages = with pkgs; [
+-    # Graphical text editor
+-    kate
+-  ];
+-
+-  system.activationScripts.installerDesktop = let
+-
+-    manualDesktopFile = pkgs.writeScript "nixos-manual.desktop" ''
+-      [Desktop Entry]
+-      Version=1.0
+-      Type=Application
+-      Name=NixOS Manual
+-      Exec=firefox ${config.system.build.manual.manual}/share/doc/nixos/index.html
+-      Icon=text-html
+-    '';
+-
+-    # Replace default gparted desktop file with one that does "sudo gparted"
+-    gpartedDesktopFile = pkgs.runCommand "gparted.desktop" {} ''
+-      mkdir -p $out
+-      cp ${pkgs.gparted}/share/applications/gparted.desktop $out/gparted.desktop
+-      substituteInPlace $out/gparted.desktop --replace "Exec=" "Exec=sudo "
+-    '';
+-
+-    desktopDir = "/home/live/Desktop/";
+-
+-  in ''
+-    mkdir -p ${desktopDir}
+-    chown live /home/live ${desktopDir}
+-
+-    ln -sfT ${manualDesktopFile} ${desktopDir + "nixos-manual.desktop"}
+-    ln -sfT ${gpartedDesktopFile}/gparted.desktop ${desktopDir + "gparted.desktop"}
+-
+-    ln -sfT ${pkgs.konsole}/share/applications/org.kde.konsole.desktop ${desktopDir + "org.kde.konsole.desktop"}
+-  '';
+-
+-}
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix
+new file mode 100644
+index 000000000000..d98325a99ac2
+--- /dev/null
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix
+@@ -0,0 +1,7 @@
++{ pkgs, ... }:
 +
-+  services.xserver.displayManager.gdm = {
-     enable = true;
--    user = "root";
-+    # This might be problematic on a live system
-+    autoSuspend = false;
-+    autoLogin = {
++{
++  imports = [ ./installation-cd-graphical-plasma5.nix ];
++
++  boot.kernelPackages = pkgs.linuxPackages_latest;
++}
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
+new file mode 100644
+index 000000000000..d010f5264ffd
+--- /dev/null
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
+@@ -0,0 +1,56 @@
++# This module defines a NixOS installation CD that contains X11 and
++# KDE 5.
++
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++{
++  imports = [ ./installation-cd-graphical-base.nix ];
++
++  services.xserver = {
++    desktopManager.plasma5 = {
 +      enable = true;
-+      user = "live";
++      enableQt4Support = false;
 +    };
-   };
- 
- }
++
++    # Enable touchpad support for many laptops.
++    synaptics.enable = true;
++  };
++
++  environment.systemPackages = with pkgs; [
++    # Graphical text editor
++    kate
++  ];
++
++  system.activationScripts.installerDesktop = let
++
++    manualDesktopFile = pkgs.writeScript "nixos-manual.desktop" ''
++      [Desktop Entry]
++      Version=1.0
++      Type=Application
++      Name=NixOS Manual
++      Exec=firefox ${config.system.build.manual.manual}/share/doc/nixos/index.html
++      Icon=text-html
++    '';
++
++    # Replace default gparted desktop file with one that does "sudo gparted"
++    gpartedDesktopFile = pkgs.runCommand "gparted.desktop" {} ''
++      mkdir -p $out
++      cp ${pkgs.gparted}/share/applications/gparted.desktop $out/gparted.desktop
++      substituteInPlace $out/gparted.desktop --replace "Exec=" "Exec=sudo "
++    '';
++
++    desktopDir = "/home/live/Desktop/";
++
++  in ''
++    mkdir -p ${desktopDir}
++    chown live /home/live ${desktopDir}
++
++    ln -sfT ${manualDesktopFile} ${desktopDir + "nixos-manual.desktop"}
++    ln -sfT ${gpartedDesktopFile}/gparted.desktop ${desktopDir + "gparted.desktop"}
++
++    ln -sfT ${pkgs.konsole}/share/applications/org.kde.konsole.desktop ${desktopDir + "org.kde.konsole.desktop"}
++  '';
++
++}
 diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index b9a9515f94ef..15166203a704 100644
+index 15166203a704..1e7d4695b007 100644
 --- a/nixos/release-combined.nix
 +++ b/nixos/release-combined.nix
-@@ -55,6 +55,7 @@ in rec {
+@@ -54,7 +54,7 @@ in rec {
+         (all nixos.dummy)
          (all nixos.manual)
  
-         nixos.iso_graphical.x86_64-linux or []
-+        nixos.iso_graphical_gnome3.x86_64-linux or []
+-        nixos.iso_graphical.x86_64-linux or []
++        nixos.iso_graphical_plasma5.x86_64-linux or []
+         nixos.iso_graphical_gnome3.x86_64-linux or []
          nixos.iso_minimal.aarch64-linux or []
          nixos.iso_minimal.i686-linux or []
-         nixos.iso_minimal.x86_64-linux or []
 diff --git a/nixos/release.nix b/nixos/release.nix
-index df2c52ccd0b6..b958a5a52bb9 100644
+index b958a5a52bb9..b3f36e76bc4a 100644
 --- a/nixos/release.nix
 +++ b/nixos/release.nix
-@@ -155,6 +155,12 @@ in rec {
+@@ -149,9 +149,9 @@ in rec {
      inherit system;
    });
  
-+  iso_graphical_gnome3 = forMatchingSystems [ "x86_64-linux" ] (system: makeIso {
-+    module = ./modules/installer/cd-dvd/installation-cd-graphical-gnome.nix;
-+    type = "graphical-gnome3";
-+    inherit system;
-+  });
-+
-   # A variant with a more recent (but possibly less stable) kernel
-   # that might support more hardware.
-   iso_minimal_new_kernel = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (system: makeIso {
+-  iso_graphical = forMatchingSystems [ "x86_64-linux" ] (system: makeIso {
+-    module = ./modules/installer/cd-dvd/installation-cd-graphical-kde.nix;
+-    type = "graphical";
++  iso_graphical_plasma5 = forMatchingSystems [ "x86_64-linux" ] (system: makeIso {
++    module = ./modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix;
++    type = "graphical-plasma5";
+     inherit system;
+   });
+ 
