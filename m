@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jsonschema: 2.6.0 -> 3.0.2
-Date: Thu, 08 Aug 2019 07:37:45 +0000
-Message-ID: <66312.c519405358@nixpkgs.nixlore.dev>
-In-Reply-To: <66312@nixpkgs.nixlore.dev>
-References: <66312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-equations: 1.2-beta2-8.8 -> 1.2-8.8
+Date: Thu, 08 Aug 2019 07:42:34 +0000
+Message-ID: <66286.c519406816@nixpkgs.nixlore.dev>
+In-Reply-To: <66286@nixpkgs.nixlore.dev>
+References: <66286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66312#issuecomment-519405358
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66286#issuecomment-519406816
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this breaks around 40 packages, I would hold off for a while until downstream packages have time to bump.
+@GrahamcOfBorg build coqPackages.equations
