@@ -1,82 +1,38 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] cura: add myself as maintainer
-Date: Thu, 08 Aug 2019 07:10:54 +0000
-Message-ID: <66315.patch.9e0e36b9d9b8@nixpkgs.nixlore.dev>
-In-Reply-To: <66315@nixpkgs.nixlore.dev>
-References: <66315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
+Date: Thu, 08 Aug 2019 07:13:35 +0000
+Message-ID: <66274.rc311885577@nixpkgs.nixlore.dev>
+In-Reply-To: <66274.rc311656826@nixpkgs.nixlore.dev>
+References: <66274@nixpkgs.nixlore.dev> <66274.rc311656826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66315/commits/9e0e36b9d9b84ad97d0dc19e3adf4bc93068ce7b
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r311885577
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cura/default.nix                | 2 +-
- pkgs/applications/misc/curaengine/default.nix          | 2 +-
- pkgs/development/python-modules/libarcus/default.nix   | 2 +-
- pkgs/development/python-modules/libsavitar/default.nix | 2 +-
- pkgs/development/python-modules/uranium/default.nix    | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -402,43 +506,113 @@ in {
+> [...]
+> +          This should not be used in production, since it's stored in
+> +          the world-readable nix store. Use
+> +          <option>services.gitlab.secrets.secretFile</option>
+> +          instead.
+> +        '';
+> +      };
+> +
+> +      secrets.secretFile = mkOption {
 
-diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
-index 67e3924ca18a..c211879c3e20 100644
---- a/pkgs/applications/misc/cura/default.nix
-+++ b/pkgs/applications/misc/cura/default.nix
-@@ -57,6 +57,6 @@ mkDerivation rec {
-     homepage = https://github.com/Ultimaker/Cura;
-     license = licenses.lgpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ abbradar ];
-+    maintainers = with maintainers; [ abbradar gebner ];
-   };
- }
-diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
-index ae433ebf52e6..823e6d6e2e99 100644
---- a/pkgs/applications/misc/curaengine/default.nix
-+++ b/pkgs/applications/misc/curaengine/default.nix
-@@ -21,6 +21,6 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/Ultimaker/CuraEngine;
-     license = licenses.agpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ abbradar ];
-+    maintainers = with maintainers; [ abbradar gebner ];
-   };
- }
-diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
-index e3ae5626e2ce..54d9193c25b4 100644
---- a/pkgs/development/python-modules/libarcus/default.nix
-+++ b/pkgs/development/python-modules/libarcus/default.nix
-@@ -28,6 +28,6 @@ buildPythonPackage rec {
-     homepage = https://github.com/Ultimaker/libArcus;
-     license = licenses.lgpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ abbradar ];
-+    maintainers = with maintainers; [ abbradar gebner ];
-   };
- }
-diff --git a/pkgs/development/python-modules/libsavitar/default.nix b/pkgs/development/python-modules/libsavitar/default.nix
-index 93490d6f449a..657df2dfb7cd 100644
---- a/pkgs/development/python-modules/libsavitar/default.nix
-+++ b/pkgs/development/python-modules/libsavitar/default.nix
-@@ -27,6 +27,6 @@ buildPythonPackage rec {
-     homepage = https://github.com/Ultimaker/libSavitar;
-     license = licenses.lgpl3Plus;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ abbradar orivej ];
-+    maintainers = with maintainers; [ abbradar orivej gebner ];
-   };
- }
-diff --git a/pkgs/development/python-modules/uranium/default.nix b/pkgs/development/python-modules/uranium/default.nix
-index c245ac0b5654..aec0f7315547 100644
---- a/pkgs/development/python-modules/uranium/default.nix
-+++ b/pkgs/development/python-modules/uranium/default.nix
-@@ -32,6 +32,6 @@ buildPythonPackage rec {
-     homepage = https://github.com/Ultimaker/Uranium;
-     license = licenses.lgpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ abbradar ];
-+    maintainers = with maintainers; [ abbradar gebner ];
-   };
- }
+Yes, I got that, but at least two of the secrets are used to encrypt contents of the database. In a comment in another thread you said:
+
+>Some people may wish to provision their own database, or be migrating from an existing install so `createLocally` is nice to have.
+
+Which wouldn't be possible unless the secrets are also configurable.
+
+Although I would agree that it's nice to just have to set `services.gitlab.enable = true` to get gitlab up and running, I feel like it would come at too high a cost in this case:
+
+- Not offering the secrets as options makes migration and manual provision tricky and is potentially hostile to beginners who don't know of their importance
+- Generating only unset secrets opens up a new can of worms of user errors (not that this was suggested, but I thought of it as an alternative)
+
+What I can think of as a reasonable middle ground would be to introduce a new option `generateSecrets`, which would control this behavior, and have it turned off by default. Maybe this should also be done for gitea, erring on the side of control over magic, but I don't know enough about gitea to say. :)
