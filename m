@@ -1,23 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] roon-server: disable DynamicUser
-Date: Thu, 08 Aug 2019 20:03:03 +0000
-Message-ID: <66291.rc312218685@nixpkgs.nixlore.dev>
-In-Reply-To: <66291.patch.9fec6dfa39e3@nixpkgs.nixlore.dev>
-References: <66291@nixpkgs.nixlore.dev> <66291.patch.9fec6dfa39e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: enable overriding configuration.nix
+Date: Thu, 08 Aug 2019 20:05:38 +0000
+Message-ID: <66327.c519667920@nixpkgs.nixlore.dev>
+In-Reply-To: <66327@nixpkgs.nixlore.dev>
+References: <66327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66291#discussion_r312218685
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66327#issuecomment-519667920
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/roon-server.nix b/nixos/modules/services/audio/roon-server.nix
-> @@ -19,6 +19,20 @@ in {
->            TCP: 9100 - 9200
->          '';
->        };
-> +      user = mkOption {
-> +        type = types.string;
-
-Use `types.str` instead. `types.string` is deprecated
+@basvandijk Ah, I didn't notice you made it internal. In that case it's fine.
