@@ -1,44 +1,40 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pythonPackages.libsavitar: 4.1.0 -> 4.2.0
-Date: Thu, 08 Aug 2019 07:10:48 +0000
-Message-ID: <66315.patch.c0df1d0b42a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.uranium: 4.1.0 -> 4.2.0
+Date: Thu, 08 Aug 2019 07:10:49 +0000
+Message-ID: <66315.patch.a6ef0a71886d@nixpkgs.nixlore.dev>
 In-Reply-To: <66315@nixpkgs.nixlore.dev>
 References: <66315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66315/commits/c0df1d0b42a52258ae75e0795443d7ec22b72809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66315/commits/a6ef0a71886de1c419091c750a35a26600fa5638
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libsavitar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/uranium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libsavitar/default.nix b/pkgs/development/python-modules/libsavitar/default.nix
-index f0fbcf5f3116..93490d6f449a 100644
---- a/pkgs/development/python-modules/libsavitar/default.nix
-+++ b/pkgs/development/python-modules/libsavitar/default.nix
-@@ -2,18 +2,18 @@
+diff --git a/pkgs/development/python-modules/uranium/default.nix b/pkgs/development/python-modules/uranium/default.nix
+index 6365846bd263..c245ac0b5654 100644
+--- a/pkgs/development/python-modules/uranium/default.nix
++++ b/pkgs/development/python-modules/uranium/default.nix
+@@ -2,7 +2,7 @@
+ , pyqt5, numpy, scipy, shapely, libarcus, doxygen, gettext, pythonOlder }:
  
  buildPythonPackage rec {
-   pname = "libsavitar";
 -  version = "4.1.0";
 +  version = "4.2.0";
+   pname = "uranium";
    format = "other";
  
-   src = fetchFromGitHub {
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
      owner = "Ultimaker";
-     repo = "libSavitar";
+     repo = "Uranium";
      rev = version;
--    sha256 = "132bgcvjkr61pzf244hwz8gxzpg1i50na4bkcipwnyxdravdkkgf";
-+    sha256 = "0cqskd8rcg7pih8nj3s2i137lwxpibmdmym6f8hii14ashny73i1";
+-    sha256 = "0vjlir9rd3xdlb8icdcr51qjmnh8nny6ajycria9idccriaqficj";
++    sha256 = "1dc3s6zya7bbpvzh4acbs65aj899siwd8jr9snnsrdyl9qh8hhq9";
    };
  
-   postPatch = ''
--    sed -i 's#''${Python3_SITELIB}#${placeholder "out"}/${python.sitePackages}#' cmake/SIPMacros.cmake
-+    sed -i 's#''${Python3_SITEARCH}#${placeholder "out"}/${python.sitePackages}#' cmake/SIPMacros.cmake
-   '';
- 
-   nativeBuildInputs = [ cmake ];
+   disabled = pythonOlder "3.5.0";
