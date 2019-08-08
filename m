@@ -1,23 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsi686Linux.qt5.qtbase: fix build
-Date: Thu, 08 Aug 2019 17:55:39 +0000
-Message-ID: <66335.rc312167125@nixpkgs.nixlore.dev>
-In-Reply-To: <66335.rc312165679@nixpkgs.nixlore.dev>
-References: <66335@nixpkgs.nixlore.dev> <66335.rc312165679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flent: 1.2.2 -> 1.3.0
+Date: Thu, 08 Aug 2019 17:55:43 +0000
+Message-ID: <66323.c519623578@nixpkgs.nixlore.dev>
+In-Reply-To: <66323@nixpkgs.nixlore.dev>
+References: <66323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66335#discussion_r312167125
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66323#issuecomment-519623578
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-> @@ -146,6 +146,11 @@ stdenv.mkDerivation {
->              sed -i mkspecs/common/linux.conf \
->                  -e "/^QMAKE_INCDIR_OPENGL/ s|$|${libGL.dev or libGL}/include|" \
->                  -e "/^QMAKE_LIBDIR_OPENGL/ s|$|${libGL.out}/lib|"
-> +          '' +
-> +        lib.optionalString (!stdenv.hostPlatform.isx86_64)
+Note: never used `flent` before.
 
-s/isx86_64/isi686/
+I played around with it locally using the gui.  Seems to work fine, although for e.g. the `bursts1 test I get 
+
+```
+19:54:27 ERROR: Runner Ping (ms) UDP EF failed check: No netperf binary found in PATH.
+```
+
+But I guess it's better to rely on `netperf` on the path instead of adding all tools for all tests (don't know how many there are) as a dependency
