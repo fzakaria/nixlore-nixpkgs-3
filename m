@@ -1,15 +1,19 @@
-From: "angristan" <angristan@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt plugin error on VirtualBox
-Date: Thu, 08 Aug 2019 11:23:42 +0000
-Message-ID: <66314.c519478292@nixpkgs.nixlore.dev>
-In-Reply-To: <66314@nixpkgs.nixlore.dev>
-References: <66314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solargraph: 0.35.1 -> 0.35.2
+Date: Thu, 08 Aug 2019 11:25:58 +0000
+Message-ID: <66321.r272506410@nixpkgs.nixlore.dev>
+In-Reply-To: <66321@nixpkgs.nixlore.dev>
+References: <66321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66314#issuecomment-519478292
-X-GitHub-Login: angristan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66321#pullrequestreview-272506410
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #66200 which should have been fixed by #66222
+Approved.
+
+Builds and runs locally. Thanks :cherry_blossom:
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
