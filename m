@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RLS fails to build on Darwin
-Date: Thu, 08 Aug 2019 12:59:14 +0000
-Message-ID: <65970.closed.1565269154@nixpkgs.nixlore.dev>
-In-Reply-To: <65970@nixpkgs.nixlore.dev>
-References: <65970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ase: 3.17.0 -> 3.18.0
+Date: Thu, 08 Aug 2019 13:15:27 +0000
+Message-ID: <66038.c519512896@nixpkgs.nixlore.dev>
+In-Reply-To: <66038@nixpkgs.nixlore.dev>
+References: <66038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65970
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66038#issuecomment-519512896
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build pythonPackages.ase python3Packages.ase
