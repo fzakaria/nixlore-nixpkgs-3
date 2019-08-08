@@ -1,56 +1,27 @@
-From: "Chris Rendle-Short" <chris@killred.net>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golden-cheetah: use qt5's mkDerivation
-Date: Thu, 08 Aug 2019 11:04:06 +0000
-Message-ID: <66320.patch.9081eefb9aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <66320@nixpkgs.nixlore.dev>
-References: <66320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add GNOME3 ISO, Don't run graphical installer ISOs as root
+Date: Thu, 08 Aug 2019 11:15:58 +0000
+Message-ID: <66313.rc311981310@nixpkgs.nixlore.dev>
+In-Reply-To: <66313.rc311967523@nixpkgs.nixlore.dev>
+References: <66313@nixpkgs.nixlore.dev> <66313.rc311967523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66320/commits/9081eefb9aaf391a3571e32d9ea8ec36fd5163da
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66313#discussion_r311981310
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #65399
----
- pkgs/applications/misc/golden-cheetah/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+> @@ -8,6 +8,30 @@ with lib;
+>  {
+>    imports = [ ./installation-cd-base.nix ];
+>  
+> +  users.extraUsers.live = {
+> +    isNormalUser = true;
+> +    uid = 1000;
+> +    extraGroups = [ "wheel" "networkmanager" "video" ];
 
-diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
-index edf16f806a6b..d4ff7269987c 100644
---- a/pkgs/applications/misc/golden-cheetah/default.nix
-+++ b/pkgs/applications/misc/golden-cheetah/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl
-+{ stdenv, mkDerivation, fetchurl
- , qtbase, qtsvg, qtserialport, qtwebkit, qtmultimedia, qttools, qtconnectivity
- , yacc, flex, zlib, qmake, makeDesktopItem, makeWrapper
- }:
-@@ -13,7 +13,7 @@ let
-     comment = "Performance software for cyclists, runners and triathletes";
-     categories = "Application;Utility;";
-   };
--in stdenv.mkDerivation rec {
-+in mkDerivation rec {
-   name = "golden-cheetah-${version}";
-   version = "3.4";
-   src = fetchurl {
-@@ -29,6 +29,9 @@ in stdenv.mkDerivation rec {
-   NIX_LDFLAGS = [
-     "-lz"
-   ];
-+
-+  qtWrapperArgs = [ "--set LD_LIBRARY_PATH ${zlib.out}/lib" ];
-+
-   preConfigure = ''
-     cp src/gcconfig.pri.in src/gcconfig.pri
-     cp qwt/qwtconfig.pri.in qwt/qwtconfig.pri
-@@ -40,7 +43,6 @@ in stdenv.mkDerivation rec {
- 
-     mkdir -p $out/bin
-     cp src/GoldenCheetah $out/bin
--    wrapProgram $out/bin/GoldenCheetah --set LD_LIBRARY_PATH "${zlib.out}/lib"
-     install -Dm644 "${desktopItem}/share/applications/"* -t $out/share/applications/
-     install -Dm644 src/Resources/images/gc.png $out/share/pixmaps/goldencheetah.png
- 
+I'm not sure. I think I'd have an issue on my own installation if I didn't use this. I've received guidance that this should be done, but I've yet to verify this.
+
+I will find out :+1:
