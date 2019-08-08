@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macvim: 8.1.1517 -> 8.1.1722
-Date: Thu, 08 Aug 2019 18:50:16 +0000
-Message-ID: <65713.c519643263@nixpkgs.nixlore.dev>
-In-Reply-To: <65713@nixpkgs.nixlore.dev>
-References: <65713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mininet: 2.3.0d4 -> 2.3.0d6
+Date: Thu, 08 Aug 2019 19:11:50 +0000
+Message-ID: <66040.merged.1565291510@nixpkgs.nixlore.dev>
+In-Reply-To: <66040@nixpkgs.nixlore.dev>
+References: <66040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65713#issuecomment-519643263
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66040
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/38
+Merged into master as 843eb3a951fc6a9aa3c580ec40bb494b9d523e7a.
