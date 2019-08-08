@@ -1,15 +1,18 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/qt: add note about wrapQtAppsHook ignoring scripts
-Date: Thu, 08 Aug 2019 13:10:39 +0000
-Message-ID: <66325.c519511246@nixpkgs.nixlore.dev>
-In-Reply-To: <66325@nixpkgs.nixlore.dev>
-References: <66325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapid-photo-downloader: fix QT wrapping
+Date: Thu, 08 Aug 2019 13:14:56 +0000
+Message-ID: <66322.r272561378@nixpkgs.nixlore.dev>
+In-Reply-To: <66322@nixpkgs.nixlore.dev>
+References: <66322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325#issuecomment-519511246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66322#pullrequestreview-272561378
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be a good idea to make the example for `mkDerivationWith myDeriver` to be `mkDerivationWith buildPythonApplication` or maybe we should just add a portion for that.
+Changes requested.
+
+See `qutebrowser` with as an example of how to do this. (the mkDerivationWith part)
+And please wrap in `preFixup`.
