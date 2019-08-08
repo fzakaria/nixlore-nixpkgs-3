@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: displaylink: broken on xorg.server > 1.19.6
-Date: Thu, 08 Aug 2019 09:42:38 +0000
-Message-ID: <62871.c519447880@nixpkgs.nixlore.dev>
-In-Reply-To: <62871@nixpkgs.nixlore.dev>
-References: <62871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: 2.46 -> 75.0.3770.8
+Date: Thu, 08 Aug 2019 23:27:56 +0000
+Message-ID: <63034.c519722858@nixpkgs.nixlore.dev>
+In-Reply-To: <63034@nixpkgs.nixlore.dev>
+References: <63034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62871#issuecomment-519447880
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63034#issuecomment-519722858
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using these files - https://gist.github.com/eyJhb/b44a6de738965a3e895f456be2683b50 and importing into my configuration.nix.
+addressed by https://github.com/NixOS/nixpkgs/pull/63034
