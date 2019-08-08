@@ -1,22 +1,23 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for wrapQtAppsHook
-Date: Thu, 08 Aug 2019 11:54:06 +0000
-Message-ID: <65399.c519486826@nixpkgs.nixlore.dev>
-In-Reply-To: <65399@nixpkgs.nixlore.dev>
-References: <65399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: update packages
+Date: Thu, 08 Aug 2019 12:22:44 +0000
+Message-ID: <65222.rc312004968@nixpkgs.nixlore.dev>
+In-Reply-To: <65222.rc311812475@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev> <65222.rc311812475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-519486826
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r312004968
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should avoid custom builders when we can, because they don't allow for composition when different frameworks/languages are used together. This is also the reason why I am splitting `buildPythonPackage` into hooks.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13656,7 +13656,7 @@ in
+>  
+>    unixODBC = callPackage ../development/libraries/unixODBC { };
+>  
+> -  unixODBCDrivers = recurseIntoAttrs (callPackages ../development/libraries/unixODBCDrivers {});
+> +  unixODBCDrivers = recurseIntoAttrs (callPackages ../development/libraries/unixODBCDrivers { libmysql = mariadb-connector-c_2_3; });
 
-makes sense to me
-
-
-> @mmlb you might be able to move it to `postInstall`. That way it is wrapped before tests start.
-
-This didn't work. I'm only wrapping the packaged programs, but need to make `python setup.py test` be wrapped. I'm thinking about writing a custom checkPhase that runs a wrapped script.
+unixODBCDrivers.mariadb updated to 3.1.2
