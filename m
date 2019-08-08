@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.runway-python: init at 0.3.2
-Date: Thu, 08 Aug 2019 00:00:13 +0000
-Message-ID: <65696.c519310848@nixpkgs.nixlore.dev>
-In-Reply-To: <65696@nixpkgs.nixlore.dev>
-References: <65696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/phpfpm: module cleanup
+Date: Thu, 08 Aug 2019 01:15:53 +0000
+Message-ID: <65706.rc311821965@nixpkgs.nixlore.dev>
+In-Reply-To: <65706.rc309928692@nixpkgs.nixlore.dev>
+References: <65706@nixpkgs.nixlore.dev> <65706.rc309928692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65696#issuecomment-519310848
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65706#discussion_r311821965
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut it was an issue with mathplotlib, fixed in https://github.com/NixOS/nixpkgs/pull/66304
+> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+> @@ -48,6 +31,83 @@ let
+> [...]
+> +            See the documentation on <literal>php-fpm.conf</literal> for
+> +            details on configuration directives.
+> +          '';
+> +        };
+> +      };
+> +
+> +      config = {
+> +        socket = if poolOpts.listen == "" then "${stateDir}/${name}.sock" else poolOpts.listen;
+
+@globin ping
