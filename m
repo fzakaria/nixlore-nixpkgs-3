@@ -1,29 +1,43 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syncthing: 1.1.4 -> 1.2.0
-Date: Wed, 07 Aug 2019 22:02:17 +0000
-Message-ID: <64730.c519285364@nixpkgs.nixlore.dev>
-In-Reply-To: <64730@nixpkgs.nixlore.dev>
-References: <64730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
+Date: Thu, 08 Aug 2019 16:21:15 +0000
+Message-ID: <65041.c519589060@nixpkgs.nixlore.dev>
+In-Reply-To: <65041@nixpkgs.nixlore.dev>
+References: <65041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64730#issuecomment-519285364
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#issuecomment-519589060
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 1.2.1 is out. I'm testing it.
+https://github.com/pytorch/pytorch/releases/tag/v1.2.0
 
-Sent from ProtonMail mobile
+Looks like they skipped the 1.1.1 release. I'll update this PR for pytorch-1.2.0.
 
--------- Original Message --------
-On Aug 8, 2019, 12:07 AM, Jon wrote:
+*Update:* unfortunately, pytorch-1.2.0 brings back the NCCL issues.
 
-> for what it's worth:
->
-> nix-review passes on NixOS
-> binaries seem to work
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, [view it on GitHub](https://github.com/NixOS/nixpkgs/pull/64730?email_source=notifications&email_token=ADG4LCT4J3PC6FT4PESEG2DQDL6OZA5CNFSM4IDOQGSKYY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOD3ZCQWI#issuecomment-519186521), or [mute the thread](https://github.com/notifications/unsubscribe-auth/ADG4LCU4APIONZ7PAMLCPZ3QDL6OZANCNFSM4IDOQGSA).
+Here is the build matrix I am working with:
+
+| **Python-3.6.9 support**            | pytorch-v1.1.0     | pytorch-v1.2.0     |
+| ----------------------------------- | ------------------ | ------------------ |
+| vanilla                             | :heavy_check_mark: | :heavy_check_mark: |
+| mkl+mkldnn                          | :heavy_check_mark: | :heavy_check_mark: |
+| openMPI                             | :heavy_check_mark: | :heavy_check_mark: |
+| FBGEMM                              | :x:                | :heavy_check_mark: |
+| Full CPU (all above)*               | :heavy_check_mark: | :heavy_check_mark: |
+| Full CPU + NamedTensors + Binaries  | :grey_exclamation: | :heavy_check_mark: |
+| CUDA                                | :heavy_check_mark: | :heavy_check_mark: |
+| CUDA+NCCL                           | :heavy_check_mark: | :heavy_check_mark: |
+| CUDA+NCCL+openMPI                   | :heavy_check_mark: | :heavy_check_mark: |
+| CUDA+NCCL+openMPI+mkl               | :heavy_check_mark: | :heavy_check_mark: |
+| Full CUDA (all above)*              | :heavy_check_mark: | :heavy_check_mark: |
+| Full CUDA + NamedTensors + Binaries | :grey_exclamation: | :heavy_check_mark: |                                                                                                                      
+                                                                                                                                                                                                                    
+The ":grey_exclamation:" means that namedtensors and binaries weren't attempted in pytorch-v1.1.0.                                                                                                                  
+                                                                                                                                                                                                                    
+The "*" implies that FBGEMM is not included in any of the "Full" builds in pytorch-v1.1.0, but is included for all of pytorch-v1.2.0                                                                                
+                                                                                                                                                
+
+I've also started including previously ignored tests for pytorch-1.2.0. It looks like we can get away with only disabling `utils` which relies on making a git-clone.
