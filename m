@@ -1,38 +1,34 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsi686Linux.qt5.qtbase: fix build
-Date: Thu, 08 Aug 2019 16:40:11 +0000
-Message-ID: <66335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsi686Linux.qt5.qtbase: fix build
+Date: Thu, 08 Aug 2019 16:40:12 +0000
+Message-ID: <66335.patch.658ffb06d6e1@nixpkgs.nixlore.dev>
+In-Reply-To: <66335@nixpkgs.nixlore.dev>
+References: <66335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66335/commits/658ffb06d6e15d508c42a3588470c83eff7d5982
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Makes pkgsi686Linux.qt5.qtbase build again (and dependents, such as wine / lutris), while leaving most everything else alone.
-
-Resolves: #63829
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66335
-base-commit: aaf6f0971794d3ea0b7f9ec8717c488793a679d9
+ pkgs/development/libraries/qt-5/modules/qtbase.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index 458946b803d2..2c300d1c2f16 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -146,6 +146,11 @@ stdenv.mkDerivation {
+             sed -i mkspecs/common/linux.conf \
+                 -e "/^QMAKE_INCDIR_OPENGL/ s|$|${libGL.dev or libGL}/include|" \
+                 -e "/^QMAKE_LIBDIR_OPENGL/ s|$|${libGL.out}/lib|"
++          '' +
++        lib.optionalString (stdenv.hostPlatform.isx86_32 && stdenv.cc.isGNU)
++          ''
++            sed -i mkspecs/common/gcc-base-unix.conf \
++                -e "/^QMAKE_LFLAGS_SHLIB/ s/-shared/-shared -static-libgcc/"
+           ''
+     );
+ 
