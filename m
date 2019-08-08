@@ -1,42 +1,19 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.colorcet: fix build on darwin
-Date: Wed, 07 Aug 2019 23:57:12 +0000
-Message-ID: <66304.patch.9a6a055d2fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <66304@nixpkgs.nixlore.dev>
-References: <66304@nixpkgs.nixlore.dev>
+Subject: Re: Rename several GNOME3 options
+Date: Thu, 08 Aug 2019 00:16:03 +0000
+Message-ID: <66302.c519313951@nixpkgs.nixlore.dev>
+In-Reply-To: <66302@nixpkgs.nixlore.dev>
+References: <66302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66304/commits/9a6a055d2fd040cd78dda8b0e2131e8719392c16
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66302#issuecomment-519313951
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colorcet/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Agree that `programs.` namespace makes more sense for these options. I would keep sushi in services since it is not really usable on its own.
 
-diff --git a/pkgs/development/python-modules/colorcet/default.nix b/pkgs/development/python-modules/colorcet/default.nix
-index 6a7328aaf73c..f92f8004ac00 100644
---- a/pkgs/development/python-modules/colorcet/default.nix
-+++ b/pkgs/development/python-modules/colorcet/default.nix
-@@ -1,4 +1,4 @@
--{ lib
-+{ stdenv
- , buildPythonPackage
- , fetchPypi
- , param
-@@ -35,10 +35,11 @@ buildPythonPackage rec {
-     mkdir -p $HOME/.config/matplotlib
-     echo "backend: ps" > $HOME/.config/matplotlib/matplotlibrc
- 
--    pytest colorcet
-+    # disable matplotlib tests on darwin, because it requires a framework build of Python
-+    pytest ${stdenv.lib.optionalString stdenv.isDarwin "--ignore=colorcet/tests/test_matplotlib.py"} colorcet
-   '';
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description = "Collection of perceptually uniform colormaps";
-     homepage = https://colorcet.pyviz.org;
-     license = licenses.cc-by-40;
+Renaming options is actually less intrusive than the package renames since we have `mkRenamedOptionModule` so I would not fear it.
+
+We could make automatic service registration for all packages installed to one of `NIX_PROFILES` but for packages run directly from result directory, we would need some sort of daemon watching profiles. We were [talking](https://logs.nix.samueldr.com/nixos/2019-08-05#2456128) about it on IRC few days ago.
