@@ -1,27 +1,39 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ctrtool update
-Date: Thu, 08 Aug 2019 15:20:47 +0000
-Message-ID: <66079.rc312095976@nixpkgs.nixlore.dev>
-In-Reply-To: <66079.rc311126560@nixpkgs.nixlore.dev>
-References: <66079@nixpkgs.nixlore.dev> <66079.rc311126560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.zarith: enable for OCaml 4.08
+Date: Thu, 08 Aug 2019 15:46:02 +0000
+Message-ID: <66333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66079#discussion_r312095976
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66333
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/ctrtool/default.nix b/pkgs/tools/archivers/ctrtool/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->  stdenv.mkDerivation rec {
->    pname = "ctrtool";
-> -  version = "0.15";
-> +  version = "0.16";
->  
->    src = fetchFromGitHub {
-> -    owner  = "profi200";
-> +    owner  = "jakcron";
+###### Motivation for this change
 
-github redirect the url : https://github.com/profi200/Project_CTR/ -> https://github.com/jakcron/Project_CTR
+Current derivation does not work for OCaml 4.08.
+
+cc #65632
+
+I’ve successfully built lem and sail after this change: the findlib hook correctly sets the CAML_LD_LIBRARY_PATH environment variable.
+
+ping @thoughtpolice
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66333
+base-commit: aaf6f0971794d3ea0b7f9ec8717c488793a679d9
