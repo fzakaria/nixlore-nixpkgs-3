@@ -1,27 +1,35 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extract NixOS options documentation generation to a function
-Date: Thu, 08 Aug 2019 14:23:41 +0000
-Message-ID: <66328.rc312063860@nixpkgs.nixlore.dev>
-In-Reply-To: <66328.patch.5cfd034af0af@nixpkgs.nixlore.dev>
-References: <66328@nixpkgs.nixlore.dev> <66328.patch.5cfd034af0af@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wavebox: 4.7.3 -> 4.11.1
+Date: Thu, 08 Aug 2019 14:24:29 +0000
+Message-ID: <66329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66328#discussion_r312063860
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66329
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +  # Customly sort option list for the man page.
-> +  optionsList = lib.sort optionLess optionsListDesc;
-> +
-> +  # Convert the list of options into an XML file.
-> +  optionsXML = builtins.toFile "options.xml" (builtins.toXML optionsList);
-> +
-> +in rec {
-> +  # The NixOS options in JSON format.
+###### Motivation for this change
 
-Could we get an `optionsNix` for other Nix-internal use-cases? (to avoid reading the JSON back in)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+- Me
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66329
+base-commit: a0d54b2e5f72ee537e791c534825472f22581481
