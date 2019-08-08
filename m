@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.16 -> 3.7.17
-Date: Thu, 08 Aug 2019 22:47:06 +0000
-Message-ID: <66151.c519714492@nixpkgs.nixlore.dev>
-In-Reply-To: <66151@nixpkgs.nixlore.dev>
-References: <66151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installer: Don't run as root
+Date: Thu, 08 Aug 2019 22:51:13 +0000
+Message-ID: <66338.c519715373@nixpkgs.nixlore.dev>
+In-Reply-To: <66338@nixpkgs.nixlore.dev>
+References: <66338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66151#issuecomment-519714492
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66338#issuecomment-519715373
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test rabbitmq
+https://github.com/NixOS/nixpkgs/pull/66338/commits/bd59a8b787e2e7cc78db36d082df4d5817d909be was needed so users can use gparted and it will call into `pkexec` so we don't have to use a custom `sudo` desktop item.
+
+They'll need no kind of authentication because of the polkit rule we added.
