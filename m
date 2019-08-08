@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add video recording to NixOS VM tests
-Date: Thu, 08 Aug 2019 06:15:34 +0000
-Message-ID: <41165.c519381469@nixpkgs.nixlore.dev>
-In-Reply-To: <41165@nixpkgs.nixlore.dev>
-References: <41165@nixpkgs.nixlore.dev>
+Subject: Re: Wrap some utilities in flent ?
+Date: Thu, 08 Aug 2019 20:15:07 +0000
+Message-ID: <41521.c519670949@nixpkgs.nixlore.dev>
+In-Reply-To: <41521@nixpkgs.nixlore.dev>
+References: <41521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165#issuecomment-519381469
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41521#issuecomment-519670949
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut: For this we need to have a way to put failed builds to a content-addressable location in Hydra, because otherwise it wouldn't be of much use other than watching videos of builds that succeeded anyway and thus don't need to be debugged.
+@teto can we resurrect this issue? I think we should probably add the tools as dependencies so that they will be available for use. We can add a flent-gui if necessary to get a package that only had that if necessary. I'm not sure why we want to wrap flent? So that it will refer to the versions of the tools it depends on?
