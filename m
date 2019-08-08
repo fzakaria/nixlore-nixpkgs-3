@@ -1,15 +1,18 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_=F0=9F=90=89=F0=9F=94=A5=F0=9F=92=80_(draft)_(W?= =?utf-8?q?IP)_wireguard:_allow_whole-internet_VPN_configuration_(do_not_m?= =?utf-8?q?erge)_=F0=9F=92=80=F0=9F=94=A5=F0=9F=90=89?=
-Date: Thu, 08 Aug 2019 12:37:13 +0000
-Message-ID: <66300.c519499942@nixpkgs.nixlore.dev>
-In-Reply-To: <66300@nixpkgs.nixlore.dev>
-References: <66300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] emacs-packages: Drop deprecated package sets
+Date: Thu, 08 Aug 2019 12:47:32 +0000
+Message-ID: <66301.c519503421@nixpkgs.nixlore.dev>
+In-Reply-To: <66301@nixpkgs.nixlore.dev>
+References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300#issuecomment-519499942
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301#issuecomment-519503421
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I mentioned on IRC, I cannot reach machines on my LAN with this setup enabled.
+I like the idea (and simplicity) of dropping `emacsPackages` and renaming `emacsPackagesNg -> emacsPackages` in a single PR, but
+
+- I see some `emacsPackages` vanishing without a trace from attrsets (e.g. `scalaMode*`) while their nix files are left in the working tree (I assume they just have different names in MELPA, but then this PR leaves garbage around),
+- also, I think, there should be aliases for all the old names.
