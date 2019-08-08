@@ -1,26 +1,21 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/qt: add note about wrapQtAppsHook ignoring scripts
-Date: Thu, 08 Aug 2019 13:47:20 +0000
-Message-ID: <66325.rc312043986@nixpkgs.nixlore.dev>
-In-Reply-To: <66325.patch.d10639517127@nixpkgs.nixlore.dev>
-References: <66325@nixpkgs.nixlore.dev> <66325.patch.d10639517127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: enable overriding configuration.nix
+Date: Thu, 08 Aug 2019 13:47:24 +0000
+Message-ID: <66327.c519525235@nixpkgs.nixlore.dev>
+In-Reply-To: <66327@nixpkgs.nixlore.dev>
+References: <66327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66325#discussion_r312043986
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66327#issuecomment-519525235
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
-> @@ -113,6 +113,16 @@ mkDerivation {
->  </programlisting>
->   </para>
-> 
-> + <note>
-> +  <para>
-> +    <literal>wrapQtAppsHook</literal> ignores files that are not ELF
+>  So the existence of this option would make future changes to nixos-generate-config much harder.
 
-```suggestion
-    <literal>wrapQtAppsHook</literal> ignores files without ELF
-```
+That's true. I did make `system.nixos-generate-config.configuration` an `internal` option so that it doesn't show up in the documentation. 
+
+I could add to the option description: 
+
+> We don't guarantee any backward compatibly. Use at your own risk!
