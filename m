@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] [cpan2nix] perlPackages.BC: 1.55 -> 1.57
-Date: Fri, 09 Aug 2019 12:03:27 +0000
-Message-ID: <66381.patch.0de598223ab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] [cpan2nix] perlPackages.LinguaENTagger: 0.30 -> 0.31
+Date: Fri, 09 Aug 2019 12:03:28 +0000
+Message-ID: <66381.patch.e2d9257e44fe@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/0de598223ab80c1ae5462d0afa2cd211f8273a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/e2d9257e44fecec4769f13a36f34addf7b45a28d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 34fbbae93dd7..12113f60fc45 100644
+index 12113f60fc45..5f893f5fa2b5 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -838,10 +838,10 @@ let
+@@ -9211,10 +9211,10 @@ let
  
-   BC = buildPerlPackage {
-     pname = "B-C";
--    version = "1.55";
-+    version = "1.57";
+   LinguaENTagger = buildPerlPackage {
+     pname = "Lingua-EN-Tagger";
+-    version = "0.30";
++    version = "0.31";
      src = fetchurl {
--      url = mirror://cpan/authors/id/R/RU/RURBAN/B-C-1.55.tar.gz;
--      sha256 = "001bc3mxv1zkg1ynqpv3fbn1v3h3bqihg0pp19z4gfvrsrkns8q9";
-+      url = mirror://cpan/authors/id/R/RU/RURBAN/B-C-1.57.tar.gz;
-+      sha256 = "1zs9a4gl63icja055kncgyny6xk1nsk6payfbzczkba3sc8sclh4";
+-      url = mirror://cpan/authors/id/A/AC/ACOBURN/Lingua-EN-Tagger-0.30.tar.gz;
+-      sha256 = "0nrnkvsf9f0a7lp82sanmy89ms2nqq1lvjqicvsagsvzp513bl5b";
++      url = mirror://cpan/authors/id/A/AC/ACOBURN/Lingua-EN-Tagger-0.31.tar.gz;
++      sha256 = "14z9fbl3mf6lxhp0v2apdlxy1fw1y07j4ydrjsh7p3w0wj3qr7ll";
      };
-     propagatedBuildInputs = [ BFlags IPCRun Opcodes ];
+     propagatedBuildInputs = [ HTMLParser LinguaStem MemoizeExpireLRU ];
      meta = {
