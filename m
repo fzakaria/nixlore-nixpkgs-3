@@ -1,73 +1,83 @@
 From: "ivegotasthma" <ivegotasthma@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.coreschema: init at 0.0.4
-Date: Fri, 09 Aug 2019 16:03:35 +0000
-Message-ID: <66391.patch.1a29857705b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.coreapi: init at 2.3.3
+Date: Fri, 09 Aug 2019 16:03:36 +0000
+Message-ID: <66391.patch.4f25a125a7ae@nixpkgs.nixlore.dev>
 In-Reply-To: <66391@nixpkgs.nixlore.dev>
 References: <66391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391/commits/1a29857705b9c4c79b740045a0cef06e45674ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391/commits/4f25a125a7aeee62f0325ade460341a490832244
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/coreschema/default.nix     | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/coreschema/default.nix
+ .../python-modules/coreapi/default.nix        | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coreapi/default.nix
 
-diff --git a/pkgs/development/python-modules/coreschema/default.nix b/pkgs/development/python-modules/coreschema/default.nix
+diff --git a/pkgs/development/python-modules/coreapi/default.nix b/pkgs/development/python-modules/coreapi/default.nix
 new file mode 100644
-index 000000000000..ba836f78a6e9
+index 000000000000..0bbaa0b1b51d
 --- /dev/null
-+++ b/pkgs/development/python-modules/coreschema/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/coreapi/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  stdenv,
 +  fetchFromGitHub,
 +  buildPythonPackage,
-+  jinja2,
++  django,
++  coreschema,
++  itypes,
++  uritemplate,
++  requests,
 +  pytest,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "coreschema";
-+  version = "0.0.4";
++  pname = "coreapi";
++  version = "2.3.3";
 +
 +  src = fetchFromGitHub {
-+    repo = "python-coreschema";
++    repo = "python-client";
 +    owner = "core-api";
 +    rev = version;
-+    sha256 = "027pc753mkgbb3r1v1x7dsdaarq93drx0f79ppvw9pfkcjcq6wb1";
++    sha256 = "1c6chm3q3hyn8fmjv23qgc79ai1kr3xvrrkp4clbqkssn10k7mcw";
 +  };
 +
-+  propagatedBuildInputs = [ jinja2 ];
++  propagatedBuildInputs = [
++    django
++    coreschema
++    itypes
++    uritemplate
++    requests
++  ];
 +
 +  checkInputs = [ pytest ];
 +  checkPhase = ''
-+    mv coreschema coreschema.hidden
++    mv coreapi coreapi.hidden
 +    pytest tests
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Python client library for Core Schema";
-+    homepage = https://github.com/ivegotasthma/python-coreschema;
++    description = "Python client library for Core API";
++    homepage = https://github.com/core-api/python-client;
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ ivegotasthma ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b89401cb958..23d64541032a 100644
+index 23d64541032a..bd1f503ddea2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -1800,6 +1800,8 @@ in {
  
    cookies = callPackage ../development/python-modules/cookies { };
  
-+  coreschema = callPackage ../development/python-modules/coreschema { };
++  coreapi = callPackage ../development/python-modules/coreapi { };
 +
-   coveralls = callPackage ../development/python-modules/coveralls { };
+   coreschema = callPackage ../development/python-modules/coreschema { };
  
-   coverage = callPackage ../development/python-modules/coverage { };
+   coveralls = callPackage ../development/python-modules/coveralls { };
