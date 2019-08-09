@@ -1,17 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: add 6.x version
-Date: Fri, 09 Aug 2019 17:08:24 +0000
-Message-ID: <66397.c519994208@nixpkgs.nixlore.dev>
-In-Reply-To: <66397@nixpkgs.nixlore.dev>
-References: <66397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Emacs packages update: 2019-08-09
+Date: Fri, 09 Aug 2019 17:18:30 +0000
+Message-ID: <66360.c519997261@nixpkgs.nixlore.dev>
+In-Reply-To: <66360@nixpkgs.nixlore.dev>
+References: <66360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66397#issuecomment-519994208
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66360#issuecomment-519997261
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The copy pasting of these expressions is kinda problematic, I was going to add it in #65916 but I couldn't bring my self to copy one of them or refactor it to a generic function.
+@rasendubi Thanks for your PR!
 
-Perhaps there should be an issue for this.
+We have recently changed the machinery for generating melpa-packages (see https://github.com/NixOS/nixpkgs/pull/59189).
+Please use the new `update-melpa` script to update Melpa.
