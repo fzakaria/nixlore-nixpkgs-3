@@ -1,31 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] haskell-postmaster: mark the build as broken
-Date: Fri, 09 Aug 2019 15:09:27 +0000
-Message-ID: <66387.patch.2e4218645cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python-mailmanclient: this package builds only with Python 3.x
+Date: Fri, 09 Aug 2019 15:09:28 +0000
+Message-ID: <66387.patch.df74899305f8@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/2e4218645cfbb9da2a2f27fc170e4f0bf9e6cf61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/df74899305f863ba4f2956ebf64a9e84687aaaa7
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/hackage-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index bb00b7c1fbab..a4347ac10c34 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -185223,6 +185223,8 @@ self: {
-        description = "Postmaster ESMTP Server";
-        license = "GPL";
-        maintainers = with stdenv.lib.maintainers; [ peti ];
-+       hydraPlatforms = stdenv.lib.platforms.none;
-+       broken = true;
-      }) {};
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 450930462c5f..5326f795c222 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -717,7 +717,7 @@ in {
  
-   "potato-tool" = callPackage
+   mailman-web = disabledIf (!isPy3k) (callPackage ../servers/mail/mailman/web.nix { });
+ 
+-  mailmanclient = callPackage ../development/python-modules/mailmanclient { };
++  mailmanclient = disabledIf (!isPy3k) (callPackage ../development/python-modules/mailmanclient { });
+ 
+   mailman-hyperkitty = callPackage ../development/python-modules/mailman-hyperkitty { };
+ 
