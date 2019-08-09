@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipenv fails to create virtualenv outside of `nix-shell`
-Date: Tue, 30 Jul 2019 16:29:20 +0000
-Message-ID: <48107.closed.1564504160@nixpkgs.nixlore.dev>
-In-Reply-To: <48107@nixpkgs.nixlore.dev>
-References: <48107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, nss: enable SSLKEYLOGFILE option
+Date: Fri, 09 Aug 2019 07:16:32 +0000
+Message-ID: <48204.c519808790@nixpkgs.nixlore.dev>
+In-Reply-To: <48204@nixpkgs.nixlore.dev>
+References: <48204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48107
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48204#issuecomment-519808790
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any updates on this pull request, please?
