@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] metabase: service module and test
-Date: Fri, 09 Aug 2019 19:02:22 +0000
-Message-ID: <66399.c520029598@nixpkgs.nixlore.dev>
-In-Reply-To: <66399@nixpkgs.nixlore.dev>
-References: <66399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthing: 1.1.4 -> 1.2.1
+Date: Fri, 09 Aug 2019 19:10:33 +0000
+Message-ID: <66375.c520031828@nixpkgs.nixlore.dev>
+In-Reply-To: <66375@nixpkgs.nixlore.dev>
+References: <66375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66399#issuecomment-520029598
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66375#issuecomment-520031828
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hehe, reviewed by multiple people at the same time
+@GrahamcOfBorg build syncthing
