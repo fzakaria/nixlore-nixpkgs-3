@@ -1,35 +1,19 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 76.0.3809.87 -> 76.0.3809.100
-Date: Fri, 09 Aug 2019 16:15:18 +0000
-Message-ID: <66394.patch.c67fe5d26c29@nixpkgs.nixlore.dev>
-In-Reply-To: <66394@nixpkgs.nixlore.dev>
-References: <66394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rdma-core: 24.0 -> 25.0
+Date: Fri, 09 Aug 2019 16:19:45 +0000
+Message-ID: <66380.r273236572@nixpkgs.nixlore.dev>
+In-Reply-To: <66380@nixpkgs.nixlore.dev>
+References: <66380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66394/commits/c67fe5d26c2972c68f4d506ab67b3c9c9dd58c03
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66380#pullrequestreview-273236572
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2019-5868 CVE-2019-5867
----
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index d8d2aff0d097..f8e56937021a 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -11,8 +11,8 @@
-     version = "77.0.3860.5";
-   };
-   stable = {
--    sha256 = "1521vh38mfgy7aj1lw1vpbdm8m6wyh52d5p7bz4x6kvvxsnacp11";
--    sha256bin64 = "0hnfn2zxdrp96a4p98r08w4krzwkpb1kp4rjk03754akjyg1b3xx";
--    version = "76.0.3809.87";
-+    sha256 = "0vfjfxsqf8jrmd7y08ln1lpbilwi150875zn2bawwdq87vd3mncc";
-+    sha256bin64 = "1c5rlqgshv5295wg5cji12z2b38l6a81l94spmzr46h5z9nn1gqx";
-+    version = "76.0.3809.100";
-   };
- }
+I checked that all the old infiniband-diags binaries/scripts are now in rdma-core, per `diff <(ls /nix/store/rihfdy6kab3z1gck77pz166xl0zbzkla-infiniband-diags-2.2.0/bin/) <(ls /nix/store/l9n02jcsg8xfcy8l3998684kmjaw6nhh-rdma-core-25.0/bin/)`
+
+Reviewed-by: aij <aij@users.noreply.github.com>
