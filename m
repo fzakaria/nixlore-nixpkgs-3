@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] [cpan2nix] perlPackages.Test2Suite: 0.000119 -> 0.000122
-Date: Fri, 09 Aug 2019 12:03:15 +0000
-Message-ID: <66381.patch.c49aca14d701@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] [cpan2nix] perlPackages.CPANPLUS: 0.9176 -> 0.9178
+Date: Fri, 09 Aug 2019 12:03:16 +0000
+Message-ID: <66381.patch.8a1dcdac1e3e@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/c49aca14d701aad79204afb73a17461c46f25464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/8a1dcdac1e3ef6bdcd700fe74cba2b3845373a81
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 50392db371de..4e51bd7a24ba 100644
+index 4e51bd7a24ba..e006c5d36c32 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16421,10 +16421,10 @@ let
+@@ -3135,10 +3135,10 @@ let
  
-   Test2Suite = buildPerlPackage {
-     pname = "Test2-Suite";
--    version = "0.000119";
-+    version = "0.000122";
+   CPANPLUS = buildPerlPackage {
+     pname = "CPANPLUS";
+-    version = "0.9176";
++    version = "0.9178";
      src = fetchurl {
--      url = mirror://cpan/authors/id/E/EX/EXODIST/Test2-Suite-0.000119.tar.gz;
--      sha256 = "fd48764118acf1c30057f58f0af90696b194fbc5b637c77e08672e949c101e74";
-+      url = mirror://cpan/authors/id/E/EX/EXODIST/Test2-Suite-0.000122.tar.gz;
-+      sha256 = "83828cf440ce2a7bfc2fe48f535931e44328e39810370b04c9e947db888a7442";
+-      url = mirror://cpan/authors/id/B/BI/BINGOS/CPANPLUS-0.9176.tar.gz;
+-      sha256 = "09fypxwd13fraarq6qznmw04n1zh2f2ykdz037jmzm4m2ic8n8xc";
++      url = mirror://cpan/authors/id/B/BI/BINGOS/CPANPLUS-0.9178.tar.gz;
++      sha256 = "1x2r5pnxw3f637z1b1c1pphkbvbm7y6v63nycrqni2zlx1xjpxnm";
      };
-     propagatedBuildInputs = [ ModulePluggable ScopeGuard SubInfo TermTable TestSimple13 ];
+     propagatedBuildInputs = [ ArchiveExtract ModulePluggable ObjectAccessor PackageConstants TermUI ];
      meta = {
