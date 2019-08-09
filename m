@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add dunst service
-Date: Fri, 09 Aug 2019 15:14:34 +0000
-Message-ID: <58209.rc312527104@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2019 15:35:38 +0000
+Message-ID: <58209.rc312536449@nixpkgs.nixlore.dev>
 In-Reply-To: <58209.rc312493732@nixpkgs.nixlore.dev>
 References: <58209@nixpkgs.nixlore.dev> <58209.rc312493732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58209#discussion_r312527104
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58209#discussion_r312536449
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          wrapProgram $out/bin/dunst \
 > +            --add-flags ${escapeShellArg wrapper-args}
 
-Ahh right. it's a bit ugly but give `ExecStart = [ "" "${pkgs.dunst...` a try
+That worked, thanks!
