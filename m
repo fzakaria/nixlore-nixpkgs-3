@@ -1,12 +1,12 @@
 From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [throttled] Enable custom config
-Date: Fri, 09 Aug 2019 07:19:36 +0000
-Message-ID: <65861.rc312356102@nixpkgs.nixlore.dev>
-In-Reply-To: <65861.rc312316597@nixpkgs.nixlore.dev>
-References: <65861@nixpkgs.nixlore.dev> <65861.rc312316597@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2019 07:21:50 +0000
+Message-ID: <65861.rc312356753@nixpkgs.nixlore.dev>
+In-Reply-To: <65861.rc312316699@nixpkgs.nixlore.dev>
+References: <65861@nixpkgs.nixlore.dev> <65861.rc312316699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65861#discussion_r312356102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65861#discussion_r312356753
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,5 @@ Content-Transfer-Encoding: 8bit
 >        enable = mkEnableOption "fix for Intel CPU throttling";
 > +
 > +      extraConfig = mkOption {
-> +        type = types.str;
-> +        default = "";
-> +        description = "Alternative configuration";
 
-Nope only the repository README
+TBH this module is actually based on an experimental package. Most users will use the packaged configuration file for the sake of getting their lenovos working appropriately. The alternative configuration should be expert work and thus very rare. In addition the configuration file is still work in progress
