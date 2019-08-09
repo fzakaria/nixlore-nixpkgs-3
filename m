@@ -1,25 +1,23 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notepadqq: use qt5's mkDerivation
-Date: Fri, 09 Aug 2019 10:21:18 +0000
-Message-ID: <66324.c519867076@nixpkgs.nixlore.dev>
-In-Reply-To: <66324@nixpkgs.nixlore.dev>
-References: <66324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Properly deprecate types.string
+Date: Fri, 09 Aug 2019 10:38:44 +0000
+Message-ID: <66346.rc312423427@nixpkgs.nixlore.dev>
+In-Reply-To: <66346.rc312342556@nixpkgs.nixlore.dev>
+References: <66346@nixpkgs.nixlore.dev> <66346.rc312342556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66324#issuecomment-519867076
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312423427
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> tried a nix-review and while it compiles, it seems stuck on start:
-> 
-> ```
-> (ins)[nix-shell:~/.cache/nix-review/pr-66324]$ ./results/notepadqq/bin/notepadqq 
-> libpng warning: iCCP: known incorrect sRGB profile
-> libpng warning: iCCP: known incorrect sRGB profile
-> ```
-> 
-> then nothing happens
+> diff --git a/nixos/modules/programs/xss-lock.nix b/nixos/modules/programs/xss-lock.nix
+> @@ -12,7 +12,7 @@ in
+>      lockerCommand = mkOption {
+>        default = "${pkgs.i3lock}/bin/i3lock";
+>        example = literalExample ''''${pkgs.i3lock-fancy}/bin/i3lock-fancy'';
+> -      type = types.string;
+> +      type = types.str;
 
-I also get that warning on startup, it also complains about some missing icons, but then runs just fine.
+I guess it should be `separatedString " "` then
