@@ -1,36 +1,38 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/postgresql: fix quoted queries
-Date: Fri, 09 Aug 2019 19:14:50 +0000
-Message-ID: <66401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/postgresql: fix quoted queries
+Date: Fri, 09 Aug 2019 19:14:51 +0000
+Message-ID: <66401.patch.18d176dc20ff@nixpkgs.nixlore.dev>
+In-Reply-To: <66401@nixpkgs.nixlore.dev>
+References: <66401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66401/commits/18d176dc20fff81e1f6ede31488804fc71b81f30
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Such as `meta.sr.ht` and `this.should.work.now`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66401
-base-commit: ddf38a8241089d79c3bcd1777781b6438ab88d84
+ nixos/modules/services/databases/postgresql.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 7ff899970ccd..10250bb5193a 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -330,13 +330,13 @@ in
+             fi
+           '' + optionalString (cfg.ensureDatabases != []) ''
+             ${concatMapStrings (database: ''
+-              $PSQL -tAc "SELECT 1 FROM pg_database WHERE datname = '${database}'" | grep -q 1 || $PSQL -tAc "CREATE DATABASE ${database}"
++              $PSQL -tAc "SELECT 1 FROM pg_database WHERE datname = '${database}'" | grep -q 1 || $PSQL -tAc 'CREATE DATABASE "${database}"'
+             '') cfg.ensureDatabases}
+           '' + ''
+             ${concatMapStrings (user: ''
+               $PSQL -tAc "SELECT 1 FROM pg_roles WHERE rolname='${user.name}'" | grep -q 1 || $PSQL -tAc "CREATE USER ${user.name}"
+               ${concatStringsSep "\n" (mapAttrsToList (database: permission: ''
+-                $PSQL -tAc "GRANT ${permission} ON ${database} TO ${user.name}"
++                $PSQL -tAc 'GRANT ${permission} ON ${database} TO ${user.name}'
+               '') user.ensurePermissions)}
+             '') cfg.ensureUsers}
+           '';
