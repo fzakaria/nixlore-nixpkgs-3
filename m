@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Packages for the python coreapi client
-Date: Fri, 09 Aug 2019 18:50:22 +0000
-Message-ID: <66391.c520026095@nixpkgs.nixlore.dev>
-In-Reply-To: <66391@nixpkgs.nixlore.dev>
-References: <66391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] metabase: service module and test
+Date: Fri, 09 Aug 2019 18:50:51 +0000
+Message-ID: <66399.rc312607767@nixpkgs.nixlore.dev>
+In-Reply-To: <66399.patch.69089e990ef5@nixpkgs.nixlore.dev>
+References: <66399@nixpkgs.nixlore.dev> <66399.patch.69089e990ef5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391#issuecomment-520026095
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66399#discussion_r312607767
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I decided to patch upstream. The dependencies are still building, but I'm 99.99999999% confident it's fine.
+> diff --git a/nixos/modules/services/misc/metabase.nix b/nixos/modules/services/misc/metabase.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +					default = 8443;
+> +					description = ''
+> +            Listen port over SSL (https) for Metabase.
+> +					'';
+> +				};
+> +
+> +				keystore = mkOption {
+> +          type = types.nullOr types.path;
 
-EDIT: build passes without a problem
+This is sensitive, right? `types.nullOr type.str`.
