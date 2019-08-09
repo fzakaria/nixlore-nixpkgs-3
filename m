@@ -1,53 +1,48 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] pythonPackages.zetup: 0.2.48 -> 0.2.52
-Date: Fri, 09 Aug 2019 10:06:28 +0000
-Message-ID: <66376.patch.7ef9201da1da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] pythonPackages.zeep: fix build with pytest 4
+Date: Fri, 09 Aug 2019 10:06:29 +0000
+Message-ID: <66376.patch.d4ce7b1a978d@nixpkgs.nixlore.dev>
 In-Reply-To: <66376@nixpkgs.nixlore.dev>
 References: <66376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66376/commits/7ef9201da1da2ca71395f55fc1b40b6065396a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66376/commits/d4ce7b1a978d9878420056d3422602425835fb82
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zetup/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/zeep/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zetup/default.nix b/pkgs/development/python-modules/zetup/default.nix
-index ee9270f3596d..dcebf7d4ecf9 100644
---- a/pkgs/development/python-modules/zetup/default.nix
-+++ b/pkgs/development/python-modules/zetup/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, buildPythonPackage, fetchPypi
- , setuptools_scm, pathpy, nbconvert
--, pytest_3 }:
-+, pytest }:
- 
- buildPythonPackage rec {
-   pname = "zetup";
--  version = "0.2.48";
-+  version = "0.2.52";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "41af61e8e103656ee633f89ff67d6a94848b9b9a836d351bb813b87a139a7c46";
-+    sha256 = "9ce97276acf0425499251c5eb700f6a3820adc52859df1e03c6d0f0b88a452cd";
-   };
- 
-   # Python 3.7 compatibility
-@@ -19,10 +19,10 @@ buildPythonPackage rec {
-   '';
+diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
+index da6bdcde463f..1aa03983f68a 100644
+--- a/pkgs/development/python-modules/zeep/default.nix
++++ b/pkgs/development/python-modules/zeep/default.nix
+@@ -18,7 +18,7 @@
+ , freezegun
+ , mock
+ , pretend
+-, pytest_3
++, pytest
+ , pytestcov
+ , requests-mock
+ , aioresponses
+@@ -54,12 +54,15 @@ buildPythonPackage rec {
+     mock
+     pretend
+     pytestcov
+-    pytest_3
++    pytest
+     requests-mock
+   ] ++ lib.optional isPy3k aioresponses;
  
    checkPhase = ''
--    py.test test -k "not TestObject"
-+    py.test test -k "not TestObject" --deselect=test/test_zetup_config.py::test_classifiers
-   '';
- 
--  checkInputs = [ pytest_3 pathpy nbconvert ];
-+  checkInputs = [ pytest pathpy nbconvert ];
-   propagatedBuildInputs = [ setuptools_scm ];
- 
-   meta = with stdenv.lib; {
+     runHook preCheck
++    # fix compatibility with pytest 4
++    substituteInPlace tests/conftest.py \
++       --replace 'request.node.get_marker("requests")' 'request.node.get_closest_marker("requests")'
+     # ignored tests requires xmlsec python module
+     HOME=$(mktemp -d) pytest tests --ignore tests/test_wsse_signature.py
+     runHook postCheck
