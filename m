@@ -1,15 +1,24 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [throttled] Enable custom config
-Date: Fri, 09 Aug 2019 03:18:03 +0000
-Message-ID: <65861.r272928256@nixpkgs.nixlore.dev>
-In-Reply-To: <65861@nixpkgs.nixlore.dev>
-References: <65861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adwaita-qt: 1.0 -> 1.1.0
+Date: Fri, 09 Aug 2019 03:54:44 +0000
+Message-ID: <65913.rc312321325@nixpkgs.nixlore.dev>
+In-Reply-To: <65913@nixpkgs.nixlore.dev>
+References: <65913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65861#pullrequestreview-272928256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65913#discussion_r312321325
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/config/adwaita-qt.nix b/nixos/modules/config/adwaita-qt.nix
+> @@ -0,0 +1,30 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
+> +{
+> +  options = {
+> +    adwaita-qt.enable = mkOption {
+
+Yeah not sure about having this option path. Maybe somewhere in `services.xserver` would be a better place
