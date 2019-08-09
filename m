@@ -1,24 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] roon-server: disable DynamicUser
-Date: Fri, 09 Aug 2019 20:27:20 +0000
-Message-ID: <66291.rc312637193@nixpkgs.nixlore.dev>
-In-Reply-To: <66291.patch.9fec6dfa39e3@nixpkgs.nixlore.dev>
-References: <66291@nixpkgs.nixlore.dev> <66291.patch.9fec6dfa39e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] metabase: service module and test
+Date: Fri, 09 Aug 2019 20:28:29 +0000
+Message-ID: <66399.rc312637547@nixpkgs.nixlore.dev>
+In-Reply-To: <66399.rc312609608@nixpkgs.nixlore.dev>
+References: <66399@nixpkgs.nixlore.dev> <66399.rc312609608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66291#discussion_r312637193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66399#discussion_r312637547
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/roon-server.nix b/nixos/modules/services/audio/roon-server.nix
-> @@ -33,9 +47,8 @@ in {
->        serviceConfig = {
->          ExecStart = "${pkgs.roon-server}/opt/start.sh";
->          LimitNOFILE = 8192;
-> -        DynamicUser = true;
-> -        SupplementaryGroups = "audio";
-> -        StateDirectory = name;
+> diff --git a/nixos/modules/services/misc/metabase.nix b/nixos/modules/services/misc/metabase.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +        MB_JETTY_PORT = "${toString cfg.listen.port}";
+> +        } // optionalAttrs (cfg.ssl.enable) {
+> +          MB_JETTY_SSL="true";
+> +          MB_JETTY_SSL_PORT="${toString cfg.ssl.port}";
+> +          MB_JETTY_SSL_KEYSTORE="${cfg.ssl.keystore}";
+> +        };
+> +      preStart = ''
+> +        mkdir -p ${dataDir}/plugins
 
-Just noticed this, why remove this?
+Ah neat, didn't know this was a thing
