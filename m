@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/prosody: update prosody tests
-Date: Fri, 09 Aug 2019 12:35:45 +0000
-Message-ID: <63150.c519901841@nixpkgs.nixlore.dev>
-In-Reply-To: <63150@nixpkgs.nixlore.dev>
-References: <63150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages.CatalystPluginSmartURI: init at 0.041
+Date: Fri, 09 Aug 2019 16:12:17 +0000
+Message-ID: <63230.c519977096@nixpkgs.nixlore.dev>
+In-Reply-To: <63230@nixpkgs.nixlore.dev>
+References: <63230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63150#issuecomment-519901841
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63230#issuecomment-519977096
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse: Sure! In general this looks fine, although I cannot really speak to the prosody part of it. The one thing which should be fixed before merging is that the ejabberd wasn't actually moved, but copied. So if I'm not mistaken, we would end up with two ejabberd test.
-
-@teto: Fine by me.
+Rebased on master. Also updated the title to be more accurate about what package we really want to add
