@@ -1,32 +1,31 @@
-From: "volth" <volth@volth.com>
+From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nixos/matomo: fix escape
-Date: Fri, 09 Aug 2019 15:10:18 +0000
-Message-ID: <66387.patch.e055c5a6693e@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] linux_rpi: copy dtb so raspberry pi 3a+ boots
+Date: Fri, 09 Aug 2019 15:10:19 +0000
+Message-ID: <66387.patch.daf223549d8b@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/e055c5a6693e2e765906069f9e1c7d6725cd9d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/daf223549d8bccfd00a98b6704b719e9420dc710
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 48086fbd702d83ae0839272724350c73184f22fb)
+(cherry picked from commit 56d198b7757499e09140f9ee3c3d3dc3eb16c722)
 ---
- nixos/modules/services/web-apps/matomo.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
-index 8e0f9f8582d8..1e34aff8d171 100644
---- a/nixos/modules/services/web-apps/matomo.nix
-+++ b/nixos/modules/services/web-apps/matomo.nix
-@@ -115,7 +115,7 @@ in {
-             Either this option or the webServerUser option is mandatory.
-             Set this to {} to just enable the virtualHost if you don't need any customization.
-             If enabled, then by default, the <option>serverName</option> is
--            <literal>${user}.''${config.networking.hostName}.''${config.networking.domain}</literal>,
-+            <literal>''${user}.''${config.networking.hostName}.''${config.networking.domain}</literal>,
-             SSL is active, and certificates are acquired via ACME.
-             If this is set to null (the default), no nginx virtualHost will be configured.
-         '';
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index 1b4700a2e392..6c24311338ac 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -54,6 +54,7 @@ lib.overrideDerivation (buildLinux (args // {
+     copyDTB bcm2709-rpi-2-b.dtb bcm2836-rpi-2-b.dtb
+   '' + lib.optionalString (lib.elem stdenv.hostPlatform.system ["armv7l-linux" "aarch64-linux"]) ''
+     copyDTB bcm2710-rpi-3-b.dtb bcm2837-rpi-3-b.dtb
++    copyDTB bcm2710-rpi-3-b-plus.dtb bcm2837-rpi-3-a-plus.dtb
+     copyDTB bcm2710-rpi-3-b-plus.dtb bcm2837-rpi-3-b-plus.dtb
+     copyDTB bcm2710-rpi-cm3.dtb bcm2837-rpi-cm3.dtb
+   '';
