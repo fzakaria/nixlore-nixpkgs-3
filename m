@@ -1,30 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlandkartegt: init at 1.8.1
-Date: Fri, 09 Aug 2019 11:00:36 +0000
-Message-ID: <66337.rc312429940@nixpkgs.nixlore.dev>
-In-Reply-To: <66337.patch.4f427ef1e1ed@nixpkgs.nixlore.dev>
-References: <66337@nixpkgs.nixlore.dev> <66337.patch.4f427ef1e1ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Properly deprecate types.string
+Date: Fri, 09 Aug 2019 11:07:38 +0000
+Message-ID: <66346.rc312432021@nixpkgs.nixlore.dev>
+In-Reply-To: <66346.rc312352010@nixpkgs.nixlore.dev>
+References: <66346@nixpkgs.nixlore.dev> <66346.rc312352010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66337#discussion_r312429940
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312432021
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qlandkartegt/garmindev.nix b/pkgs/applications/misc/qlandkartegt/garmindev.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = http://www.qlandkarte.org/;
-> +    description = "Garmin Device Drivers for QlandkarteGT";
-> +    license = licenses.gpl2;
-> +    maintainers = with maintainers; [ sikmir ];
-> +    platforms = with platforms; linux;
+> diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
+> @@ -41,7 +41,7 @@ in
+>      };
+>  
+>      services.radicale.config = mkOption {
+> -      type = types.string;
+> +      type = types.str;
 
-It fails to build on `aarch64`. I would recommend to set it to
-```suggestion
-    platforms = [ "x86_64-linux" ];
-```
+yeah, just checked - it doesn't perform merge
