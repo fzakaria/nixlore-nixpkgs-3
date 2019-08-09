@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qmake fails because mkspec is unpopulated
-Date: Fri, 09 Aug 2019 18:37:52 +0000
-Message-ID: <21728.c520022359@nixpkgs.nixlore.dev>
-In-Reply-To: <21728@nixpkgs.nixlore.dev>
-References: <21728@nixpkgs.nixlore.dev>
+Subject: Re: Unwrapped GCC is propagated to user environments
+Date: Fri, 09 Aug 2019 18:37:53 +0000
+Message-ID: <21751.c520022363@nixpkgs.nixlore.dev>
+In-Reply-To: <21751@nixpkgs.nixlore.dev>
+References: <21751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21728#issuecomment-520022359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21751#issuecomment-520022363
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
