@@ -1,27 +1,21 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slrn: 1.0.2 -> 1.0.3a
-Date: Fri, 09 Aug 2019 01:37:06 +0000
-Message-ID: <66355.rc312302890@nixpkgs.nixlore.dev>
-In-Reply-To: <66355.rc312302837@nixpkgs.nixlore.dev>
-References: <66355@nixpkgs.nixlore.dev> <66355.rc312302837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazelisk: 0.0.8 -> 1.0
+Date: Fri, 09 Aug 2019 01:39:18 +0000
+Message-ID: <66353.r272911491@nixpkgs.nixlore.dev>
+In-Reply-To: <66353@nixpkgs.nixlore.dev>
+References: <66353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66355#discussion_r312302890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66353#pullrequestreview-272911491
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/newsreaders/slrn/default.nix b/pkgs/applications/networking/newsreaders/slrn/default.nix
-> @@ -1,14 +1,13 @@
->  { stdenv, fetchurl
->  , slang, ncurses, openssl }:
->  
-> -let version = "1.0.2"; in
-> -
->  stdenv.mkDerivation {
+`nix-review` passes on NixOS
 
-otherwise version in src.url can't find it.
+However, binary seems to immediately die
 ```
-undefined variable 'version' at /home/jon/.cache/nix-review/pr-66355/nixpkgs/pkgs/applications/networking/newsreaders/slrn/default.nix:9:56
+[nix-shell:~/.cache/nix-review/pr-66353]$ ./results/bazelisk/bin/bazelisk --help
+2019/08/08 18:38:19 could not run Bazel: could not start Bazel: fork/exec /home/jon/.cache/bazelisk/bin/bazelbuild/bazel-0.28.1-linux-x86_64: no such file or directory
 ```
