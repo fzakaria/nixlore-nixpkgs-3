@@ -1,49 +1,65 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Sander van der Burg" <sander.van.der.burg@mendix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] glibc: fix cross compilation with gcc8
-Date: Fri, 09 Aug 2019 15:09:36 +0000
-Message-ID: <66387.patch.2289446c6ec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] daemon: init at 0.6.4
+Date: Fri, 09 Aug 2019 15:09:37 +0000
+Message-ID: <66387.patch.b9c0859e6744@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/2289446c6ec40a28be8a2b5b3e61bc91228cf40f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/b9c0859e67444f61ad05d49e82bc9a706b9ad383
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3fcc4441d7ab18d10694a3dce3c8644339bcaf9d)
+(cherry picked from commit 96ffba10f5c959656314998f667f4999406b4144)
 ---
- pkgs/development/libraries/glibc/common.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/tools/system/daemon/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/system/daemon/default.nix
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 33c8e5076daa..8e8e445f0173 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -19,7 +19,7 @@
- 
- { stdenv, lib
- , buildPackages
--, fetchurl ? null
-+, fetchurl, fetchpatch
- , linuxHeaders ? null
- , gd ? null, libpng ? null
- , bison
-@@ -95,7 +95,15 @@ stdenv.mkDerivation ({
-     ]
-     ++ lib.optional stdenv.isx86_64 ./fix-x64-abi.patch
-     ++ lib.optional stdenv.hostPlatform.isMusl ./fix-rpc-types-musl-conflicts.patch
--    ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch;
-+    ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch
+diff --git a/pkgs/tools/system/daemon/default.nix b/pkgs/tools/system/daemon/default.nix
+new file mode 100644
+index 000000000000..9bc6ecc6ddfa
+--- /dev/null
++++ b/pkgs/tools/system/daemon/default.nix
+@@ -0,0 +1,25 @@
++{stdenv, fetchurl, perl}:
 +
-+    # Remove after upgrading to glibc 2.28+
-+    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) (fetchpatch {
-+      url = "https://sourceware.org/git/?p=glibc.git;a=patch;h=780684eb04298977bc411ebca1eadeeba4877833";
-+      name = "correct-pwent-parsing-issue-and-resulting-build.patch";
-+      sha256 = "08fja894vzaj8phwfhsfik6jj2pbji7kypy3q8pgxvsd508zdv1q";
-+      excludes = [ "ChangeLog" ];
-+    });
++stdenv.mkDerivation {
++  name = "daemon-0.6.4";
++  src = fetchurl {
++    url = http://libslack.org/daemon/download/daemon-0.6.4.tar.gz;
++    sha256 = "18aw0f8k3j30xqwv4z03962kdpqd10nf1w9liihylmadlx5fmff4";
++  };
++  makeFlags = "PREFIX=$(out)";
++  buildInputs = [ perl ];
++
++  meta = {
++    description = "Daemon turns other process into daemons";
++    longDescription = ''
++      Daemon turns other process into daemons. There are many tasks that need
++      to be performed to correctly set up a daemon process. This can be tedious.
++      Daemon performs these tasks for other processes. This is useful for
++      writing daemons in languages other than C, C++ or Perl (e.g. /bin/sh,
++      Java).
++    '';
++    license = stdenv.lib.licenses.gpl2Plus;
++    maintainers = [ stdenv.lib.maintainers.sander ];
++    platforms = stdenv.lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a62f17d2ba9..5353f89c4c78 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2515,6 +2515,8 @@ in
  
-   postPatch =
-     ''
+   dadadodo = callPackage ../tools/text/dadadodo { };
+ 
++  daemon = callPackage ../tools/system/daemon { };
++
+   daemonize = callPackage ../tools/system/daemonize { };
+ 
+   daq = callPackage ../applications/networking/ids/daq { };
