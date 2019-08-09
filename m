@@ -1,83 +1,70 @@
 From: "ivegotasthma" <ivegotasthma@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.coreapi: init at 2.3.3
-Date: Fri, 09 Aug 2019 16:03:36 +0000
-Message-ID: <66391.patch.4f25a125a7ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.itypes: init at 1.1.0
+Date: Fri, 09 Aug 2019 16:03:37 +0000
+Message-ID: <66391.patch.413567990758@nixpkgs.nixlore.dev>
 In-Reply-To: <66391@nixpkgs.nixlore.dev>
 References: <66391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391/commits/4f25a125a7aeee62f0325ade460341a490832244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391/commits/413567990758333c3b6d90e455af629aba3593b4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/coreapi/default.nix        | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/coreapi/default.nix
+ .../python-modules/itypes/default.nix         | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/itypes/default.nix
 
-diff --git a/pkgs/development/python-modules/coreapi/default.nix b/pkgs/development/python-modules/coreapi/default.nix
+diff --git a/pkgs/development/python-modules/itypes/default.nix b/pkgs/development/python-modules/itypes/default.nix
 new file mode 100644
-index 000000000000..0bbaa0b1b51d
+index 000000000000..1386ba39a268
 --- /dev/null
-+++ b/pkgs/development/python-modules/coreapi/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/itypes/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  stdenv,
 +  fetchFromGitHub,
 +  buildPythonPackage,
-+  django,
-+  coreschema,
-+  itypes,
-+  uritemplate,
-+  requests,
 +  pytest,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "coreapi";
-+  version = "2.3.3";
++  pname = "itypes";
++  version = "1.1.0";
 +
 +  src = fetchFromGitHub {
-+    repo = "python-client";
-+    owner = "core-api";
++    repo = pname;
++    owner = "tomchristie";
 +    rev = version;
-+    sha256 = "1c6chm3q3hyn8fmjv23qgc79ai1kr3xvrrkp4clbqkssn10k7mcw";
++    sha256 = "0zkhn16wpslkxkq77dqw5rxa28nrchcb6nd3vgnxv91p4skyfm62";
 +  };
-+
-+  propagatedBuildInputs = [
-+    django
-+    coreschema
-+    itypes
-+    uritemplate
-+    requests
-+  ];
 +
 +  checkInputs = [ pytest ];
 +  checkPhase = ''
-+    mv coreapi coreapi.hidden
-+    pytest tests
++    mv itypes.py itypes.py.hidden
++    pytest tests.py
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Python client library for Core API";
-+    homepage = https://github.com/core-api/python-client;
++    description = "Simple immutable types for python";
++    homepage = https://github.com/tomchristie/itypes;
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ ivegotasthma ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23d64541032a..bd1f503ddea2 100644
+index bd1f503ddea2..c6f073711c77 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1800,6 +1800,8 @@ in {
+@@ -2404,6 +2404,8 @@ in {
  
-   cookies = callPackage ../development/python-modules/cookies { };
+   itsdangerous = callPackage ../development/python-modules/itsdangerous { };
  
-+  coreapi = callPackage ../development/python-modules/coreapi { };
++  itypes = callPackage ../development/python-modules/itypes { };
 +
-   coreschema = callPackage ../development/python-modules/coreschema { };
+   iniparse = callPackage ../development/python-modules/iniparse { };
  
-   coveralls = callPackage ../development/python-modules/coveralls { };
+   i3-py = callPackage ../development/python-modules/i3-py { };
