@@ -1,24 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] roon-server: disable DynamicUser
-Date: Fri, 09 Aug 2019 20:57:21 +0000
-Message-ID: <66291.rc312645722@nixpkgs.nixlore.dev>
-In-Reply-To: <66291.rc312637193@nixpkgs.nixlore.dev>
-References: <66291@nixpkgs.nixlore.dev> <66291.rc312637193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] metabase: service module and test
+Date: Fri, 09 Aug 2019 21:10:19 +0000
+Message-ID: <66399.rc312649030@nixpkgs.nixlore.dev>
+In-Reply-To: <66399.rc312610433@nixpkgs.nixlore.dev>
+References: <66399@nixpkgs.nixlore.dev> <66399.rc312610433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66291#discussion_r312645722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66399#discussion_r312649030
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/roon-server.nix b/nixos/modules/services/audio/roon-server.nix
-> @@ -33,9 +47,8 @@ in {
->        serviceConfig = {
->          ExecStart = "${pkgs.roon-server}/opt/start.sh";
->          LimitNOFILE = 8192;
-> -        DynamicUser = true;
-> -        SupplementaryGroups = "audio";
-> -        StateDirectory = name;
+> diff --git a/nixos/modules/services/misc/metabase.nix b/nixos/modules/services/misc/metabase.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +				};
+> +
+> +				keystore = mkOption {
+> +          type = types.nullOr types.path;
+> +          default = "${dataDir}/metabase.jks";
+> +          example = "/etc/secrets/keystore.jks";
+> +          description = ''
+> +            Java KeyStore file containing the certificates.
 
-Without this, there can't really be any place for it to store data, so this should definitely be looked into further
+I think this would be great to link to, especially when upstream links to it too
