@@ -1,19 +1,33 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rdma-core: 24.0 -> 25.0
-Date: Fri, 09 Aug 2019 16:19:45 +0000
-Message-ID: <66380.r273236572@nixpkgs.nixlore.dev>
-In-Reply-To: <66380@nixpkgs.nixlore.dev>
-References: <66380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.simplefix: init at 1.0.12
+Date: Fri, 09 Aug 2019 16:21:18 +0000
+Message-ID: <66395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66380#pullrequestreview-273236572
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66395
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-I checked that all the old infiniband-diags binaries/scripts are now in rdma-core, per `diff <(ls /nix/store/rihfdy6kab3z1gck77pz166xl0zbzkla-infiniband-diags-2.2.0/bin/) <(ls /nix/store/l9n02jcsg8xfcy8l3998684kmjaw6nhh-rdma-core-25.0/bin/)`
+###### Things done
 
-Reviewed-by: aij <aij@users.noreply.github.com>
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66395
+base-commit: 8746c77a383f5c76153c7a181f3616d273acfa2a
