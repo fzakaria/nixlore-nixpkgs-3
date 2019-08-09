@@ -1,15 +1,27 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build bazel on non-NixOS
-Date: Fri, 09 Aug 2019 18:54:11 +0000
-Message-ID: <66311.c520027238@nixpkgs.nixlore.dev>
-In-Reply-To: <66311@nixpkgs.nixlore.dev>
-References: <66311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] metabase: service module and test
+Date: Fri, 09 Aug 2019 18:54:29 +0000
+Message-ID: <66399.rc312609034@nixpkgs.nixlore.dev>
+In-Reply-To: <66399.patch.69089e990ef5@nixpkgs.nixlore.dev>
+References: <66399@nixpkgs.nixlore.dev> <66399.patch.69089e990ef5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66311#issuecomment-520027238
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66399#discussion_r312609034
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Your suggestion actually helped - I created an overlay to add USER attribute to bazel derivation and it succeeded. But now it looks like any derivation that wants to use this new bazel (in my case tensorflow-gpu) seems to want this attribute as well (because bazel wants it). Is there any way to make it global or to make bazel remember it?
+> diff --git a/nixos/modules/services/misc/metabase.nix b/nixos/modules/services/misc/metabase.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    systemd.services.metabase = {
+> +      description = "Metabase server";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" ];
+> +      environment = {
+> +        MB_PLUGINS_DIR = "${dataDir}/plugins";
+> +        MB_DB_FILE = "${dataDir}/metabase.db";
+> +        MB_JETTY_HOST = "${cfg.listen.ip}";
+
+Quotes not required.
