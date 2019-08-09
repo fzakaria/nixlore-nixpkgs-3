@@ -1,38 +1,32 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sage: default to long tests again
-Date: Fri, 09 Aug 2019 16:43:27 +0000
-Message-ID: <66396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: default to long tests again
+Date: Fri, 09 Aug 2019 16:43:28 +0000
+Message-ID: <66396.patch.f6265b0da528@nixpkgs.nixlore.dev>
+In-Reply-To: <66396@nixpkgs.nixlore.dev>
+References: <66396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66396/commits/f6265b0da528e4b28329e37fd2d09d05d7655818
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Changed by accident in 5e58c5f900e51c4dd89de8a4518c5bb13581f3c6.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66396
-base-commit: f5674b20ac08da1f16a710a87fa515d068114768
+ pkgs/applications/science/math/sage/sage-tests.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/math/sage/sage-tests.nix b/pkgs/applications/science/math/sage/sage-tests.nix
+index 3e3c32b2c8da..591fa192d563 100644
+--- a/pkgs/applications/science/math/sage/sage-tests.nix
++++ b/pkgs/applications/science/math/sage/sage-tests.nix
+@@ -3,7 +3,7 @@
+ , sage-with-env
+ , makeWrapper
+ , files ? null # "null" means run all tests
+-, longTests ? false # run tests marked as "long time" (roughly doubles runtime)
++, longTests ? true # run tests marked as "long time" (roughly doubles runtime)
+ # Run as many tests as possible in approximately n seconds. This will give each
+ # file to test a "time budget" and stop tests if it is exceeded. 300 is the
+ # upstream default value.
