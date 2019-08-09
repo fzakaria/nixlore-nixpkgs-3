@@ -1,15 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages_latest.campl4: init at 4.08+1
-Date: Fri, 09 Aug 2019 06:06:30 +0000
-Message-ID: <66343.c519791069@nixpkgs.nixlore.dev>
-In-Reply-To: <66343@nixpkgs.nixlore.dev>
-References: <66343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Properly deprecate types.string
+Date: Fri, 09 Aug 2019 06:22:16 +0000
+Message-ID: <66346.rc312342556@nixpkgs.nixlore.dev>
+In-Reply-To: <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
+References: <66346@nixpkgs.nixlore.dev> <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66343#issuecomment-519791069
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312342556
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-agreed, I did not fully understand the implication when I first submitted the PR. Just that I fixed the original build in question
+> diff --git a/nixos/modules/programs/xss-lock.nix b/nixos/modules/programs/xss-lock.nix
+> @@ -12,7 +12,7 @@ in
+>      lockerCommand = mkOption {
+>        default = "${pkgs.i3lock}/bin/i3lock";
+>        example = literalExample ''''${pkgs.i3lock-fancy}/bin/i3lock-fancy'';
+> -      type = types.string;
+> +      type = types.str;
+
+maybe `types.path`? Can this even have cmd args here? @Mic92
