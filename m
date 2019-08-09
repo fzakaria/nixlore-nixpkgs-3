@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] ZFS: Adding ZED configuration options
-Date: Fri, 09 Aug 2019 12:00:11 +0000
-Message-ID: <64306.c519892364@nixpkgs.nixlore.dev>
-In-Reply-To: <64306@nixpkgs.nixlore.dev>
-References: <64306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.28.1 -> 0.29.0
+Date: Fri, 09 Aug 2019 12:20:15 +0000
+Message-ID: <64477.c519897532@nixpkgs.nixlore.dev>
+In-Reply-To: <64477@nixpkgs.nixlore.dev>
+References: <64477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64306#issuecomment-519892364
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64477#issuecomment-519897532
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry but as a reviewer of PR's it's my job to ensure quality code, and that's especially important for modules. I'm willing to discuss the suggestions if you don't think they're justified, but ultimately I am the one who would have to merge this and therefore be responsible for having this code in nixpkgs
+@GrahamcOfBorg build ponyc
