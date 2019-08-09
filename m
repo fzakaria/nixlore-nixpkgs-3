@@ -1,51 +1,30 @@
 From: "Atkins" <atkins@fstk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] buildRustPackage: Avoid altering `.cargo/config` in source
-Date: Fri, 09 Aug 2019 12:02:06 +0000
-Message-ID: <66381.patch.626ccd7121ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] buildRustPackage: Remove unneeded cat
+Date: Fri, 09 Aug 2019 12:02:07 +0000
+Message-ID: <66381.patch.fb961d1cdbab@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/626ccd7121adad49e605f310cb5e557fc5265c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/fb961d1cdbabb3620af8378d56e6c497ffc310fa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/build-support/rust/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index 762a61b8a579..94873c32a4e6 100644
+index 94873c32a4e6..674adf873744 100644
 --- a/pkgs/build-support/rust/default.nix
 +++ b/pkgs/build-support/rust/default.nix
-@@ -72,14 +72,6 @@ in stdenv.mkDerivation (args // {
-     substitute $config .cargo/config \
-       --subst-var-by vendor "$(pwd)/$cargoDepsCopy"
- 
--    unset cargoDepsCopy
--
--    export RUST_LOG=${logLevel}
--  '' + (args.postUnpack or "");
--
--  configurePhase = args.configurePhase or ''
--    runHook preConfigure
--    mkdir -p .cargo
-     cat >> .cargo/config <<'EOF'
-     [target."${stdenv.buildPlatform.config}"]
-     "linker" = "${ccForBuild}"
-@@ -89,6 +81,13 @@ in stdenv.mkDerivation (args // {
+@@ -80,7 +80,6 @@ in stdenv.mkDerivation (args // {
+     "linker" = "${ccForHost}"
      ''}
      EOF
-     cat .cargo/config
-+
-+    unset cargoDepsCopy
-+    export RUST_LOG=${logLevel}
-+  '' + (args.postUnpack or "");
-+
-+  configurePhase = args.configurePhase or ''
-+    runHook preConfigure
-     runHook postConfigure
-   '';
+-    cat .cargo/config
  
+     unset cargoDepsCopy
+     export RUST_LOG=${logLevel}
