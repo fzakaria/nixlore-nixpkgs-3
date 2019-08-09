@@ -1,17 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Increase the system user id range
-Date: Fri, 09 Aug 2019 13:27:12 +0000
-Message-ID: <65698.c519918507@nixpkgs.nixlore.dev>
-In-Reply-To: <65698@nixpkgs.nixlore.dev>
-References: <65698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adwaita-qt: 1.0 -> 1.1.0
+Date: Fri, 09 Aug 2019 14:07:57 +0000
+Message-ID: <65913.rc312495650@nixpkgs.nixlore.dev>
+In-Reply-To: <65913.rc312321325@nixpkgs.nixlore.dev>
+References: <65913@nixpkgs.nixlore.dev> <65913.rc312321325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#issuecomment-519918507
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65913#discussion_r312495650
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth `StateDirectory` and co. won't chown recursively when the top-most directory already has the correct perms (source: `man systemd.exec`), so this can be used for such cases.
+> diff --git a/nixos/modules/config/adwaita-qt.nix b/nixos/modules/config/adwaita-qt.nix
+> @@ -0,0 +1,30 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
+> +{
+> +  options = {
+> +    adwaita-qt.enable = mkOption {
 
-`systemd.tmpfiles` doesn't have such a mechanism unfortunately. It can either chown recursively with `Z` or it doesn't chown at all if that's not used (the `d` directive only does anything if the directory doesn't exist yet) (see `man tmpfiles.d`)
+But then it would mirror the kinda messy hierarchy we have for packages.
+Maybe it doesn't have to be namespaced?
