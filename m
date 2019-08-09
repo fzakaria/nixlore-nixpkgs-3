@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
-Date: Mon, 05 Aug 2019 20:23:01 +0000
-Message-ID: <56720.c518384777@nixpkgs.nixlore.dev>
-In-Reply-To: <56720@nixpkgs.nixlore.dev>
-References: <56720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] datovka, libisds: init at 4.12.0 and 0.10.8; added maintainer cptMikky
+Date: Fri, 09 Aug 2019 12:58:45 +0000
+Message-ID: <57031.c519909452@nixpkgs.nixlore.dev>
+In-Reply-To: <57031@nixpkgs.nixlore.dev>
+References: <57031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-518384777
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57031#issuecomment-519909452
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ I haven't heard anyone complain about a broken manual... and generally you hear about a broken manual within hours of it breaking. :man_shrugging:
+Closing due to inactivity, feel free to re-open this pull request.
