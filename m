@@ -1,24 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adwaita-qt: 1.0 -> 1.1.0
-Date: Fri, 09 Aug 2019 12:32:12 +0000
-Message-ID: <65913.rc312457157@nixpkgs.nixlore.dev>
-In-Reply-To: <65913.rc312321325@nixpkgs.nixlore.dev>
-References: <65913@nixpkgs.nixlore.dev> <65913.rc312321325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] denemo: 2.2.0 -> 2.3.0
+Date: Fri, 09 Aug 2019 12:42:37 +0000
+Message-ID: <65898.merged.1565354557@nixpkgs.nixlore.dev>
+In-Reply-To: <65898@nixpkgs.nixlore.dev>
+References: <65898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65913#discussion_r312457157
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65898
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/adwaita-qt.nix b/nixos/modules/config/adwaita-qt.nix
-> @@ -0,0 +1,30 @@
-> +{ config, pkgs, lib, ... }:
-> +
-> +with lib;
-> +{
-> +  options = {
-> +    adwaita-qt.enable = mkOption {
-
-Maybe we could introduce a `misc` grouping for `misc.adwaita-qt.enable`
+Merged into master as 38e77b1f6c013e39233e4701f80a6eaafd051f6c.
