@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: enable parallel building
-Date: Fri, 09 Aug 2019 01:30:13 +0000
-Message-ID: <46406.c519743865@nixpkgs.nixlore.dev>
-In-Reply-To: <46406@nixpkgs.nixlore.dev>
-References: <46406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd: Add thin-provisioning-tools binaries
+Date: Fri, 09 Aug 2019 07:16:17 +0000
+Message-ID: <46541.c519808700@nixpkgs.nixlore.dev>
+In-Reply-To: <46541@nixpkgs.nixlore.dev>
+References: <46541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46406#issuecomment-519743865
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46541#issuecomment-519808700
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, this was not an issue even once on any of my builders since I opened this PR. I'm living happily with thing change applied for almost a year now.
+Any updates on this pull request, please?
