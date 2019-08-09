@@ -1,19 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Thu, 08 Aug 2019 20:31:55 +0000
-Message-ID: <65222.c519676654@nixpkgs.nixlore.dev>
-In-Reply-To: <65222@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.mongodb: init at 1.5.5
+Date: Fri, 09 Aug 2019 06:29:07 +0000
+Message-ID: <65401.r272962802@nixpkgs.nixlore.dev>
+In-Reply-To: <65401@nixpkgs.nixlore.dev>
+References: <65401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-519676654
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65401#pullrequestreview-272962802
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> libmysql was also used before
+Approved.
 
-And that naming was dropped, correct? Possibly because it was confusing. If the library is called `libmysqlclient` upstream, and Debian and Arch call it `libmysqlclient` I would suggest **if** we are renaming it we should follow suit.
+Follows the style as other php packages and builds fine. So it seems good to me.
 
-What was your motivation to rename the package? Overall I do agree with the rename (or at least an alias) because everywhere I've ever seen the library is referred to as `libmysqlclient`.
+Reviewed-by: etu <etu@users.noreply.github.com>
