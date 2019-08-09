@@ -1,35 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heroku: 7.22.4 -> 7.27.1
-Date: Fri, 09 Aug 2019 10:14:25 +0000
-Message-ID: <66377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heroku: 7.22.4 -> 7.27.1
+Date: Fri, 09 Aug 2019 10:14:26 +0000
+Message-ID: <66377.patch.42da2c4f0009@nixpkgs.nixlore.dev>
+In-Reply-To: <66377@nixpkgs.nixlore.dev>
+References: <66377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66377/commits/42da2c4f0009c040e074aa6940559ebe1212c844
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66377
-base-commit: 3f441e1f65a6937387b023f48109475bebdded1e
+ pkgs/development/tools/heroku/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
+index 670307402908..4b2d107aa91b 100644
+--- a/pkgs/development/tools/heroku/default.nix
++++ b/pkgs/development/tools/heroku/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "heroku";
+-  version = "7.22.4";
++  version = "7.27.1";
+ 
+   src = fetchurl {
+     url = "https://cli-assets.heroku.com/heroku-v${version}/heroku-v${version}.tar.xz";
+-    sha256 = "067kvkdn7yvzb3ws6yjsfbypww914fclhnxrh2dw1hc6cazfgmqp";
++    sha256 = "0aq89kvv80mz67j4dgl84ff5j58q5p3k82bbnvxs5nhf2jcandym";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
