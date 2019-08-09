@@ -1,111 +1,47 @@
-From: "ivegotasthma" <ivegotasthma@protonmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.drf-yasg: init at 1.16.1
-Date: Fri, 09 Aug 2019 16:03:38 +0000
-Message-ID: <66391.patch.cecfde44e6f6@nixpkgs.nixlore.dev>
-In-Reply-To: <66391@nixpkgs.nixlore.dev>
-References: <66391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qt5: init
+Date: Fri, 09 Aug 2019 16:03:39 +0000
+Message-ID: <66392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391/commits/cecfde44e6f68395abb2fef79cfb84d153f0296e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66392
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/coreapi/default.nix        |  4 +-
- .../python-modules/coreschema/default.nix     |  4 +-
- .../python-modules/drf-yasg/default.nix       | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 46 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/python-modules/drf-yasg/default.nix
+This module has the following options:
+* platformTheme
+* style
 
-diff --git a/pkgs/development/python-modules/coreapi/default.nix b/pkgs/development/python-modules/coreapi/default.nix
-index 0bbaa0b1b51d..216d1ee69850 100644
---- a/pkgs/development/python-modules/coreapi/default.nix
-+++ b/pkgs/development/python-modules/coreapi/default.nix
-@@ -31,8 +31,8 @@ buildPythonPackage rec {
- 
-   checkInputs = [ pytest ];
-   checkPhase = ''
--    mv coreapi coreapi.hidden
--    pytest tests
-+    cd ./tests
-+    pytest
-   '';
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/python-modules/coreschema/default.nix b/pkgs/development/python-modules/coreschema/default.nix
-index ba836f78a6e9..949fa31df958 100644
---- a/pkgs/development/python-modules/coreschema/default.nix
-+++ b/pkgs/development/python-modules/coreschema/default.nix
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
- 
-   checkInputs = [ pytest ];
-   checkPhase = ''
--    mv coreschema coreschema.hidden
--    pytest tests
-+    cd ./tests
-+    pytest
-   '';
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/python-modules/drf-yasg/default.nix b/pkgs/development/python-modules/drf-yasg/default.nix
-new file mode 100644
-index 000000000000..707b1e5bc6e2
---- /dev/null
-+++ b/pkgs/development/python-modules/drf-yasg/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  stdenv,
-+  buildPythonPackage,
-+  fetchPypi,
-+  inflection,
-+  ruamel_yaml,
-+  setuptools_scm,
-+  six,
-+  coreapi,
-+  djangorestframework,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "drf-yasg";
-+  version = "1.16.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ri5h5xsacm99c6gvb4ldwisbqgiv2vq8qbn7vrh6vplzlpyvzb8";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools_scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    six
-+    inflection
-+    ruamel_yaml
-+    coreapi
-+    djangorestframework
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Generation of Swagger/OpenAPI schemas for Django REST Framework";
-+    homepage = https://github.com/axnsan12/drf-yasg;
-+    maintainers = with maintainers; [ ivegotasthma ];
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6f073711c77..d3ee05a8b255 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2168,6 +2168,8 @@ in {
- 
-   urllib3 = callPackage ../development/python-modules/urllib3 {};
- 
-+  drf-yasg = callPackage ../development/python-modules/drf-yasg { };
-+
-   dropbox = callPackage ../development/python-modules/dropbox {};
- 
-   drms = callPackage ../development/python-modules/drms { };
+This allows us to configure the Qt5 theme engine and style.
+
+###### Motivation for this change
+#65913
+
+This is essentially a similar module from [home-manager](https://github.com/rycee/home-manager/blob/master/modules/misc/qt.nix) but it only supports `qt5` which allows us to configure this from environment variables.
+
+###### Things done
+
+I built a lightweight vm and verified that the environment variables were set to the correct
+values I desired.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66392
+base-commit: c0b62a782d2c2d7a76da9d3287ca0093bc993fdb
