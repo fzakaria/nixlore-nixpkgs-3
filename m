@@ -1,35 +1,41 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "Niklas Thorne" <niklas.thorne@aptiv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cppclean: 2018-05-12 -> 0.13
-Date: Fri, 09 Aug 2019 09:36:15 +0000
-Message-ID: <66373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cppclean: 2018-05-12 -> 0.13
+Date: Fri, 09 Aug 2019 09:36:16 +0000
+Message-ID: <66373.patch.33bd7a1ff561@nixpkgs.nixlore.dev>
+In-Reply-To: <66373@nixpkgs.nixlore.dev>
+References: <66373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66373/commits/33bd7a1ff561d06c357183fb5aaecf19595d6ffd
 X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66373
-base-commit: 930659b10bc7c875fd49b1cdae21a631b429c25a
+ pkgs/development/tools/cppclean/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/cppclean/default.nix b/pkgs/development/tools/cppclean/default.nix
+index 99f8d55bd87e..85d49667a9af 100644
+--- a/pkgs/development/tools/cppclean/default.nix
++++ b/pkgs/development/tools/cppclean/default.nix
+@@ -3,14 +3,14 @@
+ with python3Packages;
+ 
+ buildPythonApplication rec {
+-  name = "cppclean-unstable-${version}";
+-  version = "2018-05-12";
++  pname = "cppclean";
++  version = "0.13";
+ 
+   src = fetchFromGitHub {
+     owner  = "myint";
+     repo   = "cppclean";
+-    rev    = "e7da41eca5e1fd2bd1dddd6655e50128bb96dc28";
+-    sha256 = "0pymh6r7y19bwcypfkmgwyixrx36pmz338jd83yrjflsbjlriqm4";
++    rev    = "v${version}";
++    sha256 = "081bw7kkl7mh3vwyrmdfrk3fgq8k5laacx7hz8fjpchrvdrkqph0";
+   };
+ 
+   postUnpack = ''
