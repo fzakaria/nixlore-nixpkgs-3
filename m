@@ -1,32 +1,53 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] wrapQtAppsHook: correct skip directories heuristic
-Date: Fri, 09 Aug 2019 15:09:17 +0000
-Message-ID: <66387.patch.1f4cd317c006@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] nomachine-client: 6.7.6 -> 6.8.1
+Date: Fri, 09 Aug 2019 15:09:18 +0000
+Message-ID: <66387.patch.26b1cfff1e3a@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/1f4cd317c006e1a7c550ee448a3154e238416b2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/26b1cfff1e3a8ea41cebef3b7996c0b0dc64017b
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15e99a06a8d06f992ff4b148ee2cbeaf763a674f)
+(cherry picked from commit 43dc5c0e8f775e182fbdaa70ffe2fa46cb531c1a)
 ---
- pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/admin/nomachine-client/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-index d7a44cace036..d2aadbd956a8 100644
---- a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-@@ -80,7 +80,7 @@ wrapQtAppsHook() {
-     do
-         [ -d "$targetDir" ] || continue
- 
--        find "$targetDir" -type f -executable -print0 | while IFS= read -r -d '' file
-+        find "$targetDir" ! -type d -executable -print0 | while IFS= read -r -d '' file
-         do
-             patchelf --print-interpreter "$file" >/dev/null 2>&1 || continue
- 
+diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
+index bc9aa6bf3793..e8efc7d9cfe3 100644
+--- a/pkgs/tools/admin/nomachine-client/default.nix
++++ b/pkgs/tools/admin/nomachine-client/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, file, fetchurl, makeWrapper,
+   autoPatchelfHook, jsoncpp, libpulseaudio }:
+ let
+-  versionMajor = "6.7";
+-  versionMinor = "6";
+-  versionBuild_x86_64 = "11";
+-  versionBuild_i686 = "11";
++  versionMajor = "6.8";
++  versionMinor = "1";
++  versionBuild_x86_64 = "1";
++  versionBuild_i686 = "1";
+ in
+   stdenv.mkDerivation rec {
+     pname = "nomachine-client";
+@@ -14,12 +14,12 @@ in
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz";
+-          sha256 = "1mka0a7p03y53zsf0srrcj4f7sigda5vndrwqhr0vncc2qws03k0";
++          sha256 = "07330sxqjmzdn8kwxn9r49j28lsbp7mmrsxcyl8r32c3g355wskl";
+         }
+       else if stdenv.hostPlatform.system == "i686-linux" then
+         fetchurl {
+           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz";
+-          sha256 = "1g94s65bp99nfmzvwv1wasvjhgjbfg9jkc089qimi0lvr8ajabkx";
++          sha256 = "03b2648nzmc2amgrqflsxihx5yjp7rz906g655az4j2hl7y0b0bs";
+         }
+       else
+         throw "NoMachine client is not supported on ${stdenv.hostPlatform.system}";
