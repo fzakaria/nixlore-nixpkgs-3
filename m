@@ -1,29 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsvpn: 0.1.2 -> 0.1.3
-Date: Fri, 09 Aug 2019 01:40:15 +0000
-Message-ID: <66354.r272911698@nixpkgs.nixlore.dev>
-In-Reply-To: <66354@nixpkgs.nixlore.dev>
-References: <66354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slrn: 1.0.2 -> 1.0.3a
+Date: Fri, 09 Aug 2019 01:42:48 +0000
+Message-ID: <66355.rc312303653@nixpkgs.nixlore.dev>
+In-Reply-To: <66355.rc312302837@nixpkgs.nixlore.dev>
+References: <66355@nixpkgs.nixlore.dev> <66355.rc312302837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66354#pullrequestreview-272911698
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66355#discussion_r312303653
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/newsreaders/slrn/default.nix b/pkgs/applications/networking/newsreaders/slrn/default.nix
+> @@ -1,14 +1,13 @@
+>  { stdenv, fetchurl
+>  , slang, ncurses, openssl }:
+>  
+> -let version = "1.0.2"; in
+> -
+>  stdenv.mkDerivation {
 
-`nix-review` passes on NixOS
-diff LGTM
-binaries seem to work
-leaf package
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/66354
-1 package were build:
-dsvpn
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Ah, good catch. Thanks.
