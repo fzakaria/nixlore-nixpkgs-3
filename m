@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] [cpan2nix] perlPackages.InlineC: 0.80 -> 0.81
-Date: Fri, 09 Aug 2019 12:03:33 +0000
-Message-ID: <66381.patch.746d2ca17a0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] [cpan2nix] perlPackages.LWP: 6.38 -> 6.39
+Date: Fri, 09 Aug 2019 12:03:34 +0000
+Message-ID: <66381.patch.e93c4be09877@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/746d2ca17a0b7d44d32c3cb403b71452bff0da04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/e93c4be09877548ad5bbe4a9404b1d1240b88138
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f8a3bf65b5ac..a17ae4c127f2 100644
+index a17ae4c127f2..524b3259a447 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8834,10 +8834,10 @@ let
+@@ -9859,10 +9859,10 @@ let
  
-   InlineC = buildPerlPackage {
-     pname = "Inline-C";
--    version = "0.80";
-+    version = "0.81";
+   LWP = buildPerlPackage {
+     pname = "libwww-perl";
+-    version = "6.38";
++    version = "6.39";
      src = fetchurl {
--      url = mirror://cpan/authors/id/T/TI/TINITA/Inline-C-0.80.tar.gz;
--      sha256 = "35f5ff188f56b9c8a5ec342e2ff3a2d248ddbc91eead80d9361697914d5adbe3";
-+      url = mirror://cpan/authors/id/T/TI/TINITA/Inline-C-0.81.tar.gz;
-+      sha256 = "f185258d9050d7f79b4f00f12625cc469c2f700ff62d3e831cb18d80d2c87aac";
+-      url = mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.38.tar.gz;
+-      sha256 = "a8e0849b8d2798fc45a2a5f2fe45c96cbbad5baf3bcbe64a3bf85f210e78708c";
++      url = mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.39.tar.gz;
++      sha256 = "9a8d7747938aa75d7d524c71574ae7f99ca66a5dac8255a7f7759f373e7774d5";
      };
-     buildInputs = [ FileCopyRecursive FileShareDirInstall TestWarn YAMLLibYAML ];
-     propagatedBuildInputs = [ Inline ParseRecDescent Pegex ];
+     propagatedBuildInputs = [ FileListing HTMLParser HTTPCookies HTTPDaemon HTTPNegotiate NetHTTP TryTiny WWWRobotRules ];
+     # support cross-compilation by avoiding using `has_module` which does not work in miniperl (it requires B native module)
