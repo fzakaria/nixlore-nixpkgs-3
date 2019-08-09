@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/gnome-documents: move to programs
-Date: Fri, 09 Aug 2019 16:59:18 +0000
-Message-ID: <66398.patch.f12f2bb828da@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/gpaste: move to programs
+Date: Fri, 09 Aug 2019 16:59:19 +0000
+Message-ID: <66398.patch.be3fe4a869c7@nixpkgs.nixlore.dev>
 In-Reply-To: <66398@nixpkgs.nixlore.dev>
 References: <66398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66398/commits/f12f2bb828da4ef9d8e37af189cfc588629833d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66398/commits/be3fe4a869c731d2fd929b36edf8b12600ec8bc5
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/modules/module-list.nix                 |  2 +-
- nixos/modules/programs/gnome-documents.nix    | 50 +++++++++++++++++++
- .../desktops/gnome3/gnome-documents.nix       | 43 ----------------
- .../services/x11/desktop-managers/gnome3.nix  |  2 +-
- 4 files changed, 52 insertions(+), 45 deletions(-)
- create mode 100644 nixos/modules/programs/gnome-documents.nix
- delete mode 100644 nixos/modules/services/desktops/gnome3/gnome-documents.nix
+ nixos/modules/programs/gpaste.nix             | 35 +++++++++++++++++++
+ .../services/desktops/gnome3/gpaste.nix       | 27 --------------
+ 3 files changed, 36 insertions(+), 28 deletions(-)
+ create mode 100644 nixos/modules/programs/gpaste.nix
+ delete mode 100644 nixos/modules/services/desktops/gnome3/gpaste.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 77d896316e9f..1228ddddcffb 100644
+index 1228ddddcffb..75e513b76c67 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -112,6 +112,7 @@
-   ./programs/fish.nix
+@@ -113,6 +113,7 @@
    ./programs/freetds.nix
    ./programs/gnome-disks.nix
-+  ./programs/gnome-documents.nix
+   ./programs/gnome-documents.nix
++  ./programs/gpaste.nix
    ./programs/gnupg.nix
    ./programs/gphoto2.nix
    ./programs/iftop.nix
-@@ -285,7 +286,6 @@
-   ./services/desktops/gnome3/chrome-gnome-shell.nix
-   ./services/desktops/gnome3/evolution-data-server.nix
-   ./services/desktops/gnome3/glib-networking.nix
--  ./services/desktops/gnome3/gnome-documents.nix
-   ./services/desktops/gnome3/gnome-keyring.nix
-   ./services/desktops/gnome3/gnome-online-accounts.nix
-   ./services/desktops/gnome3/gnome-remote-desktop.nix
-diff --git a/nixos/modules/programs/gnome-documents.nix b/nixos/modules/programs/gnome-documents.nix
+@@ -293,7 +294,6 @@
+   ./services/desktops/gnome3/gnome-settings-daemon.nix
+   ./services/desktops/gnome3/gnome-terminal-server.nix
+   ./services/desktops/gnome3/gnome-user-share.nix
+-  ./services/desktops/gnome3/gpaste.nix
+   ./services/desktops/gnome3/gvfs.nix
+   ./services/desktops/gnome3/rygel.nix
+   ./services/desktops/gnome3/seahorse.nix
+diff --git a/nixos/modules/programs/gpaste.nix b/nixos/modules/programs/gpaste.nix
 new file mode 100644
-index 000000000000..bfa3d409ee30
+index 000000000000..33d5f58bfdd4
 --- /dev/null
-+++ b/nixos/modules/programs/gnome-documents.nix
-@@ -0,0 +1,50 @@
-+# GNOME Documents.
-+
-+{ config, pkgs, lib, ... }:
++++ b/nixos/modules/programs/gpaste.nix
+@@ -0,0 +1,35 @@
++# GPaste.
++{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
@@ -58,111 +56,61 @@ index 000000000000..bfa3d409ee30
 +  # Added 2019-08-09
 +  imports = [
 +    (mkRenamedOptionModule
-+      [ "services" "gnome3" "gnome-documents" "enable" ]
-+      [ "programs" "gnome-documents" "enable" ])
++      [ "services" "gnome3" "gpaste" "enable" ]
++      [ "programs" "gpaste" "enable" ])
 +  ];
 +
 +  ###### interface
-+
 +  options = {
-+
-+    programs.gnome-documents = {
-+
++     programs.gpaste = {
 +      enable = mkOption {
 +        type = types.bool;
 +        default = false;
 +        description = ''
-+          Whether to enable GNOME Documents, a document
-+          manager application for GNOME.
++          Whether to enable GPaste, a clipboard manager.
 +        '';
 +      };
-+
 +    };
-+
 +  };
-+
 +
 +  ###### implementation
-+
-+  config = mkIf config.programs.gnome-documents.enable {
-+
-+    environment.systemPackages = [ pkgs.gnome3.gnome-documents ];
-+
-+    services.dbus.packages = [ pkgs.gnome3.gnome-documents ];
-+
-+    services.gnome3.gnome-online-accounts.enable = true;
-+
-+    services.gnome3.gnome-online-miners.enable = true;
-+
++  config = mkIf config.programs.gpaste.enable {
++    environment.systemPackages = [ pkgs.gnome3.gpaste ];
++    services.dbus.packages = [ pkgs.gnome3.gpaste ];
++    services.xserver.desktopManager.gnome3.sessionPath = [ pkgs.gnome3.gpaste ];
++    systemd.packages = [ pkgs.gnome3.gpaste ];
 +  };
-+
 +}
-diff --git a/nixos/modules/services/desktops/gnome3/gnome-documents.nix b/nixos/modules/services/desktops/gnome3/gnome-documents.nix
+diff --git a/nixos/modules/services/desktops/gnome3/gpaste.nix b/nixos/modules/services/desktops/gnome3/gpaste.nix
 deleted file mode 100644
-index f6efb6684240..000000000000
---- a/nixos/modules/services/desktops/gnome3/gnome-documents.nix
+index 5a8258775e0a..000000000000
+--- a/nixos/modules/services/desktops/gnome3/gpaste.nix
 +++ /dev/null
-@@ -1,43 +0,0 @@
--# GNOME Documents daemon.
--
--{ config, pkgs, lib, ... }:
+@@ -1,27 +0,0 @@
+-# GPaste daemon.
+-{ config, lib, pkgs, ... }:
 -
 -with lib;
 -
 -{
--
 -  ###### interface
--
 -  options = {
--
--    services.gnome3.gnome-documents = {
--
+-    services.gnome3.gpaste = {
 -      enable = mkOption {
 -        type = types.bool;
 -        default = false;
 -        description = ''
--          Whether to enable GNOME Documents services, a document
--          manager application for GNOME.
+-          Whether to enable GPaste, a clipboard manager.
 -        '';
 -      };
--
 -    };
--
 -  };
--
 -
 -  ###### implementation
--
--  config = mkIf config.services.gnome3.gnome-documents.enable {
--
--    environment.systemPackages = [ pkgs.gnome3.gnome-documents ];
--
--    services.dbus.packages = [ pkgs.gnome3.gnome-documents ];
--
--    services.gnome3.gnome-online-accounts.enable = true;
--
--    services.gnome3.gnome-online-miners.enable = true;
--
+-  config = mkIf config.services.gnome3.gpaste.enable {
+-    environment.systemPackages = [ pkgs.gnome3.gpaste ];
+-    services.dbus.packages = [ pkgs.gnome3.gpaste ];
+-    services.xserver.desktopManager.gnome3.sessionPath = [ pkgs.gnome3.gpaste ];
+-    systemd.packages = [ pkgs.gnome3.gpaste ];
 -  };
--
 -}
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 565ca0aac96c..5e1e652a5089 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -125,7 +125,6 @@ in {
-     services.gnome3.at-spi2-core.enable = true;
-     services.gnome3.evolution-data-server.enable = true;
-     services.gnome3.glib-networking.enable = true;
--    services.gnome3.gnome-documents.enable = mkDefault true;
-     services.gnome3.gnome-keyring.enable = true;
-     services.gnome3.gnome-online-accounts.enable = mkDefault true;
-     services.gnome3.gnome-remote-desktop.enable = mkDefault true;
-@@ -158,6 +157,7 @@ in {
-     programs.evince.enable = mkDefault true;
-     programs.file-roller.enable = mkDefault true;
-     programs.gnome-disks.enable = mkDefault true;
-+    programs.gnome-documents.enable = mkDefault true;
- 
-     # If gnome3 is installed, build vim for gtk3 too.
-     nixpkgs.config.vim.gui = "gtk3";
