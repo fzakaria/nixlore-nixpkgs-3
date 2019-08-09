@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: allow custom environment variables to be set
-Date: Fri, 02 Aug 2019 04:07:58 +0000
-Message-ID: <20822.c517540175@nixpkgs.nixlore.dev>
-In-Reply-To: <20822@nixpkgs.nixlore.dev>
-References: <20822@nixpkgs.nixlore.dev>
+Subject: Re: Customization of idea.vmoptions
+Date: Fri, 09 Aug 2019 18:37:45 +0000
+Message-ID: <20870.c520022309@nixpkgs.nixlore.dev>
+In-Reply-To: <20870@nixpkgs.nixlore.dev>
+References: <20870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20822#issuecomment-517540175
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20870#issuecomment-520022309
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Are there any updates to this issue, please?
