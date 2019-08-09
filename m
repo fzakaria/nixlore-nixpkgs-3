@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] [cpan2nix] perlPackages.CGI: 4.42 -> 4.44
-Date: Fri, 09 Aug 2019 12:03:11 +0000
-Message-ID: <66381.patch.8ba3a3b3c90f@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] [cpan2nix] perlPackages.Gtk3: 0.034 -> 0.035
+Date: Fri, 09 Aug 2019 12:03:12 +0000
+Message-ID: <66381.patch.5174800b9d3a@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/8ba3a3b3c90f5dce2ccfcbd5ab2025f2e3aa58ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/5174800b9d3a29fcc3d9f7d30b04c55be5bc875b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1254575aac7a..6fa78cba0bfc 100644
+index 6fa78cba0bfc..5e0291b79cdc 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1882,10 +1882,10 @@ let
+@@ -7451,10 +7451,10 @@ let
  
-   CGI = buildPerlPackage {
-     pname = "CGI";
--    version = "4.42";
-+    version = "4.44";
+   Gtk3 = buildPerlPackage {
+     pname = "Gtk3";
+-    version = "0.034";
++    version = "0.035";
      src = fetchurl {
--      url = mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.42.tar.gz;
--      sha256 = "11d308e7dad2312d65747a7fdec5d0c22024c28df5e882e829ca1553482024e7";
-+      url = mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.44.tar.gz;
-+      sha256 = "12435fb7ebd3585c47b6d60ee4f5c7d6a7c114a2827d2b5acf3d62aa9fcf1208";
+-      url = mirror://cpan/authors/id/X/XA/XAOC/Gtk3-0.034.tar.gz;
+-      sha256 = "0baxyhlzdf7avka40h1niiir8vz4nilqkiwh876i0hv0f8xj3nqa";
++      url = mirror://cpan/authors/id/X/XA/XAOC/Gtk3-0.035.tar.gz;
++      sha256 = "1zhr4ixjb93rjnxsbrjc3fg86qkx1fj4w21yg5q4swjvm6fxdfcg";
      };
-     buildInputs = [ TestDeep TestNoWarnings TestWarn ];
-     propagatedBuildInputs = [ HTMLParser ];
+     propagatedBuildInputs = [ pkgs.gtk3 CairoGObject GlibObjectIntrospection ];
+     meta = {
