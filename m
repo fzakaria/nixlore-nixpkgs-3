@@ -1,23 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Properly deprecate types.string
-Date: Fri, 09 Aug 2019 06:38:36 +0000
-Message-ID: <66346.rc312346062@nixpkgs.nixlore.dev>
-In-Reply-To: <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
-References: <66346@nixpkgs.nixlore.dev> <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages_latest.campl4: init at 4.08+1
+Date: Fri, 09 Aug 2019 06:41:00 +0000
+Message-ID: <66343.merged.1565332860@nixpkgs.nixlore.dev>
+In-Reply-To: <66343@nixpkgs.nixlore.dev>
+References: <66343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312346062
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66343
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/uhub.nix b/nixos/modules/services/misc/uhub.nix
-> @@ -96,7 +96,7 @@ in
->              description = "Whether to enable the logging plugin.";
->            };
->            file = mkOption {
-> -            type = types.string;
-> +            type = types.str;
-
-EDIT: `types.path` doesn't apply here, because default is empty string - invalid path
+Merged into master as 62a916defd4c650b87fdef07c9a8d937d1069cfe.
