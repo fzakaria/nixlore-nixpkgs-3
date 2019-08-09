@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: runway-python: 0.3.2 -> 0.4.0
-Date: Fri, 09 Aug 2019 21:56:28 +0000
-Message-ID: <66316.merged.1565387788@nixpkgs.nixlore.dev>
-In-Reply-To: <66316@nixpkgs.nixlore.dev>
-References: <66316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylibgen: 2.0.1 -> 2.0.2
+Date: Fri, 09 Aug 2019 21:57:28 +0000
+Message-ID: <66242.c520076909@nixpkgs.nixlore.dev>
+In-Reply-To: <66242@nixpkgs.nixlore.dev>
+References: <66242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66316
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66242#issuecomment-520076909
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eabfe010cd7e4eb36a115cc3a575297cba799e1.
+@GrahamcOfBorg build pythonPackages.pre-commit python3Packages.pre-commit python36Packages.pylibgen
