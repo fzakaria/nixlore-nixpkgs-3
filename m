@@ -1,44 +1,31 @@
-From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <suhr@i2pmail.org>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] kvirc: use qt5.mkDerivation
-Date: Fri, 09 Aug 2019 15:09:45 +0000
-Message-ID: <66387.patch.f64924094083@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] firefox: Use default icu
+Date: Fri, 09 Aug 2019 15:09:46 +0000
+Message-ID: <66387.patch.12cc54f6cd5a@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/f649240940836acd96e94bdd11b35d3bf82a4a57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/12cc54f6cd5acde116481ea889af9c9b95d347a3
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa435f229182b9ec0237dfab28539826a4988222)
+(cherry picked from commit 13beb8d753a854807b4f823ae37928e4b8cf91f6)
 ---
- pkgs/applications/networking/irc/kvirc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/irc/kvirc/default.nix b/pkgs/applications/networking/irc/kvirc/default.nix
-index bd38855109a1..6fd66096b5b2 100644
---- a/pkgs/applications/networking/irc/kvirc/default.nix
-+++ b/pkgs/applications/networking/irc/kvirc/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, fetchFromGitHub
-+{ lib, mkDerivation, fetchFromGitHub
- , qtbase, qtmultimedia, qtsvg, qtx11extras
- , pkgconfig, cmake, gettext
- }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "kvirc";
-   version = "5.0.0";
- 
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     pkgconfig cmake gettext
-   ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Advanced IRC Client";
-     homepage = "http://www.kvirc.net/";
-     license = licenses.gpl2;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5353f89c4c78..4850e2b6ea9f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18241,7 +18241,6 @@ in
+       libpng = libpng_apng;
+       python = python2;
+       gnused = gnused_422;
+-      icu = icu63;
+       inherit (darwin.apple_sdk.frameworks) CoreMedia ExceptionHandling
+                                             Kerberos AVFoundation MediaToolbox
+                                             CoreLocation Foundation AddressBook;
