@@ -1,32 +1,52 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] pythonPackages.cheroot: fix tests
-Date: Fri, 09 Aug 2019 15:10:31 +0000
-Message-ID: <66387.patch.c23263abb00a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python37Packages.scikitlearn: patching build
+Date: Fri, 09 Aug 2019 15:10:32 +0000
+Message-ID: <66387.patch.1d37ea57b5cb@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/c23263abb00aeebcd7218ffcdf28b0bf881c2267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/1d37ea57b5cb695be92f366bdcdb43463b9ffca4
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9a88d2c8272547a39179a311164dc3a9ad539464)
----
- pkgs/development/python-modules/cheroot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+For numpy>=1.17 a test-case broke that required adjustments to
+a threshold.
 
-diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
-index 88f77503b9bd..9b3050942a88 100644
---- a/pkgs/development/python-modules/cheroot/default.nix
-+++ b/pkgs/development/python-modules/cheroot/default.nix
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   checkPhase = ''
-     substituteInPlace pytest.ini --replace "--doctest-modules" "" --replace "-n auto" ""
-     ${lib.optionalString (pythonAtLeast "3.7") "sed -i '/warnings/,+2d' pytest.ini"}
--    pytest ${lib.optionalString stdenv.isDarwin "--deselect=cheroot/test/test_ssl.py::test_http_over_https_error --deselect=cheroot/test/test_server.py::test_bind_addr_unix"}
-+    pytest -k 'not tls' ${lib.optionalString stdenv.isDarwin "--deselect=cheroot/test/test_ssl.py::test_http_over_https_error --deselect=cheroot/test/test_server.py::test_bind_addr_unix"}
-   '';
+See https://github.com/NixOS/nixpkgs/issues/68494
+
+(cherry picked from commit 82d7833b9b65f3d274ddef9597b5f66d8453a2cc)
+---
+ .../development/python-modules/scikitlearn/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
+index 7eb020bbe609..939782722c6e 100644
+--- a/pkgs/development/python-modules/scikitlearn/default.nix
++++ b/pkgs/development/python-modules/scikitlearn/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , gfortran, glibcLocales
+ , numpy, scipy, pytest, pillow
+ , cython
+@@ -40,6 +41,15 @@ buildPythonPackage rec {
+   ];
+   checkInputs = [ pytest ];
  
-   # Some of the tests use localhost networking.
++  patches = [
++    # Fixes tests by changing threshold of a test-case that broke
++    # with numpy versions >= 1.17. This should be removed for versions > 0.21.2.
++	( fetchpatch {
++	  url = "https://github.com/scikit-learn/scikit-learn/commit/b730befc821caec5b984d9ff3aa7bc4bd7f4d9bb.patch";
++	  sha256 = "0z36m05mv6d494qwq0688rgwa7c4bbnm5s2rcjlrp29fwn3fy1bv";
++	})
++  ];
++
+   LC_ALL="en_US.UTF-8";
+ 
+   doCheck = !stdenv.isAarch64;
