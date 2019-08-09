@@ -1,36 +1,38 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "Samuel Leathers" <samuel.leathers@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] pythonPackages.astropy: Disable tests
-Date: Fri, 09 Aug 2019 15:10:39 +0000
-Message-ID: <66387.patch.1a9eec8a0718@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] linuxPackages.ply: add rsync to native build inputs
+Date: Fri, 09 Aug 2019 15:10:40 +0000
+Message-ID: <66387.patch.78a4175e0b36@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/1a9eec8a07186274cdb59a68b5959e827cac0785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/78a4175e0b3635d7998cccafa12bc423d429c851
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A ton of tests fail and it's not obvious to me how to fix them.
-Adding bleach to checkInputs fixes a tiny number of them, though.
-
-(cherry picked from commit 4c714c1f582d113778ca0a25e7a27646ba93312d)
+(cherry picked from commit 48c0062fe92852ae0a77c1355793f81c43f3c40e)
 ---
- pkgs/development/python-modules/astropy/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/os-specific/linux/ply/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
-index f46ca274f2e1..35bb7b1aa59a 100644
---- a/pkgs/development/python-modules/astropy/default.nix
-+++ b/pkgs/development/python-modules/astropy/default.nix
-@@ -39,6 +39,9 @@ buildPythonPackage rec {
-     pytest
-   '';
+diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
+index 24213cd2fb5a..42739e53fdac 100644
+--- a/pkgs/os-specific/linux/ply/default.nix
++++ b/pkgs/os-specific/linux/ply/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, p7zip }:
++{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, p7zip, rsync }:
  
-+  # 368 failed, 10889 passed, 978 skipped, 69 xfailed in 196.24s
-+  doCheck = false;
-+
-   meta = {
-     description = "Astronomy/Astrophysics library for Python";
-     homepage = https://www.astropy.org;
+ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "4.0";
+ 
+@@ -7,7 +7,7 @@ let
+ in stdenv.mkDerivation {
+   pname = "ply";
+   inherit version;
+-  nativeBuildInputs = [ autoreconfHook flex yacc p7zip ];
++  nativeBuildInputs = [ autoreconfHook flex yacc p7zip rsync ];
+ 
+   src = fetchFromGitHub {
+     owner = "iovisor";
