@@ -1,23 +1,22 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Properly deprecate types.string
-Date: Fri, 09 Aug 2019 11:07:38 +0000
-Message-ID: <66346.rc312432021@nixpkgs.nixlore.dev>
-In-Reply-To: <66346.rc312352010@nixpkgs.nixlore.dev>
-References: <66346@nixpkgs.nixlore.dev> <66346.rc312352010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] maintainers: add github user IDs in service to NixOS/rfcs#39
+Date: Fri, 09 Aug 2019 11:11:12 +0000
+Message-ID: <66361.rc312433039@nixpkgs.nixlore.dev>
+In-Reply-To: <66361.rc312423753@nixpkgs.nixlore.dev>
+References: <66361@nixpkgs.nixlore.dev> <66361.rc312423753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312432021
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66361#discussion_r312433039
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
-> @@ -41,7 +41,7 @@ in
->      };
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7,6 +7,7 @@
 >  
->      services.radicale.config = mkOption {
-> -      type = types.string;
-> +      type = types.str;
+>        # Optional
+>        github = "GithubUsername";
+> +      github_id = your-github-id;
 
-yeah, just checked - it doesn't perform merge
+Updated!
