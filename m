@@ -1,38 +1,51 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "Atkins" <atkins@fstk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] cargo: remove darwin hack
-Date: Fri, 09 Aug 2019 12:02:05 +0000
-Message-ID: <66381.patch.b53e237ef679@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] buildRustPackage: Avoid altering `.cargo/config` in source
+Date: Fri, 09 Aug 2019 12:02:06 +0000
+Message-ID: <66381.patch.626ccd7121ad@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/b53e237ef679ee8f4dd366750ef01f5ac83de80a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/626ccd7121adad49e605f310cb5e557fc5265c57
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have recently resolved itself with updates
-and is no longer necessary.
 ---
- pkgs/development/compilers/rust/cargo.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/build-support/rust/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 9f576042787a..e000edad49b6 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -26,13 +26,6 @@ rustPlatform.buildRustPackage rec {
-   # fixes: the cargo feature `edition` requires a nightly version of Cargo, but this is the `stable` channel
-   RUSTC_BOOTSTRAP = 1;
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index 762a61b8a579..94873c32a4e6 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -72,14 +72,6 @@ in stdenv.mkDerivation (args // {
+     substitute $config .cargo/config \
+       --subst-var-by vendor "$(pwd)/$cargoDepsCopy"
  
--  # FIXME: Use impure version of CoreFoundation because of missing symbols.
--  # CFURLSetResourcePropertyForKey is defined in the headers but there's no
--  # corresponding implementation in the sources from opensource.apple.com.
--  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
--    export NIX_CFLAGS_COMPILE="-F${CoreFoundation}/Library/Frameworks $NIX_CFLAGS_COMPILE"
--  '';
+-    unset cargoDepsCopy
 -
-   postInstall = ''
-     # NOTE: We override the `http.cainfo` option usually specified in
-     # `.cargo/config`. This is an issue when users want to specify
+-    export RUST_LOG=${logLevel}
+-  '' + (args.postUnpack or "");
+-
+-  configurePhase = args.configurePhase or ''
+-    runHook preConfigure
+-    mkdir -p .cargo
+     cat >> .cargo/config <<'EOF'
+     [target."${stdenv.buildPlatform.config}"]
+     "linker" = "${ccForBuild}"
+@@ -89,6 +81,13 @@ in stdenv.mkDerivation (args // {
+     ''}
+     EOF
+     cat .cargo/config
++
++    unset cargoDepsCopy
++    export RUST_LOG=${logLevel}
++  '' + (args.postUnpack or "");
++
++  configurePhase = args.configurePhase or ''
++    runHook preConfigure
+     runHook postConfigure
+   '';
+ 
