@@ -1,56 +1,44 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] pythonPackage.pycurl2: fix build
-Date: Fri, 09 Aug 2019 15:10:42 +0000
-Message-ID: <66387.patch.9c0c769bfa71@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] perlPackages.StructDumb: init at 0.09
+Date: Fri, 09 Aug 2019 15:10:43 +0000
+Message-ID: <66387.patch.e757e397b517@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/9c0c769bfa71537bb315e7c834e804eb20dd1fe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/e757e397b5173e098fdce4c0a7c980ac7ee0af6d
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc7c778bf143fd5651034d88bc5b9db7bba1e91b)
+(cherry picked from commit cd7ed820a09a2de82e606beb6c51f010ca271d83)
 ---
- .../development/python-modules/pycurl2/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pycurl2/default.nix b/pkgs/development/python-modules/pycurl2/default.nix
-index 01428d41b7d2..478f4451cf7a 100644
---- a/pkgs/development/python-modules/pycurl2/default.nix
-+++ b/pkgs/development/python-modules/pycurl2/default.nix
-@@ -1,6 +1,4 @@
--{ stdenv
--, buildPythonPackage
--, fetchgit
-+{ lib, buildPythonPackage, fetchFromGitHub
- , isPy3k
- , simplejson
- , unittest2
-@@ -13,8 +11,9 @@ buildPythonPackage {
-   version = "7.20.0";
-   disabled = isPy3k;
- 
--  src = fetchgit {
--    url = "https://github.com/Lispython/pycurl.git";
-+  src = fetchFromGitHub {
-+    owner = "Lispython";
-+    repo = "pycurl";
-     rev = "0f00109950b883d680bd85dc6e8a9c731a7d0d13";
-     sha256 = "1qmw3cm93kxj94s71a8db9lwv2cxmr2wjv7kp1r8zildwdzhaw7j";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8b1e7943fb6e..6bc878725d3d 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -15736,6 +15736,20 @@ let
+     };
    };
-@@ -22,9 +21,10 @@ buildPythonPackage {
-   # error: (6, "Couldn't resolve host 'h.wrttn.me'")
-   doCheck = false;
  
--  buildInputs = [ pkgs.curl simplejson unittest2 nose ];
-+  nativeBuildInputs = [ pkgs.curl.dev ];
-+  buildInputs = [ simplejson unittest2 nose ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = https://pypi.python.org/pypi/pycurl2;
-     description = "A fork from original PycURL library that no maintained from 7.19.0";
-     license = licenses.mit;
++  StructDumb = buildPerlModule {
++    pname = "Struct-Dumb";
++    version = "0.09";
++    src = fetchurl {
++      url = mirror://cpan/authors/id/P/PE/PEVANS/Struct-Dumb-0.09.tar.gz;
++      sha256 = "0g9rziaqxkm00vh30g1yfwzq3b1xl23p8fbm4rszqsp641wr2z9k";
++    };
++    buildInputs = [ TestFatal ];
++    meta = {
++      description = "make simple lightweight record-like structures";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   SubExporter = buildPerlPackage {
+     pname = "Sub-Exporter";
+     version = "0.987";
