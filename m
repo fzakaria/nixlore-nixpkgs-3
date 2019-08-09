@@ -1,12 +1,12 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Properly deprecate types.string
-Date: Fri, 09 Aug 2019 06:59:16 +0000
-Message-ID: <66346.rc312350920@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2019 06:59:33 +0000
+Message-ID: <66346.rc312350991@nixpkgs.nixlore.dev>
 In-Reply-To: <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
 References: <66346@nixpkgs.nixlore.dev> <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312350920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312350991
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > -        type = types.string;
 > +        type = types.str;
->          description = ''Hostname for kippo to present to SSH login'';
+>          description = ''Path of read/write files needed for operation and configuration.'';
 >        };
->        varPath = mkOption {
->          default = "/var/lib/kippo";
+>        logPath = mkOption {
+>          default = "/var/log/kippo";
 > -        type = types.string;
 > +        type = types.str;
 
