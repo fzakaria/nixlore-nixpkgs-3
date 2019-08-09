@@ -1,37 +1,30 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] metabase: service module and test
-Date: Fri, 09 Aug 2019 18:23:01 +0000
-Message-ID: <66399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] metabase: add mmahut as maintainer
+Date: Fri, 09 Aug 2019 18:23:02 +0000
+Message-ID: <66399.patch.aa6ef97fcd78@nixpkgs.nixlore.dev>
+In-Reply-To: <66399@nixpkgs.nixlore.dev>
+References: <66399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66399/commits/aa6ef97fcd7869cec6e7cc4380eb7c9bb4df5d5a
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding service module along with the test for metabase.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @schneefux @thoughtpolice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66399
-base-commit: fd7ca9faec2ebef0afce74385633ca9c79df0c0e
+ pkgs/servers/metabase/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
+index cf4896bf56b9..76bd69891c18 100644
+--- a/pkgs/servers/metabase/default.nix
++++ b/pkgs/servers/metabase/default.nix
+@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
+     homepage    = "https://metabase.com";
+     license     = licenses.agpl3;
+     platforms   = platforms.all;
+-    maintainers = with maintainers; [ schneefux thoughtpolice ];
++    maintainers = with maintainers; [ schneefux thoughtpolice mmahut ];
+   };
+ }
