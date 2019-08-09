@@ -1,62 +1,35 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] reuse: 0.3.4 -> 0.4.1
-Date: Fri, 09 Aug 2019 09:30:11 +0000
-Message-ID: <66372.patch.a057dd2f8f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <66372@nixpkgs.nixlore.dev>
-References: <66372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cppclean: 2018-05-12 -> 0.13
+Date: Fri, 09 Aug 2019 09:36:15 +0000
+Message-ID: <66373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66372/commits/a057dd2f8f9c7f04299b0248cb0d6443d5177c90
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66373
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/reuse/default.nix      | 23 ++++++++-----------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/reuse/default.nix b/pkgs/tools/package-management/reuse/default.nix
-index 4e2c8a7b3a7a..9e5a3f4d6978 100644
---- a/pkgs/tools/package-management/reuse/default.nix
-+++ b/pkgs/tools/package-management/reuse/default.nix
-@@ -1,30 +1,25 @@
--{ lib, python3Packages, fetchFromGitLab }:
-+{ lib, python3Packages, fetchFromGitHub }:
- 
- with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "reuse";
--  version = "0.3.4";
-+  version = "0.4.1";
- 
--  src = fetchFromGitLab {
--    owner = "reuse";
--    repo = "reuse";
-+  src = fetchFromGitHub {
-+    owner = "fsfe";
-+    repo = "reuse-tool";
-     rev = "v${version}";
--    sha256 = "07acv02wignrsfhym2i3dhlcs501yj426lnff2cjampl6m5cgsk3";
-+    sha256 = "0gwipwikhxsk0p8wvdl90xm7chfi2jywb1namzznyymifl1vsbgh";
-   };
- 
--  propagatedBuildInputs = [ chardet debian pygit2 ];
-+  propagatedBuildInputs = [ debian license-expression requests ];
- 
--  checkInputs = [ pytest jinja2 ];
--
--  # Some path based tests are currently broken under nix
--  checkPhase = ''
--    pytest tests -k "not test_lint_none and not test_lint_ignore_debian and not test_lint_twice_path"
--  '';
-+  checkInputs = [ pytest ];
- 
-   meta = with lib; {
-     description = "A tool for compliance with the REUSE Initiative recommendations";
--    license = with licenses; [ cc-by-sa-40 cc0 gpl3 ];
-+    license = with licenses; [ asl20 cc-by-sa-40 cc0 gpl3 ];
-     maintainers = [ maintainers.FlorianFranzen ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66373
+base-commit: 930659b10bc7c875fd49b1cdae21a631b429c25a
