@@ -1,32 +1,32 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] maintainer: ma9e: new github is furrycatherder
-Date: Fri, 09 Aug 2019 04:06:30 +0000
-Message-ID: <66361.patch.c3f48cc5f518@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] maintainer: tobim: new github is tobim
+Date: Fri, 09 Aug 2019 04:06:31 +0000
+Message-ID: <66361.patch.dc58a0f92594@nixpkgs.nixlore.dev>
 In-Reply-To: <66361@nixpkgs.nixlore.dev>
 References: <66361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66361/commits/c3f48cc5f518d43ab9696df8e22cbc4b6b75088e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66361/commits/dc58a0f92594c77a04676e17343685afd748b0ac
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/8ba7aa0ed102e2d2c26ea1fcbd46bf811722be69
+https://github.com/NixOS/nixpkgs/commit/4930caae80618ff9f7e752d40efb4acc809eb463
 ---
  maintainers/maintainer-list.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ef0d8a974a4c..9af70f298386 100644
+index 9af70f298386..0f498d809850 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -3151,7 +3151,7 @@
+@@ -5387,7 +5387,7 @@
    };
-   ma9e = {
-     email = "sean@lfo.team";
--    github = "ma9e";
-+    github = "furrycatherder";
-     name = "Sean Haugh";
+   tobim = {
+     email = "nix@tobim.fastmail.fm";
+-    github = "tobimpub";
++    github = "tobim";
+     name = "Tobias Mayer";
    };
-   madjar = {
+   tobiasBora = {
