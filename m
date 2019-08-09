@@ -1,26 +1,37 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Identical outputs despite different outputHashes?
-Date: Fri, 09 Aug 2019 23:54:17 +0000
-Message-ID: <66409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Properly deprecate types.string
+Date: Fri, 09 Aug 2019 23:54:59 +0000
+Message-ID: <66346.c520098140@nixpkgs.nixlore.dev>
+In-Reply-To: <66346@nixpkgs.nixlore.dev>
+References: <66346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66409
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#issuecomment-520098140
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem as a screenshot so that the colour of `nix-diff` can be seen:
+Hold on, I have this in my head that `types.path` is worse than `types.str` for sensitive files because it could accidentally put files in the world-readable /nix/store. But I can't actually reproduce this, `types.str` always seems to behave the same as `types.path` no matter what I do:
 
-![image](https://user-images.githubusercontent.com/399535/62814490-7a2b3180-bb11-11e9-9a10-6d367fb9a013.png)
+```nix
+nix-repl> types.str.merge [] [ { value = ./default.nix; } ]
+/home/infinisil/src/nixpkgs/default.nix
 
-Here it says that the two `.drv`s have different `outputHash`es. But when `nix-store -r`'d, the they return the same file.
+nix-repl> types.path.merge [] [ { value = ./default.nix; } ]
+/home/infinisil/src/nixpkgs/default.nix
 
-Is that expected?
+nix-repl> "${types.str.merge [] [ { value = ./default.nix; } ]}"
+"/nix/store/9zpky4yjghjn02aprqfnz7ymfwvy156g-default.nix"
 
-Or is our reproducibility being subverted by Cabal revisions somehow?
+nix-repl> "${types.path.merge [] [ { value = ./default.nix; } ]}"
+"/nix/store/9zpky4yjghjn02aprqfnz7ymfwvy156g-default.nix"
 
-Thanks!
+nix-repl> builtins.typeOf (types.str.merge [] [ { value = ./default.nix; } ])
+"path"
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/66409
+nix-repl> builtins.typeOf (types.path.merge [] [ { value = ./default.nix; } ])
+"path"
+```
+
+I feel a bit stupid now for having recommended `types.path` for sensitive things all this time. If I'm missing something I'd love to know
