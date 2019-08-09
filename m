@@ -1,72 +1,28 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sqlalchemy: 1.2.14 -> 1.3.6
-Date: Fri, 09 Aug 2019 01:59:35 +0000
-Message-ID: <66357.patch.3ede882b19f3@nixpkgs.nixlore.dev>
-In-Reply-To: <66357@nixpkgs.nixlore.dev>
-References: <66357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.dask: 1.2.2 -> 2.2.0
+Date: Fri, 09 Aug 2019 02:02:17 +0000
+Message-ID: <66348.r272915711@nixpkgs.nixlore.dev>
+In-Reply-To: <66348@nixpkgs.nixlore.dev>
+References: <66348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66357/commits/3ede882b19f3d8f7f3dbf85b881e2138cee8bd88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66348#pullrequestreview-272915711
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sqlalchemy/default.nix     | 30 ++++---------------
- 1 file changed, 6 insertions(+), 24 deletions(-)
+quite a few breakages, not all of them your fault
+```
+[17 built (7 failed), 18 copied (559.4 MiB), 70.8 MiB DL]
+error: build of '/nix/store/hq2i8rff4kjnk5ix5ijv7z8hnzd631wq-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/66348
+1 package are marked as broken and were skipped:
+python37Packages.imgaug
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index c7ff2e56f02b..480ee6a67a0f 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -1,43 +1,25 @@
--{ lib
--, fetchPypi
--, fetchpatch
--, buildPythonPackage
--, pytest
-+{ lib, fetchPypi, buildPythonPackage, isPy3k
- , mock
--, isPy3k
- , pysqlite
-+, pytest
-+, pytest_xdist
- }:
- 
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.2.14";
-+  version = "1.3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9de7c7dabcf06319becdb7e15099c44e5e34ba7062f9ba10bc00e562f5db3d04";
-+    sha256 = "1zxhabcgzspwrh9l7b68p57kqx4h664a1dp9xr8mi84r472pyzi1";
-   };
- 
--  patches = [
--    # fix for failing doc tests
--    # https://bitbucket.org/zzzeek/sqlalchemy/issues/4370/sqlite-325x-docs-tutorialrst-doctests-fail
--    (fetchpatch {
--      name = "doc-test-fixes.patch";
--      url = https://bitbucket.org/zzzeek/sqlalchemy/commits/63279a69e2b9277df5e97ace161fa3a1bb4f29cd/raw;
--      sha256 = "1x25aj5hqmgjdak4hllya0rf0srr937k1hwaxb24i9ban607hjri";
--    })
--  ];
--
-   checkInputs = [
-     pytest
-     mock
--#     Disable pytest_xdist tests for now, because our version seems to be too new.
--#     pytest_xdist
-+    pytest_xdist
-   ] ++ lib.optional (!isPy3k) pysqlite;
- 
--  checkPhase = ''
--    py.test -k "not test_round_trip_direct_type_affinity"
--  '';
--
-   meta = with lib; {
-     homepage = http://www.sqlalchemy.org/;
-     description = "A Python SQL toolkit and Object Relational Mapper";
+11 package failed to build:
+python37Packages.aplpy python37Packages.blaze python37Packages.dask-glm python37Packages.dask-ml python37Packages.dask-xgboost python37Packages.datashader python37Packages.intake python37Packages.odo python37Packages.starfish python37Packages.streamz python37Packages.sunpy
+
+15 package were build:
+python37Packages.caffe python37Packages.dask python37Packages.dask-image python37Packages.dask-jobqueue python37Packages.dask-mpi python37Packages.distributed python37Packages.fsspec python37Packages.glymur python37Packages.image-match python37Packages.pims python37Packages.pyfftw python37Packages.rl-coach python37Packages.scikitimage python37Packages.slicedimage python37Packages.stumpy
+```
