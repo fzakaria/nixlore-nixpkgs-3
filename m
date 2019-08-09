@@ -1,39 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] [cpan2nix] perlPackages.PPIxRegexp: 0.064 -> 0.065
-Date: Fri, 09 Aug 2019 12:03:32 +0000
-Message-ID: <66381.patch.f91614836107@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] [cpan2nix] perlPackages.InlineC: 0.80 -> 0.81
+Date: Fri, 09 Aug 2019 12:03:33 +0000
+Message-ID: <66381.patch.746d2ca17a0b@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/f916148361079febcabf81d7195e517f33b2d62a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/746d2ca17a0b7d44d32c3cb403b71452bff0da04
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1d729bb4ef53..f8a3bf65b5ac 100644
+index f8a3bf65b5ac..a17ae4c127f2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13956,12 +13956,12 @@ let
+@@ -8834,10 +8834,10 @@ let
  
-   PPIxRegexp = buildPerlModule {
-     pname = "PPIx-Regexp";
--    version = "0.064";
-+    version = "0.065";
+   InlineC = buildPerlPackage {
+     pname = "Inline-C";
+-    version = "0.80";
++    version = "0.81";
      src = fetchurl {
--      url = mirror://cpan/authors/id/W/WY/WYANT/PPIx-Regexp-0.064.tar.gz;
--      sha256 = "8769c634294c941f83b5a7e74a14eda3671c1fa131b8d6416e7fc77f7cd57408";
-+      url = mirror://cpan/authors/id/W/WY/WYANT/PPIx-Regexp-0.065.tar.gz;
-+      sha256 = "eb4a56858c077d9e6a859c4f29d7659ed40ea588d21cfe7193dd91143a8e843e";
+-      url = mirror://cpan/authors/id/T/TI/TINITA/Inline-C-0.80.tar.gz;
+-      sha256 = "35f5ff188f56b9c8a5ec342e2ff3a2d248ddbc91eead80d9361697914d5adbe3";
++      url = mirror://cpan/authors/id/T/TI/TINITA/Inline-C-0.81.tar.gz;
++      sha256 = "f185258d9050d7f79b4f00f12625cc469c2f700ff62d3e831cb18d80d2c87aac";
      };
--    propagatedBuildInputs = [ PPI ];
-+    propagatedBuildInputs = [ ListMoreUtils PPI ];
-     meta = {
-       description = "Parse regular expressions";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     buildInputs = [ FileCopyRecursive FileShareDirInstall TestWarn YAMLLibYAML ];
+     propagatedBuildInputs = [ Inline ParseRecDescent Pegex ];
