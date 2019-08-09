@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adafruit-ampy: Init at 1.0.5
-Date: Thu, 08 Aug 2019 19:27:22 +0000
-Message-ID: <46836.closed.1565292442@nixpkgs.nixlore.dev>
-In-Reply-To: <46836@nixpkgs.nixlore.dev>
-References: <46836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Doc: Minor fix for python virtualenv example in nix-shell
+Date: Fri, 09 Aug 2019 07:16:18 +0000
+Message-ID: <46909.c519808712@nixpkgs.nixlore.dev>
+In-Reply-To: <46909@nixpkgs.nixlore.dev>
+References: <46909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46836
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46909#issuecomment-519808712
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any updates on this pull request, please?
