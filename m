@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: evil-collection not working
-Date: Wed, 31 Jul 2019 06:08:05 +0000
-Message-ID: <47993.c516710352@nixpkgs.nixlore.dev>
-In-Reply-To: <47993@nixpkgs.nixlore.dev>
-References: <47993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initrd.network: support predictable interface names
+Date: Fri, 09 Aug 2019 07:16:26 +0000
+Message-ID: <47664.c519808755@nixpkgs.nixlore.dev>
+In-Reply-To: <47664@nixpkgs.nixlore.dev>
+References: <47664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47993#issuecomment-516710352
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47664#issuecomment-519808755
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, and thank you for your quick answer!
+Any updates on this pull request, please?
