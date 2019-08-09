@@ -1,13 +1,13 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/postgresql: fix quoted queries
-Date: Fri, 09 Aug 2019 19:19:28 +0000
-Message-ID: <66401.rc312616727@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2019 19:21:52 +0000
+Message-ID: <66401.rc312617464@nixpkgs.nixlore.dev>
 In-Reply-To: <66401.rc312615808@nixpkgs.nixlore.dev>
 References: <66401@nixpkgs.nixlore.dev> <66401.rc312615808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66401#discussion_r312616727
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66401#discussion_r312617464
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -                $PSQL -tAc "GRANT ${permission} ON ${database} TO ${user.name}"
 > +                $PSQL -tAc 'GRANT ${permission} ON ${database} TO ${user.name}'
 
-Not really sure about the syntax but I just switched the double to single quotes since based on the snippet below it would end up being something like `"DATABASE a.b.c"` which I'm not sure if it's valid or not.
-```
-  services.postgresql = {
-      ensureDatabases = [ database ];
-      ensureUsers = [
-        { name = user;
-          ensurePermissions = { "DATABASE \"${database}\"" = "ALL PRIVILEGES"; }; }
-      ];
-    };
-```
+Right, sorry... I was thinking of the `mysql` module for a moment. I forgot how different the `postgresql` module is. Yeah, unfortunately it is up to the user to do the quoting there.
