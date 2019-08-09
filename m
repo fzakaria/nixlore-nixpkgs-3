@@ -1,15 +1,26 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [throttled] Enable custom config
-Date: Fri, 09 Aug 2019 07:22:39 +0000
-Message-ID: <65861.merged.1565335359@nixpkgs.nixlore.dev>
-In-Reply-To: <65861@nixpkgs.nixlore.dev>
-References: <65861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/types: Add oneOf, extension of either to a list of types
+Date: Fri, 09 Aug 2019 07:33:15 +0000
+Message-ID: <65728.rc312359971@nixpkgs.nixlore.dev>
+In-Reply-To: <65728.patch.88bb9fa4037c@nixpkgs.nixlore.dev>
+References: <65728@nixpkgs.nixlore.dev> <65728.patch.88bb9fa4037c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65861
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65728#discussion_r312359971
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95dec03601c003c372ea077ae359cb87ad89ce52.
+> diff --git a/nixos/modules/services/security/bitwarden_rs/default.nix b/nixos/modules/services/security/bitwarden_rs/default.nix
+> @@ -36,7 +36,7 @@ in {
+>      };
+>  
+>      config = mkOption {
+> -      type = attrsOf (nullOr (either (either bool int) str));
+> +      type = attrsOf (nullOr (oneOf [ bool int str ]));
+
+```suggestion
+      type = attrsOf (oneOf [ (nullOr bool) int str ]);
+```
+or `oneOf [ null bool int str ]`
