@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: enable parallel building
-Date: Thu, 08 Aug 2019 23:39:13 +0000
-Message-ID: <46406.c519725013@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2019 01:30:13 +0000
+Message-ID: <46406.c519743865@nixpkgs.nixlore.dev>
 In-Reply-To: <46406@nixpkgs.nixlore.dev>
 References: <46406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46406#issuecomment-519725013
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46406#issuecomment-519743865
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is an issue anymore, rustc-1.36 was able to max out my cores during the last build. 
-
-@andir @oxij @LnL7
+In fact, this was not an issue even once on any of my builders since I opened this PR. I'm living happily with thing change applied for almost a year now.
