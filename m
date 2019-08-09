@@ -1,66 +1,39 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] nixos/gitlab: Document the restriction introduced on statePath
-Date: Fri, 09 Aug 2019 15:10:22 +0000
-Message-ID: <66387.patch.74869e289741@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] knot-dns: 2.8.3 -> 2.8.4
+Date: Fri, 09 Aug 2019 15:10:23 +0000
+Message-ID: <66387.patch.315aa052f88a@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/74869e2897416a749bbdb7cac309540817318aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/315aa052f88aa6bbba4ff1def980775f54f43c64
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The state path now, since the transition from initialization in
-preStart to using systemd-tmpfiles, has the following restriction: no
-parent directory can be owned by any other user than root or the user
-specified in services.gitlab.user. This is a potentially breaking
-change and the cause of the error isn't immediately obvious, so
-document it both in the release notes and statePath description.
-
-(cherry picked from commit dfc43f7d0a6c22417b4522f42d9c4e196fdbe7f7)
+https://gitlab.labs.nic.cz/knot/knot-dns/raw/v2.8.4/NEWS
+(cherry picked from commit 1b0771ac42f43e88a0b73143fd5c1b13e40c1c0a)
+It should be fairly safe maintenance update.
 ---
- nixos/doc/manual/release-notes/rl-1909.xml |  7 +++++++
- nixos/modules/services/misc/gitlab.nix     | 10 +++++++++-
- 2 files changed, 16 insertions(+), 1 deletion(-)
+ pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 800da14ed563..4220a9500b0e 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -916,6 +916,13 @@
-        becomes <literal>services.gitlab.databasePasswordFile = "/path/to/secret_file"</literal> where the
-        file <literal>secret_file</literal> contains the string <literal>supersecurepassword</literal>.
-      </para>
-+     <para>
-+       The state path (<option>services.gitlab.statePath</option>) now has the following restriction:
-+       no parent directory can be owned by any other user than <literal>root</literal> or the user
-+       specified in <option>services.gitlab.user</option>; i.e. if <option>services.gitlab.statePath</option>
-+       is set to <literal>/var/lib/gitlab/state</literal>, <literal>gitlab</literal> and all parent directories
-+       must be owned by either <literal>root</literal> or the user specified in <option>services.gitlab.user</option>.
-+     </para>
-    </listitem>
-   </itemizedlist>
-  </section>
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index dc28c0a98c97..97cc0624c160 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -225,7 +225,15 @@ in {
-       statePath = mkOption {
-         type = types.str;
-         default = "/var/gitlab/state";
--        description = "Gitlab state directory, logs are stored here.";
-+        description = ''
-+          Gitlab state directory. Configuration, repositories and
-+          logs, among other things, are stored here.
-+
-+          The directory will be created automatically if it doesn't
-+          exist already. Its parent directories must be owned by
-+          either <literal>root</literal> or the user set in
-+          <option>services.gitlab.user</option>.
-+        '';
-       };
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index 8191bf5acbf1..ad1bb26a54d9 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -7,11 +7,11 @@ let inherit (stdenv.lib) optional optionals; in
+ # Note: ATM only the libraries have been tested in nixpkgs.
+ stdenv.mkDerivation rec {
+   pname = "knot-dns";
+-  version = "2.8.3";
++  version = "2.8.4";
  
-       backupPath = mkOption {
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "8a62d81e5cf3df938f469b60ed4e46d9161007c2b89fbf7ae07525fa68368bad";
++    sha256 = "541e7e43503765c91405c5797b3838103bb656154712e69b3f959c6ab0e700a9";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
