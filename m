@@ -1,32 +1,46 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] nixos/network: replace deprecated DHCP=both by DHCP=yes
-Date: Fri, 09 Aug 2019 15:10:27 +0000
-Message-ID: <66387.patch.f96eabaa03e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] vault: 1.2.2 -> 1.2.3
+Date: Fri, 09 Aug 2019 15:10:28 +0000
+Message-ID: <66387.patch.c1e6017cb879@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/f96eabaa03e9533a3b606e3b0b70203bb9f0bcce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/c1e6017cb87968e6ffa299d87ed66476676b13af
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0a3675bdf2065a8305020f30dc157138bdfe4f1)
----
- nixos/modules/tasks/network-interfaces-systemd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes the build because https://git.apache.org has been taken offline
+and now has been replaced with another mirror
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 34e270667151..7c6604922cf7 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -12,7 +12,7 @@ let
-     i.ipv4.addresses
-     ++ optionals cfg.enableIPv6 i.ipv6.addresses;
+(cherry picked from commit 35e9b2915a12d3641c6e412f3ad14b2b942e85b5)
+---
+ pkgs/tools/security/vault/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index c0fa221c9691..7620fc9760d8 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -2,16 +2,16 @@
  
--  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "both" else "no";
-+  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "yes" else "no";
+ buildGoModule rec {
+   pname = "vault";
+-  version = "1.2.2";
++  version = "1.2.3";
  
-   slaves =
-     concatLists (map (bond: bond.interfaces) (attrValues cfg.bonds))
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    sha256 = "1xljm7xmb4ldg3wx8s9kw1spffg4ywk4r1jqfa743czd2xxmqavl";
++    sha256 = "11zi12j09vi6j112a1n8f7sxwp15pbh0801bzh27ihcy01hlzdf8";
+   };
+ 
+-  modSha256 = "13pr3piv6hrsc562qagpn1h5wckiziyfqraj13172hdglz3n2i7q";
++  modSha256 = "10pr3piv6hrsc562qagpn1h5wckiziyfqraj13172hdglz3n2i7q";
+ 
+   buildFlagsArray = [
+     "-tags='vault'"
