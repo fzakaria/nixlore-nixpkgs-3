@@ -1,43 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Nathan van Doorn" <nathan@myrtlesoftware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] piper: temporarily propagate gobject-introspection
-Date: Fri, 09 Aug 2019 15:10:34 +0000
-Message-ID: <66387.patch.5ada0bf95b4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] manticore: 2018.09.29 -> 2019.09.20
+Date: Fri, 09 Aug 2019 15:10:35 +0000
+Message-ID: <66387.patch.2ac5c9e7bb8a@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/5ada0bf95b4a30e341d69e8f79904d0abd3c79ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/2ac5c9e7bb8a53ebf1d5ea05a78e579b39149505
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On startup piper would be unable to find Pango:
-> ImportError: Typelib file for namespace 'Pango', version '1.0' not found
-
-Workaround for #56943
-
-(cherry picked from commit fb9b7446ee0f2e57e6819982121ac01fa15d9601)
+(cherry picked from commit 400431a0de941c8dc12e2ff959bf5caef33c8a2c)
 ---
- pkgs/os-specific/linux/piper/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/manticore/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/piper/default.nix b/pkgs/os-specific/linux/piper/default.nix
-index e177b284bbda..be3a5612a297 100644
---- a/pkgs/os-specific/linux/piper/default.nix
-+++ b/pkgs/os-specific/linux/piper/default.nix
-@@ -16,8 +16,12 @@ python3.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/development/compilers/manticore/default.nix b/pkgs/development/compilers/manticore/default.nix
+index 6e0716659c79..1e9b77cfb79b 100644
+--- a/pkgs/development/compilers/manticore/default.nix
++++ b/pkgs/development/compilers/manticore/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, fetchFromGitHub, coreutils, autoreconfHook, smlnj }:
+ 
+ let
+-  rev= "47273c463fc3c5d0a0ae655cf75a4700bdb020b4";
++  rev= "4528ccacdfd53d36f5959c005b27cd7ab6175b83";
+ in stdenv.mkDerivation {
+   pname = "manticore";
+-  version = "2018.09.29";
++  version = "2019.09.20";
+  
+   src = fetchFromGitHub {
+     owner = "ManticoreProject";
+     repo = "manticore";
+-    sha256 = "1prrgp7ldkdnrdbj224qqkirw8bj72460ix97c96fy264j9c97cn";
++    sha256 = "1xz7msiq5x2c56zjxydbxlj6r001mm5zszcda6f6v5qfmmd1bakz";
+     inherit rev;
    };
  
-   nativeBuildInputs = [ meson ninja gettext pkgconfig wrapGAppsHook desktop-file-utils appstream-glib gobject-introspection ];
--  buildInputs = [ gtk3 glib gnome3.adwaita-icon-theme python3 ];
--  propagatedBuildInputs = with python3.pkgs; [ lxml evdev pygobject3 ];
-+  buildInputs = [
-+    gtk3 glib gnome3.adwaita-icon-theme python3
-+  ];
-+  propagatedBuildInputs = with python3.pkgs; [ lxml evdev pygobject3 ] ++ [
-+    gobject-introspection # fixes https://github.com/NixOS/nixpkgs/issues/56943 for now
-+  ];
- 
-   postPatch = ''
-     chmod +x meson_install.sh # patchShebangs requires executable file
