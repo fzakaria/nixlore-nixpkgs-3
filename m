@@ -1,38 +1,73 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ivegotasthma" <ivegotasthma@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Packages for the python coreapi client
-Date: Fri, 09 Aug 2019 16:03:34 +0000
-Message-ID: <66391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.coreschema: init at 0.0.4
+Date: Fri, 09 Aug 2019 16:03:35 +0000
+Message-ID: <66391.patch.1a29857705b9@nixpkgs.nixlore.dev>
+In-Reply-To: <66391@nixpkgs.nixlore.dev>
+References: <66391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391/commits/1a29857705b9c4c79b740045a0cef06e45674ea2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want to package my application with Nix and I need the coreapi package.
-
-###### Things done
-
-The coreapi python package depends on 2 packages that were not in Nix. I've packaged those as well. One of them had to be forked and updated. I've added myself as a maintainer to them.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66391
-base-commit: bc0072305bfb0203c7624cf3a78b0ed533c590fe
+ .../python-modules/coreschema/default.nix     | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coreschema/default.nix
+
+diff --git a/pkgs/development/python-modules/coreschema/default.nix b/pkgs/development/python-modules/coreschema/default.nix
+new file mode 100644
+index 000000000000..ba836f78a6e9
+--- /dev/null
++++ b/pkgs/development/python-modules/coreschema/default.nix
+@@ -0,0 +1,34 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  buildPythonPackage,
++  jinja2,
++  pytest,
++}:
++
++buildPythonPackage rec {
++  pname = "coreschema";
++  version = "0.0.4";
++
++  src = fetchFromGitHub {
++    repo = "python-coreschema";
++    owner = "core-api";
++    rev = version;
++    sha256 = "027pc753mkgbb3r1v1x7dsdaarq93drx0f79ppvw9pfkcjcq6wb1";
++  };
++
++  propagatedBuildInputs = [ jinja2 ];
++
++  checkInputs = [ pytest ];
++  checkPhase = ''
++    mv coreschema coreschema.hidden
++    pytest tests
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Python client library for Core Schema";
++    homepage = https://github.com/ivegotasthma/python-coreschema;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ivegotasthma ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6b89401cb958..23d64541032a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1800,6 +1800,8 @@ in {
+ 
+   cookies = callPackage ../development/python-modules/cookies { };
+ 
++  coreschema = callPackage ../development/python-modules/coreschema { };
++
+   coveralls = callPackage ../development/python-modules/coveralls { };
+ 
+   coverage = callPackage ../development/python-modules/coverage { };
