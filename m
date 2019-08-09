@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] deepin.startdde: init at 5.0.1
-Date: Fri, 09 Aug 2019 07:20:13 +0000
-Message-ID: <63813.c519809876@nixpkgs.nixlore.dev>
-In-Reply-To: <63813@nixpkgs.nixlore.dev>
-References: <63813@nixpkgs.nixlore.dev>
+Subject: Re: Steam unable to detect OS (NixOS)
+Date: Fri, 09 Aug 2019 09:29:59 +0000
+Message-ID: <63839.closed.1565342999@nixpkgs.nixlore.dev>
+In-Reply-To: <63839@nixpkgs.nixlore.dev>
+References: <63839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63813#issuecomment-519809876
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63839
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+Closed.
