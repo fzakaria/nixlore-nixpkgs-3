@@ -1,42 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] [cpan2nix] perlPackages.LocaleCodes: 3.60 -> 3.61
-Date: Fri, 09 Aug 2019 12:03:19 +0000
-Message-ID: <66381.patch.b8497df2fc4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] [cpan2nix] perlPackages.MailTransport: 3.003 -> 3.004
+Date: Fri, 09 Aug 2019 12:03:20 +0000
+Message-ID: <66381.patch.b2225c3a746f@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/b8497df2fc4a9d107fd7211ccb568e63d6ca08b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/b2225c3a746f765ce77d3c4c75f78c838370bc0f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 88f88bb0d88b..40d39f30ebbf 100644
+index 40d39f30ebbf..1ee2788ff33c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9483,15 +9483,16 @@ let
+@@ -10191,10 +10191,10 @@ let
  
-   LocaleCodes = buildPerlPackage {
-     pname = "Locale-Codes";
--    version = "3.60";
-+    version = "3.61";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.60.tar.gz;
--      sha256 = "32829bc49d927335de6994f3cfd55c5e693881602564c2aa966fe86740371194";
-+      url = mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.61.tar.gz;
-+      sha256 = "9432c02674dd789da45fe5b778599b4c648f0a3433bf71cda203fc8a0cec501d";
-     };
-     meta = {
-       description = "A distribution of modules to handle locale codes";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-     };
-+    buildInputs = [ FileFindRule TestInter TestPod TestPodCoverage ];
-   };
- 
-   LocaleGettext = buildPerlPackage {
+   MailTransport = buildPerlPackage {
+      pname = "Mail-Transport";
+-     version = "3.003";
++     version = "3.004";
+      src = fetchurl {
+-       url = mirror://cpan/authors/id/M/MA/MARKOV/Mail-Transport-3.003.tar.gz;
+-       sha256 = "0lb1awpk2wcnn5wg663982jl45x9fdn8ikxscayscxa16rim116p";
++       url = mirror://cpan/authors/id/M/MA/MARKOV/Mail-Transport-3.004.tar.gz;
++       sha256 = "049xsjxfn00v5znmrg7vgyafy5wzxxa901hq2g083s0pyq4mlcfg";
+      };
+      propagatedBuildInputs = [ MailMessage ];
+      meta = {
