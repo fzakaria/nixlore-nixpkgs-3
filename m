@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] [cpan2nix] perlPackages.DevelPatchPerl: 1.56 -> 1.64
-Date: Fri, 09 Aug 2019 12:03:04 +0000
-Message-ID: <66381.patch.1f3c2e211ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] [cpan2nix] perlPackages.Razor2ClientAgent: 2.84 -> 2.86
+Date: Fri, 09 Aug 2019 12:03:05 +0000
+Message-ID: <66381.patch.81e4f5ec62ea@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/1f3c2e211ef0e9fb955506d307623c3571160255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/81e4f5ec62eaeb58cd85bf125768feda96aa182e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f6d4b0965240..e09d58101d57 100644
+index e09d58101d57..77907ec39faa 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4430,10 +4430,10 @@ let
+@@ -14510,10 +14510,10 @@ let
  
-   DevelPatchPerl = buildPerlPackage {
-     pname = "Devel-PatchPerl";
--    version = "1.56";
-+    version = "1.64";
+   Razor2ClientAgent = buildPerlPackage {
+     pname = "Razor2-Client-Agent";
+-    version = "2.84";
++    version = "2.86";
      src = fetchurl {
--      url = mirror://cpan/authors/id/B/BI/BINGOS/Devel-PatchPerl-1.56.tar.gz;
--      sha256 = "1b97a6b82qh1dsv13rgxyiv4lffp360crgc9wiq3pyj0zr13nfc2";
-+      url = mirror://cpan/authors/id/B/BI/BINGOS/Devel-PatchPerl-1.64.tar.gz;
-+      sha256 = "16fl04m0b9jccq30h7myaj6hsv4ivx53i3q5klq0d0q6w0k5sb4v";
+-      url = mirror://cpan/authors/id/T/TO/TODDR/Razor2-Client-Agent-2.84.tar.gz;
+-      sha256 = "d7c2ed7f347a673b1425e4da7656073d6c52847bc7403bf57e3a404b52f7e501";
++      url = mirror://cpan/authors/id/T/TO/TODDR/Razor2-Client-Agent-2.86.tar.gz;
++      sha256 = "5e062e02ebb65e24b708e7eefa5300c43d6f657bf20d08fec4ca8a0a3b94845f";
      };
-     propagatedBuildInputs = [ Filepushd ModulePluggable ];
+     propagatedBuildInputs = [ DigestSHA1 URI ];
      meta = {
