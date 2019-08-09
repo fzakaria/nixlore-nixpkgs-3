@@ -1,17 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [git] pick `ssh` from `$PATH` instead of hardcoding our own (less featureful) one
-Date: Thu, 08 Aug 2019 20:41:21 +0000
-Message-ID: <58132.c519679621@nixpkgs.nixlore.dev>
-In-Reply-To: <58132@nixpkgs.nixlore.dev>
-References: <58132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/isync: init
+Date: Fri, 09 Aug 2019 03:33:46 +0000
+Message-ID: <58088.rc312318675@nixpkgs.nixlore.dev>
+In-Reply-To: <58088.patch.4e25ace5b1a2@nixpkgs.nixlore.dev>
+References: <58088@nixpkgs.nixlore.dev> <58088.patch.4e25ace5b1a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58132#issuecomment-519679621
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58088#discussion_r312318675
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sigrlami I'm not sure if I understand, but as long as `GIT_SSH` is set, git should use the fedora `ssh` executable instead of whatever `ssh` executable is shipped with nix.
+> diff --git a/nixos/modules/services/mail/isync.nix b/nixos/modules/services/mail/isync.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +      example = literalExample "[ pkgs.pass pkgs.bash pkgs.notmuch ]";
+> +      description = "List of derivations to put in Isync's path.";
+> +    };
+> +
+> +    onCalendar = mkOption {
+> +      type = types.str;
+> +      default = "*:0/3"; # every 3 minutes
+> +      description = "How often is isync started. Default is '*:0/3' meaning every 3 minutes. See systemd.time(7) for more information about the format.";
 
-What do you mean with "library"? git only shells out to ssh…
+There's `<literal>foo</literal>` for literal strings, and there's this incantation for man page references: `<citerefentry><refentrytitle>man</refentrytitle><manvolnum>1</manvolnum></citerefentry>`
