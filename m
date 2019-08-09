@@ -1,29 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.16 -> 3.7.17
-Date: Fri, 09 Aug 2019 01:33:43 +0000
-Message-ID: <66151.r272910506@nixpkgs.nixlore.dev>
-In-Reply-To: <66151@nixpkgs.nixlore.dev>
-References: <66151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slrn: 1.0.2 -> 1.0.3a
+Date: Fri, 09 Aug 2019 01:36:39 +0000
+Message-ID: <66355.rc312302837@nixpkgs.nixlore.dev>
+In-Reply-To: <66355.patch.62b59bdf2d17@nixpkgs.nixlore.dev>
+References: <66355@nixpkgs.nixlore.dev> <66355.patch.62b59bdf2d17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66151#pullrequestreview-272910506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66355#discussion_r312302837
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/newsreaders/slrn/default.nix b/pkgs/applications/networking/newsreaders/slrn/default.nix
+> @@ -1,14 +1,13 @@
+>  { stdenv, fetchurl
+>  , slang, ncurses, openssl }:
+>  
+> -let version = "1.0.2"; in
+> -
+>  stdenv.mkDerivation {
 
-`nix-review` passes on NixOS
-diff LGTM
-binaries seem to work
-nixos/tests/rabbitmq passes
-
+```suggestion
+stdenv.mkDerivation rec {
 ```
-[3 built, 5 copied (529.4 MiB), 84.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/66151
-1 package were build:
-rabbitmq-server
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
