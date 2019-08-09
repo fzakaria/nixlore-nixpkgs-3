@@ -1,33 +1,37 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] build-support: Add p11_kit to appimage dependency set
-Date: Fri, 09 Aug 2019 15:10:00 +0000
-Message-ID: <66387.patch.6e5766e0c0ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] mopidy-iris: 3.39.0 -> 3.40.0
+Date: Fri, 09 Aug 2019 15:10:01 +0000
+Message-ID: <66387.patch.9cf3bcfdae07@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/6e5766e0c0ba87d7aa62102c1132a3d7494f0563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/9cf3bcfdae0786fe8ee82add37f03e7cf5b64ea2
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was in the upstream list but missing from nixpkgs' list.
-
-(cherry picked from commit d1139e340d11d544786b9637698fa5cda3b60be0)
+(cherry picked from commit 49e52b7ba5e41573be9d07086d3f3e342cfbfd85)
 ---
- pkgs/build-support/appimage/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/audio/mopidy/iris.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-index 1f84403c10fc..b4906d72f19a 100644
---- a/pkgs/build-support/appimage/default.nix
-+++ b/pkgs/build-support/appimage/default.nix
-@@ -185,6 +185,7 @@ rec {
-       keyutils.lib
-       libjack2
-       fribidi
-+      p11_kit
+diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
+index 3a663fd33c81..90b81e1163d8 100644
+--- a/pkgs/applications/audio/mopidy/iris.nix
++++ b/pkgs/applications/audio/mopidy/iris.nix
+@@ -2,11 +2,11 @@
  
-       # libraries not on the upstream include list, but nevertheless expected
-       # by at least one appimage
+ pythonPackages.buildPythonApplication rec {
+   pname = "Mopidy-Iris";
+-  version = "3.39.0";
++  version = "3.40.0";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1d2g66gvm7yaz4nbxlh23lj2xfkhi3hsg2k646m1za510f8dzlag";
++    sha256 = "1cn68zmyvig114dsw7vhx761v9c1za3wnbq4y2z0f0cbl958n49v";
+   };
+ 
+   propagatedBuildInputs = [
