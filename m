@@ -1,68 +1,41 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] libtool2: enable parallel builds
-Date: Fri, 09 Aug 2019 12:02:01 +0000
-Message-ID: <66381.patch.62a8927217e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] gnutls: 3.6.8 -> 3.6.9
+Date: Fri, 09 Aug 2019 12:02:02 +0000
+Message-ID: <66381.patch.e309ddb263e7@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/62a8927217e5cc2b413b761b123e97cc10f6c2fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/e309ddb263e77e872a15cf1ae090606bce5d98f4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.com/gnutls/gnutls/blob/gnutls_3_6_9/NEWS
 ---
- .../development/tools/misc/libtool/libtool2.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/gnutls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
-index 0fb3dfed7445..0424b9012519 100644
---- a/pkgs/development/tools/misc/libtool/libtool2.nix
-+++ b/pkgs/development/tools/misc/libtool/libtool2.nix
-@@ -2,10 +2,11 @@
- }:
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index e0a54052c23e..1b17f4c800f5 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -8,7 +8,7 @@
  
- stdenv.mkDerivation rec {
--  name = "libtool-2.4.6";
-+  pname = "libtool";
-+  version = "2.4.6";
+ assert guileBindings -> guile != null;
+ let
+-  version = "3.6.8";
++  version = "3.6.9";
+ 
+   # XXX: Gnulib's `test-select' fails on FreeBSD:
+   # http://hydra.nixos.org/build/2962084/nixlog/1/raw .
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
--    url = "mirror://gnu/libtool/${name}.tar.gz";
-+    url = "mirror://gnu/libtool/${pname}-${version}.tar.gz";
-     sha256 = "1qq61k6lp1fp75xs398yzi6wvbx232l7xbyn3p13cnh27mflvgg3";
+     url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
+-    sha256 = "10ry71sy8zbksa905bjryphafcg25gkmfa3pf48ripimar7990da";
++    sha256 = "1jqz5s3lv8sa53348cfi9nr5pw5l55n8m40b8msdvv0pb2jzqca3";
    };
  
-@@ -23,13 +24,14 @@ stdenv.mkDerivation rec {
-   doCheck = false;
-   doInstallCheck = false;
- 
-+  enableParallelBuilding = true;
-+
-   # Don't run the native `strip' when cross-compiling.  This breaks at least
-   # with `.a' files for MinGW.
-   dontStrip = stdenv.hostPlatform != stdenv.buildPlatform;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "GNU Libtool, a generic library support script";
--
-     longDescription = ''
-       GNU libtool is a generic library support script.  Libtool hides
-       the complexity of using shared libraries behind a consistent,
-@@ -39,12 +41,9 @@ stdenv.mkDerivation rec {
-       your Makefile, Makefile.in, or Makefile.am.  See the
-       documentation for details.
-     '';
--
-     homepage = https://www.gnu.org/software/libtool/;
--
--    license = stdenv.lib.licenses.gpl2Plus;
--
-+    license = licenses.gpl2Plus;
-     maintainers = [ ];
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = platforms.unix;
-   };
- }
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
