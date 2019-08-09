@@ -1,21 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notepadqq: use qt5's mkDerivation
-Date: Fri, 09 Aug 2019 07:13:29 +0000
-Message-ID: <66324.c519807843@nixpkgs.nixlore.dev>
-In-Reply-To: <66324@nixpkgs.nixlore.dev>
-References: <66324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Properly deprecate types.string
+Date: Fri, 09 Aug 2019 07:14:07 +0000
+Message-ID: <66346.rc312354627@nixpkgs.nixlore.dev>
+In-Reply-To: <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
+References: <66346@nixpkgs.nixlore.dev> <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66324#issuecomment-519807843
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312354627
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tried a nix-review and while it compiles, it seems stuck on start:
+> diff --git a/nixos/modules/services/web-servers/zope2.nix b/nixos/modules/services/web-servers/zope2.nix
+> @@ -52,7 +52,7 @@ let
+>              </blobstorage>
+>            </zodb_db>
+>            '';
+> -        type = types.string;
+> +        type = types.str;
+
+it is kinda XML, but it is still extensible, accroding to https://github.com/kiorky/plone2/blob/master/etc/zope.conf.in
+```suggestion
+        type = types.lines;
 ```
-(ins)[nix-shell:~/.cache/nix-review/pr-66324]$ ./results/notepadqq/bin/notepadqq 
-libpng warning: iCCP: known incorrect sRGB profile
-libpng warning: iCCP: known incorrect sRGB profile
-```
-then nothing happens
