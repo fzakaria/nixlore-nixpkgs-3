@@ -1,63 +1,62 @@
 From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.license-expression: init at 0.999
-Date: Fri, 09 Aug 2019 09:30:10 +0000
-Message-ID: <66372.patch.a5180b1017ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] reuse: 0.3.4 -> 0.4.1
+Date: Fri, 09 Aug 2019 09:30:11 +0000
+Message-ID: <66372.patch.a057dd2f8f9c@nixpkgs.nixlore.dev>
 In-Reply-To: <66372@nixpkgs.nixlore.dev>
 References: <66372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66372/commits/a5180b1017ae3f96d6c6d73fc85e0604934163aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66372/commits/a057dd2f8f9c7f04299b0248cb0d6443d5177c90
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../license-expression/default.nix            | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/license-expression/default.nix
+ .../package-management/reuse/default.nix      | 23 ++++++++-----------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/license-expression/default.nix b/pkgs/development/python-modules/license-expression/default.nix
-new file mode 100644
-index 000000000000..6d52e5f5c1f5
---- /dev/null
-+++ b/pkgs/development/python-modules/license-expression/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, boolean-py
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "license-expression";
-+  version = "0.999";
-+
+diff --git a/pkgs/tools/package-management/reuse/default.nix b/pkgs/tools/package-management/reuse/default.nix
+index 4e2c8a7b3a7a..9e5a3f4d6978 100644
+--- a/pkgs/tools/package-management/reuse/default.nix
++++ b/pkgs/tools/package-management/reuse/default.nix
+@@ -1,30 +1,25 @@
+-{ lib, python3Packages, fetchFromGitLab }:
++{ lib, python3Packages, fetchFromGitHub }:
+ 
+ with python3Packages;
+ 
+ buildPythonApplication rec {
+   pname = "reuse";
+-  version = "0.3.4";
++  version = "0.4.1";
+ 
+-  src = fetchFromGitLab {
+-    owner = "reuse";
+-    repo = "reuse";
 +  src = fetchFromGitHub {
-+    owner = "nexB";
-+    repo = "license-expression";
-+    rev = "v${version}";
-+    sha256 = "0q8sha38w7ajg7ar0rmbqrwv0n58l8yzyl96cqwcbvp578fn3ir0";
-+  };
-+
-+  propagatedBuildInputs = [ boolean-py ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/nexB/license-expression";
-+    description = "Utility library to parse, normalize and compare License expressions for Python using a boolean logic engine";
-+    license = licenses.asl20;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02c2ff3ab327..3813a7a939e3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2450,6 +2450,8 @@ in {
++    owner = "fsfe";
++    repo = "reuse-tool";
+     rev = "v${version}";
+-    sha256 = "07acv02wignrsfhym2i3dhlcs501yj426lnff2cjampl6m5cgsk3";
++    sha256 = "0gwipwikhxsk0p8wvdl90xm7chfi2jywb1namzznyymifl1vsbgh";
+   };
  
-   libthumbor = callPackage ../development/python-modules/libthumbor { };
+-  propagatedBuildInputs = [ chardet debian pygit2 ];
++  propagatedBuildInputs = [ debian license-expression requests ];
  
-+  license-expression = callPackage ../development/python-modules/license-expression { };
-+
-   lightblue = callPackage ../development/python-modules/lightblue { };
+-  checkInputs = [ pytest jinja2 ];
+-
+-  # Some path based tests are currently broken under nix
+-  checkPhase = ''
+-    pytest tests -k "not test_lint_none and not test_lint_ignore_debian and not test_lint_twice_path"
+-  '';
++  checkInputs = [ pytest ];
  
-   lightgbm = callPackage ../development/python-modules/lightgbm { };
+   meta = with lib; {
+     description = "A tool for compliance with the REUSE Initiative recommendations";
+-    license = with licenses; [ cc-by-sa-40 cc0 gpl3 ];
++    license = with licenses; [ asl20 cc-by-sa-40 cc0 gpl3 ];
+     maintainers = [ maintainers.FlorianFranzen ];
+   };
+ }
