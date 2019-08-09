@@ -1,33 +1,22 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx-qt5 fails to build on unstable
-Date: Thu, 08 Aug 2019 18:15:33 +0000
-Message-ID: <65547.c519630726@nixpkgs.nixlore.dev>
-In-Reply-To: <65547@nixpkgs.nixlore.dev>
-References: <65547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sogo: Init at 4.0.8
+Date: Fri, 09 Aug 2019 08:26:40 +0000
+Message-ID: <65530.rc312376973@nixpkgs.nixlore.dev>
+In-Reply-To: <65530.patch.37af0817bf43@nixpkgs.nixlore.dev>
+References: <65530@nixpkgs.nixlore.dev> <65530.patch.37af0817bf43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65547#issuecomment-519630726
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65530#discussion_r312376973
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still seems to fail on unstable?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13365,6 +13366,8 @@ in
+>  
+>    sonic = callPackage ../development/libraries/sonic { };
+>  
+> +  sope = pkgs.callPackage ../development/libraries/sope { };
 
-```
--- Installing: /nix/store/fqlmlxc5jr12mg866cpf0wn475bsc471-fcitx-qt5-1.2.3/share/locale/ja/LC_MESSAGES/fcitx-qt5.mo
--- Installing: /nix/store/fqlmlxc5jr12mg866cpf0wn475bsc471-fcitx-qt5-1.2.3/share/locale/ko/LC_MESSAGES/fcitx-qt5.mo
--- Installing: /nix/store/fqlmlxc5jr12mg866cpf0wn475bsc471-fcitx-qt5-1.2.3/share/locale/ru/LC_MESSAGES/fcitx-qt5.mo
--- Installing: /nix/store/fqlmlxc5jr12mg866cpf0wn475bsc471-fcitx-qt5-1.2.3/share/locale/zh_CN/LC_MESSAGES/fcitx-qt5.mo
--- Installing: /nix/store/fqlmlxc5jr12mg866cpf0wn475bsc471-fcitx-qt5-1.2.3/share/locale/zh_TW/LC_MESSAGES/fcitx-qt5.mo
-CMake Error at platforminputcontext/cmake_install.cmake:55 (file):
-  file cannot create directory:
-  /nix/store/683732s7dq6bxrl267lcadl5lvn6i4nh-qtbase-5.12.0/lib/qt-5.12/plugins/platforminputcontexts.
-  Maybe need administrative privileges.
-Call Stack (most recent call first):
-  cmake_install.cmake:47 (include)
-
-
-make: *** [Makefile:106: install] Error 1
-builder for '/nix/store/s9nig4diwgwbzhygfb7naww44c655dnn-fcitx-qt5-1.2.3.drv' failed with exit code 2
-```
+Can you make one commit per new package please?
