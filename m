@@ -1,21 +1,34 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapid-photo-downloader: fix QT wrapping
-Date: Fri, 09 Aug 2019 02:05:25 +0000
-Message-ID: <66322.c519749850@nixpkgs.nixlore.dev>
-In-Reply-To: <66322@nixpkgs.nixlore.dev>
-References: <66322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openxr-loader: init at 1.0.1
+Date: Fri, 09 Aug 2019 02:05:39 +0000
+Message-ID: <66358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66322#issuecomment-519749850
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66358
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit stuck with how to proceed. Moving the wrapping to `preFixup`/`postFixup` is fine, but I'm not sure what using `mkDerivationWith` buys me.
+###### Motivation for this change
+Infrastructure to allow OpenXR applications to find a runtime like [Monado](https://gitlab.freedesktop.org/monado/monado) or a future version of SteamVR, and headers to allow C/C++ OpenXR applications to be built.
 
-Also, from my understanding the way forward is to use declarative wrappers, however if I use `wrapQtAppsHook` then I end up setting `dontWrapQtApps = true` and manually calling `wrapProgram` anyway.
+I'm not sure if a custom output for the layers is idiomatic. These are mainly useful when testing OpenXR applications during development, and are not of interest to typical users or builds.
 
-Finally, I can't find a way to avoid double-wrapping the binaries (once for Python libs, once for QT). But that just seems to be the way it works at the moment.
+###### Things done
 
-Between the wrappers being reworked and the recent QT changes it's sometimes hard to differentiate between "new best practices" and deprecated patterns :-).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66358
+base-commit: 07ce48cc3a1c6551a754ad487d2d9a90361530e5
