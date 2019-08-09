@@ -1,40 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] rtlwifi_new: 2018-02-17 -> 2019-08-21
-Date: Fri, 09 Aug 2019 15:09:59 +0000
-Message-ID: <66387.patch.0c07921c906c@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] build-support: Add p11_kit to appimage dependency set
+Date: Fri, 09 Aug 2019 15:10:00 +0000
+Message-ID: <66387.patch.6e5766e0c0ba@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/0c07921c906ccc15d3bc8871354c8e41d2d43068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/6e5766e0c0ba87d7aa62102c1132a3d7494f0563
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 434a69f5b59cc38d35bddbc5a68b3f69ebfb2d0d)
----
- pkgs/os-specific/linux/rtlwifi_new/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This was in the upstream list but missing from nixpkgs' list.
 
-diff --git a/pkgs/os-specific/linux/rtlwifi_new/default.nix b/pkgs/os-specific/linux/rtlwifi_new/default.nix
-index 447f9127d607..94ba31d59e1a 100644
---- a/pkgs/os-specific/linux/rtlwifi_new/default.nix
-+++ b/pkgs/os-specific/linux/rtlwifi_new/default.nix
-@@ -6,13 +6,13 @@ let modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wi
+(cherry picked from commit d1139e340d11d544786b9637698fa5cda3b60be0)
+---
+ pkgs/build-support/appimage/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+index 1f84403c10fc..b4906d72f19a 100644
+--- a/pkgs/build-support/appimage/default.nix
++++ b/pkgs/build-support/appimage/default.nix
+@@ -185,6 +185,7 @@ rec {
+       keyutils.lib
+       libjack2
+       fribidi
++      p11_kit
  
- in stdenv.mkDerivation rec {
-   pname = "rtlwifi_new";
--  version = "2018-02-17";
-+  version = "2019-08-21";
- 
-   src = fetchFromGitHub {
-     owner = "lwfinger";
-     repo = "rtlwifi_new";
--    rev = "0588ac0cc5f530e7764705416370b70d3c2afedc";
--    sha256 = "1vs8rfw19lcs04bapa97zlnl5x0kf02sdw5ik0hdm27wgk0z969m";
-+    rev = "a108e3de87c2ed30b71c3c4595b79ab7a2f9e348";
-+    sha256 = "15kjs9i9vvmn1cdzccd5cljf3m45r4ssm65klkj2fdkf3kljj38k";
-   };
- 
-   hardeningDisable = [ "pic" "format" ];
+       # libraries not on the upstream include list, but nevertheless expected
+       # by at least one appimage
