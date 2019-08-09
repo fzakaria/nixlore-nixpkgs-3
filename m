@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] [cpan2nix] perlPackages.TextTemplate: 1.55 -> 1.56
-Date: Fri, 09 Aug 2019 12:03:10 +0000
-Message-ID: <66381.patch.c59369117e19@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] [cpan2nix] perlPackages.CGI: 4.42 -> 4.44
+Date: Fri, 09 Aug 2019 12:03:11 +0000
+Message-ID: <66381.patch.8ba3a3b3c90f@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/c59369117e195e0af561e2cb67e8fd805fb2125b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/8ba3a3b3c90f5dce2ccfcbd5ab2025f2e3aa58ca
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fbf77618732f..1254575aac7a 100644
+index 1254575aac7a..6fa78cba0bfc 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18210,10 +18210,10 @@ let
+@@ -1882,10 +1882,10 @@ let
  
-   TextTemplate = buildPerlPackage {
-     pname = "Text-Template";
--    version = "1.55";
-+    version = "1.56";
+   CGI = buildPerlPackage {
+     pname = "CGI";
+-    version = "4.42";
++    version = "4.44";
      src = fetchurl {
--      url = mirror://cpan/authors/id/M/MS/MSCHOUT/Text-Template-1.55.tar.gz;
--      sha256 = "a4948be945250c17f9f0aaee56cc79b3195dcebcb75215b55d6ed1ca2b02f18b";
-+      url = mirror://cpan/authors/id/M/MS/MSCHOUT/Text-Template-1.56.tar.gz;
-+      sha256 = "09aaa095c562d22824daf849378a58632446093f397d8c7acb37c25a7f37e646";
+-      url = mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.42.tar.gz;
+-      sha256 = "11d308e7dad2312d65747a7fdec5d0c22024c28df5e882e829ca1553482024e7";
++      url = mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.44.tar.gz;
++      sha256 = "12435fb7ebd3585c47b6d60ee4f5c7d6a7c114a2827d2b5acf3d62aa9fcf1208";
      };
-     buildInputs = [ TestMoreUTF8 TestWarnings ];
-   };
+     buildInputs = [ TestDeep TestNoWarnings TestWarn ];
+     propagatedBuildInputs = [ HTMLParser ];
