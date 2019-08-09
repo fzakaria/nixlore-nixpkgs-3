@@ -1,37 +1,42 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "Benjamin Esham" <benjamin@esham.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slrn: 1.0.2 -> 1.0.3a
-Date: Fri, 09 Aug 2019 00:50:51 +0000
-Message-ID: <66355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slrn: 1.0.2 -> 1.0.3a
+Date: Fri, 09 Aug 2019 00:50:52 +0000
+Message-ID: <66355.patch.62b59bdf2d17@nixpkgs.nixlore.dev>
+In-Reply-To: <66355@nixpkgs.nixlore.dev>
+References: <66355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66355/commits/62b59bdf2d1712fa40d6d22de5b1bfb00f023737
 X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ehmry
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66355
-base-commit: c2cc6aa6703be230d5590690735c0581de6c0216
+ .../networking/newsreaders/slrn/default.nix           | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/newsreaders/slrn/default.nix b/pkgs/applications/networking/newsreaders/slrn/default.nix
+index 9f775f0db656..e8fff0deddf1 100644
+--- a/pkgs/applications/networking/newsreaders/slrn/default.nix
++++ b/pkgs/applications/networking/newsreaders/slrn/default.nix
+@@ -1,14 +1,13 @@
+ { stdenv, fetchurl
+ , slang, ncurses, openssl }:
+ 
+-let version = "1.0.2"; in
+-
+-stdenv.mkDerivation {
+-  name = "slrn-${version}";
++stdenv.mkDerivation rec {
++  pname = "slrn";
++  version = "1.0.3a";
+ 
+   src = fetchurl {
+-    url = "http://www.jedsoft.org/releases/slrn/slrn-${version}.tar.gz";
+-    sha256 = "1gn6m2zha2nnnrh9lz3m3nrqk6fgfij1wc53pg25j7sdgvlziv12";
++    url = "http://www.jedsoft.org/releases/slrn/slrn-${version}.tar.bz2";
++    sha256 = "1b1d9iikr60w0vq86y9a0l4gjl0jxhdznlrdp3r405i097as9a1v";
+   };
+ 
+   preConfigure = ''
