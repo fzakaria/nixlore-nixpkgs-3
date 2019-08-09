@@ -1,65 +1,44 @@
-From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <suhr@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] gigedit: 1.1.0 -> 1.1.1
-Date: Fri, 09 Aug 2019 15:09:44 +0000
-Message-ID: <66387.patch.e9f7d9cad5a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] kvirc: use qt5.mkDerivation
+Date: Fri, 09 Aug 2019 15:09:45 +0000
+Message-ID: <66387.patch.f64924094083@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/e9f7d9cad5a1d9f21d4625d1c252c066fe378438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/f649240940836acd96e94bdd11b35d3bf82a4a57
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ffd7ba6d039e5764349b680d9a5996924a62a67)
-Backport of #68934
+(cherry picked from commit fa435f229182b9ec0237dfab28539826a4988222)
 ---
- pkgs/applications/audio/gigedit/default.nix       |  6 ++----
- .../gigedit/gigedit-1.1.0-pangomm-2.40.1.patch    | 15 ---------------
- 2 files changed, 2 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/applications/audio/gigedit/gigedit-1.1.0-pangomm-2.40.1.patch
+ pkgs/applications/networking/irc/kvirc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/gigedit/default.nix b/pkgs/applications/audio/gigedit/default.nix
-index d8fada45eb16..b8ec2d7116f5 100644
---- a/pkgs/applications/audio/gigedit/default.nix
-+++ b/pkgs/applications/audio/gigedit/default.nix
-@@ -4,15 +4,13 @@
+diff --git a/pkgs/applications/networking/irc/kvirc/default.nix b/pkgs/applications/networking/irc/kvirc/default.nix
+index bd38855109a1..6fd66096b5b2 100644
+--- a/pkgs/applications/networking/irc/kvirc/default.nix
++++ b/pkgs/applications/networking/irc/kvirc/default.nix
+@@ -1,9 +1,9 @@
+-{ stdenv, fetchFromGitHub
++{ lib, mkDerivation, fetchFromGitHub
+ , qtbase, qtmultimedia, qtsvg, qtx11extras
+ , pkgconfig, cmake, gettext
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "gigedit";
--  version = "1.1.0";
-+  version = "1.1.1";
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "kvirc";
+   version = "5.0.0";
  
-   src = fetchurl {
-     url = "https://download.linuxsampler.org/packages/${pname}-${version}.tar.bz2";
--    sha256 = "087pc919q28r1vw31c7w4m14bqnp4md1i2wbmk8w0vmwv2cbx2ni";
-+    sha256 = "08db12crwf0dy1dbyrmivqqpg5zicjikqkmf2kb1ywpq0a9hcxrb";
-   };
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     pkgconfig cmake gettext
+   ];
  
--  patches = [ ./gigedit-1.1.0-pangomm-2.40.1.patch ];
--
-   preConfigure = "make -f Makefile.svn";
- 
-   nativeBuildInputs = [ autoconf automake intltool libtool pkgconfig which ];
-diff --git a/pkgs/applications/audio/gigedit/gigedit-1.1.0-pangomm-2.40.1.patch b/pkgs/applications/audio/gigedit/gigedit-1.1.0-pangomm-2.40.1.patch
-deleted file mode 100644
-index eb00fcc87a24..000000000000
---- a/pkgs/applications/audio/gigedit/gigedit-1.1.0-pangomm-2.40.1.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
----- a/src/gigedit/wrapLabel.cc
--+++ b/src/gigedit/wrapLabel.cc
--@@ -64,12 +64,7 @@ WrapLabel::WrapLabel(const Glib::ustring &text) // IN: The label text
--    : mWrapWidth(0),
--      mWrapHeight(0)
-- {
---   // pangomm >= 2.35.1
---#if PANGOMM_MAJOR_VERSION > 2 || (PANGOMM_MAJOR_VERSION == 2 && (PANGOMM_MINOR_VERSION > 35 || (PANGOMM_MINOR_VERSION == 35 && PANGOMM_MICRO_VERSION >= 1)))
---   get_layout()->set_wrap(Pango::WrapMode::WORD_CHAR);
---#else
--    get_layout()->set_wrap(Pango::WRAP_WORD_CHAR);
---#endif
--    set_alignment(0.0, 0.0);
--    set_text(text);
-- }
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Advanced IRC Client";
+     homepage = "http://www.kvirc.net/";
+     license = licenses.gpl2;
