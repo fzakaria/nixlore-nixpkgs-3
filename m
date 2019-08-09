@@ -1,37 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] scons: 3.0.5 -> 3.1.0
-Date: Fri, 09 Aug 2019 12:02:09 +0000
-Message-ID: <66381.patch.51dc2cdd583f@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] Merge pull request #65392 from primeos/scons
+Date: Fri, 09 Aug 2019 12:02:10 +0000
+Message-ID: <66381.patch.511c57a4cee2@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/51dc2cdd583f4fe0a5961c8f386aa4f90d734b2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/511c57a4cee2239cc2a16704a71fb3384f5fccf7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement:
-https://scons.org/scons-310-is-available.html
-
-Changelog:
-https://raw.githubusercontent.com/SConsProject/scons/rel_3.1.0/src/CHANGES.txt
----
- pkgs/development/tools/build-managers/scons/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-index ce15de8678d6..08644def517d 100644
---- a/pkgs/development/tools/build-managers/scons/default.nix
-+++ b/pkgs/development/tools/build-managers/scons/default.nix
-@@ -8,7 +8,7 @@ in {
-     sha256 = "0wzid419mlwqw9llrg8gsx4nkzhqy16m4m40r0xnh6cwscw5wir4";
-   };
-   scons_latest = mkScons {
--    version = "3.0.5";
--    sha256 = "0gn7fgxvx94bjm4cim29cdz91ar1rmfxk2f39wwgljvdvhinyryz";
-+    version = "3.1.0";
-+    sha256 = "0bqkrpk5j6wvlljpdsimazav44y43qkl9mzc4f8ig8nl73blixgk";
-   };
- }
+[nixlore: commit 511c57a4cee2239cc2a16704a71fb3384f5fccf7 is a merge and has no patch of its own.]
