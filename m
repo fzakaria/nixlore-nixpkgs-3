@@ -1,39 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] [cpan2nix] perlPackages.SQLTranslator: 0.11024 -> 1.60
-Date: Fri, 09 Aug 2019 12:03:38 +0000
-Message-ID: <66381.patch.a5755c65d399@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] [cpan2nix] perlPackages.DateTimeTimeZone: 2.34 -> 2.36
+Date: Fri, 09 Aug 2019 12:03:39 +0000
+Message-ID: <66381.patch.7140fb0287f3@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/a5755c65d399a85f4ed9b5c50e9df28f9bd46c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/7140fb0287f3983172ddc24e4753bc40ff3dd5b8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 070157fd8994..6c08988807e7 100644
+index 6c08988807e7..e8eb6a7fb964 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15240,12 +15240,12 @@ let
+@@ -4322,10 +4322,10 @@ let
  
-   SQLTranslator = buildPerlPackage {
-     pname = "SQL-Translator";
--    version = "0.11024";
-+    version = "1.60";
+   DateTimeTimeZone = buildPerlPackage {
+     pname = "DateTime-TimeZone";
+-    version = "2.34";
++    version = "2.36";
      src = fetchurl {
--      url = mirror://cpan/authors/id/I/IL/ILMARI/SQL-Translator-0.11024.tar.gz;
--      sha256 = "5bde9d6f67850089ef35a9296d6f53e5ee8e991438366b71477f3f27c1581bb1";
-+      url = mirror://cpan/authors/id/I/IL/ILMARI/SQL-Translator-1.60.tar.gz;
-+      sha256 = "6bb0cb32ca25da69df65e5de71f679f3ca90044064526fa336cabd342f220e87";
+-      url = mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-TimeZone-2.34.tar.gz;
+-      sha256 = "dee1111c06f2aa705f803bc4f3d93b50df566d864a1a8bf31b55dfaf2b3de809";
++      url = mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-TimeZone-2.36.tar.gz;
++      sha256 = "7e033a3cae17a62a0a4011b9e3dd900acf8b7614e05dc6595d1f55406ec6f6a7";
      };
--    buildInputs = [ JSON TestDifferences TestException XMLWriter YAML ];
-+    buildInputs = [ FileShareDirInstall JSONMaybeXS TestDifferences TestException XMLWriter YAML ];
-     propagatedBuildInputs = [ CarpClan DBI FileShareDir Moo PackageVariant ParseRecDescent TryTiny ];
-     meta = {
-       description = "SQL DDL transformations and more";
+     buildInputs = [ TestFatal TestRequires ];
+     propagatedBuildInputs = [ ClassSingleton ParamsValidationCompiler Specio namespaceautoclean ];
