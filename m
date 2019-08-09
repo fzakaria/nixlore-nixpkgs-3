@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] [cpan2nix] perlPackages.CpanelJSONXS: 4.11 -> 4.12
-Date: Fri, 09 Aug 2019 12:02:28 +0000
-Message-ID: <66381.patch.4f74265cc3f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] [cpan2nix] perlPackages.CryptRijndael: cleanup
+Date: Fri, 09 Aug 2019 12:02:29 +0000
+Message-ID: <66381.patch.5778ee5edfc7@nixpkgs.nixlore.dev>
 In-Reply-To: <66381@nixpkgs.nixlore.dev>
 References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/4f74265cc3f39131a9d439921a7e2a7e318ef13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381/commits/5778ee5edfc7bf76feb1b126ceffe455b60ebfb0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9883c8db6e0e..c1e5140f29d6 100644
+index c1e5140f29d6..6a56bebce5f0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3038,10 +3038,10 @@ let
+@@ -3325,10 +3325,10 @@ let
  
-   CpanelJSONXS = buildPerlPackage {
-     pname = "Cpanel-JSON-XS";
--    version = "4.11";
-+    version = "4.12";
+   CryptRijndael = buildPerlPackage {
+     pname = "Crypt-Rijndael";
+-    version = "1.13";
++    version = "1.14";
      src = fetchurl {
--      url = mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.11.tar.gz;
--      sha256 = "08d17df7d373868a154bfa687f54fa06e0691836af8470fb29d538215d82bc78";
-+      url = mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.12.tar.gz;
-+      sha256 = "49417b118fb111607cc7d021443e5b32fd104c0bf59d1852c95923a4916ac658";
+       url = mirror://cpan/authors/id/L/LE/LEONT/Crypt-Rijndael-1.14.tar.gz;
+-      sha256 = "0ki16vkgzvzyjdx6mmvjfpngyvhf7cis46pymy6dr8z0vyk0jwnd";
++      sha256 = "03l5nwq97a8q9na4dpd4m3r7vrwpranx225vw8xm40w7zvgw6lb4";
      };
-     meta = {
-       description = "CPanel fork of JSON::XS, fast and correct serializing";
+   };
+ 
