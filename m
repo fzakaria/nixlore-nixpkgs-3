@@ -1,15 +1,15 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: use qt5's mkDerivation
-Date: Fri, 09 Aug 2019 09:46:34 +0000
-Message-ID: <65785.c519856427@nixpkgs.nixlore.dev>
-In-Reply-To: <65785@nixpkgs.nixlore.dev>
-References: <65785@nixpkgs.nixlore.dev>
+Subject: Re: fcitx-qt5 fails to build on stable
+Date: Fri, 09 Aug 2019 09:53:41 +0000
+Message-ID: <65716.closed.1565344421@nixpkgs.nixlore.dev>
+In-Reply-To: <65716@nixpkgs.nixlore.dev>
+References: <65716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65785#issuecomment-519856427
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65716
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace @grahamc Ready :+1:
+Closed.
