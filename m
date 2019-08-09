@@ -1,38 +1,38 @@
-From: "Samuel Leathers" <samuel.leathers@iohk.io>
+From: "danme" <daniel@menke-online.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] linuxPackages.ply: add rsync to native build inputs
-Date: Fri, 09 Aug 2019 15:10:40 +0000
-Message-ID: <66387.patch.78a4175e0b36@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] gnuk: 1.0.4 -> 1.2.14
+Date: Fri, 09 Aug 2019 15:10:41 +0000
+Message-ID: <66387.patch.d3feb1534001@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/78a4175e0b3635d7998cccafa12bc423d429c851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/d3feb15340016b48d6bd96c1d39d575597855252
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 48c0062fe92852ae0a77c1355793f81c43f3c40e)
+(cherry picked from commit 5aa5fd4657bc41eea6917e551cddc830f277b09d)
 ---
- pkgs/os-specific/linux/ply/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/gnuk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
-index 24213cd2fb5a..42739e53fdac 100644
---- a/pkgs/os-specific/linux/ply/default.nix
-+++ b/pkgs/os-specific/linux/ply/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, p7zip }:
-+{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, p7zip, rsync }:
+diff --git a/pkgs/misc/gnuk/default.nix b/pkgs/misc/gnuk/default.nix
+index 4597fa40390d..afef861c0dc4 100644
+--- a/pkgs/misc/gnuk/default.nix
++++ b/pkgs/misc/gnuk/default.nix
+@@ -1,11 +1,11 @@
+ { callPackage, fetchgit, ... } @ args:
  
- assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "4.0";
+ callPackage ./generic.nix (args // {
+-  version = "1.0.4";
++  version = "1.2.14";
  
-@@ -7,7 +7,7 @@ let
- in stdenv.mkDerivation {
-   pname = "ply";
-   inherit version;
--  nativeBuildInputs = [ autoreconfHook flex yacc p7zip ];
-+  nativeBuildInputs = [ autoreconfHook flex yacc p7zip rsync ];
- 
-   src = fetchFromGitHub {
-     owner = "iovisor";
+   src = fetchgit {
+     url = "git://git.gniibe.org/gnuk/gnuk.git";
+-    rev = "93867d0c8b90c485f9832c0047c3a2e17a029aca";
+-    sha256 = "0ah2gc772kdq7gdwpqwdmfh5nzbx2wgpk5ljnhwc4i3mrkafdiih";
++    rev = "177ef67edfa2306c2a369a037362385c354083e1";
++    sha256 = "16wa3xsaq4r8caw6c24hnv4j78bklacix4in2y66j35h68ggr3j1";
+   };
+ })
