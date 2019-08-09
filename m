@@ -1,27 +1,21 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Properly deprecate types.string
-Date: Fri, 09 Aug 2019 07:12:14 +0000
-Message-ID: <66346.rc312354159@nixpkgs.nixlore.dev>
-In-Reply-To: <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
-References: <66346@nixpkgs.nixlore.dev> <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notepadqq: use qt5's mkDerivation
+Date: Fri, 09 Aug 2019 07:13:29 +0000
+Message-ID: <66324.c519807843@nixpkgs.nixlore.dev>
+In-Reply-To: <66324@nixpkgs.nixlore.dev>
+References: <66324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312354159
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66324#issuecomment-519807843
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/zope2.nix b/nixos/modules/services/web-servers/zope2.nix
-> @@ -23,19 +23,19 @@ let
-> [...]
-> +        type = types.str;
->          description = "The name of the effective user for the Zope process.";
->        };
->  
->        clientHome = mkOption {
->          default = "/var/lib/zope2/${name}";
-> -        type = types.string;
-> +        type = types.str;
-
-see https://github.com/NixOS/nixpkgs/pull/66346/files#r312350479
+tried a nix-review and while it compiles, it seems stuck on start:
+```
+(ins)[nix-shell:~/.cache/nix-review/pr-66324]$ ./results/notepadqq/bin/notepadqq 
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: known incorrect sRGB profile
+```
+then nothing happens
