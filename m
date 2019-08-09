@@ -1,39 +1,39 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] mariadb: disable auth_pam plugin on darwin
-Date: Fri, 09 Aug 2019 15:09:20 +0000
-Message-ID: <66387.patch.7dab61dfbf33@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] linux: 4.14.145 -> 4.14.146
+Date: Fri, 09 Aug 2019 15:09:21 +0000
+Message-ID: <66387.patch.819d2cb32e9a@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/7dab61dfbf3327325ddc58b62ad2f4d3f9fcb21d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/819d2cb32e9a05db32b0f69e28c571ff30964cd8
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #69034
-
-This plugin doesn’t work right for us now, needs to be disabled. It
-was added first in 10.3.18:
-
-https://github.com/MariaDB/server/commit/91fdb931fa2f734d54acadeb3e9c860a26543f04#diff-7cea40646c6b8df9a67a3eac4eec9bc6
-(cherry picked from commit 7e43b4d0aee408c3742b84e89749c2c494f16cfe)
 ---
- pkgs/servers/sql/mariadb/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index b188b2295a8b..15553055457c 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -48,6 +48,9 @@ common = rec { # attributes common to both builds
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index c5931f2da110..07f5974a2fe6 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
-   prePatch = ''
-     sed -i 's,[^"]*/var/log,/var/log,g' storage/mroonga/vendor/groonga/CMakeLists.txt
-+  '' + optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace cmake/build_configurations/mysql_release.cmake \
-+      --replace "SET(PLUGIN_AUTH_PAM YES)" ""
-   '';
+ buildLinux (args // rec {
+-  version = "4.14.145";
++  version = "4.14.146";
  
-   patches = [
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0aa9b7ni6wadm43260vidqy4ngvws25027psbdnkl9hkcy0ba1gb";
++    sha256 = "1x9343pvlxdgx0zbsn12mcfhf6r8d9p57h6l5cw7krm3gs44pid3";
+   };
+ } // (args.argsOverride or {}))
