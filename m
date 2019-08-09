@@ -1,36 +1,27 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pybindgen: 0.19.0 -> 0.20.0
-Date: Fri, 09 Aug 2019 06:58:56 +0000
-Message-ID: <66365.patch.b65283559d8a@nixpkgs.nixlore.dev>
-In-Reply-To: <66365@nixpkgs.nixlore.dev>
-References: <66365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Properly deprecate types.string
+Date: Fri, 09 Aug 2019 06:59:16 +0000
+Message-ID: <66346.rc312350920@nixpkgs.nixlore.dev>
+In-Reply-To: <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
+References: <66346@nixpkgs.nixlore.dev> <66346.patch.478e7184f88d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66365/commits/b65283559d8ac43df09284c4f80a70d6dd1fd74b
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#discussion_r312350920
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybindgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/kippo.nix b/nixos/modules/services/networking/kippo.nix
+> @@ -26,22 +26,22 @@ rec {
+> [...]
+> -        type = types.string;
+> +        type = types.str;
+>          description = ''Hostname for kippo to present to SSH login'';
+>        };
+>        varPath = mkOption {
+>          default = "/var/lib/kippo";
+> -        type = types.string;
+> +        type = types.str;
 
-diff --git a/pkgs/development/python-modules/pybindgen/default.nix b/pkgs/development/python-modules/pybindgen/default.nix
-index 4d8d0589edae..a322518979a3 100644
---- a/pkgs/development/python-modules/pybindgen/default.nix
-+++ b/pkgs/development/python-modules/pybindgen/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchPypi, buildPythonPackage, isPy3k, setuptools_scm, pygccxml }:
- buildPythonPackage rec {
-   pname = "PyBindGen";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "23f2b760e352729208cd4fbadbc618bd00f95a0a24db21a4182833afcc3b5208";
-+    sha256 = "0l9pz4s7p82ddf9nq56y1fk84j5dbsff1r2xnfily0m7sahyvc8g";
-   };
- 
-   buildInputs = [ setuptools_scm ];
+see https://github.com/NixOS/nixpkgs/pull/66346/files#r312350479
