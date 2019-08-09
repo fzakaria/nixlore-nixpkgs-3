@@ -1,31 +1,45 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python-mailmanclient: this package builds only with Python 3.x
-Date: Fri, 09 Aug 2019 15:09:28 +0000
-Message-ID: <66387.patch.df74899305f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] radeon-profile: use Qt mkDerivation
+Date: Fri, 09 Aug 2019 15:09:29 +0000
+Message-ID: <66387.patch.fdffddd90ba5@nixpkgs.nixlore.dev>
 In-Reply-To: <66387@nixpkgs.nixlore.dev>
 References: <66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/df74899305f863ba4f2956ebf64a9e84687aaaa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66387/commits/fdffddd90ba5efe2fee2ecdf59674f684e6a0e1d
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+(cherry picked from commit f93006638109877f10003898baa0bb1d0abf97f5)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 450930462c5f..5326f795c222 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -717,7 +717,7 @@ in {
+This solves the runtime error due to missing Qt libraries.
+---
+ pkgs/tools/misc/radeon-profile/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/radeon-profile/default.nix b/pkgs/tools/misc/radeon-profile/default.nix
+index 613ad263ed34..e687b30e8349 100644
+--- a/pkgs/tools/misc/radeon-profile/default.nix
++++ b/pkgs/tools/misc/radeon-profile/default.nix
+@@ -1,6 +1,8 @@
+-{ stdenv, fetchFromGitHub, qtbase, qtcharts, qmake, libXrandr, libdrm }:
++{ lib, mkDerivation, fetchFromGitHub
++, qtbase, qtcharts, qmake, libXrandr, libdrm
++}:
  
-   mailman-web = disabledIf (!isPy3k) (callPackage ../servers/mail/mailman/web.nix { });
+-stdenv.mkDerivation rec {
++mkDerivation rec {
  
--  mailmanclient = callPackage ../development/python-modules/mailmanclient { };
-+  mailmanclient = disabledIf (!isPy3k) (callPackage ../development/python-modules/mailmanclient { });
+   pname = "radeon-profile";
+   version = "20170714";
+@@ -20,7 +22,7 @@ stdenv.mkDerivation rec {
+     cp ./radeon-profile $out/bin/radeon-profile
+   '';
  
-   mailman-hyperkitty = callPackage ../development/python-modules/mailman-hyperkitty { };
- 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Application to read current clocks of AMD Radeon cards";
+     homepage    = https://github.com/marazmista/radeon-profile;
+     license     = licenses.gpl2Plus;
