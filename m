@@ -1,15 +1,17 @@
-From: "AtkinsChang" <AtkinsChang@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vistafonts-cht: init
-Date: Sat, 10 Aug 2019 22:33:11 +0000
-Message-ID: <66437.c520184311@nixpkgs.nixlore.dev>
-In-Reply-To: <66437@nixpkgs.nixlore.dev>
-References: <66437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ctrtool update
+Date: Sat, 10 Aug 2019 23:28:25 +0000
+Message-ID: <66079.r273442398@nixpkgs.nixlore.dev>
+In-Reply-To: <66079@nixpkgs.nixlore.dev>
+References: <66079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66437#issuecomment-520184311
-X-GitHub-Login: AtkinsChang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66079#pullrequestreview-273442398
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexarice rebased into two commits
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
