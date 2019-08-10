@@ -1,15 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx-qt5 fails to build on stable
-Date: Sat, 10 Aug 2019 11:57:13 +0000
-Message-ID: <65716.c520143208@nixpkgs.nixlore.dev>
-In-Reply-To: <65716@nixpkgs.nixlore.dev>
-References: <65716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wavpack: CVE-2019-1010317 CVE-2019-1010319
+Date: Sat, 10 Aug 2019 12:41:21 +0000
+Message-ID: <65668.r273424201@nixpkgs.nixlore.dev>
+In-Reply-To: <65668@nixpkgs.nixlore.dev>
+References: <65668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65716#issuecomment-520143208
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65668#pullrequestreview-273424201
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please provide the logs of `nixos-rebuild`?
+Approved.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
