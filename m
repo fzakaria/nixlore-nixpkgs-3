@@ -1,42 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/misc: Fix nixpkgs.config merge function
-Date: Sat, 10 Aug 2019 18:06:52 +0000
-Message-ID: <66450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/misc: Fix nixpkgs.config merge function
+Date: Sat, 10 Aug 2019 18:06:53 +0000
+Message-ID: <66450.patch.ca3820dd002a@nixpkgs.nixlore.dev>
+In-Reply-To: <66450@nixpkgs.nixlore.dev>
+References: <66450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66450/commits/ca3820dd002ac757518d22efcc7b05c59e67dc54
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Previously nested attrsets would override each other
-
-With this module:
-```nix
-{ lib, ... }: {
-
-  nixpkgs.config = lib.mkMerge [
-    { foo.bar = true; }
-    { foo.baz = true; }
-  ];
-
-}
-```
-
-Before it would evaluate to
-```nix
-{ foo = { baz = true; }; }
-```
-
-Now it evaluates to
-```nix
-{ foo = { bar = true; baz = true; }; }
-```
-
-Fixes a problem https://github.com/NixOS/nixpkgs/pull/66448 tries to workaround
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66450
-base-commit: 809b38a784ea413b36d188688eb1d2318e6438da
+ nixos/modules/misc/nixpkgs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index e0c192246c0c..afb74581e239 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -19,7 +19,7 @@ let
+       lhs = optCall lhs_ { inherit pkgs; };
+       rhs = optCall rhs_ { inherit pkgs; };
+     in
+-    lhs // rhs //
++    recursiveUpdate lhs rhs //
+     optionalAttrs (lhs ? packageOverrides) {
+       packageOverrides = pkgs:
+         optCall lhs.packageOverrides pkgs //
