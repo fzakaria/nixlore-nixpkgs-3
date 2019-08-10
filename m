@@ -1,15 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subversion: 1.9.9 -> 1.9.12, 1.10.4 -> 1.10.6 [19.03 backport]
-Date: Sat, 10 Aug 2019 16:18:50 +0000
-Message-ID: <66440.c520161456@nixpkgs.nixlore.dev>
-In-Reply-To: <66440@nixpkgs.nixlore.dev>
-References: <66440@nixpkgs.nixlore.dev>
+Subject: Re: Chez and Haskell packages have no derivations
+Date: Sat, 10 Aug 2019 16:19:01 +0000
+Message-ID: <66383.c520161470@nixpkgs.nixlore.dev>
+In-Reply-To: <66383@nixpkgs.nixlore.dev>
+References: <66383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66440#issuecomment-520161456
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66383#issuecomment-520161470
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, sorry, I meant in master. I'll look into that over the next few days likely.
+try ` nix-env -iA nixos.chez` instead of `nix-env -i chez`. In general `nix-env -i` can be a bit funny. (It uses package name instead of attribute name)
+Similarly for hoogle `nix-env -iA nixos.haskellPackages.hoogle` should do the trick
