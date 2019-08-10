@@ -1,15 +1,21 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java version shipped with android studio not runnable
-Date: Sat, 10 Aug 2019 08:13:51 +0000
-Message-ID: <66293.c520129362@nixpkgs.nixlore.dev>
-In-Reply-To: <66293@nixpkgs.nixlore.dev>
-References: <66293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthing: 1.1.4 -> 1.2.1
+Date: Sat, 10 Aug 2019 08:20:20 +0000
+Message-ID: <66375.rc312695333@nixpkgs.nixlore.dev>
+In-Reply-To: <66375.rc312611490@nixpkgs.nixlore.dev>
+References: <66375@nixpkgs.nixlore.dev> <66375.rc312611490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66293#issuecomment-520129362
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66375#discussion_r312695333
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After I removed all my profile relevant files I am having a hard time reproducing this myself. I'll poke a bit around, but if I can't get the error to trigger again I'll close this issue later.
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -3,14 +3,14 @@
+>  let
+>    common = { stname, target, postInstall ? "" }:
+>      buildGoPackage rec {
+
+with these changes it build for me: https://gist.github.com/Lassulus/fc2cc45fc5caffa4e76885644c26e0fb
