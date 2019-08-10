@@ -1,16 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chez and Haskell packages have no derivations
-Date: Sat, 10 Aug 2019 16:22:44 +0000
-Message-ID: <66383.c520161748@nixpkgs.nixlore.dev>
-In-Reply-To: <66383@nixpkgs.nixlore.dev>
-References: <66383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pptp: Fix shebangs
+Date: Sat, 10 Aug 2019 16:53:10 +0000
+Message-ID: <66423.merged.1565455990@nixpkgs.nixlore.dev>
+In-Reply-To: <66423@nixpkgs.nixlore.dev>
+References: <66423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66383#issuecomment-520161748
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66423
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For a bit of added explanation, the chez package has it's name defined as `chez-scheme` https://github.com/NixOS/nixpkgs/blob/4a3aa14c32cc8e78f35431eb43bc132cc7e2e36d/pkgs/development/compilers/chez/default.nix#L7
-so `nix-env -i chez-scheme` would also work
+Merged into master as e1a548409858d3c109461c1560e98b0e3a5b6171.
