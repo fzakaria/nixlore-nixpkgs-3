@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unwrapped GCC is propagated to user environments
-Date: Fri, 09 Aug 2019 18:37:53 +0000
-Message-ID: <21751.c520022363@nixpkgs.nixlore.dev>
-In-Reply-To: <21751@nixpkgs.nixlore.dev>
-References: <21751@nixpkgs.nixlore.dev>
+Subject: Re: dovecot-pigeonhole: crash in sieve plugin when trying to execute a program
+Date: Sat, 10 Aug 2019 13:47:29 +0000
+Message-ID: <22004.c520150410@nixpkgs.nixlore.dev>
+In-Reply-To: <22004@nixpkgs.nixlore.dev>
+References: <22004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21751#issuecomment-520022363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22004#issuecomment-520150410
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
