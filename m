@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add test links
-Date: Sat, 10 Aug 2019 12:57:01 +0000
-Message-ID: <50026.c520146952@nixpkgs.nixlore.dev>
-In-Reply-To: <50026@nixpkgs.nixlore.dev>
-References: <50026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: Add pkcs11 support for ssh agent
+Date: Sat, 10 Aug 2019 12:57:16 +0000
+Message-ID: <49755.c520146977@nixpkgs.nixlore.dev>
+In-Reply-To: <49755@nixpkgs.nixlore.dev>
+References: <49755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50026#issuecomment-520146952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49755#issuecomment-520146977
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
