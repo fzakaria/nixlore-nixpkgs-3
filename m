@@ -1,15 +1,15 @@
-From: "agustinlacorazza" <agustinlacorazza@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running pkexec without a graphical agent fails even with falling back onto pkttyagent - polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: No session for cookie
-Date: Tue, 23 Jul 2019 16:04:43 +0000
-Message-ID: <18012.c514275864@nixpkgs.nixlore.dev>
-In-Reply-To: <18012@nixpkgs.nixlore.dev>
-References: <18012@nixpkgs.nixlore.dev>
+Subject: Re: glibc-2.24 build failure: /bin/sh: bad interpreter: No such file or directory -- missing build-sandbox-paths glibc in the build chroot
+Date: Sat, 10 Aug 2019 13:47:26 +0000
+Message-ID: <18015.c520150401@nixpkgs.nixlore.dev>
+In-Reply-To: <18015@nixpkgs.nixlore.dev>
+References: <18015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-514275864
-X-GitHub-Login: agustinlacorazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18015#issuecomment-520150401
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing, you save my life.
+Are there any updates to this issue, please?
