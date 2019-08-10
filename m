@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notepadqq: use qt5's mkDerivation
-Date: Sat, 10 Aug 2019 14:00:04 +0000
-Message-ID: <66324.c520151267@nixpkgs.nixlore.dev>
-In-Reply-To: <66324@nixpkgs.nixlore.dev>
-References: <66324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion: 1.9.10 -> 1.9.12, 1.10.4 -> 1.10.6
+Date: Sat, 10 Aug 2019 14:10:31 +0000
+Message-ID: <66439.c520151974@nixpkgs.nixlore.dev>
+In-Reply-To: <66439@nixpkgs.nixlore.dev>
+References: <66439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66324#issuecomment-520151267
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66439#issuecomment-520151974
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto can you strace the binary? I ran nix-review on this exact pr and had no trouble running the binary. So I guess there is some external state involved?
+@GrahamcOfBorg test subversion
