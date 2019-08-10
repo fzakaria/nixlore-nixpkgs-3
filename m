@@ -1,15 +1,42 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11 - apply only patches for the right kernel
-Date: Sat, 10 Aug 2019 18:04:09 +0000
-Message-ID: <66421.c520168700@nixpkgs.nixlore.dev>
-In-Reply-To: <66421@nixpkgs.nixlore.dev>
-References: <66421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/misc: Fix nixpkgs.config merge function
+Date: Sat, 10 Aug 2019 18:06:52 +0000
+Message-ID: <66450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66421#issuecomment-520168700
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66450
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would only fix the issue for `4.19` while it would still fail on `5.x` since the patch is still being applied. If the patch is still needed on `5.2` editing the patch so that it applies cleanly would be the solution but if it isn't needed just drop it.
+###### Motivation for this change
+Previously nested attrsets would override each other
+
+With this module:
+```nix
+{ lib, ... }: {
+
+  nixpkgs.config = lib.mkMerge [
+    { foo.bar = true; }
+    { foo.baz = true; }
+  ];
+
+}
+```
+
+Before it would evaluate to
+```nix
+{ foo = { baz = true; }; }
+```
+
+Now it evaluates to
+```nix
+{ foo = { bar = true; baz = true; }; }
+```
+
+Fixes a problem https://github.com/NixOS/nixpkgs/pull/66448 tries to workaround
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66450
+base-commit: 809b38a784ea413b36d188688eb1d2318e6438da
