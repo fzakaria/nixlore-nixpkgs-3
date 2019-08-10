@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtermkey: 0.20 -> 0.22
-Date: Sat, 10 Aug 2019 11:05:20 +0000
-Message-ID: <59570.c520140152@nixpkgs.nixlore.dev>
-In-Reply-To: <59570@nixpkgs.nixlore.dev>
-References: <59570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsp-plugins: 1.1.5 -> 1.1.9
+Date: Sat, 10 Aug 2019 13:01:35 +0000
+Message-ID: <59578.c520147284@nixpkgs.nixlore.dev>
+In-Reply-To: <59578@nixpkgs.nixlore.dev>
+References: <59578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59570#issuecomment-520140152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59578#issuecomment-520147284
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libtermkey neovim
+Updated in #65144.
