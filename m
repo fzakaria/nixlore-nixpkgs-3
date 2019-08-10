@@ -1,15 +1,22 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: 2019.5 -> 2019.6
-Date: Sat, 10 Aug 2019 20:14:40 +0000
-Message-ID: <65992.merged.1565468080@nixpkgs.nixlore.dev>
-In-Reply-To: <65992@nixpkgs.nixlore.dev>
-References: <65992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fldigi: 4.1.04 -> 4.1.07
+Date: Sat, 10 Aug 2019 20:35:38 +0000
+Message-ID: <65908.r273438741@nixpkgs.nixlore.dev>
+In-Reply-To: <65908@nixpkgs.nixlore.dev>
+References: <65908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65908#pullrequestreview-273438741
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e53e1cb5289508b9812e66f06dcabb11d36da3d.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
