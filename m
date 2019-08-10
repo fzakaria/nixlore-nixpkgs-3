@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 73: iptables-1.8.2: 1 advisory
-Date: Sat, 10 Aug 2019 13:10:21 +0000
-Message-ID: <65647.closed.1565442621@nixpkgs.nixlore.dev>
-In-Reply-To: <65647@nixpkgs.nixlore.dev>
-References: <65647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.pgocaml: 2.3 -> 3.2
+Date: Sat, 10 Aug 2019 14:19:19 +0000
+Message-ID: <65845.merged.1565446759@nixpkgs.nixlore.dev>
+In-Reply-To: <65845@nixpkgs.nixlore.dev>
+References: <65845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65647
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65845
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a4d6a3f724979bba7bf0adf7fc1f0584f9094497.
