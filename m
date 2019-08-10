@@ -1,37 +1,30 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsStatic: Add libffi override
-Date: Sat, 10 Aug 2019 04:45:27 +0000
-Message-ID: <66417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsStatic: Add libffi override
+Date: Sat, 10 Aug 2019 04:45:28 +0000
+Message-ID: <66417.patch.8f29000370b3@nixpkgs.nixlore.dev>
+In-Reply-To: <66417@nixpkgs.nixlore.dev>
+References: <66417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66417/commits/8f29000370b396638a6270993bae0931e4a1e789
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-- [x] Tested via `static-haskell-nix`
-
-###### Notify maintainers
-
-cc @matthewbauer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66417
-base-commit: 07ce48cc3a1c6551a754ad487d2d9a90361530e5
+ pkgs/top-level/static.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index 108c6006fb64..34248068b549 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -72,6 +72,7 @@ in {
+   ncurses = super.ncurses.override {
+     enableStatic = true;
+   };
++  libffi = super.libffi.overrideAttrs (old: { dontDisableStatic = true; });
+   libxml2 = super.libxml2.override {
+     enableShared = false;
+     enableStatic = true;
