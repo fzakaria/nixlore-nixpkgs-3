@@ -1,15 +1,24 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: default to long tests again
-Date: Sat, 10 Aug 2019 11:16:01 +0000
-Message-ID: <66396.merged.1565435761@nixpkgs.nixlore.dev>
-In-Reply-To: <66396@nixpkgs.nixlore.dev>
-References: <66396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapid-photo-downloader: fix QT wrapping
+Date: Sat, 10 Aug 2019 11:19:25 +0000
+Message-ID: <66322.c520141053@nixpkgs.nixlore.dev>
+In-Reply-To: <66322@nixpkgs.nixlore.dev>
+References: <66322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66396
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66322#issuecomment-520141053
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3541df594e6a219b70ac403c42c3ec03b015c021.
+We can avoid the double wrapping safely by doing this instead:
+
+add
+```
+ "\${qtWrapperArgs[@]}"
+```
+
+to `makeWrapperArgs`. That way the wrapper that `buildPythonApplication` creates will have all the arguments from qt's setup hook. 
+
+Also you don't need to include `wrapQtAppsHook` when using `mkDerivationWith` since it'll include it automatically.
