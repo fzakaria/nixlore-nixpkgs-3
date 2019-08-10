@@ -1,30 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scribusUnstable: 2019-01-16 -> 1.5.5
-Date: Sat, 10 Aug 2019 12:14:51 +0000
-Message-ID: <66389.rc312701028@nixpkgs.nixlore.dev>
-In-Reply-To: <66389.patch.c39818d3dcaf@nixpkgs.nixlore.dev>
-References: <66389@nixpkgs.nixlore.dev> <66389.patch.c39818d3dcaf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: 6.0.8 -> 6.0.10
+Date: Sat, 10 Aug 2019 12:16:33 +0000
+Message-ID: <66405.c520144457@nixpkgs.nixlore.dev>
+In-Reply-To: <66405@nixpkgs.nixlore.dev>
+References: <66405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66389#discussion_r312701028
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66405#issuecomment-520144457
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/scribus/unstable.nix b/pkgs/applications/office/scribus/unstable.nix
-> @@ -1,26 +1,24 @@
-> [...]
->  
->  let
->    pythonEnv = python2.withPackages(ps: [ps.tkinter ps.pillow]);
-> -  revision = "22806";
->  in
->  stdenv.mkDerivation rec {
-> -  name = "scribus-unstable-${version}";
-> -  version = "2019-01-16";
-
-It actually appears this  is a downgrade according to the release date
-*  2018-04-28
-
-> https://bugs.scribus.net/changelog_page.php?version_id=106
+@flokli VirtualBox is just broken in master currently, see https://github.com/NixOS/nixpkgs/issues/65564. I guess it will work on 19.03.
