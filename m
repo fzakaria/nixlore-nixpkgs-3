@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kexectools: 2.0.19 -> 2.0.20
-Date: Sat, 10 Aug 2019 11:12:50 +0000
-Message-ID: <65953.c520140607@nixpkgs.nixlore.dev>
-In-Reply-To: <65953@nixpkgs.nixlore.dev>
-References: <65953@nixpkgs.nixlore.dev>
+Subject: Re: fcitx-qt5 fails to build on stable
+Date: Sat, 10 Aug 2019 11:57:13 +0000
+Message-ID: <65716.c520143208@nixpkgs.nixlore.dev>
+In-Reply-To: <65716@nixpkgs.nixlore.dev>
+References: <65716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65953#issuecomment-520140607
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65716#issuecomment-520143208
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh do you mind merging this into staging?
+Can you please provide the logs of `nixos-rebuild`?
