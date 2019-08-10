@@ -1,41 +1,69 @@
 From: "Benjamin Esham" <benjamin@esham.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] biber: fix too-long shebang line on Darwin
-Date: Sat, 10 Aug 2019 16:56:22 +0000
-Message-ID: <66446.patch.96cdbdf94e67@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ack: fix too-long shebang line on Darwin
+Date: Sat, 10 Aug 2019 16:56:23 +0000
+Message-ID: <66446.patch.e0558769c33b@nixpkgs.nixlore.dev>
 In-Reply-To: <66446@nixpkgs.nixlore.dev>
 References: <66446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66446/commits/96cdbdf94e67acd56c934bacd94f2cb8daff7a4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66446/commits/e0558769c33b15de1328f5db89127dd68228b6d4
 X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #35353.
----
- pkgs/tools/typesetting/biber/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Also remove gnused from the buildInputs: it's already provided to us in
+this stage.
 
-diff --git a/pkgs/tools/typesetting/biber/default.nix b/pkgs/tools/typesetting/biber/default.nix
-index 3f9ba73e13d9..6d26129f2c12 100644
---- a/pkgs/tools/typesetting/biber/default.nix
-+++ b/pkgs/tools/typesetting/biber/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, perlPackages, texlive }:
-+{ stdenv, perlPackages, shortenPerlShebang, texlive }:
+Closes #47302.
+---
+ pkgs/top-level/perl-packages.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 9ff9045600be..e9ff3859ecbd 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6,7 +6,7 @@
+    be almost as much code as the function itself. */
  
- let
-   biberSource = stdenv.lib.head (builtins.filter (p: p.tlType == "source") texlive.biber.pkgs);
-@@ -21,6 +21,11 @@ perlPackages.buildPerlModule {
-     TestDifferences
-     PerlIOutf8_strict
-   ];
-+  nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
+ {config, pkgs, fetchurl, fetchFromGitHub, stdenv, gnused, perl, overrides,
+-  buildPerl}:
++  buildPerl, shortenPerlShebang}:
+ 
+ # cpan2nix assumes that perl-packages.nix will be used only with perl 5.28.2 or above
+ assert stdenv.lib.versionAtLeast perl.version "5.28.2";
+@@ -89,22 +89,29 @@ let
+   ack = buildPerlPackage {
+     pname = "ack";
+     version = "3.0.2";
 +
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    shortenPerlShebang $out/bin/biber
-+  '';
+     src = fetchurl {
+       url = mirror://cpan/authors/id/P/PE/PETDANCE/ack-v3.0.2.tar.gz;
+       sha256 = "0a4mriclnmwvm8rn9crkfr00qjy6ffgf0b0bg0qz46drpnyv7d33";
+     };
++
+     outputs = ["out" "man"];
+-    # use gnused so that the preCheck command passes
+-    buildInputs = stdenv.lib.optional stdenv.isDarwin gnused;
++
++    nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
+     propagatedBuildInputs = [ FileNext ];
++    postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
++      shortenPerlShebang $out/bin/ack
++    '';
++
++    # tests fails on nixos and hydra because of different purity issues
++    doCheck = false;
++
+     meta = with stdenv.lib; {
+       description = "A grep-like tool tailored to working with large trees of source code";
+       homepage    = https://beyondgrep.com;
+       license     = licenses.artistic2;
+       maintainers = with maintainers; [ lovek323 ];
+     };
+-    # tests fails on nixos and hydra because of different purity issues
+-    doCheck = false;
+   };
  
-   meta = with stdenv.lib; {
-     description = "Backend for BibLaTeX";
+   AlgorithmAnnotate = buildPerlPackage {
