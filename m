@@ -1,15 +1,15 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tinc: Service fails to restart on host configuration changes
-Date: Sat, 10 Aug 2019 12:24:33 +0000
-Message-ID: <66431.c520144920@nixpkgs.nixlore.dev>
-In-Reply-To: <66431@nixpkgs.nixlore.dev>
-References: <66431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] make-options-doc: expose Nix set and add asciidoc variant
+Date: Sat, 10 Aug 2019 12:25:48 +0000
+Message-ID: <66436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66431#issuecomment-520144920
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66436
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this problem while debugging #66432 and another issue, as tinc would not pick up the host file changes at all. So yeah, I'd say that it's still necessary - I don't know if tinc is *supposed* to automatically detect host configuration changes, but if it is, then that functionality is broken :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66436
+base-commit: 809b38a784ea413b36d188688eb1d2318e6438da
