@@ -1,91 +1,215 @@
 From: "B. Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] crossfire-client: init at 1.75.0
-Date: Sat, 10 Aug 2019 03:41:21 +0000
-Message-ID: <66415.patch.2e4e939240c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] nixos/crossfire-server: add settings module for Crossfire MMORPG server
+Date: Sat, 10 Aug 2019 03:41:22 +0000
+Message-ID: <66415.patch.978e73e5f4a5@nixpkgs.nixlore.dev>
 In-Reply-To: <66415@nixpkgs.nixlore.dev>
 References: <66415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415/commits/2e4e939240c2d6b5b8fd21bfa0fb8ad9dbdc0e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415/commits/978e73e5f4a589126ab0e260479d791f3fdc6d18
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The client is still getting official releases on a fairly frequent basis, so
-this package tracks those rather than SVN head.
 ---
- pkgs/games/crossfire/crossfire-client.nix | 32 +++++++++++++++++++++++
- pkgs/games/crossfire/default.nix          |  6 +++++
- pkgs/top-level/all-packages.nix           |  2 +-
- 3 files changed, 39 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/games/crossfire/crossfire-client.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/games/crossfire-server.nix       | 177 ++++++++++++++++++
+ 2 files changed, 178 insertions(+)
+ create mode 100644 nixos/modules/services/games/crossfire-server.nix
 
-diff --git a/pkgs/games/crossfire/crossfire-client.nix b/pkgs/games/crossfire/crossfire-client.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4276a625ed6c..f6d1d4d0bdea 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -378,6 +378,7 @@
+   ./services/display-managers/greetd.nix
+   ./services/editors/emacs.nix
+   ./services/editors/infinoted.nix
++  ./services/games/crossfire-server.nix
+   ./services/games/factorio.nix
+   ./services/games/freeciv.nix
+   ./services/games/minecraft-server.nix
+diff --git a/nixos/modules/services/games/crossfire-server.nix b/nixos/modules/services/games/crossfire-server.nix
 new file mode 100644
-index 000000000000..799ae4ab6ee7
+index 000000000000..974aea0cd671
 --- /dev/null
-+++ b/pkgs/games/crossfire/crossfire-client.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, lib, fetchsvn
-+, cmake, pkg-config, perl, vala
-+, gtk2, pcre, zlib, libpng, fribidi, harfbuzzFull, xorg, util-linux, curl
-+, SDL, SDL_image, SDL_mixer, libselinux, libsepol
-+, version, rev, sha256
-+}:
++++ b/nixos/modules/services/games/crossfire-server.nix
+@@ -0,0 +1,177 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "crossfire-client";
-+  version = "r${toString rev}";
++with lib;
 +
-+  src = fetchsvn {
-+    url = "http://svn.code.sf.net/p/crossfire/code/client/trunk/";
-+    sha256 = sha256;
-+    rev = rev;
++let
++  cfg = config.services.crossfire-server;
++  serverPort = 13327;
++in {
++  options.services.crossfire-server = {
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        If enabled, the Crossfire game server will be started at boot.
++      '';
++    };
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.crossfire-server;
++      defaultText = "pkgs.crossfire-server";
++      description = ''
++        The package to use for the Crossfire server (and map/arch data, if you
++        don't change dataDir).
++      '';
++    };
++
++    dataDir = mkOption {
++      type = types.str;
++      default = "${cfg.package}/share/crossfire";
++      defaultText = "\${config.services.crossfire.package}/share/crossfire";
++      description = ''
++        Where to load readonly data from -- maps, archetypes, treasure tables,
++        and the like. If you plan to edit the data on the live server (rather
++        than overlaying the crossfire-maps and crossfire-arch packages and
++        nixos-rebuilding), point this somewhere read-write and copy the data
++        there before starting the server.
++      '';
++    };
++
++    stateDir = mkOption {
++      type = types.str;
++      default = "/var/lib/crossfire";
++      description = ''
++        Where to store runtime data (save files, persistent items, etc).
++
++        If left at the default, this will be automatically created on server
++        startup if it does not already exist. If changed, it is the admin's
++        responsibility to make sure that the directory exists and is writeable
++        by the `crossfire` user.
++      '';
++    };
++
++    openFirewall = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether to open ports in the firewall for the server.
++      '';
++    };
++
++    configFiles = mkOption {
++      type = types.attrsOf types.str;
++      description = ''
++        Text to append to the corresponding configuration files. Note that the
++        files given in the example are *not* the complete set of files available
++        to customize; look in /etc/crossfire after enabling the server to see
++        the available files, and read the comments in each file for detailed
++        documentation on the format and what settings are available.
++
++        Note that the motd, rules, and news files, if configured here, will
++        overwrite the example files that come with the server, rather than being
++        appended to them as the other configuration files are.
++      '';
++      example = literalExample ''
++        dm_file = '''
++          admin:secret_password:localhost
++          jane:xyzzy:*
++        ''';
++        ban_file = '''
++          # Bob is a jerk
++          bob@*
++          # So is everyone on 192.168.86.255/24
++          *@192.168.86.
++        ''';
++        metaserver2 = '''
++          metaserver2_notification on
++          localhostname crossfire.example.net
++        ''';
++        motd = "Welcome to CrossFire!";
++        news = "No news yet.";
++        rules = "Don't be a jerk.";
++        settings = '''
++          # be nicer to newbies and harsher to experienced players
++          balanced_stat_loss true
++          # don't let players pick up and use admin-created items
++          real_wiz false
++        ''';
++      '';
++      default = {};
++    };
 +  };
 +
-+  nativeBuildInputs = [ cmake pkg-config perl vala ];
-+  buildInputs = [
-+    gtk2 pcre zlib libpng fribidi harfbuzzFull xorg.libpthreadstubs
-+    xorg.libXdmcp curl SDL SDL_image SDL_mixer util-linux libselinux libsepol
-+  ];
-+  hardeningDisable = [ "format" ];
++  config = mkIf cfg.enable {
++    users.users.crossfire = {
++      description     = "Crossfire server daemon user";
++      home            = cfg.stateDir;
++      createHome      = false;
++      isSystemUser    = true;
++      group           = "crossfire";
++    };
++    users.groups.crossfire = {};
 +
-+  meta = with lib; {
-+    description = "GTKv2 client for the Crossfire free MMORPG";
-+    homepage = "http://crossfire.real-time.com/";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ToxicFrog ];
++    # Merge the cfg.configFiles setting with the default files shipped with
++    # Crossfire.
++    # For most files this consists of reading ${crossfire}/etc/crossfire/${name}
++    # and appending the user setting to it; the motd, news, and rules are handled
++    # specially, with user-provided values completely replacing the original.
++    environment.etc = lib.attrsets.mapAttrs'
++      (name: value: lib.attrsets.nameValuePair "crossfire/${name}" {
++        mode = "0644";
++        text =
++          (optionalString (!elem name ["motd" "news" "rules"])
++            (fileContents "${cfg.package}/etc/crossfire/${name}"))
++          + "\n${value}";
++      }) ({
++        ban_file = "";
++        dm_file = "";
++        exp_table = "";
++        forbid = "";
++        metaserver2 = "";
++        motd = (fileContents "${cfg.package}/etc/crossfire/motd");
++        news = (fileContents "${cfg.package}/etc/crossfire/news");
++        rules = (fileContents "${cfg.package}/etc/crossfire/rules");
++        settings = "";
++        stat_bonus = "";
++      } // cfg.configFiles);
++
++    systemd.services.crossfire-server = {
++      description   = "Crossfire Server Daemon";
++      wantedBy      = [ "multi-user.target" ];
++      after         = [ "network.target" ];
++
++      serviceConfig = mkMerge [
++        {
++          ExecStart = "${cfg.package}/bin/crossfire-server -conf /etc/crossfire -local '${cfg.stateDir}' -data '${cfg.dataDir}'";
++          Restart = "always";
++          User = "crossfire";
++          Group = "crossfire";
++          WorkingDirectory = cfg.stateDir;
++        }
++        (mkIf (cfg.stateDir == "/var/lib/crossfire") {
++          StateDirectory = "crossfire";
++        })
++      ];
++
++      # The crossfire server needs access to a bunch of files at runtime that
++      # are not created automatically at server startup; they're meant to be
++      # installed in $PREFIX/var/crossfire by `make install`. And those files
++      # need to be writeable, so we can't just point at the ones in the nix
++      # store. Instead we take the approach of copying them out of the store
++      # on first run. If `bookarch` already exists, we assume the rest of the
++      # files do as well, and copy nothing -- otherwise we risk ovewriting
++      # server state information every time the server is upgraded.
++      preStart = ''
++        if [ ! -e "${cfg.stateDir}"/bookarch ]; then
++          ${pkgs.rsync}/bin/rsync -a --chmod=u=rwX,go=rX \
++            "${cfg.package}/var/crossfire/" "${cfg.stateDir}/"
++        fi
++      '';
++    };
++
++    networking.firewall = mkIf cfg.openFirewall {
++      allowedTCPPorts = [ serverPort ];
++    };
 +  };
 +}
-diff --git a/pkgs/games/crossfire/default.nix b/pkgs/games/crossfire/default.nix
-index cfe6448928c0..bc74c00bcce4 100644
---- a/pkgs/games/crossfire/default.nix
-+++ b/pkgs/games/crossfire/default.nix
-@@ -1,6 +1,12 @@
- { callPackage, ... }:
- 
- rec {
-+  crossfire-client = callPackage ./crossfire-client.nix {
-+    version = "1.75.0";
-+    rev = 21760;
-+    sha256 = "0b42sak8hj60nywfswkps777asy9p8r9wsn7pmj2nqbd29ng1p9d";
-+  };
-+
-   crossfire-server = callPackage ./crossfire-server.nix {
-     version = "latest";
-     rev = 22111;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7d7ad654f3e..c7bc556b612b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29097,7 +29097,7 @@ in
-   crawl = callPackage ../games/crawl { };
- 
-   inherit (import ../games/crossfire pkgs)
--    crossfire-server crossfire-arch crossfire-maps;
-+    crossfire-server crossfire-arch crossfire-maps crossfire-client;
- 
-   crrcsim = callPackage ../games/crrcsim {};
- 
