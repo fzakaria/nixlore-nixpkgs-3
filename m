@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/phpfpm: module cleanup
-Date: Sat, 10 Aug 2019 15:41:05 +0000
-Message-ID: <65706.rc312706799@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2019 15:42:45 +0000
+Message-ID: <65706.rc312706851@nixpkgs.nixlore.dev>
 In-Reply-To: <65706.rc312704727@nixpkgs.nixlore.dev>
 References: <65706@nixpkgs.nixlore.dev> <65706.rc312704727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65706#discussion_r312706799
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65706#discussion_r312706851
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    services.phpfpm.settings = mapAttrs (name: mkForce){
 > +      error_log = "syslog";
 
-In the RFC [I mention](https://github.com/Infinisil/rfcs/blob/config-option/rfcs/0042-config-option.md#default-values) that such values should be set with no `mkDefault`, but I didn't mean for `mkForce` to be used. Using the normal priority means that *users* have to use `mkForce` to override it.
+Thank you! I will update.
