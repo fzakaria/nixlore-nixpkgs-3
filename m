@@ -1,24 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapid-photo-downloader: fix QT wrapping
-Date: Sat, 10 Aug 2019 11:19:25 +0000
-Message-ID: <66322.c520141053@nixpkgs.nixlore.dev>
-In-Reply-To: <66322@nixpkgs.nixlore.dev>
-References: <66322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] icedtea_web: 1.7.1 -> 1.8.3 (fixes CVE-2019-10185, CVE-2019-10181, CVE-2019-10182)
+Date: Sat, 10 Aug 2019 11:21:59 +0000
+Message-ID: <66422.c520141183@nixpkgs.nixlore.dev>
+In-Reply-To: <66422@nixpkgs.nixlore.dev>
+References: <66422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66322#issuecomment-520141053
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66422#issuecomment-520141183
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can avoid the double wrapping safely by doing this instead:
-
-add
-```
- "\${qtWrapperArgs[@]}"
-```
-
-to `makeWrapperArgs`. That way the wrapper that `buildPythonApplication` creates will have all the arguments from qt's setup hook. 
-
-Also you don't need to include `wrapQtAppsHook` when using `mkDerivationWith` since it'll include it automatically.
+WFM non-nixos linux x86_64
