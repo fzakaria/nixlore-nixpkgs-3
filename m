@@ -1,21 +1,39 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Properly deprecate types.string
-Date: Sat, 10 Aug 2019 05:59:44 +0000
-Message-ID: <66346.c520121263@nixpkgs.nixlore.dev>
-In-Reply-To: <66346@nixpkgs.nixlore.dev>
-References: <66346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maestral: init at 0.2.6
+Date: Sat, 10 Aug 2019 06:39:35 +0000
+Message-ID: <66420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#issuecomment-520121263
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66420
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil the second to last is strange, because
-```
-nix-repl> builtins.typeOf "${/etc/nixos/configuration.nix}"
-"string"
-```
+###### Motivation for this change
 
-And yes, `types.path` is bad choice for password files. It was first reported in https://discourse.nixos.org/t/re-use-existing-home-migrating-from-ubuntu/2353
+Open Source dropbox client - works great!
+
+Cc: @ttuegel
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66420
+base-commit: d9eeb35588190aa333a71cf32d2bbf379908e43f
