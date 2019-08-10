@@ -1,43 +1,46 @@
 From: "B. Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] perlPackages.AnyEventIRC: init at 0.97
-Date: Sat, 10 Aug 2019 03:41:29 +0000
-Message-ID: <66415.patch.420757f99a2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] perlPackages.CoroEV: init at 6.55
+Date: Sat, 10 Aug 2019 03:41:30 +0000
+Message-ID: <66415.patch.9a8e5e3b673e@nixpkgs.nixlore.dev>
 In-Reply-To: <66415@nixpkgs.nixlore.dev>
 References: <66415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415/commits/420757f99a2c370d3c30afa5a8640c1973e30daf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415/commits/9a8e5e3b673e146975706df6cbea4560769dc93b
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1bd48d5b44ed..e88ea7aa6818 100644
+index e88ea7aa6818..6e8d95ce242d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -457,6 +457,20 @@ let
-     };
+@@ -3818,6 +3818,23 @@ let
+      };
    };
  
-+  AnyEventIRC = buildPerlPackage rec {
-+    pname = "AnyEvent-IRC";
-+    version = "0.97";
++  CoroEV = buildPerlPackage rec {
++    pname = "CoroEV";
++    version = "6.55";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/E/EL/ELMEX/${pname}-${version}.tar.gz";
-+      sha256 = "bfd7cf645c3c8c611471057128611447e20f1adf01516c69624cbd8bc77f5bf0";
++      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/Coro-${version}.tar.gz";
++      sha256 = "43d79c027170fcda4ca0ee92734605bc95e122686f5071b94d90764c81ae8a30";
 +    };
-+    propagatedBuildInputs = [ AnyEvent ObjectEvent commonsense ];
++    buildInputs = [ CanaryStability ];
++    propagatedBuildInputs = [ AnyEvent Coro EV Guard commonsense ];
 +    meta = {
-+      description = "An event based IRC protocol client API";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
++    preConfigure = ''
++      cd EV
++    '';
 +  };
 +
-   AnyEventRabbitMQ = buildPerlPackage {
-     pname = "AnyEvent-RabbitMQ";
-     version = "1.22";
+   Corona = buildPerlPackage {
+      pname = "Corona";
+      version = "0.1004";
