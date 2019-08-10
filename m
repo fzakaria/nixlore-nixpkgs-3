@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nginx: expose generated config and allow nginx reloads
-Date: Fri, 09 Aug 2019 12:53:57 +0000
-Message-ID: <57429.c519908010@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2019 18:39:31 +0000
+Message-ID: <57429.c520170982@nixpkgs.nixlore.dev>
 In-Reply-To: <57429@nixpkgs.nixlore.dev>
 References: <57429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57429#issuecomment-519908010
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57429#issuecomment-520170982
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice PR! I'm also for the rename to `enableReload` and for defaulting it to `true`. This behavior is preferable for most people by far. We can use the release notes to mention the change in behavior.
-
-An internal `exposeConfig` option might be nice yeah, but I think this can be done in a separate PR to move this one along fast.
+I've rebased this branch on top of master, and test from https://github.com/NixOS/nixpkgs/pull/48337 stopped working. I'm still investigating into "why". Looks like nginx restart is different from SIGHUP with respect to caching.
