@@ -1,27 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Packages for the python coreapi client
-Date: Sat, 10 Aug 2019 14:47:49 +0000
-Message-ID: <66391.rc312705231@nixpkgs.nixlore.dev>
-In-Reply-To: <66391.rc312700290@nixpkgs.nixlore.dev>
-References: <66391@nixpkgs.nixlore.dev> <66391.rc312700290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Move certain GNOME3 options to programs
+Date: Sat, 10 Aug 2019 14:48:31 +0000
+Message-ID: <66398.r273428179@nixpkgs.nixlore.dev>
+In-Reply-To: <66398@nixpkgs.nixlore.dev>
+References: <66398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391#discussion_r312705231
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66398#pullrequestreview-273428179
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coreschema/default.nix b/pkgs/development/python-modules/coreschema/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "01qn9bfkklpjkr0zn6bd5fr372n1jd5p455scw4ap0nl0xh500wm";
-> +  };
-> +
-> +  patchPhase = ''
-> +    rm -f coreschema/encodings/corejson.py
+Approved.
 
-thanks for the feedback
+Good, seems to work now.
+
+```
+building the system configuration...
+trace: warning: The option `services.gnome3.gpaste.enable' defined in `/home/jtojnar/Projects/nix-playground/gdm-fail.nix' has been renamed to `programs.gpaste.enable'.
+```
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
