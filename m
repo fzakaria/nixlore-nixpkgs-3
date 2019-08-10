@@ -1,31 +1,49 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapid-photo-downloader: fix QT wrapping
-Date: Sat, 10 Aug 2019 11:34:34 +0000
-Message-ID: <66322.c520141893@nixpkgs.nixlore.dev>
-In-Reply-To: <66322@nixpkgs.nixlore.dev>
-References: <66322@nixpkgs.nixlore.dev>
+Subject: tinc: Service fails to restart on host configuration changes
+Date: Sat, 10 Aug 2019 11:40:29 +0000
+Message-ID: <66431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66322#issuecomment-520141893
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66431
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We can avoid the double wrapping safely by doing this instead:
-> 
-> add
-> 
-> ```
->  "\${qtWrapperArgs[@]}"
-> ```
-> 
-> to `makeWrapperArgs`. That way the wrapper that `buildPythonApplication` creates will have all the arguments from qt's setup hook.
+**Describe the bug**
 
-Nifty! I was just trying to do this on another similar package but it was failing because I wasn't escaping the sigil. Thanks!
+When modifying a host configuration in ones `services.tinc` config (stored in `/etc/tinc/<name>/hosts`), the relevant tinc service does not restart. This is because only the main `tinc.conf` has been added to `restartTriggers`.
 
-> Also you don't need to include `wrapQtAppsHook` when using `mkDerivationWith` since it'll include it automatically.
+[This post](https://github.com/NixOS/nixpkgs/pull/27660#issuecomment-321419593) appears to include a solution, but has not actually been merged into nixpkgs for some reason that is unclear to me. (cc @volth)
 
-Yeah, I just found some docs I hadn't seen before which explained this. Then looking at the source it's starting to make sense. The names were confusing me (eg it wasn't immediately obvious that `mkDerivationWith` is a QT specific thing just from its name).
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Create a `services.tinc` network.
+2. Rebuild/deploy system.
+3. Change configuration for one specific host in `hosts`.
+4. Rebuild/deploy system again. Tinc service fails to restart/reload.
 
-Anyway, updated and it looks much cleaner now. Thanks for the pointers.
+**Expected behavior**
+
+Tinc service should restart/reload on host configuration changes.
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.56, NixOS, 19.03.173251.56d94c8c69f (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173251.56d94c8c69f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: services.tinc
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66431
