@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.pgocaml: 2.3 -> 3.2
-Date: Sat, 10 Aug 2019 14:19:19 +0000
-Message-ID: <65845.merged.1565446759@nixpkgs.nixlore.dev>
-In-Reply-To: <65845@nixpkgs.nixlore.dev>
-References: <65845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/phpfpm: module cleanup
+Date: Sat, 10 Aug 2019 14:28:45 +0000
+Message-ID: <65706.rc312704727@nixpkgs.nixlore.dev>
+In-Reply-To: <65706.patch.400c6aac71fb@nixpkgs.nixlore.dev>
+References: <65706@nixpkgs.nixlore.dev> <65706.patch.400c6aac71fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65845
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65706#discussion_r312704727
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4d6a3f724979bba7bf0adf7fc1f0584f9094497.
+> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+> @@ -84,60 +198,51 @@ in {
+> [...]
+> +      '') (filterAttrs (pool: poolOpts: poolOpts.extraConfig != null) cfg.pools) ++
+> +      optional (cfg.extraConfig != null) ''
+> +        Using config.services.phpfpm.extraConfig is deprecated and will become unsupported in a future release. Please migrate your configuration to config.services.phpfpm.settings.
+> +      ''
+> +    ;
+> +
+> +    services.phpfpm.settings = mapAttrs (name: mkForce){
+> +      error_log = "syslog";
+
+I believe this should be without `mkForce`
