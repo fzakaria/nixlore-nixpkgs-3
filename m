@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: debian-style version comparison
-Date: Wed, 07 Aug 2019 21:14:41 +0000
-Message-ID: <45801.c519271730@nixpkgs.nixlore.dev>
-In-Reply-To: <45801@nixpkgs.nixlore.dev>
-References: <45801@nixpkgs.nixlore.dev>
+Subject: Re: BCC Python 3 Support
+Date: Sat, 10 Aug 2019 07:53:26 +0000
+Message-ID: <45619.c520128016@nixpkgs.nixlore.dev>
+In-Reply-To: <45619@nixpkgs.nixlore.dev>
+References: <45619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45801#issuecomment-519271730
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45619#issuecomment-520128016
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this pull request, please?
+I think this is done now on 19.03.
