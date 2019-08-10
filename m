@@ -1,46 +1,36 @@
-From: "Stefano Mazzucco" <stefano@curso.re>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] icedtea-web: remove sh extension from launchers for back compat
-Date: Sat, 10 Aug 2019 15:59:50 +0000
-Message-ID: <66444.patch.fc78b4120b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <66444@nixpkgs.nixlore.dev>
-References: <66444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dwm-status: improve composability of service config
+Date: Sat, 10 Aug 2019 16:00:20 +0000
+Message-ID: <66445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66444/commits/fc78b4120b6b847423d041e445b3b6cf54e810e2
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66445
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-icedtea-web 1.7.2 builds its launchers shell scripts with the "sh" extension,
-while version 1.7.1 did not.
 
-For backwards-compatibility, remove the extension from the executable in
-postInstall.
+###### Motivation for this change
 
-Note that version 1.7.2 also creates a file called itw-modularjdk.args in the
-bin directory. This file is referenced by the shell launchers, so we leave it
-there (it's not executable anyway).
+The option `extraConfig` is now an attribute set instead of a toml string. This allows the user to have more fine grained control to compose the config parameters.
+
+This will break existing configurations but as this module is still only available through nixos-unstable, I think the change is still possible.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/icedtea-web/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/icedtea-web/default.nix b/pkgs/development/compilers/icedtea-web/default.nix
-index 1ac5aca15704..32321327a8df 100644
---- a/pkgs/development/compilers/icedtea-web/default.nix
-+++ b/pkgs/development/compilers/icedtea-web/default.nix
-@@ -32,8 +32,13 @@ stdenv.mkDerivation rec {
-     ${git}/bin/git apply --verbose --exclude=ChangeLog ${cveFixes}
-   '';
- 
-+  postInstall = ''
-+    mv $out/bin/itweb-settings{.sh,}
-+    mv $out/bin/javaws{.sh,}
-+    mv $out/bin/policyeditor{.sh,}
-+  '';
-+
-   preConfigure = ''
--    #patchShebangs javac.in
-     configureFlagsArray+=("BIN_BASH=${bash}/bin/bash")
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/66445
+base-commit: 3a17a52a2a5f9d7077c1c2273e49062c11e000d4
