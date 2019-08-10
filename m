@@ -1,215 +1,106 @@
 From: "B. Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] nixos/crossfire-server: add settings module for Crossfire MMORPG server
-Date: Sat, 10 Aug 2019 03:41:22 +0000
-Message-ID: <66415.patch.978e73e5f4a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] blitz: reinstate at 1.0.1
+Date: Sat, 10 Aug 2019 03:41:23 +0000
+Message-ID: <66415.patch.10005589c301@nixpkgs.nixlore.dev>
 In-Reply-To: <66415@nixpkgs.nixlore.dev>
 References: <66415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415/commits/978e73e5f4a589126ab0e260479d791f3fdc6d18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415/commits/10005589c301e9f2168492491b2748ebdda49b57
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/games/crossfire-server.nix       | 177 ++++++++++++++++++
- 2 files changed, 178 insertions(+)
- create mode 100644 nixos/modules/services/games/crossfire-server.nix
+ pkgs/development/libraries/blitz/default.nix | 67 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/libraries/blitz/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4276a625ed6c..f6d1d4d0bdea 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -378,6 +378,7 @@
-   ./services/display-managers/greetd.nix
-   ./services/editors/emacs.nix
-   ./services/editors/infinoted.nix
-+  ./services/games/crossfire-server.nix
-   ./services/games/factorio.nix
-   ./services/games/freeciv.nix
-   ./services/games/minecraft-server.nix
-diff --git a/nixos/modules/services/games/crossfire-server.nix b/nixos/modules/services/games/crossfire-server.nix
+diff --git a/pkgs/development/libraries/blitz/default.nix b/pkgs/development/libraries/blitz/default.nix
 new file mode 100644
-index 000000000000..974aea0cd671
+index 000000000000..f47b051caadf
 --- /dev/null
-+++ b/nixos/modules/services/games/crossfire-server.nix
-@@ -0,0 +1,177 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
++++ b/pkgs/development/libraries/blitz/default.nix
+@@ -0,0 +1,67 @@
++{ stdenv, lib, fetchFromGitHub, pkg-config, gfortran, texinfo, python, boost
++# Select SIMD alignment width (in bytes) for vectorization.
++, simdWidth ? 1
++# Pad arrays to simdWidth by default?
++# Note: Only useful if simdWidth > 1
++, enablePadding ? false
++# Activate serialization through Boost.Serialize?
++, enableSerialization ? true
++# Activate test-suite?
++# WARNING: Some of the tests require up to 1700MB of memory to compile.
++, doCheck ? true
++}:
 +
 +let
-+  cfg = config.services.crossfire-server;
-+  serverPort = 13327;
-+in {
-+  options.services.crossfire-server = {
-+    enable = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        If enabled, the Crossfire game server will be started at boot.
-+      '';
-+    };
++  inherit (lib) optional optionals;
++in
++stdenv.mkDerivation rec {
++  pname = "blitz++";
++  version = "1.0.1";
 +
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.crossfire-server;
-+      defaultText = "pkgs.crossfire-server";
-+      description = ''
-+        The package to use for the Crossfire server (and map/arch data, if you
-+        don't change dataDir).
-+      '';
-+    };
-+
-+    dataDir = mkOption {
-+      type = types.str;
-+      default = "${cfg.package}/share/crossfire";
-+      defaultText = "\${config.services.crossfire.package}/share/crossfire";
-+      description = ''
-+        Where to load readonly data from -- maps, archetypes, treasure tables,
-+        and the like. If you plan to edit the data on the live server (rather
-+        than overlaying the crossfire-maps and crossfire-arch packages and
-+        nixos-rebuilding), point this somewhere read-write and copy the data
-+        there before starting the server.
-+      '';
-+    };
-+
-+    stateDir = mkOption {
-+      type = types.str;
-+      default = "/var/lib/crossfire";
-+      description = ''
-+        Where to store runtime data (save files, persistent items, etc).
-+
-+        If left at the default, this will be automatically created on server
-+        startup if it does not already exist. If changed, it is the admin's
-+        responsibility to make sure that the directory exists and is writeable
-+        by the `crossfire` user.
-+      '';
-+    };
-+
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Whether to open ports in the firewall for the server.
-+      '';
-+    };
-+
-+    configFiles = mkOption {
-+      type = types.attrsOf types.str;
-+      description = ''
-+        Text to append to the corresponding configuration files. Note that the
-+        files given in the example are *not* the complete set of files available
-+        to customize; look in /etc/crossfire after enabling the server to see
-+        the available files, and read the comments in each file for detailed
-+        documentation on the format and what settings are available.
-+
-+        Note that the motd, rules, and news files, if configured here, will
-+        overwrite the example files that come with the server, rather than being
-+        appended to them as the other configuration files are.
-+      '';
-+      example = literalExample ''
-+        dm_file = '''
-+          admin:secret_password:localhost
-+          jane:xyzzy:*
-+        ''';
-+        ban_file = '''
-+          # Bob is a jerk
-+          bob@*
-+          # So is everyone on 192.168.86.255/24
-+          *@192.168.86.
-+        ''';
-+        metaserver2 = '''
-+          metaserver2_notification on
-+          localhostname crossfire.example.net
-+        ''';
-+        motd = "Welcome to CrossFire!";
-+        news = "No news yet.";
-+        rules = "Don't be a jerk.";
-+        settings = '''
-+          # be nicer to newbies and harsher to experienced players
-+          balanced_stat_loss true
-+          # don't let players pick up and use admin-created items
-+          real_wiz false
-+        ''';
-+      '';
-+      default = {};
-+    };
++  src = fetchFromGitHub {
++    owner = "blitzpp";
++    repo = "blitz";
++    rev = "1.0.1";
++    sha256 = "0nq84vwvvbq7m0my6h835ijfw53bxdp42qjc6kjhk436888qy9rh";
 +  };
 +
-+  config = mkIf cfg.enable {
-+    users.users.crossfire = {
-+      description     = "Crossfire server daemon user";
-+      home            = cfg.stateDir;
-+      createHome      = false;
-+      isSystemUser    = true;
-+      group           = "crossfire";
-+    };
-+    users.groups.crossfire = {};
++  nativeBuildInputs = [ pkg-config python texinfo ];
++  buildInputs = [ gfortran texinfo boost ];
 +
-+    # Merge the cfg.configFiles setting with the default files shipped with
-+    # Crossfire.
-+    # For most files this consists of reading ${crossfire}/etc/crossfire/${name}
-+    # and appending the user setting to it; the motd, news, and rules are handled
-+    # specially, with user-provided values completely replacing the original.
-+    environment.etc = lib.attrsets.mapAttrs'
-+      (name: value: lib.attrsets.nameValuePair "crossfire/${name}" {
-+        mode = "0644";
-+        text =
-+          (optionalString (!elem name ["motd" "news" "rules"])
-+            (fileContents "${cfg.package}/etc/crossfire/${name}"))
-+          + "\n${value}";
-+      }) ({
-+        ban_file = "";
-+        dm_file = "";
-+        exp_table = "";
-+        forbid = "";
-+        metaserver2 = "";
-+        motd = (fileContents "${cfg.package}/etc/crossfire/motd");
-+        news = (fileContents "${cfg.package}/etc/crossfire/news");
-+        rules = (fileContents "${cfg.package}/etc/crossfire/rules");
-+        settings = "";
-+        stat_bonus = "";
-+      } // cfg.configFiles);
++  configureFlags =
++    [ "--enable-shared"
++      "--disable-static"
++      "--enable-fortran"
++      "--enable-optimize"
++      "--with-pic=yes"
++      "--enable-html-docs"
++      "--disable-doxygen"
++      "--disable-dot"
++      "--disable-latex-docs"
++      "--enable-simd-width=${toString simdWidth}"
++      "--with-boost=${boost.dev}"
++      "--with-boost-libdir=${boost.out}/lib"
++    ] ++ optional enablePadding "--enable-array-length-padding"
++    ++ optional enableSerialization "--enable-serialization"
++    ++ optional stdenv.is64bit "--enable-64bit";
 +
-+    systemd.services.crossfire-server = {
-+      description   = "Crossfire Server Daemon";
-+      wantedBy      = [ "multi-user.target" ];
-+      after         = [ "network.target" ];
++  enableParallelBuilding = true;
 +
-+      serviceConfig = mkMerge [
-+        {
-+          ExecStart = "${cfg.package}/bin/crossfire-server -conf /etc/crossfire -local '${cfg.stateDir}' -data '${cfg.dataDir}'";
-+          Restart = "always";
-+          User = "crossfire";
-+          Group = "crossfire";
-+          WorkingDirectory = cfg.stateDir;
-+        }
-+        (mkIf (cfg.stateDir == "/var/lib/crossfire") {
-+          StateDirectory = "crossfire";
-+        })
-+      ];
++  inherit doCheck;
++  checkTarget = "check-testsuite check-examples";
 +
-+      # The crossfire server needs access to a bunch of files at runtime that
-+      # are not created automatically at server startup; they're meant to be
-+      # installed in $PREFIX/var/crossfire by `make install`. And those files
-+      # need to be writeable, so we can't just point at the ones in the nix
-+      # store. Instead we take the approach of copying them out of the store
-+      # on first run. If `bookarch` already exists, we assume the rest of the
-+      # files do as well, and copy nothing -- otherwise we risk ovewriting
-+      # server state information every time the server is upgraded.
-+      preStart = ''
-+        if [ ! -e "${cfg.stateDir}"/bookarch ]; then
-+          ${pkgs.rsync}/bin/rsync -a --chmod=u=rwX,go=rX \
-+            "${cfg.package}/var/crossfire/" "${cfg.stateDir}/"
-+        fi
-+      '';
-+    };
-+
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ serverPort ];
-+    };
++  meta = with lib; {
++    description = "Fast multi-dimensional array library for C++";
++    homepage = https://sourceforge.net/projects/blitz/;
++    license = licenses.lgpl3;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ ToxicFrog ];
++    longDescription = ''
++      Blitz++ is a C++ class library for scientific computing which provides
++      performance on par with Fortran 77/90. It uses template techniques to
++      achieve high performance. Blitz++ provides dense arrays and vectors,
++      random number generators, and small vectors (useful for representing
++      multicomponent or vector fields).
++    '';
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c7bc556b612b..5b2fb5af3caf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1971,6 +1971,8 @@ in
+ 
+   blink = libsForQt5.callPackage ../applications/networking/instant-messengers/blink { };
+ 
++  blitz = callPackage ../development/libraries/blitz { };
++
+   blockbook = callPackage ../servers/blockbook { };
+ 
+   blockhash = callPackage ../tools/graphics/blockhash { };
