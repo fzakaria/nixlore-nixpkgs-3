@@ -1,12 +1,12 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bash sources /etc/bashrc
-Date: Fri, 09 Aug 2019 18:37:35 +0000
-Message-ID: <16907.c520022258@nixpkgs.nixlore.dev>
-In-Reply-To: <16907@nixpkgs.nixlore.dev>
-References: <16907@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Unified PAM settings for different display managers
+Date: Sat, 10 Aug 2019 13:47:44 +0000
+Message-ID: <17044.c520150445@nixpkgs.nixlore.dev>
+In-Reply-To: <17044@nixpkgs.nixlore.dev>
+References: <17044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16907#issuecomment-520022258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17044#issuecomment-520150445
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
