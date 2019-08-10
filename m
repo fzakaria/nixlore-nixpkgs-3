@@ -1,13 +1,13 @@
-From: "ktor" <ktor@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bcompare: init at 4.2.10.23938
-Date: Sat, 10 Aug 2019 00:04:53 +0000
-Message-ID: <62708.rc312679743@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2019 00:09:53 +0000
+Message-ID: <62708.rc312680222@nixpkgs.nixlore.dev>
 In-Reply-To: <62708.rc309044042@nixpkgs.nixlore.dev>
 References: <62708@nixpkgs.nixlore.dev> <62708.rc309044042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708#discussion_r312679743
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708#discussion_r312680222
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      --replace "/usr/lib/beyondcompare" "$out/lib/beyondcompare" \
 > +      --replace "/bin/bash" "/usr/bin/env bash"
 
-I would like to have `bash` there. Will `runtimeShell` be always `bash`? Couldn't find the info in docs.
+It's bash.
+
+See the definition of `runtimeShell` in `all-packages.nix`.
