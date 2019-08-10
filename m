@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argyllcms: 2.1.0 -> 2.1.1
-Date: Sat, 10 Aug 2019 13:30:06 +0000
-Message-ID: <62348.c520149117@nixpkgs.nixlore.dev>
-In-Reply-To: <62348@nixpkgs.nixlore.dev>
-References: <62348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.7.90 -> 1.7.113
+Date: Sat, 10 Aug 2019 13:30:31 +0000
+Message-ID: <62355.c520149149@nixpkgs.nixlore.dev>
+In-Reply-To: <62355@nixpkgs.nixlore.dev>
+References: <62355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62348#issuecomment-520149117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62355#issuecomment-520149149
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build argyllcms
+@GrahamcOfBorg build aws-sdk-cpp
