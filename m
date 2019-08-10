@@ -1,15 +1,22 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapid-photo-downloader: fix QT wrapping
-Date: Sat, 10 Aug 2019 10:13:39 +0000
-Message-ID: <66322.c520136994@nixpkgs.nixlore.dev>
-In-Reply-To: <66322@nixpkgs.nixlore.dev>
-References: <66322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] reuse: 0.3.4 -> 0.4.1
+Date: Sat, 10 Aug 2019 10:14:53 +0000
+Message-ID: <66372.rc312698136@nixpkgs.nixlore.dev>
+In-Reply-To: <66372.rc312599328@nixpkgs.nixlore.dev>
+References: <66372@nixpkgs.nixlore.dev> <66372.rc312599328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66322#issuecomment-520136994
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66372#discussion_r312698136
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does that look reasonable? I must admit I don't entirely understand which is the desired approach so I'm cargo culting from other derivations a little. It works though.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1491,6 +1491,8 @@ in {
+>  
+>    boltztrap2 = callPackage ../development/python-modules/boltztrap2 { };
+>  
+> +  boolean-py = callPackage ../development/python-modules/boolean-py { };
+
+Um, well, yes, I certainly can, even though I’m not quite sure what would be the point, given that those new packages are not particularly useful on their own 🤷‍♂.
