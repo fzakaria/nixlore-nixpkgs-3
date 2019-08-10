@@ -1,10 +1,12 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "Stefano Mazzucco" <stefano@curso.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] icedtea_web: 1.7.1 -> 1.7.2 (plus CVE patches)
-Date: Sat, 10 Aug 2019 15:59:47 +0000
-Message-ID: <66444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] icedtea_web: 1.7.1 -> 1.7.2 (plus CVE patches)
+Date: Sat, 10 Aug 2019 15:59:48 +0000
+Message-ID: <66444.patch.f864ddfa0d88@nixpkgs.nixlore.dev>
+In-Reply-To: <66444@nixpkgs.nixlore.dev>
+References: <66444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66444/commits/f864ddfa0d886193ea1008016db332dafa5bff8c
 X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,38 +29,57 @@ cleanly only to 1.7.2, not the current 1.7.1.
 Rather than marking 1.7.1 as insecure, update to 1.7.2 and apply the official
 patches.
 
-~Note that the patch file has been edited to remove the addition of binary
-blobs (that cannot be applied).~
-
 References:
 
 https://www.openwall.com/lists/oss-security/2019/07/31/2
 https://github.com/AdoptOpenJDK/IcedTea-Web/issues/327
 https://github.com/AdoptOpenJDK/IcedTea-Web/pull/346
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Same manual testing as done in #66422 but using the shell launchers instead of the rust ones.
-
-###### Notify maintainers
-
-cc @grahamc (NixOS security team)
-@worldofpeace (reviewer of related #66422)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66444
-base-commit: 6f7aca86f037dd881018476be34d4d10e5e2af1a
+ .../compilers/icedtea-web/default.nix         | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/icedtea-web/default.nix b/pkgs/development/compilers/icedtea-web/default.nix
+index 9390cbde6377..6ecbc14646ae 100644
+--- a/pkgs/development/compilers/icedtea-web/default.nix
++++ b/pkgs/development/compilers/icedtea-web/default.nix
+@@ -1,18 +1,37 @@
+-{ stdenv, fetchurl, jdk, gtk2, xulrunner, zip, pkgconfig, perl, npapi_sdk, bash, bc }:
++{ stdenv, fetchurl, jdk, gtk2, xulrunner, zip, pkgconfig, perl, npapi_sdk, bash, bc, git }:
++let
++
++cveFixes = fetchurl {
++  # CVE-2019-10185: zip-slip attack during auto-extraction of a JAR file.
++  # CVE-2019-10181: executable code could be injected in a JAR file without
++  #                 compromising the signature verification.
++  # CVE-2019-10182: improper path sanitization from elements in JNLP
++  #                  files.
++  url = "https://patch-diff.githubusercontent.com/raw/AdoptOpenJDK/IcedTea-Web/pull/346.patch";
++  sha256 = "1lzwib5affz9nm3iyd0ij33km9k8ny9r6p9429zlgxfq4s6jdrqc";
++};
++
++in
+ 
+ stdenv.mkDerivation rec {
+   name = "icedtea-web-${version}";
+ 
+-  version = "1.7.1";
++  version = "1.7.2";
+ 
+   src = fetchurl {
+     url = "http://icedtea.wildebeest.org/download/source/${name}.tar.gz";
+-    sha256 = "1b9z0i9b1dsc2qpfdzbn2fi4vi3idrhm7ig45g1ny40ymvxcwwn9";
++    sha256 = "1gsgcf2h25kg12d4mzsw0kaf3i72bfqkr8vi70d0yq9lqinrfkl2";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig bc perl ];
+   buildInputs = [ gtk2 xulrunner zip npapi_sdk ];
+ 
++  postPatch = ''
++    # The patch includes binary blobs for tests so we must use `git apply`
++    # directly instead of relying on `git patch` from `patchPhase`
++    ${git}/bin/git apply --verbose --exclude=ChangeLog ${cveFixes}
++  '';
++
+   preConfigure = ''
+     #patchShebangs javac.in
+     configureFlagsArray+=("BIN_BASH=${bash}/bin/bash")
