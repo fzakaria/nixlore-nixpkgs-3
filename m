@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME keeps suspending on unstable
-Date: Wed, 07 Aug 2019 22:55:41 +0000
-Message-ID: <42053.closed.1565218541@nixpkgs.nixlore.dev>
-In-Reply-To: <42053@nixpkgs.nixlore.dev>
-References: <42053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperftools: 2.6.3 -> 2.7
+Date: Sat, 10 Aug 2019 08:17:45 +0000
+Message-ID: <41701.c520129640@nixpkgs.nixlore.dev>
+In-Reply-To: <41701@nixpkgs.nixlore.dev>
+References: <41701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42053
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41701#issuecomment-520129640
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build gperftools
