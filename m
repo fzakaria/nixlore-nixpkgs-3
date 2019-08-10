@@ -1,46 +1,42 @@
 From: "B. Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] perlPackages.CoroEV: init at 6.55
-Date: Sat, 10 Aug 2019 03:41:30 +0000
-Message-ID: <66415.patch.9a8e5e3b673e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] perlPackages.Deliantra: init at 2.01
+Date: Sat, 10 Aug 2019 03:41:31 +0000
+Message-ID: <66415.patch.17325b20e67d@nixpkgs.nixlore.dev>
 In-Reply-To: <66415@nixpkgs.nixlore.dev>
 References: <66415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415/commits/9a8e5e3b673e146975706df6cbea4560769dc93b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415/commits/17325b20e67ddee7f34d4776a4d8a765e2a02ba4
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e88ea7aa6818..6e8d95ce242d 100644
+index 6e8d95ce242d..ae977642753f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3818,6 +3818,23 @@ let
-      };
+@@ -5598,6 +5598,19 @@ let
+     };
    };
  
-+  CoroEV = buildPerlPackage rec {
-+    pname = "CoroEV";
-+    version = "6.55";
++  Deliantra = buildPerlPackage rec {
++    pname = "Deliantra";
++    version = "2.01";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/Coro-${version}.tar.gz";
-+      sha256 = "43d79c027170fcda4ca0ee92734605bc95e122686f5071b94d90764c81ae8a30";
++      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/${pname}-${version}.tar.gz";
++      sha256 = "2716d9b1f05627d60942ce0634b9c1a25109b164818285d45b609ae8596e2b17";
 +    };
-+    buildInputs = [ CanaryStability ];
-+    propagatedBuildInputs = [ AnyEvent Coro EV Guard commonsense ];
++    propagatedBuildInputs = [ AnyEvent CompressLZF JSONXS commonsense ];
 +    meta = {
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
-+    preConfigure = ''
-+      cd EV
-+    '';
 +  };
 +
-   Corona = buildPerlPackage {
-      pname = "Corona";
-      version = "0.1004";
+   DevelCaller = buildPerlPackage {
+     pname = "Devel-Caller";
+     version = "2.06";
