@@ -1,12 +1,12 @@
 From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add dunst service
-Date: Sun, 11 Aug 2019 18:08:46 +0000
-Message-ID: <58209.rc312748990@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2019 18:21:18 +0000
+Message-ID: <58209.rc312749350@nixpkgs.nixlore.dev>
 In-Reply-To: <58209.rc312493732@nixpkgs.nixlore.dev>
 References: <58209@nixpkgs.nixlore.dev> <58209.rc312493732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58209#discussion_r312748990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58209#discussion_r312749350
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          wrapProgram $out/bin/dunst \
 > +            --add-flags ${escapeShellArg wrapper-args}
 
-But the socket activation seems broken with this approach somehow.
+Fixed it.
