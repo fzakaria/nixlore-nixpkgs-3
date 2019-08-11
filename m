@@ -1,27 +1,17 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mathematica: build fails when sandbox is enabled
-Date: Sun, 11 Aug 2019 16:31:38 +0000
-Message-ID: <66123.c520241702@nixpkgs.nixlore.dev>
-In-Reply-To: <66123@nixpkgs.nixlore.dev>
-References: <66123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: fix build
+Date: Sun, 11 Aug 2019 16:35:22 +0000
+Message-ID: <66229.c520241988@nixpkgs.nixlore.dev>
+In-Reply-To: <66229@nixpkgs.nixlore.dev>
+References: <66229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66123#issuecomment-520241702
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66229#issuecomment-520241988
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce this error here. My environment is like this:
+> Please do not use a custom builder function unless really necessary. I know it's documented as _the way_ with Qt5, but we should avoid it when possible.
 
-```
-$ nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.46, NixOS, 19.03.git.3769819 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-I checked out nixpkgs `57d6508` and tried to install Mathematica from it, and it succeeded.
+Did you mean to comment that on my PR? (context confused)
