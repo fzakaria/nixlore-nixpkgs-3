@@ -1,24 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bugwarrior: depend on jira, remove unused test deps
-Date: Sun, 11 Aug 2019 04:59:18 +0000
-Message-ID: <66234.rc312722890@nixpkgs.nixlore.dev>
-In-Reply-To: <66234.patch.703adfe5436c@nixpkgs.nixlore.dev>
-References: <66234@nixpkgs.nixlore.dev> <66234.patch.703adfe5436c@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.gnu64.stdenv does not build
+Date: Sun, 11 Aug 2019 06:01:29 +0000
+Message-ID: <66288.c520202868@nixpkgs.nixlore.dev>
+In-Reply-To: <66288@nixpkgs.nixlore.dev>
+References: <66288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66234#discussion_r312722890
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66288#issuecomment-520202868
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bugwarrior/default.nix b/pkgs/development/python-modules/bugwarrior/default.nix
-> @@ -12,13 +12,13 @@ buildPythonPackage rec {
->      sha256 = "1pmznka5dxcdjfak0p1yh7lhfbfazmx8g9ysv57lsrkqy4n61qks";
->    };
->  
-> -  buildInputs = [ mock unittest2 nose /* jira megaplan */ ];
-> +  # buildInputs = [ mock unittest2 nose responses oauth2client megaplan ];
->    propagatedBuildInputs = [
+I looked into the issue further. The cause is because while cross-compiling `binutils`, aka `stdenv.cc.bintools`, the `--target` flag is conditionally added depending of the predicate `stdenv.targetPlatform != stdenv.hostPlatform`. It seems, correct me if I am wrong, that the `configure` script will build the tools without platform prefix if `--target` designates the same target triple as the host platform.
 
-This is a bit sloppy. I should remove `responses`.
+Also, equality between attribute sets is intentional. However we do not have functional extensionality, and `stdenv.targetPlatform` contains functions such as `isCompatible`. In this case, because `stdenv.targetPlatform` and `stdenv.hostPlatform` are constructed at different times, the equality check always fails and cross-compilation always kicks in.
