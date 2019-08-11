@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fix ofborg eval
-Date: Sun, 11 Aug 2019 22:12:42 +0000
-Message-ID: <66495.rc312756408@nixpkgs.nixlore.dev>
-In-Reply-To: <66495.patch.f5c793ecb4bf@nixpkgs.nixlore.dev>
-References: <66495@nixpkgs.nixlore.dev> <66495.patch.f5c793ecb4bf@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2019 22:13:18 +0000
+Message-ID: <66495.rc312756437@nixpkgs.nixlore.dev>
+In-Reply-To: <66495.rc312756408@nixpkgs.nixlore.dev>
+References: <66495@nixpkgs.nixlore.dev> <66495.rc312756408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66495#discussion_r312756408
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66495#discussion_r312756437
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -       hydraPlatforms = stdenv.lib.platforms.none;
 > -       broken = true;
 
-This might fix eval, but is it actually broken?
+See https://github.com/NixOS/nixpkgs/pull/66493#issuecomment-520264858
