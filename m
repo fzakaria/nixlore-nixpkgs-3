@@ -1,29 +1,27 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] LTS Haskell 14.0
-Date: Sun, 11 Aug 2019 20:58:19 +0000
-Message-ID: <66468.c520259750@nixpkgs.nixlore.dev>
-In-Reply-To: <66468@nixpkgs.nixlore.dev>
-References: <66468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-options-doc: expose Nix set and add asciidoc variant
+Date: Sun, 11 Aug 2019 21:06:47 +0000
+Message-ID: <66436.rc312754314@nixpkgs.nixlore.dev>
+In-Reply-To: <66436.rc312751110@nixpkgs.nixlore.dev>
+References: <66436@nixpkgs.nixlore.dev> <66436.rc312751110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66468#issuecomment-520259750
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66436#discussion_r312754314
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same error when trying to rebuild system
-```
-...
-while evaluating the attribute 'handled' at <nixpkgs>/pkgs/stdenv/generic/check-meta.nix:250:7:
-while evaluating 'handleEvalIssue' at <nixpkgs>/pkgs/stdenv/generic/check-meta.nix:146:38, called from <nixpkgs>/pkgs/stdenv/generic/check-meta.nix:251:14:
-Package ‘hpack-0.31.2’ in <nixpkgs>/pkgs/development/haskell-modules/hackage-packages.nix:119517 is marked as broken, refusing to evaluate.
+> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+> @@ -88,8 +88,49 @@ let
+> [...]
+>  
+> +  optionsNix = builtins.listToAttrs (map (o: { name = o.name; value = removeAttrs o ["name" "visible" "internal"]; }) optionsList);
+> +
+> +  # TODO: declarations: link to github
+> +  singleAsciiDoc = name: value: ''
+> +    == ${name}
+> +
+> +    ${value.description}
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-```
+We'll need to process those, but this is a good start for options outside of nixos (I don't expect asciidoc to be used in nixos).
