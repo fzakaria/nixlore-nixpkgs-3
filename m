@@ -1,12 +1,12 @@
 From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update noweb (and icon-lang)
-Date: Sun, 11 Aug 2019 05:12:25 +0000
-Message-ID: <53734.rc312723074@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2019 05:13:08 +0000
+Message-ID: <53734.rc312723089@nixpkgs.nixlore.dev>
 In-Reply-To: <53734.rc311502589@nixpkgs.nixlore.dev>
 References: <53734@nixpkgs.nixlore.dev> <53734.rc311502589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r312723074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r312723089
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub {
 
-I’ve emailed Norman. One of us should have some update before too long.
+/cc @nrnrnr for maximum exposure/annoyance.
