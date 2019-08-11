@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: expose more postgresql initdb flags
-Date: Sun, 11 Aug 2019 06:08:16 +0000
-Message-ID: <18829.c520203102@nixpkgs.nixlore.dev>
-In-Reply-To: <18829@nixpkgs.nixlore.dev>
-References: <18829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amazon ec2 and ami fixes
+Date: Sun, 11 Aug 2019 06:09:50 +0000
+Message-ID: <19031.c520203201@nixpkgs.nixlore.dev>
+In-Reply-To: <19031@nixpkgs.nixlore.dev>
+References: <19031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18829#issuecomment-520203102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19031#issuecomment-520203201
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates to this issue, please?
+Are there any updates on this pull request, please?
