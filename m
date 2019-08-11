@@ -1,38 +1,20 @@
-From: "Jean Potier" <jpotier@users.noreply.github.com>
+From: "link2xt" <link2xt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix typo in assert in grafana module
-Date: Sun, 11 Aug 2019 11:15:40 +0000
-Message-ID: <66474.patch.98479675941b@nixpkgs.nixlore.dev>
-In-Reply-To: <66474@nixpkgs.nixlore.dev>
-References: <66474@nixpkgs.nixlore.dev>
+Subject: Re: castxml cannot find stddef.h under nix-shell
+Date: Sun, 11 Aug 2019 11:24:48 +0000
+Message-ID: <66456.c520220399@nixpkgs.nixlore.dev>
+In-Reply-To: <66456@nixpkgs.nixlore.dev>
+References: <66456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66474/commits/98479675941bdfba735fdb8dcc0341cdfc962510
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66456#issuecomment-520220399
+X-GitHub-Login: link2xt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current assert prevents using secretKeyFile entirely
----
- nixos/modules/services/monitoring/grafana.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@teto 
+> ns-3.30 patches pygccxml, not sure if that's to fix this bug or another one.
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index c2f6b585d493..bf1084eecc3a 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -503,12 +503,12 @@ in {
-         message = "Cannot set both adminPassword and adminPasswordFile";
-       }
-       {
--        assertion = cfg.security.secretKeyFile != opt.security.secretKeyFile.default -> cfg.security.secretKeyFile == null;
-+        assertion = cfg.security.secretKey != opt.security.secretKey.default -> cfg.security.secretKeyFile == null;
-         message = "Cannot set both secretKey and secretKeyFile";
-       }
-       {
-         assertion = cfg.smtp.password != opt.smtp.password.default -> cfg.smtp.passwordFile == null;
--        message = "Cannot set both password and secretKeyFile";
-+        message = "Cannot set both password and passwordFile";
-       }
-     ];
- 
+There is no bug outside `nix-shell`, so ns-3 doesn't even need to fix it. But how can ns-3 patch pygccxml if pygccxml is not even a part of ns-3? Can you link to something about ns-3 patching pygccxml?
+
+By the way, ns-3 bindings build successfully in this Vagrant setup, which uses pybindgen from pypi: https://gitlab.com/nsnam/ns-3-dev/merge_requests/14
