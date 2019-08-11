@@ -1,40 +1,67 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.ocsigen-toolkit: 2.0.0 -> 2.2.0
-Date: Sun, 11 Aug 2019 08:07:01 +0000
-Message-ID: <66467.patch.82db66861528@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.ocsigen-start: 1.5.0 -> 1.8.0
+Date: Sun, 11 Aug 2019 08:07:02 +0000
+Message-ID: <66467.patch.08f438fe5029@nixpkgs.nixlore.dev>
 In-Reply-To: <66467@nixpkgs.nixlore.dev>
 References: <66467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66467/commits/82db6686152845c213878f5cb709d0bc3083f98c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66467/commits/08f438fe50299819b1ea0987372b4da62ac03400
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ocaml-modules/ocsigen-start/default.nix    | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
-index 4e46c1534d80..6c9e72f95d75 100644
---- a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
-@@ -5,7 +5,7 @@
- stdenv.mkDerivation rec {
-  pname = "ocsigen-toolkit";
-  name = "ocaml${ocaml.version}-${pname}-${version}";
-- version = "2.0.0";
-+ version = "2.2.0";
+diff --git a/pkgs/development/ocaml-modules/ocsigen-start/default.nix b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
+index 4bc9b7f8629e..1287c9b80b57 100644
+--- a/pkgs/development/ocaml-modules/ocsigen-start/default.nix
++++ b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
+@@ -1,14 +1,13 @@
+-{ stdenv, fetchFromGitHub, buildOcaml, ocsigen-toolkit, eliom, ocaml_pcre, pgocaml, macaque, safepass, yojson, ocsigen_deriving, ocsigen_server
++{ stdenv, fetchFromGitHub, ocaml, findlib, ocsigen-toolkit, eliom, ocaml_pcre, pgocaml, macaque, safepass, yojson, ocsigen_deriving, ocsigen_server
+ , js_of_ocaml-camlp4
+ , resource-pooling
+ }:
  
-  propagatedBuildInputs = [ calendar eliom js_of_ocaml-ppx_deriving_json ];
-  buildInputs = [ ocaml findlib opaline ];
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+-buildOcaml rec
+-{
+-  name = "ocsigen-start";
+-  version = "1.5.0";
++stdenv.mkDerivation rec {
++  name = "ocaml${ocaml.version}-ocsigen-start-${version}";
++  version = "1.8.0";
+ 
+-  buildInputs = [ eliom js_of_ocaml-camlp4 ];
++  buildInputs = [ ocaml findlib eliom js_of_ocaml-camlp4 ];
+   propagatedBuildInputs = [ pgocaml macaque safepass ocaml_pcre ocsigen-toolkit yojson ocsigen_deriving ocsigen_server resource-pooling ];
+ 
+   patches = [ ./templates-dir.patch ];
+@@ -16,12 +15,14 @@ buildOcaml rec
+   postPatch = ''
+   substituteInPlace "src/os_db.ml" --replace "citext" "text"
+   '';
++
++  createFindlibDestdir = true;
+   
+   src = fetchFromGitHub {
      owner = "ocsigen";
-     repo = pname;
+-    repo = name;
++    repo = "ocsigen-start";
      rev = version;
--    sha256 = "0gkiqw3xi31l9q9h89fnr5gfmxi9w9lg9rlv16h4ssjgrgq3y5cw";
-+    sha256 = "0qy6501jf81qcmkbicgrb1x4pxsjkhr40plwdn09w37d8vx9va3s";
+-    sha256 = "07478hz5jhxb242hfr808516k81vdbzj4j6cycvls3b9lzbyszha";
++    sha256 = "0h5gp06vxy6jpppz1x840gyf9viiy7lic7spx7fxldpy2jpv058s";
    };
  
-   createFindlibDestdir = true;
+   meta = {
+@@ -31,6 +32,7 @@ buildOcaml rec
+      An Eliom application skeleton, ready to use to build your own application with users, (pre)registration, notifications, etc.
+       '';
+     license = stdenv.lib.licenses.lgpl21;
++    inherit (ocaml.meta) platforms;
+     maintainers = [ stdenv.lib.maintainers.gal_bolle ];
+   };
+ 
