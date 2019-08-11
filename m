@@ -1,38 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "link2xt" <link2xt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Packages for the python coreapi client
-Date: Sun, 11 Aug 2019 11:29:19 +0000
-Message-ID: <66391.c520220653@nixpkgs.nixlore.dev>
-In-Reply-To: <66391@nixpkgs.nixlore.dev>
-References: <66391@nixpkgs.nixlore.dev>
+Subject: Re: castxml cannot find stddef.h under nix-shell
+Date: Sun, 11 Aug 2019 11:36:20 +0000
+Message-ID: <66456.c520221079@nixpkgs.nixlore.dev>
+In-Reply-To: <66456@nixpkgs.nixlore.dev>
+References: <66456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391#issuecomment-520220653
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66456#issuecomment-520221079
+X-GitHub-Login: link2xt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a little confused over the necessity of `rm`ing the files from `coreschema` - it seems to remove functionality.
-
-The tests for `coreschema` can be enabled in a similar way as above:
-
+The bug is not even about `pygccxml`, I have reduced it to `castxml` only:
 ```
-  src = fetchFromGitHub {
-    repo = "python-coreschema";
-    owner = "core-api";
-    rev = version;
-    sha256 = "027pc753mkgbb3r1v1x7dsdaarq93drx0f79ppvw9pfkcjcq6wb1";
-  };
+#!/usr/bin/env nix-shell
+#!nix-shell -i sh -p castxml
+cat >example.cc <<EOF
+#include <wchar.h>
+EOF
+castxml
+castxml --castxml-cc-gnu gcc example.cc
 ```
-
-and
-
+Output:
 ```
-  checkInputs = [ pytest ];
-  checkPhase = ''
-    mv coreschema coreschema.hidden
-    pytest tests
-  '';
+$ ./example
+warning: argument unused during compilation: '-nostdlibinc' [-Wunused-command-line-argument]
+In file included from example.cc:1:
+/nix/store/bniand9afisrgrsfi7kr093334iv3ibv-glibc-2.27-dev/include/wchar.h:35:10: fatal error: 'stddef.h' file not found
+#include <stddef.h>
+         ^~~~~~~~~~
+1 error generated.
 ```
-
-However these naturally include tests for the modules you've `rm`ed, which of course fail because they can't find the files. But if you leave those files _in_, the tests pass 100% for me, and what's more the tests for `coreapi`, depending on _it_, pass 100%. So this would seem to indicate that it's functioning properly (this is python 3.7). What exactly is the problem you're having with these files present?
