@@ -1,28 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/systemd: install sysctl snippets
-Date: Sun, 11 Aug 2019 14:40:07 +0000
-Message-ID: <66482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/sysctl: rename /etc/sysctl.d/nixos.conf -> 60-nixos.conf
+Date: Sun, 11 Aug 2019 14:40:08 +0000
+Message-ID: <66482.patch.e5965bd48973@nixpkgs.nixlore.dev>
+In-Reply-To: <66482@nixpkgs.nixlore.dev>
+References: <66482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66482/commits/e5965bd4897310d1f99ad75f51ef99f1f0e2c274
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-systemd provides two sysctl snippets, 50-coredump.conf and
-50-default.conf.
-
-Apart from some loose reverse path filtering and source routing
-filtering, this enables fq_codel as a packet scheduler to fight
-bufferbloat, and configures systemd-coredump properly.
-
-Let's start using these, like other distros already do for quite some
-time, and remove those duplicate `boot.kernel.sysctl` options we
-previously did set.
-
-In the case of rp_filter (which systemd would set to 2 (loose)), make
-our overrides to "1" more explicit.
 
 sysctl.d(5) recommends prefixing all filenames in /etc/sysctl.d with a
 two-digit number and a dash, to simplify the ordering of the files.
@@ -31,25 +19,48 @@ Some packages provide custom files, often with "50-" prefix.
 To ensure user-supplied configuration takes precedence over the one
 specified via `boot.kernel.sysctl`, prefix the file generated there with
 "60-".
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66482
-base-commit: 368be910fca1866635a6e452f5d19553e49fab6c
+ nixos/doc/manual/release-notes/rl-1909.xml | 8 ++++++++
+ nixos/modules/config/sysctl.nix            | 4 ++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index ca2f26ec4a82..4fe82e10ae6d 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -435,6 +435,14 @@
+      idiom or extract that anonymous mapping function to a named one. Both can still be used
+      but <literal>lib.forEach</literal> is preferred over <literal>lib.flip map</literal>.
+     </para>
++    <para>
++      The <literal>/etc/sysctl.d/nixos.conf</literal> file containing all the options set via
++      <link linkend="opt-boot.kernel.sysctl">boot.kernel.sysctl</link> was moved to
++      <literal>/etc/sysctl.d/60-nixos.conf</literal>, as
++      <citerefentry><refentrytitle>sysctl.d</refentrytitle><manvolnum>5</manvolnum></citerefentry>
++      recommends prefixing all filenames in <literal>/etc/sysctl.d</literal> with a
++      two-digit number and a dash to simplify the ordering of the files.
++    </para>
+    </listitem>
+   </itemizedlist>
+  </section>
+diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+index 0c6a7e2431aa..112e5e744d4c 100644
+--- a/nixos/modules/config/sysctl.nix
++++ b/nixos/modules/config/sysctl.nix
+@@ -42,14 +42,14 @@ in
+ 
+   config = {
+ 
+-    environment.etc."sysctl.d/nixos.conf".text =
++    environment.etc."sysctl.d/60-nixos.conf".text =
+       concatStrings (mapAttrsToList (n: v:
+         optionalString (v != null) "${n}=${if v == false then "0" else toString v}\n"
+       ) config.boot.kernel.sysctl);
+ 
+     systemd.services.systemd-sysctl =
+       { wantedBy = [ "multi-user.target" ];
+-        restartTriggers = [ config.environment.etc."sysctl.d/nixos.conf".source ];
++        restartTriggers = [ config.environment.etc."sysctl.d/60-nixos.conf".source ];
+       };
+ 
+     # Enable hardlink and symlink restrictions.  See
