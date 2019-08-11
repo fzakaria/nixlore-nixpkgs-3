@@ -1,146 +1,188 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/tests/subversion: drop unreferenced/unmaintained test
-Date: Sun, 11 Aug 2019 21:33:38 +0000
-Message-ID: <66492.patch.1dcf51f8eb27@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/systemhealth: drop unmaintained module
+Date: Sun, 11 Aug 2019 21:33:39 +0000
+Message-ID: <66492.patch.265163da07cb@nixpkgs.nixlore.dev>
 In-Reply-To: <66492@nixpkgs.nixlore.dev>
 References: <66492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66492/commits/1dcf51f8eb27ad0387ffb3061d3bf5516e89845f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66492/commits/265163da07cb1045af26613cf6f218ebd9548fc1
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/subversion.nix | 121 -------------------------------------
- 1 file changed, 121 deletions(-)
- delete mode 100644 nixos/tests/subversion.nix
+ nixos/doc/manual/release-notes/rl-1909.xml    |   5 +
+ nixos/modules/module-list.nix                 |   1 -
+ .../services/monitoring/systemhealth.nix      | 133 ------------------
+ 3 files changed, 5 insertions(+), 134 deletions(-)
+ delete mode 100644 nixos/modules/services/monitoring/systemhealth.nix
 
-diff --git a/nixos/tests/subversion.nix b/nixos/tests/subversion.nix
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index e0f71aadaba5..d862981c8f3d 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -263,6 +263,11 @@
+        <literal>false</literal>.
+      </para>
+    </listitem>
++   <listitem>
++     <para>
++       The <option>services.systemhealth</option> module has been removed from nixpkgs due to lack of maintainer.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 87fcce875253..f0122f1c886c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -519,7 +519,6 @@
+   ./services/monitoring/scollector.nix
+   ./services/monitoring/smartd.nix
+   ./services/monitoring/sysstat.nix
+-  ./services/monitoring/systemhealth.nix
+   ./services/monitoring/teamviewer.nix
+   ./services/monitoring/telegraf.nix
+   ./services/monitoring/thanos.nix
+diff --git a/nixos/modules/services/monitoring/systemhealth.nix b/nixos/modules/services/monitoring/systemhealth.nix
 deleted file mode 100644
-index e7b99b10602a..000000000000
---- a/nixos/tests/subversion.nix
+index 32d4314d5f77..000000000000
+--- a/nixos/modules/services/monitoring/systemhealth.nix
 +++ /dev/null
-@@ -1,121 +0,0 @@
--import ./make-test.nix ({ pkgs, ...} : 
+@@ -1,133 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
 -
 -let
+-  cfg = config.services.systemhealth;
 -
--  # Build some packages with coverage instrumentation.
--  overrides = pkgs:
--    with pkgs.stdenvAdapters;
--    let
--      do = pkg: pkg.override (args: {
--        stdenv = addCoverageInstrumentation args.stdenv;
--      });
--    in
--      rec {
--        apr = do pkgs.apr;
--        aprutil = do pkgs.aprutil;
--        apacheHttpd = do pkgs.apacheHttpd;
--        mod_python = do pkgs.mod_python;
--        subversion = do pkgs.subversion;
--
--        # To build the kernel with coverage instrumentation, we need a
--        # special patch to make coverage data available under /proc.
--        linux = pkgs.linux.override (orig: {
--          stdenv = overrideInStdenv pkgs.stdenv [ pkgs.keepBuildTree ];
--          extraConfig =
--            ''
--              GCOV_KERNEL y
--              GCOV_PROFILE_ALL y
--            '';
--        });
--      };
--
--in
--
--{
--  name = "subversion";
--  meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [ eelco ];
+-  systemhealth = with pkgs; stdenv.mkDerivation {
+-    name = "systemhealth-1.0";
+-    src = fetchurl {
+-      url = "https://www.brianlane.com/downloads/systemhealth/systemhealth-1.0.tar.bz2";
+-      sha256 = "1q69lz7hmpbdpbz36zb06nzfkj651413n9icx0njmyr3xzq1j9qy";
+-    };
+-    buildInputs = [ python ];
+-    installPhase = ''
+-      mkdir -p $out/bin
+-      # Make it work for kernels 3.x, not so different than 2.6
+-      sed -i 's/2\.6/4.0/' system_health.py
+-      cp system_health.py $out/bin
+-    '';
 -  };
 -
--  nodes =
--    { webserver =
--        { ... }:
+-  rrdDir = "/var/lib/health/rrd";
+-  htmlDir = "/var/lib/health/html";
 -
--        {
--          services.httpd.enable = true;
--          services.httpd.adminAddr = "e.dolstra@tudelft.nl";
--          services.httpd.extraSubservices =
--            [ { function = import <services/subversion>;
--                urlPrefix = "";
--                dataDir = "/data/subversion";
--                userCreationDomain = "192.168.0.0/16";
--              }
--            ];
--          nixpkgs.config.packageOverrides = overrides;
--        };
+-  configFile = rrdDir + "/.syshealthrc";
+-  # The program will try to read $HOME/.syshealthrc, so we set the proper home.
+-  command = "HOME=${rrdDir} ${systemhealth}/bin/system_health.py";
 -
--      client =
--        { pkgs, ... }:
+-  cronJob = ''
+-    */5 * * * * wwwrun ${command} --log
+-    5 * * * * wwwrun ${command} --graph
+-  '';
 -
--        {
--          environment.systemPackages = [ pkgs.subversion ];
--          nixpkgs.config.packageOverrides = overrides;
--        };
+-  nameEqualName = s: "${s} = ${s}";
+-  interfacesSection = concatStringsSep "\n" (map nameEqualName cfg.interfaces);
 -
+-  driveLine = d: "${d.path} = ${d.name}";
+-  drivesSection = concatStringsSep "\n" (map driveLine cfg.drives);
+-
+-in
+-{
+-  options = {
+-    services.systemhealth = {
+-      enable = mkOption {
+-        default = false;
+-        description = ''
+-          Enable the system health monitor and its generation of graphs.
+-        '';
+-      };
+-
+-      urlPrefix = mkOption {
+-        default = "/health";
+-        description = ''
+-          The URL prefix under which the System Health web pages appear in httpd.
+-        '';
+-      };
+-
+-      interfaces = mkOption {
+-        default = [ "lo" ];
+-        example = [ "lo" "eth0" "eth1" ];
+-        description = ''
+-          Interfaces to monitor (minimum one).
+-        '';
+-      };
+-
+-      drives = mkOption {
+-        default = [ ];
+-        example = [ { name = "root"; path = "/"; } ];
+-        description = ''
+-          Drives to monitor.
+-        '';
+-      };
 -    };
+-  };
 -
--  testScript =
--    ''
--      startAll;
+-  config = mkIf cfg.enable {
+-    services.cron.systemCronJobs = [ cronJob ];
 -
--      $webserver->waitForOpenPort(80);
+-    system.activationScripts.systemhealth = stringAfter [ "var" ]
+-      ''
+-        mkdir -p ${rrdDir} ${htmlDir}
+-        chown wwwrun:wwwrun ${rrdDir} ${htmlDir}
 -
--      print STDERR $client->succeed("svn --version");
+-        cat >${configFile} << EOF
+-        [paths]
+-        rrdtool = ${pkgs.rrdtool}/bin/rrdtool
+-        loadavg_rrd = loadavg
+-        ps = /run/current-system/sw/bin/ps
+-        df = /run/current-system/sw/bin/df
+-        meminfo_rrd = meminfo
+-        uptime_rrd = uptime
+-        rrd_path = ${rrdDir}
+-        png_path = ${htmlDir}
 -
--      print STDERR $client->succeed("curl --fail http://webserver/");
+-        [processes]
 -
--      # Create a new user through the web interface.
--      $client->succeed("curl --fail -F username=alice -F fullname='Alice Lastname' -F address=alice\@example.org -F password=foobar -F password_again=foobar http://webserver/repoman/adduser");
+-        [interfaces]
+-        ${interfacesSection}
 -
--      # Let Alice create a new repository.
--      $client->succeed("curl --fail -u alice:foobar --form repo=xyzzy --form description=Xyzzy http://webserver/repoman/create");
+-        [drives]
+-        ${drivesSection}
 -
--      $client->succeed("curl --fail http://webserver/") =~ /alice/ or die;
+-        [graphs]
+-        width = 400
+-        time = ['-3hours', '-32hours', '-8days', '-5weeks', '-13months']
+-        height = 100
 -
--      # Let Alice do a checkout.
--      my $svnFlags = "--non-interactive --username alice --password foobar";
--      $client->succeed("svn co $svnFlags http://webserver/repos/xyzzy wc");
--      $client->succeed("echo hello > wc/world");
--      $client->succeed("svn add wc/world");
--      $client->succeed("svn ci $svnFlags -m 'Added world.' wc/world");
+-        [external]
 -
--      # Create a new user on the server through the create-user.pl script.
--      $webserver->execute("svn-server-create-user.pl bob bob\@example.org Bob");
--      $webserver->succeed("svn-server-resetpw.pl bob fnord");
--      $client->succeed("curl --fail http://webserver/") =~ /bob/ or die;
+-        EOF
 -
--      # Bob should not have access to the repo.
--      my $svnFlagsBob = "--non-interactive --username bob --password fnord";
--      $client->fail("svn co $svnFlagsBob http://webserver/repos/xyzzy wc2");
+-        chown wwwrun:wwwrun ${configFile}
 -
--      # Bob should not be able change the ACLs of the repo.
--      # !!! Repoman should really return a 403 here.
--      $client->succeed("curl --fail -u bob:fnord -F description=Xyzzy -F readers=alice,bob -F writers=alice -F watchers= -F tardirs= http://webserver/repoman/update/xyzzy")
--          =~ /not authorised/ or die;
+-        ${pkgs.su}/bin/su -s "/bin/sh" -c "${command} --check" wwwrun
+-        ${pkgs.su}/bin/su -s "/bin/sh" -c "${command} --html" wwwrun
+-      '';
 -
--      # Give Bob access.
--      $client->succeed("curl --fail -u alice:foobar -F description=Xyzzy -F readers=alice,bob -F writers=alice -F watchers= -F tardirs= http://webserver/repoman/update/xyzzy");
+-    services.httpd.extraSubservices = [
+-      { function = f: {
+-          extraConfig = ''
+-            Alias ${cfg.urlPrefix} ${htmlDir}
 -
--      # So now his checkout should succeed.
--      $client->succeed("svn co $svnFlagsBob http://webserver/repos/xyzzy wc2");
--
--      # Test ViewVC and WebSVN
--      $client->succeed("curl --fail -u alice:foobar http://webserver/viewvc/xyzzy");
--      $client->succeed("curl --fail -u alice:foobar http://webserver/websvn/xyzzy");
--      $client->succeed("curl --fail -u alice:foobar http://webserver/repos-xml/xyzzy");
--
--      # Stop Apache to gather all the coverage data.
--      $webserver->stopJob("httpd");
--    '';
--
--})
+-            <Directory ${htmlDir}>
+-                Order allow,deny
+-                Allow from all
+-            </Directory>
+-          '';
+-        };
+-      }
+-    ];
+-  };
+-}
