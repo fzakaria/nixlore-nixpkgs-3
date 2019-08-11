@@ -1,40 +1,38 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.buildStackProject: Pass nativeBuildInputs
-Date: Sun, 11 Aug 2019 11:28:16 +0000
-Message-ID: <66475.patch.18a95439ec26@nixpkgs.nixlore.dev>
-In-Reply-To: <66475@nixpkgs.nixlore.dev>
-References: <66475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Packages for the python coreapi client
+Date: Sun, 11 Aug 2019 11:29:19 +0000
+Message-ID: <66391.c520220653@nixpkgs.nixlore.dev>
+In-Reply-To: <66391@nixpkgs.nixlore.dev>
+References: <66391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66475/commits/18a95439ec26f05b914f87b826bfd8366aa72436
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391#issuecomment-520220653
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-stack-builder.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+I'm a little confused over the necessity of `rm`ing the files from `coreschema` - it seems to remove functionality.
 
-diff --git a/pkgs/development/haskell-modules/generic-stack-builder.nix b/pkgs/development/haskell-modules/generic-stack-builder.nix
-index 184d45eda445..96774f71730f 100644
---- a/pkgs/development/haskell-modules/generic-stack-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-stack-builder.nix
-@@ -2,6 +2,7 @@
- , cacert, stack, makeSetupHook, lib }@depArgs:
- 
- { buildInputs ? []
-+, nativeBuildInputs ? []
- , extraArgs ? []
- , LD_LIBRARY_PATH ? []
- , ghc ? depArgs.ghc
-@@ -22,7 +23,8 @@ in stdenv.mkDerivation (args // {
-   buildInputs = buildInputs
-     ++ lib.optional (stdenv.hostPlatform.libc == "glibc") glibcLocales;
- 
--  nativeBuildInputs = [ ghc pkgconfig stack stackHook ];
-+  nativeBuildInputs = nativeBuildInputs
-+    ++ [ ghc pkgconfig stack stackHook ];
- 
-   STACK_PLATFORM_VARIANT = "nix";
-   STACK_IN_NIX_SHELL = 1;
+The tests for `coreschema` can be enabled in a similar way as above:
+
+```
+  src = fetchFromGitHub {
+    repo = "python-coreschema";
+    owner = "core-api";
+    rev = version;
+    sha256 = "027pc753mkgbb3r1v1x7dsdaarq93drx0f79ppvw9pfkcjcq6wb1";
+  };
+```
+
+and
+
+```
+  checkInputs = [ pytest ];
+  checkPhase = ''
+    mv coreschema coreschema.hidden
+    pytest tests
+  '';
+```
+
+However these naturally include tests for the modules you've `rm`ed, which of course fail because they can't find the files. But if you leave those files _in_, the tests pass 100% for me, and what's more the tests for `coreapi`, depending on _it_, pass 100%. So this would seem to indicate that it's functioning properly (this is python 3.7). What exactly is the problem you're having with these files present?
