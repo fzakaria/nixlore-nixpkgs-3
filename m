@@ -1,64 +1,21 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ec2-instance-connect-cli: init at 1.0.0
-Date: Sun, 11 Aug 2019 07:38:19 +0000
-Message-ID: <66466.patch.27ced7ddbd72@nixpkgs.nixlore.dev>
-In-Reply-To: <66466@nixpkgs.nixlore.dev>
-References: <66466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update aws python packages: botocore, boto3, awscli, moto
+Date: Sun, 11 Aug 2019 07:42:46 +0000
+Message-ID: <66465.c520207599@nixpkgs.nixlore.dev>
+In-Reply-To: <66465@nixpkgs.nixlore.dev>
+References: <66465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66466/commits/27ced7ddbd72782ffb2f9dfd588b1ecaf7c354fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66465#issuecomment-520207599
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ec2-instance-connect-cli/default.nix      | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/security/ec2-instance-connect-cli/default.nix
+Current nix-review status:
 
-diff --git a/pkgs/tools/security/ec2-instance-connect-cli/default.nix b/pkgs/tools/security/ec2-instance-connect-cli/default.nix
-new file mode 100644
-index 000000000000..1586d062bce5
---- /dev/null
-+++ b/pkgs/tools/security/ec2-instance-connect-cli/default.nix
-@@ -0,0 +1,25 @@
-+{ buildPythonPackage, fetchPypi, lib, botocore }:
-+
-+buildPythonPackage rec {
-+  pname = "ec2-instance-connect-cli";
-+  version = "1.0.0";
-+
-+  src = fetchPypi {
-+    pname = "ec2instanceconnectcli";
-+    inherit version;
-+    sha256 = "1s4xya5ddlv9vbbn62lhcspl4g1fjqhh5nq2snbmliqssmw8r0fw";
-+  };
-+
-+  propagatedBuildInputs = [ botocore ];
-+
-+  postInstall = ''
-+    rm -v $out/bin/*.cmd
-+  '';
-+
-+  meta = {
-+    homepage = https://aws.amazon.com/cli/;
-+    description = "An all-in-one client for EC2 Instance Connect that handles key brokerage and establishing connection to EC2 Instances";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ thefloweringash ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4a60b3af852..09305c3ccf0e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -808,6 +808,8 @@ in
- 
-   dpt-rp1-py = callPackage ../tools/misc/dpt-rp1-py { };
- 
-+  ec2-instance-connect-cli = python3Packages.callPackage ../tools/security/ec2-instance-connect-cli { };
-+
-   ecdsautils = callPackage ../tools/security/ecdsautils { };
- 
-   sedutil = callPackage ../tools/security/sedutil { };
+29 package failed to build:
+aws-sam-cli csvs-to-sqlite elasticsearch-curator nixops_1_6_1 python27Packages.cufflinks python27Packages.gensim python27Packages.paperspace python37Packages.acoustics python37Packages.aplpy python37Packages.blaze python37Packages.cufflinks python37Packages.dask-glm python37Packages.dask-ml python37Packages.dask-xgboost python37Packages.datashader python37Packages.dftfit python37Packages.ibis-framework python37Packages.imbalanced-learn python37Packages.intake python37Packages.odo python37Packages.optuna python37Packages.osmnx python37Packages.paperspace python37Packages.scikit-bio python37Packages.starfish python37Packages.streamz python37Packages.sunpy python37Packages.trackpy python37Packages.xgboost
+
+151 package were build:
+aws-google-auth aws_shell awscli awsebcli awslogs buildbot buildbot-full buildbot-ui credstash iceshelf luigi nixops nixopsUnstable poretools python27Packages.PyLTI python27Packages.Quandl python27Packages.altair python27Packages.atomman python27Packages.awkward python27Packages.aws-adfs python27Packages.aws-sam-translator python27Packages.aws-xray-sdk python27Packages.bkcharts python27Packages.bokeh python27Packages.boto3 python27Packages.botocore python27Packages.cartopy python27Packages.celery python27Packages.cfn-lint python27Packages.chalice python27Packages.credstash python27Packages.csvs-to-sqlite python27Packages.djmail python27Packages.drms python27Packages.fastparquet python27Packages.fiona python27Packages.flowlogs_reader python27Packages.fs-s3fs python27Packages.geopandas python27Packages.google_cloud_bigquery python27Packages.google_cloud_monitoring python27Packages.histbook python27Packages.holoviews python27Packages.hvplot python27Packages.imbalanced-learn python27Packages.mapsplotlib python27Packages.moto python27Packages.pandas python27Packages.panel python27Packages.partd python27Packages.pvlib python27Packages.pyarrow python27Packages.pymatgen python27Packages.pytrends python27Packages.rasterio python27Packages.s3fs python27Packages.s3transfer python27Packages.scrapy python27Packages.seaborn python27Packages.serverlessrepo python27Packages.smart_open python27Packages.statsmodels python27Packages.sumo python27Packages.tablib python27Packages.tiros python27Packages.trackpy python27Packages.uproot python27Packages.uproot-methods python27Packages.vega python27Packages.vega_datasets python27Packages.vidstab python27Packages.warrant python37Packages.Quandl python37Packages.altair python37Packages.atomman python37Packages.awkward python37Packages.aws-adfs python37Packages.aws-sam-translator python37Packages.aws-xray-sdk python37Packages.bkcharts python37Packages.bokeh python37Packages.boto3 python37Packages.botocore python37Packages.buildbot-plugins.console-view python37Packages.buildbot-plugins.grid-view python37Packages.buildbot-plugins.waterfall-view python37Packages.buildbot-plugins.wsgi-dashboards python37Packages.caffe python37Packages.cartopy python37Packages.celery python37Packages.cfn-lint python37Packages.chalice python37Packages.dask python37Packages.dask-image python37Packages.dask-jobqueue python37Packages.dask-mpi python37Packages.distributed python37Packages.djmail python37Packages.drms python37Packages.fastparquet python37Packages.fiona python37Packages.flowlogs_reader python37Packages.fs-s3fs python37Packages.gensim python37Packages.geopandas python37Packages.glymur python37Packages.google_cloud_bigquery python37Packages.google_cloud_monitoring python37Packages.histbook python37Packages.holoviews python37Packages.hvplot python37Packages.image-match python37Packages.lammps-cython python37Packages.moto python37Packages.pandas python37Packages.panel python37Packages.partd python37Packages.pims python37Packages.pvlib python37Packages.pyarrow python37Packages.pyfftw python37Packages.pymatgen python37Packages.pymatgen-lammps python37Packages.pymc3 python37Packages.pynamodb python37Packages.pytrends python37Packages.rasterio python37Packages.rl-coach python37Packages.s3fs python37Packages.s3transfer python37Packages.scikitimage python37Packages.scrapy python37Packages.seaborn python37Packages.serverlessrepo python37Packages.slicedimage python37Packages.smart_open python37Packages.statsmodels python37Packages.stumpy python37Packages.sumo python37Packages.tablib python37Packages.tiros python37Packages.uproot python37Packages.uproot-methods python37Packages.vega python37Packages.vega_datasets python37Packages.vidstab python37Packages.warrant python37Packages.wrf-python python37Packages.xarray s4cmd visidata
