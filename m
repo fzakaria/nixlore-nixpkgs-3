@@ -1,37 +1,40 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocsigen-start: 1.5.0 -> 1.8.0; ocsigen-toolkit: 2.0.0 -> 2.2.0
-Date: Sun, 11 Aug 2019 08:07:00 +0000
-Message-ID: <66467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.ocsigen-toolkit: 2.0.0 -> 2.2.0
+Date: Sun, 11 Aug 2019 08:07:01 +0000
+Message-ID: <66467.patch.82db66861528@nixpkgs.nixlore.dev>
+In-Reply-To: <66467@nixpkgs.nixlore.dev>
+References: <66467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66467/commits/82db6686152845c213878f5cb709d0bc3083f98c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with recent js-of-ocaml
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @FlorentBecker
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66467
-base-commit: fba7d8e27fe8cd7edd7dd9ffee43ffbd14df3e51
+ pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
+index 4e46c1534d80..6c9e72f95d75 100644
+--- a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
++++ b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
+@@ -5,7 +5,7 @@
+ stdenv.mkDerivation rec {
+  pname = "ocsigen-toolkit";
+  name = "ocaml${ocaml.version}-${pname}-${version}";
+- version = "2.0.0";
++ version = "2.2.0";
+ 
+  propagatedBuildInputs = [ calendar eliom js_of_ocaml-ppx_deriving_json ];
+  buildInputs = [ ocaml findlib opaline ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     owner = "ocsigen";
+     repo = pname;
+     rev = version;
+-    sha256 = "0gkiqw3xi31l9q9h89fnr5gfmxi9w9lg9rlv16h4ssjgrgq3y5cw";
++    sha256 = "0qy6501jf81qcmkbicgrb1x4pxsjkhr40plwdn09w37d8vx9va3s";
+   };
+ 
+   createFindlibDestdir = true;
