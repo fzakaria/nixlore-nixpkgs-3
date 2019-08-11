@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim-plugins: don't override default phases
-Date: Thu, 08 Aug 2019 23:10:58 +0000
-Message-ID: <33203.c519719510@nixpkgs.nixlore.dev>
-In-Reply-To: <33203@nixpkgs.nixlore.dev>
-References: <33203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] webkitgtk: Fix webkitgtk for macOS
+Date: Sun, 11 Aug 2019 06:09:42 +0000
+Message-ID: <33307.c520203190@nixpkgs.nixlore.dev>
+In-Reply-To: <33307@nixpkgs.nixlore.dev>
+References: <33307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33203#issuecomment-519719510
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33307#issuecomment-520203190
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 is this still relevant now that we have the overrides.nix?
+Are there any updates on this pull request, please?
