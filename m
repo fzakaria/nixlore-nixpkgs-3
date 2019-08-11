@@ -1,171 +1,193 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/systemd: install sysctl snippets
-Date: Sun, 11 Aug 2019 14:40:09 +0000
-Message-ID: <66482.patch.9be0327a4975@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/systemd: remove separate coredump module
+Date: Sun, 11 Aug 2019 14:40:10 +0000
+Message-ID: <66482.patch.bafc25691596@nixpkgs.nixlore.dev>
 In-Reply-To: <66482@nixpkgs.nixlore.dev>
 References: <66482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66482/commits/9be0327a4975e219957d5108b3753a7640c4a9e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66482/commits/bafc25691596caf2f6e034cbe5933fdd90a92b6a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd provides two sysctl snippets, 50-coredump.conf and
-50-default.conf.
-
-These enable:
- - Loose reverse path filtering
- - Source route filtering
- - `fq_codel` as a packet scheduler (this helps to fight bufferbloat)
-
-This also configures the kernel to pass coredumps to `systemd-coredump`.
-These sysctl snippets can be found in `/etc/sysctl.d/50-*.conf`,
-and overridden via `boot.kernel.sysctl`
-(which will place the parameters in `/etc/sysctl.d/60-nixos.conf`.
-
-Let's start using these, like other distros already do for quite some
-time, and remove those duplicate `boot.kernel.sysctl` options we
-previously did set.
-
-In the case of rp_filter (which systemd would set to 2 (loose)), make
-our overrides to "1" more explicit.
 ---
- nixos/doc/manual/release-notes/rl-1909.xml    | 24 +++++++++++++++++++
- nixos/modules/config/sysctl.nix               |  6 -----
- nixos/modules/profiles/hardened.nix           | 16 ++++---------
- nixos/modules/system/boot/systemd.nix         |  4 ++++
- .../virtualisation/google-compute-config.nix  | 10 ++------
- 5 files changed, 35 insertions(+), 25 deletions(-)
+ nixos/doc/manual/release-notes/rl-1909.xml | 10 ++++
+ nixos/modules/module-list.nix              |  1 -
+ nixos/modules/rename.nix                   |  1 +
+ nixos/modules/system/boot/coredump.nix     | 66 ----------------------
+ nixos/modules/system/boot/systemd.nix      | 21 +++++++
+ 5 files changed, 32 insertions(+), 67 deletions(-)
+ delete mode 100644 nixos/modules/system/boot/coredump.nix
 
 diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 4fe82e10ae6d..e63a6d10a86a 100644
+index e63a6d10a86a..4ad81f42b4b2 100644
 --- a/nixos/doc/manual/release-notes/rl-1909.xml
 +++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -444,6 +444,30 @@
-       two-digit number and a dash to simplify the ordering of the files.
-     </para>
+@@ -468,6 +468,16 @@
+      (which will place the parameters in <literal>/etc/sysctl.d/60-nixos.conf</literal>).
+      </para>
     </listitem>
 +   <listitem>
 +    <para>
-+      We now install the sysctl snippets shipped with systemd.
-+    <itemizedlist>
-+     <para>This enables:</para>
-+     <listitem>
-+      <para>Loose reverse path filtering</para>
-+     </listitem>
-+     <listitem>
-+      <para>Source route filtering</para>
-+     </listitem>
-+     <listitem>
-+      <para>
-+       <literal>fq_codel</literal> as a packet scheduler (this helps to fight bufferbloat)
-+      </para>
-+     </listitem>
-+    </itemizedlist>
-+
-+     This also configures the kernel to pass coredumps to <literal>systemd-coredump</literal>.
-+     These sysctl snippets can be found in <literal>/etc/sysctl.d/50-*.conf</literal>,
-+     and overridden via <link linkend="opt-boot.kernel.sysctl">boot.kernel.sysctl</link>
-+     (which will place the parameters in <literal>/etc/sysctl.d/60-nixos.conf</literal>).
-+     </para>
++      Coredumps are now acquired by <literal>systemd-coredump</literal> by default.
++      <literal>systemd-coredump</literal> behaviour can still be modified via
++      <option>systemd.coredump.extraConfig</option>.
++      To stick to the old behaviour (having the kernel dump to a file called <literal>core</literal>
++      in the working directory), without piping it through <literal>systemd-coredump</literal>, set
++      <option>boot.kernel.sysctl."kernel.core_pattern"</option> to <literal>"core"</literal>.
++    </para>
 +   </listitem>
    </itemizedlist>
   </section>
  </section>
-diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-index 112e5e744d4c..fb2b58eed720 100644
---- a/nixos/modules/config/sysctl.nix
-+++ b/nixos/modules/config/sysctl.nix
-@@ -52,12 +52,6 @@ in
-         restartTriggers = [ config.environment.etc."sysctl.d/60-nixos.conf".source ];
-       };
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a167336c156b..d2de162f70cf 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -862,7 +862,6 @@
+   ./system/activation/activation-script.nix
+   ./system/activation/top-level.nix
+   ./system/boot/binfmt.nix
+-  ./system/boot/coredump.nix
+   ./system/boot/emergency-mode.nix
+   ./system/boot/grow-partition.nix
+   ./system/boot/initrd-network.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 3ea139fc5ce4..e32fa6fded4a 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -226,6 +226,7 @@ with lib;
+     (mkRemovedOptionModule [ "services" "mysql" "rootPassword" ] "Use socket authentication or set the password outside of the nix store.")
+     (mkRemovedOptionModule [ "services" "zabbixServer" "dbPassword" ] "Use services.zabbixServer.database.passwordFile instead.")
+     (mkRemovedOptionModule [ "systemd" "generator-packages" ] "Use systemd.packages instead.")
++    (mkRemovedOptionModule [ "systemd" "coredump" "enable" ] "Enabled by default. Set boot.kernel.sysctl.\"kernel.core_pattern\" = \"core\"; to disable.")
  
--    # Enable hardlink and symlink restrictions.  See
--    # https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=800179c9b8a1e796e441674776d11cd4c05d61d7
--    # for details.
--    boot.kernel.sysctl."fs.protected_hardlinks" = true;
--    boot.kernel.sysctl."fs.protected_symlinks" = true;
+     # ZSH
+     (mkRenamedOptionModule [ "programs" "zsh" "enableSyntaxHighlighting" ] [ "programs" "zsh" "syntaxHighlighting" "enable" ])
+diff --git a/nixos/modules/system/boot/coredump.nix b/nixos/modules/system/boot/coredump.nix
+deleted file mode 100644
+index 30f367da7666..000000000000
+--- a/nixos/modules/system/boot/coredump.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{ config, lib, pkgs, ... }:
 -
-     # Hide kernel pointers (e.g. in /proc/modules) for unprivileged
-     # users as these make it easier to exploit kernel vulnerabilities.
-     boot.kernel.sysctl."kernel.kptr_restrict" = 1;
-diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
-index 3ff9a2b4fde0..46417579352c 100644
---- a/nixos/modules/profiles/hardened.nix
-+++ b/nixos/modules/profiles/hardened.nix
-@@ -95,23 +95,17 @@ with lib;
-   # Disable ftrace debugging
-   boot.kernel.sysctl."kernel.ftrace_enabled" = mkDefault false;
- 
--  # Enable reverse path filtering (that is, do not attempt to route packets
--  # that "obviously" do not belong to the iface's network; dropped packets are
--  # logged as martians).
-+  # Enable strict reverse path filtering (that is, do not attempt to route
-+  # packets that "obviously" do not belong to the iface's network; dropped
-+  # packets are logged as martians).
-   boot.kernel.sysctl."net.ipv4.conf.all.log_martians" = mkDefault true;
--  boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = mkDefault true;
-+  boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = mkDefault "1";
-   boot.kernel.sysctl."net.ipv4.conf.default.log_martians" = mkDefault true;
--  boot.kernel.sysctl."net.ipv4.conf.default.rp_filter" = mkDefault true;
-+  boot.kernel.sysctl."net.ipv4.conf.default.rp_filter" = mkDefault "1";
- 
-   # Ignore broadcast ICMP (mitigate SMURF)
-   boot.kernel.sysctl."net.ipv4.icmp_echo_ignore_broadcasts" = mkDefault true;
- 
--  # Ignore route information from sender
--  boot.kernel.sysctl."net.ipv4.conf.all.accept_source_route" = mkDefault false;
--  boot.kernel.sysctl."net.ipv4.conf.default.accept_source_route" = mkDefault false;
--  boot.kernel.sysctl."net.ipv6.conf.all.accept_source_route" = mkDefault false;
--  boot.kernel.sysctl."net.ipv6.conf.default.accept_source_route" = mkDefault false;
+-with lib;
 -
-   # Ignore incoming ICMP redirects (note: default is needed to ensure that the
-   # setting is applied to interfaces added after the sysctls are set)
-   boot.kernel.sysctl."net.ipv4.conf.all.accept_redirects" = mkDefault false;
+-{
+-
+-  options = {
+-
+-    systemd.coredump = {
+-
+-      enable = mkOption {
+-        default = false;
+-        type = types.bool;
+-        description = ''
+-          Enables storing core dumps in systemd.
+-          Note that this alone is not enough to enable core dumps. The maximum
+-          file size for core dumps must be specified in limits.conf as well. See
+-          <option>security.pam.loginLimits</option> and the limits.conf(5)
+-          man page (these specify the core dump limits for user login sessions)
+-          and <option>systemd.extraConfig</option> (where e.g.
+-          <literal>DefaultLimitCORE=1000000</literal> can be specified to set
+-          the core dump limit for systemd system-level services).
+-        '';
+-      };
+-
+-      extraConfig = mkOption {
+-        default = "";
+-        type = types.lines;
+-        example = "Storage=journal";
+-        description = ''
+-          Extra config options for systemd-coredump. See coredump.conf(5) man page
+-          for available options.
+-        '';
+-      };
+-    };
+-
+-  };
+-
+-  config = mkMerge [
+-    (mkIf config.systemd.coredump.enable {
+-
+-      systemd.additionalUpstreamSystemUnits = [ "systemd-coredump.socket" "systemd-coredump@.service" ];
+-
+-      environment.etc."systemd/coredump.conf".text =
+-        ''
+-          [Coredump]
+-          ${config.systemd.coredump.extraConfig}
+-        '';
+-
+-      # Have the kernel pass core dumps to systemd's coredump helper binary.
+-      # From systemd's 50-coredump.conf file. See:
+-      # <https://github.com/systemd/systemd/blob/v218/sysctl.d/50-coredump.conf.in>
+-      boot.kernel.sysctl."kernel.core_pattern" = "|${pkgs.systemd}/lib/systemd/systemd-coredump %P %u %g %s %t %c %e";
+-    })
+-
+-    (mkIf (!config.systemd.coredump.enable) {
+-      boot.kernel.sysctl."kernel.core_pattern" = mkDefault "core";
+-
+-      systemd.extraConfig =
+-        ''
+-          DefaultLimitCORE=0:infinity
+-        '';
+-    })
+-  ];
+-
+-}
 diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 1914827d0e5d..e84b1ffbfc14 100644
+index e84b1ffbfc14..23a2dd45d492 100644
 --- a/nixos/modules/system/boot/systemd.nix
 +++ b/nixos/modules/system/boot/systemd.nix
-@@ -831,6 +831,10 @@ in
-         [Sleep]
+@@ -76,6 +76,10 @@ let
+       "systemd-journald-dev-log.socket"
+       "syslog.socket"
+ 
++      # Coredumps.
++      "systemd-coredump.socket"
++      "systemd-coredump@.service"
++
+       # SysV init compatibility.
+       "systemd-initctl.socket"
+       "systemd-initctl.service"
+@@ -540,6 +544,16 @@ in
+       '';
+     };
+ 
++    systemd.coredump.extraConfig = mkOption {
++      default = "";
++      type = types.lines;
++      example = "Storage=journal";
++      description = ''
++        Extra config options for systemd-coredump. See coredump.conf(5) man page
++        for available options.
++      '';
++    };
++
+     systemd.extraConfig = mkOption {
+       default = "";
+       type = types.lines;
+@@ -795,6 +809,7 @@ in
+           DefaultMemoryAccounting=yes
+           DefaultTasksAccounting=yes
+         ''}
++        DefaultLimitCORE=infinity
+         ${config.systemd.extraConfig}
        '';
  
-+      # install provided sysctl snippets
-+      "sysctl.d/50-coredump.conf".source = "${systemd}/example/sysctl.d/50-coredump.conf";
-+      "sysctl.d/50-default.conf".source = "${systemd}/example/sysctl.d/50-default.conf";
+@@ -818,6 +833,12 @@ in
+         ${config.services.journald.extraConfig}
+       '';
+ 
++      "systemd/coredump.conf".text =
++        ''
++          [Coredump]
++          ${config.systemd.coredump.extraConfig}
++        '';
 +
-       "tmpfiles.d/systemd.conf".source = "${systemd}/example/tmpfiles.d/systemd.conf";
-       "tmpfiles.d/x11.conf".source = "${systemd}/example/tmpfiles.d/x11.conf";
- 
-diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
-index 5c59188b68b2..79766970c757 100644
---- a/nixos/modules/virtualisation/google-compute-config.nix
-+++ b/nixos/modules/virtualisation/google-compute-config.nix
-@@ -159,12 +159,6 @@ in
-     # functionality/features (e.g. TCP Window scaling).
-     "net.ipv4.tcp_syncookies" = mkDefault "1";
- 
--    # ignores source-routed packets
--    "net.ipv4.conf.all.accept_source_route" = mkDefault "0";
--
--    # ignores source-routed packets
--    "net.ipv4.conf.default.accept_source_route" = mkDefault "0";
--
-     # ignores ICMP redirects
-     "net.ipv4.conf.all.accept_redirects" = mkDefault "0";
- 
-@@ -186,10 +180,10 @@ in
-     # don't allow traffic between networks or act as a router
-     "net.ipv4.conf.default.send_redirects" = mkDefault "0";
- 
--    # reverse path filtering - IP spoofing protection
-+    # strict reverse path filtering - IP spoofing protection
-     "net.ipv4.conf.all.rp_filter" = mkDefault "1";
- 
--    # reverse path filtering - IP spoofing protection
-+    # strict path filtering - IP spoofing protection
-     "net.ipv4.conf.default.rp_filter" = mkDefault "1";
- 
-     # ignores ICMP broadcasts to avoid participating in Smurf attacks
+       "systemd/logind.conf".text = ''
+         [Login]
+         KillUserProcesses=${if config.services.logind.killUserProcesses then "yes" else "no"}
