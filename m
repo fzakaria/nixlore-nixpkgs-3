@@ -1,15 +1,15 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: use ssh-keysign from PATH
-Date: Sun, 11 Aug 2019 12:57:43 +0000
-Message-ID: <63585.merged.1565528263@nixpkgs.nixlore.dev>
-In-Reply-To: <63585@nixpkgs.nixlore.dev>
-References: <63585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql-wal-receiver: add module
+Date: Sun, 11 Aug 2019 17:09:43 +0000
+Message-ID: <63799.merged.1565543383@nixpkgs.nixlore.dev>
+In-Reply-To: <63799@nixpkgs.nixlore.dev>
+References: <63799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63585
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63799
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 068f46f991b5d2dad4f68802adf9f3b2cf82e8c6.
+Merged into master as 4ff9a48398f1e3ebf8e6ea315b326f66bfd6ae0e.
