@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "blueyed" <blueyed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live555: 2019.05.29 -> 2019.06.28
-Date: Sat, 10 Aug 2019 20:24:06 +0000
-Message-ID: <64073.merged.1565468646@nixpkgs.nixlore.dev>
-In-Reply-To: <64073@nixpkgs.nixlore.dev>
-References: <64073@nixpkgs.nixlore.dev>
+Subject: Re: Missing LibLUV dependency for most recent neovim versions
+Date: Sun, 11 Aug 2019 23:16:37 +0000
+Message-ID: <64400.c520269342@nixpkgs.nixlore.dev>
+In-Reply-To: <64400@nixpkgs.nixlore.dev>
+References: <64400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64073
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400#issuecomment-520269342
+X-GitHub-Login: blueyed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 850f7acc07a41d09f08e3e8a63ef1079b66f6043.
+Gentle ping to provide feedback on https://github.com/neovim/neovim/pull/10661.
