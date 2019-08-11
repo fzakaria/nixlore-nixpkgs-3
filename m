@@ -1,31 +1,31 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acpid: fix escaping in handlers doc example
-Date: Sun, 11 Aug 2019 15:02:16 +0000
-Message-ID: <66484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acpid: fix escaping in handlers doc example
+Date: Sun, 11 Aug 2019 15:02:17 +0000
+Message-ID: <66484.patch.a2b3370d5cc5@nixpkgs.nixlore.dev>
+In-Reply-To: <66484@nixpkgs.nixlore.dev>
+References: <66484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66484/commits/a2b3370d5cc5f54470c942dd283464f791d54bb3
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current documentation for `acpid` on the web is a bit confusing as the `''` escape sequence is not visible. I think this PR should resolve this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66484
-base-commit: 5002c9aedb4f80dba175690d5149f997ebd0a4a2
+ nixos/modules/services/hardware/acpid.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/acpid.nix b/nixos/modules/services/hardware/acpid.nix
+index 4c97485d9726..22ada2225b44 100644
+--- a/nixos/modules/services/hardware/acpid.nix
++++ b/nixos/modules/services/hardware/acpid.nix
+@@ -88,7 +88,7 @@ in
+             event = "ac_adapter/*";
+             action = ''
+               vals=($1)  # space separated string to array of multiple values
+-              case ''${vals[3]} in
++              case \'\'$\{vals[3]} in
+                   00000000)
+                       echo unplugged >> /tmp/acpi.log
+                       ;;
