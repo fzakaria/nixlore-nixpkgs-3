@@ -1,24 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppclean: 2018-05-12 -> 0.13
-Date: Sun, 11 Aug 2019 16:18:07 +0000
-Message-ID: <66373.c520240767@nixpkgs.nixlore.dev>
-In-Reply-To: <66373@nixpkgs.nixlore.dev>
-References: <66373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cht.sh: unstable-2018-11-02 -> unstable-2019-08-06
+Date: Sun, 11 Aug 2019 16:29:05 +0000
+Message-ID: <66237.c520241518@nixpkgs.nixlore.dev>
+In-Reply-To: <66237@nixpkgs.nixlore.dev>
+References: <66237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66373#issuecomment-520240767
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66237#issuecomment-520241518
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nthorne you don't need access to NixOS:master, this PR is merging a branch you control into a branch from NixOS. So just edit the branch you made the PR from to see the changes reflected here.
+> Thanks for helping maintain the package
 
-The changes you want to squash the commits:
-```
-# start from current cppclean_0_13 branch
-git reset HEAD^^^ --soft      # pop off last 3 commits, move changes to staged
-git commit --amend --no-edit  # take staged changes, and add them to previous commit (which would be the first one you did)
-git push <fork repo> cppclean_0_13 --force # force is needed because you're "changing history"
-```
-if you need to do more significant git history changes, something like `git rebase -i ` will be really helpful, good example on how to use interactive rebase is [here](https://hackernoon.com/beginners-guide-to-interactive-rebasing-346a3f9c3a6d)
+Don't mention it! 
+Discovered this package via Reddit and noticed we didn't have tab completions and I knew I had to have it.
+
+Better yet, it seems like @chubin is okay opening issues here after major updates, etc 🎉 ([context](https://www.reddit.com/r/rust/comments/cm7rje/comment/ew85mv3))
