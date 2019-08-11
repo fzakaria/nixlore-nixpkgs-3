@@ -1,20 +1,15 @@
-From: "link2xt" <link2xt@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] castxml: set correct -DCLANG_RESOURCE_DIR
-Date: Sun, 11 Aug 2019 20:37:40 +0000
-Message-ID: <66488.c520258455@nixpkgs.nixlore.dev>
-In-Reply-To: <66488@nixpkgs.nixlore.dev>
-References: <66488@nixpkgs.nixlore.dev>
+Subject: Re: xlock missing after enabling xautolock
+Date: Sun, 11 Aug 2019 20:38:24 +0000
+Message-ID: <66187.c520258497@nixpkgs.nixlore.dev>
+In-Reply-To: <66187@nixpkgs.nixlore.dev>
+References: <66187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66488#issuecomment-520258455
-X-GitHub-Login: link2xt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66187#issuecomment-520258497
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested it by doing
-```
-$ nix-shell -I nixpkgs=$NIXPKGS -p castxml python37Packages.pygccxml
-```
-and running all the testcases from issue #66465 
-NIXPKGS points to my local clone of nixpkgs git tree.
+@Ma27 If user services don't get started or stopped properly when switching generation that seems like a major issue. Not so much because user services are likely to be absolutely critical (which I expect is rare) but because it means a whole class of changes to the configuration are broken, it's not obvious why it's happening, and it requires non-trivial user intervention to work around. Could this be documented so prominently that it would be almost impossible to miss? I would have certainly appreciated it if every [option](https://nixos.org/nixos/options.html) which starts a user service linked to a quick explanation and workaround.
