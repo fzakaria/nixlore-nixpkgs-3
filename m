@@ -1,34 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] haskell-llvm-hs: drop obsolete version overrides
-Date: Sun, 11 Aug 2019 08:25:20 +0000
-Message-ID: <66468.patch.3cbe376b37f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] haskell-cryptol: drop obsolete version overrides
+Date: Sun, 11 Aug 2019 08:25:21 +0000
+Message-ID: <66468.patch.a76bd39c64ae@nixpkgs.nixlore.dev>
 In-Reply-To: <66468@nixpkgs.nixlore.dev>
 References: <66468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66468/commits/3cbe376b37f7d3ce95bb2ae4fa9115ff2f7074ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66468/commits/a76bd39c64aef037389984292dc922ab8fca7706
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index edd64bd0b30b..5c3be19ea3c1 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -279,10 +279,7 @@ self: super: builtins.intersectAttrs super {
-       let dontCheckDarwin = if pkgs.stdenv.isDarwin
-                             then dontCheck
-                             else pkgs.lib.id;
--      in dontCheckDarwin (super.llvm-hs.override {
--        llvm-config = pkgs.llvm_8;
--        llvm-hs-pure = super.llvm-hs-pure_8_0_0;
--      });
-+      in dontCheckDarwin (super.llvm-hs.override { llvm-config = pkgs.llvm_8; });
- 
-   # Needs help finding LLVM.
-   spaceprobe = addBuildTool super.spaceprobe self.llvmPackages.llvm;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f25394852d00..9b124214c395 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -857,7 +857,7 @@ self: super: {
+   # Wrap the generated binaries to include their run-time dependencies in
+   # $PATH. Also, cryptol needs a version of sbl that's newer than what we have
+   # in LTS-13.x.
+-  cryptol = overrideCabal (super.cryptol.override { sbv = self.sbv_8_3; }) (drv: {
++  cryptol = overrideCabal super.cryptol (drv: {
+     buildTools = drv.buildTools or [] ++ [ pkgs.makeWrapper ];
+     postInstall = drv.postInstall or "" + ''
+       for b in $out/bin/cryptol $out/bin/cryptol-html; do
