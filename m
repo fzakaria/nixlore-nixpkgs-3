@@ -1,17 +1,15 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus2: replace alertmanagerURL with new alertmanagers option
-Date: Sun, 11 Aug 2019 19:09:50 +0000
-Message-ID: <66476.r273475591@nixpkgs.nixlore.dev>
-In-Reply-To: <66476@nixpkgs.nixlore.dev>
-References: <66476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Updated fix for Perl programs on Darwin
+Date: Sun, 11 Aug 2019 19:15:15 +0000
+Message-ID: <66446.c520252903@nixpkgs.nixlore.dev>
+In-Reply-To: <66446@nixpkgs.nixlore.dev>
+References: <66446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66476#pullrequestreview-273475591
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66446#issuecomment-520252903
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philandstuff <philandstuff@users.noreply.github.com>
+@volth I still don’t understand why creating an ad-hoc solution for each different program is preferable to creating a single wrapper that can be invoked when needed. Is there some concern with the closure size?
