@@ -1,27 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/systemd: install sysctl snippets
-Date: Sun, 11 Aug 2019 14:55:37 +0000
-Message-ID: <66482.rc312742607@nixpkgs.nixlore.dev>
-In-Reply-To: <66482.patch.9be0327a4975@nixpkgs.nixlore.dev>
-References: <66482@nixpkgs.nixlore.dev> <66482.patch.9be0327a4975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-nginx-exporter: 0.4.1 -> 0.4.2, run tests
+Date: Sun, 11 Aug 2019 14:58:52 +0000
+Message-ID: <66473.r273467471@nixpkgs.nixlore.dev>
+In-Reply-To: <66473@nixpkgs.nixlore.dev>
+References: <66473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66482#discussion_r312742607
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66473#pullrequestreview-273467471
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
-> @@ -92,23 +92,17 @@ with lib;
-> [...]
-> -  # that "obviously" do not belong to the iface's network; dropped packets are
-> -  # logged as martians).
-> +  # Enable strict reverse path filtering (that is, do not attempt to route
-> +  # packets that "obviously" do not belong to the iface's network; dropped
-> +  # packets are logged as martians).
->    boot.kernel.sysctl."net.ipv4.conf.all.log_martians" = mkDefault true;
-> -  boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = mkDefault true;
-> +  boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = mkDefault "1";
+Approved.
 
-Why do we have to change this? The sysctl module maps `true` to `1` for us (since `toString true == "1"`).
+Built and tested locally :+1:
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
