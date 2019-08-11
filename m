@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mpv: 0.1 -> 0.3.9
-Date: Sun, 11 Aug 2019 17:18:45 +0000
-Message-ID: <66351.rc312747544@nixpkgs.nixlore.dev>
-In-Reply-To: <66351.rc312714310@nixpkgs.nixlore.dev>
-References: <66351@nixpkgs.nixlore.dev> <66351.rc312714310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django-anymail: init at 6.1.0
+Date: Sun, 11 Aug 2019 17:19:23 +0000
+Message-ID: <66350.rc312747563@nixpkgs.nixlore.dev>
+In-Reply-To: <66350.patch.43b6ae2bbffa@nixpkgs.nixlore.dev>
+References: <66350@nixpkgs.nixlore.dev> <66350.patch.43b6ae2bbffa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66351#discussion_r312747544
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66350#discussion_r312747563
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mpv/default.nix b/pkgs/development/python-modules/mpv/default.nix
-> @@ -1,25 +1,33 @@
+> diff --git a/pkgs/development/python-modules/django-anymail/default.nix b/pkgs/development/python-modules/django-anymail/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> -  patchPhase = "substituteInPlace mpv.py --replace libmpv.so ${pkgs.mpv}/lib/libmpv.so";
-> +  buildInputs = [ mpv ];
->  
-> -  meta = with stdenv.lib; {
-> +  postPatch = ''
-> +    substituteInPlace mpv.py \
-> +      --replace "sofile = ctypes.util.find_library('mpv')" \
-> +                'sofile = "${mpv}/lib/libmpv.so"'
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  # this package allows multiple email backends
+> +  # but each of those backends depends on a python package
+> +  # which are currently missing from the repositories
+> +  # only mailgun works by default
 
-thanks for the review!
+We certainly have `boto3` which will enable SES.
