@@ -1,31 +1,34 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stm32loader: init at 0.5.0
-Date: Sun, 11 Aug 2019 23:13:08 +0000
-Message-ID: <66497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add emily
+Date: Sun, 11 Aug 2019 23:13:09 +0000
+Message-ID: <66497.patch.51bfd931ed95@nixpkgs.nixlore.dev>
+In-Reply-To: <66497@nixpkgs.nixlore.dev>
+References: <66497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66497/commits/51bfd931ed95e5ecf581abb676283a52a17d7e3b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66497
-base-commit: ac2eb3151df879602c58280d09e9c205fcff8534
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2312f3fe7558..de3917bc50f3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1518,6 +1518,11 @@
+     github = "liclac";
+     name = "embr";
+   };
++  emily = {
++    email = "nixpkgs@emily.moe";
++    github = "emilazy";
++    name = "Emily";
++  };
+   ederoyd46 = {
+     email = "matt@ederoyd.co.uk";
+     github = "ederoyd46";
