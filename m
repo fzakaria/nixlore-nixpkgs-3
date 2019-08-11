@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/systemd: install sysctl snippets
-Date: Sun, 11 Aug 2019 18:49:04 +0000
-Message-ID: <66482.rc312750290@nixpkgs.nixlore.dev>
-In-Reply-To: <66482.rc312748222@nixpkgs.nixlore.dev>
-References: <66482@nixpkgs.nixlore.dev> <66482.rc312748222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] LTS Haskell 14.0
+Date: Sun, 11 Aug 2019 18:50:51 +0000
+Message-ID: <66468.merged.1565549451@nixpkgs.nixlore.dev>
+In-Reply-To: <66468@nixpkgs.nixlore.dev>
+References: <66468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66482#discussion_r312750290
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66468
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-> @@ -403,6 +403,26 @@
-> [...]
-> +      recommends prefixing all filenames in <literal>/etc/sysctl.d</literal> with a
-> +      two-digit number and a dash to simplify the ordering of the files.
-> +    </para>
-> +   </listitem>
-> +   <listitem>
-> +     <para>
-> +       We now install the sysctl snippets shipped with systemd. Apart from some loose reverse path
-> +       filtering and source routing filtering, this enables <literal>fq_codel</literal> as a packet
-
-see below comment.
+Merged into master as 208aad46916d97b5c2a094f630edb7e470254be8.
