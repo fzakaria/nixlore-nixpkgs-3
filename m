@@ -1,30 +1,44 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/24] haskell-hlint: add version overrides to fix the build
-Date: Sun, 11 Aug 2019 08:25:23 +0000
-Message-ID: <66468.patch.ca171ca0fac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/24] haskell-hsdev: drop broken overrides that no longer succeed
+Date: Sun, 11 Aug 2019 08:25:24 +0000
+Message-ID: <66468.patch.f2787c2af988@nixpkgs.nixlore.dev>
 In-Reply-To: <66468@nixpkgs.nixlore.dev>
 References: <66468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66468/commits/ca171ca0fac89c7b04cf4171b7381adaec8eb052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66468/commits/f2787c2af9885ce21d4a10c655702cb33714923d
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9b124214c395..e7d82c1787ff 100644
+index e7d82c1787ff..2e54ef604a53 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1281,4 +1281,7 @@ self: super: {
-   # Test suite won't link for no apparent reason.
-   constraints-deriving = dontCheck super.constraints-deriving;
+@@ -167,9 +167,6 @@ self: super: {
  
-+  # need newer version of ghc-libparser
-+  hlint = super.hlint.override { ghc-lib-parser = self.ghc-lib-parser_8_8_0_20190723; };
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+   inline-java = addBuildDepend super.inline-java pkgs.jdk;
+ 
+-  # https://github.com/mvoidex/hsdev/issues/11
+-  hsdev = dontHaddock super.hsdev;
+-
+   # Upstream notified by e-mail.
+   permutation = dontCheck super.permutation;
+ 
+@@ -1100,11 +1097,6 @@ self: super: {
+     '';
+   });
+ 
+-  hsdev_0_3_3_2 = super.hsdev_0_3_3_2.overrideScope (self: super: {
+-    haskell-names = self.haskell-names_0_9_6;
+-    network = self.network_3_0_1_1;
+-  });
+-
+   # Break out of tasty >=0.10 && <1.2.
+   aeson-compat = doJailbreak super.aeson-compat;
+ 
