@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wsjtx: 2.0.1 -> 2.1.0
-Date: Sun, 11 Aug 2019 06:57:56 +0000
-Message-ID: <66457.merged.1565506676@nixpkgs.nixlore.dev>
-In-Reply-To: <66457@nixpkgs.nixlore.dev>
-References: <66457@nixpkgs.nixlore.dev>
+Subject: Re: Chez and Haskell packages have no derivations
+Date: Sun, 11 Aug 2019 07:00:52 +0000
+Message-ID: <66383.c520205462@nixpkgs.nixlore.dev>
+In-Reply-To: <66383@nixpkgs.nixlore.dev>
+References: <66383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66457
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66383#issuecomment-520205462
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fba7d8e27fe8cd7edd7dd9ffee43ffbd14df3e51.
+Think it might be nixpkgs.chez instead of nixos.chez if you're not on nixos. You're other error looks unrelated, are you able to install anything?
