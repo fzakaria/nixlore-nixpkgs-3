@@ -1,15 +1,37 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppclean: 2018-05-12 -> 0.13
-Date: Sun, 11 Aug 2019 07:25:15 +0000
-Message-ID: <66373.c520206647@nixpkgs.nixlore.dev>
-In-Reply-To: <66373@nixpkgs.nixlore.dev>
-References: <66373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update aws python packages: botocore, boto3, awscli, moto
+Date: Sun, 11 Aug 2019 07:27:58 +0000
+Message-ID: <66465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66373#issuecomment-520206647
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66465
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut I do not have write access to master afaik, so squash merging will need to be done by someone who has the correct permissions, right?
+###### Motivation for this change
+
+Package update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66465
+base-commit: fe9a3e3e63fa59c8014d454b0efd3231bdd19350
