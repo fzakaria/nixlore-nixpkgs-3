@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: init at 1.0.M1c alpha
-Date: Sun, 11 Aug 2019 18:17:22 +0000
-Message-ID: <66249.c520249113@nixpkgs.nixlore.dev>
-In-Reply-To: <66249@nixpkgs.nixlore.dev>
-References: <66249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackage.xapian: init at 1.4.12
+Date: Sun, 11 Aug 2019 18:25:13 +0000
+Message-ID: <66356.c520249635@nixpkgs.nixlore.dev>
+In-Reply-To: <66356@nixpkgs.nixlore.dev>
+References: <66356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66249#issuecomment-520249113
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66356#issuecomment-520249635
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing @virusdave :sparkles: 
-The above issue I fixed in the force push.
+WFM macos 10.13
