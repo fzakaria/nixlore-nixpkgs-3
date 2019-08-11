@@ -1,38 +1,52 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prometheus-blackbox-exporter: 0.12.0 -> 0.14.0, run tests and check config
-Date: Sun, 11 Aug 2019 10:16:22 +0000
-Message-ID: <66470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-blackbox-exporter: 0.12.0 -> 0.14.0, run tests
+Date: Sun, 11 Aug 2019 10:16:23 +0000
+Message-ID: <66470.patch.dcc12cea9f72@nixpkgs.nixlore.dev>
+In-Reply-To: <66470@nixpkgs.nixlore.dev>
+References: <66470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66470/commits/dcc12cea9f72717a6f22e5d15c65f4042512b775
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest release, which now supports checking the config file.
-
-###### Things done
-
-The tests are now run, the config file is checked during eval and I added myself as maintainer.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (x86_64-linux)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @globin  @fpletz
-
+Also added myself as maintainer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66470
-base-commit: a0a0106f59c6ef120c04d9be30c4ae09f7eda620
+ .../monitoring/prometheus/blackbox-exporter.nix        | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
+index 1f342adebaa0..9803ba09e16a 100644
+--- a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "blackbox_exporter-${version}";
+-  version = "0.12.0";
++  version = "0.14.0";
+   rev = version;
+ 
+   goPackagePath = "github.com/prometheus/blackbox_exporter";
+@@ -11,14 +11,16 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "prometheus";
+     repo = "blackbox_exporter";
+-    sha256 = "0gd3vymk3qdfjnf0rx9kwc6v0jv7f8l30igvj2v7bljar2d6hzxf";
++    sha256 = "1v5n59p9jl6y1ka9mqp0ibx1kpcb3gbpl0i6bhqpbr154frmqm4x";
+   };
+ 
++  doCheck = true;
++
+   meta = with stdenv.lib; {
+     description = "Blackbox probing of endpoints over HTTP, HTTPS, DNS, TCP and ICMP";
+-    homepage = https://github.com/prometheus/blackbox_exporter;
++    homepage = "https://github.com/prometheus/blackbox_exporter";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ globin fpletz ];
++    maintainers = with maintainers; [ globin fpletz willibutz ];
+     platforms = platforms.unix;
+   };
+ }
