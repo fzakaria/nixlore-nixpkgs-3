@@ -1,25 +1,20 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
-Date: Sun, 11 Aug 2019 05:26:48 +0000
-Message-ID: <65247.rc312723320@nixpkgs.nixlore.dev>
-In-Reply-To: <65247.rc311605410@nixpkgs.nixlore.dev>
-References: <65247@nixpkgs.nixlore.dev> <65247.rc311605410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mysql80: init at 8.0.17
+Date: Sun, 11 Aug 2019 08:06:56 +0000
+Message-ID: <65221.c520208952@nixpkgs.nixlore.dev>
+In-Reply-To: <65221@nixpkgs.nixlore.dev>
+References: <65221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#discussion_r312723320
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65221#issuecomment-520208952
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-> @@ -74,10 +47,7 @@ let result = stdenv.mkDerivation rec {
->  
->      # Remove embedded freetype to avoid problems like
->      # https://github.com/NixOS/nixpkgs/issues/57733
-> -    rm $out/lib/libfreetype.so
-> -
-> -    # for backward compatibility
-> -    ln -s $out $out/jre
+I have cleaned it up and consider it ready to merge (as a single squashed commit).
 
-I couldn't figure out what the backwards compatibility concern was here, since `openjdk11` does not have this symlink. Also, users are unlikely to use `adoptopenjdk` directly anymore, so I felt that backwards compatibility was less important.
+Some notes:
+1. `8.0-gc-sections.patch` is not needed because mysql checks if `-fuse-ld=gold` works before enabling it.
+2. mysql abi check fails with the default Linux stdenv due to #44530. It is not obvious that we should fix that and it is not fixed yet, so I have included a workaround for mysql.
+3. mysqlrouter fails to build on Darwin because it uses `std::shared_timed_mutex` that requires MACOSX_DEPLOYMENT_TARGET to be at least 10.12. I have set it, but disable mysqlrouter anyway because it is difficult to package it properly (it may require changing INSTALL_LAYOUT from STANDALONE to something else), and because it seems possible to package mysqlrouter separately from mysql.
