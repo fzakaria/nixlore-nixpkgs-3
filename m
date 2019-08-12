@@ -1,42 +1,51 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unifont: 12.1.01 -> 12.1.03
-Date: Mon, 12 Aug 2019 12:02:44 +0000
-Message-ID: <66524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unifont: 12.1.01 -> 12.1.03
+Date: Mon, 12 Aug 2019 12:02:45 +0000
+Message-ID: <66524.patch.f88652361584@nixpkgs.nixlore.dev>
+In-Reply-To: <66524@nixpkgs.nixlore.dev>
+References: <66524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66524/commits/f886523615847f972b6e87eb49e7890591f1c429
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This updates `unifont` and `unifont_upper` to the last release.
-
-See
-
-- https://savannah.gnu.org/forum/forum.php?forum_id=9440
-- https://savannah.gnu.org/forum/forum.php?forum_id=9526
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rycee @vrthra
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66524
-base-commit: 87e13bb9e0531233838981e7907df96c17e64a24
+ pkgs/data/fonts/unifont/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/fonts/unifont/default.nix b/pkgs/data/fonts/unifont/default.nix
+index d495efc79eca..b3c6d585b8bb 100644
+--- a/pkgs/data/fonts/unifont/default.nix
++++ b/pkgs/data/fonts/unifont/default.nix
+@@ -2,16 +2,16 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "unifont-${version}";
+-  version = "12.1.01";
++  version = "12.1.03";
+ 
+   ttf = fetchurl {
+     url = "mirror://gnu/unifont/${name}/${name}.ttf";
+-    sha256 = "05knv3vlnk8ahaybwz6r95d3a1h7h7q9ll6ij2jl7zgjhcx4zy5d";
++    sha256 = "10igjlf05d97h3vcggr2ahxmq9ljby4ypja2g4s9bvxs2w1si51p";
+   };
+ 
+   pcf = fetchurl {
+     url = "mirror://gnu/unifont/${name}/${name}.pcf.gz";
+-    sha256 = "0q7dlnfzk49m4pgf2s7jv05jysa6sfxx3w0y17yis9j7g18lyw1b";
++    sha256 = "1cd1fnk3m7giqp099kynnjj4m7q00lqm4ybqb1vzd2wi3j4a1awf";
+   };
+ 
+   nativeBuildInputs = [ mkfontscale mkfontdir ];
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   outputHashAlgo = "sha256";
+   outputHashMode = "recursive";
+-  outputHash = "0sgdr9dma4hkda3siydfvjrnzrpri8r7iqs2zqf77z9n4zn90qp5";
++  outputHash = "0n3ms2k2mk7j6144l05c45smggwf3j5cwkaxhw93wf9hd1lhpwq1";
+ 
+   meta = with stdenv.lib; {
+     description = "Unicode font for Base Multilingual Plane";
