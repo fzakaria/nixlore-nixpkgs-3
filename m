@@ -1,23 +1,27 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.NetServerSSPrefork: init at 0.06pre
-Date: Fri, 09 Aug 2019 17:41:47 +0000
-Message-ID: <56267.c520004738@nixpkgs.nixlore.dev>
-In-Reply-To: <56267@nixpkgs.nixlore.dev>
-References: <56267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: assemble all `fetchurlBoot` uses in overrides to `fetchurl`
+Date: Mon, 12 Aug 2019 04:03:06 +0000
+Message-ID: <56067.c520293387@nixpkgs.nixlore.dev>
+In-Reply-To: <56067@nixpkgs.nixlore.dev>
+References: <56067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56267#issuecomment-520004738
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56067#issuecomment-520293387
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what you mean by "work". That's a different package with different functionality.
+@oxij You write:
 
-The package I'm using is on CPAN. It's here: https://metacpan.org/pod/Net::Server::SS::PreFork
+```
+      # On darwin, libkrb5 needs bootstrap_cmds which would require
+      # converting many packages to fetchurl_boot to avoid evaluation cycles.
+      gssSupport = !stdenv.isDarwin && !stdenv.hostPlatform.isWindows;
+```
 
-As I commented in my commit adding the package (which I should have pasted here):
+The comment talks only about darwin, but there's also this part about Windows.
 
-> This package hasn't seen a release in about 9 years, and there are
-> important features on master (namely, Unix socket support), so we'll
-> get our version from Github.
+Why does `hostPlatform.isWindows` also disable it?
+
+I'm trying to add some more comments here, so it would be great to know this.
