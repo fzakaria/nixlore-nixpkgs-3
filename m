@@ -1,31 +1,44 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/60] wcc: fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:43 +0000
-Message-ID: <66528.patch.f5da39906297@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/60] coz: 0.2.0 -> 0.2.1, fix build w/glibc-2.30
+Date: Mon, 12 Aug 2019 13:43:44 +0000
+Message-ID: <66528.patch.a27af1a593bb@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/f5da39906297b251c3d347cd609a1b48bba8b602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/a27af1a593bb3795f538f2d9b89d6a45e8f276d0
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/wcc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/analysis/coz/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/wcc/default.nix b/pkgs/development/compilers/wcc/default.nix
-index 5f812e2c4632..d21d886367f3 100644
---- a/pkgs/development/compilers/wcc/default.nix
-+++ b/pkgs/development/compilers/wcc/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation {
-   postPatch = ''
-     sed -i src/wsh/include/libwitch/wsh.h src/wsh/scripts/INDEX \
-       -e "s#/usr/share/wcc#$out/share/wcc#"
-+
-+    sed -i -e '/stropts.h>/d' src/wsh/include/libwitch/wsh.h
-   '';
+diff --git a/pkgs/development/tools/analysis/coz/default.nix b/pkgs/development/tools/analysis/coz/default.nix
+index 1ef3457e8e9c..e745f7fe6e53 100644
+--- a/pkgs/development/tools/analysis/coz/default.nix
++++ b/pkgs/development/tools/analysis/coz/default.nix
+@@ -7,15 +7,19 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "coz";
+-  version = "0.2.0";
++  version = "0.2.1";
  
-   installFlags = [ "DESTDIR=$(out)" ];
+   src = fetchFromGitHub {
+     owner = "plasma-umass";
+     repo = "coz";
+     rev = version;
+-    sha256 = "0a55q3s8ih1r9x6fp7wkg3n5h1yd9pcwg74k33d1r94y3j3m0znr";
++    sha256 = "0val36yw987b1558iiyk3nqg0yy5k9y5wh49v91zj3cs58mmfyhc";
+   };
+ 
++  postPatch = ''
++    sed -i -e '/pid_t gettid/,+2d' libcoz/ccutil/thread.h
++  '';
++
+   postConfigure = ''
+     # This is currently hard-coded. Will be fixed in the next release.
+     sed -e "s|/usr/lib/|$out/lib/|" -i ./coz
