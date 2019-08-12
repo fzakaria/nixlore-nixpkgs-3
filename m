@@ -1,37 +1,45 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/raspberryPi: use buildPackages for conf builders
-Date: Mon, 12 Aug 2019 19:00:48 +0000
-Message-ID: <66535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/raspberryPi: use buildPackages for conf builders
+Date: Mon, 12 Aug 2019 19:00:49 +0000
+Message-ID: <66535.patch.841e6710c0f1@nixpkgs.nixlore.dev>
+In-Reply-To: <66535@nixpkgs.nixlore.dev>
+References: <66535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66535/commits/841e6710c0f1f5cf4b27d7c52fd5f1f06d0f3945
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extension of https://github.com/NixOS/nixpkgs/pull/62333.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66535
-base-commit: 36d3a8a0eb516ebe12a3b358dda75b0fb03f7c2a
+ .../system/boot/loader/raspberrypi/raspberrypi-builder.nix      | 2 +-
+ nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi-builder.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi-builder.nix
+index 7eb52e3d021f..dc9009feae2a 100644
+--- a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi-builder.nix
++++ b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi-builder.nix
+@@ -4,7 +4,7 @@ pkgs.substituteAll {
+   src = ./raspberrypi-builder.sh;
+   isExecutable = true;
+   inherit (pkgs) bash;
+-  path = [pkgs.coreutils pkgs.gnused pkgs.gnugrep];
++  path = with pkgs.buildPackages; [ coreutils gnused gnugrep];
+   firmware = pkgs.raspberrypifw;
+   inherit configTxt;
+ }
+diff --git a/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix b/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
+index 9d4f8a93d282..fb6e4891819a 100644
+--- a/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
++++ b/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
+@@ -18,7 +18,7 @@ let
+ 
+   extlinuxConfBuilder =
+     import ../generic-extlinux-compatible/extlinux-conf-builder.nix {
+-      inherit pkgs;
++      pkgs = pkgs.buildPackages;
+     };
+ in
+ pkgs.substituteAll {
