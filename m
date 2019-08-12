@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "Enteee" <Enteee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 0.4.12 -> 0.4.13
-Date: Mon, 12 Aug 2019 05:09:36 +0000
-Message-ID: <66485.c520300514@nixpkgs.nixlore.dev>
-In-Reply-To: <66485@nixpkgs.nixlore.dev>
-References: <66485@nixpkgs.nixlore.dev>
+Subject: Re: Java version shipped with android studio not runnable
+Date: Mon, 12 Aug 2019 05:48:07 +0000
+Message-ID: <66293.c520304866@nixpkgs.nixlore.dev>
+In-Reply-To: <66293@nixpkgs.nixlore.dev>
+References: <66293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66485#issuecomment-520300514
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66293#issuecomment-520304866
+X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Thanks for the review.
+can not reproduce this anymore. I still struggle to run my application, because libgdx comes with a per-compiled version of libwjgl which does not find it's X-dependencies. But that's probably an other issue which might be fixable by some `LD_PRELOAD` / `patchelf` magic..
