@@ -1,21 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stm32loader: init at 0.5.0
-Date: Mon, 12 Aug 2019 01:38:12 +0000
-Message-ID: <66497.c520279796@nixpkgs.nixlore.dev>
-In-Reply-To: <66497@nixpkgs.nixlore.dev>
-References: <66497@nixpkgs.nixlore.dev>
+Subject: Re: curl overrides are discarded when pulled in via fetchpatch, but overrideAttrs are not
+Date: Mon, 12 Aug 2019 01:38:55 +0000
+Message-ID: <66499.c520279847@nixpkgs.nixlore.dev>
+In-Reply-To: <66499@nixpkgs.nixlore.dev>
+References: <66499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66497#issuecomment-520279796
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66499#issuecomment-520279847
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the feedback; I wasn't sure whether it was appropriate to add myself to the maintainers list unilaterally. I'm happy to try and keep it updated as I use it, though I don't have a particularly great SLA against entropy and bitrot.
+@Infinisil said:
 
-Yep, and I can say you've performed everything properly.
+> Try changing nixpkgs `fetchurl = import ../build-support/fetchurl` to `fetchurl = callPackage ...
 
-> Not as far as I can tell, but florisla/stm32loader#10 shows the intent. Thorough documentation unfortunately seems to be a bit of a rare luxury in embedded development...
+Indeed `callPackage` seems to make it work.
 
-Thanks, that allows me to be sure. And yes it's pretty rare in embedded development :smile:
+me:
+
+> Should that be changed this way?
+
+@Infinisil siad:
+
+> Yeah I'd say so
+> Seeing the eval stats for that will be interesting
