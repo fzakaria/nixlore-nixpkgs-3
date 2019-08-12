@@ -1,15 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [19.03] terraform: 0.12.3 -> 0.12.6
-Date: Mon, 12 Aug 2019 16:52:52 +0000
-Message-ID: <66530.c520505611@nixpkgs.nixlore.dev>
-In-Reply-To: <66530@nixpkgs.nixlore.dev>
-References: <66530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: Make it overridable using `callPackage`
+Date: Mon, 12 Aug 2019 17:03:31 +0000
+Message-ID: <66503.merged.1565629411@nixpkgs.nixlore.dev>
+In-Reply-To: <66503@nixpkgs.nixlore.dev>
+References: <66503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66530#issuecomment-520505611
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66503
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would love to have the most recent Terraform on 19.03 that we're using. However, it doesn't build on darwin (yet), since it has been broken since June 20. Working on it.
+Merged into master as 096031a513194a99fdee9d45da4f43ea16482963.
