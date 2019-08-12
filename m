@@ -1,27 +1,35 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl overrides are discarded when pulled in via fetchpatch, but overrideAttrs are not
-Date: Mon, 12 Aug 2019 01:04:33 +0000
-Message-ID: <66499.c520276796@nixpkgs.nixlore.dev>
-In-Reply-To: <66499@nixpkgs.nixlore.dev>
-References: <66499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] vscode-extensions.ms-python.python: 2019.6.24221 -> 2019.8.29288
+Date: Mon, 12 Aug 2019 01:08:24 +0000
+Message-ID: <66501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66499#issuecomment-520276796
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66501
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some info from @Infinisil:
+###### Motivation for this change
 
-> Not sure, but curl is a bit special in that a modified version is used for `pkgs.fetchurl`
-> https://github.com/NixOS/nixpkgs/blob/ac2eb3151df879602c58280d09e9c205fcff8534/pkgs/top-level/all-packages.nix#L278
-> There `buildPackages.curl` is used with `gssSupport` overwritten
+###### Things done
 
-I confirmed:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> that place certainly seems to be very involved in the problem, if I set `gssSupport = false;` then it's false in my build
+###### Notify maintainers
 
-So indeed that place just overrides my `.override` but not my `overrideAttrs`.
+cc @
 
-How can I make my `.override` take precedence?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66501
+base-commit: 5db81b646a0d7e5f65e76793368415aac91aacaa
