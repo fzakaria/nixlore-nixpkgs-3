@@ -1,15 +1,22 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscan2pdf: 2.3.0 -> 2.5.3
-Date: Mon, 12 Aug 2019 17:43:45 +0000
-Message-ID: <62239.c520524076@nixpkgs.nixlore.dev>
-In-Reply-To: <62239@nixpkgs.nixlore.dev>
-References: <62239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moosefs: 3.0.104 -> 3.0.105
+Date: Mon, 12 Aug 2019 17:51:55 +0000
+Message-ID: <62182.r273851101@nixpkgs.nixlore.dev>
+In-Reply-To: <62182@nixpkgs.nixlore.dev>
+References: <62182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62239#issuecomment-520524076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62182#pullrequestreview-273851101
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill do you mind rebasing this to 2.5.5?
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
