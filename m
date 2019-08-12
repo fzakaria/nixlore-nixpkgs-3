@@ -1,15 +1,15 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keepass doesn't run on darwin due to fontconfig error
-Date: Sun, 04 Aug 2019 10:41:10 +0000
-Message-ID: <24287.closed.1564915270@nixpkgs.nixlore.dev>
-In-Reply-To: <24287@nixpkgs.nixlore.dev>
-References: <24287@nixpkgs.nixlore.dev>
+Subject: Re: NixOS install-grub.pl script doesn't handle GPT bios boot partition
+Date: Mon, 12 Aug 2019 20:51:19 +0000
+Message-ID: <24065.c520590375@nixpkgs.nixlore.dev>
+In-Reply-To: <24065@nixpkgs.nixlore.dev>
+References: <24065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24287
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24065#issuecomment-520590375
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I believe this is fixed in the latest installer? Can you double check?
