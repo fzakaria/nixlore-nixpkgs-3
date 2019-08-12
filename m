@@ -1,34 +1,43 @@
-From: "David McKay" <rawkode@pm.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] terraform_0_12: 0.12.5 -> 0.12.6 (#65729)
-Date: Mon, 12 Aug 2019 14:21:42 +0000
-Message-ID: <66530.patch.daa5329c169c@nixpkgs.nixlore.dev>
-In-Reply-To: <66530@nixpkgs.nixlore.dev>
-References: <66530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnome3.evolution-data-server: Hardcode more GSettings schemas
+Date: Mon, 12 Aug 2019 14:50:12 +0000
+Message-ID: <66531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66530/commits/daa5329c169c18e3113f0314667bff8a2d43a682
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66531
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed5ed93422de9243bf4642b241d755db43eaf279)
----
- pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Geary crashes for me with
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 815a433a5ab4..112c7806ea44 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -97,8 +97,8 @@ in rec {
-   terraform_0_11-full = terraform_0_11.full;
- 
-   terraform_0_12 = pluggable (generic {
--    version = "0.12.5";
--    sha256 = "0p064rhaanwx4szs8hv6mdqad8d2bgfd94h2la11j58xbsxc7hap";
-+    version = "0.12.6";
-+    sha256 = "0vxvciv4amblxx50wivlm60fyj1ardfgdpj3l8cj9fhi79b3khxl";
-     patches = [ ./provider-path.patch ];
-     passthru = { inherit plugins; };
-   });
+```
+![???] 11:06:53 1.424732 GLib-GIO: Settings schema 'org.gnome.evolution-data-server.addressbook' is not installed
+fish: “geary” terminated by signal SIGTRAP (Trace or breakpoint trap)
+```
+
+I used [Coccinelle](http://coccinelle.lip6.fr/) to create a base patch:
+
+`spatch --sp-file hardcode-gsettings.cocci --dir src/ --in-place`
+
+```cocci
+@@
+expression GSETTINGS_SCHEMA;
+expression settings;
+@@
+- settings = g_settings_new (GSETTINGS_SCHEMA);
++ GSettingsSchemaSource *schema_source;
++ schema_source = g_settings_schema_source_new_from_directory ("@ESD_GSETTINGS_PATH@",  g_settings_schema_source_get_default (), TRUE, NULL);
++ GSettingsSchema *schema;
++ schema = g_settings_schema_source_lookup (schema_source, GSETTINGS_SCHEMA, FALSE);
++ settings = g_settings_new_full (schema, NULL, NULL);
++ g_settings_schema_source_unref (schema_source);
++ g_settings_schema_unref (schema);
+```
+
+and then manually fixed the conflict & gsettings-desktop-schemas path.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66531
+base-commit: 4d7465126febf5cddc399860ba755eaaf0f51c65
