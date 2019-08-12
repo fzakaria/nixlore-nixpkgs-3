@@ -1,13 +1,13 @@
-From: "warmdarksea" <warmdarksea@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rivalcfg: init at 3.6.0
-Date: Mon, 12 Aug 2019 20:42:37 +0000
-Message-ID: <66534.rc313119087@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2019 20:44:01 +0000
+Message-ID: <66534.rc313119626@nixpkgs.nixlore.dev>
 In-Reply-To: <66534.rc313113126@nixpkgs.nixlore.dev>
 References: <66534@nixpkgs.nixlore.dev> <66534.rc313113126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66534#discussion_r313119087
-X-GitHub-Login: warmdarksea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66534#discussion_r313119626
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-They don't, it won't install with them enabled.
+does it look fixable? it would be better to have the tests if they can be made to work
