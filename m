@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Many of our NixOS services run as root and shouldn't
-Date: Mon, 12 Aug 2019 12:54:52 +0000
-Message-ID: <11908.c520413111@nixpkgs.nixlore.dev>
-In-Reply-To: <11908@nixpkgs.nixlore.dev>
-References: <11908@nixpkgs.nixlore.dev>
+Subject: Re: texlive add custom .sty file
+Date: Mon, 12 Aug 2019 14:42:16 +0000
+Message-ID: <11893.c520454088@nixpkgs.nixlore.dev>
+In-Reply-To: <11893@nixpkgs.nixlore.dev>
+References: <11893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11908#issuecomment-520413111
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11893#issuecomment-520454088
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm I didn't know about that, thank you. Interestingly, someone just told me Apple removed the privileged ports in macOS 10.14: https://news.ycombinator.com/item?id=18302380.
+@schmittlauch If you are willing to work on documenting and/or improving our TeX stuff, I would be happy to help with reviewing that.
+
+See also #17748
