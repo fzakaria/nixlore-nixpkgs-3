@@ -1,42 +1,78 @@
-From: "hkjn" <hkjn@users.noreply.github.com>
+From: "Henrik Jonsson" <me@hkjn.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add `python3Packages.ckcc-protocol` package, and list it as a dependency for `electrum`.
-Date: Mon, 12 Aug 2019 08:38:48 +0000
-Message-ID: <66516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ckcc-protocol: init at 0.8.0
+Date: Mon, 12 Aug 2019 08:38:49 +0000
+Message-ID: <66516.patch.187c3c3bfe4b@nixpkgs.nixlore.dev>
+In-Reply-To: <66516@nixpkgs.nixlore.dev>
+References: <66516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66516/commits/187c3c3bfe4ba869e513c6bf73c1c68f4e1ac024
 X-GitHub-Login: hkjn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The https://coldcardwallet.com/ is a hardware wallet for Bitcoin. This change adds the `python3Packages.ckcc-protocol` package, and lists it as a dependency for `electrum`.
-
-Similar to `keepkey`, `trezor` and `btchip`, `ckcc-protocol` is a plugin,
-allowing electrum to communicate with the https://coldcardwallet.com/.
-
-Also ~add `hkjn` to maintainers, and~ list `hkjn` as initial maintainer for `ckcc-protocol`. (Would be happy to hand over to official Coldcard maintainers at any point, if they are willing.)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-N/A
-
+The ckcc-protocol package installs
+https://github.com/Coldcard/ckcc-protocol, which
+allows communication with the https://coldcardwallet.com/
+hardware wallet.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66516
-base-commit: cc21777500d3ae396568bb1bfa3292df1a17edde
+ .../python-modules/ckcc-protocol/default.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ckcc-protocol/default.nix
+
+diff --git a/pkgs/development/python-modules/ckcc-protocol/default.nix b/pkgs/development/python-modules/ckcc-protocol/default.nix
+new file mode 100644
+index 000000000000..599f91f2d070
+--- /dev/null
++++ b/pkgs/development/python-modules/ckcc-protocol/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv
++, buildPythonPackage
++, click
++, ecdsa
++, hidapi
++, lib
++, fetchPypi
++, pytest
++, pyaes
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "ckcc-protocol";
++  version = "0.8.0";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1mbs9l8qycy50j5lq6az7l5d8i40nb0vmlyhcyax298qp6c1r1gh";
++  };
++
++  checkInputs = [
++    pytest
++  ];
++
++  propagatedBuildInputs = [ click ecdsa hidapi pyaes ];
++
++  meta = with stdenv.lib; {
++    description = "Communicate with your Coldcard using Python";
++    homepage = https://github.com/Coldcard/ckcc-protocol;
++    license = licenses.gpl3;
++    maintainers = [ maintainers.hkjn ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6e27fe28ea0a..cf7fed9ddce4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6138,6 +6138,8 @@ in {
+     inherit (pkgs) udev libusb1;
+   };
+ 
++  ckcc-protocol = callPackage ../development/python-modules/ckcc-protocol { };
++
+   mnemonic = callPackage ../development/python-modules/mnemonic { };
+ 
+   keepkey = callPackage ../development/python-modules/keepkey { };
