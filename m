@@ -1,17 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: Don't force-override curl's gssSupport to on unnecessarily
-Date: Mon, 12 Aug 2019 23:22:38 +0000
-Message-ID: <66506.c520630357@nixpkgs.nixlore.dev>
-In-Reply-To: <66506@nixpkgs.nixlore.dev>
-References: <66506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: turn filetype and syntax before sourcing the plugins
+Date: Mon, 12 Aug 2019 23:26:54 +0000
+Message-ID: <66536.c520631173@nixpkgs.nixlore.dev>
+In-Reply-To: <66536@nixpkgs.nixlore.dev>
+References: <66536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66506#issuecomment-520630357
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66536#issuecomment-520631173
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, that's a bug in a1fec8667dceac682f4cd5deeb9dff28fcee5e37.
+@timokau sure that sounds like a good idea. I've added `beforePlugins` and `afterPlugins` as it makes sense to have both. Obviously, the manifest generation only needs the `beforePlugins`.
 
-This LGTM.
+PTAL
