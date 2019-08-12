@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] clight: init
-Date: Mon, 12 Aug 2019 15:21:53 +0000
-Message-ID: <64309.rc312981466@nixpkgs.nixlore.dev>
-In-Reply-To: <64309.patch.c4de0bf49289@nixpkgs.nixlore.dev>
-References: <64309@nixpkgs.nixlore.dev> <64309.patch.c4de0bf49289@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2019 15:33:29 +0000
+Message-ID: <64309.rc312987418@nixpkgs.nixlore.dev>
+In-Reply-To: <64309.rc312981466@nixpkgs.nixlore.dev>
+References: <64309@nixpkgs.nixlore.dev> <64309.rc312981466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309#discussion_r312981466
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309#discussion_r312987418
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      { assertion = (lcfg.latitude == null) == (lcfg.longitude == null);
 > +        message = "Either specify location.latitude and location.longitude or none at all."; }
 
-This assertion can be removed then
+Done.
