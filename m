@@ -1,39 +1,42 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "hkjn" <hkjn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfcpu: 0.2.2 -> 0.2.3
-Date: Mon, 12 Aug 2019 08:18:06 +0000
-Message-ID: <66515.patch.ea955cb28f0a@nixpkgs.nixlore.dev>
-In-Reply-To: <66515@nixpkgs.nixlore.dev>
-References: <66515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add `python3Packages.ckcc-protocol` package, and list it as a dependency for `electrum`.
+Date: Mon, 12 Aug 2019 08:38:48 +0000
+Message-ID: <66516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66515/commits/ea955cb28f0aecac2f86f90c3a5f49f842b4e43d
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66516
+X-GitHub-Login: hkjn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/pdfcpu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
-index 789ee1a6d89f..c1b2beadcd53 100644
---- a/pkgs/applications/graphics/pdfcpu/default.nix
-+++ b/pkgs/applications/graphics/pdfcpu/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "pdfcpu";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
--    owner = "hhrutter";
-+    owner = "pdfcpu";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1knvi0v9nfzw40dayrw5cjidg9h900143v1pi6240yd7r7isx348";
-+    sha256 = "11q57j3wzmy2glkv53i9n7jkp14x4bqm20f3rqs3gkm4j9bcas4y";
-   };
- 
-   modSha256 = "0cz4gs88s9z2yv1gc9ap92vv2j93ab6kr25zjgl2r7z6clbl5fzp";
+The https://coldcardwallet.com/ is a hardware wallet for Bitcoin. This change adds the `python3Packages.ckcc-protocol` package, and lists it as a dependency for `electrum`.
+
+Similar to `keepkey`, `trezor` and `btchip`, `ckcc-protocol` is a plugin,
+allowing electrum to communicate with the https://coldcardwallet.com/.
+
+Also ~add `hkjn` to maintainers, and~ list `hkjn` as initial maintainer for `ckcc-protocol`. (Would be happy to hand over to official Coldcard maintainers at any point, if they are willing.)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+N/A
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66516
+base-commit: cc21777500d3ae396568bb1bfa3292df1a17edde
