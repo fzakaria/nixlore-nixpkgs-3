@@ -1,48 +1,40 @@
 From: "Justin Lovinger" <git@justinlovinger.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/30] seadrive-gui: fix not working without seadrive-daemon installed
-Date: Mon, 12 Aug 2019 20:14:31 +0000
-Message-ID: <66540.patch.0e11668a50c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/30] seadrive-gui: remove unused arguments
+Date: Mon, 12 Aug 2019 20:14:32 +0000
+Message-ID: <66540.patch.20683327e161@nixpkgs.nixlore.dev>
 In-Reply-To: <66540@nixpkgs.nixlore.dev>
 References: <66540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540/commits/0e11668a50c1dcea52d82020c662369f420d7de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540/commits/20683327e1610d468b066d4e105d5a0ce0e97eb1
 X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/seadrive-gui/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/networking/seadrive-gui/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/seadrive-gui/default.nix b/pkgs/applications/networking/seadrive-gui/default.nix
-index 25d1315f6b9b..0eff8af0a52e 100644
+index 0eff8af0a52e..78ae10eb8f7c 100644
 --- a/pkgs/applications/networking/seadrive-gui/default.nix
 +++ b/pkgs/applications/networking/seadrive-gui/default.nix
-@@ -1,5 +1,6 @@
- { cmake
- , fetchFromGitHub
-+, makeWrapper
+@@ -4,17 +4,14 @@
  , pkgconfig
  , stdenv
  # Package dependencies
-@@ -32,6 +33,7 @@ stdenv.mkDerivation rec {
+-, jansson
+ , libsearpc
+ , libselinux
+ , libsepol
+ , libuuid
+ , pcre
+-, qtbase
+ , qttools
+ , qtwebengine
+ , seadrive-daemon
+-, sqlite
+ }:
  
-   nativeBuildInputs = [
-     cmake
-+    makeWrapper
-     pkgconfig
-   ];
-   buildInputs = [
-@@ -47,6 +49,10 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
- 
-+  postInstall = ''
-+    makeWrapper ${seadrive-daemon}/bin/seadrive $out/bin/seadrive
-+  '';
-+
-   meta = {
-     homepage = https://github.com/haiwen/seadrive-gui;
-     description = "GUI part of Seafile drive";
+ stdenv.mkDerivation rec {
