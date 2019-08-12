@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2c: 1.0.3 -> 1.1
-Date: Sat, 10 Aug 2019 09:48:59 +0000
-Message-ID: <45800.c520135430@nixpkgs.nixlore.dev>
-In-Reply-To: <45800@nixpkgs.nixlore.dev>
-References: <45800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findlib: make scripts using `#use "topfind"` work
+Date: Mon, 12 Aug 2019 11:38:04 +0000
+Message-ID: <45799.c520390208@nixpkgs.nixlore.dev>
+In-Reply-To: <45799@nixpkgs.nixlore.dev>
+References: <45799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45800#issuecomment-520135430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45799#issuecomment-520390208
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @thoughtpolice @bjornfor @orivej if you have any thoughts on how to fix this?
+Are there any updates on this pull request, please?
