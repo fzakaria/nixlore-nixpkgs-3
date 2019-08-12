@@ -1,51 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/60] spaceFM: fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:34 +0000
-Message-ID: <66528.patch.32ea78acd7f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/60] xen_4_8-{light,slim}: fix build
+Date: Mon, 12 Aug 2019 13:43:35 +0000
+Message-ID: <66528.patch.91b7e73bbcb6@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/32ea78acd7f70f8dd301bb1061d23b27a70ec2f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/91b7e73bbcb688e4b7de44752ebaee892d6fa31b
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/spacefm/default.nix     |  2 ++
- pkgs/applications/misc/spacefm/glibc-fix.patch | 12 ++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/applications/misc/spacefm/glibc-fix.patch
+ pkgs/applications/virtualization/xen/4.8.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/spacefm/default.nix b/pkgs/applications/misc/spacefm/default.nix
-index 9550a8d4fd7b..47e13fa25085 100644
---- a/pkgs/applications/misc/spacefm/default.nix
-+++ b/pkgs/applications/misc/spacefm/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
-     sha256 = "089r6i40lxcwzp60553b18f130asspnzqldlpii53smz52kvpirx";
-   };
+diff --git a/pkgs/applications/virtualization/xen/4.8.nix b/pkgs/applications/virtualization/xen/4.8.nix
+index a8d107698248..8cc9c23d2bfd 100644
+--- a/pkgs/applications/virtualization/xen/4.8.nix
++++ b/pkgs/applications/virtualization/xen/4.8.nix
+@@ -186,7 +186,7 @@ callPackage (import ./generic.nix (rec {
+     sed 1i'#include <sys/sysmacros.h>' \
+       -i tools/blktap2/control/tap-ctl-allocate.c \
+       -i tools/libxl/libxl_device.c \
+-      -i tools/qemu-xen/hw/9pfs/9p.c
++      ${optionalString withInternalQemu "-i tools/qemu-xen/hw/9pfs/9p.c"}
  
-+  patches = [ ./glibc-fix.patch ];
-+
-   configureFlags = [
-     "--with-bash-path=${pkgs.bash}/bin/bash"
-   ];
-diff --git a/pkgs/applications/misc/spacefm/glibc-fix.patch b/pkgs/applications/misc/spacefm/glibc-fix.patch
-new file mode 100644
-index 000000000000..b8e9f1e9195e
---- /dev/null
-+++ b/pkgs/applications/misc/spacefm/glibc-fix.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/main.c b/src/main.c
-+index 27f5614..2b45708 100644
-+--- a/src/main.c
-++++ b/src/main.c
-+@@ -23,6 +23,7 @@
-+ #include <sys/types.h>
-+ #include <sys/socket.h>
-+ #include <sys/un.h>
-++#include <sys/sysmacros.h>
-+ 
-+ #include <signal.h>
-+ 
+     sed -i -e '/sys\/sysctl\.h/d' tools/blktap2/drivers/block-remus.c
+   '';
