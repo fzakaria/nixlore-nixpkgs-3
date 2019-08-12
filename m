@@ -1,65 +1,40 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/60] drbd: fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:30 +0000
-Message-ID: <66528.patch.c3c2e6722113@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/60] xen_4_8: fix build w/glibc-2.30
+Date: Mon, 12 Aug 2019 13:43:31 +0000
+Message-ID: <66528.patch.ad2fd68cfff1@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/c3c2e6722113396617da8754ce24518f4bd65e88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/ad2fd68cfff1c6c37744ac217cb8a718fc6fa417
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Decided to not bump to a later version as they decided to split the repo
-which would've made change way more complicated.
----
- pkgs/os-specific/linux/drbd/default.nix       |  2 +-
- .../linux/drbd/fix-glibc-compilation.patch    | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/drbd/fix-glibc-compilation.patch
+The header (and the `sysctl`-function) were unused, so the inclusion can be
+removed safely.
 
-diff --git a/pkgs/os-specific/linux/drbd/default.nix b/pkgs/os-specific/linux/drbd/default.nix
-index 74f3430c2d89..02b8afa721f6 100644
---- a/pkgs/os-specific/linux/drbd/default.nix
-+++ b/pkgs/os-specific/linux/drbd/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1w4889h1ak7gy9w33kd4fgjlfpgmp6hzfya16p1pkc13bjf22mm0";
-   };
+This was done by upstream in 4.9 as well[1].
+
+[1] https://github.com/xen-project/xen/commit/74858c9eaf335658b4c19cb4a848bb721065c233
+---
+ pkgs/applications/virtualization/xen/4.8.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/xen/4.8.nix b/pkgs/applications/virtualization/xen/4.8.nix
+index 1d0e01fcb822..a8d107698248 100644
+--- a/pkgs/applications/virtualization/xen/4.8.nix
++++ b/pkgs/applications/virtualization/xen/4.8.nix
+@@ -185,7 +185,10 @@ callPackage (import ./generic.nix (rec {
+     # Avoid a glibc >= 2.25 deprecation warnings that get fatal via -Werror.
+     sed 1i'#include <sys/sysmacros.h>' \
+       -i tools/blktap2/control/tap-ctl-allocate.c \
+-      -i tools/libxl/libxl_device.c
++      -i tools/libxl/libxl_device.c \
++      -i tools/qemu-xen/hw/9pfs/9p.c
++
++    sed -i -e '/sys\/sysctl\.h/d' tools/blktap2/drivers/block-remus.c
+   '';
  
--  patches = [ ./pass-force.patch ];
-+  patches = [ ./pass-force.patch ./fix-glibc-compilation.patch ];
- 
-   nativeBuildInputs = [ flex ];
-   buildInputs = [ perl ];
-diff --git a/pkgs/os-specific/linux/drbd/fix-glibc-compilation.patch b/pkgs/os-specific/linux/drbd/fix-glibc-compilation.patch
-new file mode 100644
-index 000000000000..621a2dd995db
---- /dev/null
-+++ b/pkgs/os-specific/linux/drbd/fix-glibc-compilation.patch
-@@ -0,0 +1,24 @@
-+diff --git a/user/drbdadm_adjust.c b/user/drbdadm_adjust.c
-+index cb23270..3a751ca 100644
-+--- a/user/drbdadm_adjust.c
-++++ b/user/drbdadm_adjust.c
-+@@ -29,6 +29,7 @@
-+ #include <sys/types.h>
-+ #include <sys/stat.h>
-+ #include <sys/wait.h>
-++#include <sys/sysmacros.h>
-+ #include <unistd.h>
-+ #include <fcntl.h>
-+ 
-+diff --git a/user/legacy/drbdadm_adjust.c b/user/legacy/drbdadm_adjust.c
-+index c79163c..6990ffb 100644
-+--- a/user/legacy/drbdadm_adjust.c
-++++ b/user/legacy/drbdadm_adjust.c
-+@@ -27,6 +27,7 @@
-+ #include <sys/types.h>
-+ #include <sys/stat.h>
-+ #include <sys/wait.h>
-++#include <sys/sysmacros.h>
-+ #include <unistd.h>
-+ #include <fcntl.h>
-+ 
+   passthru.qemu-system-i386 = if withInternalQemu
