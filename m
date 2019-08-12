@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
-Date: Mon, 12 Aug 2019 18:03:28 +0000
-Message-ID: <66496.c520531814@nixpkgs.nixlore.dev>
-In-Reply-To: <66496@nixpkgs.nixlore.dev>
-References: <66496@nixpkgs.nixlore.dev>
+Subject: Re: sweethome3d impure? copied package don't work
+Date: Mon, 12 Aug 2019 18:06:30 +0000
+Message-ID: <66471.c520532955@nixpkgs.nixlore.dev>
+In-Reply-To: <66471@nixpkgs.nixlore.dev>
+References: <66471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-520531814
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66471#issuecomment-520532955
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, looks awesome, exactly what I need for refactored nixos kibernetes module I'm working on 😀 I will try it, and look into it, most likely during the weekend.
+Yes, looks like be some kind of impurity. It runs on my NixOS 19.03 system, both from the stable and unstable channels. And I did the "nix run" thing you said and it works there too (I'm not sure how much isolation `nix run` gives, apparently not enough).
