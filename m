@@ -1,19 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Packages for the python coreapi client
-Date: Mon, 12 Aug 2019 04:16:31 +0000
-Message-ID: <66391.c520294687@nixpkgs.nixlore.dev>
-In-Reply-To: <66391@nixpkgs.nixlore.dev>
-References: <66391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic: 1.6.1 -> unstable-2019-08-13
+Date: Mon, 12 Aug 2019 04:21:55 +0000
+Message-ID: <66469.rc312777090@nixpkgs.nixlore.dev>
+In-Reply-To: <66469.rc312776585@nixpkgs.nixlore.dev>
+References: <66469@nixpkgs.nixlore.dev> <66469.rc312776585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391#issuecomment-520294687
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66469#discussion_r312777090
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle thanks for the review!
+> diff --git a/pkgs/development/tools/misc/blackmagic/default.nix b/pkgs/development/tools/misc/blackmagic/default.nix
+> @@ -1,36 +1,39 @@
+> [...]
+>  }:
+>  
+>  with lib;
+>  
+>  stdenv.mkDerivation rec {
+>    name = "blackmagic-${version}";
+> -  version = "1.6.1";
+> +  version = "2019-07-28";
 
-I've incorporated your changes, but I'm wondering, what's the purpose of moving the python module to `.hidden`?
-
-The error was because in `coreschema/encodings/corejson` there are no imports defined. This caused an error about the objects not being found. It seems to have disappeared after using your way to fetch from Github.
+This is how I originally had things but @worldofpeace asked me to change it to use a date :) I'm happy to put it back if that's desired though.
