@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: Add comments regarding static/shared linking
-Date: Mon, 12 Aug 2019 16:12:06 +0000
-Message-ID: <66486.merged.1565626326@nixpkgs.nixlore.dev>
-In-Reply-To: <66486@nixpkgs.nixlore.dev>
-References: <66486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-varnish-exporter: 1.5 -> 1.5.1, use buildGoModule
+Date: Mon, 12 Aug 2019 16:23:17 +0000
+Message-ID: <66472.r273803955@nixpkgs.nixlore.dev>
+In-Reply-To: <66472@nixpkgs.nixlore.dev>
+References: <66472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66486
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66472#pullrequestreview-273803955
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c822f39a5860f9ef686b6a0d499845a15219c031.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
