@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: wrap manually
-Date: Mon, 12 Aug 2019 16:44:15 +0000
-Message-ID: <66483.merged.1565628255@nixpkgs.nixlore.dev>
-In-Reply-To: <66483@nixpkgs.nixlore.dev>
-References: <66483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic: 1.6.1 -> unstable-2019-08-13
+Date: Mon, 12 Aug 2019 17:00:23 +0000
+Message-ID: <66469.c520508384@nixpkgs.nixlore.dev>
+In-Reply-To: <66469@nixpkgs.nixlore.dev>
+References: <66469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66483
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66469#issuecomment-520508384
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a139bfa9ff9506abe53fda300eebfaf4fa303bd.
+Ah, I see. I wasn't aware we actually had recommendations for this (personally I find dates a little less informative than the actual git-based string, and that's what I've been using for a long time, while being somewhat nicer for a user to tell -- but that's neither here nor there.) I retract my complaint, then!
