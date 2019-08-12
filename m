@@ -1,64 +1,49 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/60] xnbd: fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:25 +0000
-Message-ID: <66528.patch.e7b6039d0c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/60] rr: 5.2.0 -> 5.3.0, fix build w/glibc-2.30
+Date: Mon, 12 Aug 2019 13:43:26 +0000
+Message-ID: <66528.patch.8045baf09d07@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/e7b6039d0c04c0feea29ccb7c9386a16508733b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/8045baf09d076dac3d777a5ff6b02d3461799f1d
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xnbd/0001-Fix-build-for-glibc-2.28.patch  | 25 +++++++++++++++++++
- pkgs/tools/networking/xnbd/default.nix        |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/networking/xnbd/0001-Fix-build-for-glibc-2.28.patch
+ pkgs/development/tools/analysis/rr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/xnbd/0001-Fix-build-for-glibc-2.28.patch b/pkgs/tools/networking/xnbd/0001-Fix-build-for-glibc-2.28.patch
-new file mode 100644
-index 000000000000..712183e56c74
---- /dev/null
-+++ b/pkgs/tools/networking/xnbd/0001-Fix-build-for-glibc-2.28.patch
-@@ -0,0 +1,25 @@
-+From e799a7e0a64696e4ef6c088d36e4db09f8323581 Mon Sep 17 00:00:00 2001
-+From: Maximilian Bosch <maximilian@mbosch.me>
-+Date: Sun, 19 Jan 2020 22:37:04 +0100
-+Subject: [PATCH] Fix build for glibc>=2.28
-+
-+The major/minor macros are defined in <sys/sysmacros.h> now.
-+---
-+ lib/io.h | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/lib/io.h b/lib/io.h
-+index 8703cc8..e3d0d10 100644
-+--- a/lib/io.h
-++++ b/lib/io.h
-+@@ -33,6 +33,7 @@
-+ #include <sys/types.h>
-+ #include <sys/stat.h>
-+ #include <sys/mman.h>
-++#include <sys/sysmacros.h>
-+ 
-+ 
-+ void read_all(int fd, void *buf, size_t len);
-+-- 
-+2.23.1
-+
-diff --git a/pkgs/tools/networking/xnbd/default.nix b/pkgs/tools/networking/xnbd/default.nix
-index e898904c6d4b..a874565684ff 100644
---- a/pkgs/tools/networking/xnbd/default.nix
-+++ b/pkgs/tools/networking/xnbd/default.nix
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+index a8d95eb05deb..8ca6dff9f5db 100644
+--- a/pkgs/development/tools/analysis/rr/default.nix
++++ b/pkgs/development/tools/analysis/rr/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchFromGitHub, cmake, libpfm, zlib, pkgconfig, python2Packages, which, procps, gdb, capnproto }:
++{ stdenv, fetchFromGitHub, cmake, libpfm, zlib, pkgconfig, python3Packages, which, procps, gdb, capnproto }:
  
-   sourceRoot = "${name}/trunk";
+ stdenv.mkDerivation rec {
+-  version = "5.2.0";
++  version = "5.3.0";
+   pname = "rr";
  
-+  patches = [ ./0001-Fix-build-for-glibc-2.28.patch ];
-+
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "rr";
+     rev = version;
+-    sha256 = "19jsnm8n2smalx2z60x9d8f6g4kdm7zghwyjfvwcxnslk1vn9dkc";
++    sha256 = "1x6l1xsdksnhz9v50p4r7hhmr077cq20kaywqy1jzdklvkjqzf64";
+   };
  
-   buildInputs = [ glib jansson ];
+   postPatch = ''
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+-    cmake libpfm zlib python2Packages.python python2Packages.pexpect which procps gdb capnproto
++    cmake libpfm zlib python3Packages.python python3Packages.pexpect which procps gdb capnproto
+   ];
+   propagatedBuildInputs = [ gdb ]; # needs GDB to replay programs at runtime
+   cmakeFlags = [
