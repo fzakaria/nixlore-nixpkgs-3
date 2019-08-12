@@ -1,17 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "DNSSEC validation failed" when enabling resolved
-Date: Mon, 12 Aug 2019 19:49:06 +0000
-Message-ID: <66451.c520569089@nixpkgs.nixlore.dev>
-In-Reply-To: <66451@nixpkgs.nixlore.dev>
-References: <66451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/httpd: extraSubservices cleanup
+Date: Mon, 12 Aug 2019 19:50:44 +0000
+Message-ID: <66492.c520569600@nixpkgs.nixlore.dev>
+In-Reply-To: <66492@nixpkgs.nixlore.dev>
+References: <66492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66451#issuecomment-520569089
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66492#issuecomment-520569600
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encounter this on some networks but not others. In my case, the server is advertising it supports DNSSEC, but queries for the RR are returning empty DNSKEY entries (probably stripped out by some network-local DNS proxy).
-
-In my case, the failure mode of resolved is correct but unusable because of a broken network configuration. `allow-downgrade` assumes that servers advertising DNSSEC don't break DNSSEC, otherwise there would be even less of a reason to use it.
+`btmantis`: from my point of view it was a one-time experiment, and I haven't really used it.  Theoretically, @tohl might be interested, but it seems more likely that noone will be.
