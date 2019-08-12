@@ -1,21 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Packages for the python coreapi client
-Date: Mon, 12 Aug 2019 17:41:33 +0000
-Message-ID: <66391.c520523263@nixpkgs.nixlore.dev>
-In-Reply-To: <66391@nixpkgs.nixlore.dev>
-References: <66391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
+Date: Mon, 12 Aug 2019 17:42:04 +0000
+Message-ID: <66496.c520523460@nixpkgs.nixlore.dev>
+In-Reply-To: <66496@nixpkgs.nixlore.dev>
+References: <66496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391#issuecomment-520523263
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-520523460
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've incorporated your changes, but I'm wondering, what's the purpose of moving the python module to .hidden?
+Specifics I'd like feedback on:
+1. Which versions do we want to hardcode? https://github.com/kubernetes/kops/blob/master/channels/stable seems a good source to me
+2. Do we like `mkKubernetes`? (I certainly do)
+3. How should I document this? Should I document `mkKops` while I'm at it?
 
-Oh, it's to "prove" that the tests are being run against the _installed_ module, rather than the directory-local source dir.
-
-> It seems to have disappeared after using your way to fetch from Github.
-
-Ah right yeah, sometimes people screw up the pypi packaging of a tarball, quite possible that's what's happened here.
+Thanks!
