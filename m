@@ -1,63 +1,104 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] crc32c: init at 1.1.0
-Date: Mon, 12 Aug 2019 12:22:19 +0000
-Message-ID: <66525.patch.ac6adc82609c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] google-cloud-cpp: init at 0.11.0
+Date: Mon, 12 Aug 2019 12:22:20 +0000
+Message-ID: <66525.patch.1a72fe89f825@nixpkgs.nixlore.dev>
 In-Reply-To: <66525@nixpkgs.nixlore.dev>
 References: <66525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66525/commits/ac6adc82609c6b1248aa28fca97ec46879434885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66525/commits/1a72fe89f8251e3f29fdbfe1ccea8e165d22f981
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/crc32c/default.nix | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/crc32c/default.nix
+ .../libraries/google-cloud-cpp/default.nix    | 65 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/libraries/google-cloud-cpp/default.nix
 
-diff --git a/pkgs/development/libraries/crc32c/default.nix b/pkgs/development/libraries/crc32c/default.nix
+diff --git a/pkgs/development/libraries/google-cloud-cpp/default.nix b/pkgs/development/libraries/google-cloud-cpp/default.nix
 new file mode 100644
-index 000000000000..916ec5b703bb
+index 000000000000..7dd075e440e5
 --- /dev/null
-+++ b/pkgs/development/libraries/crc32c/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, cmake, gflags }:
-+stdenv.mkDerivation rec {
-+  pname = "crc32c";
-+  version = "1.1.0";
++++ b/pkgs/development/libraries/google-cloud-cpp/default.nix
+@@ -0,0 +1,65 @@
++{ stdenv, grpc, curl, cmake, pkgconfig, fetchFromGitHub, doxygen, protobuf, crc32c, c-ares, nlohmann_json, fetchurl }:
++let
++  googleapis_rev = "a8ee1416f4c588f2ab92da72e7c1f588c784d3e6";
++  googleapis = fetchurl {
++    name = "${googleapis_rev}.tar.gz";
++    url = "https://github.com/googleapis/googleapis/archive/${googleapis_rev}.tar.gz";
++    sha256 = "1kxi27r034p7jfldhvgpbn6rqqqddycnja47m6jyjxj4rcmrp2kb";
++  };
++in stdenv.mkDerivation rec {
++  pname = "google-cloud-cpp";
++  version = "0.11.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "crc32c";
-+    rev = version;
-+    sha256 = "1sazkis9rzbrklfrvk7jn1mqywnq4yghmzg94mxd153h8b1sb149";
-+    fetchSubmodules = true;
++    owner = "googleapis";
++    repo = "google-cloud-cpp";
++    rev = "v${version}";
++    sha256 = "1w942gzyv01ym1cv2a417x92zxra9s2v3xz5crcv84j919f616f8";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ gflags ];
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optional stdenv.isAarch64 "-march=armv8-a+crc";
++  buildInputs = [ curl grpc protobuf nlohmann_json crc32c c-ares c-ares.cmake-config ];
++  nativeBuildInputs = [ cmake pkgconfig doxygen ];
++
++  outputs = [ "out" "dev" ];
++
++  postPatch = ''
++    NLOHMANN_SHA256=$(sha256sum ${nlohmann_json}/include/nlohmann/json.hpp | cut -f1 -d' ')
++    sed -e 's,https://github.com/nlohmann/json/releases/download/.*,file://${nlohmann_json}/include/nlohmann/json.hpp"),' \
++        -e "s,JSON_SHA256 .*,JSON_SHA256 ''${NLOHMANN_SHA256}," \
++        -i cmake/DownloadNlohmannJson.cmake
++
++    sed -e 's,https://github.com/googleapis/googleapis/archive/${googleapis_rev}.tar.gz,file://${googleapis},' \
++        -i cmake/external/googleapis.cmake
++
++    # Fixup the library path. It would build a path like /build/external//nix/store/…-foo/lib/foo.so for each library instead of /build/external/lib64/foo.so
++    sed -e 's,''${CMAKE_INSTALL_LIBDIR},lib64,g' \
++        -e 's,;lib64,lib,g' \
++        -i cmake/ExternalProjectHelper.cmake
++  '';
++
++  preFixup = ''
++    mv --no-clobber $out/lib64/cmake/* $out/lib/cmake
++    mv --no-clobber $out/lib64/pkgconfig/* $out/lib/pkgconfig
++    rmdir $out/lib64/cmake $out/lib64/pkgconfig
++    find $out/lib64
++
++    for file in $out/lib/pkgconfig/*; do
++      sed -e 's,\''${prefix}//,/,g' -i $file
++    done
++  '';
++
++  cmakeFlags = [
++    "-DGOOGLE_CLOUD_CPP_BIGTABLE_ENABLE_INSTALL=no"
++    "-DGOOGLE_CLOUD_CPP_DEPENDENCY_PROVIDER=package"
++    "-DGOOGLE_CLOUD_CPP_GOOGLEAPIS_PROVIDER=external"
++    "-DBUILD_SHARED_LIBS:BOOL=ON"
++    "-DGOOGLE_CLOUD_CPP_INSTALL_RPATH=$(out)/lib"
++  ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/google/crc32c;
-+    description = "CRC32C implementation with support for CPU-specific acceleration instructions";
-+    license = with licenses; [ bsd3 ];
++    license = with licenses; [ asl20 ];
++    homepage = https://github.com/googleapis/google-cloud-cpp;
++    description = "C++ Idiomatic Clients for Google Cloud Platform services";
 +    maintainers = with maintainers; [ andir ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0d02357f0030..638ee6703dbb 100644
+index 638ee6703dbb..837037bdd317 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -755,6 +755,8 @@ in
+@@ -3446,6 +3446,8 @@ in
  
-   crumbs = callPackage ../applications/misc/crumbs { };
+   google-music-scripts = callPackage ../tools/audio/google-music-scripts { };
  
-+  crc32c = callPackage ../development/libraries/crc32c { };
++  google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp { };
 +
-   cue = callPackage ../development/tools/cue { };
+   gopro = callPackage ../tools/video/gopro { };
  
-   deskew = callPackage ../applications/graphics/deskew { };
+   gource = callPackage ../applications/version-management/gource { };
