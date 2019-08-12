@@ -1,17 +1,27 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xlock missing after enabling xautolock
-Date: Mon, 12 Aug 2019 00:15:30 +0000
-Message-ID: <66187.c520272806@nixpkgs.nixlore.dev>
-In-Reply-To: <66187@nixpkgs.nixlore.dev>
-References: <66187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus2: replace alertmanagerURL with new alertmanagers option
+Date: Mon, 12 Aug 2019 00:18:33 +0000
+Message-ID: <66476.rc312761439@nixpkgs.nixlore.dev>
+In-Reply-To: <66476.patch.543f219b30c9@nixpkgs.nixlore.dev>
+References: <66476@nixpkgs.nixlore.dev> <66476.patch.543f219b30c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66187#issuecomment-520272806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66476#discussion_r312761439
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not so much because user services are likely to be absolutely critical (which I expect is rare) but because it means a whole class of changes to the configuration are broken, it's not obvious why it's happening, and it requires non-trivial user intervention to work around. Could this be documented so prominently that it would be almost impossible to miss? I would have certainly appreciated it if every option which starts a user service linked to a quick explanation and workaround.
+> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+> @@ -738,11 +734,23 @@ in {
+> [...]
+>        };
+>  
+> -      alertmanagerURL = mkOption {
+> -        type = types.listOf types.str;
+> +      alertmanagers = mkOption {
+> +        type = types.listOf types.attrs;
+> +        example = literalExample ''
+> +          [ {
 
-After grepping over the documentation I realized that this is indeed not sufficiently documented. The actual problem should be tackled in a different issue, however I'd prepare a PR tomorrow which adds some documentation about this in the manual and add you as reviewer :)
+(nitpick) Isn't it sufficient to write the expression directly without `literalExample`? (Definetely not a blocker for this, just wondering as I did this in the past and it worked perfectly fine :) )
