@@ -1,19 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: update; add seoul256-vim, vim-cpp-enhanced-highlight, delimitMate
-Date: Sun, 11 Aug 2019 22:53:36 +0000
-Message-ID: <65364.r273483181@nixpkgs.nixlore.dev>
-In-Reply-To: <65364@nixpkgs.nixlore.dev>
-References: <65364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postgresql: support 0750 for data directory
+Date: Mon, 12 Aug 2019 06:40:48 +0000
+Message-ID: <65245.rc312792231@nixpkgs.nixlore.dev>
+In-Reply-To: <65245.patch.84535e0a47bf@nixpkgs.nixlore.dev>
+References: <65245@nixpkgs.nixlore.dev> <65245.patch.84535e0a47bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65364#pullrequestreview-273483181
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65245#discussion_r312792231
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
+> @@ -69,5 +69,47 @@ let
+> [...]
+> +      meta = with pkgs.stdenv.lib.maintainers; {
+> +        maintainers = [ danbst ];
+> +      };
+> +
+> +      machine = { config, ...}:
+> +        {
+> +          services.postgresql.enable = true;
+> +          services.postgresql.package = pkgs.postgresql_11;
 
-LGTM too, just needs a rebase and then it should be good to go. Unfortunately vim plugin PRs tend to bitrot fast.
-
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+why not to make test for all the versions with generator?
