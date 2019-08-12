@@ -1,32 +1,48 @@
 From: "Justin Lovinger" <git@justinlovinger.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/30] seadrive-daemon: improve description
-Date: Mon, 12 Aug 2019 20:14:30 +0000
-Message-ID: <66540.patch.236b86d7408d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/30] seadrive-gui: fix not working without seadrive-daemon installed
+Date: Mon, 12 Aug 2019 20:14:31 +0000
+Message-ID: <66540.patch.0e11668a50c1@nixpkgs.nixlore.dev>
 In-Reply-To: <66540@nixpkgs.nixlore.dev>
 References: <66540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540/commits/236b86d7408dec5f5e4dd33ef88f9dd259d34ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540/commits/0e11668a50c1dcea52d82020c662369f420d7de8
 X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fit contribution guidelines
 ---
- pkgs/applications/networking/seadrive-daemon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/seadrive-gui/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/networking/seadrive-daemon/default.nix b/pkgs/applications/networking/seadrive-daemon/default.nix
-index d2fcb0ee834c..948df5951573 100644
---- a/pkgs/applications/networking/seadrive-daemon/default.nix
-+++ b/pkgs/applications/networking/seadrive-daemon/default.nix
-@@ -46,7 +46,7 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/networking/seadrive-gui/default.nix b/pkgs/applications/networking/seadrive-gui/default.nix
+index 25d1315f6b9b..0eff8af0a52e 100644
+--- a/pkgs/applications/networking/seadrive-gui/default.nix
++++ b/pkgs/applications/networking/seadrive-gui/default.nix
+@@ -1,5 +1,6 @@
+ { cmake
+ , fetchFromGitHub
++, makeWrapper
+ , pkgconfig
+ , stdenv
+ # Package dependencies
+@@ -32,6 +33,7 @@ stdenv.mkDerivation rec {
  
+   nativeBuildInputs = [
+     cmake
++    makeWrapper
+     pkgconfig
+   ];
+   buildInputs = [
+@@ -47,6 +49,10 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
+ 
++  postInstall = ''
++    makeWrapper ${seadrive-daemon}/bin/seadrive $out/bin/seadrive
++  '';
++
    meta = {
-     homepage = "https://www.seafile.com/en/home/";
--    description = "The SeaDrive client enables you to access files on the Seafile server without syncing to local disk. It works like a network drive.";
-+    description = "Enables you to access files on the Seafile server without syncing to local disk. It works like a network drive";
-     platforms = [ "x86_64-linux" ];
-     license = stdenv.lib.licenses.unfree;
-   };
+     homepage = https://github.com/haiwen/seadrive-gui;
+     description = "GUI part of Seafile drive";
