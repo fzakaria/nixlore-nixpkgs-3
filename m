@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librealsense: 2.21.0 -> 2.22.0
-Date: Sat, 10 Aug 2019 17:30:03 +0000
-Message-ID: <62467.merged.1565458203@nixpkgs.nixlore.dev>
-In-Reply-To: <62467@nixpkgs.nixlore.dev>
-References: <62467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] gmic_krita_qt: 2.3.6 -> 2.6.4
+Date: Mon, 12 Aug 2019 15:58:31 +0000
+Message-ID: <62270.c520486053@nixpkgs.nixlore.dev>
+In-Reply-To: <62270@nixpkgs.nixlore.dev>
+References: <62270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62467
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62270#issuecomment-520486053
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 809b38a784ea413b36d188688eb1d2318e6438da.
+@d3rped Would you mind updating the regular gmic package (from 2.2.2 to 2.6.7) as well ?
