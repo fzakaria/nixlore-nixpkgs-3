@@ -1,30 +1,32 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/60] prayer: fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:56 +0000
-Message-ID: <66528.patch.5232491481ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/60] idutils: mark as broken
+Date: Mon, 12 Aug 2019 13:43:57 +0000
+Message-ID: <66528.patch.056dc16463ab@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/5232491481ec83da62a60c0f027c4da2eabbf141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/056dc16463ab83e46acdfac69faf3e17f74e0a62
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Last release was in 2012, package is unmaintained and build system is
+pretty old, so we can't just replace the ancient gnulib with a newer
+version without further hassle.
 ---
- pkgs/servers/prayer/default.nix | 1 +
+ pkgs/tools/misc/idutils/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/prayer/default.nix b/pkgs/servers/prayer/default.nix
-index d1351afa0b30..95fbe446bb24 100644
---- a/pkgs/servers/prayer/default.nix
-+++ b/pkgs/servers/prayer/default.nix
-@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
-       Config
-     sed -i -e s,/usr/bin/perl,${perl}/bin/perl, \
-       templates/src/*.pl
-+    sed -i -e '/<stropts.h>/d' lib/os_linux.h
-   '' + /* html-tidy updates */ ''
-     substituteInPlace ./session/html_secure_tidy.c \
-       --replace buffio.h tidybuffio.h
+diff --git a/pkgs/tools/misc/idutils/default.nix b/pkgs/tools/misc/idutils/default.nix
+index 959be2a4eb12..01995c4939af 100644
+--- a/pkgs/tools/misc/idutils/default.nix
++++ b/pkgs/tools/misc/idutils/default.nix
+@@ -50,5 +50,6 @@ stdenv.mkDerivation rec {
+ 
+     maintainers = [ ];
+     platforms = stdenv.lib.platforms.all;
++    broken = true;
+   };
+ }
