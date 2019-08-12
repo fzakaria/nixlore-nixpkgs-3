@@ -1,15 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-maintenance-mode: init at 0.13.1
-Date: Mon, 12 Aug 2019 12:06:10 +0000
-Message-ID: <64520.c520397775@nixpkgs.nixlore.dev>
-In-Reply-To: <64520@nixpkgs.nixlore.dev>
-References: <64520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] clight: init
+Date: Mon, 12 Aug 2019 13:46:58 +0000
+Message-ID: <64309.rc312932449@nixpkgs.nixlore.dev>
+In-Reply-To: <64309.rc312770338@nixpkgs.nixlore.dev>
+References: <64309@nixpkgs.nixlore.dev> <64309.rc312770338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64520#issuecomment-520397775
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309#discussion_r312932449
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build django-maintenance-mode
+> diff --git a/nixos/modules/services/x11/clight.nix b/nixos/modules/services/x11/clight.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    boot.kernelModules = [ "i2c_dev" ];
+> +    environment.systemPackages = with pkgs; [ clight clightd ];
+> +    services.dbus.packages = with pkgs; [ clight clightd ];
+> +    services.upower.enable = true;
+> +
+> +    services.clight.settings = {
+> +      latitude = mkDefault config.location.latitude;
+> +      longitude = mkDefault config.location.longitude;
+
+This should only be a problem when `provider == "geoclue2"` and `latitude` and `longitude` are non-null but it's probably better to include it.
