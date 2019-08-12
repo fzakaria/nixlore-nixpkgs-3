@@ -1,42 +1,46 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/60] eresi: fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:49 +0000
-Message-ID: <66528.patch.f4bd5783665f@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/60] distrho: remove glibc patch
+Date: Mon, 12 Aug 2019 13:43:50 +0000
+Message-ID: <66528.patch.df26ab92a225@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/f4bd5783665fff87a97deb19c8b38afe85cd2d19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/df26ab92a225cf2162fd0c14b4908047f8ac924d
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Package was updated on staging and contains the patch in its sources
+now.
 ---
- pkgs/development/tools/analysis/eresi/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/distrho/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/eresi/default.nix b/pkgs/development/tools/analysis/eresi/default.nix
-index ed338a6e0d9b..b84eeae15dca 100644
---- a/pkgs/development/tools/analysis/eresi/default.nix
-+++ b/pkgs/development/tools/analysis/eresi/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, which, openssl, readline }:
-+{ stdenv, lib, fetchFromGitHub, which, openssl, readline, fetchpatch }:
+diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
+index c201816f5a22..36f7dcc5993f 100644
+--- a/pkgs/applications/audio/distrho/default.nix
++++ b/pkgs/applications/audio/distrho/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv, fetchFromGitHub, alsaLib, fftwSinglePrec, freetype, libjack2
+ , pkgconfig, ladspa-sdk, premake3
+ , libX11, libXcomposite, libXcursor, libXext, libXinerama, libXrender
+-, fetchpatch
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "eresi";
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0a5a7mh2zw9lcdrl8n1mqccrc0xcgj7743l7l4kslkh722fxv625";
-   };
+ let
+@@ -27,13 +26,6 @@ in stdenv.mkDerivation rec {
+     runHook postConfigure
+   '';
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/thorkill/eresi/commit/a79406344cc21d594d27fa5ec5922abe9f7475e7.patch";
-+      sha256 = "1mjjc6hj7r06iarvai7prcdvjk9g0k5vwrmkwcm7b8ivd5xzxp2z";
-+    })
-+  ];
-+
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/DISTRHO/DISTRHO-Ports/commit/00ad25fd574c1724bbc974308aa5e88306969009.patch";
+-      sha256 = "0hdnnvn35g76q7133azwalbm1dxs8dm2yg3zjjb1kzq0x6qrazx5";
+-    })
+-  ];
+-
    postPatch = ''
-     # Two occurences of fprintf() with only two arguments, which should really
-     # be fputs().
+     sed -e "s#@./scripts#sh scripts#" -i Makefile
+   '';
