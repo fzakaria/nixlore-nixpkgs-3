@@ -1,26 +1,32 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs infrastructure tracking issue
-Date: Mon, 12 Aug 2019 20:08:44 +0000
-Message-ID: <66303.c520575515@nixpkgs.nixlore.dev>
-In-Reply-To: <66303@nixpkgs.nixlore.dev>
-References: <66303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.pytest_3: drop
+Date: Mon, 12 Aug 2019 20:08:51 +0000
+Message-ID: <66376.r273921414@nixpkgs.nixlore.dev>
+In-Reply-To: <66376@nixpkgs.nixlore.dev>
+References: <66376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66303#issuecomment-520575515
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66376#pullrequestreview-273921414
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a weird one for you: I added `org-jira` to my config using `emacsWithPackages`, including `org` (which should pull from the Org repo). It is byte-compiled using `melpaBuild`, as are all packages in `melpa-packages.nix`.
+Approved.
 
-Unfortunately, at runtime, `org-jira` breaks, because it's byte-compiled against the version of Org that is shipped with Emacs, and not the one I am bundling in the generated `site-lisp`. This is the issue showing the error, and the resolution (delete .elc files so it is recompiled when loaded): https://github.com/ahungry/org-jira/issues/163
+`nix-review` passes on NixOS (1 broken on master)
+diff LGTM
+most binaries seem to work
 
-So, to work around this, I override `org-jira` and explicitly add `org` to `packageRequires` in order to get it to load a recent Org and not the builtin version.
+```
+[22 built (1 failed), 64 copied (129.0 MiB), 41.5 MiB DL]
+error: build of '/nix/store/c72p5sradqfdlz9q4gxdc39yys1gwby0-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/66376
+1 package failed to build:
+python37Packages.sunpy
 
-My questions, then, are:
+18 package were build:
+bonfire datasette python27Packages.click-default-group python27Packages.fastpair python27Packages.modeled python27Packages.moretools python27Packages.robotframework-tools python27Packages.zeep python27Packages.zetup python37Packages.click-default-group python37Packages.fastpair python37Packages.matchpy python37Packages.modeled python37Packages.moretools python37Packages.pysonos python37Packages.robotframework-tools python37Packages.zeep python37Packages.zetup
+```
 
-1. Should these packages be declaring `org` in their `Package-Requires`? It is built-in, after all, but I suspect the Emacs packaging infrastructure assumes byte-compilation at runtime, and not the per-package byte-compilation stage performed by Nix.
-2. Do we need to manually add builtin libraries to `packageRequires` in case they are also published to an ELPA repo, in order to avoid errors as a result of byte-compilation?
-3. Could we implicitly add certain builtin libraries from the resolved package set to all packages, in case they are loaded during byte-compilation?
-4. Is what we are doing correct at all? Should we defer byte-compilation to the `emacsWithPackages` builder itself, so it has a full `site-lisp` to resolve references during compilation?
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
