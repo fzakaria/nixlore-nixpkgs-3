@@ -1,51 +1,33 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/60] pspp: 1.0.1 -> 1.2.0, fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:53 +0000
-Message-ID: <66528.patch.abefd4f78a0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/60] gpsd: fix build w/glibc-2.30
+Date: Mon, 12 Aug 2019 13:43:54 +0000
+Message-ID: <66528.patch.edbbd1e0449d@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/abefd4f78a0af8bef6fe57b3348742db29ec2a1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/edbbd1e0449d8d8aaa369846e1726ea9d7f9fec4
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/pspp/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/servers/gpsd/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/science/math/pspp/default.nix b/pkgs/applications/science/math/pspp/default.nix
-index 3c263916a0eb..af338c74fd41 100644
---- a/pkgs/applications/science/math/pspp/default.nix
-+++ b/pkgs/applications/science/math/pspp/default.nix
-@@ -1,20 +1,23 @@
- { stdenv, fetchurl, libxml2, readline, zlib, perl, cairo, gtk3, gsl
- , pkgconfig, gtksourceview, pango, gettext, dconf
- , makeWrapper, gsettings-desktop-schemas, hicolor-icon-theme
-+, texinfo, ssw
- }:
+diff --git a/pkgs/servers/gpsd/default.nix b/pkgs/servers/gpsd/default.nix
+index a05b37e9d2ca..8ea060a82552 100644
+--- a/pkgs/servers/gpsd/default.nix
++++ b/pkgs/servers/gpsd/default.nix
+@@ -42,6 +42,10 @@ stdenv.mkDerivation rec {
+     ./0002-scons-envs-patch.patch
+   ];
  
- stdenv.mkDerivation rec {
--  name = "pspp-1.0.1";
-+  pname = "pspp";
-+  version = "1.2.0";
- 
-   src = fetchurl {
--    url = "mirror://gnu/pspp/${name}.tar.gz";
--    sha256 = "1r8smr5057993h90nx0mdnff8nxw9x546zzh6qpy4h3xblp1la5s";
-+    url = "mirror://gnu/pspp/${pname}-${version}.tar.gz";
-+    sha256 = "07pp27zycrb5x927jwaj9r3q7hy915jh51xs85zxby6gfiwl63m5";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig texinfo ];
-   buildInputs = [ libxml2 readline zlib perl cairo gtk3 gsl
-     gtksourceview pango gettext
--    makeWrapper gsettings-desktop-schemas hicolor-icon-theme ];
-+    makeWrapper gsettings-desktop-schemas hicolor-icon-theme ssw
-+  ];
- 
-   doCheck = false;
- 
++  postPatch = ''
++    sed -i -e '17i#include <sys/sysmacros.h>' serial.c
++  '';
++
+   # - leapfetch=no disables going online at build time to fetch leap-seconds
+   #   info. See <gpsd-src>/build.txt for more info.
+   preBuild = ''
