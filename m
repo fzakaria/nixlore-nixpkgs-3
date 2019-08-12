@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sigil: use qt5's mkDerivation
-Date: Mon, 12 Aug 2019 02:16:01 +0000
-Message-ID: <66435.c520283074@nixpkgs.nixlore.dev>
-In-Reply-To: <66435@nixpkgs.nixlore.dev>
-References: <66435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hepmc: 2.06.09 -> 2.06.10
+Date: Mon, 12 Aug 2019 02:16:17 +0000
+Message-ID: <66117.merged.1565576177@nixpkgs.nixlore.dev>
+In-Reply-To: <66117@nixpkgs.nixlore.dev>
+References: <66117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66435#issuecomment-520283074
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66117
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be more idiomatic to use mkDerivationWith buildPythonApplication even though it's not a Python app?
-
-I don't think so, this would add python's `wrapPython` which does something completely different with wrapping `PYTHONPATH` and we use a shell wrapper here. So I'd think it would complicate things.
+Merged into master as 34224c7ba0ab970eb4572782f6a716defa7e2481.
