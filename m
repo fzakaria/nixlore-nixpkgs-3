@@ -1,70 +1,50 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/60] mono4: fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:37 +0000
-Message-ID: <66528.patch.4f5830cf9e2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/60] ext4magic: fix build w/glibc-2.30
+Date: Mon, 12 Aug 2019 13:43:38 +0000
+Message-ID: <66528.patch.be238f8aef65@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/4f5830cf9e2bc9eaae38a9adf9e515ecaa4b29cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/be238f8aef65445e7d9b1452bcba970ebbe3f4c4
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mono/4.nix             |  1 +
- pkgs/development/compilers/mono/generic.nix       |  3 ++-
- pkgs/development/compilers/mono/mono4-glibc.patch | 12 ++++++++++++
- 3 files changed, 15 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/mono/mono4-glibc.patch
+ pkgs/tools/filesystems/ext4magic/default.nix     |  1 +
+ pkgs/tools/filesystems/ext4magic/glibc-fix.patch | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/ext4magic/glibc-fix.patch
 
-diff --git a/pkgs/development/compilers/mono/4.nix b/pkgs/development/compilers/mono/4.nix
-index cb6edb2a546d..02c6177c9df0 100644
---- a/pkgs/development/compilers/mono/4.nix
-+++ b/pkgs/development/compilers/mono/4.nix
-@@ -5,4 +5,5 @@ callPackage ./generic.nix ({
-   version = "4.8.1.0";
-   sha256 = "1vyvp2g28ihcgxgxr8nhzyzdmzicsh5djzk8dk1hj5p5f2k3ijqq";
-   enableParallelBuilding = false; # #32386, https://hydra.nixos.org/build/65600645
-+  extraPatches = [ ./mono4-glibc.patch ];
- })
-diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
-index e40d07772dd3..61d298543d0b 100644
---- a/pkgs/development/compilers/mono/generic.nix
-+++ b/pkgs/development/compilers/mono/generic.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchurl, bison, pkgconfig, glib, gettext, perl, libgdiplus, libX11, callPackage, ncurses, zlib, withLLVM ? false, cacert, Foundation, libobjc, python, version, sha256, autoconf, libtool, automake, cmake, which
- , enableParallelBuilding ? true
- , srcArchiveSuffix ? "tar.bz2"
-+, extraPatches ? []
- }:
+diff --git a/pkgs/tools/filesystems/ext4magic/default.nix b/pkgs/tools/filesystems/ext4magic/default.nix
+index 40159b5fb6e6..1e1edfab8dd1 100644
+--- a/pkgs/tools/filesystems/ext4magic/default.nix
++++ b/pkgs/tools/filesystems/ext4magic/default.nix
+@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
+         url = https://sourceforge.net/p/ext4magic/tickets/10/attachment/ext4magic-0.3.2-i_dir_acl.patch;
+         sha256 = "1accydd8kigid68yir2fbihm3r3x8ws3iyznp25snkx41w6y6x8c";
+     })
++    ./glibc-fix.patch
+   ];
  
- let
-@@ -42,7 +43,7 @@ stdenv.mkDerivation rec {
- 
-   # We want pkg-config to take priority over the dlls in the Mono framework and the GAC
-   # because we control pkg-config
--  patches = [ ./pkgconfig-before-gac.patch ];
-+  patches = [ ./pkgconfig-before-gac.patch ] ++ extraPatches;
- 
-   # Patch all the necessary scripts. Also, if we're using LLVM, we fix the default
-   # LLVM path to point into the Mono LLVM build, since it's private anyway.
-diff --git a/pkgs/development/compilers/mono/mono4-glibc.patch b/pkgs/development/compilers/mono/mono4-glibc.patch
+   buildInputs = [ file libuuid e2fsprogs zlib bzip2 ];
+diff --git a/pkgs/tools/filesystems/ext4magic/glibc-fix.patch b/pkgs/tools/filesystems/ext4magic/glibc-fix.patch
 new file mode 100644
-index 000000000000..07d5f03f90b8
+index 000000000000..906609788939
 --- /dev/null
-+++ b/pkgs/development/compilers/mono/mono4-glibc.patch
++++ b/pkgs/tools/filesystems/ext4magic/glibc-fix.patch
 @@ -0,0 +1,12 @@
-+diff --git a/mono/io-layer/processes.c b/mono/io-layer/processes.c
-+index 53c271a4..84bd3252 100644
-+--- a/mono/io-layer/processes.c
-++++ b/mono/io-layer/processes.c
-+@@ -19,6 +19,7 @@
++diff --git a/src/recover.c b/src/recover.c
++index 41b4aee..30b5d8f 100644
++--- a/src/recover.c
+++++ b/src/recover.c
++@@ -24,6 +24,7 @@
 + #include <errno.h>
-+ #include <sys/types.h>
-+ #include <sys/stat.h>
++ #include <fcntl.h>
++ #include <utime.h>
 ++#include <sys/sysmacros.h>
-+ #include <unistd.h>
-+ #ifdef HAVE_SIGNAL_H
-+ #include <signal.h>
++ 
++ #ifndef O_LARGEFILE
++ #define O_LARGEFILE 0
