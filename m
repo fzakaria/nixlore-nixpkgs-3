@@ -1,27 +1,23 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
-Date: Mon, 12 Aug 2019 20:54:22 +0000
-Message-ID: <66540.rc313123652@nixpkgs.nixlore.dev>
-In-Reply-To: <66540.patch.a87ce2c2664a@nixpkgs.nixlore.dev>
-References: <66540@nixpkgs.nixlore.dev> <66540.patch.a87ce2c2664a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: turn filetype and syntax before sourcing the plugins
+Date: Mon, 12 Aug 2019 20:56:23 +0000
+Message-ID: <66536.c520592122@nixpkgs.nixlore.dev>
+In-Reply-To: <66536@nixpkgs.nixlore.dev>
+References: <66536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313123652
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66536#issuecomment-520592122
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/seadrive-daemon/default.nix b/pkgs/applications/networking/seadrive-daemon/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +let
-> +  deblibcurl = callPackage ./lib/deblibcurl {};
-> +  deblibssl = callPackage ./lib/deblibssl {};
-> +  libevent_2_0 = callPackage ./lib/libevent_2_0 {};
-> +in stdenv.mkDerivation rec {
-> +  version = "1.0.6";
-> +  pname = "seadrive-daemon";
-> +  name = "${pname}-${version}";
+> Not sure this is a good idea. The [issue](https://github.com/neovim/neovim/pull/6596) linked by @gloaming mentions that they
+> 
+>     * are not sure if `filetype on` can be completely undone
+> 
+>     * each `filetype on` adds ~100ms overhead
 
-This is set automatically
+We already had it in the vimRC. I merely moved it to the top.
+
+EDIT: I see what you mean, sorry for missing your point. Another way to solve this is to enable this patch only for the manifest generation. It might still break the result vim. I'll give it a shot.
