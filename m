@@ -1,27 +1,17 @@
-From: "warmdarksea" <warmdarksea@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rivalcfg: init at 3.6.0
-Date: Mon, 12 Aug 2019 20:49:17 +0000
-Message-ID: <66534.rc313121634@nixpkgs.nixlore.dev>
-In-Reply-To: <66534.rc313112847@nixpkgs.nixlore.dev>
-References: <66534@nixpkgs.nixlore.dev> <66534.rc313112847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: turn filetype and syntax before sourcing the plugins
+Date: Mon, 12 Aug 2019 20:50:10 +0000
+Message-ID: <66536.c520590001@nixpkgs.nixlore.dev>
+In-Reply-To: <66536@nixpkgs.nixlore.dev>
+References: <66536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66534#discussion_r313121634
-X-GitHub-Login: warmdarksea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66536#issuecomment-520590001
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/rivalcfg.nix b/nixos/modules/programs/rivalcfg.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  config = mkIf cfg.enable {
-> +    environment = {
-> +      systemPackages = with pkgs; [ rivalcfg ];
-> +    };
-> +
-> +    users.extraGroups.mouse.gid = config.ids.gids.mouse;
-> +    services.udev.extraRules = ''
-> +      # SteelSeries Rival
-
-I'll try that.
+Not sure this is a good idea. The [issue](https://github.com/neovim/neovim/pull/6596) linked by @gloaming mentions that they
+- are not sure if `filetype on` can be completely undone
+- each `filetype on` adds ~100ms overhead
