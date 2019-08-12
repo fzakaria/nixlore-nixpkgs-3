@@ -1,39 +1,74 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] warzone: 3.2.3 -> 3.3.0
-Date: Mon, 12 Aug 2019 00:50:52 +0000
-Message-ID: <66500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] warzone: 3.2.3 -> 3.3.0_beta1
+Date: Mon, 12 Aug 2019 00:50:53 +0000
+Message-ID: <66500.patch.bdda1e5b66e8@nixpkgs.nixlore.dev>
+In-Reply-To: <66500@nixpkgs.nixlore.dev>
+References: <66500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66500/commits/bdda1e5b66e81002b8d7a9aef73332164def7705
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The latest stable is a bit old. Is it ok to update to a beta?
-EDIT: the new stable came out yesterday, did an update.
-
-Also this PR wraps the application for #65399.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (is wrapped and runs with `nix-shell --pure -p --run`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @astsmtl
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66500
-base-commit: 84b39ae0f845a2a4253c0b104cfb8261c7f928ac
+ pkgs/games/warzone2100/default.nix | 30 ++++++++++++++++++++----------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
+index 6165cacfdca5..b9c310f8296a 100644
+--- a/pkgs/games/warzone2100/default.nix
++++ b/pkgs/games/warzone2100/default.nix
+@@ -1,5 +1,6 @@
+-{ stdenv, lib, fetchurl, perl, unzip, zip, which, pkgconfig
+-, qtbase, qtscript, SDL2, libtheora, openal, glew, physfs, fribidi, libXrandr
++{ stdenv, mkDerivation, fetchurl, autoconf, automake
++, perl, unzip, zip, which, pkgconfig, qtbase, qtscript
++, SDL2, libtheora, openal, glew, physfs, fribidi, libXrandr
+ , withVideos ? false
+ }:
+ 
+@@ -11,17 +12,25 @@ let
+   };
+ in
+ 
+-stdenv.mkDerivation rec {
+-  version = "3.2.3";
+-  name = "${pname}-${version}";
++mkDerivation rec {
++  name = "${pname}-${main}_${sub}";
++  main = "3.3.0";
++  sub  = "beta1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/releases/${version}/${name}.tar.xz";
+-    sha256 = "10kmpr4cby95zwqsl1zwx95d9achli6khq7flv6xmrq30a39xazw";
++    url = "mirror://sourceforge/${pname}/releases/${main}/${name}.tar.xz";
++    sha256 = "1jnc334ps88v14cbkp499kk7ini7mbrs1xsz7d04y0w238q407zn";
+   };
+ 
+-  buildInputs = [ qtbase qtscript SDL2 libtheora openal glew physfs fribidi libXrandr ];
+-  nativeBuildInputs = [ perl zip unzip pkgconfig ];
++  buildInputs = [
++    qtbase qtscript SDL2 libtheora openal
++    glew physfs fribidi libXrandr
++  ];
++  nativeBuildInputs = [
++    perl zip unzip pkgconfig autoconf automake
++  ];
++
++  preConfigure = "./autogen.sh";
+ 
+   postPatch = ''
+     substituteInPlace lib/exceptionhandler/dumpinfo.cpp \
+@@ -36,7 +45,8 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  postInstall = lib.optionalString withVideos "cp ${sequences_src} $out/share/warzone2100/sequences.wz";
++  postInstall = stdenv.lib.optionalString withVideos
++    "cp ${sequences_src} $out/share/warzone2100/sequences.wz";
+ 
+   meta = with stdenv.lib; {
+     description = "A free RTS game, originally developed by Pumpkin Studios";
