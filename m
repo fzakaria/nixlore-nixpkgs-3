@@ -1,33 +1,35 @@
-From: "Henrik Jonsson" <me@hkjn.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] electrum: Add ckcc-protocol
-Date: Mon, 12 Aug 2019 08:38:50 +0000
-Message-ID: <66516.patch.9f483af2a14f@nixpkgs.nixlore.dev>
-In-Reply-To: <66516@nixpkgs.nixlore.dev>
-References: <66516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sccache: 0.2.9 -> 0.2.10
+Date: Mon, 12 Aug 2019 08:57:22 +0000
+Message-ID: <66517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66516/commits/9f483af2a14f77813e1c60780a314b821fd6b612
-X-GitHub-Login: hkjn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66517
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to keepkey, trezor and btchip, ckcc-protocol is a plugin,
-allowing electrum to communicate with the https://coldcardwallet.com/
-hardware wallet.
----
- pkgs/applications/misc/electrum/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 0ebeb1beffa1..df95b26b9c5b 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -74,6 +74,7 @@ python3Packages.buildPythonApplication {
-     tlslite-ng
- 
-     # plugins
-+    ckcc-protocol
-     keepkey
-     trezor
-     btchip
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66517
+base-commit: a0a0106f59c6ef120c04d9be30c4ae09f7eda620
