@@ -1,31 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/60] xen_4_8-{light,slim}: fix build
-Date: Mon, 12 Aug 2019 13:43:35 +0000
-Message-ID: <66528.patch.91b7e73bbcb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/60] Merge branch 'staging' into glibc230
+Date: Mon, 12 Aug 2019 13:43:36 +0000
+Message-ID: <66528.patch.eddfcc32b4cb@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/91b7e73bbcb688e4b7de44752ebaee892d6fa31b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/eddfcc32b4cbfd4a158d690b3c35c0cda8a5f8ed
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/xen/4.8.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/virtualization/xen/4.8.nix b/pkgs/applications/virtualization/xen/4.8.nix
-index a8d107698248..8cc9c23d2bfd 100644
---- a/pkgs/applications/virtualization/xen/4.8.nix
-+++ b/pkgs/applications/virtualization/xen/4.8.nix
-@@ -186,7 +186,7 @@ callPackage (import ./generic.nix (rec {
-     sed 1i'#include <sys/sysmacros.h>' \
-       -i tools/blktap2/control/tap-ctl-allocate.c \
-       -i tools/libxl/libxl_device.c \
--      -i tools/qemu-xen/hw/9pfs/9p.c
-+      ${optionalString withInternalQemu "-i tools/qemu-xen/hw/9pfs/9p.c"}
- 
-     sed -i -e '/sys\/sysctl\.h/d' tools/blktap2/drivers/block-remus.c
-   '';
+[nixlore: commit eddfcc32b4cbfd4a158d690b3c35c0cda8a5f8ed is a merge and has no patch of its own.]
