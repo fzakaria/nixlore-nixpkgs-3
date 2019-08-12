@@ -1,50 +1,41 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/60] ext4magic: fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:38 +0000
-Message-ID: <66528.patch.be238f8aef65@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/60] vit: fix tests
+Date: Mon, 12 Aug 2019 13:43:39 +0000
+Message-ID: <66528.patch.ac782ad4b2ea@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/be238f8aef65445e7d9b1452bcba970ebbe3f4c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/ac782ad4b2eaeac85091549ddb47334d2b8fb45f
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/ext4magic/default.nix     |  1 +
- pkgs/tools/filesystems/ext4magic/glibc-fix.patch | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/tools/filesystems/ext4magic/glibc-fix.patch
+ pkgs/applications/misc/vit/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/ext4magic/default.nix b/pkgs/tools/filesystems/ext4magic/default.nix
-index 40159b5fb6e6..1e1edfab8dd1 100644
---- a/pkgs/tools/filesystems/ext4magic/default.nix
-+++ b/pkgs/tools/filesystems/ext4magic/default.nix
-@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
-         url = https://sourceforge.net/p/ext4magic/tickets/10/attachment/ext4magic-0.3.2-i_dir_acl.patch;
-         sha256 = "1accydd8kigid68yir2fbihm3r3x8ws3iyznp25snkx41w6y6x8c";
-     })
-+    ./glibc-fix.patch
+diff --git a/pkgs/applications/misc/vit/default.nix b/pkgs/applications/misc/vit/default.nix
+index 9953af19d90d..506ab5599199 100644
+--- a/pkgs/applications/misc/vit/default.nix
++++ b/pkgs/applications/misc/vit/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , python3Packages
+-, taskwarrior }:
++, taskwarrior
++, glibcLocales
++}:
+ 
+ with python3Packages;
+ 
+@@ -21,6 +23,8 @@ buildPythonApplication rec {
+     urwid
    ];
  
-   buildInputs = [ file libuuid e2fsprogs zlib bzip2 ];
-diff --git a/pkgs/tools/filesystems/ext4magic/glibc-fix.patch b/pkgs/tools/filesystems/ext4magic/glibc-fix.patch
-new file mode 100644
-index 000000000000..906609788939
---- /dev/null
-+++ b/pkgs/tools/filesystems/ext4magic/glibc-fix.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/recover.c b/src/recover.c
-+index 41b4aee..30b5d8f 100644
-+--- a/src/recover.c
-++++ b/src/recover.c
-+@@ -24,6 +24,7 @@
-+ #include <errno.h>
-+ #include <fcntl.h>
-+ #include <utime.h>
-++#include <sys/sysmacros.h>
-+ 
-+ #ifndef O_LARGEFILE
-+ #define O_LARGEFILE 0
++  checkInputs = [ glibcLocales ];
++
+   makeWrapperArgs = [ "--suffix" "PATH" ":" "${taskwarrior}/bin" ];
+ 
+   preCheck = ''
