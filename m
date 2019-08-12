@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl overrides are discarded when pulled in via fetchpatch, but overrideAttrs are not
-Date: Mon, 12 Aug 2019 23:11:59 +0000
-Message-ID: <66499.closed.1565651519@nixpkgs.nixlore.dev>
-In-Reply-To: <66499@nixpkgs.nixlore.dev>
-References: <66499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: Don't force-override curl's gssSupport to on unnecessarily
+Date: Mon, 12 Aug 2019 23:22:38 +0000
+Message-ID: <66506.c520630357@nixpkgs.nixlore.dev>
+In-Reply-To: <66506@nixpkgs.nixlore.dev>
+References: <66506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66499
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66506#issuecomment-520630357
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yep, that's a bug in a1fec8667dceac682f4cd5deeb9dff28fcee5e37.
+
+This LGTM.
