@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelp: 1.3.0 -> 1.4.0
-Date: Mon, 12 Aug 2019 16:28:55 +0000
-Message-ID: <66498.c520497133@nixpkgs.nixlore.dev>
-In-Reply-To: <66498@nixpkgs.nixlore.dev>
-References: <66498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [19.03] terraform: 0.12.3 -> 0.12.6
+Date: Mon, 12 Aug 2019 16:32:03 +0000
+Message-ID: <66530.c520498250@nixpkgs.nixlore.dev>
+In-Reply-To: <66530@nixpkgs.nixlore.dev>
+References: <66530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66498#issuecomment-520497133
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66530#issuecomment-520498250
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut going from the pre-packaged tar to source required an autoreconfHook, and looks like they added openssl as a dependency
+@knl what is the reason for this backport?
