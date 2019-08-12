@@ -1,46 +1,33 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/60] distrho: remove glibc patch
-Date: Mon, 12 Aug 2019 13:43:50 +0000
-Message-ID: <66528.patch.df26ab92a225@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/60] gftp: fix build w/glibc-2.30
+Date: Mon, 12 Aug 2019 13:43:51 +0000
+Message-ID: <66528.patch.73bc3300ad02@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/df26ab92a225cf2162fd0c14b4908047f8ac924d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/73bc3300ad02be21998a7c0e987592ca66df73f3
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package was updated on staging and contains the patch in its sources
-now.
 ---
- pkgs/applications/audio/distrho/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/tools/networking/gftp/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
-index c201816f5a22..36f7dcc5993f 100644
---- a/pkgs/applications/audio/distrho/default.nix
-+++ b/pkgs/applications/audio/distrho/default.nix
-@@ -1,7 +1,6 @@
- { stdenv, fetchFromGitHub, alsaLib, fftwSinglePrec, freetype, libjack2
- , pkgconfig, ladspa-sdk, premake3
- , libX11, libXcomposite, libXcursor, libXext, libXinerama, libXrender
--, fetchpatch
- }:
+diff --git a/pkgs/tools/networking/gftp/default.nix b/pkgs/tools/networking/gftp/default.nix
+index 9431216e2515..fb63ee46c9d3 100644
+--- a/pkgs/tools/networking/gftp/default.nix
++++ b/pkgs/tools/networking/gftp/default.nix
+@@ -8,6 +8,10 @@ stdenv.mkDerivation {
+     sha256 = "1z8b26n23k0sjbxgrix646b06cnpndpq7cbcj0ilsvvdx5ms81jk";
+   };
  
- let
-@@ -27,13 +26,6 @@ in stdenv.mkDerivation rec {
-     runHook postConfigure
-   '';
++  postPatch = ''
++    sed -i -e '/<stropts.h>/d' lib/pty.c
++  '';
++
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ gtk2 readline ncurses gettext openssl ];
  
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/DISTRHO/DISTRHO-Ports/commit/00ad25fd574c1724bbc974308aa5e88306969009.patch";
--      sha256 = "0hdnnvn35g76q7133azwalbm1dxs8dm2yg3zjjb1kzq0x6qrazx5";
--    })
--  ];
--
-   postPatch = ''
-     sed -e "s#@./scripts#sh scripts#" -i Makefile
-   '';
