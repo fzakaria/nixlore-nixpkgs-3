@@ -1,12 +1,12 @@
 From: "warmdarksea" <warmdarksea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rivalcfg: init at 3.6.0
-Date: Mon, 12 Aug 2019 20:42:22 +0000
-Message-ID: <66534.rc313118983@nixpkgs.nixlore.dev>
-In-Reply-To: <66534.rc313111375@nixpkgs.nixlore.dev>
-References: <66534@nixpkgs.nixlore.dev> <66534.rc313111375@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2019 20:42:37 +0000
+Message-ID: <66534.rc313119087@nixpkgs.nixlore.dev>
+In-Reply-To: <66534.rc313113126@nixpkgs.nixlore.dev>
+References: <66534@nixpkgs.nixlore.dev> <66534.rc313113126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66534#discussion_r313118983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66534#discussion_r313119087
 X-GitHub-Login: warmdarksea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/misc/rivalcfg/default.nix b/pkgs/misc/rivalcfg/default.nix
 > @@ -0,0 +1,19 @@
 > [...]
+> +  };
 > +
-> +with python3Packages; buildPythonPackage rec {
-> +  pname = "rivalcfg";
-> +  version = "3.6.0";
+> +  src = fetchurl {
+> +    url    = "https://github.com/flozz/rivalcfg/archive/v${version}.tar.gz";
+> +    sha256 = "78bd2ed860ad62b5bcd2fba334d8b9fda04524f7d45dd4f57dc20d9b4124110b";
+> +  };
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Small CLI utility program that allows you to configure SteelSeries Rival gaming mice";
-> +    license     = licenses.wtfpl;
+> +  doCheck = false;
 
-Is the maintainer me? Should I add myself to the maintainers file?
+They don't, it won't install with them enabled.
