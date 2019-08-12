@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelp: 1.3.0 -> 1.4.0
-Date: Mon, 12 Aug 2019 17:52:33 +0000
-Message-ID: <66498.merged.1565632353@nixpkgs.nixlore.dev>
-In-Reply-To: <66498@nixpkgs.nixlore.dev>
-References: <66498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [19.03] Linux 5.2
+Date: Mon, 12 Aug 2019 18:00:51 +0000
+Message-ID: <66529.c520530735@nixpkgs.nixlore.dev>
+In-Reply-To: <66529@nixpkgs.nixlore.dev>
+References: <66529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66498
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66529#issuecomment-520530735
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ae308a41436b86e340647f861a9ac2602454cc6.
+@GrahamcOfBorg test kernel-latest
