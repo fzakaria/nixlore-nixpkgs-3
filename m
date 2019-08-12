@@ -1,37 +1,26 @@
 From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus2: replace alertmanagerURL with new alertmanagers option
-Date: Mon, 12 Aug 2019 08:41:41 +0000
-Message-ID: <66476.rc312823843@nixpkgs.nixlore.dev>
-In-Reply-To: <66476.rc312761439@nixpkgs.nixlore.dev>
-References: <66476@nixpkgs.nixlore.dev> <66476.rc312761439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-blackbox-exporter: 0.12.0 -> 0.14.0, run tests and check config
+Date: Mon, 12 Aug 2019 08:58:04 +0000
+Message-ID: <66470.rc312829617@nixpkgs.nixlore.dev>
+In-Reply-To: <66470.rc312742406@nixpkgs.nixlore.dev>
+References: <66470@nixpkgs.nixlore.dev> <66470.rc312742406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66476#discussion_r312823843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66470#discussion_r312829617
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-> @@ -738,11 +734,23 @@ in {
-> [...]
->        };
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix b/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix
+> @@ -4,6 +4,13 @@ with lib;
 >  
-> -      alertmanagerURL = mkOption {
-> -        type = types.listOf types.str;
-> +      alertmanagers = mkOption {
-> +        type = types.listOf types.attrs;
-> +        example = literalExample ''
-> +          [ {
+>  let
+>    cfg = config.services.prometheus.exporters.blackbox;
+> +
+> +  checkConfig = file: pkgs.runCommand "checked-blackbox-exporter.conf" {
+> +    preferLocalBuild = true;
+> +    buildInputs = [ pkgs.prometheus-blackbox-exporter ]; } ''
 
-* Currently the option looks like this in the rendered manual:
-![literal-example](https://user-images.githubusercontent.com/20464732/62853296-2f194600-bcec-11e9-9e3c-a390d15109e6.png)
-
-* leaving away `literalExample` but keeping the single quotes would result in this wrong example:
-![string-only](https://user-images.githubusercontent.com/20464732/62853364-67b91f80-bcec-11e9-9519-a51f3dcfe408.png)
-
-* And also leaving away the single quotes results in this:
-![plain](https://user-images.githubusercontent.com/20464732/62853607-33922e80-bced-11e9-8e0c-d89fe4a5d87a.png)
-
-The last one made me realize, that I forgot a semicolon in the example, which I'll fix in a moment :)
-I'd still go with the current version.
+Thank's for clearing that up, I never really noticed this.
+I saw this usage of `runCommand` with `preferLocalBuild` in a couple of other modules and got my copy-pasta from [here](https://github.com/NixOS/nixpkgs/blob/99930cadb46c5256a90dd50a050a3f40f1c35663/nixos/modules/services/monitoring/prometheus/default.nix#L43-L46).
