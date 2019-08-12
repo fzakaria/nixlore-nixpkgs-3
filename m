@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: init at 1.0.M1c alpha
-Date: Mon, 12 Aug 2019 01:46:06 +0000
-Message-ID: <66249.c520280458@nixpkgs.nixlore.dev>
-In-Reply-To: <66249@nixpkgs.nixlore.dev>
-References: <66249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Updated fix for Perl programs on Darwin
+Date: Mon, 12 Aug 2019 02:09:22 +0000
+Message-ID: <66446.c520282461@nixpkgs.nixlore.dev>
+In-Reply-To: <66446@nixpkgs.nixlore.dev>
+References: <66446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66249#issuecomment-520280458
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66446#issuecomment-520282461
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the review @worldofpeace and your patience with me. This is my first "full package derivation" experience, and although it was simple (binary distro even), it was useful learning experience and i appreciate the help :)
-
-I'm happy to hear this :cherry_blossom: . 
-I like to think the nix manual's are helpful but there's nothing like the people behind them that write them. Always be prepared to learn something new from the people that are here :sparkles:
+OK, I’ll work on a new Bash script we can call for these kinds of programs.
