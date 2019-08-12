@@ -1,15 +1,15 @@
-From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: add 6.x version
-Date: Mon, 12 Aug 2019 17:15:55 +0000
-Message-ID: <66397.c520514089@nixpkgs.nixlore.dev>
-In-Reply-To: <66397@nixpkgs.nixlore.dev>
-References: <66397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
+Date: Mon, 12 Aug 2019 17:27:39 +0000
+Message-ID: <66496.c520518162@nixpkgs.nixlore.dev>
+In-Reply-To: <66496@nixpkgs.nixlore.dev>
+References: <66496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66397#issuecomment-520514089
-X-GitHub-Login: svalaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-520518162
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace the 2 mentioned items are now done :)
+Should I add some documentation re: `mkKubernetes`?
