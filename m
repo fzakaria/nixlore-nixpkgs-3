@@ -1,64 +1,81 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.jsonmerge: init at 1.6.1
-Date: Mon, 12 Aug 2019 11:19:00 +0000
-Message-ID: <66521.patch.b6785ccb6249@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tinyprog: init at 1.0.24.dev99+ga77f828
+Date: Mon, 12 Aug 2019 11:19:01 +0000
+Message-ID: <66521.patch.1ff3f716701a@nixpkgs.nixlore.dev>
 In-Reply-To: <66521@nixpkgs.nixlore.dev>
 References: <66521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66521/commits/b6785ccb6249b90a9b669df79d4282754455fba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66521/commits/1ff3f716701af44a8341a441d27cdb629fef3904
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jsonmerge/default.nix      | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonmerge/default.nix
+ .../tools/misc/tinyprog/default.nix           | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/tinyprog/default.nix
 
-diff --git a/pkgs/development/python-modules/jsonmerge/default.nix b/pkgs/development/python-modules/jsonmerge/default.nix
+diff --git a/pkgs/development/tools/misc/tinyprog/default.nix b/pkgs/development/tools/misc/tinyprog/default.nix
 new file mode 100644
-index 000000000000..44944c03500b
+index 000000000000..10d067e2c618
 --- /dev/null
-+++ b/pkgs/development/python-modules/jsonmerge/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/tools/misc/tinyprog/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, jsonschema
++, python3Packages
++, fetchFromGitHub
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "jsonmerge";
-+  version = "1.6.1";
++with python3Packages; buildPythonApplication rec {
++  pname = "tinyprog";
++  # `python setup.py --version` from repo checkout
++  version = "1.0.24.dev99+ga77f828";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "03l2j1lrcwcp7af4x8agxnkib0ndybfrbhn2gi7mnk6gbxfw1aw3";
++  src = fetchFromGitHub {
++    owner = "tinyfpga";
++    repo = "TinyFPGA-Bootloader";
++    rev = "a77f828d3d6ae077e323ec96fc3925efab5aa9d7";
++    sha256 = "0jg47q0n1qkdrzri2q6n9a7czicj0qk58asz0xhzkajx1k9z3g5q";
 +  };
 +
-+  propagatedBuildInputs = [ jsonschema ];
++  sourceRoot = "source/programmer";
++
++  propagatedBuildInputs = [
++    pyserial
++    jsonmerge
++    intelhex
++    tqdm
++    six
++    packaging
++    pyusb
++  ];
++
++  nativeBuildInputs = [ setuptools_scm ];
++
++  preBuild = ''
++    export SETUPTOOLS_SCM_PRETEND_VERSION="${version}"
++  '';
 +
 +  meta = with lib; {
-+    description = "Merge a series of JSON documents";
-+    homepage = https://github.com/avian2/jsonmerge;
-+    changelog = "https://github.com/avian2/jsonmerge/blob/jsonmerge-${version}/ChangeLog";
-+    license = licenses.mit;
++    homepage = https://github.com/tinyfpga/TinyFPGA-Bootloader/tree/master/programmer;
++    description = "Programmer for FPGA boards using the TinyFPGA USB Bootloader";
 +    maintainers = with maintainers; [ emily ];
++    license = licenses.asl20;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b09b98253d3c..17a935611ebf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2428,6 +2428,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0d02357f0030..9110872f718d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6368,6 +6368,8 @@ in
  
-   jsmin = callPackage ../development/python-modules/jsmin { };
+   tinyemu = callPackage ../applications/virtualization/tinyemu { };
  
-+  jsonmerge = callPackage ../development/python-modules/jsonmerge { };
++  tinyprog = callPackage ../development/tools/misc/tinyprog { };
 +
-   jsonpatch = callPackage ../development/python-modules/jsonpatch { };
+   tinyproxy = callPackage ../tools/networking/tinyproxy {};
  
-   jsonpickle = callPackage ../development/python-modules/jsonpickle { };
+   tio = callPackage ../tools/misc/tio { };
