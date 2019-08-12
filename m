@@ -1,62 +1,48 @@
 From: "Alexander Bakker" <ab@alexbakker.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] looking-glass-client: a12 -> B1
-Date: Mon, 12 Aug 2019 08:02:39 +0000
-Message-ID: <66513.patch.d6d1e6bd2791@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] looking-glass-client: replace pneumaticat as maintainer
+Date: Mon, 12 Aug 2019 08:02:40 +0000
+Message-ID: <66513.patch.13d261b53551@nixpkgs.nixlore.dev>
 In-Reply-To: <66513@nixpkgs.nixlore.dev>
 References: <66513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66513/commits/d6d1e6bd2791b6d7727996bd647ca0390ed90472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66513/commits/13d261b535514142042f6e8c2122a7ce2cba4ab3
 X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../looking-glass-client/default.nix          | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ maintainers/maintainer-list.nix                              | 5 +++++
+ .../virtualization/looking-glass-client/default.nix          | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index de3917bc50f3..899acaf808de 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -255,6 +255,11 @@
+     github = "alexarice";
+     name = "Alex Rice";
+   };
++  alexbakker = {
++    email = "ab@alexbakker.me";
++    github = "alexbakker";
++    name = "Alexander Bakker";
++  };
+   alexchapman = {
+     email = "alex@farfromthere.net";
+     github = "AJChapman";
 diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
-index afb2088c6a6e..eeda0118f795 100644
+index eeda0118f795..58f4dd48cc8b 100644
 --- a/pkgs/applications/virtualization/looking-glass-client/default.nix
 +++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
-@@ -1,33 +1,26 @@
- { stdenv, fetchFromGitHub, fetchpatch
- , cmake, pkgconfig, SDL2, SDL, SDL2_ttf, openssl, spice-protocol, fontconfig
--, libX11, freefont_ttf, nettle, libconfig
-+, libX11, freefont_ttf, nettle, libconfig, wayland, libpthreadstubs, libXdmcp
-+, libXfixes, libbfd
- }:
- 
- stdenv.mkDerivation rec {
-   name = "looking-glass-client-${version}";
--  version = "a12";
-+  version = "B1";
- 
-   src = fetchFromGitHub {
-     owner = "gnif";
-     repo = "LookingGlass";
-     rev = version;
--    sha256 = "0r6bvl9q94039r6ff4f2bg8si95axx9w8bf1h1qr5730d2kv5yxq";
-+    sha256 = "0vykv7yjz4fima9d82m83acd8ab72nq4wyzyfs1c499i27wz91ia";
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = https://looking-glass.hostfission.com/;
+     license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.pneumaticat ];
++    maintainers = [ maintainers.alexbakker ];
+     platforms = [ "x86_64-linux" ];
    };
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
-   buildInputs = [
-     SDL SDL2 SDL2_ttf openssl spice-protocol fontconfig
--    libX11 freefont_ttf nettle libconfig cmake
--  ];
--
--  patches = [
--    # Fix obsolete spice header usage. Remove with the next release. See https://github.com/gnif/LookingGlass/pull/126
--    (fetchpatch {
--      url = "https://github.com/gnif/LookingGlass/commit/2567447b24b28458ba0f09c766a643ad8d753255.patch";
--      sha256 = "04j2h75rpxd71szry15f31r6s0kgk96i8q9khdv9q3i2fvkf242n";
--      stripLen = 1;
--    })
-+    libX11 freefont_ttf nettle libconfig wayland libpthreadstubs
-+    libXdmcp libXfixes libbfd cmake
-   ];
- 
-   enableParallelBuilding = true;
+ }
