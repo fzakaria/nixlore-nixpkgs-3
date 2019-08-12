@@ -1,13 +1,13 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] clight: init
-Date: Mon, 12 Aug 2019 13:46:58 +0000
-Message-ID: <64309.rc312932449@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2019 14:23:21 +0000
+Message-ID: <64309.rc312950949@nixpkgs.nixlore.dev>
 In-Reply-To: <64309.rc312770338@nixpkgs.nixlore.dev>
 References: <64309@nixpkgs.nixlore.dev> <64309.rc312770338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309#discussion_r312932449
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64309#discussion_r312950949
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      latitude = mkDefault config.location.latitude;
 > +      longitude = mkDefault config.location.longitude;
 
-This should only be a problem when `provider == "geoclue2"` and `latitude` and `longitude` are non-null but it's probably better to include it.
+Oh I just noticed those being `null` by default, but I think it would be better if their type was just `types.float` without any default. The `provider` option should control whether they are used or not (and if they are used they need to be set anyways).
