@@ -1,95 +1,125 @@
-From: "Emily" <vcs@emily.moe>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-revise: init at 0.4.2
-Date: Mon, 12 Aug 2019 05:59:37 +0000
-Message-ID: <66509.patch.a010a7b6658a@nixpkgs.nixlore.dev>
-In-Reply-To: <66509@nixpkgs.nixlore.dev>
-References: <66509@nixpkgs.nixlore.dev>
+Subject: home-assistant doesn't build on master/unstable channels
+Date: Mon, 12 Aug 2019 06:10:43 +0000
+Message-ID: <66510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66509/commits/a010a7b6658a81b1c0077f017befb79eb304b63d
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66510
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A flexible and fast alternative to `git commit --amend`/`git rebase`.
+**Describe the bug**
+Home-assistant doesn't build on master or unstable channels.
 
-See also:
+**To Reproduce**
+Steps to reproduce the behavior:
+1. clone master
+2. nix-build -A home-assistant
+3. see it fail
 
-* https://mystor.github.io/git-revise.html
-* https://lobste.rs/s/5gdnrt/introducing_git_revise
-* https://git-revise.readthedocs.io/en/latest/
+**Expected behavior**
+Build the package.
+
+**Additional context**
+I did a bit of git bisecting on this and came the conclusion that 3f19225e6f872585c051df9de85be1ae2248382f broke home-assistant.
+
+The build failure is on the last test, which happens to be the yaml test:
+```
+tests/util/test_unit_system.py ................                          [ 96%]
+tests/util/test_volume.py .....                                          [ 96%]
+tests/util/test_yaml.py ..............................                   [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_async_handler_loop_log[pyloop] ______________________
+
+loop = <_UnixSelectorEventLoop running=False closed=False debug=False>
+
+    @asyncio.coroutine
+    def test_async_handler_loop_log(loop):
+        """Test the logging sensitive data filter."""
+        loop._thread_ident = threading.get_ident()
+
+        queue = asyncio.Queue(loop=loop)
+        base_handler = logging.handlers.QueueHandler(queue)
+        handler = logging_util.AsyncHandler(loop, base_handler)
+
+        # Test passthrough props and noop functions
+        assert handler.createLock() is None
+        assert handler.acquire() is None
+        assert handler.release() is None
+        assert handler.formatter is base_handler.formatter
+        assert handler.name is base_handler.get_name()
+        handler.name = 'mock_name'
+        assert base_handler.get_name() == 'mock_name'
+
+        log_record = logging.makeLogRecord({'msg': "Test Log Record"})
+        handler.emit(log_record)
+        yield from handler.async_close(True)
+>       assert queue.get_nowait() == log_record
+E       assert <LogRecord: None, None, , 0, "Test Log Record"> == <LogRecord: None, None, , 0, "Test Log Record">
+E        +  where <LogRecord: None, None, , 0, "Test Log Record"> = <bound method Queue.get_nowait of <Queue at 0x7ffff3005790 maxsize=0 tasks=1>>()
+E        +    where <bound method Queue.get_nowait of <Queue at 0x7ffff3005790 maxsize=0 tasks=1>> = <Queue at 0x7ffff3005790 maxsize=0 tasks=1>.get_nowait
+
+tests/util/test_logging.py:43: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+DEBUG:asyncio:Using selector: EpollSelector
+------------------------------ Captured log setup ------------------------------
+DEBUG    asyncio:selector_events.py:53 Using selector: EpollSelector
+____________________ test_async_handler_thread_log[pyloop] _____________________
+
+loop = <_UnixSelectorEventLoop running=False closed=False debug=False>
+
+    @asyncio.coroutine
+    def test_async_handler_thread_log(loop):
+        """Test the logging sensitive data filter."""
+        loop._thread_ident = threading.get_ident()
+
+        queue = asyncio.Queue(loop=loop)
+        base_handler = logging.handlers.QueueHandler(queue)
+        handler = logging_util.AsyncHandler(loop, base_handler)
+
+        log_record = logging.makeLogRecord({'msg': "Test Log Record"})
+
+        def add_log():
+            """Emit a mock log."""
+            handler.emit(log_record)
+            handler.close()
+
+        yield from loop.run_in_executor(None, add_log)
+        yield from handler.async_close(True)
+
+>       assert queue.get_nowait() == log_record
+E       assert <LogRecord: None, None, , 0, "Test Log Record"> == <LogRecord: None, None, , 0, "Test Log Record">
+E        +  where <LogRecord: None, None, , 0, "Test Log Record"> = <bound method Queue.get_nowait of <Queue at 0x7ffff3071590 maxsize=0 tasks=1>>()
+E        +    where <bound method Queue.get_nowait of <Queue at 0x7ffff3071590 maxsize=0 tasks=1>> = <Queue at 0x7ffff3071590 maxsize=0 tasks=1>.get_nowait
+
+tests/util/test_logging.py:66: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+DEBUG:asyncio:Using selector: EpollSelector
+------------------------------ Captured log setup ------------------------------
+DEBUG    asyncio:selector_events.py:53 Using selector: EpollSelector
+============= 2 failed, 941 passed, 1 deselected in 37.54 seconds ==============
+builder for '/nix/store/hy57m11jgza37n70h60lw56jlbc5l8yj-homeassistant-0.93.2.drv' failed with exit code 1
+error: build of '/nix/store/hy57m11jgza37n70h60lw56jlbc5l8yj-homeassistant-0.93.2.drv' failed
+```
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.63, NixOS, 19.09pre187507.525eaf407d4 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"home-manager, nixos-19.09pre187507.525eaf407d4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: home-assistant
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- .../python-modules/git-revise/default.nix     | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/git-revise/default.nix
-
-diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
-new file mode 100644
-index 000000000000..86d4decc6d8f
---- /dev/null
-+++ b/pkgs/development/python-modules/git-revise/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonAtLeast
-+, tox
-+, pytest
-+, pylint
-+, mypy
-+, black
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "git-revise";
-+  version = "0.4.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1mq1fh8m6jxl052d811cgpl378hiq20a8zrhdjn0i3dqmxrcb8vs";
-+  };
-+
-+  disabled = !(pythonAtLeast "3.6");
-+
-+  checkInputs = [ tox pytest pylint mypy black ];
-+
-+  checkPhase = ''
-+    tox
-+  '';
-+
-+  meta = with lib; {
-+    description = "Efficiently update, split, and rearrange git commits";
-+    homepage = https://github.com/mystor/git-revise;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ emily ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0d02357f0030..76a16cc5aa1a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -803,6 +803,8 @@ in
- 
-   git-repo-updater = python3Packages.callPackage ../development/tools/git-repo-updater { };
- 
-+  git-revise = with python3Packages; toPythonApplication git-revise;
-+
-   git-town = callPackage ../tools/misc/git-town { };
- 
-   github-changelog-generator = callPackage ../development/tools/github-changelog-generator { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b09b98253d3c..73eb44566ebd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3138,6 +3138,8 @@ in {
- 
-   gipc = callPackage ../development/python-modules/gipc { };
- 
-+  git-revise = callPackage ../development/python-modules/git-revise { };
-+
-   git-sweep = callPackage ../development/python-modules/git-sweep { };
- 
-   glances = callPackage ../development/python-modules/glances { };
+GitHub: https://github.com/NixOS/nixpkgs/issues/66510
