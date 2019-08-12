@@ -1,21 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl overrides are discarded when pulled in via fetchpatch, but overrideAttrs are not
-Date: Mon, 12 Aug 2019 01:27:50 +0000
-Message-ID: <66499.c520278877@nixpkgs.nixlore.dev>
-In-Reply-To: <66499@nixpkgs.nixlore.dev>
-References: <66499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stm32loader: init at 0.5.0
+Date: Mon, 12 Aug 2019 01:31:52 +0000
+Message-ID: <66497.c520279263@nixpkgs.nixlore.dev>
+In-Reply-To: <66497@nixpkgs.nixlore.dev>
+References: <66497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66499#issuecomment-520278877
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66497#issuecomment-520279263
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
-> fetchurl = super.fetchurl.override (old: {
-> ```
+Thanks for the feedback; I wasn't sure whether it was appropriate to add myself to the maintainers list unilaterally. I'm happy to try and keep it updated as I use it, though I don't have a particularly great SLA against entropy and bitrot.
 
-That doesn't work, because `super.fetchurl` is a function taking `{ url, ... }`, not a derivation, so it doesn't have an `.override` attribute.
+> Is there documentation for this use?
 
-It seems `fetchurl` can't be overridden.
+Not as far as I can tell, but https://github.com/florisla/stm32loader/issues/10 shows the intent. Thorough documentation unfortunately seems to be a bit of a rare luxury in embedded development...
