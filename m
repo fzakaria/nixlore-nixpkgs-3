@@ -1,29 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django-anymail: init at 6.1.0
-Date: Mon, 12 Aug 2019 22:01:17 +0000
-Message-ID: <66350.rc313147782@nixpkgs.nixlore.dev>
-In-Reply-To: <66350.rc313140717@nixpkgs.nixlore.dev>
-References: <66350@nixpkgs.nixlore.dev> <66350.rc313140717@nixpkgs.nixlore.dev>
+Subject: Re: sweethome3d impure? copied package don't work
+Date: Mon, 12 Aug 2019 22:36:58 +0000
+Message-ID: <66471.c520620510@nixpkgs.nixlore.dev>
+In-Reply-To: <66471@nixpkgs.nixlore.dev>
+References: <66471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66350#discussion_r313147782
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66471#issuecomment-520620510
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-anymail/default.nix b/pkgs/development/python-modules/django-anymail/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    six
-> +    requests
-> +    django
-> +    boto3
-> +  ];
-> +
-> +  doCheck = false;
+For the reference, the libraries loaded are listed here:
 
-in general, if I'm patching patching tests, wouldn't the `substituteInPlace` delete important requirement that break the tests?.
-
-EDIT: Oh, I get it.
+https://github.com/jtojnar/sweethome3d/blob/34c83228378af8ab881292258238a834d28ea256/SweetHome3D/src/com/eteks/sweethome3d/SweetHome3DBootstrap.java#L137-L154
