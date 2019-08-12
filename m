@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: overrideDerivation, buildInputs, and buildPython* is awkward
-Date: Mon, 12 Aug 2019 11:54:06 +0000
-Message-ID: <23897.closed.1565610846@nixpkgs.nixlore.dev>
-In-Reply-To: <23897@nixpkgs.nixlore.dev>
-References: <23897@nixpkgs.nixlore.dev>
+Subject: Re: The LLVM expressions are copied and pasted like crazy
+Date: Mon, 12 Aug 2019 20:53:22 +0000
+Message-ID: <24015.c520591081@nixpkgs.nixlore.dev>
+In-Reply-To: <24015@nixpkgs.nixlore.dev>
+References: <24015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23897
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24015#issuecomment-520591081
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I guess we can close this, anyone with spare time can improve it with a pull request.
