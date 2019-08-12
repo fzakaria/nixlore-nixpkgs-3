@@ -1,39 +1,60 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [19.03] Linux 5.2
-Date: Mon, 12 Aug 2019 14:00:06 +0000
-Message-ID: <66529@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] linux_testing (5.2.0-rc1): fix build, include 'cpio' in nativeBuildInputs
+Date: Mon, 12 Aug 2019 14:00:07 +0000
+Message-ID: <66529.patch.a46839d301f2@nixpkgs.nixlore.dev>
+In-Reply-To: <66529@nixpkgs.nixlore.dev>
+References: <66529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66529/commits/a46839d301f2887a345024e528392b7b2ee3e729
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+81d4e65891f92e8e72c244da663c83c1e40dc919 automatically bumped
+linux_testing to 5.2.0-rc1, but the 5.2 merge window included a new
+feature adding compressed headers for compiled kernels into
+/proc/kheaders.tar.xz
 
-Linux 5.1 (current `linuxPackages_latest`) is EOL and has not had stable updates for ~4 releases now, which is unfortunate.
+See https://github.com/torvalds/linux/commit/43d8ce9d65a54846d378545770991e65838981e0
 
-I checked how this was done for the last non-LTS transitions and AFAICS 5.0 → 5.1 also happened after release of 19.03.
+This feature requires 'cpio' to now be included in nativeBuildInputs
+since it's used to construct that archive.
 
-###### Things done
+This wasn't caught by Hydra since we turn off build of linuxPackages,
+but ideally we should at least build the kernel in the future
+(linux_testing itself.)
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @NeQuissimus
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
+(cherry picked from commit c117aa3ec349bf6aa32292717d7f9778a314ee80)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66529
-base-commit: 81375643d1c198e5fc9d05fe8d7cb6847dc5fdd8
+ pkgs/os-specific/linux/kernel/manual-config.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 4b570c1fe940..3576a2f4f263 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,5 +1,5 @@
+ { buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
+-, libelf
++, libelf, cpio
+ , utillinux
+ , writeTextFile
+ }:
+@@ -277,10 +277,11 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr ]
+-      ++ optional (stdenv.hostPlatform.platform.kernelTarget == "uImage") buildPackages.ubootTools
+-      ++ optional (stdenv.lib.versionAtLeast version "4.14") libelf
+-      ++ optional (stdenv.lib.versionAtLeast version "4.15") utillinux
++      ++ optional  (stdenv.hostPlatform.platform.kernelTarget == "uImage") buildPackages.ubootTools
++      ++ optional  (stdenv.lib.versionAtLeast version "4.14") libelf
++      ++ optional  (stdenv.lib.versionAtLeast version "4.15") utillinux
+       ++ optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ]
++      ++ optional  (stdenv.lib.versionAtLeast version "5.2")  cpio
+       ;
+ 
+   hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" "pie" ];
