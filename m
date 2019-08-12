@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apfel: 3.0.3 -> 3.0.4
-Date: Mon, 12 Aug 2019 14:36:04 +0000
-Message-ID: <63977.merged.1565620564@nixpkgs.nixlore.dev>
-In-Reply-To: <63977@nixpkgs.nixlore.dev>
-References: <63977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: fix extraIntegrations
+Date: Mon, 12 Aug 2019 16:15:49 +0000
+Message-ID: <63864.merged.1565626549@nixpkgs.nixlore.dev>
+In-Reply-To: <63864@nixpkgs.nixlore.dev>
+References: <63864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63977
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63864
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94804a63a2c4c450cbef8b81f07d1ea095ca1216.
+Merged into master as 5d807f80c78c65c560c410b4e284988bd75fcc30.
