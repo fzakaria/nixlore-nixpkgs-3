@@ -1,27 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus2: replace alertmanagerURL with new alertmanagers option
-Date: Mon, 12 Aug 2019 17:40:05 +0000
-Message-ID: <66476.rc313043797@nixpkgs.nixlore.dev>
-In-Reply-To: <66476.rc312761439@nixpkgs.nixlore.dev>
-References: <66476@nixpkgs.nixlore.dev> <66476.rc312761439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Packages for the python coreapi client
+Date: Mon, 12 Aug 2019 17:41:33 +0000
+Message-ID: <66391.c520523263@nixpkgs.nixlore.dev>
+In-Reply-To: <66391@nixpkgs.nixlore.dev>
+References: <66391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66476#discussion_r313043797
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391#issuecomment-520523263
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-> @@ -738,11 +734,23 @@ in {
-> [...]
->        };
->  
-> -      alertmanagerURL = mkOption {
-> -        type = types.listOf types.str;
-> +      alertmanagers = mkOption {
-> +        type = types.listOf types.attrs;
-> +        example = literalExample ''
-> +          [ {
+> I've incorporated your changes, but I'm wondering, what's the purpose of moving the python module to .hidden?
 
-I see... I was pretty sure that `example = { /* ... */ }` also gets pretty-printing, but obviously I was wrong :sweat_smile:
+Oh, it's to "prove" that the tests are being run against the _installed_ module, rather than the directory-local source dir.
+
+> It seems to have disappeared after using your way to fetch from Github.
+
+Ah right yeah, sometimes people screw up the pypi packaging of a tarball, quite possible that's what's happened here.
