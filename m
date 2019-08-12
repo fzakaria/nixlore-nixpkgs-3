@@ -1,39 +1,64 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tinyprog: init at 1.0.24.dev99+ga77f828
-Date: Mon, 12 Aug 2019 11:18:59 +0000
-Message-ID: <66521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.jsonmerge: init at 1.6.1
+Date: Mon, 12 Aug 2019 11:19:00 +0000
+Message-ID: <66521.patch.b6785ccb6249@nixpkgs.nixlore.dev>
+In-Reply-To: <66521@nixpkgs.nixlore.dev>
+References: <66521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66521/commits/b6785ccb6249b90a9b669df79d4282754455fba4
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is the programmer used for USB [TinyFPGA](https://tinyfpga.com/) devices. A previous pull request to add it, https://github.com/NixOS/nixpkgs/pull/52878, stalled out. I've used the git version because there's no source tarball on PyPI and there have been a substantial number of changes since the last release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @thoughtpolice as potentially interested going by the `yosys`/`icestorm` maintainers? :)
-
-Sorry for the minor deluge of new packages!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66521
-base-commit: 45532916f01f7ad4f175a6c2e38302dd2d1516e9
+ .../python-modules/jsonmerge/default.nix      | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jsonmerge/default.nix
+
+diff --git a/pkgs/development/python-modules/jsonmerge/default.nix b/pkgs/development/python-modules/jsonmerge/default.nix
+new file mode 100644
+index 000000000000..44944c03500b
+--- /dev/null
++++ b/pkgs/development/python-modules/jsonmerge/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, jsonschema
++}:
++
++buildPythonPackage rec {
++  pname = "jsonmerge";
++  version = "1.6.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "03l2j1lrcwcp7af4x8agxnkib0ndybfrbhn2gi7mnk6gbxfw1aw3";
++  };
++
++  propagatedBuildInputs = [ jsonschema ];
++
++  meta = with lib; {
++    description = "Merge a series of JSON documents";
++    homepage = https://github.com/avian2/jsonmerge;
++    changelog = "https://github.com/avian2/jsonmerge/blob/jsonmerge-${version}/ChangeLog";
++    license = licenses.mit;
++    maintainers = with maintainers; [ emily ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b09b98253d3c..17a935611ebf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2428,6 +2428,8 @@ in {
+ 
+   jsmin = callPackage ../development/python-modules/jsmin { };
+ 
++  jsonmerge = callPackage ../development/python-modules/jsonmerge { };
++
+   jsonpatch = callPackage ../development/python-modules/jsonpatch { };
+ 
+   jsonpickle = callPackage ../development/python-modules/jsonpickle { };
