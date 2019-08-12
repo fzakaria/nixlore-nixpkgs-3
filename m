@@ -1,38 +1,31 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "Jeff Slight" <jslight90@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: properly clear out initializers
-Date: Mon, 12 Aug 2019 20:00:19 +0000
-Message-ID: <66539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: properly clear out initializers
+Date: Mon, 12 Aug 2019 20:00:20 +0000
+Message-ID: <66539.patch.2ee14c34ed19@nixpkgs.nixlore.dev>
+In-Reply-To: <66539@nixpkgs.nixlore.dev>
+References: <66539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66539/commits/2ee14c34ed1912ee31f1d4cc117b0ab25a3b20b1
 X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove lingering files from the `config/initializers` directory.
-Actual fix for https://github.com/NixOS/nixpkgs/issues/65681.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @globin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66539
-base-commit: 1c709e0e6c037961cea0b3206d1f850e2e1ad636
+ nixos/modules/services/misc/gitlab.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 2f3f76d79ff3..087630f21776 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -502,7 +502,7 @@ in {
+       "d ${cfg.statePath} 0750 ${cfg.user} ${cfg.group} -"
+       "d ${cfg.statePath}/builds 0750 ${cfg.user} ${cfg.group} -"
+       "d ${cfg.statePath}/config 0750 ${cfg.user} ${cfg.group} -"
+-      "d ${cfg.statePath}/config/initializers 0750 ${cfg.user} ${cfg.group} -"
++      "D ${cfg.statePath}/config/initializers 0750 ${cfg.user} ${cfg.group} -"
+       "d ${cfg.statePath}/db 0750 ${cfg.user} ${cfg.group} -"
+       "d ${cfg.statePath}/log 0750 ${cfg.user} ${cfg.group} -"
+       "d ${cfg.statePath}/repositories 2770 ${cfg.user} ${cfg.group} -"
