@@ -1,41 +1,56 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "sweber83" <sweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Processing seems broken
-Date: Mon, 12 Aug 2019 10:05:21 +0000
-Message-ID: <66518@nixpkgs.nixlore.dev>
+Subject: samba smbd started before network is ready
+Date: Mon, 12 Aug 2019 10:58:18 +0000
+Message-ID: <66520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66518
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66520
+X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
+We have setup samba to bind to specific ip addresses only.
+When the machine boots, smbd is unable to bind to the ip address of the ethernet adapter (localhost works fine).
+Restarting smbd solves the problem temporarily.
+When we add "After=network.target" to the samba-smbd service, it fixes the problem.
+We are not sure, why samba-nmbd does not suffer from this problem.
 
+**To Reproduce**
+1. Configure samba like so:
 ```
-$ nix run nixpkgs.processing
-trace: WARNING: Public updates for Oracle Java SE 8 released after January 2019 will not be available for business, commercial or production use without a commercial license. See https://java.com/en/download/release_notice.jsp for more information.
-hash mismatch in fixed-output derivation '/nix/store/74jkcqrddp7nxijr3ha09d2mnfck5836-reference.zip':
-  wanted: sha256:0ai0cr62gc7n6y22ki3qibyj1qnlaxv1miqxmmahfk3hpbyfqz9n
-  got:    sha256:198bpk8mzns6w5h0zdf50wr6iv7sgdi6v7jznj5rbsnpgyilxz35
-cannot build derivation '/nix/store/sdxr2sy0w81hfv24y7n1h0vcdk6hd2y1-processing3-3.4.drv': 1 dependencies couldn't be built
-[0 built (1 failed)]
-error: build of '/nix/store/sdxr2sy0w81hfv24y7n1h0vcdk6hd2y1-processing3-3.4.drv' failed
+bind interfaces only = yes
+interfaces = 192.168.0.1 127.0.0.1
 ```
+2. reboot machine
+3. Check if smbd is listening on 192.168.0.1:
+```
+netstat -lnp | grep 192\.168\.0\.1 | grep smbd
+```
+
+**Expected behavior**
+Expected smbd to be listening on 192.168.0.1 after reboot.
+
+**Additional context**
+The affected machines are deployed via nixops.
 
 **Metadata**
-
-```
-$ nix run nixpkgs.nix-info -c nix-info -m
  - system: `"x86_64-linux"`
- - host os: `Linux 4.19.49, NixOS, 19.03.172866.4649b6ef4b5 (Koi)`
+ - host os: `Linux 4.19.65, NixOS, 19.03pre-git (Koi)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172866.4649b6ef4b5"`
- - channels(dehos): `""`
+ - channels(root): `"nixos-17.03.889.9626bc7db7"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: samba
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/66518
+GitHub: https://github.com/NixOS/nixpkgs/issues/66520
