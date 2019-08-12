@@ -1,15 +1,22 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azimuth: use the builtins install target
-Date: Mon, 12 Aug 2019 17:18:07 +0000
-Message-ID: <62650.merged.1565630287@nixpkgs.nixlore.dev>
-In-Reply-To: <62650@nixpkgs.nixlore.dev>
-References: <62650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aseprite-unfree: 1.2.9 -> 1.2.11
+Date: Mon, 12 Aug 2019 17:22:01 +0000
+Message-ID: <62825.r273834879@nixpkgs.nixlore.dev>
+In-Reply-To: <62825@nixpkgs.nixlore.dev>
+References: <62825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62825#pullrequestreview-273834879
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03b47280b9404643f816dcd43d01a6b65ce97c2f.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg evals properly
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
