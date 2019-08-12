@@ -1,13 +1,13 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "nrnrnr" <nrnrnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update noweb (and icon-lang)
-Date: Sun, 11 Aug 2019 05:13:08 +0000
-Message-ID: <53734.rc312723089@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2019 18:40:58 +0000
+Message-ID: <53734.rc313071206@nixpkgs.nixlore.dev>
 In-Reply-To: <53734.rc311502589@nixpkgs.nixlore.dev>
 References: <53734@nixpkgs.nixlore.dev> <53734.rc311502589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r312723089
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r313071206
+X-GitHub-Login: nrnrnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub {
 
-/cc @nrnrnr for maximum exposure/annoyance.
+I have updated the Noweb home page at Tufts.  
+
+Thanks for distributing my work!
