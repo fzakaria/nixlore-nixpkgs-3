@@ -1,15 +1,22 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] emacs-packages: Drop deprecated package sets
-Date: Mon, 12 Aug 2019 21:18:24 +0000
-Message-ID: <66301.c520599432@nixpkgs.nixlore.dev>
-In-Reply-To: <66301@nixpkgs.nixlore.dev>
-References: <66301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet.sdk: 2.2.300/2.2.5 -> 2.2.401/2.2.6
+Date: Mon, 12 Aug 2019 21:20:35 +0000
+Message-ID: <66057.r273957559@nixpkgs.nixlore.dev>
+In-Reply-To: <66057@nixpkgs.nixlore.dev>
+References: <66057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301#issuecomment-520599432
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66057#pullrequestreview-273957559
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently running my system on this PR .. everything seems fine, so far. I have been on emacsPackagesNg for some time though ..
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries, using Wassabi
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
