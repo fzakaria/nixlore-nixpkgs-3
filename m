@@ -1,38 +1,63 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] google-cloud-cpp: init at 0.11.0
-Date: Mon, 12 Aug 2019 12:22:18 +0000
-Message-ID: <66525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] crc32c: init at 1.1.0
+Date: Mon, 12 Aug 2019 12:22:19 +0000
+Message-ID: <66525.patch.ac6adc82609c@nixpkgs.nixlore.dev>
+In-Reply-To: <66525@nixpkgs.nixlore.dev>
+References: <66525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66525/commits/ac6adc82609c6b1248aa28fca97ec46879434885
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I started working on adding GCS support to Nix and needed a few dependencies for that.
-See https://github.com/NixOS/nix/pull/3021.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @edolstra
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66525
-base-commit: 2fc0ff34a41662a7cbcb3fd7302cfa120e456f9b
+ pkgs/development/libraries/crc32c/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/crc32c/default.nix
+
+diff --git a/pkgs/development/libraries/crc32c/default.nix b/pkgs/development/libraries/crc32c/default.nix
+new file mode 100644
+index 000000000000..916ec5b703bb
+--- /dev/null
++++ b/pkgs/development/libraries/crc32c/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, cmake, gflags }:
++stdenv.mkDerivation rec {
++  pname = "crc32c";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "crc32c";
++    rev = version;
++    sha256 = "1sazkis9rzbrklfrvk7jn1mqywnq4yghmzg94mxd153h8b1sb149";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ gflags ];
++  NIX_CFLAGS_COMPILE = stdenv.lib.optional stdenv.isAarch64 "-march=armv8-a+crc";
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/google/crc32c;
++    description = "CRC32C implementation with support for CPU-specific acceleration instructions";
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ andir ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0d02357f0030..638ee6703dbb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -755,6 +755,8 @@ in
+ 
+   crumbs = callPackage ../applications/misc/crumbs { };
+ 
++  crc32c = callPackage ../development/libraries/crc32c { };
++
+   cue = callPackage ../development/tools/cue { };
+ 
+   deskew = callPackage ../applications/graphics/deskew { };
