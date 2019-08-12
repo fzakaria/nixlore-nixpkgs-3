@@ -1,41 +1,34 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/60] z88dk-unstable: 2019-05-09 -> 2020-01-27, fix build w/glibc-2.30
-Date: Mon, 12 Aug 2019 13:43:45 +0000
-Message-ID: <66528.patch.b83afb9a2da7@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/60] ttyrec: mark as broken
+Date: Mon, 12 Aug 2019 13:43:46 +0000
+Message-ID: <66528.patch.57d1caf9f67f@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/b83afb9a2da71f4d14c65c943c1576efc1448c2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528/commits/57d1caf9f67f3f5d8d89b266e9ef0a3312828765
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/z88dk/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Requires svr4-specific stuff to work around "out of ptys"-error[1],
+however this API has been dropped in glibc 2.30 and as the package is
+fairly old, there doesn't seem to be an actual fix available.
 
-diff --git a/pkgs/development/compilers/z88dk/default.nix b/pkgs/development/compilers/z88dk/default.nix
-index 2d62bfede093..a76e57a08078 100644
---- a/pkgs/development/compilers/z88dk/default.nix
-+++ b/pkgs/development/compilers/z88dk/default.nix
-@@ -1,14 +1,14 @@
- { fetchFromGitHub, stdenv, makeWrapper, unzip, libxml2, m4, uthash, which }:
- 
- stdenv.mkDerivation rec {
--  pname = "z88dk";
--  version = "unstable-2019-05-09";
-+  pname = "z88dk-unstable";
-+  version = "2020-01-27";
- 
-   src = fetchFromGitHub {
-     owner = "z88dk";
-     repo  = "z88dk";
--    rev = "826d68632c3a7c17df88dd2ec54571a6041da69c";
--    sha256 = "104qgb01sdb97mkcxnq1cdlqi5qvjm4rd9bg5r42pdfz81ss49xj";
-+    rev = "efdd07c2e2229cac7cfef97ec01f478004846e39";
-+    sha256 = "0jcks5ygp256lmzmllffp4yb38cxjgdyqnnimkj4s65095cfasyb";
-     fetchSubmodules = true;
+[1] https://github.com/mjording/ttyrec/pull/2
+---
+ pkgs/tools/misc/ttyrec/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/misc/ttyrec/default.nix b/pkgs/tools/misc/ttyrec/default.nix
+index 56ec9afea438..799e397daceb 100644
+--- a/pkgs/tools/misc/ttyrec/default.nix
++++ b/pkgs/tools/misc/ttyrec/default.nix
+@@ -26,5 +26,6 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd3;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ zimbatm ];
++    broken = true; # 2020-01-28
    };
- 
+ }
