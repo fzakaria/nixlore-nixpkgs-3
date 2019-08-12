@@ -1,22 +1,39 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zplug: init at 2.4.2.
-Date: Mon, 12 Aug 2019 11:11:03 +0000
-Message-ID: <66508.rc312873708@nixpkgs.nixlore.dev>
-In-Reply-To: <66508.patch.7cae4bd5b419@nixpkgs.nixlore.dev>
-References: <66508@nixpkgs.nixlore.dev> <66508.patch.7cae4bd5b419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tinyprog: init at 1.0.24.dev99+ga77f828
+Date: Mon, 12 Aug 2019 11:18:59 +0000
+Message-ID: <66521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66508#discussion_r312873708
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66521
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/zplug/default.nix b/pkgs/shells/zsh/zplug/default.nix
-> @@ -0,0 +1,35 @@
-> +{ stdenv, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "2.3.4";
+###### Motivation for this change
 
-The latest version is ``2.4.2``.
+This is the programmer used for USB [TinyFPGA](https://tinyfpga.com/) devices. A previous pull request to add it, https://github.com/NixOS/nixpkgs/pull/52878, stalled out. I've used the git version because there's no source tarball on PyPI and there have been a substantial number of changes since the last release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @thoughtpolice as potentially interested going by the `yosys`/`icestorm` maintainers? :)
+
+Sorry for the minor deluge of new packages!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66521
+base-commit: 45532916f01f7ad4f175a6c2e38302dd2d1516e9
