@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riemann-tools: 0.2.13 -> 0.2.14, add more config options
-Date: Mon, 12 Aug 2019 21:34:24 +0000
-Message-ID: <62607.closed.1565645664@nixpkgs.nixlore.dev>
-In-Reply-To: <62607@nixpkgs.nixlore.dev>
-References: <62607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/memcached: Isolate the service
+Date: Mon, 12 Aug 2019 22:02:58 +0000
+Message-ID: <62936.c520612297@nixpkgs.nixlore.dev>
+In-Reply-To: <62936@nixpkgs.nixlore.dev>
+References: <62936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62936#issuecomment-520612297
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg test nextcloud
