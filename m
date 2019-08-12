@@ -1,15 +1,18 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sigil: use qt5's mkDerivation
-Date: Mon, 12 Aug 2019 02:17:02 +0000
-Message-ID: <66435.merged.1565576222@nixpkgs.nixlore.dev>
-In-Reply-To: <66435@nixpkgs.nixlore.dev>
-References: <66435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribusUnstable: 2019-01-16 -> 1.5.5
+Date: Mon, 12 Aug 2019 02:19:23 +0000
+Message-ID: <66389.c520283392@nixpkgs.nixlore.dev>
+In-Reply-To: <66389@nixpkgs.nixlore.dev>
+References: <66389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66389#issuecomment-520283392
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d73cca7808b007b2a8d37b8befd0210ac086f691.
+> That's weird. I got the link to the change log from this recent release announcement on their mailing list. I guess the date 2018-04-28 means, that the changelog was released on the last release 1.5.4 and got appended until recently.
+I also checked the checksum in the announcement mail and they match with the tar ball introduced by this PR.
+
+Great, I believe you've done all the appropriate checks then.
