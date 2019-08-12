@@ -1,22 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libetpan: 1.8 -> 1.9.3
-Date: Mon, 12 Aug 2019 11:28:41 +0000
-Message-ID: <66505.r273634359@nixpkgs.nixlore.dev>
-In-Reply-To: <66505@nixpkgs.nixlore.dev>
-References: <66505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelp: 1.3.0 -> 1.4.0
+Date: Mon, 12 Aug 2019 11:29:58 +0000
+Message-ID: <66498.c520388147@nixpkgs.nixlore.dev>
+In-Reply-To: <66498@nixpkgs.nixlore.dev>
+References: <66498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66505#pullrequestreview-273634359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66498#issuecomment-520388147
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [x] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+@jonringer this doesn't seem to build (I did fix the wrong sha256 in the push).
