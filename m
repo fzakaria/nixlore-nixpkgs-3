@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.28.0 -> 0.28.1
-Date: Mon, 12 Aug 2019 12:18:32 +0000
-Message-ID: <66402.c520401305@nixpkgs.nixlore.dev>
-In-Reply-To: <66402@nixpkgs.nixlore.dev>
-References: <66402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scream-receivers: init at 3.3
+Date: Mon, 12 Aug 2019 12:37:19 +0000
+Message-ID: <66252.c520407356@nixpkgs.nixlore.dev>
+In-Reply-To: <66252@nixpkgs.nixlore.dev>
+References: <66252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66402#issuecomment-520401305
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66252#issuecomment-520407356
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tested locally on Linux & Darwin. Works great!
-
-Ah, you mean you ran the tests on a local Darwin setup? I remember we had problems with the Darwin bazel build on the nixpkgs CI before, is this the same?
+I tested this with pulseaudio and it seems to work perfectly.
