@@ -1,23 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel generate-config.pl: Allow whitespace in values
-Date: Tue, 13 Aug 2019 01:59:52 +0000
-Message-ID: <66538.rc313195413@nixpkgs.nixlore.dev>
-In-Reply-To: <66538.patch.92cc949f9f91@nixpkgs.nixlore.dev>
-References: <66538@nixpkgs.nixlore.dev> <66538.patch.92cc949f9f91@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
+Date: Tue, 13 Aug 2019 02:03:38 +0000
+Message-ID: <66540.c520659691@nixpkgs.nixlore.dev>
+In-Reply-To: <66540@nixpkgs.nixlore.dev>
+References: <66540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66538#discussion_r313195413
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#issuecomment-520659691
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
-> @@ -28,7 +28,7 @@
->  while (<ANSWERS>) {
->      chomp;
->      s/#.*//;
-> -    if (/^\s*([A-Za-z0-9_]+)(\?)?\s+(\S+)\s*$/) {
-> +    if (/^\s*([A-Za-z0-9_]+)(\?)?\s+(.*\S)\s*$/) {
-
-do we still need the \S then ?
+@aanderse seadrive-daemon is not currently open source. seadrive-gui, seafile-client, and the Seafile server are open source.
