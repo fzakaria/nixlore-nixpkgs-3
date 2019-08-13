@@ -1,15 +1,16 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbe: unstable-2019-05-15 -> unstable-2019-07-11
-Date: Mon, 12 Aug 2019 21:27:40 +0000
-Message-ID: <65557.merged.1565645260@nixpkgs.nixlore.dev>
-In-Reply-To: <65557@nixpkgs.nixlore.dev>
-References: <65557@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox: Virtual machines fail to start.
+Date: Tue, 13 Aug 2019 00:44:30 +0000
+Message-ID: <65564.c520646232@nixpkgs.nixlore.dev>
+In-Reply-To: <65564@nixpkgs.nixlore.dev>
+References: <65564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65557
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65564#issuecomment-520646232
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4652a0a520802b765dbc63a21dd8d9960bccce7c.
+@flokli I did https://github.com/NixOS/nixpkgs/commit/2bd649b152895199fb5cc22a715f1ef5a3c34330 recently. 
+Would that change the current state of things, or did you test with this commit?
