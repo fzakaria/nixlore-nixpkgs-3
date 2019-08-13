@@ -1,15 +1,15 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [19.03] Linux 5.2
-Date: Tue, 13 Aug 2019 08:16:07 +0000
-Message-ID: <66529.c520736669@nixpkgs.nixlore.dev>
-In-Reply-To: <66529@nixpkgs.nixlore.dev>
-References: <66529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efivar: patch build system for reproducibility
+Date: Tue, 13 Aug 2019 08:31:12 +0000
+Message-ID: <66548.c520741604@nixpkgs.nixlore.dev>
+In-Reply-To: <66548@nixpkgs.nixlore.dev>
+References: <66548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66529#issuecomment-520736669
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66548#issuecomment-520741604
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-»Build timed out after 1800 seconds.« Yeah, well… what now? :)
+@GrahamcOfBorg build efivar
