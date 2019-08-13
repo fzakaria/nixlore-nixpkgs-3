@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] utsushi: init at 3.57.0
-Date: Tue, 13 Aug 2019 09:11:25 +0000
-Message-ID: <65223.c520755760@nixpkgs.nixlore.dev>
-In-Reply-To: <65223@nixpkgs.nixlore.dev>
-References: <65223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [WIP] Add canon lasor printer driver. (CAPT Printer Driver for Linux)
+Date: Tue, 13 Aug 2019 10:10:54 +0000
+Message-ID: <65069.c520775245@nixpkgs.nixlore.dev>
+In-Reply-To: <65069@nixpkgs.nixlore.dev>
+References: <65069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65223#issuecomment-520755760
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65069#issuecomment-520775245
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build utsushi
+Do you need some help to finish this one ? It looks like a big packaging effort :-)
