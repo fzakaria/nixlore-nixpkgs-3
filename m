@@ -1,13 +1,13 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos-installer: retry setting password on mismatch
-Date: Tue, 13 Aug 2019 19:25:34 +0000
-Message-ID: <34058.rc313571878@nixpkgs.nixlore.dev>
-In-Reply-To: <34058.patch.59e1275999e7@nixpkgs.nixlore.dev>
-References: <34058@nixpkgs.nixlore.dev> <34058.patch.59e1275999e7@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2019 19:31:12 +0000
+Message-ID: <34058.rc313574010@nixpkgs.nixlore.dev>
+In-Reply-To: <34058.rc313571878@nixpkgs.nixlore.dev>
+References: <34058@nixpkgs.nixlore.dev> <34058.rc313571878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34058#discussion_r313571878
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34058#discussion_r313574010
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          set +e
 > +          nixos-enter --root "$mountPoint" -c '/nix/var/nix/profiles/system/sw/bin/passwd' && break
 
-This always prints `setting up /etc...` from the activation script. I could imagine a `--silent` switch to `nixos-enter`, suppressing all activation script output, as this might be confusing if printed before a second `passwd` attempt. Don't know whether that's a good idea though... :neutral_face:
+That is probably coming from https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/etc/etc.nix#L156 not nixos-enter. I wonder why we even echo that.
