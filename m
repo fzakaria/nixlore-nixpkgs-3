@@ -1,15 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "multun" <multun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: create default group if not overridden
-Date: Tue, 13 Aug 2019 09:24:49 +0000
-Message-ID: <65566.c520760362@nixpkgs.nixlore.dev>
-In-Reply-To: <65566@nixpkgs.nixlore.dev>
-References: <65566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] emacs-packages: Clean up redundant packages & allow overriding attrsets
+Date: Tue, 13 Aug 2019 09:43:24 +0000
+Message-ID: <65874.c520766507@nixpkgs.nixlore.dev>
+In-Reply-To: <65874@nixpkgs.nixlore.dev>
+References: <65874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65566#issuecomment-520760362
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65874#issuecomment-520766507
+X-GitHub-Login: multun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about being late to the game, but is this really a supported workflow? The current syncthing module (and most other modules) are actually system-level modules where the user variable is used to set the system-level user that something runs as, which is not a regular interactive user.
+@adisbladis  978b346  broke irony :( 
+Do you have any idea why ?
