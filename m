@@ -1,23 +1,21 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quassel: use wrapQtAppsHook for the client
-Date: Tue, 13 Aug 2019 14:48:40 +0000
-Message-ID: <66550.rc313441061@nixpkgs.nixlore.dev>
-In-Reply-To: <66550.patch.bad98082abeb@nixpkgs.nixlore.dev>
-References: <66550@nixpkgs.nixlore.dev> <66550.patch.bad98082abeb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: add surfaceless egl platform
+Date: Tue, 13 Aug 2019 15:07:20 +0000
+Message-ID: <66542.c520875354@nixpkgs.nixlore.dev>
+In-Reply-To: <66542@nixpkgs.nixlore.dev>
+References: <66542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66550#discussion_r313441061
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66542#issuecomment-520875354
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
-> @@ -4,7 +4,7 @@
->  , tag ? "-kf5" # tag added to the package name
->  , static ? false # link statically
->  
-> -, stdenv, fetchFromGitHub, cmake, makeWrapper, dconf
-> +, stdenv, fetchFromGitHub, cmake, makeWrapper, dconf, wrapQtAppsHook
+> I would love to use this from 19.03, but what do other things about backporting a change like this? I think the key question is whether mesa always prefers x11 to surfaceless.
 
-Because the dependency on Qt is unconditional, it is preferred to import `mkDerivation` and use that below instead of `stdenv.mkDerivation`.
+Mesa takes the first one from the egl-platforms list when it can't detect the display:
+
+https://github.com/mesa3d/mesa/blob/65ae86b85422ae0d41624dd56f935d85b0164a13/src/egl/main/egldisplay.c#L148-L181
+
+surfaceless probably /should/ be first in that list so that we gracefully fall back on headless systems. But mesa itself uses "x11,wayland,drm,surfaceless" as the default order, so we should probably stick with that for now.
