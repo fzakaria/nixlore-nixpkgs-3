@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quassel: use wrapQtAppsHook for the client
-Date: Tue, 13 Aug 2019 16:27:42 +0000
-Message-ID: <66550.c520907694@nixpkgs.nixlore.dev>
-In-Reply-To: <66550@nixpkgs.nixlore.dev>
-References: <66550@nixpkgs.nixlore.dev>
+Subject: Re: QSql drivers missing
+Date: Tue, 13 Aug 2019 16:39:50 +0000
+Message-ID: <66547.c520911970@nixpkgs.nixlore.dev>
+In-Reply-To: <66547@nixpkgs.nixlore.dev>
+References: <66547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66550#issuecomment-520907694
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66547#issuecomment-520911970
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty sure you should wrap the core as well.
+Each QSql driver has external dependencies. The default set of drivers was determined by the needs of other packages in Nixpkgs. If you know what dependencies are necessary for the driver you want, you can add those dependencies to `qtbase`. If the closure size does not increase much, we may add them to Nixpkgs, otherwise you can add the dependencies to your local installation using [`overrideAttrs`](https://nixos.org/nixpkgs/manual/#sec-pkg-overrideAttrs).
