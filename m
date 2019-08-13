@@ -1,13 +1,13 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
-Date: Tue, 13 Aug 2019 02:32:11 +0000
-Message-ID: <66540.rc313199936@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2019 02:38:36 +0000
+Message-ID: <66540.rc313200882@nixpkgs.nixlore.dev>
 In-Reply-To: <66540.rc313123652@nixpkgs.nixlore.dev>
 References: <66540@nixpkgs.nixlore.dev> <66540.rc313123652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313199936
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313200882
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "seadrive-daemon";
 > +  name = "${pname}-${version}";
 
-What exactly is set automatically? What would you recommend here?
+`name = "${pname}-${version}";` is already implied, so as long as you have `pname` and `version` you don't need to declare `name` yourself.
