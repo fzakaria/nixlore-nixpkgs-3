@@ -1,15 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libversion: 2.8.1 -> 2.9.0
-Date: Tue, 13 Aug 2019 16:18:00 +0000
-Message-ID: <66558.c520904094@nixpkgs.nixlore.dev>
-In-Reply-To: <66558@nixpkgs.nixlore.dev>
-References: <66558@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_libgudev:_232_=E2=86=92_233?=
+Date: Tue, 13 Aug 2019 16:26:53 +0000
+Message-ID: <66570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66558#issuecomment-520904094
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66570
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @mmahut for the speedy review! :)
+###### Motivation for this change
+https://ftp.gnome.org/pub/gnome/sources/folks/0.13/folks-0.13.1.news
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66570
+base-commit: 3ff9b6edecd0ddb04e08ee41c1cd2d8d6bd11570
