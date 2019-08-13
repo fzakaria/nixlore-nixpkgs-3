@@ -1,36 +1,52 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_libgudev:_232_=E2=86=92_233?=
-Date: Tue, 13 Aug 2019 16:26:53 +0000
-Message-ID: <66570@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_libgudev:_232_=E2=86=92_233?=
+Date: Tue, 13 Aug 2019 16:26:54 +0000
+Message-ID: <66570.patch.af4e271db9e3@nixpkgs.nixlore.dev>
+In-Reply-To: <66570@nixpkgs.nixlore.dev>
+References: <66570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66570/commits/af4e271db9e3469ebce7a6eae142a943e240ffa2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://ftp.gnome.org/pub/gnome/sources/folks/0.13/folks-0.13.1.news
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66570
-base-commit: 3ff9b6edecd0ddb04e08ee41c1cd2d8d6bd11570
+ .../libraries/libgudev/default.nix            | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
+index d3dea766cbbb..b52a2b1e0fa9 100644
+--- a/pkgs/development/libraries/libgudev/default.nix
++++ b/pkgs/development/libraries/libgudev/default.nix
+@@ -1,16 +1,21 @@
+-{ stdenv, fetchurl, pkgconfig, udev, glib, gobject-introspection, gnome3 }:
++{ stdenv
++, fetchurl
++, pkgconfig
++, udev
++, glib
++, gobject-introspection
++, gnome3
++}:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "libgudev";
+-in stdenv.mkDerivation rec {
+-  name = "libgudev-${version}";
+-  version = "232";
++  version = "233";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "ee4cb2b9c573cdf354f6ed744f01b111d4b5bed3503ffa956cefff50489c7860";
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "00xvva04lgqamhnf277lg32phjn971wgpc9cxvgf5x13xdq4jz2q";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig gobject-introspection ];
