@@ -1,40 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rivalcfg: init at 3.6.0
-Date: Tue, 13 Aug 2019 02:40:33 +0000
-Message-ID: <66534.r274038069@nixpkgs.nixlore.dev>
-In-Reply-To: <66534@nixpkgs.nixlore.dev>
-References: <66534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
+Date: Tue, 13 Aug 2019 02:41:44 +0000
+Message-ID: <66540.rc313201325@nixpkgs.nixlore.dev>
+In-Reply-To: <66540.patch.a87ce2c2664a@nixpkgs.nixlore.dev>
+References: <66540@nixpkgs.nixlore.dev> <66540.patch.a87ce2c2664a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66534#pullrequestreview-274038069
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313201325
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-your python package should look something like this:
+> diff --git a/pkgs/applications/networking/seadrive-daemon/default.nix b/pkgs/applications/networking/seadrive-daemon/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir --parent $out
+> +    mv * $out/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://www.seafile.com/en/home/";
+> +    description = "Enables you to access files on the Seafile server without syncing to local disk. It works like a network drive";
 
-```
-with python3Packages; buildPythonPackage rec {
-  pname = "rivalcfg";
-  version = "3.6.0";
-
-  src = fetchFromGitHub {
-    owner = "flozz";
-    repo = "rivalcfg";
-    rev = "v${version}";
-    sha256 = "1xfaxc2qhbgi46m8ihhcgk9xfgkrvaqk0fhfav13378cihhdwwpn";
-  };
-
-  propagatedBuildInputs = [ hidapi ];
-
-  checkInputs = [ pytest ];
-
-  checkPhase = "pytest";
-
-  meta = with stdenv.lib; {
-    description = "Small CLI utility program that allows you to configure SteelSeries Rival gaming mice";
-    license     = licenses.wtfpl;
-  };
-}
-```
+Bordering on `longDescription` here. Short and concise please.
