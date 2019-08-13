@@ -1,23 +1,27 @@
-From: "singron" <singron@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel generate-config.pl: Allow whitespace in values
-Date: Tue, 13 Aug 2019 05:08:44 +0000
-Message-ID: <66538.rc313221407@nixpkgs.nixlore.dev>
-In-Reply-To: <66538.rc313195413@nixpkgs.nixlore.dev>
-References: <66538@nixpkgs.nixlore.dev> <66538.rc313195413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
+Date: Tue, 13 Aug 2019 05:35:59 +0000
+Message-ID: <66540.rc313225664@nixpkgs.nixlore.dev>
+In-Reply-To: <66540.rc313152644@nixpkgs.nixlore.dev>
+References: <66540@nixpkgs.nixlore.dev> <66540.rc313152644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66538#discussion_r313221407
-X-GitHub-Login: singron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313225664
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
-> @@ -28,7 +28,7 @@
->  while (<ANSWERS>) {
->      chomp;
->      s/#.*//;
-> -    if (/^\s*([A-Za-z0-9_]+)(\?)?\s+(\S+)\s*$/) {
-> +    if (/^\s*([A-Za-z0-9_]+)(\?)?\s+(.*\S)\s*$/) {
+> diff --git a/pkgs/applications/networking/seadrive-daemon/lib/deblibcurl/default.nix b/pkgs/applications/networking/seadrive-daemon/lib/deblibcurl/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  deblibssl = callPackage ../deblibssl {};
+> +in stdenv.mkDerivation rec {
+> +  version = "7.52.1";
+> +  pname = "deblibcurl";
+> +  name = "${pname}-${version}";
+> +
+> +  src = fetchurl {
+> +    url = "http://ftp.us.debian.org/debian/pool/main/c/curl/libcurl3_7.52.1-5+deb9u9_amd64.deb";
 
-Without the terminating `\S`, the `.*` will match trailing whitespace. The original pattern ignored leading and trailing whitespace and I didn't want to change that behavior.
+`seadrive-daemon` gives "no version information available" warnings and runtime errors like "libcurl failed to GET ... SSL peer certificate or SSH remote key was not OK." with nixpkgs curl. I have added this explanation in a comment.
