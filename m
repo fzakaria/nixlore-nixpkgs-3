@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notepadqq: use qt5's mkDerivation
-Date: Tue, 13 Aug 2019 16:41:27 +0000
-Message-ID: <66324.c520912537@nixpkgs.nixlore.dev>
-In-Reply-To: <66324@nixpkgs.nixlore.dev>
-References: <66324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 4.0.0 -> 4.1.0
+Date: Tue, 13 Aug 2019 16:43:06 +0000
+Message-ID: <66191.merged.1565714586@nixpkgs.nixlore.dev>
+In-Reply-To: <66191@nixpkgs.nixlore.dev>
+References: <66191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66324#issuecomment-520912537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66191
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed this in other applications since switching to qt wrappers, perhaps post the error in the tracking issue.
+Merged into master as bf1cf3d52012d0b0b340ce50745e800bba7a818f.
