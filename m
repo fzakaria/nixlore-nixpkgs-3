@@ -1,42 +1,51 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] efivar: patch build system for reproducibility
-Date: Tue, 13 Aug 2019 03:25:17 +0000
-Message-ID: <66548.patch.f289585d5404@nixpkgs.nixlore.dev>
-In-Reply-To: <66548@nixpkgs.nixlore.dev>
-References: <66548@nixpkgs.nixlore.dev>
+Subject: `aa-genprof` is broken
+Date: Tue, 13 Aug 2019 03:39:00 +0000
+Message-ID: <66549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66548/commits/f289585d5404895be13510a1c4cd8b8ac62f6063
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66549
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/efivar/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+**Describe the bug**
+`aa-genprof` is broken due to referencing `/sbin` instead of `${apparmor-parser}/sbin` (I suspect that other apparmor tools are also affected)
 
-diff --git a/pkgs/tools/system/efivar/default.nix b/pkgs/tools/system/efivar/default.nix
-index e77d44875820..5c9b0292e5c0 100644
---- a/pkgs/tools/system/efivar/default.nix
-+++ b/pkgs/tools/system/efivar/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPackages, fetchFromGitHub, pkgconfig, popt }:
-+{ stdenv, buildPackages, fetchFromGitHub, fetchurl, pkgconfig, popt }:
- 
- stdenv.mkDerivation rec {
-   name = "efivar-${version}";
-@@ -12,6 +12,13 @@ stdenv.mkDerivation rec {
-     rev = version;
-     sha256 = "1z2dw5x74wgvqgd8jvibfff0qhwkc53kxg54v12pzymyibagwf09";
-   };
-+  patches = [
-+    (fetchurl {
-+      name = "r13y.patch";
-+      url = "https://patch-diff.githubusercontent.com/raw/rhboot/efivar/pull/133.patch";
-+      sha256 = "038cwldb8sqnal5l6mhys92cqv8x7j8rgsl8i4fiv9ih9znw26i6";
-+    })
-+  ];
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ popt ];
+**To Reproduce**
+Steps to reproduce the behavior:
+1. add `security.apparmor.enable = true` to `configuration.nix`
+2. `sudo nixos-rebuild switch` (using master of nixpkgs, roughly a0c413f71d0d8bee11529e22e2d06ec47d1e2a75 at the time of writing
+3. `aa-genprof firefox` outputs `ERROR: Can't find apparmor_parser at /sbin/apparmor_parser`
+
+**Expected behavior**
+I was expecting `aa-genprof firefox` to generate a profile for firefox.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.2.3, NixOS, 19.09.git.a0c413f (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(ajanse): `"unstable-19.09pre185259.362be9608c3"`
+ - channels(root): `"nixos-19.03.173172.a607a931f6f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- apparmor-utils
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+
+I would `git bisect` to find the offending commit, but my current config rebuilds the kernel often (long story, but each rebuild feels like an hour of compiling).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66549
