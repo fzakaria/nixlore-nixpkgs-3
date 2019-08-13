@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] utsushi: init at 3.57.0
-Date: Tue, 13 Aug 2019 19:51:09 +0000
-Message-ID: <65223.rc313581901@nixpkgs.nixlore.dev>
-In-Reply-To: <65223.rc313287721@nixpkgs.nixlore.dev>
-References: <65223@nixpkgs.nixlore.dev> <65223.rc313287721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: 7.2.3 -> 8.0.2
+Date: Tue, 13 Aug 2019 19:59:09 +0000
+Message-ID: <65403.c520985736@nixpkgs.nixlore.dev>
+In-Reply-To: <65403@nixpkgs.nixlore.dev>
+References: <65403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65223#discussion_r313581901
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65403#issuecomment-520985736
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/utsushi/default.nix b/pkgs/misc/drivers/utsushi/default.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +Alternatively, this package could use the "community source" at 
-> +https://gitlab.com/utsushi/utsushi/
-> +Epson provides proprietary plugins for networking, ocr and some more
-> +scanner models. Those are not (yet ?) packaged here.
-> +*/
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "imagescanv3";
-
-done
+I did test it a little, looks to be fine.
