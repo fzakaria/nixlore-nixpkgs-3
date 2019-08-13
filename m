@@ -1,27 +1,36 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
-Date: Tue, 13 Aug 2019 04:12:52 +0000
-Message-ID: <66540.rc313213498@nixpkgs.nixlore.dev>
-In-Reply-To: <66540.rc313126060@nixpkgs.nixlore.dev>
-References: <66540@nixpkgs.nixlore.dev> <66540.rc313126060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quassel: use wrapQtAppsHook for the client
+Date: Tue, 13 Aug 2019 04:28:38 +0000
+Message-ID: <66550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313213498
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66550
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/seadrive-gui/default.nix b/pkgs/applications/networking/seadrive-gui/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    qtwebengine
-> +    seadrive-daemon
-> +  ];
-> +
-> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
-> +
-> +  postInstall = ''
-> +    makeWrapper ${seadrive-daemon}/bin/seadrive $out/bin/seadrive
+###### Motivation for this change
+#65399
 
-`seadrive-gui` calls `seadrive-daemon/bin/seadrive` at runtime. I will add a comment.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @phreedom @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66550
+base-commit: 8746c77a383f5c76153c7a181f3616d273acfa2a
