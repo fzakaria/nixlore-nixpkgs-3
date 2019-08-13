@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scylladb: init at 3.0.5
-Date: Sat, 10 Aug 2019 19:07:49 +0000
-Message-ID: <61438.merged.1565464069@nixpkgs.nixlore.dev>
-In-Reply-To: <61438@nixpkgs.nixlore.dev>
-References: <61438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Issue 61250 coreutils disable test on musl
+Date: Tue, 13 Aug 2019 00:16:25 +0000
+Message-ID: <61471.c520641312@nixpkgs.nixlore.dev>
+In-Reply-To: <61471@nixpkgs.nixlore.dev>
+References: <61471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61438
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61471#issuecomment-520641312
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67600d701875386b6ce92891887236866a4aa1f5.
+@GrahamcOfBorg test pkgsMusl.coreutils
