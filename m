@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers list: remove my gpg keys (super quick PR)
-Date: Tue, 13 Aug 2019 23:12:47 +0000
-Message-ID: <66594.merged.1565737967@nixpkgs.nixlore.dev>
-In-Reply-To: <66594@nixpkgs.nixlore.dev>
-References: <66594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix crashDump overheating
+Date: Tue, 13 Aug 2019 23:14:31 +0000
+Message-ID: <66593.c521043699@nixpkgs.nixlore.dev>
+In-Reply-To: <66593@nixpkgs.nixlore.dev>
+References: <66593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66593#issuecomment-521043699
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 893b50ab9d6bc345230a259a57fc1c7e959c2cc5.
+Backported in 65729e08178c25139683316d3c246e35a4643e80
