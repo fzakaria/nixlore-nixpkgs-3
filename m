@@ -1,37 +1,17 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] openmw: use qt5's mkDerivation
-Date: Tue, 13 Aug 2019 17:43:27 +0000
-Message-ID: <66577.patch.c3d66683e700@nixpkgs.nixlore.dev>
-In-Reply-To: <66577@nixpkgs.nixlore.dev>
-References: <66577@nixpkgs.nixlore.dev>
+Subject: Re: firmwareLinuxNonfree 2019-07-17 breaks iwlwifi
+Date: Tue, 13 Aug 2019 17:49:34 +0000
+Message-ID: <66575.c520937446@nixpkgs.nixlore.dev>
+In-Reply-To: <66575@nixpkgs.nixlore.dev>
+References: <66575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66577/commits/c3d66683e700936218ee0e64d0132be1c63ef55d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66575#issuecomment-520937446
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openmw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Haven't had any errors on my XPS (if it even uses any of the firmware) though there is a commit [1] upstream that updates `iwlwifi` binaries tagged after the release though I don't know whether it'll help or not.
 
-diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
-index c57fe642dc3d..8cfcb1478288 100644
---- a/pkgs/games/openmw/default.nix
-+++ b/pkgs/games/openmw/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, qtbase, openscenegraph, mygui, bullet, ffmpeg
-+{ stdenv, mkDerivation, fetchFromGitHub, qtbase, openscenegraph, mygui, bullet, ffmpeg
- , boost, cmake, SDL2, unshield, openal, libXt, pkgconfig }:
- 
- let
-@@ -10,7 +10,7 @@ let
-       sha256 = "0admnllxic6dcpic0h100927yw766ab55dix002vvdx36i6994jb";
-     };
-   });
--in stdenv.mkDerivation rec {
-+in mkDerivation rec {
-   version = "0.45.0";
-   name = "openmw-${version}";
- 
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/commit/?id=f9b0071de99f29159718d3c67030256799901a2b
