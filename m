@@ -1,27 +1,23 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
-Date: Tue, 13 Aug 2019 18:27:26 +0000
-Message-ID: <66540.rc313547234@nixpkgs.nixlore.dev>
-In-Reply-To: <66540.rc313202902@nixpkgs.nixlore.dev>
-References: <66540@nixpkgs.nixlore.dev> <66540.rc313202902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: turn filetype and syntax before sourcing the plugins
+Date: Tue, 13 Aug 2019 19:01:40 +0000
+Message-ID: <66536.c520965522@nixpkgs.nixlore.dev>
+In-Reply-To: <66536@nixpkgs.nixlore.dev>
+References: <66536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313547234
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66536#issuecomment-520965522
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/seadrive-gui/default.nix b/pkgs/applications/networking/seadrive-gui/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    libuuid # Satisfies the 'mount' package requirement. Contains 'mount.pc'
-> +    pcre
-> +    qttools
-> +    qtwebengine
-> +    seadrive-daemon
-> +  ];
-> +
-> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
+> > I wonder what other plugin managers do. If they also don't set `filetype on`, how is it plugins like vim-terraform don't fail for them?
+> 
+> I'm not sure actually, that's a good question. We could take this discussion on a separate issue and look deeper into plugins. Maybe junegunn could chime in here as well.
 
-Looks like the Release flag is set even without `cmakeFlags`. I have removed that line.
+Right, I'm fine with merging this for now if it fixes the immediate build failure :+1:. Anything else can be done as a followup.
+
+> Please Take Another Look :)
+
+Good to go :)
