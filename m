@@ -1,15 +1,39 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] signal-desktop: 1.25.3 -> 1.26.0 (backport)
-Date: Tue, 13 Aug 2019 15:02:28 +0000
-Message-ID: <66560.merged.1565708548@nixpkgs.nixlore.dev>
-In-Reply-To: <66560@nixpkgs.nixlore.dev>
-References: <66560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] itk: 5.0.0 -> 5.0.1
+Date: Tue, 13 Aug 2019 15:12:02 +0000
+Message-ID: <66567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66560
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66567
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 2d05858567ed02bc2299be49cc5d2b60f02e6d73.
+###### Motivation for this change
+
+Updating to 5.0.1, hopefully fixes a number of builds.
+
+Also moving the source to github.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @viric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66567
+base-commit: 09148726a27e63e8e26a88d61170d6ccd676497c
