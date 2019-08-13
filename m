@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: turn filetype and syntax before sourcing the plugins
-Date: Tue, 13 Aug 2019 19:25:07 +0000
-Message-ID: <66536.merged.1565724307@nixpkgs.nixlore.dev>
-In-Reply-To: <66536@nixpkgs.nixlore.dev>
-References: <66536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrors: Add centos mirror
+Date: Tue, 13 Aug 2019 19:58:43 +0000
+Message-ID: <66537.c520985555@nixpkgs.nixlore.dev>
+In-Reply-To: <66537@nixpkgs.nixlore.dev>
+References: <66537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66536
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66537#issuecomment-520985555
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3bf0c2e4005670fd710e7eb42403e0348754e77.
+@veprbl While using `urls` does work, I cannot get `urlPrefixes` to work. As far as I understood this should point to the prefix which was used for the successful download of the `packagesList`. Any help here would be greatly appreciated.
