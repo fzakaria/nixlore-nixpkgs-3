@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/raspberryPi: use buildPackages for conf builders
-Date: Tue, 13 Aug 2019 16:15:14 +0000
-Message-ID: <66535.c520903095@nixpkgs.nixlore.dev>
-In-Reply-To: <66535@nixpkgs.nixlore.dev>
-References: <66535@nixpkgs.nixlore.dev>
+Subject: Re: pyprof2calltree is hard-coded to Python 2, fails for Python 3 profile results
+Date: Tue, 13 Aug 2019 16:15:49 +0000
+Message-ID: <66511.c520903312@nixpkgs.nixlore.dev>
+In-Reply-To: <66511@nixpkgs.nixlore.dev>
+References: <66511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66535#issuecomment-520903095
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66511#issuecomment-520903312
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not this this is correct. ```system.build.installBootLoader``` will be run on the cross system, so you should not use buildPackages here, otherwise, ```nixos-rebuild switch``` will get the wrong execution format. There could be a corner case here I have not considered, but I thought we got them all set correctly in #62333.
-
-More discussion on this at https://github.com/NixOS/nixpkgs/pull/62318
-
-/cc @illegalprime @kampka
+As `pyprof2calltree` can also be used as a library it would make sense to move it into `python3Packages` and let the default `pyprof2calltree` attribute be Python 3.
