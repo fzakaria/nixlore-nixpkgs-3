@@ -1,59 +1,78 @@
-From: "Atkins" <atkins@fstk.io>
+From: "Atkins" <atkinschang@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] docker-machine-hyperkit: separate from minikube
-Date: Tue, 13 Aug 2019 17:59:07 +0000
-Message-ID: <66578.patch.036c2fed12aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] minikube: 1.3.1 -> 1.5.2
+Date: Tue, 13 Aug 2019 17:59:08 +0000
+Message-ID: <66578.patch.8d5e32ec44af@nixpkgs.nixlore.dev>
 In-Reply-To: <66578@nixpkgs.nixlore.dev>
 References: <66578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66578/commits/036c2fed12aab1583d79c338b81872a0ca7e543c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66578/commits/8d5e32ec44af3d5c8eb2112b91e1a736ec15d7d6
 X-GitHub-Login: AtkinsChang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/docker-machine/hyperkit.nix       | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
+ .../networking/cluster/docker-machine/kvm2.nix     |  2 +-
+ .../networking/cluster/minikube/default.nix        | 14 ++++----------
+ 2 files changed, 5 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix b/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
-new file mode 100644
-index 000000000000..7675f8cf6e93
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildGoModule, minikube }:
-+
-+buildGoModule rec {
-+  inherit (minikube) version src nativeBuildInputs buildInputs goPackagePath postPatch preBuild;
-+
-+  pname = "docker-machine-hyperkit";
-+  subPackages = [ "cmd/drivers/hyperkit" ];
-+  modSha256   = minikube.go-modules.outputHash;
-+
-+  postInstall = ''
-+    mv $out/bin/hyperkit $out/bin/docker-machine-driver-hyperkit
-+  '';
-+
-+  meta = with lib; {
-+    homepage = https://github.com/kubernetes/minikube/blob/master/docs/drivers.md;
-+    description = "HyperKit driver for docker-machine.";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ atkinschang ];
-+    platforms = platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a00adec661d1..ac1c717ca713 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18793,6 +18793,7 @@ in
-   docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };
+diff --git a/pkgs/applications/networking/cluster/docker-machine/kvm2.nix b/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
+index 78dcc713d323..609b7b02cbb4 100644
+--- a/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
++++ b/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoModule, minikube }:
  
-   docker-machine = callPackage ../applications/networking/cluster/docker-machine { };
-+  docker-machine-hyperkit = callPackage ../applications/networking/cluster/docker-machine/hyperkit.nix { };
-   docker-machine-kvm = callPackage ../applications/networking/cluster/docker-machine/kvm.nix { };
-   docker-machine-kvm2 = callPackage ../applications/networking/cluster/docker-machine/kvm2.nix { };
-   docker-machine-xhyve = callPackage ../applications/networking/cluster/docker-machine/xhyve.nix {
+ buildGoModule rec {
+-  inherit (minikube) version src nativeBuildInputs buildInputs goPackagePath postPatch preBuild;
++  inherit (minikube) version src nativeBuildInputs buildInputs goPackagePath preBuild;
+ 
+   pname = "docker-machine-kvm2";
+   subPackages = [ "cmd/drivers/kvm" ];
+diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
+index d59089443bbe..dbf84d4a36cd 100644
+--- a/pkgs/applications/networking/cluster/minikube/default.nix
++++ b/pkgs/applications/networking/cluster/minikube/default.nix
+@@ -4,37 +4,31 @@
+ , pkgconfig
+ , makeWrapper
+ , go-bindata
+-, bash
+ , libvirt
+ , vmnet
+ }:
+ 
+ buildGoModule rec {
+   pname   = "minikube";
+-  version = "1.3.1";
++  version = "1.5.2";
+   # for -ldflags
+-  commit  = "ca60a424ce69a4d79f502650199ca2b52f29e631";
++  commit  = "792dbf92a1de583fcee76f8791cff12e0c9440ad";
+ 
+   goPackagePath = "k8s.io/minikube";
+   subPackages   = [ "cmd/minikube" ];
+-  modSha256     = "0ajzkc3xs7ql0v5762d3rh6idk04nhglfph3ldl25mnafwb7qd9l";
++  modSha256     = "0nv7f1a1ag3r58i1hnk0nikrms0a22017rq55nl39bg9z58d4vk2";
+ 
+   src = fetchFromGitHub {
+     owner  = "kubernetes";
+     repo   = "minikube";
+     rev    = "v${version}";
+-    sha256 = "0kfd7041y6fayz8jl7zlw2lccnrx4d9qramx99j8mcw5syc2mwsd";
++    sha256 = "1hahils630aajzrb0z82h3kpgibsyj0lwrknd9whdmvzi2yisr3w";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig go-bindata makeWrapper ];
+   buildInputs = stdenv.lib.optionals stdenv.isLinux [ libvirt ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ vmnet ];
+ 
+-  postPatch = ''
+-    substituteInPlace pkg/minikube/command/exec_runner.go \
+-      --replace "/bin/bash" ${bash}/bin/bash
+-  '';
+-
+   preBuild = ''
+     go-bindata -nomemcopy -o pkg/minikube/assets/assets.go -pkg assets deploy/addons/...
+     go-bindata -nomemcopy -o pkg/minikube/translate/translations.go -pkg translate translations/...
