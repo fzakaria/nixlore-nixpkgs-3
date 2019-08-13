@@ -1,37 +1,40 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "Timothy DeHerrera" <tim.deh@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.delimitMate: init at 2017-06-18
-Date: Tue, 13 Aug 2019 06:30:31 +0000
-Message-ID: <66553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.delimitMate: init at 2017-06-18
+Date: Tue, 13 Aug 2019 06:30:32 +0000
+Message-ID: <66553.patch.bd968b4facda@nixpkgs.nixlore.dev>
+In-Reply-To: <66553@nixpkgs.nixlore.dev>
+References: <66553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66553/commits/bd968b4facdafaa611e1c2ef5b40c57605429e4d
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This plug-in provides automatic closing of quotes, parenthesis, brackets, etc., besides some other related features that should make your time in insert mode a little bit easier, like syntax awareness (will not insert the closing delimiter in comments and other configurable regions), and expansions (off by default), and some more.
-
-Most of the features can be modified or disabled permanently, using global variables, or on a FileType basis, using :autocmd.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [negligible] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66553
-base-commit: 8746c77a383f5c76153c7a181f3616d273acfa2a
+ pkgs/misc/vim-plugins/generated.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 5b1032fb0312..134d2244d5cb 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -764,6 +764,17 @@ let
+     };
+   };
+ 
++  delimitMate = buildVimPluginFrom2Nix {
++    pname = "delimitMate";
++    version = "2017-06-18";
++    src = fetchFromGitHub {
++      owner = "Raimondi";
++      repo = "delimitMate";
++      rev = "728b57a6564c1d2bdfb9b9e0f2f8c5ba3d7e0c5c";
++      sha256 = "0fskm9gz81dk8arcidrm71mv72a7isng1clssqkqn5wnygbiimsn";
++    };
++  };
++
+   denite-extra = buildVimPluginFrom2Nix {
+     pname = "denite-extra";
+     version = "2019-03-29";
