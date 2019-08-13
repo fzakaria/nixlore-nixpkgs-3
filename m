@@ -1,19 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestral: init at 0.2.6
-Date: Tue, 13 Aug 2019 17:24:31 +0000
-Message-ID: <66420.rc313518333@nixpkgs.nixlore.dev>
-In-Reply-To: <66420.rc313266310@nixpkgs.nixlore.dev>
-References: <66420@nixpkgs.nixlore.dev> <66420.rc313266310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] intake: 0.4.4 -> 0.5.3
+Date: Tue, 13 Aug 2019 17:46:21 +0000
+Message-ID: <66412.c520936286@nixpkgs.nixlore.dev>
+In-Reply-To: <66412@nixpkgs.nixlore.dev>
+References: <66412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66420#discussion_r313518333
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66412#issuecomment-520936286
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/maestral/default.nix b/pkgs/applications/networking/maestral/default.nix
-> @@ -0,0 +1,38 @@
-> +{ lib, python3Packages, fetchFromGitHub, wrapQtAppsHook
+I can't replicate locally on my Darwin. I'll give it another shot.
 
-this may be true but also did not solve the problem I'm having
+@GrahamcOfBorg build python3Packages.intake
