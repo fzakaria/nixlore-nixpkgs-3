@@ -1,27 +1,23 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "singron" <singron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
-Date: Tue, 13 Aug 2019 05:05:19 +0000
-Message-ID: <66540.rc313220895@nixpkgs.nixlore.dev>
-In-Reply-To: <66540.rc313125440@nixpkgs.nixlore.dev>
-References: <66540@nixpkgs.nixlore.dev> <66540.rc313125440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel generate-config.pl: Allow whitespace in values
+Date: Tue, 13 Aug 2019 05:08:44 +0000
+Message-ID: <66538.rc313221407@nixpkgs.nixlore.dev>
+In-Reply-To: <66538.rc313195413@nixpkgs.nixlore.dev>
+References: <66538@nixpkgs.nixlore.dev> <66538.rc313195413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313220895
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66538#discussion_r313221407
+X-GitHub-Login: singron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/seadrive-daemon/lib/libevent_2_0/default.nix b/pkgs/applications/networking/seadrive-daemon/lib/libevent_2_0/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +        sha256 = "0b2syswiq3cvfbdvi4lbca15c31lilxnahax4a4b4qxi5fcab7h5";
-> +      };
-> +    in ''
-> +      tar xf '${debian}'
-> +      patches="$patches $(cat debian/patches/series | grep -v '^$\|^#' \
-> +                          | grep -v '^20d6d445.patch' \
-> +                          | grep -v '^dh-autoreconf' | sed 's|^|debian/patches/|')"
-> +    '';
+> diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
+> @@ -28,7 +28,7 @@
+>  while (<ANSWERS>) {
+>      chomp;
+>      s/#.*//;
+> -    if (/^\s*([A-Za-z0-9_]+)(\?)?\s+(\S+)\s*$/) {
+> +    if (/^\s*([A-Za-z0-9_]+)(\?)?\s+(.*\S)\s*$/) {
 
-I don't see any known CVE in libevent 2.0.22. I will add a comment about using libevent 2.0.
+Without the terminating `\S`, the `.*` will match trailing whitespace. The original pattern ignored leading and trailing whitespace and I didn't want to change that behavior.
