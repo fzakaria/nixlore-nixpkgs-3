@@ -1,15 +1,16 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 0.4.12 -> 0.4.13
-Date: Tue, 13 Aug 2019 15:16:15 +0000
-Message-ID: <66485.c520879134@nixpkgs.nixlore.dev>
-In-Reply-To: <66485@nixpkgs.nixlore.dev>
-References: <66485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/httpd: extraSubservices cleanup
+Date: Tue, 13 Aug 2019 15:17:23 +0000
+Message-ID: <66492.c520879586@nixpkgs.nixlore.dev>
+In-Reply-To: <66492@nixpkgs.nixlore.dev>
+References: <66492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66485#issuecomment-520879134
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66492#issuecomment-520879586
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Thanks for the review. Can we merge this PR?
+@tohl no problem, thanks!
+@vcunat looking to you for final review and merge if you have the time.
