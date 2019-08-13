@@ -1,15 +1,16 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django-logentry-admin: init at 1.0.4
-Date: Tue, 13 Aug 2019 08:21:44 +0000
-Message-ID: <64579.merged.1565684504@nixpkgs.nixlore.dev>
-In-Reply-To: <64579@nixpkgs.nixlore.dev>
-References: <64579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Prebuild /etc/passwd and /etc/group if possible
+Date: Tue, 13 Aug 2019 09:27:50 +0000
+Message-ID: <64594.c520761359@nixpkgs.nixlore.dev>
+In-Reply-To: <64594@nixpkgs.nixlore.dev>
+References: <64594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64579
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64594#issuecomment-520761359
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d37178f94d648b6478447d91f21472766b66aa4.
+> I think these commits are still worth merging as general cleanups
+I had a look at those 4 and they should definitely go in. Any chance you could wrap them up in a separate PR?
