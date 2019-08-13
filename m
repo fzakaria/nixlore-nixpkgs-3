@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox: Virtual machines fail to start.
-Date: Tue, 13 Aug 2019 01:30:16 +0000
-Message-ID: <65564.c520653675@nixpkgs.nixlore.dev>
-In-Reply-To: <65564@nixpkgs.nixlore.dev>
-References: <65564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ocrmypdf: init
+Date: Tue, 13 Aug 2019 07:40:47 +0000
+Message-ID: <65775.rc313257466@nixpkgs.nixlore.dev>
+In-Reply-To: <65775.patch.05f549e857a1@nixpkgs.nixlore.dev>
+References: <65775@nixpkgs.nixlore.dev> <65775.patch.05f549e857a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65564#issuecomment-520653675
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65775#discussion_r313257466
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace See the bisect log - I tested with latest master from some hours ago (was at 984851a9bfa3a7b5dacb436d7686f2f09b5e2e85 at this time, so your commit was included) - it didn't fix that failure.
+> diff --git a/pkgs/development/python-modules/pytest-helpers-namespace/default.nix b/pkgs/development/python-modules/pytest-helpers-namespace/default.nix
+> @@ -0,0 +1,30 @@
+> +{ buildPythonPackage
+> +, fetchFromGitHub
+> +, pytest_3
+
+I just merged a changeset removing `pytest_3`. If it's not possible to use the latest `pytest` we have, I suggest just disabling the tests.
