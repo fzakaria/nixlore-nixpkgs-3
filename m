@@ -1,51 +1,27 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `aa-genprof` is broken
-Date: Tue, 13 Aug 2019 03:39:00 +0000
-Message-ID: <66549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
+Date: Tue, 13 Aug 2019 03:55:28 +0000
+Message-ID: <66540.rc313211254@nixpkgs.nixlore.dev>
+In-Reply-To: <66540.rc313203147@nixpkgs.nixlore.dev>
+References: <66540@nixpkgs.nixlore.dev> <66540.rc313203147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66549
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313211254
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`aa-genprof` is broken due to referencing `/sbin` instead of `${apparmor-parser}/sbin` (I suspect that other apparmor tools are also affected)
+> diff --git a/pkgs/applications/networking/seadrive-gui/fix_webkit_webengine.patch b/pkgs/applications/networking/seadrive-gui/fix_webkit_webengine.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> +index c952008..f4afb47 100644
+> +--- a/CMakeLists.txt
+> ++++ b/CMakeLists.txt
+> +@@ -181,6 +181,7 @@ ENDIF()
+> + 
+> + SET(USE_QT_LIBRARIES
+> +     Core Gui Widgets LinguistTools Network Test
+> ++    ${WEBKIT_NAME} ${WEBKIT_WIDGETS_NAME}
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. add `security.apparmor.enable = true` to `configuration.nix`
-2. `sudo nixos-rebuild switch` (using master of nixpkgs, roughly a0c413f71d0d8bee11529e22e2d06ec47d1e2a75 at the time of writing
-3. `aa-genprof firefox` outputs `ERROR: Can't find apparmor_parser at /sbin/apparmor_parser`
-
-**Expected behavior**
-I was expecting `aa-genprof firefox` to generate a profile for firefox.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.2.3, NixOS, 19.09.git.a0c413f (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(ajanse): `"unstable-19.09pre185259.362be9608c3"`
- - channels(root): `"nixos-19.03.173172.a607a931f6f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- apparmor-utils
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-
-I would `git bisect` to find the offending commit, but my current config rebuilds the kernel often (long story, but each rebuild feels like an hour of compiling).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/66549
+I wrote this patch. I couldn't find any related issues on the seadrive-gui repository, so I assume the issue doesn't exist on other platforms.
