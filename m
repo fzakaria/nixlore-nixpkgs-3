@@ -1,37 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 1.25.3 -> 1.26.0
-Date: Tue, 13 Aug 2019 11:35:57 +0000
-Message-ID: <66560.patch.fce4f8db62d2@nixpkgs.nixlore.dev>
-In-Reply-To: <66560@nixpkgs.nixlore.dev>
-References: <66560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: document that services defined with `systemd.users` aren't restarted by nixos-rebuild
+Date: Tue, 13 Aug 2019 11:53:03 +0000
+Message-ID: <66561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66560/commits/fce4f8db62d2fb6722fc0029c066ae428bb85216
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66561
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cfe629e42d3a5e3da3839ec09057ac6e31d20ef4)
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index e0cb977d5c2b..0fc16a8a4079 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -57,11 +57,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "signal-desktop-${version}";
--  version = "1.25.3";
-+  version = "1.26.0";
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "0f7pip4d97xixwf667xpi50r0r65givvmry862zhp2cq24bs0693";
-+    sha256 = "17g5yxr6ydc4rlbqc3r3876jis1x7mw496skc098n4q4f0m2ih24";
-   };
- 
-   phases = [ "unpackPhase" "installPhase" ];
+Issues like #66187 prove that most newcomers expect `nixos-rebuild` to properly start/restart/reload user services which isn't the case at the moment. This patch mentions that in the `nixos-rebuild` manpage and in an additional warning block in the NixOS manual.
+
+cc @l0b0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66561
+base-commit: 943c10325bbb8cc49fc17d08d1ce190606d44c33
