@@ -1,17 +1,23 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrors: Add centos mirror
-Date: Tue, 13 Aug 2019 14:37:35 +0000
-Message-ID: <66537.c520862461@nixpkgs.nixlore.dev>
-In-Reply-To: <66537@nixpkgs.nixlore.dev>
-References: <66537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quassel: use wrapQtAppsHook for the client
+Date: Tue, 13 Aug 2019 14:48:40 +0000
+Message-ID: <66550.rc313441061@nixpkgs.nixlore.dev>
+In-Reply-To: <66550.patch.bad98082abeb@nixpkgs.nixlore.dev>
+References: <66550@nixpkgs.nixlore.dev> <66550.patch.bad98082abeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66537#issuecomment-520862461
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66550#discussion_r313441061
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this is a misuse of the mirrors feature because you don't actually provide any mirrors. The same effect can be achieved if you just put those urls in list into the `urls` parameter to the `fetchurl`.
+> diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
+> @@ -4,7 +4,7 @@
+>  , tag ? "-kf5" # tag added to the package name
+>  , static ? false # link statically
+>  
+> -, stdenv, fetchFromGitHub, cmake, makeWrapper, dconf
+> +, stdenv, fetchFromGitHub, cmake, makeWrapper, dconf, wrapQtAppsHook
 
-Oh. Will try this instead! Not sure though if this will also work for: `urlPrefix`
+Because the dependency on Qt is unconditional, it is preferred to import `mkDerivation` and use that below instead of `stdenv.mkDerivation`.
