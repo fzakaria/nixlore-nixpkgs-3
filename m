@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jekyll build can't find jekyll-gist
-Date: Mon, 12 Aug 2019 12:48:28 +0000
-Message-ID: <22238.c520410956@nixpkgs.nixlore.dev>
-In-Reply-To: <22238@nixpkgs.nixlore.dev>
-References: <22238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use openssl 1.1 by default
+Date: Tue, 13 Aug 2019 14:08:37 +0000
+Message-ID: <22357.c520850395@nixpkgs.nixlore.dev>
+In-Reply-To: <22357@nixpkgs.nixlore.dev>
+References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22238#issuecomment-520410956
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357#issuecomment-520850395
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just found this commit: https://github.com/NixOS/nixpkgs/commit/d24aefd52f75f0854a417c3adf02c9d310c23157 which I totally forgot about. Maybe I'll work as a workaround for this issue.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-19-09-feature-freeze/3707/1
