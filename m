@@ -1,38 +1,42 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: use host derivation to run binary when cross compiling
-Date: Tue, 13 Aug 2019 17:07:59 +0000
-Message-ID: <66573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: use host derivation to run binary when cross compiling
+Date: Tue, 13 Aug 2019 17:08:00 +0000
+Message-ID: <66573.patch.f07d2def43ae@nixpkgs.nixlore.dev>
+In-Reply-To: <66573@nixpkgs.nixlore.dev>
+References: <66573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66573/commits/f07d2def43ae6d1db2fabd9fda75f9168ba30b43
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no clue whether or not this is the correct way to do it but it builds.
-Seems to work fine on `aarch64` and `x86_64`.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66573
-base-commit: cb8f4b05523f70d6fb9ae2f4d5c8f66e3894babd
+ pkgs/shells/zsh/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index b74b2fc43f30..44d39d5337e0 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, ncurses, pcre }:
++{ stdenv, fetchurl, ncurses, pcre
++, buildPackages }:
+ 
+ let
+   version = "5.7.1";
+@@ -61,7 +62,11 @@ else
+   fi
+ fi
+ EOF
+-    $out/bin/zsh -c "zcompile $out/etc/zprofile"
++    ${if (stdenv.hostPlatform != stdenv.buildPlatform) then ''
++      ${buildPackages.zsh}/bin/zsh -c "zcompile $out/etc/zprofile"
++    '' else ''
++      $out/bin/zsh -c "zcompile $out/etc/zprofile"
++    ''}
+     mv $out/etc/zprofile $out/etc/zprofile_zwc_is_used
+   '';
+   # XXX: patch zsh to take zwc if newer _or equal_
