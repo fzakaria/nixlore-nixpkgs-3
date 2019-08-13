@@ -1,27 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dshkyra" <dshkyra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libwnck3:_3.30.0_=E2=86=92_3.32.0?=
-Date: Tue, 13 Aug 2019 21:13:16 +0000
-Message-ID: <66586.rc313615156@nixpkgs.nixlore.dev>
-In-Reply-To: <66586.rc313611908@nixpkgs.nixlore.dev>
-References: <66586@nixpkgs.nixlore.dev> <66586.rc313611908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: bump versions
+Date: Tue, 13 Aug 2019 21:28:21 +0000
+Message-ID: <66587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66586#discussion_r313615156
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66587
+X-GitHub-Login: dshkyra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libwnck/3.x.nix b/pkgs/development/libraries/libwnck/3.x.nix
-> @@ -1,31 +1,72 @@
-> [...]
-> +    gobject-introspection
-> +    gtk-doc
-> +    docbook_xsl
-> +    docbook_xml_dtd_412
-> +  ];
->  
-> -  configureFlags = [ "--enable-introspection" ];
-> +  buildInputs = [
+###### Motivation for this change
+Keep terraform-providers up-to-date.
 
-Done, thanks.
+###### Things done
+I ran ./update-all.sh to get changes in data.nix.
+I ran locally nix-shell on macOS to verify a new AWS provider (2.23) with terraform 0.11 and 0.12.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66587
+base-commit: dae42566dbee37a3b7a609fa86eca9618f4f4b67
