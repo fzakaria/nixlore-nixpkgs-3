@@ -1,40 +1,30 @@
 From: "Timothy DeHerrera" <tim.deh@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins.delimitMate: init at 2017-06-18
-Date: Tue, 13 Aug 2019 06:30:32 +0000
-Message-ID: <66553.patch.bd968b4facda@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] add delimitMate to vim-plugin-names
+Date: Tue, 13 Aug 2019 06:30:33 +0000
+Message-ID: <66553.patch.a22fd0714609@nixpkgs.nixlore.dev>
 In-Reply-To: <66553@nixpkgs.nixlore.dev>
 References: <66553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66553/commits/bd968b4facdafaa611e1c2ef5b40c57605429e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66553/commits/a22fd0714609a76397d0b92653b128b343bdd37e
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/misc/vim-plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 5b1032fb0312..134d2244d5cb 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -764,6 +764,17 @@ let
-     };
-   };
- 
-+  delimitMate = buildVimPluginFrom2Nix {
-+    pname = "delimitMate";
-+    version = "2017-06-18";
-+    src = fetchFromGitHub {
-+      owner = "Raimondi";
-+      repo = "delimitMate";
-+      rev = "728b57a6564c1d2bdfb9b9e0f2f8c5ba3d7e0c5c";
-+      sha256 = "0fskm9gz81dk8arcidrm71mv72a7isng1clssqkqn5wnygbiimsn";
-+    };
-+  };
-+
-   denite-extra = buildVimPluginFrom2Nix {
-     pname = "denite-extra";
-     version = "2019-03-29";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 65c0d02bdfc2..2aa334f5ce55 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -306,6 +306,7 @@ rafaqz/ranger.vim
+ rafi/awesome-vim-colorschemes
+ raghur/vim-ghost
+ raichoo/purescript-vim
++Raimondi/delimitMate
+ rakr/vim-one
+ reedes/vim-pencil
+ reedes/vim-wordy
