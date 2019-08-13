@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpd: nixos module support for standard users
-Date: Tue, 13 Aug 2019 09:55:13 +0000
-Message-ID: <62771.c520770345@nixpkgs.nixlore.dev>
-In-Reply-To: <62771@nixpkgs.nixlore.dev>
-References: <62771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/nixos-rebuild(8): add Nix options to summary
+Date: Tue, 13 Aug 2019 13:47:12 +0000
+Message-ID: <62914.r274293641@nixpkgs.nixlore.dev>
+In-Reply-To: <62914@nixpkgs.nixlore.dev>
+References: <62914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62771#issuecomment-520770345
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62914#pullrequestreview-274293641
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg of course that is fine! Let me know if you can't find the time and you need a hand :smile:
+Approved.
+
+looks good, thank you :+1:
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
