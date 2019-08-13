@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make using separate debugging info easier.
-Date: Tue, 13 Aug 2019 09:30:17 +0000
-Message-ID: <15539.closed.1565688617@nixpkgs.nixlore.dev>
-In-Reply-To: <15539@nixpkgs.nixlore.dev>
-References: <15539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Just strip everything by default, fully tested version :-)
+Date: Tue, 13 Aug 2019 10:25:56 +0000
+Message-ID: <15339.c520779678@nixpkgs.nixlore.dev>
+In-Reply-To: <15339@nixpkgs.nixlore.dev>
+References: <15339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15539
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339#issuecomment-520779678
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just closing old PRs that are too work-intensive. I guess https://github.com/NixOS/nixpkgs/pull/23648#issuecomment-285363227 got it quite right ;-).
