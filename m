@@ -1,48 +1,67 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.topgit: 0.9 -> 0.19.12
-Date: Tue, 13 Aug 2019 12:31:11 +0000
-Message-ID: <66562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.topgit: 0.9 -> 0.19.12
+Date: Tue, 13 Aug 2019 12:31:12 +0000
+Message-ID: <66562.patch.4e19dfcb7002@nixpkgs.nixlore.dev>
+In-Reply-To: <66562@nixpkgs.nixlore.dev>
+References: <66562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66562/commits/4e19dfcb7002dccb8edd83e659ca0b7aa9364704
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixing builds that @r-ryantm  fails to upgrade
-
-maintained repo was moved to  https://github.com/mackyle/topgit
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @MarcWeber
-```
-$ nix path-info -Sh ./result
-/nix/store/5710xlh2v4cvql50mvifswl2jicglz3k-topgit-0.19.12        30.9M
-$ nix path-info -Sh ./result
-/nix/store/j1k5a52id2n24n0dln55c0xswzfkcps0-topgit-0.9    28.2M
-```
-```
-[1 built, 0.0 MiB DL]
-1 package were build:
-gitAndTools.topGit
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66562
-base-commit: 14368b71d03e8605eb3672d3df0ac3a57f530c0b
+ .../git-and-tools/topgit/default.nix          | 32 +++++++++++--------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/topgit/default.nix b/pkgs/applications/version-management/git-and-tools/topgit/default.nix
+index c183bbde7e6b..0da0cfa02b63 100644
+--- a/pkgs/applications/version-management/git-and-tools/topgit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/topgit/default.nix
+@@ -1,26 +1,30 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchFromGitHub, git, perl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "topgit-0.9";
++  pname = "topgit";
++  version = "0.19.12";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/greenrd/topgit/archive/${name}.tar.gz";
+-    sha256 = "1z9x42a0cmn8n2n961qcfl522nd6j9a3dpx1jbqfp24ddrk5zd94";
++  src = fetchFromGitHub {
++    owner = "mackyle";
++    repo = "topgit";
++    rev = "${pname}-${version}";
++    sha256 = "1wvf8hmwwl7a2fr17cfs3pbxjccdsjw9ngzivxlgja0gvfz4hjd5";
+   };
+ 
+-  configurePhase = "makeFlags=prefix=$out";
++  makeFlags = [ "prefix=${placeholder "out"}" ];
++
++  nativeBuildInputs = [ perl git ];
+ 
+   postInstall = ''
+-    mkdir -p "$out/share/doc/${name}" "$out/etc/bash_completion.d/"
+-    mv README "$out/share/doc/${name}/"
+-    mv contrib/tg-completion.bash "$out/etc/bash_completion.d/"
++    install -Dm644 README -t"$out/share/doc/${pname}-${version}/"
++    install -Dm755 contrib/tg-completion.bash -t "$out/etc/bash_completion.d/"
+   '';
+ 
+-  meta = {
+-    homepage = https://github.com/greenrd/topgit;
++  meta = with stdenv.lib; {
+     description = "TopGit manages large amount of interdependent topic branches";
+-    license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = with stdenv.lib.maintainers; [ marcweber ];
++    homepage = "https://github.com/mackyle/topgit";
++    license = licenses.gpl2;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ marcweber ];
+   };
+ }
