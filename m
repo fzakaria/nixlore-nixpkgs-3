@@ -1,27 +1,23 @@
 From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
-Date: Tue, 13 Aug 2019 03:10:55 +0000
-Message-ID: <66540.rc313205198@nixpkgs.nixlore.dev>
-In-Reply-To: <66540.rc313123652@nixpkgs.nixlore.dev>
-References: <66540@nixpkgs.nixlore.dev> <66540.rc313123652@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2019 03:11:37 +0000
+Message-ID: <66540.rc313205304@nixpkgs.nixlore.dev>
+In-Reply-To: <66540.rc313125073@nixpkgs.nixlore.dev>
+References: <66540@nixpkgs.nixlore.dev> <66540.rc313125073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313205198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#discussion_r313205304
 X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/seadrive-daemon/default.nix b/pkgs/applications/networking/seadrive-daemon/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +let
-> +  deblibcurl = callPackage ./lib/deblibcurl {};
-> +  deblibssl = callPackage ./lib/deblibssl {};
-> +  libevent_2_0 = callPackage ./lib/libevent_2_0 {};
-> +in stdenv.mkDerivation rec {
-> +  version = "1.0.6";
-> +  pname = "seadrive-daemon";
-> +  name = "${pname}-${version}";
+> diff --git a/pkgs/applications/networking/seadrive-daemon/lib/libevent_2_0/default.nix b/pkgs/applications/networking/seadrive-daemon/lib/libevent_2_0/default.nix
+> @@ -0,0 +1,59 @@
+> +{ stdenv, fetchurl, openssl, findutils }:
+> +
+> +let version = "2.0.22"; in
+> +stdenv.mkDerivation {
+> +  name = "libevent-${version}";
 
-Updated. `name` removed.
+Updated. `pname` and `version` specified in rec set and `name` removed.
