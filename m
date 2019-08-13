@@ -1,37 +1,42 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dockerTools: document extraCommands, increase layers
-Date: Tue, 13 Aug 2019 00:00:47 +0000
-Message-ID: <66543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dockerTools: document extraCommands
+Date: Tue, 13 Aug 2019 00:00:48 +0000
+Message-ID: <66543.patch.2e6a16f2bdd3@nixpkgs.nixlore.dev>
+In-Reply-To: <66543@nixpkgs.nixlore.dev>
+References: <66543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66543/commits/2e6a16f2bdd32d9efc444285c559d1eac18212cc
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Document extraCommands for buildLayeredImage, and raise the layer count since it is a much higher limit in reality.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66543
-base-commit: 47fa2f133dec6842c7fea867ef948c8f8c614117
+ doc/functions/dockertools.xml | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/doc/functions/dockertools.xml b/doc/functions/dockertools.xml
+index 3e9281557d51..3e5b76756e2f 100644
+--- a/doc/functions/dockertools.xml
++++ b/doc/functions/dockertools.xml
+@@ -316,6 +316,19 @@ hello        latest   de2bf4786de6   About a minute ago   25.2MB
+      </para>
+     </listitem>
+    </varlistentry>
++   <varlistentry>
++    <term>
++     <varname>extraCommands</varname> <emphasis>optional</emphasis>
++    </term>
++    <listitem>
++     <para>
++       Commands to run while building the final layer, without access
++       to most of the layer contents. Changes to this layer are "on top"
++       of all the other layers, so can create additional directories
++       and files.
++     </para>
++    </listitem>
++   </varlistentry>
+   </variablelist>
+ 
+   <section xml:id="dockerTools-buildLayeredImage-arg-contents">
