@@ -1,58 +1,37 @@
-From: "multun" <multun@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs irony doesn't build
-Date: Tue, 13 Aug 2019 09:50:12 +0000
-Message-ID: <66556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] s3ql: 2.26 -> 3.2
+Date: Tue, 13 Aug 2019 09:57:45 +0000
+Message-ID: <66557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66556
-X-GitHub-Login: multun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66557
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. force install the irony emacs package with allowBroken
-2. 
-```
-[...]
-no Makefile or custom buildPhase, doing nothing
-installing
-Parsing tar file...
-Parsing tar file...done
-Wrong type argument: arrayp, nil
-builder for '/nix/store/8mwsvlc8lw10rbpfcqsgb435y0qkdghd-emacs-irony-20190703.1732.drv' failed with exit code 255
-```
+#### Motivation for this change
 
-**Expected behavior**
-The package builds and works
+Updating the package and fixing the build.
 
-**Additional context**
-It has been introduced by https://github.com/NixOS/nixpkgs/pull/65874/commits/978b34622bccce24f179ffaf4475544dbe2e61dd#diff-b1864d4e308e56ef358dd33142771718R380
+###### Things done
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.65, NixOS, 19.09pre188498.4557b9f1f50 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre188498.4557b9f1f50"`
- - channels(multun): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+###### Notify maintainers
 
-@adisbladis 
-
-I tried to debug this but couldn't figure it out :(
+cc @rushmorem
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/66556
+GitHub: https://github.com/NixOS/nixpkgs/pull/66557
+base-commit: 7bad92935d12845f31e54f3dc5bafdca3f058ad1
