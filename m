@@ -1,19 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginx: fix failure to serve on aliases with regex captures
-Date: Tue, 13 Aug 2019 07:35:08 +0000
-Message-ID: <66532.r274105680@nixpkgs.nixlore.dev>
-In-Reply-To: <66532@nixpkgs.nixlore.dev>
-References: <66532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] glibc: 2.27 -> 2.30 WIP
+Date: Tue, 13 Aug 2019 07:38:38 +0000
+Message-ID: <66528.rc313256742@nixpkgs.nixlore.dev>
+In-Reply-To: <66528.patch.2d5ed2b4b07b@nixpkgs.nixlore.dev>
+References: <66528@nixpkgs.nixlore.dev> <66528.patch.2d5ed2b4b07b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66532#pullrequestreview-274105680
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528#discussion_r313256742
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+> @@ -138,7 +139,7 @@ stdenv.mkDerivation ({
+>  
+>    depsBuildBuild = [ buildPackages.stdenv.cc ];
+>    nativeBuildInputs = [ bison ];
+> -  buildInputs = [ linuxHeaders ] ++ lib.optionals withGd [ gd libpng ];
+> +  buildInputs = [ linuxHeaders python3 ] ++ lib.optionals withGd [ gd libpng ];
 
-But maybe use `git mv` on the patch — the patch gets complicated and it is hard to see the changes to the patch…
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Is the interpreter used during the build? If so, you want to move it to `nativeBuildInputs` instead.
