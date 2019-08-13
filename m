@@ -1,51 +1,52 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] trellis: 2019.04.22 -> 2019.08.09
-Date: Tue, 13 Aug 2019 23:58:48 +0000
-Message-ID: <66596.patch.86ed03ae4ce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nextpnr: 2019.04.19 -> 2019.08.10
+Date: Tue, 13 Aug 2019 23:58:49 +0000
+Message-ID: <66596.patch.a0824ccff7b5@nixpkgs.nixlore.dev>
 In-Reply-To: <66596@nixpkgs.nixlore.dev>
 References: <66596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66596/commits/86ed03ae4ce0b1109f2a161d17a0076c925de814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66596/commits/a0824ccff7b57d9405796d7c9e55f1e2190a9729
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/trellis/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/nextpnr/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/trellis/default.nix b/pkgs/development/tools/trellis/default.nix
-index a348e295933e..0888130c2d45 100644
---- a/pkgs/development/tools/trellis/default.nix
-+++ b/pkgs/development/tools/trellis/default.nix
-@@ -7,22 +7,22 @@ let
-   boostWithPython3 = boost.override { python = python3; enablePython = true; };
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index d1c0db25351c..d32d3fa67f1d 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -26,14 +26,14 @@ let
+   });
  in
  stdenv.mkDerivation rec {
--  name = "trellis-${version}";
--  version = "2019.04.22";
-+  pname = "trellis";
-+  version = "2019.08.09";
+-  name = "nextpnr-${version}";
+-  version = "2019.04.19";
++  pname = "nextpnr";
++  version = "2019.08.10";
  
-   srcs = [
-     (fetchFromGitHub {
-        owner  = "symbiflow";
-        repo   = "prjtrellis";
--       rev    = "5eb0ad870f30422b95d090ac9a476343809c62b9";
--       sha256 = "10jkjfhqdr2bff41mh3w8a7kszf2whqqgk5s1z5z07mlh6zfdjlg";
-+       rev    = "a67379179985bb12a611c75d975548cdf6e7d12e";
-+       sha256 = "0vqwfsblf7ylz0jnnf532kap5s1d1zcvbavxmb6a4v32b9xfdv35";
-        name   = "trellis";
-      })
-     (fetchFromGitHub {
-       owner  = "symbiflow";
-       repo   = "prjtrellis-db";
--      rev    = "d0b219af41ae3da6150645fbc5cc5613b530603f";
--      sha256 = "1mnzvrqrcbfypvbagwyf6arv3kmj6q7n27gcmyk6ap2xnavkx4bq";
-+      rev    = "b4d626b6402c131e9a035470ffe4cf33ccbe7986";
-+      sha256 = "0k26lq6c049ja8hhqcljwjb1y5k4gcici23l2n86gyp83jr03ilx";
-       name   = "database";
-     })
-   ];
+   src = fetchFromGitHub {
+     owner  = "yosyshq";
+     repo   = "nextpnr";
+-    rev    = "5344bc3b65f4e06f983db781e9a82d30b3f1512b";
+-    sha256 = "1y14jpa948cwk0i19bsfqh7yxsxkgskm4xym4z179sjcvcdvrn3a";
++    rev    = "3f26cf50767143e48d29ae691b2a0052c359eb15";
++    sha256 = "1gv84svw56ass9idbzh17h3yxkk9ydr40ijf9w72gf72rbixszdr";
+   };
+ 
+   nativeBuildInputs
+@@ -49,6 +49,10 @@ stdenv.mkDerivation rec {
+       "-DICEBOX_ROOT=${icestorm}/share/icebox"
+       "-DTRELLIS_ROOT=${trellisRoot}/trellis"
+       "-DUSE_OPENMP=ON"
++      # warning: high RAM usage
++      "-DSERIALIZE_CHIPDB=OFF"
++      # use PyPy for icestorm if enabled
++      "-DPYTHON_EXECUTABLE=${icestorm.pythonInterp}"
+     ] ++ (stdenv.lib.optional (!enableGui) "-DBUILD_GUI=OFF");
+ 
+   # Fix the version number. This is a bit stupid (and fragile) in practice
