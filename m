@@ -1,15 +1,17 @@
-From: "jbboehr" <jbboehr@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: tslint: init at 5.16.0
-Date: Tue, 13 Aug 2019 01:10:15 +0000
-Message-ID: <61487.closed.1565658615@nixpkgs.nixlore.dev>
-In-Reply-To: <61487@nixpkgs.nixlore.dev>
-References: <61487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Issue 61250 coreutils disable test on musl
+Date: Tue, 13 Aug 2019 02:11:29 +0000
+Message-ID: <61471.c520661164@nixpkgs.nixlore.dev>
+In-Reply-To: <61471@nixpkgs.nixlore.dev>
+References: <61471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61487
-X-GitHub-Login: jbboehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61471#issuecomment-520661164
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build pkgsMusl.coreutils
+
+(I got `building of '/...-gcc-7.4.0.drv' timed out after 3600 seconds`, and @samueldr explained the timeout is for the whole build)
