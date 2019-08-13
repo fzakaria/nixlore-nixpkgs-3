@@ -1,12 +1,12 @@
 From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nginx: fix failure to serve on aliases with regex captures
-Date: Tue, 13 Aug 2019 11:17:49 +0000
-Message-ID: <66532.rc313342324@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2019 11:36:37 +0000
+Message-ID: <66532.rc313349222@nixpkgs.nixlore.dev>
 In-Reply-To: <66532@nixpkgs.nixlore.dev>
 References: <66532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66532#discussion_r313342324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66532#discussion_r313349222
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/http/nginx/nix-etag-1.16.0.patch b/pkgs/servers/http/nginx/nix-etag-1.16.0.patch
 > @@ -0,0 +1,163 @@
 > [...]
-> +--- a/src/http/ngx_http_core_module.h
-> ++++ b/src/http/ngx_http_core_module.h
-> +@@ -485,7 +485,7 @@ ngx_int_t ngx_http_core_content_phase(ngx_http_request_t *r,
-> + void *ngx_http_test_content_type(ngx_http_request_t *r, ngx_hash_t *types_hash);
-> + ngx_int_t ngx_http_set_content_type(ngx_http_request_t *r);
-> + void ngx_http_set_exten(ngx_http_request_t *r);
-> +-ngx_int_t ngx_http_set_etag(ngx_http_request_t *r);
-> ++ngx_int_t ngx_http_set_etag(ngx_http_request_t *r, ngx_str_t *path);
+> ++        ngx_memcpy(etag->value.data, ptr1, etag->value.len);
+> ++        ngx_free(real);
+> ++    } else {
+> ++        etag->value.data = ngx_pnalloc(r->pool, NGX_OFF_T_LEN + NGX_TIME_T_LEN + 3);
+> ++
+> ++        if (etag->value.data == NULL) {
+> ++            etag->hash = 0;
+> ++            return NGX_ERROR;
 
-This is a bit unfortunate here, because this changes the API for third-party extension modules.
+Memleak: `ngx_free(real);`
+
+Addendum: The reason why this could memleak is when `real` is not NULL but it's not pointing to the Nix store.
