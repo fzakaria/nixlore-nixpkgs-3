@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon service: Ensure `ssh` is on PATH. Fixes #46038.
-Date: Tue, 13 Aug 2019 04:46:40 +0000
-Message-ID: <46041.c520686912@nixpkgs.nixlore.dev>
-In-Reply-To: <46041@nixpkgs.nixlore.dev>
-References: <46041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedesktop modules: disable by default
+Date: Tue, 13 Aug 2019 09:54:50 +0000
+Message-ID: <45920.c520770225@nixpkgs.nixlore.dev>
+In-Reply-To: <45920@nixpkgs.nixlore.dev>
+References: <45920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46041#issuecomment-520686912
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45920#issuecomment-520770225
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjanse I think so.
+I still think we should do this. We now have some precedent in that `xdg.portals.enable` is set to `false` by default.
