@@ -1,17 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] glibc: 2.27 -> 2.30 WIP
-Date: Tue, 13 Aug 2019 02:59:34 +0000
-Message-ID: <66528.c520669608@nixpkgs.nixlore.dev>
-In-Reply-To: <66528@nixpkgs.nixlore.dev>
-References: <66528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
+Date: Tue, 13 Aug 2019 03:02:16 +0000
+Message-ID: <66540.r274038260@nixpkgs.nixlore.dev>
+In-Reply-To: <66540@nixpkgs.nixlore.dev>
+References: <66540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528#issuecomment-520669608
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#pullrequestreview-274038260
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're a madman, and i support you on your journey :heart: 
+Changes requested.
 
-However, such a universal package may cause a lot more heart-ache than it's worth. (don't want you to get burnt out)
+Thanks for choosing to contribute to nixpkgs! There are a few things to work through on this PR before we can merge but there are plenty of people who can answer questions you might have.
+
+The initial questions/concerns with this PR for me are all of the custom package versions. Sometimes packages (especially proprietary ones) have fairly specific requirements and custom libs are a part of that, but often times we can work around those limitations using the tools we have at our disposal in nixpkgs.
+
+Please see the questions/comments I have left as a review on this PR and let me know if you require any clarification.
