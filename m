@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] glibc: 2.27 -> 2.30 WIP
-Date: Tue, 13 Aug 2019 07:51:32 +0000
-Message-ID: <66528.c520729009@nixpkgs.nixlore.dev>
-In-Reply-To: <66528@nixpkgs.nixlore.dev>
-References: <66528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [19.03] Linux 5.2
+Date: Tue, 13 Aug 2019 08:16:07 +0000
+Message-ID: <66529.c520736669@nixpkgs.nixlore.dev>
+In-Reply-To: <66529@nixpkgs.nixlore.dev>
+References: <66529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528#issuecomment-520729009
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66529#issuecomment-520736669
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These kind of bumps typically takes months to get ready, so be prepared. It's good to get such an upgrade in, however, I just want to point also the openssl bump which could really use some help
-https://github.com/NixOS/nixpkgs/pull/22357
+»Build timed out after 1800 seconds.« Yeah, well… what now? :)
