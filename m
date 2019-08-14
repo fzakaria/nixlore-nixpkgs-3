@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sslsplit: init at 0.5.5
-Date: Wed, 14 Aug 2019 10:47:29 +0000
-Message-ID: <63922.rc313813316@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2019 11:27:51 +0000
+Message-ID: <63922.rc313826668@nixpkgs.nixlore.dev>
 In-Reply-To: <63922.rc309626981@nixpkgs.nixlore.dev>
 References: <63922@nixpkgs.nixlore.dev> <63922.rc309626981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63922#discussion_r313813316
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63922#discussion_r313826668
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  makeFlags = [
 > +    "DESTDIR=$(out)"
 
-You can use the patch as described above, which is IMO a cleaner solution.
+I have created a patch from current HEAD and modified the nix file.
