@@ -1,135 +1,206 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/nvidia: prime.sync.{intel,nvidia}BusId -> prime.{intel,nvidia}BusId
-Date: Wed, 14 Aug 2019 02:45:38 +0000
-Message-ID: <66601.patch.e8daa1e35ca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/xserver: introduce attr display to xserver.drivers
+Date: Wed, 14 Aug 2019 02:45:39 +0000
+Message-ID: <66601.patch.632a8a7bb27b@nixpkgs.nixlore.dev>
 In-Reply-To: <66601@nixpkgs.nixlore.dev>
 References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601/commits/e8daa1e35ca120c52f38fb08505f7f716073ead7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601/commits/632a8a7bb27b5e852becf0c4cd451cde18237f1b
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Specifically for NVIDIA so that only the device section would be created
 ---
- nixos/modules/hardware/video/nvidia.nix | 57 +++++++++++++------------
- 1 file changed, 29 insertions(+), 28 deletions(-)
+ nixos/modules/hardware/video/amdgpu-pro.nix |  2 +-
+ nixos/modules/hardware/video/ati.nix        |  2 +-
+ nixos/modules/hardware/video/nvidia.nix     | 29 ++++----
+ nixos/modules/services/x11/xserver.nix      | 76 +++++++++++----------
+ 4 files changed, 54 insertions(+), 55 deletions(-)
 
+diff --git a/nixos/modules/hardware/video/amdgpu-pro.nix b/nixos/modules/hardware/video/amdgpu-pro.nix
+index 8e91e9d2baa9..ec1c8c2d57a1 100644
+--- a/nixos/modules/hardware/video/amdgpu-pro.nix
++++ b/nixos/modules/hardware/video/amdgpu-pro.nix
+@@ -30,7 +30,7 @@ in
+     nixpkgs.config.xorg.abiCompat = "1.19";
+ 
+     services.xserver.drivers = singleton
+-      { name = "amdgpu"; modules = [ package ]; };
++      { name = "amdgpu"; modules = [ package ]; display = true; };
+ 
+     hardware.opengl.package = package;
+     hardware.opengl.package32 = package32;
+diff --git a/nixos/modules/hardware/video/ati.nix b/nixos/modules/hardware/video/ati.nix
+index 0aab7bd6b92c..06d3ea324d8d 100644
+--- a/nixos/modules/hardware/video/ati.nix
++++ b/nixos/modules/hardware/video/ati.nix
+@@ -21,7 +21,7 @@ in
+     nixpkgs.config.xorg.abiCompat = "1.17";
+ 
+     services.xserver.drivers = singleton
+-      { name = "fglrx"; modules = [ ati_x11 ]; };
++      { name = "fglrx"; modules = [ ati_x11 ]; display = true; };
+ 
+     hardware.opengl.package = ati_x11;
+     hardware.opengl.package32 = pkgs.pkgsi686Linux.linuxPackages.ati_drivers_x11.override { libsOnly = true; kernel = null; };
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 88ae088bb28a..295180d2b64e 100644
+index 295180d2b64e..e3ef0e7a846b 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
 +++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -34,7 +34,8 @@ let
-   enabled = nvidia_x11 != null;
- 
-   cfg = config.hardware.nvidia;
--  syncCfg = cfg.prime.sync;
-+  pCfg = cfg.prime;
-+  syncCfg = pCfg.sync;
- in
- 
- {
-@@ -42,8 +43,8 @@ in
-     [
-       (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "enable" ] [ "hardware" "nvidia" "prime" "sync" "enable" ])
-       (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "allowExternalGpu" ] [ "hardware" "nvidia" "prime" "sync" "allowExternalGpu" ])
--      (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "nvidiaBusId" ] [ "hardware" "nvidia" "prime" "sync" "nvidiaBusId" ])
--      (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "intelBusId" ] [ "hardware" "nvidia" "prime" "sync" "intelBusId" ])
-+      (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "nvidiaBusId" ] [ "hardware" "nvidia" "prime" "nvidiaBusId" ])
-+      (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "intelBusId" ] [ "hardware" "nvidia" "prime" "intelBusId" ])
-     ];
- 
-   options = {
-@@ -60,6 +61,26 @@ in
-       '';
-     };
- 
-+    hardware.nvidia.prime.nvidiaBusId = mkOption {
-+      type = types.str;
-+      default = "";
-+      example = "PCI:1:0:0";
-+      description = ''
-+        Bus ID of the NVIDIA GPU. You can find it using lspci; for example if lspci
-+        shows the NVIDIA GPU at "01:00.0", set this option to "PCI:1:0:0".
-+      '';
-+    };
-+
-+    hardware.nvidia.prime.intelBusId = mkOption {
-+      type = types.str;
-+      default = "";
-+      example = "PCI:0:2:0";
-+      description = ''
-+        Bus ID of the Intel GPU. You can find it using lspci; for example if lspci
-+        shows the Intel GPU at "00:02.0", set this option to "PCI:0:2:0".
-+      '';
-+    };
-+
-     hardware.nvidia.prime.sync.enable = mkOption {
-       type = types.bool;
-       default = false;
-@@ -74,8 +95,8 @@ in
-         be the only driver there.
- 
-         If this is enabled, then the bus IDs of the NVIDIA and Intel GPUs have to be
--        specified (<option>hardware.nvidia.prime.sync.nvidiaBusId</option> and
--        <option>hardware.nvidia.prime.sync.intelBusId</option>).
-+        specified (<option>hardware.nvidia.prime.nvidiaBusId</option> and
-+        <option>hardware.nvidia.prime.intelBusId</option>).
- 
-         If you enable this, you may want to also enable kernel modesetting for the
-         NVIDIA driver (<option>hardware.nvidia.modesetting.enable</option>) in order
-@@ -94,26 +115,6 @@ in
-         Configure X to allow external NVIDIA GPUs when using optimus.
-       '';
-     };
--
--    hardware.nvidia.prime.sync.nvidiaBusId = mkOption {
--      type = types.str;
--      default = "";
--      example = "PCI:1:0:0";
--      description = ''
--        Bus ID of the NVIDIA GPU. You can find it using lspci; for example if lspci
--        shows the NVIDIA GPU at "01:00.0", set this option to "PCI:1:0:0".
--      '';
--    };
--
--    hardware.nvidia.prime.sync.intelBusId = mkOption {
--      type = types.str;
--      default = "";
--      example = "PCI:0:2:0";
--      description = ''
--        Bus ID of the Intel GPU. You can find it using lspci; for example if lspci
--        shows the Intel GPU at "00:02.0", set this option to "PCI:0:2:0".
--      '';
--    };
-   };
- 
-   config = mkIf enabled {
-@@ -125,7 +126,7 @@ in
+@@ -125,8 +125,7 @@ in
+       }
  
        {
-         assertion = !syncCfg.enable ||
--          (syncCfg.nvidiaBusId != "" && syncCfg.intelBusId != "");
-+          (pCfg.nvidiaBusId != "" && pCfg.intelBusId != "");
+-        assertion = !syncCfg.enable ||
+-          (pCfg.nvidiaBusId != "" && pCfg.intelBusId != "");
++        assertion = syncCfg.enable -> pCfg.nvidiaBusId != "" && pCfg.intelBusId != "";
          message = ''
            When NVIDIA Optimus via PRIME is enabled, the GPU bus IDs must configured.
          '';
-@@ -149,7 +150,7 @@ in
+@@ -145,9 +144,17 @@ in
+     # - Configure the display manager to run specific `xrandr` commands which will
+     #   configure/enable displays connected to the Intel GPU.
+ 
+-    services.xserver.drivers = singleton {
++    services.xserver.drivers = optional syncCfg.enable {
++      name = "modesetting";
++      display = false;
++      deviceSection = ''
++        BusID "${pCfg.intelBusId}"
++        Option "AccelMethod" "none"
++      '';
++    } ++ singleton {
+       name = "nvidia";
        modules = [ nvidia_x11.bin ];
++      display = true;
        deviceSection = optionalString syncCfg.enable
          ''
--          BusID "${syncCfg.nvidiaBusId}"
-+          BusID "${pCfg.nvidiaBusId}"
-           ${optionalString syncCfg.allowExternalGpu "Option \"AllowExternalGpus\""}
+           BusID "${pCfg.nvidiaBusId}"
+@@ -160,19 +167,9 @@ in
          '';
-       screenSection =
-@@ -164,7 +165,7 @@ in
-         Section "Device"
-           Identifier "nvidia-optimus-intel"
-           Driver "modesetting"
--          BusID  "${syncCfg.intelBusId}"
-+          BusID  "${pCfg.intelBusId}"
-           Option "AccelMethod" "none"
+     };
+ 
+-    services.xserver.extraConfig = optionalString syncCfg.enable
+-      ''
+-        Section "Device"
+-          Identifier "nvidia-optimus-intel"
+-          Driver "modesetting"
+-          BusID  "${pCfg.intelBusId}"
+-          Option "AccelMethod" "none"
+-        EndSection
+-      '';
+-    services.xserver.serverLayoutSection = optionalString syncCfg.enable
+-      ''
+-        Inactive "nvidia-optimus-intel"
+-      '';
++    services.xserver.serverLayoutSection = optionalString syncCfg.enable ''
++      Inactive "Device-modesetting[0]"
++    '';
+ 
+     services.xserver.displayManager.setupCommands = optionalString syncCfg.enable ''
+       # Added by nvidia configuration module for Optimus/PRIME.
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index 1f6ee7cfffda..acf240ca5ade 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -574,7 +574,7 @@ in
+            then { modules = [xorg.${"xf86video" + name}]; }
+            else null)
+           knownVideoDrivers;
+-      in optional (driver != null) ({ inherit name; modules = []; driverName = name; } // driver));
++      in optional (driver != null) ({ inherit name; modules = []; driverName = name; display = true; } // driver));
+ 
+     assertions = [
+       { assertion = config.security.polkit.enable;
+@@ -749,7 +749,7 @@ in
+           ${cfg.serverLayoutSection}
+           # Reference the Screen sections for each driver.  This will
+           # cause the X server to try each in turn.
+-          ${flip concatMapStrings cfg.drivers (d: ''
++          ${flip concatMapStrings (filter (d: d.display) cfg.drivers) (d: ''
+             Screen "Screen-${d.name}[0]"
+           '')}
          EndSection
-       '';
+@@ -773,42 +773,44 @@ in
+             ${driver.deviceSection or ""}
+             ${xrandrDeviceSection}
+           EndSection
++          ${optionalString driver.display ''
++
++            Section "Screen"
++              Identifier "Screen-${driver.name}[0]"
++              Device "Device-${driver.name}[0]"
++              ${optionalString (cfg.monitorSection != "") ''
++                Monitor "Monitor[0]"
++              ''}
++
++              ${cfg.screenSection}
++              ${driver.screenSection or ""}
++
++              ${optionalString (cfg.defaultDepth != 0) ''
++                DefaultDepth ${toString cfg.defaultDepth}
++              ''}
++
++              ${optionalString
++                  (driver.name != "virtualbox" &&
++                  (cfg.resolutions != [] ||
++                    cfg.extraDisplaySettings != "" ||
++                    cfg.virtualScreen != null))
++                (let
++                  f = depth:
++                    ''
++                      SubSection "Display"
++                        Depth ${toString depth}
++                        ${optionalString (cfg.resolutions != [])
++                          "Modes ${concatMapStrings (res: ''"${toString res.x}x${toString res.y}"'') cfg.resolutions}"}
++                        ${cfg.extraDisplaySettings}
++                        ${optionalString (cfg.virtualScreen != null)
++                          "Virtual ${toString cfg.virtualScreen.x} ${toString cfg.virtualScreen.y}"}
++                      EndSubSection
++                    '';
++                in concatMapStrings f [8 16 24]
++              )}
+ 
+-          Section "Screen"
+-            Identifier "Screen-${driver.name}[0]"
+-            Device "Device-${driver.name}[0]"
+-            ${optionalString (cfg.monitorSection != "") ''
+-              Monitor "Monitor[0]"
+-            ''}
+-
+-            ${cfg.screenSection}
+-            ${driver.screenSection or ""}
+-
+-            ${optionalString (cfg.defaultDepth != 0) ''
+-              DefaultDepth ${toString cfg.defaultDepth}
+-            ''}
+-
+-            ${optionalString
+-                (driver.name != "virtualbox" &&
+-                 (cfg.resolutions != [] ||
+-                  cfg.extraDisplaySettings != "" ||
+-                  cfg.virtualScreen != null))
+-              (let
+-                f = depth:
+-                  ''
+-                    SubSection "Display"
+-                      Depth ${toString depth}
+-                      ${optionalString (cfg.resolutions != [])
+-                        "Modes ${concatMapStrings (res: ''"${toString res.x}x${toString res.y}"'') cfg.resolutions}"}
+-                      ${cfg.extraDisplaySettings}
+-                      ${optionalString (cfg.virtualScreen != null)
+-                        "Virtual ${toString cfg.virtualScreen.x} ${toString cfg.virtualScreen.y}"}
+-                    EndSubSection
+-                  '';
+-              in concatMapStrings f [8 16 24]
+-            )}
+-
+-          EndSection
++            EndSection
++          ''}
+         '')}
+ 
+         ${xrandrMonitorSections}
