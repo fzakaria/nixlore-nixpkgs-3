@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QSql drivers missing
-Date: Wed, 14 Aug 2019 15:50:36 +0000
-Message-ID: <66547.c521304689@nixpkgs.nixlore.dev>
-In-Reply-To: <66547@nixpkgs.nixlore.dev>
-References: <66547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx: fix failure to serve on aliases with regex captures
+Date: Wed, 14 Aug 2019 18:26:07 +0000
+Message-ID: <66532.c521362418@nixpkgs.nixlore.dev>
+In-Reply-To: <66532@nixpkgs.nixlore.dev>
+References: <66532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66547#issuecomment-521304689
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66532#issuecomment-521362418
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the past, we have provided extra plugins as passthru attributes of `qtbase`, so I imagine we could have something like `qtbase.qsql.oracle`, `qtbase.qsql.tds`, etc. for each plugin. Then, the user could install the plugins as needed and use them in any program.
+I wonder if it makes sense to allow NULL path and provide the old external API as a wrapper.
