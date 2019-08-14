@@ -1,39 +1,39 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_calc:_don=E2=80=99t_include_glibc_headers_in_closur?= =?utf-8?q?e?=
-Date: Wed, 14 Aug 2019 16:57:43 +0000
-Message-ID: <66627.patch.71991b42c2ac@nixpkgs.nixlore.dev>
-In-Reply-To: <66627@nixpkgs.nixlore.dev>
-References: <66627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] calculix: init at 2.15
+Date: Wed, 14 Aug 2019 17:07:15 +0000
+Message-ID: <66628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66627/commits/71991b42c2ac6e55b73928205c6dde588e71d131
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66628
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/calc/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/calc/default.nix b/pkgs/applications/science/math/calc/default.nix
-index 24cddfb9a1c2..348c1e750867 100644
---- a/pkgs/applications/science/math/calc/default.nix
-+++ b/pkgs/applications/science/math/calc/default.nix
-@@ -15,7 +15,6 @@ stdenv.mkDerivation rec {
- 
-   patchPhase = ''
-     substituteInPlace Makefile \
--      --replace 'all: check_include' 'all:' \
-       --replace '-install_name ''${LIBDIR}/libcalc''${LIB_EXT_VERSION}' '-install_name ''${T}''${LIBDIR}/libcalc''${LIB_EXT_VERSION}' \
-       --replace '-install_name ''${LIBDIR}/libcustcalc''${LIB_EXT_VERSION}' '-install_name ''${T}''${LIBDIR}/libcustcalc''${LIB_EXT_VERSION}'
-   '';
-@@ -25,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [
-     "T=$(out)"
--    "INCDIR=${lib.getDev stdenv.cc.libc}/include"
-+    "INCDIR="
-     "BINDIR=/bin"
-     "LIBDIR=/lib"
-     "CALC_SHAREDIR=/share/calc"
+I wanted to try out the FEM workbench in FreeCAD.  Fixes #52479.
+
+![freecad_fem_nixos](https://user-images.githubusercontent.com/313929/63040289-7149af80-bec5-11e9-9cbd-f5c8df75373a.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66628
+base-commit: 3e78331d96a91681c93f8ffe81975ed9339dbe81
