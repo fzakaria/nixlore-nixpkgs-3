@@ -1,15 +1,41 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dejavu-fonts-full downloads from binary cache but does not build on NixOS
-Date: Wed, 14 Aug 2019 18:54:12 +0000
-Message-ID: <66598.closed.1565808852@nixpkgs.nixlore.dev>
-In-Reply-To: <66598@nixpkgs.nixlore.dev>
-References: <66598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pamixer: 1.3.1 -> 1.4
+Date: Wed, 14 Aug 2019 19:39:31 +0000
+Message-ID: <66637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66598
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66637
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+fixing updates @r-ryantm has trouble doing.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+[2 built, 0.0 MiB DL]
+1 package were build:
+pamixer
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66637
+base-commit: f5a7cf79411eec74135f759edc64ef8ad16eb797
