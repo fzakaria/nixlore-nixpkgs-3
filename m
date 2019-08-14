@@ -1,15 +1,16 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvswitch: 2.5.4 -> 2.12.0
-Date: Wed, 14 Aug 2019 18:12:42 +0000
-Message-ID: <53032.c521357511@nixpkgs.nixlore.dev>
-In-Reply-To: <53032@nixpkgs.nixlore.dev>
-References: <53032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/amazon-init: add ec2.userData option to copy config only once (closes #41826)
+Date: Wed, 14 Aug 2019 19:08:01 +0000
+Message-ID: <52945.c521378163@nixpkgs.nixlore.dev>
+In-Reply-To: <52945@nixpkgs.nixlore.dev>
+References: <52945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53032#issuecomment-521357511
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52945#issuecomment-521378163
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's on my agenda for tomorrow to check this pull request and preferably merge it 🙂
+Updated to use an option in addition to a nonce file, which seemed like a cleaner solution to me and also allows the use case of #66487.
+Tests for EC2 still seem to be broken for me, so I haven't actually run them.
