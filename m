@@ -1,15 +1,22 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: set HOME
-Date: Wed, 14 Aug 2019 14:53:59 +0000
-Message-ID: <66616.closed.1565794439@nixpkgs.nixlore.dev>
-In-Reply-To: <66616@nixpkgs.nixlore.dev>
-References: <66616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: fix cross-compilation to aarch64-unknown-linux-musl
+Date: Wed, 14 Aug 2019 14:54:31 +0000
+Message-ID: <66617.rc313920394@nixpkgs.nixlore.dev>
+In-Reply-To: <66617.rc313895112@nixpkgs.nixlore.dev>
+References: <66617@nixpkgs.nixlore.dev> <66617.rc313895112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66617#discussion_r313920394
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -86,6 +86,10 @@ in stdenv.mkDerivation (args // {
+>      ${stdenv.lib.optionalString (stdenv.buildPlatform.config != stdenv.hostPlatform.config) ''
+>      [target."${stdenv.hostPlatform.config}"]
+>      "linker" = "${ccForHost}"
+> +    ${stdenv.lib.optionalString (stdenv.hostPlatform.config == "aarch64-unknown-linux-musl") ''
+
+It does have these symbols on x86_64 musl platform.
