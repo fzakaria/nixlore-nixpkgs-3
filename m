@@ -1,22 +1,47 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.delimitMate: init at 2017-06-18
-Date: Wed, 14 Aug 2019 01:08:57 +0000
-Message-ID: <66553.rc313671407@nixpkgs.nixlore.dev>
-In-Reply-To: <66553.rc313259366@nixpkgs.nixlore.dev>
-References: <66553@nixpkgs.nixlore.dev> <66553.rc313259366@nixpkgs.nixlore.dev>
+Subject: Re: QSql drivers missing
+Date: Wed, 14 Aug 2019 01:42:08 +0000
+Message-ID: <66547.c521070175@nixpkgs.nixlore.dev>
+In-Reply-To: <66547@nixpkgs.nixlore.dev>
+References: <66547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66553#discussion_r313671407
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66547#issuecomment-521070175
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-> @@ -764,6 +764,17 @@ let
->      };
->    };
->  
-> +  delimitMate = buildVimPluginFrom2Nix {
+@ttuegel something (incredibly sloppy) like this seems to work for building:
+```
+~/nixpkgs> cat test.nix
+{
+  mysqlSupport ? true,
+  oracleSupport ? false,
+  odbcSupport ? true,
+  postgresqlSupport ? true,
+  tdsSupport ? false
+}:
+let
+  pkgs = import <nixpkgs> {};
+in
+with pkgs;
 
-thanks, got it done
+stdenv.mkDerivation {
+  pname = "qt5-sqldrivers";
+  version = (import <nixpkgs/pkgs/development/libraries/qt-5/5.12/srcs.nix> { inherit fetchurl; mirror = "https://download.qt.io"; }).qtbase.version;
+
+  src = (import <nixpkgs/pkgs/development/libraries/qt-5/5.12/srcs.nix> { inherit fetchurl; mirror = "https://download.qt.io"; }).qtbase.src;
+
+  sourceRoot = "qtbase-everywhere-src-5.12.0/src/plugins/sqldrivers";
+
+  nativeBuildInputs = [ qt5.qmake ];
+  buildInputs =
+    lib.optional mysqlSupport mysql.connector-c ++
+    lib.optional oracleSupport oracle-instantclient ++
+    lib.optional odbcSupport unixODBC ++
+    lib.optional postgresqlSupport postgresql ++
+    lib.optional tdsSupport freetds
+  ;
+}
+```
