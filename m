@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestral: init at 0.2.6
-Date: Wed, 14 Aug 2019 06:29:37 +0000
-Message-ID: <66420.merged.1565764177@nixpkgs.nixlore.dev>
-In-Reply-To: <66420@nixpkgs.nixlore.dev>
-References: <66420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installer: Don't run as root
+Date: Wed, 14 Aug 2019 06:48:29 +0000
+Message-ID: <66338.rc313725708@nixpkgs.nixlore.dev>
+In-Reply-To: <66338.rc312234062@nixpkgs.nixlore.dev>
+References: <66338@nixpkgs.nixlore.dev> <66338.rc312234062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66420
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66338#discussion_r313725708
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7fc23a0a6c258db73168c0bf2fc0760935aa96d.
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
+> @@ -30,15 +30,27 @@ with lib;
+>        Version=1.0
+>        Type=Application
+>        Name=NixOS Manual
+> -      Exec=firefox ${config.system.build.manual.manualHTMLIndex}
+
+So this can be removed?
