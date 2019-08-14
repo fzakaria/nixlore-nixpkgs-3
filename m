@@ -1,15 +1,15 @@
-From: "mixmixmix" <mixmixmix@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for wrapQtAppsHook
-Date: Wed, 14 Aug 2019 16:43:15 +0000
-Message-ID: <65399.c521324502@nixpkgs.nixlore.dev>
-In-Reply-To: <65399@nixpkgs.nixlore.dev>
-References: <65399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Lookup hunspell dictionaries in XDG_DATA_DIRS
+Date: Wed, 14 Aug 2019 18:17:42 +0000
+Message-ID: <65349.merged.1565806662@nixpkgs.nixlore.dev>
+In-Reply-To: <65349@nixpkgs.nixlore.dev>
+References: <65349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-521324502
-X-GitHub-Login: mixmixmix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65349
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres: cutegram seems to suffer from the same issue.
+Merged into master as 9af20c376b34e74d5753605e5a4c2ccb1d6ad3c1.
