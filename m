@@ -1,39 +1,31 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] calculix: init at 2.15
-Date: Wed, 14 Aug 2019 17:07:15 +0000
-Message-ID: <66628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] all-packages: fix trailing space
+Date: Wed, 14 Aug 2019 17:07:16 +0000
+Message-ID: <66628.patch.8d67c151a644@nixpkgs.nixlore.dev>
+In-Reply-To: <66628@nixpkgs.nixlore.dev>
+References: <66628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66628/commits/8d67c151a64487c72cd31bdee0dc9ed037700b17
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to try out the FEM workbench in FreeCAD.  Fixes #52479.
-
-![freecad_fem_nixos](https://user-images.githubusercontent.com/313929/63040289-7149af80-bec5-11e9-9cbd-f5c8df75373a.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66628
-base-commit: 3e78331d96a91681c93f8ffe81975ed9339dbe81
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c560fa67271b..2345cd9af37a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23930,7 +23930,7 @@ in
+         in
+           nixosTesting.makeTest calledTest;
+ 
+-  nixosOptionsDoc = attrs: 
++  nixosOptionsDoc = attrs:
+     (import ../../nixos/lib/make-options-doc/default.nix)
+     ({ inherit pkgs lib; } // attrs);
+ 
