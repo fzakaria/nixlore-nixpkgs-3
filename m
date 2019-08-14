@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome3: set favorite-apps
-Date: Wed, 14 Aug 2019 20:19:36 +0000
-Message-ID: <66638.rc314064418@nixpkgs.nixlore.dev>
-In-Reply-To: <66638.patch.83c0b5f06ffb@nixpkgs.nixlore.dev>
-References: <66638@nixpkgs.nixlore.dev> <66638.patch.83c0b5f06ffb@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2019 20:21:17 +0000
+Message-ID: <66638.rc314065060@nixpkgs.nixlore.dev>
+In-Reply-To: <66638.rc314064418@nixpkgs.nixlore.dev>
+References: <66638@nixpkgs.nixlore.dev> <66638.rc314064418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66638#discussion_r314064418
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66638#discussion_r314065060
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +       [org.gnome.shell]
 > +       favorite-apps=[ 'org.gnome.Epiphany.desktop', 'evolution.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
 
-What happens if this gets redefined with `extraGSettingsOverrides` in the same file?
+I think the later value wins. At least that is what `org.gnome.desktop.background.picture-uri` does for me.
