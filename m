@@ -1,15 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "link2xt" <link2xt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fuse: init
-Date: Wed, 14 Aug 2019 14:16:02 +0000
-Message-ID: <66480.merged.1565792162@nixpkgs.nixlore.dev>
-In-Reply-To: <66480@nixpkgs.nixlore.dev>
-References: <66480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castxml: set correct -DCLANG_RESOURCE_DIR
+Date: Wed, 14 Aug 2019 14:35:28 +0000
+Message-ID: <66488.rc313909392@nixpkgs.nixlore.dev>
+In-Reply-To: <66488.rc313881758@nixpkgs.nixlore.dev>
+References: <66488@nixpkgs.nixlore.dev> <66488.rc313881758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66480
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66488#discussion_r313909392
+X-GitHub-Login: link2xt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3411c1566a29bb2a75a9bfdf28c30240d4b3f8d8.
+> diff --git a/pkgs/development/tools/castxml/default.nix b/pkgs/development/tools/castxml/default.nix
+> @@ -19,8 +19,10 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake ] ++ stdenv.lib.optionals withMan [ pythonPackages.sphinx ];
+>  
+> +  clangVersion = lib.strings.removePrefix "clang-" llvmPackages.clang-unwrapped.name;
+
+Thanks
