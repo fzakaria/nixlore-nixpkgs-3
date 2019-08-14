@@ -1,27 +1,18 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "wirew0rm" <wirew0rm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyscard: fix darwin build, remove pcsc library mixing
-Date: Wed, 14 Aug 2019 14:18:20 +0000
-Message-ID: <65163.rc313899744@nixpkgs.nixlore.dev>
-In-Reply-To: <65163.rc305579315@nixpkgs.nixlore.dev>
-References: <65163@nixpkgs.nixlore.dev> <65163.rc305579315@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy390 fails to build with linux_latest
+Date: Wed, 14 Aug 2019 15:43:43 +0000
+Message-ID: <65219.c521301852@nixpkgs.nixlore.dev>
+In-Reply-To: <65219@nixpkgs.nixlore.dev>
+References: <65219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65163#discussion_r313899744
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65219#issuecomment-521301852
+X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
-> @@ -9,24 +17,28 @@ buildPythonPackage rec {
-> [...]
->  
-> -  postPatch = ''
-> -    sed -e 's!"libpcsclite\.so\.1"!"${stdenv.lib.getLib pcsclite}/lib/libpcsclite.so.1"!' \
-> -        -i smartcard/scard/winscarddll.c
-> +  postPatch = if withApplePCSC then ''
-> +    substituteInPlace smartcard/scard/winscarddll.c \
-> +      --replace "/System/Library/Frameworks/PCSC.framework/PCSC" \
-> +                "${PCSC}/Library/Frameworks/PCSC.framework/PCSC"
+For what it's worth, I get the same error on 19.03 using the regular nvidia package and linuxPackages_latest.
 
-If we ever get sandboxing enabled by default, it will be necessary to have the latter to ensure that Nix includes the correct framework.
+Edit:
+Just updated to 19.09. I had solved this in 19.03 by using linuxPackages_5_1, which was removed in 19.09, but now the nvidia package works with linuxPackages_latest. Not sure if it was fixed in the nvidia package or in the kernel.
