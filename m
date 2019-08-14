@@ -1,52 +1,24 @@
-From: "Tobias Happ" <tobias.happ@gmx.de>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-compose: add zsh completion
-Date: Wed, 14 Aug 2019 18:29:25 +0000
-Message-ID: <66635.patch.66c616fa3dff@nixpkgs.nixlore.dev>
-In-Reply-To: <66635@nixpkgs.nixlore.dev>
-References: <66635@nixpkgs.nixlore.dev>
+Subject: Use our lsb_release instead of workarounds
+Date: Wed, 14 Aug 2019 18:38:19 +0000
+Message-ID: <66636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66635/commits/66c616fa3dffa5ab9ac6ce7cf5589530a7a29ad9
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66636
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/docker-compose/default.nix         | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+We finally have a working `lsb_release` thanks to PR https://github.com/NixOS/nixpkgs/pull/64258. The issue https://github.com/NixOS/nixpkgs/issues/22729 was known since 2017!
 
-diff --git a/pkgs/applications/virtualization/docker-compose/default.nix b/pkgs/applications/virtualization/docker-compose/default.nix
-index 2d983d009f1d..b1c42b099b67 100644
---- a/pkgs/applications/virtualization/docker-compose/default.nix
-+++ b/pkgs/applications/virtualization/docker-compose/default.nix
-@@ -5,6 +5,7 @@
- , six, texttable, websocket_client, cached-property
- , enum34, functools32, paramiko
- }:
-+
- buildPythonApplication rec {
-   version = "1.24.1";
-   pname = "docker-compose";
-@@ -32,15 +33,17 @@ buildPythonApplication rec {
-   '';
- 
-   postInstall = ''
--    mkdir -p $out/share/bash-completion/completions/
--    cp contrib/completion/bash/docker-compose $out/share/bash-completion/completions/docker-compose
-+    install -D -m 0444 contrib/completion/bash/docker-compose \
-+      $out/share/bash-completion/completions/docker-compose
-+
-+    install -D -m 0444 contrib/completion/zsh/_docker-compose \
-+      $out/share/zsh-completion/zsh/site-functions/_docker-compose
-   '';
- 
-   meta = with stdenv.lib; {
-     homepage = https://docs.docker.com/compose/;
-     description = "Multi-container orchestration for Docker";
-     license = licenses.asl20;
--    maintainers = with maintainers; [
--    ];
-+    maintainers = [ ];
-   };
- }
+When you search in this repo for "lsb_release", you find a lot of workarounds that are probably not needed anymore. And when there are still issues, we should solve them in our lsb_release implementation.
+
+https://github.com/NixOS/nixpkgs/search?q=lsb_release&unscoped_q=lsb_release
+
+I have implemented a fix for Steam (https://github.com/NixOS/nixpkgs/pull/65822).
+
+It would be great to test and fix other applications before the next stable release of NixOS!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66636
