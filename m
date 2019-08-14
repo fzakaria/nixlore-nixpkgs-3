@@ -1,15 +1,19 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] kde_applications: 19.04.1 -> 19.08.0; kdeFrameworks: 5.58 -> 5.61; plasma-5: 5.15.5 -> 5.16.4
-Date: Tue, 13 Aug 2019 22:18:12 +0000
-Message-ID: <65561.c521030426@nixpkgs.nixlore.dev>
-In-Reply-To: <65561@nixpkgs.nixlore.dev>
-References: <65561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.43.0 -> 1.44.5
+Date: Wed, 14 Aug 2019 01:25:22 +0000
+Message-ID: <65670.c521067335@nixpkgs.nixlore.dev>
+In-Reply-To: <65670@nixpkgs.nixlore.dev>
+References: <65670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65561#issuecomment-521030426
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65670#issuecomment-521067335
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After my last commits my system seems functional
+Phew, 1.44.4 LGTM so far-- builds through inkscape/lilypond locally now \o/.
+
+FWIW: https://gitlab.freedesktop.org/cairo/cairo/issues/370 -- I'm still building but even when that's done may only be able to report if things are dramatically impacted O:).  So if someone with sharper eyes or familiarity might wanna check we don't regress font rendering as some users encounter (unless using latest cairo git).
+
+Also, as an experiment I've been rocking freetype w/o cleartype (to see how the default ("Harmony"?) rendering compares) so whatever I end up seeing re:subpixel behavior is likely not representative anyway....
