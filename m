@@ -1,33 +1,44 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coq: make version 8.9 the default one
-Date: Wed, 14 Aug 2019 12:53:37 +0000
-Message-ID: <66619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coq: make version 8.9 the default one
+Date: Wed, 14 Aug 2019 12:53:38 +0000
+Message-ID: <66619.patch.43ccd332e065@nixpkgs.nixlore.dev>
+In-Reply-To: <66619@nixpkgs.nixlore.dev>
+References: <66619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66619/commits/43ccd332e065ad9f91b8afd540f8fea4f32fc04c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Major update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66619
-base-commit: 930659b10bc7c875fd49b1cdae21a631b429c25a
+ pkgs/development/compilers/compcert/default.nix | 1 +
+ pkgs/top-level/coq-packages.nix                 | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/compcert/default.nix b/pkgs/development/compilers/compcert/default.nix
+index 33957b5a8dcf..69e11a48918c 100644
+--- a/pkgs/development/compilers/compcert/default.nix
++++ b/pkgs/development/compilers/compcert/default.nix
+@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   patchPhase = ''
+     substituteInPlace ./configure \
++      --replace '|8.9.0' '|8.9.0|8.9.1' \
+       --replace '{toolprefix}gcc' '{toolprefix}cc'
+   '';
+ 
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 3ac7b9413d95..d4c2c3b1e3f3 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -137,7 +137,7 @@ in rec {
+   coqPackages_8_9 = mkCoqPackages coq_8_9;
+   coqPackages_8_10 = mkCoqPackages coq_8_10;
+   coqPackages = recurseIntoAttrs (lib.mapDerivationAttrset lib.dontDistribute
+-    coqPackages_8_8
++    coqPackages_8_9
+   );
+   coq = coqPackages.coq;
+ 
