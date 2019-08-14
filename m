@@ -1,40 +1,34 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] gitlab: add link to nixos test in passthru.tests
-Date: Wed, 14 Aug 2019 13:22:42 +0000
-Message-ID: <66622.patch.34340428225e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] nixos/gitlab: Delete stale hooks directories with -R
+Date: Wed, 14 Aug 2019 13:22:43 +0000
+Message-ID: <66622.patch.126d992745e9@nixpkgs.nixlore.dev>
 In-Reply-To: <66622@nixpkgs.nixlore.dev>
 References: <66622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66622/commits/34340428225eabeab4a398821cd8e5afdda20774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66622/commits/126d992745e987e6decf11beea448cac25823019
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 42170cbf58d45b76ca38d67380f8523386a1e5ff)
----
- pkgs/applications/version-management/gitlab/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+These can be directories.
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 8044c43262c8..20f0937274ed 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, fetchFromGitLab, bundlerEnv
--, ruby, tzdata, git, nettools
-+, ruby, tzdata, git, nettools, nixosTests
- , gitlabEnterprise ? false
- }:
+(cherry picked from commit d7d873b8cb2e7c39234e9b214813d58f29cc4950)
+---
+ nixos/modules/services/misc/gitlab.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 1f3ac8a76faa..d49921b1f915 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -659,7 +659,7 @@ in {
+         fi
  
-@@ -108,6 +108,9 @@ stdenv.mkDerivation rec {
-     GITLAB_PAGES_VERSION = data.passthru.GITLAB_PAGES_VERSION;
-     GITLAB_SHELL_VERSION = data.passthru.GITLAB_SHELL_VERSION;
-     GITLAB_WORKHORSE_VERSION = data.passthru.GITLAB_WORKHORSE_VERSION;
-+    tests = {
-+      nixos-test-passes = nixosTests.gitlab;
-+    };
-   };
+         # We remove potentially broken links to old gitlab-shell versions
+-        rm -f ${cfg.statePath}/repositories/**/*.git/hooks
++        rm -Rf ${cfg.statePath}/repositories/**/*.git/hooks
  
-   meta = with lib; {
+         ${pkgs.sudo}/bin/sudo -u ${cfg.user} -H ${pkgs.git}/bin/git config --global core.autocrlf "input"
+       '';
