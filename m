@@ -1,37 +1,38 @@
-From: "rychale" <alexey.a.rychkov@gmail.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msgpack: 3.0.1 -> 3.2.0
-Date: Wed, 14 Aug 2019 11:52:55 +0000
-Message-ID: <66615.patch.4a001f2058dc@nixpkgs.nixlore.dev>
-In-Reply-To: <66615@nixpkgs.nixlore.dev>
-References: <66615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackage: set HOME
+Date: Wed, 14 Aug 2019 12:02:03 +0000
+Message-ID: <66616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66615/commits/4a001f2058dc9491741f1e5de63b3915bbcddc92
-X-GitHub-Login: rychale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66616
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/msgpack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/msgpack/default.nix b/pkgs/development/libraries/msgpack/default.nix
-index bf51f8954025..f94bd35c3019 100644
---- a/pkgs/development/libraries/msgpack/default.nix
-+++ b/pkgs/development/libraries/msgpack/default.nix
-@@ -1,12 +1,12 @@
- { callPackage, fetchFromGitHub, ... } @ args:
- 
- callPackage ./generic.nix (args // rec {
--  version = "3.0.1";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner  = "msgpack";
-     repo   = "msgpack-c";
-     rev    = "cpp-${version}";
--    sha256 = "0nr6y9v4xbvzv717j9w9lhmags1y2s5mq103v044qlyd2jkbg2p4";
-+    sha256 = "07n0kdmdjn3amwfg7fqz3xac1yrrxh7d2l6p4pgc6as087pbm8pl";
-   };
- })
+Set $HOME for `buildRustPackage`, fixes https://github.com/NixOS/nixpkgs/issues/61618. 
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @layus @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66616
+base-commit: 930659b10bc7c875fd49b1cdae21a631b429c25a
