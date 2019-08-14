@@ -1,55 +1,35 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "kayhide" <kayhide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gmsh: opencascade support
-Date: Wed, 14 Aug 2019 17:07:19 +0000
-Message-ID: <66628.patch.0a1e1310776a@nixpkgs.nixlore.dev>
-In-Reply-To: <66628@nixpkgs.nixlore.dev>
-References: <66628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lv: init at 4.51
+Date: Wed, 14 Aug 2019 17:26:54 +0000
+Message-ID: <66629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66628/commits/0a1e1310776a437a61e1ffcf820766ccf702821f
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66629
+X-GitHub-Login: kayhide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/gmsh/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/gmsh/default.nix b/pkgs/applications/science/math/gmsh/default.nix
-index fbdbac003dcd..1d96c0039ad1 100644
---- a/pkgs/applications/science/math/gmsh/default.nix
-+++ b/pkgs/applications/science/math/gmsh/default.nix
-@@ -1,10 +1,9 @@
- { stdenv, fetchurl, cmake, openblasCompat, gfortran, gmm, fltk, libjpeg
--, zlib, libGLU_combined, libGLU, xorg }:
-+, zlib, libGLU_combined, libGLU, xorg, opencascade-occt }:
- 
--let version = "4.4.1"; in
--
--stdenv.mkDerivation {
--  name = "gmsh-${version}";
-+stdenv.mkDerivation rec {
-+  pname = "gmsh";
-+  version = "4.4.1";
- 
-   src = fetchurl {
-     url = "http://gmsh.info/src/gmsh-${version}-source.tgz";
-@@ -14,15 +13,14 @@ stdenv.mkDerivation {
-   buildInputs = [ openblasCompat gmm fltk libjpeg zlib libGLU_combined
-     libGLU xorg.libXrender xorg.libXcursor xorg.libXfixes xorg.libXext
-     xorg.libXft xorg.libXinerama xorg.libX11 xorg.libSM xorg.libICE
-+    opencascade-occt
-   ];
- 
-   nativeBuildInputs = [ cmake gfortran ];
- 
--  enableParallelBuilding = true;
--
-   meta = {
-     description = "A three-dimensional finite element mesh generator";
--    homepage = http://gmsh.info/;
-+    homepage = "http://gmsh.info/";
-     platforms = [ "x86_64-linux" ];
-     license = stdenv.lib.licenses.gpl2Plus;
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66629
+base-commit: 98d9589819218971a95fd64c172fe5996a9734f5
