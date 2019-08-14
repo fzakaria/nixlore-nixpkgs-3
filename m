@@ -1,94 +1,149 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nixos/nvidia: remove lib references
-Date: Wed, 14 Aug 2019 02:45:36 +0000
-Message-ID: <66601.patch.5d21e8c92b1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/nvidia: optimus_prime -> prime.sync
+Date: Wed, 14 Aug 2019 02:45:37 +0000
+Message-ID: <66601.patch.aca9ffe893bd@nixpkgs.nixlore.dev>
 In-Reply-To: <66601@nixpkgs.nixlore.dev>
 References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601/commits/5d21e8c92b1afc3f6521d5190ea7b8ed748f805a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601/commits/aca9ffe893bd7346c32b38c50eaee3022668c998
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/video/nvidia.nix | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ nixos/modules/hardware/video/nvidia.nix | 44 +++++++++++++++----------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
 
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index fcb30187fa2f..b365ff62d509 100644
+index b365ff62d509..88ae088bb28a 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
 +++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -39,8 +39,8 @@ in
+@@ -34,10 +34,18 @@ let
+   enabled = nvidia_x11 != null;
+ 
+   cfg = config.hardware.nvidia;
+-  optimusCfg = cfg.optimus_prime;
++  syncCfg = cfg.prime.sync;
+ in
  
  {
++  imports =
++    [
++      (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "enable" ] [ "hardware" "nvidia" "prime" "sync" "enable" ])
++      (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "allowExternalGpu" ] [ "hardware" "nvidia" "prime" "sync" "allowExternalGpu" ])
++      (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "nvidiaBusId" ] [ "hardware" "nvidia" "prime" "sync" "nvidiaBusId" ])
++      (mkRenamedOptionModule [ "hardware" "nvidia" "optimus_prime" "intelBusId" ] [ "hardware" "nvidia" "prime" "sync" "intelBusId" ])
++    ];
++
    options = {
--    hardware.nvidia.modesetting.enable = lib.mkOption {
--      type = lib.types.bool;
-+    hardware.nvidia.modesetting.enable = mkOption {
-+      type = types.bool;
-       default = false;
-       description = ''
+     hardware.nvidia.modesetting.enable = mkOption {
+       type = types.bool;
+@@ -46,13 +54,13 @@ in
          Enable kernel modesetting when using the NVIDIA proprietary driver.
-@@ -52,8 +52,8 @@ in
+ 
+         Enabling this fixes screen tearing when using Optimus via PRIME (see
+-        <option>hardware.nvidia.optimus_prime.enable</option>. This is not enabled
++        <option>hardware.nvidia.prime.sync.enable</option>. This is not enabled
+         by default because it is not officially supported by NVIDIA and would not
+         work with SLI.
        '';
      };
  
--    hardware.nvidia.optimus_prime.enable = lib.mkOption {
--      type = lib.types.bool;
-+    hardware.nvidia.optimus_prime.enable = mkOption {
-+      type = types.bool;
+-    hardware.nvidia.optimus_prime.enable = mkOption {
++    hardware.nvidia.prime.sync.enable = mkOption {
+       type = types.bool;
        default = false;
        description = ''
-         Enable NVIDIA Optimus support using the NVIDIA proprietary driver via PRIME.
-@@ -79,16 +79,16 @@ in
+@@ -66,8 +74,8 @@ in
+         be the only driver there.
+ 
+         If this is enabled, then the bus IDs of the NVIDIA and Intel GPUs have to be
+-        specified (<option>hardware.nvidia.optimus_prime.nvidiaBusId</option> and
+-        <option>hardware.nvidia.optimus_prime.intelBusId</option>).
++        specified (<option>hardware.nvidia.prime.sync.nvidiaBusId</option> and
++        <option>hardware.nvidia.prime.sync.intelBusId</option>).
+ 
+         If you enable this, you may want to also enable kernel modesetting for the
+         NVIDIA driver (<option>hardware.nvidia.modesetting.enable</option>) in order
+@@ -79,7 +87,7 @@ in
        '';
      };
  
--    hardware.nvidia.optimus_prime.allowExternalGpu = lib.mkOption {
--      type = lib.types.bool;
-+    hardware.nvidia.optimus_prime.allowExternalGpu = mkOption {
-+      type = types.bool;
+-    hardware.nvidia.optimus_prime.allowExternalGpu = mkOption {
++    hardware.nvidia.prime.sync.allowExternalGpu = mkOption {
+       type = types.bool;
        default = false;
        description = ''
-         Configure X to allow external NVIDIA GPUs when using optimus.
+@@ -87,7 +95,7 @@ in
        '';
      };
  
--    hardware.nvidia.optimus_prime.nvidiaBusId = lib.mkOption {
--      type = lib.types.str;
-+    hardware.nvidia.optimus_prime.nvidiaBusId = mkOption {
-+      type = types.str;
+-    hardware.nvidia.optimus_prime.nvidiaBusId = mkOption {
++    hardware.nvidia.prime.sync.nvidiaBusId = mkOption {
+       type = types.str;
        default = "";
        example = "PCI:1:0:0";
-       description = ''
-@@ -97,8 +97,8 @@ in
+@@ -97,7 +105,7 @@ in
        '';
      };
  
--    hardware.nvidia.optimus_prime.intelBusId = lib.mkOption {
--      type = lib.types.str;
-+    hardware.nvidia.optimus_prime.intelBusId = mkOption {
-+      type = types.str;
+-    hardware.nvidia.optimus_prime.intelBusId = mkOption {
++    hardware.nvidia.prime.sync.intelBusId = mkOption {
+       type = types.str;
        default = "";
        example = "PCI:0:2:0";
-       description = ''
-@@ -179,7 +179,7 @@ in
-     hardware.opengl.package32 = nvidia_libs32;
+@@ -116,8 +124,8 @@ in
+       }
  
-     environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
--      ++ lib.filter (p: p != null) [ nvidia_x11.persistenced ];
-+      ++ filter (p: p != null) [ nvidia_x11.persistenced ];
+       {
+-        assertion = !optimusCfg.enable ||
+-          (optimusCfg.nvidiaBusId != "" && optimusCfg.intelBusId != "");
++        assertion = !syncCfg.enable ||
++          (syncCfg.nvidiaBusId != "" && syncCfg.intelBusId != "");
+         message = ''
+           When NVIDIA Optimus via PRIME is enabled, the GPU bus IDs must configured.
+         '';
+@@ -139,33 +147,33 @@ in
+     services.xserver.drivers = singleton {
+       name = "nvidia";
+       modules = [ nvidia_x11.bin ];
+-      deviceSection = optionalString optimusCfg.enable
++      deviceSection = optionalString syncCfg.enable
+         ''
+-          BusID "${optimusCfg.nvidiaBusId}"
+-          ${optionalString optimusCfg.allowExternalGpu "Option \"AllowExternalGpus\""}
++          BusID "${syncCfg.nvidiaBusId}"
++          ${optionalString syncCfg.allowExternalGpu "Option \"AllowExternalGpus\""}
+         '';
+       screenSection =
+         ''
+           Option "RandRRotation" "on"
+-          ${optionalString optimusCfg.enable "Option \"AllowEmptyInitialConfiguration\""}
++          ${optionalString syncCfg.enable "Option \"AllowEmptyInitialConfiguration\""}
+         '';
+     };
  
-     systemd.tmpfiles.rules = optional config.virtualisation.docker.enableNvidia
-         "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin"
-@@ -190,7 +190,7 @@ in
+-    services.xserver.extraConfig = optionalString optimusCfg.enable
++    services.xserver.extraConfig = optionalString syncCfg.enable
+       ''
+         Section "Device"
+           Identifier "nvidia-optimus-intel"
+           Driver "modesetting"
+-          BusID  "${optimusCfg.intelBusId}"
++          BusID  "${syncCfg.intelBusId}"
+           Option "AccelMethod" "none"
+         EndSection
+       '';
+-    services.xserver.serverLayoutSection = optionalString optimusCfg.enable
++    services.xserver.serverLayoutSection = optionalString syncCfg.enable
+       ''
+         Inactive "nvidia-optimus-intel"
+       '';
  
-     # nvidia-uvm is required by CUDA applications.
-     boot.kernelModules = [ "nvidia-uvm" ] ++
--      lib.optionals config.services.xserver.enable [ "nvidia" "nvidia_modeset" "nvidia_drm" ];
-+      optionals config.services.xserver.enable [ "nvidia" "nvidia_modeset" "nvidia_drm" ];
- 
-     # If requested enable modesetting via kernel parameter.
-     boot.kernelParams = optional cfg.modesetting.enable "nvidia-drm.modeset=1";
+-    services.xserver.displayManager.setupCommands = optionalString optimusCfg.enable ''
++    services.xserver.displayManager.setupCommands = optionalString syncCfg.enable ''
+       # Added by nvidia configuration module for Optimus/PRIME.
+       ${pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource modesetting NVIDIA-0
+       ${pkgs.xorg.xrandr}/bin/xrandr --auto
