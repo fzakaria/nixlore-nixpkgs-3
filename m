@@ -1,38 +1,47 @@
-From: "kolaente" <k@knt.li>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.9.0 -> 1.9.1
-Date: Wed, 14 Aug 2019 17:46:18 +0000
-Message-ID: <66630.patch.e137c915268b@nixpkgs.nixlore.dev>
-In-Reply-To: <66630@nixpkgs.nixlore.dev>
-References: <66630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrbk: 0.28.0 -> 0.28.3
+Date: Wed, 14 Aug 2019 17:49:23 +0000
+Message-ID: <66631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66630/commits/e137c915268ba78a5a900a6b2c0b97a084c3d1af
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66631
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+fixing updates @r-ryantm  cannot.
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 378a272dbf63..7352225c0176 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -8,13 +8,13 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "1z7rkhxkymv7rgc7blh9ps5sqrgl4sryf0rqcp16nh9n5snfm1rm";
-+    sha256 = "0sk877rp6zhch1b9c7zbmk8pnlyqjp4nws2gzq24qvw5f4chlprw";
-     # Required to generate the same checksum on MacOS due to unicode encoding differences
-     # More information: https://github.com/NixOS/nixpkgs/pull/48128
-     extraPostFetch = ''
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @the-kenny
+```
+$ nix path-info -Sh ./result
+/nix/store/jsv5rvjmj8b3pma6kdnwzq0gvq1155y2-btrbk-0.28.3         157.2M
+$ nix path-info -Sh ./result
+/nix/store/g6l7dcycr9ssdgca2y9qsnnbiqh4586p-btrbk-0.28.0         157.2M
+```
+```
+[1 built, 0.0 MiB DL]
+1 package were build:
+btrbk
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66631
+base-commit: 19b043fe845eeb2432c0b11e1a4b396e153b0eb5
