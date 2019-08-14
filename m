@@ -1,75 +1,58 @@
 From: "Guillaume Maudoux" <guillaume.maudoux@uclouvain.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] autoPatchelfHook: refactor implementation
-Date: Wed, 14 Aug 2019 12:53:48 +0000
-Message-ID: <66620.patch.b837c7feec3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] autoPatchelfHook: find linkers in dependencies
+Date: Wed, 14 Aug 2019 12:53:49 +0000
+Message-ID: <66620.patch.b73d43122e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <66620@nixpkgs.nixlore.dev>
 References: <66620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66620/commits/b837c7feec3cfbd777434847628bc14c3fb8307c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66620/commits/b73d43122e6fdb49df2edd67fce159d76aefed7b
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/auto-patchelf.sh              | 40 ++++++++++++-------
- 1 file changed, 25 insertions(+), 15 deletions(-)
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index 4de9ecd05bf5..6cc2dc9908b0 100644
+index 6cc2dc9908b0..9d846a8a0a2d 100644
 --- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
 +++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -98,27 +98,37 @@ findDependency() {
-     return 1
+@@ -1,7 +1,14 @@
+ declare -a autoPatchelfLibs
++declare -a autoPatchelfLinkers
+ 
+ gatherLibraries() {
+     autoPatchelfLibs+=("$1/lib")
++    if [ -f "$1/nix-support/dynamic-linker" ]; then
++        autoPatchelfLinkers+=("$1/nix-support/dynamic-linker")
++    fi
++    if [ -f "$1/nix-support/dynamic-linker-m32" ]; then
++        autoPatchelfLinkers+=("$1/nix-support/dynamic-linker-m32")
++    fi
  }
  
-+patchElfInterpreter() {
-+    local toPatch=$1
-+    local paths=( \
-+        "$NIX_CC/nix-support/dynamic-linker" \
-+        "$NIX_CC/nix-support/dynamic-linker-m32" \
-+    )
-+
-+    echo "searching an '$(getSoArch "$toPatch")' interpreter for $toPatch" >&2
-+    for f in "${paths[@]}"; do
-+        [ -f "$f" -a -r "$f" ] || continue
-+        local interpreter=$(< "$f")
-+
-+        [ -n "$interpreter" -a -f "$interpreter" ] || continue
-+        [ "$(getSoArch "$toPatch")" = $(getSoArch "$interpreter") ] || continue
-+
-+        echo "found an '$(getSoArch "$toPatch")' interpreter at '$interpreter'" >&2
-+        patchelf --set-interpreter "$interpreter" "$toPatch"
-+        return
-+    done
-+
-+    echo "error: no interpreter found for arch $(getSoArch "$toPatch") needed by '$toPatch'" >&2
-+    false
-+}
-+
- autoPatchelfFile() {
-     local dep rpath="" toPatch="$1"
+ addEnvHooks "$targetOffset" gatherLibraries
+@@ -100,9 +107,10 @@ findDependency() {
  
-     if isExecutable "$toPatch"; then
-         # Find a suitable interpreter
--        echo "searching an interpreter for $toPatch"
--        local interpreter="$(< "$NIX_CC/nix-support/dynamic-linker")"
--        if [ "$(getSoArch "$toPatch")" != $(getSoArch "$interpreter") ]; then
--            # try to find another interpreter
--            local interpreter32="$(< "$NIX_CC/nix-support/dynamic-linker-m32")"
--            if [ -n "$interpreter32" ]
--            && [ "$(getSoArch "$toPatch")" = "$(getSoArch "$interpreter32")" ]; then
--                interpreter=${interpreter32}
--            else
--                echo "No interpreter found for arch $(getSoArch "$toPatch") needed by '$toPatch'" >&2
--                false
--            fi
--        fi
--        echo "found interpreter '$interpreter' for '$toPatch'" >&2
-+        patchElfInterpreter "$toPatch"
+ patchElfInterpreter() {
+     local toPatch=$1
+-    local paths=( \
++    local linkers=( \
+         "$NIX_CC/nix-support/dynamic-linker" \
+         "$NIX_CC/nix-support/dynamic-linker-m32" \
++        "${autoPatchelfLinkers[@]}" \
+     )
  
--        patchelf --set-interpreter "$interpreter" "$toPatch"
-         if [ -n "$runtimeDependencies" ]; then
-             for dep in $runtimeDependencies; do
-                 rpath="$rpath${rpath:+:}$dep/lib"
+     echo "searching an '$(getSoArch "$toPatch")' interpreter for $toPatch" >&2
+@@ -118,7 +126,7 @@ patchElfInterpreter() {
+         return
+     done
+ 
+-    echo "error: no interpreter found for arch $(getSoArch "$toPatch") needed by '$toPatch'" >&2
++    echo "error: no '$(getSoArch "$toPatch")' interpreter found but one is required for '$toPatch'" >&2
+     false
+ }
+ 
