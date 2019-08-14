@@ -1,62 +1,55 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Max Wittig" <max.wittig@siemens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] nixos/gitlab: Allow configuration of extra initializers
-Date: Wed, 14 Aug 2019 13:22:25 +0000
-Message-ID: <66622.patch.29a37fe7589a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] gitlab-runner: 12.0.2 -> 12.1.0
+Date: Wed, 14 Aug 2019 13:22:26 +0000
+Message-ID: <66622.patch.01b30bb99f3b@nixpkgs.nixlore.dev>
 In-Reply-To: <66622@nixpkgs.nixlore.dev>
 References: <66622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66622/commits/29a37fe7589a220b970a11826a8603dbf639f4c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66622/commits/01b30bb99f3bd68b190d59ad637393233ddd4b96
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a configuration option allowing the addition of additional
-initializers in config/extra-gitlab.rb.
+Corresponding runner for GitLab version 12.1.0
 
-(cherry picked from commit f2bdc91b3563e50f714c3fbdd82e3377b39b5348)
+Changelog: https://gitlab.com/gitlab-org/gitlab-runner/blob/12-1-stable/CHANGELOG.md
+(cherry picked from commit bc6366b728511cbc01696bb93cc4825e0af21ee2)
 ---
- nixos/modules/services/misc/gitlab.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 68dd22ba30a1..3360badef440 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -169,6 +169,8 @@ let
-      '';
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index a93b791f7e6a..3ced385e9da8 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,16 +1,16 @@
+ { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
+ 
+ let
+-  version = "12.0.2";
++  version = "12.1.0";
+   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+   docker_x86_64 = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
+-    sha256 = "0b1xkksd4rgqvjahp5bf53sk887z2fxwr7rf8vqs9j9aw54zm5cn";
++    sha256 = "0zrlprzbjnssrf0qjb80fy50ypryrqhmkqrpad68bnsz7da34idk";
    };
  
-+  extraGitlabRb = pkgs.writeText "extra-gitlab.rb" cfg.extraGitlabRb;
-+
-   smtpSettings = pkgs.writeText "gitlab-smtp-settings.rb" ''
-     if Rails.env.production?
-       Rails.application.config.action_mailer.delivery_method = :smtp
-@@ -275,6 +277,26 @@ in {
-         description = "Extra configuration in config/database.yml.";
-       };
+   docker_arm = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
+-    sha256 = "1cjl64g3ymnrs9c3fl28aydfzf18ik4vnjcvijv28c3gm1i6chs0";
++    sha256 = "0zsin76qiq46w675wdkaz3ng1i9szad3hzmk5dngdnr59gq5mqhk";
+   };
+ in
+ buildGoPackage rec {
+@@ -29,7 +29,7 @@ buildGoPackage rec {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "0cbh11libcyfdgrvnl1aa11x90ac7zgn1d9myc4dwmqzfdm4kdlb";
++    sha256 = "0npjgarbwih8j2ih1mshwyp4nj9h15phvg61kifh63p9mf4r63nn";
+   };
  
-+      extraGitlabRb = mkOption {
-+        type = types.str;
-+        default = "";
-+        example = ''
-+          if Rails.env.production?
-+            Rails.application.config.action_mailer.delivery_method = :sendmail
-+            ActionMailer::Base.delivery_method = :sendmail
-+            ActionMailer::Base.sendmail_settings = {
-+              location: "/run/wrappers/bin/sendmail",
-+              arguments: "-i -t"
-+            }
-+          end
-+        '';
-+        description = ''
-+          Extra configuration to be placed in config/extra-gitlab.rb. This can
-+          be used to add configuration not otherwise exposed through this module's
-+          options.
-+        '';
-+      };
-+
-       host = mkOption {
-         type = types.str;
-         default = config.networking.hostName;
+   patches = [ ./fix-shell-path.patch ];
