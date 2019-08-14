@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel generate-config.pl: Allow whitespace in values
-Date: Wed, 14 Aug 2019 06:22:01 +0000
-Message-ID: <66538.c521117397@nixpkgs.nixlore.dev>
-In-Reply-To: <66538@nixpkgs.nixlore.dev>
-References: <66538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx: fix failure to serve on aliases with regex captures
+Date: Wed, 14 Aug 2019 11:05:16 +0000
+Message-ID: <66532.c521201731@nixpkgs.nixlore.dev>
+In-Reply-To: <66532@nixpkgs.nixlore.dev>
+References: <66532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66538#issuecomment-521117397
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66532#issuecomment-521201731
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since most of the packages built here are kernel modules, I will merge this right away to master.
+updated: renamed the patch file in separate commits. Fixed API compatibility. Fixed memleaks.
+@aszlig @yegortimoshenko 
+https://github.com/NixOS/nixpkgs/pull/66532/commits/261f85d90b7d51022cfc9302b142e993f7c0465a is the relevant diff.
