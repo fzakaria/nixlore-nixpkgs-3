@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installer: Don't run as root
-Date: Wed, 14 Aug 2019 15:21:08 +0000
-Message-ID: <66338.c521292484@nixpkgs.nixlore.dev>
-In-Reply-To: <66338@nixpkgs.nixlore.dev>
-References: <66338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] environment.profiles: fix order of profiles and PATH
+Date: Wed, 14 Aug 2019 16:43:50 +0000
+Message-ID: <66425.c521324683@nixpkgs.nixlore.dev>
+In-Reply-To: <66425@nixpkgs.nixlore.dev>
+References: <66425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66338#issuecomment-521292484
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66425#issuecomment-521324683
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone.
+Should this be backported?
