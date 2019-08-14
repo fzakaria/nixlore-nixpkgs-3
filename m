@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installer: Don't run as root
-Date: Wed, 14 Aug 2019 02:17:38 +0000
-Message-ID: <66338.c521076560@nixpkgs.nixlore.dev>
-In-Reply-To: <66338@nixpkgs.nixlore.dev>
-References: <66338@nixpkgs.nixlore.dev>
+Subject: Re: `vterm` crashes Emacs if compiled with `imagemagick = unstable.imagemagickBig`
+Date: Wed, 14 Aug 2019 04:51:23 +0000
+Message-ID: <66295.c521100544@nixpkgs.nixlore.dev>
+In-Reply-To: <66295@nixpkgs.nixlore.dev>
+References: <66295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66338#issuecomment-521076560
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66295#issuecomment-521100544
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just validated that `sd_image` works as expected.
+I just went and recompiled `unstable.emacs` with no overrides and `unstable.vterm` (the new name for `emacs-libvterm`). Still, **boom**, Emacs crashes immediately upon calling `(require 'vterm)`.
