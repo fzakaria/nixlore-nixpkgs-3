@@ -1,24 +1,48 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: set favorite-apps
-Date: Wed, 14 Aug 2019 20:06:59 +0000
-Message-ID: <66638.rc314059425@nixpkgs.nixlore.dev>
-In-Reply-To: <66638.patch.83c0b5f06ffb@nixpkgs.nixlore.dev>
-References: <66638@nixpkgs.nixlore.dev> <66638.patch.83c0b5f06ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pazi: 0.2.0 -> 0.3.0
+Date: Wed, 14 Aug 2019 20:11:40 +0000
+Message-ID: <66639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66638#discussion_r314059425
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66639
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -67,7 +70,9 @@ in {
->        };
->  
->        extraGSettingsOverridePackages = mkOption {
-> -        default = [];
-> +        default = [] ++ [
-> +          pkgs.gnome3.gnome-shell
+###### Motivation for this change
+fixing builds that @r-ryantm can't update.
 
-Won’t the default value get overridden by user’s setting? For example, I have `extraGSettingsOverridePackages = with pkgs; [ gnome3.nautilus gnome3.gnome-settings-daemon gtk3 ];`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @bbigras
+```
+$ nix path-info -Sh ./result
+/nix/store/bl4jsq7xin3vbpdbvbx37qviharl4w37-pazi-0.2.0    28.7M
+$ nix path-info -Sh ./result
+/nix/store/kbr3c6gma7nzngn82g6x6c3zwlg88by1-pazi-0.3.0    28.6M
+```
+```
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/66639
+1 package were build:
+pazi
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66639
+base-commit: f2e631148ab4032891d3fc4606886d5dad7cb207
