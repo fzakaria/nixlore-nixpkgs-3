@@ -1,44 +1,45 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] gitlab-ce: 12.0.3 -> 12.1.6
-Date: Wed, 14 Aug 2019 13:22:34 +0000
-Message-ID: <66622.patch.ef19c0d173ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] gitlab-ee: 12.0.3 -> 12.1.6
+Date: Wed, 14 Aug 2019 13:22:35 +0000
+Message-ID: <66622.patch.06ff4e1f3e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <66622@nixpkgs.nixlore.dev>
 References: <66622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66622/commits/ef19c0d173ef01742d674b5f75350430d5af8d49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66622/commits/06ff4e1f3e8e201329d2437fc28d787e5628195b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8ce1c4c26a8a055e0091ea75261fac377a94cb1b)
+(cherry picked from commit 362076c581686aaeabadc8d6fba88b387cf9b381)
 ---
  .../version-management/gitlab/data.json       |  14 +-
- .../gitlab/rubyEnv-ce/Gemfile                 |  28 +-
- .../gitlab/rubyEnv-ce/Gemfile.lock            | 175 +++++++-----
- .../gitlab/rubyEnv-ce/gemset.nix              | 256 +++++++++++++-----
+ .../gitlab/rubyEnv-ee/Gemfile                 |  28 +-
+ .../gitlab/rubyEnv-ee/Gemfile.lock            | 175 +++++++-----
+ .../gitlab/rubyEnv-ee/gemset.nix              | 256 +++++++++++++-----
  4 files changed, 320 insertions(+), 153 deletions(-)
 
 diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 840b90b40885..97511c126be6 100644
+index 97511c126be6..d20236e9f5bf 100644
 --- a/pkgs/applications/version-management/gitlab/data.json
 +++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,15 +1,15 @@
- {
-   "ce": {
+@@ -15,16 +15,16 @@
+     }
+   },
+   "ee": {
 -    "version": "12.0.3",
--    "repo_hash": "0vrw4f9wczcnd66w2ym3mfnrr1qmjs5jyxhvc6sf93lk2n1d27sk",
--    "deb_hash": "0y1nv0hasphpkxrma43d7ipp2b3wsy08asrwshqc58rw9q7cnbcy",
--    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_12.0.3-ce.0_amd64.deb/download.deb",
+-    "repo_hash": "1gndyxmr93qrlnbhi75sql49wqnd579yi3aqhx8b477fjac2wd69",
+-    "deb_hash": "082n3dsi2jwv4aagzgk1g0mm2csxgg6lpgnc49zfhyz9frdvf9mq",
+-    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_12.0.3-ee.0_amd64.deb/download.deb",
 +    "version": "12.1.6",
-+    "repo_hash": "0zyqxzyb1m8qa94iiyqf5ivqxrg60y378r94fsixy17fbh4y7sa6",
-+    "deb_hash": "14bwcmwar44pjnjr6fdn2h9y92vyfva0kb76d4pz8pqc9pfm2hmg",
-+    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_12.1.6-ce.0_amd64.deb/download.deb",
++    "repo_hash": "1lxci1hwcccgw567c5733yl95xsxr4gnw41m48igdw9y8p6g7zbc",
++    "deb_hash": "0yjilhf4bjhl1a596x6n4cvjklfbrwhymslhx977nfjazfb5slx3",
++    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_12.1.6-ee.0_amd64.deb/download.deb",
      "owner": "gitlab-org",
-     "repo": "gitlab-ce",
--    "rev": "v12.0.3",
-+    "rev": "v12.1.6",
+     "repo": "gitlab-ee",
+-    "rev": "v12.0.3-ee",
++    "rev": "v12.1.6-ee",
      "passthru": {
 -      "GITALY_SERVER_VERSION": "1.47.0",
 -      "GITLAB_PAGES_VERSION": "1.6.1",
@@ -47,10 +48,10 @@ index 840b90b40885..97511c126be6 100644
        "GITLAB_SHELL_VERSION": "9.3.0",
        "GITLAB_WORKHORSE_VERSION": "8.7.0"
      }
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
-index c9a95fb7a36a..8bffc2a973d9 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
+index 816f16cba872..62ee2990dfa6 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
++++ b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
 @@ -1,6 +1,6 @@
  source 'https://rubygems.org'
  
@@ -68,7 +69,7 @@ index c9a95fb7a36a..8bffc2a973d9 100644
  
  # Supported DBs
  gem 'mysql2', '~> 0.4.10', group: :mysql
-@@ -84,6 +84,7 @@ gem 'rack-cors', '~> 1.0.0', require: 'rack/cors'
+@@ -87,6 +87,7 @@ gem 'rack-cors', '~> 1.0.0', require: 'rack/cors'
  gem 'graphql', '~> 1.8.0'
  gem 'graphiql-rails', '~> 1.4.10'
  gem 'apollo_upload_server', '~> 2.0.0.beta3'
@@ -76,7 +77,7 @@ index c9a95fb7a36a..8bffc2a973d9 100644
  
  # Disable strong_params so that Mash does not respond to :permitted?
  gem 'hashie-forbidden_attributes'
-@@ -99,7 +100,7 @@ gem 'carrierwave', '~> 1.3'
+@@ -102,7 +103,7 @@ gem 'carrierwave', '~> 1.3'
  gem 'mini_magick'
  
  # for backups
@@ -85,7 +86,7 @@ index c9a95fb7a36a..8bffc2a973d9 100644
  # Locked until fog-google resolves https://github.com/fog/fog-google/issues/421.
  # Also see config/initializers/fog_core_patch.rb.
  gem 'fog-core', '= 2.1.0'
-@@ -129,10 +130,10 @@ gem 'rdoc', '~> 6.0'
+@@ -139,10 +140,10 @@ gem 'rdoc', '~> 6.0'
  gem 'org-ruby', '~> 0.9.12'
  gem 'creole', '~> 0.5.0'
  gem 'wikicloth', '0.8.1'
@@ -99,7 +100,7 @@ index c9a95fb7a36a..8bffc2a973d9 100644
  gem 'truncato', '~> 0.7.11'
  gem 'bootstrap_form', '~> 4.2.0'
  gem 'nokogiri', '~> 1.10.3'
-@@ -211,7 +212,7 @@ gem 'discordrb-webhooks-blackst0ne', '~> 3.3', require: false
+@@ -221,7 +222,7 @@ gem 'discordrb-webhooks-blackst0ne', '~> 3.3', require: false
  # HipChat integration
  gem 'hipchat', '~> 1.5.0'
  
@@ -108,9 +109,9 @@ index c9a95fb7a36a..8bffc2a973d9 100644
  gem 'jira-ruby', '~> 1.4'
  
  # Flowdock integration
-@@ -300,13 +301,16 @@ gem 'peek-pg', '~> 1.3.0', group: :postgres
- gem 'peek-rblineprof', '~> 0.2.0'
- gem 'peek-redis', '~> 1.2.0'
+@@ -315,13 +316,16 @@ gem 'peek-redis', '~> 1.2.0'
+ # Snowplow events tracking
+ gem 'snowplow-tracker', '~> 0.6.1'
  
 +# Memory benchmarks
 +gem 'derailed_benchmarks', require: false
@@ -126,7 +127,7 @@ index c9a95fb7a36a..8bffc2a973d9 100644
    gem 'raindrops', '~> 0.18'
  end
  
-@@ -336,7 +340,7 @@ group :development, :test do
+@@ -351,7 +355,7 @@ group :development, :test do
  
    gem 'database_cleaner', '~> 1.7.0'
    gem 'factory_bot_rails', '~> 4.8.2'
@@ -135,7 +136,7 @@ index c9a95fb7a36a..8bffc2a973d9 100644
    gem 'rspec-retry', '~> 0.6.1'
    gem 'rspec_profiling', '~> 0.0.5'
    gem 'rspec-set', '~> 0.1.3'
-@@ -365,6 +369,7 @@ group :development, :test do
+@@ -380,6 +384,7 @@ group :development, :test do
    gem 'haml_lint', '~> 0.31.0', require: false
    gem 'simplecov', '~> 0.16.1', require: false
    gem 'bundler-audit', '~> 0.5.0', require: false
@@ -143,7 +144,7 @@ index c9a95fb7a36a..8bffc2a973d9 100644
  
    gem 'benchmark-ips', '~> 2.3.0', require: false
  
-@@ -374,7 +379,6 @@ group :development, :test do
+@@ -389,7 +394,6 @@ group :development, :test do
    gem 'activerecord_sane_schema_dumper', '1.0'
  
    gem 'stackprof', '~> 0.2.10', require: false
@@ -151,8 +152,8 @@ index c9a95fb7a36a..8bffc2a973d9 100644
  
    gem 'simple_po_parser', '~> 1.1.2', require: false
  
-@@ -417,7 +421,7 @@ gem 'vmstat', '~> 2.3.0'
- gem 'sys-filesystem', '~> 1.1.6'
+@@ -435,7 +439,7 @@ gem 'sys-filesystem', '~> 1.1.6'
+ gem 'net-ntp'
  
  # SSH host key support
 -gem 'net-ssh', '~> 5.0'
@@ -160,7 +161,7 @@ index c9a95fb7a36a..8bffc2a973d9 100644
  gem 'sshkey', '~> 2.0'
  
  # Required for ED25519 SSH host key support
-@@ -427,7 +431,7 @@ group :ed25519 do
+@@ -445,7 +449,7 @@ group :ed25519 do
  end
  
  # Gitaly GRPC client
@@ -169,10 +170,10 @@ index c9a95fb7a36a..8bffc2a973d9 100644
  
  gem 'grpc', '~> 1.19.0'
  
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
-index 4cebf73f17a2..60939ae918c8 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
+index cc0f04a45531..0a6d7fe1370b 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
++++ b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
 @@ -6,44 +6,48 @@ GEM
      ace-rails-ap (4.1.2)
      acme-client (2.0.2)
@@ -265,7 +266,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      ast (2.4.0)
      atomic (1.1.99)
      attr_encrypted (3.1.0)
-@@ -163,6 +167,8 @@ GEM
+@@ -172,6 +176,8 @@ GEM
        html-pipeline
      declarative (0.0.10)
      declarative-option (0.1.0)
@@ -274,7 +275,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      derailed_benchmarks (1.3.5)
        benchmark-ips (~> 2)
        get_process_mem (~> 0)
-@@ -214,6 +220,8 @@ GEM
+@@ -236,6 +242,8 @@ GEM
      excon (0.62.0)
      execjs (2.6.0)
      expression_parser (0.9.0)
@@ -283,7 +284,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      factory_bot (4.8.2)
        activesupport (>= 3.0.0)
      factory_bot_rails (4.8.2)
-@@ -245,7 +253,7 @@ GEM
+@@ -270,7 +278,7 @@ GEM
        fog-json
        ipaddress (~> 0.8)
        xml-simple (~> 1.1)
@@ -292,7 +293,7 @@ index 4cebf73f17a2..60939ae918c8 100644
        fog-core (~> 2.1)
        fog-json (~> 1.1)
        fog-xml (~> 0.1)
-@@ -288,6 +296,7 @@ GEM
+@@ -313,6 +321,7 @@ GEM
      fuubar (2.2.0)
        rspec-core (~> 3.0)
        ruby-progressbar (~> 1.4)
@@ -300,7 +301,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      gemojione (3.3.0)
        json
      get_process_mem (0.2.3)
-@@ -301,11 +310,9 @@ GEM
+@@ -326,11 +335,9 @@ GEM
        gettext_i18n_rails (>= 0.7.1)
        po_to_json (>= 1.0.0)
        rails (>= 3.2.0)
@@ -313,7 +314,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      gitlab-labkit (0.3.0)
        actionpack (~> 5)
        activesupport (~> 5)
-@@ -370,6 +377,14 @@ GEM
+@@ -396,6 +403,14 @@ GEM
        railties
        sprockets-rails
      graphql (1.8.1)
@@ -328,7 +329,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      grpc (1.19.0)
        google-protobuf (~> 3.1)
        googleapis-common-protos-types (~> 1.0.0)
-@@ -459,6 +474,7 @@ GEM
+@@ -488,6 +503,7 @@ GEM
      kgio (2.11.2)
      knapsack (1.17.0)
        rake
@@ -336,7 +337,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      kubeclient (4.2.2)
        http (~> 3.0)
        recursive-open-struct (~> 1.0, >= 1.0.4)
-@@ -492,6 +508,12 @@ GEM
+@@ -521,6 +537,12 @@ GEM
      mail (2.7.1)
        mini_mime (>= 0.1.1)
      mail_room (0.9.1)
@@ -349,7 +350,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      memoist (0.16.0)
      memoizable (0.4.2)
        thread_safe (~> 0.3, >= 0.3.1)
-@@ -505,6 +527,9 @@ GEM
+@@ -534,6 +556,9 @@ GEM
      mini_mime (1.0.1)
      mini_portile2 (2.4.0)
      minitest (5.11.3)
@@ -359,16 +360,16 @@ index 4cebf73f17a2..60939ae918c8 100644
      msgpack (1.2.10)
      multi_json (1.13.1)
      multi_xml (0.6.0)
-@@ -515,7 +540,7 @@ GEM
-     mysql2 (0.4.10)
-     nakayoshi_fork (0.0.4)
+@@ -546,7 +571,7 @@ GEM
+     net-dns (0.9.0)
      net-ldap (0.16.0)
+     net-ntp (2.1.3)
 -    net-ssh (5.0.1)
 +    net-ssh (5.2.0)
      netrc (0.11.0)
      nio4r (2.3.1)
      nokogiri (1.10.3)
-@@ -652,7 +677,7 @@ GEM
+@@ -683,7 +708,7 @@ GEM
        parser
        unparser
      procto (0.0.3)
@@ -377,7 +378,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      pry (0.11.3)
        coderay (~> 1.1.0)
        method_source (~> 0.9.0)
-@@ -687,17 +712,18 @@ GEM
+@@ -718,17 +743,18 @@ GEM
      rack-test (1.1.0)
        rack (>= 1.0, < 3)
      rack-timeout (0.5.1)
@@ -406,7 +407,7 @@ index 4cebf73f17a2..60939ae918c8 100644
        sprockets-rails (>= 2.0.0)
      rails-controller-testing (1.0.2)
        actionpack (~> 5.x, >= 5.0.1)
-@@ -711,12 +737,12 @@ GEM
+@@ -742,12 +768,12 @@ GEM
      rails-i18n (5.1.1)
        i18n (>= 0.7, < 2)
        railties (>= 5.0, < 6)
@@ -423,7 +424,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      rainbow (3.0.0)
      raindrops (0.19.0)
      rake (12.3.2)
-@@ -770,41 +796,41 @@ GEM
+@@ -801,41 +827,41 @@ GEM
      retriable (3.1.2)
      rinku (2.0.0)
      rotp (2.1.2)
@@ -482,7 +483,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      rspec_junit_formatter (0.4.1)
        rspec-core (>= 2, < 4, != 2.12.0)
      rspec_profiling (0.0.5)
-@@ -943,6 +969,7 @@ GEM
+@@ -976,6 +1002,7 @@ GEM
        parslet (~> 1.8.0)
      toml-rb (1.0.0)
        citrus (~> 3.0, > 3.0)
@@ -490,7 +491,7 @@ index 4cebf73f17a2..60939ae918c8 100644
      truncato (0.7.11)
        htmlentities (~> 4.3.1)
        nokogiri (>= 1.7.0, <= 2.0)
-@@ -999,7 +1026,7 @@ GEM
+@@ -1032,7 +1059,7 @@ GEM
        hashdiff
      webpack-rails (0.9.11)
        railties (>= 3.2.0)
@@ -499,7 +500,7 @@ index 4cebf73f17a2..60939ae918c8 100644
        websocket-extensions (>= 0.1.0)
      websocket-extensions (0.1.3)
      wikicloth (0.8.1)
-@@ -1025,9 +1052,9 @@ DEPENDENCIES
+@@ -1058,9 +1085,9 @@ DEPENDENCIES
    akismet (~> 2.0)
    apollo_upload_server (~> 2.0.0.beta3)
    asana (~> 0.8.1)
@@ -510,8 +511,8 @@ index 4cebf73f17a2..60939ae918c8 100644
 +  asciidoctor-plantuml (= 0.0.9)
    attr_encrypted (~> 3.1.0)
    awesome_print
-   babosa (~> 1.0.2)
-@@ -1056,6 +1083,7 @@ DEPENDENCIES
+   aws-sdk
+@@ -1090,6 +1117,7 @@ DEPENDENCIES
    creole (~> 0.5.0)
    database_cleaner (~> 1.7.0)
    deckar01-task_list (= 2.2.0)
@@ -519,7 +520,7 @@ index 4cebf73f17a2..60939ae918c8 100644
    derailed_benchmarks
    device_detector
    devise (~> 4.6)
-@@ -1077,7 +1105,7 @@ DEPENDENCIES
+@@ -1115,7 +1143,7 @@ DEPENDENCIES
    flipper-active_support_cache_store (~> 0.13.0)
    flowdock (~> 0.7)
    fog-aliyun (~> 0.3)
@@ -528,7 +529,7 @@ index 4cebf73f17a2..60939ae918c8 100644
    fog-core (= 2.1.0)
    fog-google (~> 1.8)
    fog-local (~> 0.6)
-@@ -1091,9 +1119,8 @@ DEPENDENCIES
+@@ -1129,9 +1157,8 @@ DEPENDENCIES
    gettext (~> 3.2.2)
    gettext_i18n_rails (~> 1.8.0)
    gettext_i18n_rails_js (~> 1.3)
@@ -537,17 +538,17 @@ index 4cebf73f17a2..60939ae918c8 100644
    github-markup (~> 1.7.0)
 -  gitlab-default_value_for (~> 3.1.1)
    gitlab-labkit (~> 0.3.0)
+   gitlab-license (~> 1.0)
    gitlab-markup (~> 1.7.0)
-   gitlab-sidekiq-fetcher (~> 0.4.0)
-@@ -1109,6 +1136,7 @@ DEPENDENCIES
+@@ -1148,6 +1175,7 @@ DEPENDENCIES
    grape_logging (~> 1.7)
    graphiql-rails (~> 1.4.10)
    graphql (~> 1.8.0)
 +  graphql-docs (~> 1.6.0)
    grpc (~> 1.19.0)
+   gssapi
    haml_lint (~> 0.31.0)
-   hamlit (~> 2.8.8)
-@@ -1134,6 +1162,7 @@ DEPENDENCIES
+@@ -1174,6 +1202,7 @@ DEPENDENCIES
    lograge (~> 0.5)
    loofah (~> 2.2)
    mail_room (~> 0.9.1)
@@ -555,16 +556,16 @@ index 4cebf73f17a2..60939ae918c8 100644
    memory_profiler (~> 0.9)
    method_source (~> 0.8)
    mimemagic (~> 0.3.2)
-@@ -1142,7 +1171,7 @@ DEPENDENCIES
-   mysql2 (~> 0.4.10)
-   nakayoshi_fork (~> 0.0.4)
+@@ -1184,7 +1213,7 @@ DEPENDENCIES
+   net-dns (~> 0.9.0)
    net-ldap
+   net-ntp
 -  net-ssh (~> 5.0)
 +  net-ssh (~> 5.2)
    nokogiri (~> 1.10.3)
    oauth2 (~> 1.4)
    octokit (~> 4.9)
-@@ -1173,7 +1202,7 @@ DEPENDENCIES
+@@ -1215,7 +1244,7 @@ DEPENDENCIES
    peek-redis (~> 1.2.0)
    pg (~> 1.1)
    premailer-rails (~> 1.9.7)
@@ -573,7 +574,7 @@ index 4cebf73f17a2..60939ae918c8 100644
    pry-byebug (~> 3.5.1)
    pry-rails (~> 0.3.4)
    puma (~> 3.12)
-@@ -1184,7 +1213,7 @@ DEPENDENCIES
+@@ -1226,7 +1255,7 @@ DEPENDENCIES
    rack-oauth2 (~> 1.9.3)
    rack-proxy (~> 0.6.0)
    rack-timeout
@@ -582,7 +583,7 @@ index 4cebf73f17a2..60939ae918c8 100644
    rails-controller-testing
    rails-i18n (~> 5.1)
    rainbow (~> 3.0)
-@@ -1199,10 +1228,10 @@ DEPENDENCIES
+@@ -1241,10 +1270,10 @@ DEPENDENCIES
    redis-rails (~> 5.0.2)
    request_store (~> 1.3)
    responders (~> 2.0)
@@ -595,10 +596,10 @@ index 4cebf73f17a2..60939ae918c8 100644
    rspec-retry (~> 0.6.1)
    rspec-set (~> 0.1.3)
    rspec_junit_formatter
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
-index 9559f4da985d..8da7a3262c12 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
+index b93f6d75e890..8050743ab258 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
++++ b/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
 @@ -32,10 +32,10 @@
      platforms = [];
      source = {
@@ -767,7 +768,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    ast = {
      source = {
-@@ -706,6 +721,17 @@
+@@ -751,6 +766,17 @@
      };
      version = "0.1.0";
    };
@@ -785,7 +786,7 @@ index 9559f4da985d..8da7a3262c12 100644
    derailed_benchmarks = {
      dependencies = ["benchmark-ips" "get_process_mem" "heapy" "memory_profiler" "rack" "rake" "thor"];
      groups = ["development" "test"];
-@@ -918,6 +944,17 @@
+@@ -1007,6 +1033,17 @@
      };
      version = "0.9.0";
    };
@@ -803,7 +804,7 @@ index 9559f4da985d..8da7a3262c12 100644
    factory_bot = {
      dependencies = ["activesupport"];
      source = {
-@@ -1041,12 +1078,14 @@
+@@ -1139,12 +1176,14 @@
    };
    fog-aws = {
      dependencies = ["fog-core" "fog-json" "fog-xml" "ipaddress"];
@@ -820,7 +821,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    fog-core = {
      dependencies = ["builder" "excon" "formatador" "mime-types"];
-@@ -1159,6 +1198,16 @@
+@@ -1257,6 +1296,16 @@
      };
      version = "2.2.0";
    };
@@ -837,7 +838,7 @@ index 9559f4da985d..8da7a3262c12 100644
    gemojione = {
      dependencies = ["json"];
      source = {
-@@ -1211,10 +1260,10 @@
+@@ -1309,10 +1358,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -850,7 +851,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    github-markup = {
      source = {
-@@ -1224,15 +1273,6 @@
+@@ -1322,15 +1371,6 @@
      };
      version = "1.7.0";
    };
@@ -866,7 +867,7 @@ index 9559f4da985d..8da7a3262c12 100644
    gitlab-labkit = {
      dependencies = ["actionpack" "activesupport" "grpc" "jaeger-client" "opentracing"];
      groups = ["default"];
-@@ -1408,6 +1448,17 @@
+@@ -1514,6 +1554,17 @@
      };
      version = "1.8.1";
    };
@@ -884,7 +885,7 @@ index 9559f4da985d..8da7a3262c12 100644
    grpc = {
      dependencies = ["google-protobuf" "googleapis-common-protos-types"];
      groups = ["default"];
-@@ -1757,6 +1808,16 @@
+@@ -1880,6 +1931,16 @@
      };
      version = "1.17.0";
    };
@@ -901,7 +902,7 @@ index 9559f4da985d..8da7a3262c12 100644
    kubeclient = {
      dependencies = ["http" "recursive-open-struct" "rest-client"];
      source = {
-@@ -1858,6 +1919,28 @@
+@@ -1981,6 +2042,28 @@
      };
      version = "0.9.1";
    };
@@ -930,7 +931,7 @@ index 9559f4da985d..8da7a3262c12 100644
    memoist = {
      source = {
        remotes = ["https://rubygems.org"];
-@@ -1952,6 +2035,27 @@
+@@ -2075,6 +2158,27 @@
      };
      version = "5.11.3";
    };
@@ -958,8 +959,8 @@ index 9559f4da985d..8da7a3262c12 100644
    msgpack = {
      groups = ["default" "development" "test"];
      platforms = [];
-@@ -2028,12 +2132,14 @@
-     version = "0.16.0";
+@@ -2167,12 +2271,14 @@
+     version = "2.1.3";
    };
    net-ssh = {
 +    groups = ["default"];
@@ -975,7 +976,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    netrc = {
      source = {
-@@ -2492,12 +2598,14 @@
+@@ -2631,12 +2737,14 @@
      version = "0.0.3";
    };
    prometheus-client-mmap = {
@@ -992,7 +993,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    pry = {
      dependencies = ["coderay" "method_source"];
-@@ -2656,15 +2764,15 @@
+@@ -2795,15 +2903,15 @@
      version = "0.5.1";
    };
    rails = {
@@ -1011,7 +1012,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    rails-controller-testing = {
      dependencies = ["actionpack" "actionview" "activesupport"];
-@@ -2708,10 +2816,10 @@
+@@ -2847,10 +2955,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1024,7 +1025,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    rainbow = {
      source = {
-@@ -2955,12 +3063,14 @@
+@@ -3094,12 +3202,14 @@
      version = "2.1.2";
    };
    rouge = {
@@ -1041,7 +1042,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    rqrcode = {
      dependencies = ["chunky_png"];
-@@ -2982,39 +3092,47 @@
+@@ -3121,39 +3231,47 @@
    };
    rspec = {
      dependencies = ["rspec-core" "rspec-expectations" "rspec-mocks"];
@@ -1097,7 +1098,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    rspec-parameterized = {
      dependencies = ["binding_ninja" "parser" "proc_to_ast" "rspec" "unparser"];
-@@ -3029,12 +3147,14 @@
+@@ -3168,12 +3286,14 @@
    };
    rspec-rails = {
      dependencies = ["actionpack" "activesupport" "railties" "rspec-core" "rspec-expectations" "rspec-mocks" "rspec-support"];
@@ -1114,7 +1115,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    rspec-retry = {
      dependencies = ["rspec-core"];
-@@ -3056,12 +3176,14 @@
+@@ -3195,12 +3315,14 @@
      version = "0.1.3";
    };
    rspec-support = {
@@ -1131,7 +1132,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    rspec_junit_formatter = {
      dependencies = ["rspec-core"];
-@@ -3634,6 +3756,16 @@
+@@ -3788,6 +3910,16 @@
      };
      version = "1.0.0";
    };
@@ -1148,7 +1149,7 @@ index 9559f4da985d..8da7a3262c12 100644
    truncato = {
      dependencies = ["htmlentities" "nokogiri"];
      source = {
-@@ -3837,12 +3969,14 @@
+@@ -3991,12 +4123,14 @@
    };
    websocket-driver = {
      dependencies = ["websocket-extensions"];
@@ -1165,7 +1166,7 @@ index 9559f4da985d..8da7a3262c12 100644
    };
    websocket-extensions = {
      source = {
-@@ -3888,4 +4022,4 @@
+@@ -4042,4 +4176,4 @@
      };
      version = "3.2.0";
    };
