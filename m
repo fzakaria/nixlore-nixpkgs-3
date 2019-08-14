@@ -1,15 +1,22 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.4.1 -> 2.4.3
-Date: Wed, 14 Aug 2019 06:55:19 +0000
-Message-ID: <66572.c521125438@nixpkgs.nixlore.dev>
-In-Reply-To: <66572@nixpkgs.nixlore.dev>
-References: <66572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdsync: 0.10.1 -> 0.11.1
+Date: Wed, 14 Aug 2019 06:59:33 +0000
+Message-ID: <66590.r274698181@nixpkgs.nixlore.dev>
+In-Reply-To: <66590@nixpkgs.nixlore.dev>
+References: <66590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66572#issuecomment-521125438
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66590#pullrequestreview-274698181
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg builds it just fine: https://github.com/NixOS/nixpkgs/pull/66572/checks?check_run_id=192706749 Might not be able to check if it actually runs in the next few days however.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [x] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
