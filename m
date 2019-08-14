@@ -1,15 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: Update detected platform version
-Date: Wed, 14 Aug 2019 23:33:20 +0000
-Message-ID: <66654.c521457636@nixpkgs.nixlore.dev>
-In-Reply-To: <66654@nixpkgs.nixlore.dev>
-References: <66654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: unbreak hnix build
+Date: Wed, 14 Aug 2019 23:37:32 +0000
+Message-ID: <66655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66654#issuecomment-521457636
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66655
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @volth
+Fixes the build of hnix (See #66623). Tested that it works well for my Firefox addon package set generator.
+
+Note, I've never attempted to work with hackage2nix before so please check if I did anything silly.
+
+cc @Infinisil, @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66655
+base-commit: dc525e8b1298b8d6ded225ffa8254c3f6ca5bed6
