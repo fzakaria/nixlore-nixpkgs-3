@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "haslersn" <haslersn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nginx: expose generated config and allow nginx reloads
-Date: Sat, 10 Aug 2019 18:39:31 +0000
-Message-ID: <57429.c520170982@nixpkgs.nixlore.dev>
-In-Reply-To: <57429@nixpkgs.nixlore.dev>
-References: <57429@nixpkgs.nixlore.dev>
+Subject: Re: nvidia building failure for linux 5
+Date: Wed, 14 Aug 2019 12:20:16 +0000
+Message-ID: <57062.c521222886@nixpkgs.nixlore.dev>
+In-Reply-To: <57062@nixpkgs.nixlore.dev>
+References: <57062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57429#issuecomment-520170982
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57062#issuecomment-521222886
+X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased this branch on top of master, and test from https://github.com/NixOS/nixpkgs/pull/48337 stopped working. I'm still investigating into "why". Looks like nginx restart is different from SIGHUP with respect to caching.
+Is this still up to date?
