@@ -1,15 +1,19 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppclean: 2018-05-12 -> 0.13
-Date: Wed, 14 Aug 2019 11:25:24 +0000
-Message-ID: <66373.c521207120@nixpkgs.nixlore.dev>
-In-Reply-To: <66373@nixpkgs.nixlore.dev>
-References: <66373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Packages for the python coreapi client
+Date: Wed, 14 Aug 2019 13:02:47 +0000
+Message-ID: <66391.c521236466@nixpkgs.nixlore.dev>
+In-Reply-To: <66391@nixpkgs.nixlore.dev>
+References: <66391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66373#issuecomment-521207120
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391#issuecomment-521236466
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated according to instructions from @jonringer (thanks!)
+> Please change into the tests directory then instead. That way the source won't get on `sys.path`.
+
+I can't find an example how to do that. Is it just changing the directory the tests run from?
+
+EDIT: `itypes` has tests in the root folder, what should I do in that case? I think the current solution works pretty well.
