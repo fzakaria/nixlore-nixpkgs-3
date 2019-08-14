@@ -1,48 +1,35 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nvidia: prime render offload
-Date: Wed, 14 Aug 2019 17:46:12 +0000
-Message-ID: <66601.c521348000@nixpkgs.nixlore.dev>
-In-Reply-To: <66601@nixpkgs.nixlore.dev>
-References: <66601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.9.0 -> 1.9.1
+Date: Wed, 14 Aug 2019 17:46:17 +0000
+Message-ID: <66630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-521348000
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66630
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed PRIME synchronization and render offload works fine on my device.
+Changelog is here: https://blog.gitea.io/2019/08/gitea-1.9.1-is-released/
 
-```
-~
-➜ glxinfo | rg vendor
-server glx vendor string: SGI
-client glx vendor string: Mesa Project and SGI
-OpenGL vendor string: Intel
+###### Things done
 
-~
-➜ nvidia-offload glxinfo | rg vendor
-server glx vendor string: NVIDIA Corporation
-client glx vendor string: NVIDIA Corporation
-OpenGL vendor string: NVIDIA Corporation
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-~
-➜ nvidia-smi
-Wed Aug 14 13:45:53 2019
-+-----------------------------------------------------------------------------+
-| NVIDIA-SMI 435.17       Driver Version: 435.17       CUDA Version: 10.1     |
-|-------------------------------+----------------------+----------------------+
-| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-|===============================+======================+======================|
-|   0  GeForce GTX 105...  Off  | 00000000:01:00.0 Off |                  N/A |
-| N/A   61C    P3    N/A /  N/A |     37MiB /  4042MiB |      0%      Default |
-+-------------------------------+----------------------+----------------------+
+###### Notify maintainers
 
-+-----------------------------------------------------------------------------+
-| Processes:                                                       GPU Memory |
-|  GPU       PID   Type   Process name                             Usage      |
-|=============================================================================|
-+-----------------------------------------------------------------------------+
-```
+cc @disassembler
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66630
+base-commit: 19b043fe845eeb2432c0b11e1a4b396e153b0eb5
