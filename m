@@ -1,22 +1,22 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdsync: 0.10.1 -> 0.11.1
-Date: Wed, 14 Aug 2019 06:59:33 +0000
-Message-ID: <66590.r274698181@nixpkgs.nixlore.dev>
-In-Reply-To: <66590@nixpkgs.nixlore.dev>
-References: <66590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update PyPy and FOSS EDA tools
+Date: Wed, 14 Aug 2019 07:05:44 +0000
+Message-ID: <66596.rc313730433@nixpkgs.nixlore.dev>
+In-Reply-To: <66596.patch.6f4f493891d4@nixpkgs.nixlore.dev>
+References: <66596@nixpkgs.nixlore.dev> <66596.patch.6f4f493891d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66590#pullrequestreview-274698181
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66596#discussion_r313730433
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/icestorm/default.nix b/pkgs/development/tools/icestorm/default.nix
+> @@ -1,23 +1,21 @@
+>  { stdenv, fetchFromGitHub
+>  , pkgconfig, libftdi
+>  , python3, pypy3
+> +, usePyPy ? stdenv.isx86_64 /* pypy3 seems broken on i686 */
 
-- [X] reviewed the diff and commit messages
-- [x] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+please document here the motivation for using pypy as a default, given that is quite uncommon.
