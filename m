@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-cpp: init at 0.11.0
-Date: Wed, 14 Aug 2019 19:57:22 +0000
-Message-ID: <66525.merged.1565812642@nixpkgs.nixlore.dev>
-In-Reply-To: <66525@nixpkgs.nixlore.dev>
-References: <66525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] looking-glass-client: a12 -> B1
+Date: Wed, 14 Aug 2019 20:15:33 +0000
+Message-ID: <66513.c521401490@nixpkgs.nixlore.dev>
+In-Reply-To: <66513@nixpkgs.nixlore.dev>
+References: <66513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66525
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66513#issuecomment-521401490
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2e631148ab4032891d3fc4606886d5dad7cb207.
+@alexbakker Thanks - @mmahut are you able to review? [I don't have merge permissions, so I can't merge the update.]
