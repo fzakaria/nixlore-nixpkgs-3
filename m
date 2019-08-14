@@ -1,70 +1,38 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] super-user-spark 0.3.2.0-dev -> 0.4.0.1
-Date: Wed, 14 Aug 2019 12:13:43 +0000
-Message-ID: <66610.c521220817@nixpkgs.nixlore.dev>
-In-Reply-To: <66610@nixpkgs.nixlore.dev>
-References: <66610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnet-sdk: Get dotnet tool install working
+Date: Wed, 14 Aug 2019 12:30:37 +0000
+Message-ID: <66618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66610#issuecomment-521220817
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66618
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Welcome!
+######  Motivation for this change
 
-You can test by running 
-
+Some dotnet packages have to be installed as tools, which does not work in the current state:
 ```
-nix-build -A super-user-spark
+$ dotnet tool install  -g dotnetsay
+    
+Failed to create shell shim for tool 'dotnetsay': Failed to create tool shim for command 'dotnetsay': Access to the path '/home/bara/.dotnet/tools/dotnetsay' is denied.
+Tool 'dotnetsay' failed to install.
 ```
 
-in the root of your nixpkgs checkout (I like adding `--dry-run` to see a plan first).
+There are multiple problems:
 
-A successful build will create `$PWD/result` as a symlink to the installation so you can run eg:
+* [x] library path not set for `apphost` binary also fixed in 6bc3acd3b9088cd58761da9b1703b17901cca9b9
+* [ ] `DOTNET_ROOT` defaults to `/user/share/dotnet`  https://github.com/dotnet/cli/issues/9114 https://github.com/dotnet/core-setup/issues/8570
+       It might be possible to overwrite the string in the binary, since strings folowing it are not important, this is hacky
+* [x] `apphost` must be writable, because file permissions are copied https://github.com/dotnet/cli/issues/12234 might be fixed in 3.1 by https://github.com/dotnet/core-setup/pull/8644
 
-```
-./result/bin/spark parse ...
-```
+
+###### Notify maintainers
+
+(not yet for the draft)
+cc
 
 ---
-
-I get the following on a `nix-build`:
-
-```
-test/SuperUserSpark/Compiler/Gen.hs:29:10: error:
-    • Could not deduce (GenUnchecked a)
-        arising from a use of ‘Data.GenValidity.$dmshrinkValid’
-      from the context: GenValid a
-        bound by the instance declaration
-        at test/SuperUserSpark/Compiler/Gen.hs:(29,10)-(30,32)
-      Possible fix:
-        add (GenUnchecked a) to the context of the instance declaration
-    • In the expression:
-        Data.GenValidity.$dmshrinkValid @(Deployment a)
-      In an equation for ‘shrinkValid’:
-          shrinkValid = Data.GenValidity.$dmshrinkValid @(Deployment a)
-      In the instance declaration for ‘GenValid (Deployment a)’
-   |
-29 | instance GenValid a =>
-   |          ^^^^^^^^^^^^^...
-
-test/SuperUserSpark/Compiler/Gen.hs:36:10: error:
-    • Could not deduce (GenUnchecked a)
-        arising from a use of ‘Data.GenValidity.$dmshrinkValid’
-      from the context: GenValid a
-        bound by the instance declaration
-        at test/SuperUserSpark/Compiler/Gen.hs:(36,10)-(37,42)
-      Possible fix:
-        add (GenUnchecked a) to the context of the instance declaration
-    • In the expression:
-        Data.GenValidity.$dmshrinkValid @(DeploymentDirections a)
-      In an equation for ‘shrinkValid’:
-          shrinkValid
-            = Data.GenValidity.$dmshrinkValid @(DeploymentDirections a)
-      In the instance declaration for ‘GenValid (DeploymentDirections a)’
-   |
-36 | instance GenValid a =>
-   |          ^^^^^^^^^^^^^...
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/66618
+base-commit: 930659b10bc7c875fd49b1cdae21a631b429c25a
