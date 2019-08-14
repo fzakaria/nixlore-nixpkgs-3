@@ -1,52 +1,62 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/22] gitlab module: fix permissions
-Date: Wed, 14 Aug 2019 13:22:24 +0000
-Message-ID: <66622.patch.286f8c143a3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/22] nixos/gitlab: Allow configuration of extra initializers
+Date: Wed, 14 Aug 2019 13:22:25 +0000
+Message-ID: <66622.patch.29a37fe7589a@nixpkgs.nixlore.dev>
 In-Reply-To: <66622@nixpkgs.nixlore.dev>
 References: <66622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66622/commits/286f8c143a3a1d892eecb14ae63af68cd5dc5821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66622/commits/29a37fe7589a220b970a11826a8603dbf639f4c2
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52fd300b8cce730e50a8afd9dd3de655df1c8af6)
+This adds a configuration option allowing the addition of additional
+initializers in config/extra-gitlab.rb.
+
+(cherry picked from commit f2bdc91b3563e50f714c3fbdd82e3377b39b5348)
 ---
- nixos/modules/services/misc/gitlab.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/modules/services/misc/gitlab.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 562dd63c2082..68dd22ba30a1 100644
+index 68dd22ba30a1..3360badef440 100644
 --- a/nixos/modules/services/misc/gitlab.nix
 +++ b/nixos/modules/services/misc/gitlab.nix
-@@ -475,12 +475,12 @@ in {
-     systemd.tmpfiles.rules = [
-       "d /run/gitlab 0755 ${cfg.user} ${cfg.group} -"
-       "d ${gitlabEnv.HOME} 0750 ${cfg.user} ${cfg.group} -"
-+      "z ${gitlabEnv.HOME}/.ssh/authorized_keys 0600 ${cfg.user} ${cfg.group} -"
-       "d ${cfg.backupPath} 0750 ${cfg.user} ${cfg.group} -"
-       "d ${cfg.statePath} 0750 ${cfg.user} ${cfg.group} -"
-       "d ${cfg.statePath}/builds 0750 ${cfg.user} ${cfg.group} -"
--      "D ${cfg.statePath}/config 0750 ${cfg.user} ${cfg.group} -"
--      "D ${cfg.statePath}/config/initializers 0750 ${cfg.user} ${cfg.group} -"
--      "D ${cfg.statePath}/db 0750 ${cfg.user} ${cfg.group} -"
-+      "d ${cfg.statePath}/config 0750 ${cfg.user} ${cfg.group} -"
-+      "d ${cfg.statePath}/db 0750 ${cfg.user} ${cfg.group} -"
-       "d ${cfg.statePath}/log 0750 ${cfg.user} ${cfg.group} -"
-       "d ${cfg.statePath}/repositories 2770 ${cfg.user} ${cfg.group} -"
-       "d ${cfg.statePath}/shell 0750 ${cfg.user} ${cfg.group} -"
-@@ -604,9 +604,9 @@ in {
-       ];
-       preStart = ''
-         ${pkgs.sudo}/bin/sudo -u ${cfg.user} cp -f ${cfg.packages.gitlab}/share/gitlab/VERSION ${cfg.statePath}/VERSION
--        ${pkgs.sudo}/bin/sudo -u ${cfg.user} cp -rf ${cfg.packages.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
--        ${pkgs.sudo}/bin/sudo -u ${cfg.user} cp -rf ${cfg.packages.gitlab}/share/gitlab/db/* ${cfg.statePath}/db
--        ${pkgs.sudo}/bin/sudo -u ${cfg.user} chmod u+w ${cfg.statePath}/db/*
-+        ${pkgs.sudo}/bin/sudo -u ${cfg.user} rm -rf ${cfg.statePath}/db/*
-+        ${pkgs.sudo}/bin/sudo -u ${cfg.user} cp -rf --no-preserve=mode ${cfg.packages.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
-+        ${pkgs.sudo}/bin/sudo -u ${cfg.user} cp -rf --no-preserve=mode ${cfg.packages.gitlab}/share/gitlab/db/* ${cfg.statePath}/db
+@@ -169,6 +169,8 @@ let
+      '';
+   };
  
-         ${pkgs.openssl}/bin/openssl rand -hex 32 > ${cfg.statePath}/config/gitlab_shell_secret
++  extraGitlabRb = pkgs.writeText "extra-gitlab.rb" cfg.extraGitlabRb;
++
+   smtpSettings = pkgs.writeText "gitlab-smtp-settings.rb" ''
+     if Rails.env.production?
+       Rails.application.config.action_mailer.delivery_method = :smtp
+@@ -275,6 +277,26 @@ in {
+         description = "Extra configuration in config/database.yml.";
+       };
  
++      extraGitlabRb = mkOption {
++        type = types.str;
++        default = "";
++        example = ''
++          if Rails.env.production?
++            Rails.application.config.action_mailer.delivery_method = :sendmail
++            ActionMailer::Base.delivery_method = :sendmail
++            ActionMailer::Base.sendmail_settings = {
++              location: "/run/wrappers/bin/sendmail",
++              arguments: "-i -t"
++            }
++          end
++        '';
++        description = ''
++          Extra configuration to be placed in config/extra-gitlab.rb. This can
++          be used to add configuration not otherwise exposed through this module's
++          options.
++        '';
++      };
++
+       host = mkOption {
+         type = types.str;
+         default = config.networking.hostName;
