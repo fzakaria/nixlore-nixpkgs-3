@@ -1,27 +1,23 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nvidia: prime render offload
-Date: Wed, 14 Aug 2019 21:54:43 +0000
-Message-ID: <66601.rc314100583@nixpkgs.nixlore.dev>
-In-Reply-To: <66601@nixpkgs.nixlore.dev>
-References: <66601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xkbvalidate: Use $CC instead of hardcoded gcc
+Date: Wed, 14 Aug 2019 22:03:48 +0000
+Message-ID: <66648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#discussion_r314100583
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66648
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -583,9 +585,38 @@ self: super:
-> [...]
-> +            sha256 = "177cgpz4w5b46p5pa81p9fnyzqvsb4ji7yfnbkb8n3clw3mpp9iz";
-> +          })
-> +
-> +          (fetchpatch {
-> +            url = "https://gitlab.freedesktop.org/xorg/xserver/commit/b4231d69028adc8123801a7552b40a15ea928d1b.patch";
-> +            sha256 = "1qxwjs007jg4ahcvi0s52sq869l07ycd0qkjx1ckspiy1ab28j1m";
-> +          })
-> +        ];
+I initially didn't use `$CC` because I thought this would be GCC specific, but it turns out that Clang actually accepts `-std=gnu11`.
 
-Might also want to add https://gitlab.freedesktop.org/xorg/xserver/merge_requests/247 since I'm seeing other people bringing that in?
+So using `$CC` here might not work on compilers other than Clang or GCC, but at the moment those are the compilers we typically use in nixpkgs, so even if we'd use some other compiler it *might* even work there.
+
+I've tested this by compiling against `clangStdenv` with both `$CC` and `clang` hardcoded and it works.
+
+This was reported by @dkudriavtsev on IRC.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66648
+base-commit: bc0072305bfb0203c7624cf3a78b0ed533c590fe
