@@ -1,51 +1,35 @@
-From: "aszlig" <aszlig@nix.build>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xkbvalidate: Rename output binary to xkbvalidate
-Date: Wed, 14 Aug 2019 22:03:51 +0000
-Message-ID: <66648.patch.16ecd0d5caa2@nixpkgs.nixlore.dev>
-In-Reply-To: <66648@nixpkgs.nixlore.dev>
-References: <66648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] slurm: 19.05.1.2 -> 19.05.2.1
+Date: Wed, 14 Aug 2019 22:24:44 +0000
+Message-ID: <66649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66648/commits/16ecd0d5caa29f4de3e071e61306b1f5d2a2e255
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66649
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, the output binary has been just "validate", which is quite a
-very generic name and doesn't match the package name.
+###### Motivation for this change
+Minor bug fix release of slurm. Update also pyslurm (18-08-3 -> 19-05-0). This puts pylsurm back in a working state.
 
-Even though I highly doubt that this program will ever be used outside
-of NixOS modules, it's nevertheless less confusing to have a consistent
-naming.
+cc @veprbl @jagajaga
 
-Signed-off-by: aszlig <aszlig@nix.build>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+nixos/tests/slurm.nix succeeds.
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/x11/xserver.nix | 2 +-
- pkgs/tools/X11/xkbvalidate/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index b1a316706976..7ffe1c125610 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -714,7 +714,7 @@ in
-       nativeBuildInputs = [ pkgs.xkbvalidate ];
-       preferLocalBuild = true;
-     } ''
--      validate "$xkbModel" "$layout" "$xkbVariant" "$xkbOptions"
-+      xkbvalidate "$xkbModel" "$layout" "$xkbVariant" "$xkbOptions"
-       touch "$out"
-     '');
- 
-diff --git a/pkgs/tools/X11/xkbvalidate/default.nix b/pkgs/tools/X11/xkbvalidate/default.nix
-index 2855d03120fd..92a47aa65638 100644
---- a/pkgs/tools/X11/xkbvalidate/default.nix
-+++ b/pkgs/tools/X11/xkbvalidate/default.nix
-@@ -11,5 +11,5 @@ runCommandCC "xkbvalidate" {
- } ''
-   mkdir -p "$out/bin"
-   $CC -std=c11 -Wall -pedantic -lxkbcommon ${./xkbvalidate.c} \
--    -o "$out/bin/validate"
-+    -o "$out/bin/xkbvalidate"
- ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/66649
+base-commit: bc0072305bfb0203c7624cf3a78b0ed533c590fe
