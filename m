@@ -1,15 +1,24 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riemann-tools: 0.2.13 -> 0.2.14, add more config options
-Date: Wed, 14 Aug 2019 06:29:44 +0000
-Message-ID: <62607.c521119139@nixpkgs.nixlore.dev>
-In-Reply-To: <62607@nixpkgs.nixlore.dev>
-References: <62607@nixpkgs.nixlore.dev>
+Subject: Re: Pinning nixpkgs in configuration.nix?
+Date: Wed, 14 Aug 2019 12:35:16 +0000
+Message-ID: <62832.c521227494@nixpkgs.nixlore.dev>
+In-Reply-To: <62832@nixpkgs.nixlore.dev>
+References: <62832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62607#issuecomment-521119139
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-521227494
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut Ok, spend 5 minutes and created a new PR. See #66606.
+@zimbatm i want to build an ISO using the configuration. When i use pinning like you described, i get this error:
+
+```
+[davidak@ethmoid:~/code/nixos-config-greenbone/machines/targets-image]$ time nix-build -A config.system.build.isoImage
+error: attribute 'mkNixOS' missing, at /home/davidak/code/nixos-config-greenbone/machines/targets-image/default.nix:8:3
+```
+
+Do i have to do it differently?
+
+It would be great to have a working example documented!
