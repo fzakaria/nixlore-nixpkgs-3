@@ -1,24 +1,53 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: set favorite-apps
-Date: Wed, 14 Aug 2019 20:58:01 +0000
-Message-ID: <66638.rc314079963@nixpkgs.nixlore.dev>
-In-Reply-To: <66638.rc314068902@nixpkgs.nixlore.dev>
-References: <66638@nixpkgs.nixlore.dev> <66638.rc314068902@nixpkgs.nixlore.dev>
+Subject: erlang fails to build on macOS
+Date: Wed, 14 Aug 2019 21:03:31 +0000
+Message-ID: <66644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66638#discussion_r314079963
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66644
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -19,6 +19,7 @@ let
->      ''
->       mkdir -p $out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas
->       cp -rf ${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/gsettings-desktop-schemas*/glib-2.0/schemas/*.xml $out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas
-> +     cp -rf ${pkgs.gnome3.gnome-shell}/share/gsettings-schemas/gnome-shell*/glib-2.0/schemas/*.xml $out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas
->  
->       ${concatMapStrings (pkg: "cp -rf ${pkg}/share/gsettings-schemas/*/glib-2.0/schemas/*.xml $out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas\n") cfg.extraGSettingsOverridePackages}
+**Describe the bug**
+The current version of `erlang` fails to build on macOS. From the error message it sounds like it believes the current macOS version is 10.10. The error message in question, from the configure phase:
 
-Did that
+```
+  You are natively building Erlang/OTP for a later version of MacOSX
+  than current version (10.10). You either need to
+  cross-build Erlang/OTP, or set the environment variable
+  MACOSX_DEPLOYMENT_TARGET to 10.10 (or a lower version).
+```
+
+I suspect this was caused by https://github.com/NixOS/nixpkgs/pull/64458 which bumped our `MACOSX_DEPLOYMENT_TARGET` to 10.12. I have no idea why Erlang thinks the current macOS version is 10.10 (I'm running macOS 10.14).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. On macOS, run `nix-env -iA nixpkgs.erlang`, or from a nixpkgs checkout run `nix-build -A erlang .`
+
+**Expected behavior**
+It should build.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.7.0, macOS 10.14.6`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(lily): `"nixpkgs-19.09pre188239.c0e56afddbc"`
+ - nixpkgs: `/Users/lily/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: erlang
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66644
