@@ -1,41 +1,32 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nvidia_x11: fix *nvidia*.so* references
-Date: Wed, 14 Aug 2019 02:45:41 +0000
-Message-ID: <66601.patch.d48ed3b9e55b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nvidia_x11: include libdrm in rpath
+Date: Wed, 14 Aug 2019 02:45:42 +0000
+Message-ID: <66601.patch.3b3876649d96@nixpkgs.nixlore.dev>
 In-Reply-To: <66601@nixpkgs.nixlore.dev>
 References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601/commits/d48ed3b9e55b1ffa9cbdf343d01a6fabfee87263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601/commits/3b3876649d963fcc473bae2a04da22a3296ba99a
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Needed for PRIME render offload specifically
 ---
- pkgs/os-specific/linux/nvidia-x11/builder.sh | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index b4c6952d44d3..30e5d16b60f3 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-@@ -75,11 +75,18 @@ installPhase() {
-             fi
-             install -Dm644 nvidia_icd.json.fixed $i/share/vulkan/icd.d/nvidia.json
-         fi
-+        if [ -e nvidia_layers.json ]; then
-+            sed -E "s#(libGLX_nvidia)#$i/lib/\\1#" nvidia_layers.json > nvidia_layers.json.fixed
-+            install -Dm644 nvidia_layers.json.fixed $i/share/vulkan/implicit_layer.d/nvidia_layers.json
-+        fi
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index eeb7b99bbaae..9e2ee6e834c2 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -32,7 +32,7 @@ let
+   pkgSuffix = optionalString (versionOlder version "304") "-pkg0";
+   i686bundled = versionAtLeast version "391";
  
-         # EGL
-         if [ "$useGLVND" = "1" ]; then
-             sed -E "s#(libEGL_nvidia)#$i/lib/\\1#" 10_nvidia.json > 10_nvidia.json.fixed
-+            sed -E "s#(libnvidia-egl-wayland)#$i/lib/\\1#" 10_nvidia_wayland.json > 10_nvidia_wayland.json.fixed
-+
-             install -Dm644 10_nvidia.json.fixed $i/share/glvnd/egl_vendor.d/nvidia.json
-+            install -Dm644 10_nvidia_wayland.json.fixed $i/share/glvnd/egl_vendor.d/nvidia_wayland.json
-         fi
+-  libPathFor = pkgs: pkgs.lib.makeLibraryPath [ pkgs.xorg.libXext pkgs.xorg.libX11
++  libPathFor = pkgs: pkgs.lib.makeLibraryPath [ pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
+     pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc ];
  
-     done
+   self = stdenv.mkDerivation {
