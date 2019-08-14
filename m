@@ -1,206 +1,129 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/xserver: introduce attr display to xserver.drivers
-Date: Wed, 14 Aug 2019 02:45:39 +0000
-Message-ID: <66601.patch.632a8a7bb27b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/nvidia: implement prime render offload
+Date: Wed, 14 Aug 2019 02:45:40 +0000
+Message-ID: <66601.patch.026b6010efb3@nixpkgs.nixlore.dev>
 In-Reply-To: <66601@nixpkgs.nixlore.dev>
 References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601/commits/632a8a7bb27b5e852becf0c4cd451cde18237f1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601/commits/026b6010efb33462865bc4ab3004d82bcd0b49ac
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically for NVIDIA so that only the device section would be created
 ---
- nixos/modules/hardware/video/amdgpu-pro.nix |  2 +-
- nixos/modules/hardware/video/ati.nix        |  2 +-
- nixos/modules/hardware/video/nvidia.nix     | 29 ++++----
- nixos/modules/services/x11/xserver.nix      | 76 +++++++++++----------
- 4 files changed, 54 insertions(+), 55 deletions(-)
+ nixos/modules/hardware/video/nvidia.nix | 48 +++++++++++++++++++------
+ 1 file changed, 38 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/hardware/video/amdgpu-pro.nix b/nixos/modules/hardware/video/amdgpu-pro.nix
-index 8e91e9d2baa9..ec1c8c2d57a1 100644
---- a/nixos/modules/hardware/video/amdgpu-pro.nix
-+++ b/nixos/modules/hardware/video/amdgpu-pro.nix
-@@ -30,7 +30,7 @@ in
-     nixpkgs.config.xorg.abiCompat = "1.19";
- 
-     services.xserver.drivers = singleton
--      { name = "amdgpu"; modules = [ package ]; };
-+      { name = "amdgpu"; modules = [ package ]; display = true; };
- 
-     hardware.opengl.package = package;
-     hardware.opengl.package32 = package32;
-diff --git a/nixos/modules/hardware/video/ati.nix b/nixos/modules/hardware/video/ati.nix
-index 0aab7bd6b92c..06d3ea324d8d 100644
---- a/nixos/modules/hardware/video/ati.nix
-+++ b/nixos/modules/hardware/video/ati.nix
-@@ -21,7 +21,7 @@ in
-     nixpkgs.config.xorg.abiCompat = "1.17";
- 
-     services.xserver.drivers = singleton
--      { name = "fglrx"; modules = [ ati_x11 ]; };
-+      { name = "fglrx"; modules = [ ati_x11 ]; display = true; };
- 
-     hardware.opengl.package = ati_x11;
-     hardware.opengl.package32 = pkgs.pkgsi686Linux.linuxPackages.ati_drivers_x11.override { libsOnly = true; kernel = null; };
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 295180d2b64e..e3ef0e7a846b 100644
+index e3ef0e7a846b..a75e6961b64c 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
 +++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -125,8 +125,7 @@ in
+@@ -36,6 +36,8 @@ let
+   cfg = config.hardware.nvidia;
+   pCfg = cfg.prime;
+   syncCfg = pCfg.sync;
++  offloadCfg = pCfg.offload;
++  primeEnabled = syncCfg.enable || offloadCfg.enable;
+ in
+ 
+ {
+@@ -115,6 +117,18 @@ in
+         Configure X to allow external NVIDIA GPUs when using optimus.
+       '';
+     };
++
++    hardware.nvidia.prime.offload.enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Enable render offload support using the NVIDIA proprietary driver via PRIME.
++
++        If this is enabled, then the bus IDs of the NVIDIA and Intel GPUs have to be
++        specified (<option>hardware.nvidia.prime.nvidiaBusId</option> and
++        <option>hardware.nvidia.prime.intelBusId</option>).
++      '';
++    };
+   };
+ 
+   config = mkIf enabled {
+@@ -125,11 +139,19 @@ in
        }
  
        {
--        assertion = !syncCfg.enable ||
--          (pCfg.nvidiaBusId != "" && pCfg.intelBusId != "");
-+        assertion = syncCfg.enable -> pCfg.nvidiaBusId != "" && pCfg.intelBusId != "";
+-        assertion = syncCfg.enable -> pCfg.nvidiaBusId != "" && pCfg.intelBusId != "";
++        assertion = primeEnabled -> pCfg.nvidiaBusId != "" && pCfg.intelBusId != "";
          message = ''
-           When NVIDIA Optimus via PRIME is enabled, the GPU bus IDs must configured.
+-          When NVIDIA Optimus via PRIME is enabled, the GPU bus IDs must configured.
++          When NVIDIA PRIME is enabled, the GPU bus IDs must configured.
          '';
-@@ -145,9 +144,17 @@ in
+       }
++      {
++        assertion = offloadCfg.enable -> versionAtLeast nvidia_x11.version "435.21";
++        message = "NVIDIA PRIME render offload is currently only supported on versions >= 435.21.";
++      }
++      {
++        assertion = !(syncCfg.enable && offloadCfg.enable);
++        message = "Only one NVIDIA PRIME solution may be used at a time.";
++      }
+     ];
+ 
+     # If Optimus/PRIME is enabled, we:
+@@ -144,18 +166,20 @@ in
      # - Configure the display manager to run specific `xrandr` commands which will
      #   configure/enable displays connected to the Intel GPU.
  
--    services.xserver.drivers = singleton {
-+    services.xserver.drivers = optional syncCfg.enable {
-+      name = "modesetting";
-+      display = false;
-+      deviceSection = ''
-+        BusID "${pCfg.intelBusId}"
-+        Option "AccelMethod" "none"
-+      '';
-+    } ++ singleton {
+-    services.xserver.drivers = optional syncCfg.enable {
++    services.xserver.useGlamor = mkDefault offloadCfg.enable;
++
++    services.xserver.drivers = optional primeEnabled {
+       name = "modesetting";
+-      display = false;
++      display = offloadCfg.enable;
+       deviceSection = ''
+         BusID "${pCfg.intelBusId}"
+-        Option "AccelMethod" "none"
++        ${optionalString syncCfg.enable ''Option "AccelMethod" "none"''}
+       '';
+     } ++ singleton {
        name = "nvidia";
        modules = [ nvidia_x11.bin ];
-+      display = true;
-       deviceSection = optionalString syncCfg.enable
+-      display = true;
+-      deviceSection = optionalString syncCfg.enable
++      display = !offloadCfg.enable;
++      deviceSection = optionalString primeEnabled
          ''
            BusID "${pCfg.nvidiaBusId}"
-@@ -160,19 +167,9 @@ in
-         '';
-     };
+           ${optionalString syncCfg.allowExternalGpu "Option \"AllowExternalGpus\""}
+@@ -169,6 +193,8 @@ in
  
--    services.xserver.extraConfig = optionalString syncCfg.enable
--      ''
--        Section "Device"
--          Identifier "nvidia-optimus-intel"
--          Driver "modesetting"
--          BusID  "${pCfg.intelBusId}"
--          Option "AccelMethod" "none"
--        EndSection
--      '';
--    services.xserver.serverLayoutSection = optionalString syncCfg.enable
--      ''
--        Inactive "nvidia-optimus-intel"
--      '';
-+    services.xserver.serverLayoutSection = optionalString syncCfg.enable ''
-+      Inactive "Device-modesetting[0]"
-+    '';
+     services.xserver.serverLayoutSection = optionalString syncCfg.enable ''
+       Inactive "Device-modesetting[0]"
++    '' + optionalString offloadCfg.enable ''
++      Option "AllowNVIDIAGPUScreens"
+     '';
  
      services.xserver.displayManager.setupCommands = optionalString syncCfg.enable ''
-       # Added by nvidia configuration module for Optimus/PRIME.
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index 1f6ee7cfffda..acf240ca5ade 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -574,7 +574,7 @@ in
-            then { modules = [xorg.${"xf86video" + name}]; }
-            else null)
-           knownVideoDrivers;
--      in optional (driver != null) ({ inherit name; modules = []; driverName = name; } // driver));
-+      in optional (driver != null) ({ inherit name; modules = []; driverName = name; display = true; } // driver));
+@@ -181,8 +207,10 @@ in
+       source = "${nvidia_x11.bin}/share/nvidia/nvidia-application-profiles-rc";
+     };
  
-     assertions = [
-       { assertion = config.security.polkit.enable;
-@@ -749,7 +749,7 @@ in
-           ${cfg.serverLayoutSection}
-           # Reference the Screen sections for each driver.  This will
-           # cause the X server to try each in turn.
--          ${flip concatMapStrings cfg.drivers (d: ''
-+          ${flip concatMapStrings (filter (d: d.display) cfg.drivers) (d: ''
-             Screen "Screen-${d.name}[0]"
-           '')}
-         EndSection
-@@ -773,42 +773,44 @@ in
-             ${driver.deviceSection or ""}
-             ${xrandrDeviceSection}
-           EndSection
-+          ${optionalString driver.display ''
-+
-+            Section "Screen"
-+              Identifier "Screen-${driver.name}[0]"
-+              Device "Device-${driver.name}[0]"
-+              ${optionalString (cfg.monitorSection != "") ''
-+                Monitor "Monitor[0]"
-+              ''}
-+
-+              ${cfg.screenSection}
-+              ${driver.screenSection or ""}
-+
-+              ${optionalString (cfg.defaultDepth != 0) ''
-+                DefaultDepth ${toString cfg.defaultDepth}
-+              ''}
-+
-+              ${optionalString
-+                  (driver.name != "virtualbox" &&
-+                  (cfg.resolutions != [] ||
-+                    cfg.extraDisplaySettings != "" ||
-+                    cfg.virtualScreen != null))
-+                (let
-+                  f = depth:
-+                    ''
-+                      SubSection "Display"
-+                        Depth ${toString depth}
-+                        ${optionalString (cfg.resolutions != [])
-+                          "Modes ${concatMapStrings (res: ''"${toString res.x}x${toString res.y}"'') cfg.resolutions}"}
-+                        ${cfg.extraDisplaySettings}
-+                        ${optionalString (cfg.virtualScreen != null)
-+                          "Virtual ${toString cfg.virtualScreen.x} ${toString cfg.virtualScreen.y}"}
-+                      EndSubSection
-+                    '';
-+                in concatMapStrings f [8 16 24]
-+              )}
+-    hardware.opengl.package = nvidia_x11.out;
+-    hardware.opengl.package32 = nvidia_libs32;
++    hardware.opengl.package = mkIf (!offloadCfg.enable) nvidia_x11.out;
++    hardware.opengl.package32 = mkIf (!offloadCfg.enable) nvidia_libs32;
++    hardware.opengl.extraPackages = optional offloadCfg.enable nvidia_x11.out;
++    hardware.opengl.extraPackages32 = optional offloadCfg.enable nvidia_libs32;
  
--          Section "Screen"
--            Identifier "Screen-${driver.name}[0]"
--            Device "Device-${driver.name}[0]"
--            ${optionalString (cfg.monitorSection != "") ''
--              Monitor "Monitor[0]"
--            ''}
--
--            ${cfg.screenSection}
--            ${driver.screenSection or ""}
--
--            ${optionalString (cfg.defaultDepth != 0) ''
--              DefaultDepth ${toString cfg.defaultDepth}
--            ''}
--
--            ${optionalString
--                (driver.name != "virtualbox" &&
--                 (cfg.resolutions != [] ||
--                  cfg.extraDisplaySettings != "" ||
--                  cfg.virtualScreen != null))
--              (let
--                f = depth:
--                  ''
--                    SubSection "Display"
--                      Depth ${toString depth}
--                      ${optionalString (cfg.resolutions != [])
--                        "Modes ${concatMapStrings (res: ''"${toString res.x}x${toString res.y}"'') cfg.resolutions}"}
--                      ${cfg.extraDisplaySettings}
--                      ${optionalString (cfg.virtualScreen != null)
--                        "Virtual ${toString cfg.virtualScreen.x} ${toString cfg.virtualScreen.y}"}
--                    EndSubSection
--                  '';
--              in concatMapStrings f [8 16 24]
--            )}
--
--          EndSection
-+            EndSection
-+          ''}
-         '')}
+     environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
+       ++ filter (p: p != null) [ nvidia_x11.persistenced ];
+@@ -199,7 +227,7 @@ in
+       optionals config.services.xserver.enable [ "nvidia" "nvidia_modeset" "nvidia_drm" ];
  
-         ${xrandrMonitorSections}
+     # If requested enable modesetting via kernel parameter.
+-    boot.kernelParams = optional cfg.modesetting.enable "nvidia-drm.modeset=1";
++    boot.kernelParams = optional (offloadCfg.enable || cfg.modesetting.enable) "nvidia-drm.modeset=1";
+ 
+     # Create /dev/nvidia-uvm when the nvidia-uvm module is loaded.
+     services.udev.extraRules =
