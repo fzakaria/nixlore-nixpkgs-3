@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: fix kernel module cross-compile
-Date: Wed, 14 Aug 2019 01:54:31 +0000
-Message-ID: <65490.merged.1565747671@nixpkgs.nixlore.dev>
-In-Reply-To: <65490@nixpkgs.nixlore.dev>
-References: <65490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] utsushi: init at 3.57.0
+Date: Wed, 14 Aug 2019 08:36:36 +0000
+Message-ID: <65223.r274741687@nixpkgs.nixlore.dev>
+In-Reply-To: <65223@nixpkgs.nixlore.dev>
+References: <65223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65490
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65223#pullrequestreview-274741687
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9eeb35588190aa333a71cf32d2bbf379908e43f.
+Approved.
+
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
