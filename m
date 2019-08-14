@@ -1,75 +1,98 @@
 From: "Alex Whitt" <alex.joseph.whitt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.poster3: init at 0.8.1
-Date: Wed, 14 Aug 2019 21:11:07 +0000
-Message-ID: <66645.patch.1f11ee1a289b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.easysnmp: init at 0.2.5
+Date: Wed, 14 Aug 2019 21:11:08 +0000
+Message-ID: <66645.patch.8abfbb93ddd0@nixpkgs.nixlore.dev>
 In-Reply-To: <66645@nixpkgs.nixlore.dev>
 References: <66645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645/commits/1f11ee1a289b134fc3998326b77a722b1e0adb63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645/commits/8abfbb93ddd0d5b9c9fb61e61d4d398c2b2abe51
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/poster3/default.nix        | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/poster3/default.nix
+ .../python-modules/easysnmp/default.nix       | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  5 ++
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/easysnmp/default.nix
 
-diff --git a/pkgs/development/python-modules/poster3/default.nix b/pkgs/development/python-modules/poster3/default.nix
+diff --git a/pkgs/development/python-modules/easysnmp/default.nix b/pkgs/development/python-modules/easysnmp/default.nix
 new file mode 100644
-index 000000000000..175faa343ca7
+index 000000000000..32659b520bae
 --- /dev/null
-+++ b/pkgs/development/python-modules/poster3/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
++++ b/pkgs/development/python-modules/easysnmp/default.nix
+@@ -0,0 +1,56 @@
++{ stdenv
++, lib
 +, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, paste
-+, webob
-+, pyopenssl
++, pythonAtLeast
++, fetchFromGitHub
++, net_snmp
++, openssl
++, pytest
++, pytestcov
++, pytest-flake8
++, pytest-sugar
++, termcolor
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "poster3";
-+  version = "0.8.1";
-+  format = "wheel"; # only redistributable available
++  pname = "easysnmp";
++  version = "0.2.5";
 +
-+  disabled = !isPy3k;
++  # See https://github.com/kamakazikamikaze/easysnmp/issues/108
++  disabled = pythonAtLeast "3.7";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    format = "wheel";
-+    python = "py3";
-+    sha256 = "1b27d7d63e3191e5d7238631fc828e4493590e94dcea034e386c079d853cce14";
++  src = fetchFromGitHub {
++    owner = "kamakazikamikaze";
++    repo = pname;
++    rev = version;
++    sha256 = "1si9iyxqj6z22jzn6m93lwpinsqn20lix2py3jm3g3fmwawkd735";
 +  };
 +
 +  checkInputs = [
-+    paste
-+    webob
-+    pyopenssl
++    pytest
++    pytestcov
++    pytest-flake8
++    pytest-sugar
++    termcolor
 +  ];
 +
++  buildInputs = [
++    net_snmp
++    openssl
++  ];
++
++  buildPhase = ''
++    python setup.py build bdist_wheel --basedir=${net_snmp}/bin
++  '';
++
++  # Unable to get tests to pass, even running by hand. The pytest tests have
++  # become stale.
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "Streaming HTTP uploads and multipart/form-data encoding";
-+    homepage = https://atlee.ca/software/poster/;
-+    license = licenses.mit;
++    description = "A blazingly fast and Pythonic SNMP library based on the official Net-SNMP bindings";
++    homepage = https://easysnmp.readthedocs.io/en/latest/;
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ WhittlesJr ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b3e434074ac..ac1567aacd53 100644
+index ac1567aacd53..65590c0ff34d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1709,6 +1709,8 @@ in {
+@@ -1701,6 +1701,11 @@ in {
  
-   proboscis = callPackage ../development/python-modules/proboscis {};
+   dugong = callPackage ../development/python-modules/dugong {};
  
-+  poster3 = callPackage ../development/python-modules/poster3 { };
++  easysnmp = callPackage ../development/python-modules/easysnmp {
++    openssl = pkgs.openssl;
++    net_snmp = pkgs.net_snmp;
++  };
 +
-   py4j = callPackage ../development/python-modules/py4j { };
+   iowait = callPackage ../development/python-modules/iowait {};
  
-   pyechonest = callPackage ../development/python-modules/pyechonest { };
+   responses = callPackage ../development/python-modules/responses {};
