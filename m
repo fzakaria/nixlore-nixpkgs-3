@@ -1,32 +1,52 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nvidia_x11: include libdrm in rpath
-Date: Wed, 14 Aug 2019 02:45:42 +0000
-Message-ID: <66601.patch.3b3876649d96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nvidia: prime render offload
+Date: Wed, 14 Aug 2019 02:45:43 +0000
+Message-ID: <66601.c521081338@nixpkgs.nixlore.dev>
 In-Reply-To: <66601@nixpkgs.nixlore.dev>
 References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601/commits/3b3876649d963fcc473bae2a04da22a3296ba99a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-521081338
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for PRIME render offload specifically
----
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Patched `xorg.xorgserver`
+Loaded `modesetting` and `glamoregl`
+Added `Option "AllowNVIDIAGPUScreens"`
+Got `NVIDIA(G0)` in `journalctl`
+Got `NVIDIA-G0` provider in `xrandr`
+Loaded `nvidia_drm`
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index eeb7b99bbaae..9e2ee6e834c2 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -32,7 +32,7 @@ let
-   pkgSuffix = optionalString (versionOlder version "304") "-pkg0";
-   i686bundled = versionAtLeast version "391";
- 
--  libPathFor = pkgs: pkgs.lib.makeLibraryPath [ pkgs.xorg.libXext pkgs.xorg.libX11
-+  libPathFor = pkgs: pkgs.lib.makeLibraryPath [ pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
-     pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc ];
- 
-   self = stdenv.mkDerivation {
+Device is detected, `nvidia-smi` output
+```
+➜ nvidia-smi
+Tue Aug 13 22:44:48 2019
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 435.17       Driver Version: 435.17       CUDA Version: 10.1     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|===============================+======================+======================|
+|   0  GeForce GTX 105...  Off  | 00000000:01:00.0 Off |                  N/A |
+| N/A   59C    P8    N/A /  N/A |     36MiB /  4042MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
+
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU       PID   Type   Process name                             Usage      |
+|=============================================================================|
++-----------------------------------------------------------------------------+
+```
+
+Still broken
+```
+➜ __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia glxinfo
+name of display: :0
+X Error of failed request:  BadMatch (invalid parameter attributes)
+  Major opcode of failed request:  156 (NV-GLX)
+  Minor opcode of failed request:  43 ()
+  Serial number of failed request:  17
+  Current serial number in output stream:  18
+```
