@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] utsushi: init at 3.57.0
-Date: Wed, 14 Aug 2019 08:37:20 +0000
-Message-ID: <65223.merged.1565771840@nixpkgs.nixlore.dev>
-In-Reply-To: <65223@nixpkgs.nixlore.dev>
-References: <65223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
+Date: Wed, 14 Aug 2019 10:24:23 +0000
+Message-ID: <65247.c521190567@nixpkgs.nixlore.dev>
+In-Reply-To: <65247@nixpkgs.nixlore.dev>
+References: <65247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65223
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#issuecomment-521190567
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 757ac88383eafdce101b892f8177bb34cc93b80b.
+@lopsided98 would you mind rebasing this on current master? I don't know why ofBorg complains about a chromium trace, I can only assume it was an issue with the version of master this PR was branched off of.
