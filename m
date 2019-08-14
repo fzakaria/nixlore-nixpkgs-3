@@ -1,44 +1,35 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coq: make version 8.9 the default one
-Date: Wed, 14 Aug 2019 12:53:38 +0000
-Message-ID: <66619.patch.43ccd332e065@nixpkgs.nixlore.dev>
-In-Reply-To: <66619@nixpkgs.nixlore.dev>
-References: <66619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [WIP] autoPatchelfHook: search a valid interpreter, or fail
+Date: Wed, 14 Aug 2019 12:53:45 +0000
+Message-ID: <66620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66619/commits/43ccd332e065ad9f91b8afd540f8fea4f32fc04c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66620
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/compcert/default.nix | 1 +
- pkgs/top-level/coq-packages.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/compcert/default.nix b/pkgs/development/compilers/compcert/default.nix
-index 33957b5a8dcf..69e11a48918c 100644
---- a/pkgs/development/compilers/compcert/default.nix
-+++ b/pkgs/development/compilers/compcert/default.nix
-@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
- 
-   patchPhase = ''
-     substituteInPlace ./configure \
-+      --replace '|8.9.0' '|8.9.0|8.9.1' \
-       --replace '{toolprefix}gcc' '{toolprefix}cc'
-   '';
- 
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 3ac7b9413d95..d4c2c3b1e3f3 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -137,7 +137,7 @@ in rec {
-   coqPackages_8_9 = mkCoqPackages coq_8_9;
-   coqPackages_8_10 = mkCoqPackages coq_8_10;
-   coqPackages = recurseIntoAttrs (lib.mapDerivationAttrset lib.dontDistribute
--    coqPackages_8_8
-+    coqPackages_8_9
-   );
-   coq = coqPackages.coq;
- 
+`autoPachelfHook` patches everything with the same interpreter
+(`$NIX_CC/nix-support/dynamic-linker`) even on incompatible binaries.
+This happens in particular when building with `multiStdenv`.
+
+See https://discourse.nixos.org/t/binary-still-not-working-even-when-properly-patchelfed/1570/3?u=layus for details.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tadfisher
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66620
+base-commit: 930659b10bc7c875fd49b1cdae21a631b429c25a
