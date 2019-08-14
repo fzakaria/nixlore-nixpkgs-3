@@ -1,15 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vorot93" <vorot93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: set favorite-apps
-Date: Wed, 14 Aug 2019 21:12:48 +0000
-Message-ID: <66638.merged.1565817168@nixpkgs.nixlore.dev>
-In-Reply-To: <66638@nixpkgs.nixlore.dev>
-References: <66638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmrig{,-proxy}: 2.14.4 -> 3.0.0, add build options customization
+Date: Wed, 14 Aug 2019 21:17:07 +0000
+Message-ID: <66646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66638
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66646
+X-GitHub-Login: vorot93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc0072305bfb0203c7624cf3a78b0ed533c590fe.
+Update versions and add build customization, incl. choosing your own algorithms to compile.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aij @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66646
+base-commit: bc0072305bfb0203c7624cf3a78b0ed533c590fe
