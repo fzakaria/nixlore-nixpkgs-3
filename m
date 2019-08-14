@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add/Update python packages
-Date: Wed, 14 Aug 2019 00:53:23 +0000
-Message-ID: <64962.c521062162@nixpkgs.nixlore.dev>
-In-Reply-To: <64962@nixpkgs.nixlore.dev>
-References: <64962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix build for gimp-with-plugins against exiv2 0.27.1
+Date: Wed, 14 Aug 2019 10:47:19 +0000
+Message-ID: <64607.c521196819@nixpkgs.nixlore.dev>
+In-Reply-To: <64607@nixpkgs.nixlore.dev>
+References: <64607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64962#issuecomment-521062162
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607#issuecomment-521196819
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer azure is now in #66592, PTAL.
+Actually, I think it's better to leave it for now. Rebased and checked it still works. @worldofpeace feel free to merge
