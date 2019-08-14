@@ -1,47 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QSql drivers missing
-Date: Wed, 14 Aug 2019 01:42:08 +0000
-Message-ID: <66547.c521070175@nixpkgs.nixlore.dev>
-In-Reply-To: <66547@nixpkgs.nixlore.dev>
-References: <66547@nixpkgs.nixlore.dev>
+Subject: Re: Do something about supporting Canon (pixma) scanners
+Date: Wed, 14 Aug 2019 03:08:08 +0000
+Message-ID: <66514.c521085136@nixpkgs.nixlore.dev>
+In-Reply-To: <66514@nixpkgs.nixlore.dev>
+References: <66514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66547#issuecomment-521070175
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66514#issuecomment-521085136
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel something (incredibly sloppy) like this seems to work for building:
-```
-~/nixpkgs> cat test.nix
-{
-  mysqlSupport ? true,
-  oracleSupport ? false,
-  odbcSupport ? true,
-  postgresqlSupport ? true,
-  tdsSupport ? false
-}:
-let
-  pkgs = import <nixpkgs> {};
-in
-with pkgs;
-
-stdenv.mkDerivation {
-  pname = "qt5-sqldrivers";
-  version = (import <nixpkgs/pkgs/development/libraries/qt-5/5.12/srcs.nix> { inherit fetchurl; mirror = "https://download.qt.io"; }).qtbase.version;
-
-  src = (import <nixpkgs/pkgs/development/libraries/qt-5/5.12/srcs.nix> { inherit fetchurl; mirror = "https://download.qt.io"; }).qtbase.src;
-
-  sourceRoot = "qtbase-everywhere-src-5.12.0/src/plugins/sqldrivers";
-
-  nativeBuildInputs = [ qt5.qmake ];
-  buildInputs =
-    lib.optional mysqlSupport mysql.connector-c ++
-    lib.optional oracleSupport oracle-instantclient ++
-    lib.optional odbcSupport unixODBC ++
-    lib.optional postgresqlSupport postgresql ++
-    lib.optional tdsSupport freetds
-  ;
-}
-```
+I think I jumped the gun on this one. `simple-scan` seems to see my scanner just fine, for some reason I _assumed_ it wouldn't work.
