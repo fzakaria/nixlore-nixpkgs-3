@@ -1,86 +1,29 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopass: 1.8.6 -> unstable-2019-07-31
-Date: Thu, 15 Aug 2019 22:16:43 +0000
-Message-ID: <66697.patch.6e8c005d013c@nixpkgs.nixlore.dev>
-In-Reply-To: <66697@nixpkgs.nixlore.dev>
-References: <66697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: fix build
+Date: Thu, 15 Aug 2019 22:19:46 +0000
+Message-ID: <66670.r275698356@nixpkgs.nixlore.dev>
+In-Reply-To: <66670@nixpkgs.nixlore.dev>
+References: <66670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66697/commits/6e8c005d013ce3cd2025429e55450716e1b2daa8
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66670#pullrequestreview-275698356
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gopass/default.nix | 44 +++++++++++++-------------
- 1 file changed, 22 insertions(+), 22 deletions(-)
+`nix-review` passes on NixOS
+diff LGTM
 
-diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
-index 41a0d6eb7a5a..c6286c806bbf 100644
---- a/pkgs/tools/security/gopass/default.nix
-+++ b/pkgs/tools/security/gopass/default.nix
-@@ -1,41 +1,41 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, git, gnupg, xclip, wl-clipboard, makeWrapper }:
-+{ stdenv, buildGoModule, fetchFromGitHub
-+, git, gnupg
-+, wl-clipboard, xclip
-+, makeWrapper }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "gopass";
--  version = "1.8.6";
-+  version = "8c7b4a250052d401722b6cbf9308b23a3d3d5661";
-+  src = fetchFromGitHub {
-+    owner = "gopasspw";
-+    repo = "gopass";
-+    rev = version;
-+    sha256 = "1n1xrswypl30vqppw85jsnl412cgpwch35npgsbakkm2lr4z8qja";
-+  };
- 
-   goPackagePath = "github.com/gopasspw/gopass";
-+  modSha256 = "0ijj5sc2q9fx94slxxzqnx97f833pk48a0jfvq9dk9y9biszf2q4";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  src = fetchFromGitHub {
--    owner = "gopasspw";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "0v3sx9hb03bdn4rvsv2r0jzif6p1rx47hrkpsbnwva31k396mck2";
--  };
--
--  wrapperPath = stdenv.lib.makeBinPath ([
-+  makeFlags = [
-+    "PREFIX=${placeholder ''out''}"
-+  ];
-+  
-+  wrapperPath = with stdenv.lib; makeBinPath ([
-     git
-     gnupg
-     xclip
-   ] ++ stdenv.lib.optional stdenv.isLinux wl-clipboard);
- 
--  postInstall = ''
--    mkdir -p \
--      $bin/share/bash-completion/completions \
--      $bin/share/zsh/site-functions \
--      $bin/share/fish/vendor_completions.d
--    $bin/bin/gopass completion bash > $bin/share/bash-completion/completions/_gopass
--    $bin/bin/gopass completion zsh  > $bin/share/zsh/site-functions/_gopass
--    $bin/bin/gopass completion fish > $bin/share/fish/vendor_completions.d/gopass.fish
--  '';
--
-   postFixup = ''
--    wrapProgram $bin/bin/gopass \
-+    wrapProgram $out/bin/gopass \
-       --prefix PATH : "${wrapperPath}"
-   '';
- 
-+  # Use makefile installPhase for completions
-+  installPhase = null;
-+
-   meta = with stdenv.lib; {
-     description     = "The slightly more awesome Standard Unix Password Manager for Teams. Written in Go.";
-     homepage        = https://www.gopass.pw/;
+Not really related to the goal of the PR but, I don't like the implications of the rstudioWrapper for this package. If someone wants to install RStudio (gui), AND use some of the other binaries, they can't without having package conflicts. 
+```
+$ nix-env -f ./nixpkgs/ -iA rstudio -iA rstudioWrapper
+installing 'RStudio-1.2.1335'
+installing 'RStudio-1.2.1335-wrapper'
+building '/nix/store/fwnv4i16qngwxw75w4qb3d3ggjxpwp4g-user-environment.drv'...
+error: packages '/nix/store/v5avxdcq94ar8m5m93x13zjni5xriqqw-RStudio-1.2.1335-wrapper/bin/rstudio' and '/nix/store/0vsrmdk0x8b9q51bqw0imn18mp2v90hd-RStudio-1.2.1335/bin/rstudio' have the same priority 5; use 'nix-env --set-flag priority NUMBER INSTALLED_PKGNAME' to change the priority of one of the conflicting packages (0 being the highest priority)
+builder for '/nix/store/fwnv4i16qngwxw75w4qb3d3ggjxpwp4g-user-environment.drv' failed with exit code 1
+error: build of '/nix/store/fwnv4i16qngwxw75w4qb3d3ggjxpwp4g-user-environment.drv' failed
+```
+
+I feel like the Wrapped version (at the very least) should be re-exporting the binaries, so that you can do either one or the other, but don't need both
