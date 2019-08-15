@@ -1,35 +1,22 @@
-From: "Allan Espinosa" <allan.espinosa@outlook.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 0.30.0 -> 0.35.0
-Date: Thu, 15 Aug 2019 19:44:12 +0000
-Message-ID: <66691.patch.bb1c15f7f0eb@nixpkgs.nixlore.dev>
-In-Reply-To: <66691@nixpkgs.nixlore.dev>
-References: <66691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: use wrapQtApp
+Date: Thu, 15 Aug 2019 19:57:07 +0000
+Message-ID: <66684.rc314472997@nixpkgs.nixlore.dev>
+In-Reply-To: <66684.rc314440015@nixpkgs.nixlore.dev>
+References: <66684@nixpkgs.nixlore.dev> <66684.rc314440015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66691/commits/bb1c15f7f0eb3669c069ce5e13c82687328ecae0
-X-GitHub-Login: aespinosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66684#discussion_r314472997
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+> @@ -4,6 +4,7 @@
+>  , withGUI ? true
+>    , qtbase ? null
+>    , qtmultimedia ? null
+> +  , wrapQtAppsHook ? null
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index d5a6f3915f2e..61d47cf907bc 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,9 +2,9 @@
- 
- buildGoPackage rec {
-   name = "skaffold-${version}";
--  version = "0.30.0";
--  # rev is the 0.30.0 commit, mainly for skaffold version command output
--  rev = "fe31429012110e6fd70f97971288bd266ba95bed";
-+  version = "0.35.0";
-+  # rev is the 0.35.0 commit, mainly for skaffold version command output
-+  rev = "1da7608f9eb21ebe722bc054584e591e4223a3dc";
- 
-   goPackagePath = "github.com/GoogleContainerTools/skaffold";
-   subPackages = ["cmd/skaffold"];
+either way, I don't have much of a preference. Just a slight preference :)
