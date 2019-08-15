@@ -1,15 +1,27 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.03] borgbackup: 1.1.9 -> 1.1.10
-Date: Thu, 15 Aug 2019 11:12:24 +0000
-Message-ID: <66656.c521606181@nixpkgs.nixlore.dev>
-In-Reply-To: <66656@nixpkgs.nixlore.dev>
-References: <66656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
+Date: Thu, 15 Aug 2019 11:13:31 +0000
+Message-ID: <66645.rc314265652@nixpkgs.nixlore.dev>
+In-Reply-To: <66645.patch.8abfbb93ddd0@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev> <66645.patch.8abfbb93ddd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66656#issuecomment-521606181
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r314265652
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, thanks.  The changelog is [here](https://github.com/borgbackup/borg/blob/1.1.10/docs/changes.rst#version-1110-2019-05-16).  As I'm intending to have a borg server running on the internet™, the point about hanging servers on certain extract operations _sounded_ relevant to me.  For reasons of "intend" I cannot claim to be directly affected, though.
+> diff --git a/pkgs/development/python-modules/easysnmp/default.nix b/pkgs/development/python-modules/easysnmp/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "easysnmp";
+> +  version = "0.2.5";
+> +
+> +  # See https://github.com/kamakazikamikaze/easysnmp/issues/108
+> +  disabled = !(pythonOlder "3.7");
+
+`pythonAtLeast "3.7"`?
