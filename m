@@ -1,17 +1,23 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: add mkUnset, mkOverrideUnset
-Date: Thu, 15 Aug 2019 11:55:47 +0000
-Message-ID: <63553.c521616082@nixpkgs.nixlore.dev>
-In-Reply-To: <63553@nixpkgs.nixlore.dev>
-References: <63553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: 10.3.15 -> 10.3.17
+Date: Thu, 15 Aug 2019 12:02:38 +0000
+Message-ID: <63355.c521617645@nixpkgs.nixlore.dev>
+In-Reply-To: <63355@nixpkgs.nixlore.dev>
+References: <63355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63553#issuecomment-521616082
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63355#issuecomment-521617645
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mkNotDef` got removed by https://github.com/NixOS/nixpkgs/commit/0e333688cea468a28516bf6935648c03ed62a7bb#diff-490491facef0aa6a6dbe8ffc5bd97097 , probably because the properties managed to be implemented without this attribute.
+> Why did you move `libmysqlclient.so` from `lib` to `lib/mysql`? It seems wrong.
 
-There is not justification specific to `mkNotDef`, only arguments about the efficiency of the module system.
+In package mariadb.connector-c file libmysqlclient.so located in lib/mysql/
+```
+ls -lah ./result/lib/mysql/ | grep libmysqlclient.so 
+lrwxrwxrwx 31 root root   13 янв  1  1970 libmysqlclient.so -> libmariadb.so
+```
+Made similarly here.
+Or is it wrong?
