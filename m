@@ -1,31 +1,33 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rstudio: fix build
-Date: Thu, 15 Aug 2019 09:09:39 +0000
-Message-ID: <66670.patch.5f10ab637753@nixpkgs.nixlore.dev>
-In-Reply-To: <66670@nixpkgs.nixlore.dev>
-References: <66670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.charInfo_width: init at 1.1.0
+Date: Thu, 15 Aug 2019 09:12:06 +0000
+Message-ID: <66671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66670/commits/5f10ab637753a9602d720a666f286c2f1cf6e5a5
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66671
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/rstudio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-index 27c956dcd14e..f90e17a6065b 100644
---- a/pkgs/applications/editors/rstudio/default.nix
-+++ b/pkgs/applications/editors/rstudio/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     sha256 = "19x000m3jwnkqgi6ic81lkzyjvvxcfacw2j0vcfcaknvvagzhyhb";
-   };
- 
--  hunspellDictionaries = with stdenv.lib; filter isDerivation (attrValues hunspellDicts);
-+  hunspellDictionaries = with stdenv.lib; filter isDerivation (unique (attrValues hunspellDicts));
- 
-   mathJaxSrc = fetchurl {
-     url = https://s3.amazonaws.com/rstudio-buildtools/mathjax-26.zip;
+This  package is needed by recent versions of the zed library.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66671
+base-commit: 63471161873a99b0a5c65ebddb02abd0950c7af5
