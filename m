@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3ql: 2.26 -> 3.2
-Date: Thu, 15 Aug 2019 16:42:05 +0000
-Message-ID: <66557.merged.1565887325@nixpkgs.nixlore.dev>
-In-Reply-To: <66557@nixpkgs.nixlore.dev>
-References: <66557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
+Date: Thu, 15 Aug 2019 16:43:31 +0000
+Message-ID: <66645.rc314397754@nixpkgs.nixlore.dev>
+In-Reply-To: <66645.patch.8abfbb93ddd0@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev> <66645.patch.8abfbb93ddd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66557
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r314397754
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bf23fbe443f8bdb4483c0064240958abef80a60.
+> diff --git a/pkgs/development/python-modules/easysnmp/default.nix b/pkgs/development/python-modules/easysnmp/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  buildInputs = [
+> +    pkgs.net_snmp
+> +    pkgs.openssl
+> +    pkgs.gcc
+> +    ipython
+> +  ];
+> +
+> +  patches = [./easysnmp.patch];
+
+since this patch is largely trying to fix tests, but the tests fail anyway, you should be able to remove
