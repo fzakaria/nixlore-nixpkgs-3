@@ -1,22 +1,44 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apfs-fuse: init at 20190723
-Date: Thu, 15 Aug 2019 20:14:37 +0000
-Message-ID: <66661.rc314479011@nixpkgs.nixlore.dev>
-In-Reply-To: <66661.patch.3b23c5fdf10f@nixpkgs.nixlore.dev>
-References: <66661@nixpkgs.nixlore.dev> <66661.patch.3b23c5fdf10f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smartgithg: 18.2.9 -> 19.1.1
+Date: Thu, 15 Aug 2019 20:14:56 +0000
+Message-ID: <66692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66661#discussion_r314479011
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66692
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/apfs-fuse/default.nix b/pkgs/tools/filesystems/apfs-fuse/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, fetchFromGitHub, fuse3, bzip2, zlib, attr, cmake }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "apfs-fuse-${version}";
+###### Motivation for this change
+noticed it was broken (bad sha) while reviewing another package.
 
-Please use `pname = "apfs-fuse";` as `name = "${name}-${version}";` is already implied.
+bumped version while at it
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jraygauthier
+```
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/66692
+1 package were build:
+smartgithg
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66692
+base-commit: f426173e30d2f7dcc151b3d67a29ee6e8ca39c1a
