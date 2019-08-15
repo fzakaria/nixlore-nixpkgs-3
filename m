@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-maintenance-mode: init at 0.13.1
-Date: Thu, 15 Aug 2019 07:52:23 +0000
-Message-ID: <64520.c521550845@nixpkgs.nixlore.dev>
-In-Reply-To: <64520@nixpkgs.nixlore.dev>
-References: <64520@nixpkgs.nixlore.dev>
+Subject: Re: Git package unnecessarily depends on GCC
+Date: Thu, 15 Aug 2019 13:23:46 +0000
+Message-ID: <64350.c521639023@nixpkgs.nixlore.dev>
+In-Reply-To: <64350@nixpkgs.nixlore.dev>
+References: <64350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64520#issuecomment-521550845
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64350#issuecomment-521639023
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build django-maintenance-mode
+I think this issue can be closed, right?
