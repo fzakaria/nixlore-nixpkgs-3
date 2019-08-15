@@ -1,19 +1,27 @@
-From: "jarjee" <jarjee@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mongodb: 3.4.10 -> 4.0.12
-Date: Thu, 15 Aug 2019 00:25:18 +0000
-Message-ID: <40082.c521467627@nixpkgs.nixlore.dev>
-In-Reply-To: <40082@nixpkgs.nixlore.dev>
-References: <40082@nixpkgs.nixlore.dev>
+Date: Thu, 15 Aug 2019 06:27:22 +0000
+Message-ID: <40082.rc314187744@nixpkgs.nixlore.dev>
+In-Reply-To: <40082.patch.2934f0464161@nixpkgs.nixlore.dev>
+References: <40082@nixpkgs.nixlore.dev> <40082.patch.2934f0464161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082#issuecomment-521467627
-X-GitHub-Login: jarjee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082#discussion_r314187744
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current state of this PR: I have 4.0, 3.6 and 3.4 building on OSX now :tada:. They don't seem to build in sandbox mode, I'm not sure if this is a problem / how to resolve this.
+> diff --git a/nixos/tests/mongodb.nix b/nixos/tests/mongodb.nix
+> @@ -12,29 +12,76 @@ in {
+> [...]
+> +
+> +  };
+> +
+>    testScript = ''
+> -    startAll;
+> -    $one->waitForUnit("mongodb.service");
+> -    $one->succeed("mongo -u nixtest -p nixtest nixtest ${testQuery}") =~ /hello/ or die;
+> +         $v3_4->start;
 
-The other things that I'd like to do:
-- [x] Update v4_0 to use 4.0.12
-- [x] Clean up the nix functions, since there are variables that I'm pretty sure aren't actually being used in the builds
+I think it would be better to have generic testScript, that's version independent.
