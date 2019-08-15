@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] varnish5: fix build
-Date: Thu, 15 Aug 2019 15:16:19 +0000
-Message-ID: <66564.c521678909@nixpkgs.nixlore.dev>
-In-Reply-To: <66564@nixpkgs.nixlore.dev>
-References: <66564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.typing: 3.6.6 -> 3.7.4
+Date: Thu, 15 Aug 2019 15:18:42 +0000
+Message-ID: <66678.c521679785@nixpkgs.nixlore.dev>
+In-Reply-To: <66678@nixpkgs.nixlore.dev>
+References: <66678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66564#issuecomment-521678909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66678#issuecomment-521679785
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build varnish5Packages varnish4Packages
+@GrahamcOfBorg build pythonPackages.typing-extensions
