@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: use wrapQtApp
-Date: Thu, 15 Aug 2019 19:59:55 +0000
-Message-ID: <66684.r275638519@nixpkgs.nixlore.dev>
-In-Reply-To: <66684@nixpkgs.nixlore.dev>
-References: <66684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.furl
+Date: Thu, 15 Aug 2019 20:01:29 +0000
+Message-ID: <66675.r275639221@nixpkgs.nixlore.dev>
+In-Reply-To: <66675@nixpkgs.nixlore.dev>
+References: <66675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66684#pullrequestreview-275638519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66675#pullrequestreview-275639221
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,12 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
-binaries seem to all work
-leaf package
+
+```
+[7 built, 10 copied (2.5 MiB), 0.5 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/66675
+4 package were build:
+python27Packages.furl python27Packages.orderedmultidict python37Packages.furl python37Packages.orderedmultidict
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
