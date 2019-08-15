@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Thu, 15 Aug 2019 13:12:49 +0000
-Message-ID: <65222.c521635750@nixpkgs.nixlore.dev>
-In-Reply-To: <65222@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt: use qt5's mkDerivation
+Date: Thu, 15 Aug 2019 14:03:27 +0000
+Message-ID: <65482.c521652470@nixpkgs.nixlore.dev>
+In-Reply-To: <65482@nixpkgs.nixlore.dev>
+References: <65482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-521635750
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65482#issuecomment-521652470
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Redo rebase again?
+What theme package is used, and how is it installed?
