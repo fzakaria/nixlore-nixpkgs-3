@@ -1,31 +1,19 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginx: fix failure to serve on aliases with regex captures
-Date: Thu, 15 Aug 2019 15:36:35 +0000
-Message-ID: <66532.rc314368917@nixpkgs.nixlore.dev>
-In-Reply-To: <66532.rc314256301@nixpkgs.nixlore.dev>
-References: <66532@nixpkgs.nixlore.dev> <66532.rc314256301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] vscode-extensions.ms-python.python: 2019.6.24221 -> 2019.8.29288
+Date: Thu, 15 Aug 2019 15:49:41 +0000
+Message-ID: <66501.c521691098@nixpkgs.nixlore.dev>
+In-Reply-To: <66501@nixpkgs.nixlore.dev>
+References: <66501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66532#discussion_r314368917
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66501#issuecomment-521691098
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/nix-etag-1.x.patch b/pkgs/servers/http/nginx/nix-etag-1.x.patch
-> @@ -0,0 +1,167 @@
-> [...]
-> ++
-> ++        ngx_memcpy(etag->value.data, ptr1, etag->value.len);
-> ++    } else {
-> ++        etag->value.data = ngx_pnalloc(r->pool, NGX_OFF_T_LEN + NGX_TIME_T_LEN + 3);
-> ++
-> ++        if (etag->value.data == NULL) {
-> ++            etag->hash = 0;
-> ++            if (real != NULL) ngx_free(real);
-
-`ngx_free` is just an alias for `free` of the corresponding C library, from http://www.open-std.org/JTC1/SC22/wg14/www/docs/n1124.pdf section 7.20.3.2:
-
-> If ptr is a null pointer, no action occurs.
-
-So we don't need to do explicit checks like this.
+Tried a basic `dotnetBuildPackage` and I'm getting
+```
+ms-python-language-server-unstable> __________________________________________________
+ms-python-language-server-unstable> /build/Impl/Microsoft.Python.LanguageServer.csproj: error : /build/Impl/Microsoft.Python.LanguageServer.csproj: The default XML namespace of the project must be the MSBuild XML namespace. If the project is authored in the MSBuild 2003 format, please add xmlns="http://schemas.microsoft.com/developer/msbuild/2003" to the <Project> element. If the project has been authored in the old 1.0 or 1.2 format, please convert it to MSBuild 2003 format.  
+```
