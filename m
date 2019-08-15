@@ -1,28 +1,40 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AppImage: No such file or directory
-Date: Thu, 15 Aug 2019 22:00:12 +0000
-Message-ID: <66696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.8.6 -> unstable-2019-07-31
+Date: Thu, 15 Aug 2019 22:16:42 +0000
+Message-ID: <66697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66696
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66697
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Same issue as https://github.com/NixOS/nixpkgs/issues/46900 and https://github.com/tycho01/nix-config/issues/35 for running [Tusk AppImage](https://github.com/klaussinani/tusk/releases). Not resolved by https://github.com/NixOS/nixpkgs/pull/45973
+###### Motivation for this change
+Mostly just to get feedback on how to build the new version built with module support.
 
-```
-❯ appimage-run tusk-0.23.0-i386.AppImage
-/nix/store/w7y7691aqa1yqdxaw88r7jwzfdl2z3rj-appimage-exec: line 35: cd: /home/tyler/.cache/appimage-run/f61a146a3243c4e887878c0ca899010892b56a7b6405038e2716453d449dc390//squashfs-root: No such file or directory
-/nix/store/w7y7691aqa1yqdxaw88r7jwzfdl2z3rj-appimage-exec: line 43: /home/tyler/.cache/appimage-run/f61a146a3243c4e887878c0ca899010892b56a7b6405038e2716453d449dc390/AppRun: No such file or directory
-```
+cc: @worldofpeace
 
-@BenBals did you have any luck?
+Here's the **failing** build log: https://gist.github.com/colemickens/e0f7be3c350a583bb9c69b6caa9b73f2
 
-**Additional context**
-Alternate approach is to package per https://github.com/NixOS/nixpkgs/issues/46382
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/66696
+GitHub: https://github.com/NixOS/nixpkgs/pull/66697
+base-commit: 8279e5faab54f68fc0129792ef6401e6ad231015
