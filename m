@@ -1,15 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPackages.clippy: init at rust-1.36.0
-Date: Thu, 15 Aug 2019 16:13:43 +0000
-Message-ID: <66681.c521699599@nixpkgs.nixlore.dev>
-In-Reply-To: <66681@nixpkgs.nixlore.dev>
-References: <66681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
+Date: Thu, 15 Aug 2019 16:31:11 +0000
+Message-ID: <66645.rc314393018@nixpkgs.nixlore.dev>
+In-Reply-To: <66645.rc314266186@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev> <66645.rc314266186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66681#issuecomment-521699599
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r314393018
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we build `rustfmt` in the same way (i.e. from the `rustc` source tarball)?
+> diff --git a/pkgs/development/python-modules/easysnmp/default.nix b/pkgs/development/python-modules/easysnmp/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    termcolor
+> +    pkgs.net_snmp
+> +  ];
+> +
+> +  buildInputs = [
+> +    pkgs.net_snmp
+> +    pkgs.openssl
+> +    pkgs.gcc
+
+for darwin it's clang. However, more importantly, it should be inherited from stdenv.cc. This line should be unnecessary
