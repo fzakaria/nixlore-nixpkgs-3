@@ -1,15 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.typing: 3.6.6 -> 3.7.4
-Date: Thu, 15 Aug 2019 15:18:42 +0000
-Message-ID: <66678.c521679785@nixpkgs.nixlore.dev>
-In-Reply-To: <66678@nixpkgs.nixlore.dev>
-References: <66678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.furl
+Date: Thu, 15 Aug 2019 15:19:55 +0000
+Message-ID: <66675.rc314360272@nixpkgs.nixlore.dev>
+In-Reply-To: <66675.patch.6f8e0c7a649b@nixpkgs.nixlore.dev>
+References: <66675@nixpkgs.nixlore.dev> <66675.patch.6f8e0c7a649b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66678#issuecomment-521679785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66675#discussion_r314360272
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.typing-extensions
+> diff --git a/pkgs/development/python-modules/furl/default.nix b/pkgs/development/python-modules/furl/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, buildPythonPackage, fetchPypi, pythonPackages }:
+
+don't import pythonPackages, rather the individual python packages `flake8, six, orderedmultidict`
+```suggestion
+{ stdenv, buildPythonPackage, fetchPypi, flake8, six, orderedmultidict }:
+```
