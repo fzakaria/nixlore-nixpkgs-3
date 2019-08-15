@@ -1,19 +1,27 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] glibc: 2.27 -> 2.30 WIP
-Date: Thu, 15 Aug 2019 07:52:08 +0000
-Message-ID: <66528.rc314206729@nixpkgs.nixlore.dev>
-In-Reply-To: <66528.rc313598571@nixpkgs.nixlore.dev>
-References: <66528@nixpkgs.nixlore.dev> <66528.rc313598571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx: fix failure to serve on aliases with regex captures
+Date: Thu, 15 Aug 2019 10:36:12 +0000
+Message-ID: <66532.rc314256301@nixpkgs.nixlore.dev>
+In-Reply-To: <66532.patch.261f85d90b7d@nixpkgs.nixlore.dev>
+References: <66532@nixpkgs.nixlore.dev> <66532.patch.261f85d90b7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528#discussion_r314206729
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66532#discussion_r314256301
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/3.7/darwin-libutil.patch b/pkgs/development/interpreters/python/cpython/3.7/darwin-libutil.patch
-> @@ -0,0 +1,23 @@
-> +diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
+> diff --git a/pkgs/servers/http/nginx/nix-etag-1.x.patch b/pkgs/servers/http/nginx/nix-etag-1.x.patch
+> @@ -0,0 +1,167 @@
+> [...]
+> ++
+> ++        ngx_memcpy(etag->value.data, ptr1, etag->value.len);
+> ++    } else {
+> ++        etag->value.data = ngx_pnalloc(r->pool, NGX_OFF_T_LEN + NGX_TIME_T_LEN + 3);
+> ++
+> ++        if (etag->value.data == NULL) {
+> ++            etag->hash = 0;
+> ++            if (real != NULL) ngx_free(real);
 
-python3 is now required for building glibc. When python is built in bootstrap phase fetchpatch causes infinite recursion. I've solved this by including patch in nixpkgs source. Other ideas are welcomed.
+In other places you don't do a `NULL` check (and apparently at least `glibc` version of `free` is OK with `free(NULL)`) — why is this place different?
