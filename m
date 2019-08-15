@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noti: 3.1.0 -> 3.2.0
-Date: Thu, 15 Aug 2019 20:28:16 +0000
-Message-ID: <66680.r275650786@nixpkgs.nixlore.dev>
-In-Reply-To: <66680@nixpkgs.nixlore.dev>
-References: <66680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: allow routes to overlap with other routes
+Date: Thu, 15 Aug 2019 20:57:46 +0000
+Message-ID: <66689.c521794946@nixpkgs.nixlore.dev>
+In-Reply-To: <66689@nixpkgs.nixlore.dev>
+References: <66689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66680#pullrequestreview-275650786
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66689#issuecomment-521794946
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM (minor suggestions)
-binaries seem to work
-leaf package
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I am the super wrong person to review this :x cc @flokli @andir
