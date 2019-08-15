@@ -1,35 +1,31 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rstudio: resolve conflicts
-Date: Thu, 15 Aug 2019 13:53:28 +0000
-Message-ID: <66679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rstudio: resolve conflicts
+Date: Thu, 15 Aug 2019 13:53:29 +0000
+Message-ID: <66679.patch.693b170ba423@nixpkgs.nixlore.dev>
+In-Reply-To: <66679@nixpkgs.nixlore.dev>
+References: <66679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66679/commits/693b170ba423707b199224e17c9c4a9ecebb53ca
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66679
-base-commit: ee30e62e348183c1804e842366fe75f7b7a12149
+ pkgs/applications/editors/rstudio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+index 27c956dcd14e..4ee54e139008 100644
+--- a/pkgs/applications/editors/rstudio/default.nix
++++ b/pkgs/applications/editors/rstudio/default.nix
+@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
+       mkdir dependencies/common/dictionaries
+       for dict in ${builtins.concatStringsSep " " hunspellDictionaries}; do
+         for i in "$dict/share/hunspell/"*; do
+-          ln -sv $i dependencies/common/dictionaries/
++          ln -svf $i dependencies/common/dictionaries/
+         done
+       done
+ 
