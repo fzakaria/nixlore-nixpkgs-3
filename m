@@ -1,55 +1,61 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-make: 0.21.0 -> 0.22.0
-Date: Thu, 15 Aug 2019 03:28:19 +0000
-Message-ID: <66659.patch.db3f4a3149d1@nixpkgs.nixlore.dev>
-In-Reply-To: <66659@nixpkgs.nixlore.dev>
-References: <66659@nixpkgs.nixlore.dev>
+Subject: pythonPackages.typing-extensions fails to build
+Date: Thu, 15 Aug 2019 04:04:17 +0000
+Message-ID: <66660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66659/commits/db3f4a3149d1d58e9cd162a8572c3cb2060e58da
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66660
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-make/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+**Describe the bug**
+```
+❯ nix build nixpkgs.pythonPackages.typing-extensions
+builder for '/nix/store/v3syy9pmjjylh0bmqhzlsh55gidnv87c-python2.7-typing_extensions-3.7.4.drv' failed with exit code 1; last 10 log lines:
+  adding 'typing_extensions-3.7.4.dist-info/top_level.txt'
+  adding 'typing_extensions-3.7.4.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  installing
+  /build/typing_extensions-3.7.4/dist /build/typing_extensions-3.7.4
+  DEPRECATION: Python 2.7 will reach the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 won't be maintained after that date. A future version of pip will drop support for Python 2.7.
+  Processing ./typing_extensions-3.7.4-py2-none-any.whl
+  Collecting typing>=3.7.4 (from typing-extensions==3.7.4)
+    ERROR: Could not find a version that satisfies the requirement typing>=3.7.4 (from typing-extensions==3.7.4) (from versions: none)
+  ERROR: No matching distribution found for typing>=3.7.4 (from typing-extensions==3.7.4)
+[0 built (1 failed)]
+error: build of '/nix/store/v3syy9pmjjylh0bmqhzlsh55gidnv87c-python2.7-typing_extensions-3.7.4.drv' failed
+```
 
-diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
-index 56f550e37a21..92e21bfc00e3 100644
---- a/pkgs/development/tools/rust/cargo-make/default.nix
-+++ b/pkgs/development/tools/rust/cargo-make/default.nix
-@@ -2,7 +2,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-make";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src =
-     let
-@@ -10,11 +10,11 @@ rustPlatform.buildRustPackage rec {
-         owner = "sagiegurari";
-         repo = pname;
-         rev = version;
--        sha256 = "02hxf0mbk4nj9ja1z70k8fskh1kl3pixwy7gx0si5fbp9rmn04wk";
-+        sha256 = "13nl370immbhjarc0vfzrsflml3alh2f2zrh4znbks4yc3yp790z";
-       };
-       cargo-lock = fetchurl {
--        url = "https://gist.githubusercontent.com/xrelkd/e4c9c7738b21f284d97cb7b1d181317d/raw/b6017fd825b52987ac7c3b65620917e5d567312b/cargo-make-Cargo.lock";
--        sha256 = "15ajxza58bbviwjxl98c0z89w4430902j0z46b594nbm02kv2ad9";
-+        url = "https://gist.githubusercontent.com/xrelkd/e4c9c7738b21f284d97cb7b1d181317d/raw/d31cfb3598d0a2886abd4d2ed43a02d493c8de8c/cargo-make-Cargo.lock";
-+        sha256 = "08fzl98d277n9xn3hrg9jahkqwdjfi5saajsppwzdbb3l7xw4jh2";
-       };
-     in
-     runCommand "cargo-make-src" {} ''
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoSha256 = "1fsfjavad1cbq1xvck2j5vyppxck606cpmqrwbs4fjvdmlbgx3gp";
-+  cargoSha256 = "0gj4a15slxnp31mlfgh57h3cwv0lnw5gdmkrmmj79migi96i5i6y";
- 
-   # Some tests fail because they need network access.
-   # However, Travis ensures a proper build.
+```
+nix-repl> lib.version
+"19.09pre188239.c0e56afddbc"
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Get the latest nixpkgs-unstable channel
+2. Try to build pythonPackages.typing-extensions
+
+**Expected behavior**
+typing-extensions should build without error.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.2.0-2-amd64, Debian GNU/Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(swim): `"nixpkgs-19.09pre188239.c0e56afddbc"`
+ - nixpkgs: `/home/swim/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66660
