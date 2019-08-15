@@ -1,16 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.03] borgbackup: 1.1.9 -> 1.1.10
-Date: Thu, 15 Aug 2019 11:18:20 +0000
-Message-ID: <66656.c521607572@nixpkgs.nixlore.dev>
-In-Reply-To: <66656@nixpkgs.nixlore.dev>
-References: <66656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
+Date: Thu, 15 Aug 2019 11:20:11 +0000
+Message-ID: <66645.r275375092@nixpkgs.nixlore.dev>
+In-Reply-To: <66645@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66656#issuecomment-521607572
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#pullrequestreview-275375092
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test borgbackup
-@GrahamcOfBorg build borgbackup
+Changes requested.
+
+You believe correctly ;)
+
+Looks good overall, just a few changes.
