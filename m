@@ -1,33 +1,40 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages/ena: 2.0.2 -> 2.1.2
-Date: Thu, 15 Aug 2019 07:48:31 +0000
-Message-ID: <66666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages/ena: 2.0.2 -> 2.1.2
+Date: Thu, 15 Aug 2019 07:48:32 +0000
+Message-ID: <66666.patch.4522648d0e0e@nixpkgs.nixlore.dev>
+In-Reply-To: <66666@nixpkgs.nixlore.dev>
+References: <66666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66666/commits/4522648d0e0e2b65318e85453153ca41ad2f7817
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Unbreak for newer kernels.
-https://hydra.nixos.org/eval/1536115?filter=ena.x86_64-linux&compare=1536056&full=1#tabs-still-fail
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66666
-base-commit: e8c04bb367933159bb25cad2af3894c73249752d
+ pkgs/os-specific/linux/ena/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+index 495cd49e3f48..9b5d82b9f7b3 100644
+--- a/pkgs/os-specific/linux/ena/default.nix
++++ b/pkgs/os-specific/linux/ena/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, kernel }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.0.2";
++  version = "2.1.2";
+   name = "ena-${version}-${kernel.version}";
+ 
+   src = fetchFromGitHub {
+     owner = "amzn";
+     repo = "amzn-drivers";
+     rev = "ena_linux_${version}";
+-    sha256 = "0vb8s0w7ddwajk5gj5nqqlqc63p8p556f9ccwviwda2zvgqmk2pb";
++    sha256 = "1dp1q99m2x8hq99his6n62yw0v1lbzrlyv67w1ndc774m2k77r5w";
+   };
+ 
+   hardeningDisable = [ "pic" ];
