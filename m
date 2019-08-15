@@ -1,17 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quassel: use wrapQtAppsHook for the client
-Date: Thu, 15 Aug 2019 14:05:37 +0000
-Message-ID: <66550.c521653208@nixpkgs.nixlore.dev>
-In-Reply-To: <66550@nixpkgs.nixlore.dev>
-References: <66550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx: fix failure to serve on aliases with regex captures
+Date: Thu, 15 Aug 2019 15:28:06 +0000
+Message-ID: <66532.rc314364566@nixpkgs.nixlore.dev>
+In-Reply-To: <66532.patch.261f85d90b7d@nixpkgs.nixlore.dev>
+References: <66532@nixpkgs.nixlore.dev> <66532.patch.261f85d90b7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66550#issuecomment-521653208
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66532#discussion_r314364566
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It does still use Qt, but it appears that all its Qt dependencies are compile-time -- there's apparently no run-time dependency on any plugins, and obviously not on any style engines or other GUI components.
+> diff --git a/pkgs/servers/http/nginx/nix-etag-1.x.patch b/pkgs/servers/http/nginx/nix-etag-1.x.patch
+> @@ -0,0 +1,167 @@
+> [...]
+> ++        if (real == NULL) {
+> ++            return NGX_OK;
+> ++        }
+> ++    }
+> + 
+> +     etag = ngx_list_push(&r->headers_out.headers);
+> +     if (etag == NULL) {
+> ++        ngx_free(real);
 
-IIRC, it doesn't link `libQt5Gui.so`, so this sounds good.
+If you do `NULL` checks before `free`, this seems reachable without setting `real` when `path` is `NULL`
