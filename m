@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-enter: add --silent to suppress activation script output
-Date: Thu, 15 Aug 2019 08:22:27 +0000
-Message-ID: <66588.merged.1565857347@nixpkgs.nixlore.dev>
-In-Reply-To: <66588@nixpkgs.nixlore.dev>
-References: <66588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove all instances of nix-env -i without -A in the NixOS manual
+Date: Thu, 15 Aug 2019 08:30:22 +0000
+Message-ID: <66668.r275314625@nixpkgs.nixlore.dev>
+In-Reply-To: <66668@nixpkgs.nixlore.dev>
+References: <66668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66588
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66668#pullrequestreview-275314625
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08749c48604061a2b37ff246c2b0ee090da51440.
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
