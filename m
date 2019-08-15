@@ -1,36 +1,22 @@
-From: "Sean Haugh" <sean@lfo.team>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.typing: 3.6.6 -> 3.7.4
-Date: Thu, 15 Aug 2019 13:37:36 +0000
-Message-ID: <66678.patch.15b6e9781fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <66678@nixpkgs.nixlore.dev>
-References: <66678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slurm: 19.05.1.2 -> 19.05.2.1
+Date: Thu, 15 Aug 2019 13:41:10 +0000
+Message-ID: <66649.r275433205@nixpkgs.nixlore.dev>
+In-Reply-To: <66649@nixpkgs.nixlore.dev>
+References: <66649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66678/commits/15b6e9781fa0974d2823d8b173c477f5b1581d18
-X-GitHub-Login: sphaugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66649#pullrequestreview-275433205
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/typing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/typing/default.nix b/pkgs/development/python-modules/typing/default.nix
-index 5c5ecd8949a2..51e634d2439b 100644
---- a/pkgs/development/python-modules/typing/default.nix
-+++ b/pkgs/development/python-modules/typing/default.nix
-@@ -5,11 +5,11 @@ let
- 
- in buildPythonPackage rec {
-   pname = "typing";
--  version = "3.6.6";
-+  version = "3.7.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4027c5f6127a6267a435201981ba156de91ad0d1d98e9ddc2aa173453453492d";
-+    sha256 = "1kj4kvkh89psajxlyb72rm5fr7w70yb32zkj2h174arsz325wxjk";
-   };
- 
-   # Error for Python3.6: ImportError: cannot import name 'ann_module'
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
