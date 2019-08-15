@@ -1,27 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginx: fix failure to serve on aliases with regex captures
-Date: Thu, 15 Aug 2019 15:28:06 +0000
-Message-ID: <66532.rc314364566@nixpkgs.nixlore.dev>
-In-Reply-To: <66532.patch.261f85d90b7d@nixpkgs.nixlore.dev>
-References: <66532@nixpkgs.nixlore.dev> <66532.patch.261f85d90b7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] vscode-extensions.ms-python.python: 2019.6.24221 -> 2019.8.29288
+Date: Thu, 15 Aug 2019 15:32:13 +0000
+Message-ID: <66501.c521684832@nixpkgs.nixlore.dev>
+In-Reply-To: <66501@nixpkgs.nixlore.dev>
+References: <66501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66532#discussion_r314364566
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66501#issuecomment-521684832
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/nix-etag-1.x.patch b/pkgs/servers/http/nginx/nix-etag-1.x.patch
-> @@ -0,0 +1,167 @@
-> [...]
-> ++        if (real == NULL) {
-> ++            return NGX_OK;
-> ++        }
-> ++    }
-> + 
-> +     etag = ngx_list_push(&r->headers_out.headers);
-> +     if (etag == NULL) {
-> ++        ngx_free(real);
+@eadwu yeah, I can nix-prefetch this file from AWS us-east-1, but can't nix-prefetch it from my machine in Kyiv. OTOH, the regular download works fine (firefox). I can't say what is this issue about... I've seen a thread about Nix Fastly binary cache behaving same for some users.
 
-If you do `NULL` checks before `free`, this seems reachable without setting `real` when `path` is `NULL`
+I found this in their `.nuspec` file:
+```
+<projectUrl>https://github.com/Microsoft/python-language-server</projectUrl>
+```
+Bunch of DLLs is probably .NET core disttrib
