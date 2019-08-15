@@ -1,16 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Consider adding validation to container (host)names
-Date: Thu, 15 Aug 2019 06:16:16 +0000
-Message-ID: <66663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: Fix build error on darwin
+Date: Thu, 15 Aug 2019 06:20:38 +0000
+Message-ID: <66651.c521529123@nixpkgs.nixlore.dev>
+In-Reply-To: <66651@nixpkgs.nixlore.dev>
+References: <66651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66663
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66651#issuecomment-521529123
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discourse.nixos.org/t/how-to-debug-a-failing-container/3260/2
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/66663
+Looks good for me, but i have no MacOS to check
