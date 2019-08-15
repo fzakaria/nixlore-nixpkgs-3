@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] varnish5: fix build
-Date: Thu, 15 Aug 2019 17:36:20 +0000
-Message-ID: <66564.c521728807@nixpkgs.nixlore.dev>
-In-Reply-To: <66564@nixpkgs.nixlore.dev>
-References: <66564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 1.2.1 -> 1.3.0
+Date: Thu, 15 Aug 2019 18:18:40 +0000
+Message-ID: <66677.c521743021@nixpkgs.nixlore.dev>
+In-Reply-To: <66677@nixpkgs.nixlore.dev>
+References: <66677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66564#issuecomment-521728807
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66677#issuecomment-521743021
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pkgsCross.armv7l-hf-multiplatform.varnish4
-@GrahamcOfBorg build pkgsCross.armv7l-hf-multiplatform.varnish5
-@GrahamcOfBorg build pkgsCross.armv7l-hf-multiplatform.varnish6
-@GrahamcOfBorg build pkgsCross.armv7l-hf-multiplatform.varnish4Packages
-@GrahamcOfBorg build pkgsCross.armv7l-hf-multiplatform.varnish5Packages
-@GrahamcOfBorg build pkgsCross.armv7l-hf-multiplatform.varnish6Packages
-
-I applied your suggestions
+@ofborg build nixosTests.matrix-synapse
