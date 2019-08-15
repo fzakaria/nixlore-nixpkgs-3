@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] vscode-extensions.ms-python.python: 2019.6.24221 -> 2019.8.29288
-Date: Thu, 15 Aug 2019 12:21:06 +0000
-Message-ID: <66501.c521621848@nixpkgs.nixlore.dev>
-In-Reply-To: <66501@nixpkgs.nixlore.dev>
-References: <66501@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant doesn't build on master/unstable channels
+Date: Thu, 15 Aug 2019 12:27:31 +0000
+Message-ID: <66510.c521623415@nixpkgs.nixlore.dev>
+In-Reply-To: <66510@nixpkgs.nixlore.dev>
+References: <66510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66501#issuecomment-521621848
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66510#issuecomment-521623415
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not quite a problem here, but turns out there exist `ms-vscode.cpptools` and `ms-python.python`. I'd expect both to be under same namespace, probably even just `vscode-extensions.microsoft.{cpptools,python}`
+While the error is the same, it seems that the fix will probably look different, since it was introduced by a python update there… see the issue above.
