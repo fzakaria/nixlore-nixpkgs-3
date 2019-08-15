@@ -1,27 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.furl
-Date: Thu, 15 Aug 2019 20:01:29 +0000
-Message-ID: <66675.r275639221@nixpkgs.nixlore.dev>
-In-Reply-To: <66675@nixpkgs.nixlore.dev>
-References: <66675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apfs-fuse: init at 20190723
+Date: Thu, 15 Aug 2019 20:13:13 +0000
+Message-ID: <66661.rc314478522@nixpkgs.nixlore.dev>
+In-Reply-To: <66661.patch.07575544be71@nixpkgs.nixlore.dev>
+References: <66661@nixpkgs.nixlore.dev> <66661.patch.07575544be71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66675#pullrequestreview-275639221
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66661#discussion_r314478522
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1484,6 +1484,11 @@
+>      github = "eadwu";
+>      name = "Edmund Wu";
+>    };
+> +  ealasu = {
 
-`nix-review` passes on NixOS
-diff LGTM
-
-```
-[7 built, 10 copied (2.5 MiB), 0.5 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/66675
-4 package were build:
-python27Packages.furl python27Packages.orderedmultidict python37Packages.furl python37Packages.orderedmultidict
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Please have this as a separate commit, before the other.
