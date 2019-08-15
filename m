@@ -1,33 +1,15 @@
-From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@klandest.in>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/matrix-synapse: use notify instead of simple
-Date: Thu, 15 Aug 2019 13:26:02 +0000
-Message-ID: <66677.patch.9129da8bdbd9@nixpkgs.nixlore.dev>
-In-Reply-To: <66677@nixpkgs.nixlore.dev>
-References: <66677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustPackage: support cross-compilation to x86_64-pc-mingw32
+Date: Thu, 15 Aug 2019 13:28:31 +0000
+Message-ID: <66613.merged.1565875711@nixpkgs.nixlore.dev>
+In-Reply-To: <66613@nixpkgs.nixlore.dev>
+References: <66613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66677/commits/9129da8bdbd9a2f6de9bf53c8251664291f64015
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66613
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting with 1.3.0, matrix-synapse supports notifying
-systemd. Relevant PR: matrix-org/synapse#5732
----
- nixos/modules/services/misc/matrix-synapse.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-index 00c8e7408030..3eb649b08a2f 100644
---- a/nixos/modules/services/misc/matrix-synapse.nix
-+++ b/nixos/modules/services/misc/matrix-synapse.nix
-@@ -684,7 +684,7 @@ in {
-         fi
-       '';
-       serviceConfig = {
--        Type = "simple";
-+        Type = "notify";
-         User = "matrix-synapse";
-         Group = "matrix-synapse";
-         WorkingDirectory = cfg.dataDir;
+Merged into master as d13a1bc93a4ace5f3d26a037d672ff34a07860fb.
