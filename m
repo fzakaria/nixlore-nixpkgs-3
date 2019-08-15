@@ -1,38 +1,69 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ix: init at 20190815
-Date: Thu, 15 Aug 2019 14:59:56 +0000
-Message-ID: <66682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ix: init at 20190815
+Date: Thu, 15 Aug 2019 14:59:57 +0000
+Message-ID: <66682.patch.8e4b08105279@nixpkgs.nixlore.dev>
+In-Reply-To: <66682@nixpkgs.nixlore.dev>
+References: <66682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66682/commits/8e4b08105279e63b89a9e8c552b2bfaee0f763a8
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds cli client for http://ix.io.
-
-Was not able to find a license.
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66682
-base-commit: ae15177adec5c01cb707ecd0d3f998e8fa556404
+ pkgs/tools/misc/ix/default.nix  | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/misc/ix/default.nix
+
+diff --git a/pkgs/tools/misc/ix/default.nix b/pkgs/tools/misc/ix/default.nix
+new file mode 100644
+index 000000000000..fdbd7611dce5
+--- /dev/null
++++ b/pkgs/tools/misc/ix/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, makeWrapper, curl }:
++
++stdenv.mkDerivation rec {
++  pname = "ix";
++  version = "20190815";
++
++  src = fetchurl {
++    url = "http://ix.io/client";
++    sha256 =  "0xc2s4s1aq143zz8lgkq5k25dpf049dw253qxiav5k7d7qvzzy57";
++  };
++
++  buildInputs = [ makeWrapper ];
++
++  phases = [ "installPhase" "fixupPhase" ];
++
++  installPhase = ''
++    install -Dm +x $src $out/bin/ix
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/ix --prefix PATH : "${stdenv.lib.makeBinPath [ curl ]}"
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "http://ix.io";
++    description = "Command line pastebin";
++    maintainers = with maintainers; [ asymmetric ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24253c9225d3..28e2a11906bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3970,6 +3970,8 @@ in
+ 
+   isync = callPackage ../tools/networking/isync { };
+ 
++  ix = callPackage ../tools/misc/ix { };
++
+   jaaa = callPackage ../applications/audio/jaaa { };
+ 
+   jackett = callPackage ../servers/jackett { };
