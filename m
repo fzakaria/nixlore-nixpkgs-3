@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix build for gimp-with-plugins against exiv2 0.27.1
-Date: Thu, 15 Aug 2019 12:36:08 +0000
-Message-ID: <64607.rc314288159@nixpkgs.nixlore.dev>
-In-Reply-To: <64607.patch.38b057f6ca65@nixpkgs.nixlore.dev>
-References: <64607@nixpkgs.nixlore.dev> <64607.patch.38b057f6ca65@nixpkgs.nixlore.dev>
+Date: Thu, 15 Aug 2019 12:40:34 +0000
+Message-ID: <64607.rc314289631@nixpkgs.nixlore.dev>
+In-Reply-To: <64607.rc314288159@nixpkgs.nixlore.dev>
+References: <64607@nixpkgs.nixlore.dev> <64607.rc314288159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607#discussion_r314288159
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607#discussion_r314289631
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  preConfigure = "./autogen.sh";
 
-Shouldn't `autoreconfHook` be able to do this?
+Possibly. There does not seem to be anything special in the file: https://github.com/sergiomb2/ufraw/blob/c65b4237dcb430fb274e4778afaf5df9a18e04e6/autogen.sh#L10-L13, so I would expect `autoreconf` to deal with it.
