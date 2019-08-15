@@ -1,18 +1,39 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mkAliasOptionModule doesn't work if the newly created option doesn't have any definitions
-Date: Thu, 15 Aug 2019 12:43:35 +0000
-Message-ID: <63693.c521627565@nixpkgs.nixlore.dev>
+Date: Thu, 15 Aug 2019 13:20:00 +0000
+Message-ID: <63693.c521637857@nixpkgs.nixlore.dev>
 In-Reply-To: <63693@nixpkgs.nixlore.dev>
 References: <63693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63693#issuecomment-521627565
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63693#issuecomment-521637857
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`MkAliasOptionModule` *should not* be bidirectional. The reason for that is that one option input might be valid for the renamed option but the opposite might not be true, and the original option input might break if it were to be computed with the newly added value.
+@nbp So we should replace this: https://github.com/NixOS/nixpkgs/blob/aa9d7eedf255724eab6a086a8a81dfd23a805c4b/lib/modules.nix#L721
 
-This matters if some module code needs time to migrate from one option name to another.
-I suggest to close this issue
+With something like
+```nix
+{
+  apply = x: throw "Option ${showOption from} has been renamed to
+    ${showOption to}, which you should reference instead.";
+}
+```
+
+?
+
+So this would forbid the *use* of the original option (in addition to it already warning when the original option is defined). I think that would make sense, though it might have some annoying consequences for third-party modules (and our own too, because it might be hard to get rid of all original option usages).
+
+So maybe something like this instead:
+```nix
+{
+  apply = x: lib.warn "Option ${showOption from} has been renamed to
+    ${showOption to}, which you should reference instead." (use (toOf config));
+}
+```
+
+This then at least suggests that there might be some problems with the config (the potential non-bidirectional equality of renamed options).
+
+Ping @rycee @Profpatsch
