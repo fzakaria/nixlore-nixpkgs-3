@@ -1,28 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: 10.3.15 -> 10.3.17
-Date: Thu, 15 Aug 2019 12:06:19 +0000
-Message-ID: <63355.rc314279228@nixpkgs.nixlore.dev>
-In-Reply-To: <63355.rc314255130@nixpkgs.nixlore.dev>
-References: <63355@nixpkgs.nixlore.dev> <63355.rc314255130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: add mkUnset, mkOverrideUnset
+Date: Thu, 15 Aug 2019 12:21:14 +0000
+Message-ID: <63553.r275397163@nixpkgs.nixlore.dev>
+In-Reply-To: <63553@nixpkgs.nixlore.dev>
+References: <63553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63355#discussion_r314279228
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63553#pullrequestreview-275397163
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/cmake-libmariadb-includedir.patch b/pkgs/servers/sql/mariadb/cmake-libmariadb-includedir.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> +@@ -5,13 +5,13 @@
-> + 
-> + static char *mariadb_progname;
-> + 
-> +-#define INCLUDE "-I@CMAKE_INSTALL_PREFIX@/@INSTALL_INCLUDEDIR@ -I@CMAKE_INSTALL_PREFIX@/@INSTALL_INCLUDEDIR@/mysql"
-> +-#define LIBS    "-L@CMAKE_INSTALL_PREFIX@/@INSTALL_LIBDIR@/ -lmariadb"
-> ++#define INCLUDE "-I@CMAKE_INSTALL_PREFIX_DEV@/@INSTALL_INCLUDEDIR@ -I@CMAKE_INSTALL_PREFIX_DEV@/@INSTALL_INCLUDEDIR@/mysql"
-> ++#define LIBS    "-L@CMAKE_INSTALL_PREFIX_DEV@/@INSTALL_LIBDIR@/ -lmariadb"
+Changes requested.
 
-But how should it be?
-Now mariadb.connector-c is used instead of mariadb.client.dev
+This code does not push down the `unset` property down to any attributes within, for the simple reason that there is no attribute within.
+
+The problem is that overriden properties are evaluated at the location of option declaration, and as such one cannot use `mkUnset` above a set of attribute to unset, like `mkOverride` or `mkIf`. Therefore the following test case would not work with the proposed patch:
+
+```
+{ options.foo.bar = mkOption { type = attrsOf int; … }
+  config = mkMerge {
+    (mkUnset)
+    ({ foo = mkUnset; })
+    # ({ foo.bar = mkUnset; })
+    # ({ foo.bar.alpha = mkUnset; })
+    ({ foo.bar.alpha = 1; })
+  };
+}
+```
