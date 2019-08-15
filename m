@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sanoid: mostly usable, problems with syncoid
-Date: Tue, 13 Aug 2019 10:21:52 +0000
-Message-ID: <12609.c520778533@nixpkgs.nixlore.dev>
-In-Reply-To: <12609@nixpkgs.nixlore.dev>
-References: <12609@nixpkgs.nixlore.dev>
+Subject: Re: Standard gentoo-like "use" flags across nixpkgs
+Date: Thu, 15 Aug 2019 06:09:37 +0000
+Message-ID: <12877.c521526956@nixpkgs.nixlore.dev>
+In-Reply-To: <12877@nixpkgs.nixlore.dev>
+References: <12877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12609#issuecomment-520778533
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12877#issuecomment-521526956
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you currently use?
+(triage) I think this will require an actual [RFC](https://github.com/NixOS/rfcs/) in order to move forward. Leaving open until someone actually writes it, though, so this issue can track the need to write down the RFC.
