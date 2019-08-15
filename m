@@ -1,21 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3ql: 2.26 -> 3.2
-Date: Thu, 15 Aug 2019 16:40:45 +0000
-Message-ID: <66557.r275539805@nixpkgs.nixlore.dev>
-In-Reply-To: <66557@nixpkgs.nixlore.dev>
-References: <66557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
+Date: Thu, 15 Aug 2019 16:41:27 +0000
+Message-ID: <66645.rc314396998@nixpkgs.nixlore.dev>
+In-Reply-To: <66645.patch.8abfbb93ddd0@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev> <66645.patch.8abfbb93ddd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66557#pullrequestreview-275539805
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r314396998
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/easysnmp/default.nix b/pkgs/development/python-modules/easysnmp/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +  patches = [./easysnmp.patch];
+> +
+> +  buildPhase = ''
+> +    python setup.py build --basedir=${pkgs.net_snmp}/bin
+> +  '';
+> +
+> +  installPhase= ''
 
-I ran `nix-review` and everything checked out. Visiting the existing `homepage` noted that the project now exists on github, as described by this PR.
-
-LGTM :+1:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+This installPhase largely does what the default buildPythonPackage installPhase does, you should just remove this altogether.
