@@ -1,38 +1,49 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "mb21" <mb21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mixxx: 2.2.1 -> 2.2.2
-Date: Fri, 16 Aug 2019 12:11:24 +0000
-Message-ID: <66715.patch.45a961fa5d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <66715@nixpkgs.nixlore.dev>
-References: <66715@nixpkgs.nixlore.dev>
+Subject: No SSL certificates in nix-shell --pure
+Date: Fri, 16 Aug 2019 12:20:13 +0000
+Message-ID: <66716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66715/commits/45a961fa5d8bbc811e45ad7b7596cebb49d0652c
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66716
+X-GitHub-Login: mb21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mixxx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
-index 6d186cccde34..bc7c2ff9a24f 100644
---- a/pkgs/applications/audio/mixxx/default.nix
-+++ b/pkgs/applications/audio/mixxx/default.nix
-@@ -8,13 +8,13 @@
- 
- mkDerivation rec {
-   name = "mixxx-${version}";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "mixxxdj";
-     repo = "mixxx";
-     rev = "release-${version}";
--    sha256 = "1q6c2wfpprsx7s7nz1w0mhm2yhikj54jxcv61kwylxx3n5k2na9r";
-+    sha256 = "0dmkvcsgq7abxqd4wms8c4w0mr5c53z7n5r8jgzp4swz9nmfjpfg";
-   };
- 
-   buildInputs = [
+On macOS, SSL certificates work when using `nix-shell`, but are non-existing in `nix-shell --pure`.
+
+**To Reproduce**
+```
+nix-shell -p curl --pure
+
+curl https://google.com
+curl: (77) error setting certificate verify locations:
+  CAfile: /no-cert-file.crt
+  CApath: none
+```
+
+But this doesn't seem limited to `curl`.
+
+
+
+**Metadata**
+`nix run nixpkgs.nix-info -c nix-info -m` output:
+
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.7.0, macOS 10.14.6`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(maurobieg): `"nixpkgs-19.09pre188239.c0e56afddbc"`
+ - nixpkgs: `/Users/maurobieg/.nix-defexpr/channels/nixpkgs`
+```
+
+Is this expected? If so, feel free to close this issue.
+
+Maybe related to https://github.com/NixOS/nix/issues/921?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66716
