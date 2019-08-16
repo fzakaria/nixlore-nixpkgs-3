@@ -1,12 +1,12 @@
 From: "Alex Branham" <alex.branham@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] firefox: 68.0.1 -> 68.0.2
-Date: Fri, 16 Aug 2019 17:12:01 +0000
-Message-ID: <66727.patch.75ae4a318aff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firefox-esr: 68.0.1esr -> 68.0.2esr
+Date: Fri, 16 Aug 2019 17:12:02 +0000
+Message-ID: <66727.patch.5ca29a98b2d7@nixpkgs.nixlore.dev>
 In-Reply-To: <66727@nixpkgs.nixlore.dev>
 References: <66727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66727/commits/75ae4a318aff1919d890274c0ffe617897d176d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66727/commits/5ca29a98b2d713cacad441faf691e9e0f0173124
 X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index f56154c27643..2ba6d1479d34 100644
+index 2ba6d1479d34..20509439d2fb 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -17,10 +17,10 @@ rec {
+@@ -99,10 +99,10 @@ rec {
  
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "68.0.1";
-+    ffversion = "68.0.2";
+   firefox-esr-68 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "68.0.1esr";
++    ffversion = "68.0.2esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "20rqfa5sdaagryk00iywnbap0bmhq1c74pfbxi3pq1cs52qs5nhjqn3xm6910zwcn5nw08i9qd5jkg5blvqrjzw780nh8qbrwsm3d4n";
-+      sha512 = "2xzakpb6mp9hjqkim353afv059i4zfpmhflhv3l3qzajgjz36cacbmp4bkn4cghinm8krhp8z02264ww0bcraryjjwn5q0dzljrha2w";
+-      sha512 = "27ncapq18rdlrf0kp5r09spcqazi0g8nbzbfxijs9pi3cvlkayagi3fbbzzq5jkn0n3j580vadc6v1v3zibvdwb5s3c6bz559a7nra2";
++      sha512 = "0dyjayrbcq6dg8vmzbf7303aixnhpd6r777chxpdvqq892rgvw5q4f8yfb6pr8j978hahn4dz968vzmi6sp40y3hf62hnzdqpzd2bx1";
      };
  
      patches = [
