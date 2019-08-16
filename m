@@ -1,27 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
-Date: Fri, 16 Aug 2019 17:12:49 +0000
-Message-ID: <66645.rc314811286@nixpkgs.nixlore.dev>
-In-Reply-To: <66645.rc314398514@nixpkgs.nixlore.dev>
-References: <66645@nixpkgs.nixlore.dev> <66645.rc314398514@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2019 17:13:57 +0000
+Message-ID: <66645.rc314811683@nixpkgs.nixlore.dev>
+In-Reply-To: <66645.rc314394313@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev> <66645.rc314394313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r314811286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r314811683
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/easysnmp/default.nix b/pkgs/development/python-modules/easysnmp/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  installPhase= ''
-> +    dst=$out/${python.sitePackages}
-> +    mkdir -p $dst
-> +    export PYTHONPATH="$dst:$PYTHONPATH"
-> +    python setup.py install --prefix=$out
-> +  '';
-> +
-> +  # I can't get tests to pass, even running by hand. This library needs maintenance.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1600,6 +1600,8 @@ in {
+>  
+>    dugong = callPackage ../development/python-modules/dugong {};
+>  
+> +  easysnmp = callPackage ../development/python-modules/easysnmp {};
 
-Seems odd reading it when you don't know who is saying it. idk. Don't feel strongly about this one.
+if there's ever a package added to python-modules with those names, then it will break.
