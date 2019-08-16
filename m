@@ -1,22 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
-Date: Fri, 16 Aug 2019 17:14:22 +0000
-Message-ID: <66645.rc314811833@nixpkgs.nixlore.dev>
-In-Reply-To: <66645.rc314394313@nixpkgs.nixlore.dev>
-References: <66645@nixpkgs.nixlore.dev> <66645.rc314394313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rls: tie version to rustc's
+Date: Fri, 16 Aug 2019 17:15:11 +0000
+Message-ID: <66728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r314811833
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66728
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1600,6 +1600,8 @@ in {
->  
->    dugong = callPackage ../development/python-modules/dugong {};
->  
-> +  easysnmp = callPackage ../development/python-modules/easysnmp {};
+###### Motivation for this change
 
-I'm fully aware that it will fall back to the pkgs namespace
+Save a PR to update rls after each rustc update.
+
+Idea from #66713
+
+###### Things done
+
+(tested on nixos-unstable, and then rebased on master)
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66728
+base-commit: 8a9b00f6d6676d5c899b39a5060b1a164a1fd480
