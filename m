@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: add isELFExec, isELFDyn, fix wrappers
-Date: Fri, 16 Aug 2019 21:07:47 +0000
-Message-ID: <66725.c522151877@nixpkgs.nixlore.dev>
-In-Reply-To: <66725@nixpkgs.nixlore.dev>
-References: <66725@nixpkgs.nixlore.dev>
+Subject: Re: Deprecated aliases should be annotated somehow to be obvious in `nix search` output
+Date: Fri, 16 Aug 2019 21:10:39 +0000
+Message-ID: <66731.c522152583@nixpkgs.nixlore.dev>
+In-Reply-To: <66731@nixpkgs.nixlore.dev>
+References: <66731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725#issuecomment-522151877
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66731#issuecomment-522152583
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many GTK apps are written in scripting languages like Python so narrowing it down to ELF by default would not make sense. If we added a way to making it parametric with `gappsMatchFile = "test -x"` default, I guess that would be fine.
+Ideally we could just hide the aliases completely, see https://github.com/NixOS/nix/issues/2113
