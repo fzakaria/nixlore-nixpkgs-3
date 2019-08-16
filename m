@@ -1,29 +1,41 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustfmt: use the src as defined by the git submodule in rust
-Date: Fri, 16 Aug 2019 16:58:46 +0000
-Message-ID: <66713.rc314806298@nixpkgs.nixlore.dev>
-In-Reply-To: <66713.rc314789124@nixpkgs.nixlore.dev>
-References: <66713@nixpkgs.nixlore.dev> <66713.rc314789124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] httplz: 1.5.0 -> 1.5.1
+Date: Fri, 16 Aug 2019 17:01:51 +0000
+Message-ID: <66726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66713#discussion_r314806298
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66726
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  name = "rustfmt-${version}";
-> +  inherit (rustc) version src;
-> +
-> +  # the rust source tarball already has all the dependencies vendored, no need to fetch them again
-> +  cargoVendorDir = "vendor";
-> +  preBuild = "pushd src/tools/rustfmt";
-> +  postBuild = "popd";
+###### Motivation for this change
+It's a minor update, it only updates the hyper-native-tls Rust dependency.
+https://github.com/thecoshman/http/releases/tag/v1.5.1
 
-```suggestion
-  preInstall = "popd";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+nix path-info -Sh ./result
+/nix/store/gfgd5kwpb6gxb1a61dlma71dyyqkhj73-httplz-1.5.0	  35.5M
+
+nix path-info -Sh ./result
+/nix/store/d3c2xzwynkwf8jlidp53psymqi5fx7bz-httplz-1.5.1	  35.5M
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66726
+base-commit: f426173e30d2f7dcc151b3d67a29ee6e8ca39c1a
