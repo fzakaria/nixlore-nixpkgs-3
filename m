@@ -1,46 +1,32 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] setup.sh introduce isELFExec, isELFDyn
-Date: Fri, 16 Aug 2019 16:58:42 +0000
-Message-ID: <66725.patch.e1b80a5a99a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wrapQtAppsHook: use isELFExec
+Date: Fri, 16 Aug 2019 16:58:43 +0000
+Message-ID: <66725.patch.88146a095f50@nixpkgs.nixlore.dev>
 In-Reply-To: <66725@nixpkgs.nixlore.dev>
 References: <66725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725/commits/e1b80a5a99a3013c6556ec2e2e73ef6ca8e8b80b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725/commits/88146a095f5040b5beb9612c63604493aefa9fd2
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These can be used to determine whether a ELF file with ELF header is an
-executable or shared library.
-
-We can't implement it in pure bash, as bash has problems with null
-bytes.
+This ensures we only wrap executables, not shared libraries
 ---
- pkgs/stdenv/generic/setup.sh | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index ebcedce60b87..311292169ecd 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -212,6 +212,18 @@ isELF() {
-     if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
- }
+diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+index e7d7d1326174..eb6e7715385c 100644
+--- a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+@@ -82,7 +82,7 @@ wrapQtAppsHook() {
  
-+# Return success if the specified file is an ELF object
-+# and its e_type is ET_EXEC (executable file)
-+isELFExec() {
-+    grep -ao -P '^\177ELF.{11}\x00\x02' "$1" >/dev/null
-+}
-+
-+# Return success if the specified file is an ELF object
-+# and its e_type is ET_DYN (shared object file)
-+isELFDyn() {
-+    grep -ao -P '^\177ELF.{11}\x00\x03' "$1" >/dev/null
-+}
-+
- # Return success if the specified file is a script (i.e. starts with
- # "#!").
- isScript() {
+         find "$targetDir" -executable -print0 | while IFS= read -r -d '' file
+         do
+-            isELF "$file" || continue
++            isELFExec "$file" || continue
+ 
+             if [ -f "$file" ]
+             then
