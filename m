@@ -1,19 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox 68.0.2
-Date: Fri, 16 Aug 2019 20:11:07 +0000
-Message-ID: <66727.r276148307@nixpkgs.nixlore.dev>
-In-Reply-To: <66727@nixpkgs.nixlore.dev>
-References: <66727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: add isELFExec, isELFDyn, fix wrappers
+Date: Fri, 16 Aug 2019 20:23:40 +0000
+Message-ID: <66725.rc314877365@nixpkgs.nixlore.dev>
+In-Reply-To: <66725.rc314817896@nixpkgs.nixlore.dev>
+References: <66725@nixpkgs.nixlore.dev> <66725.rc314817896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66727#pullrequestreview-276148307
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725#discussion_r314877365
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -212,6 +212,14 @@ isELF() {
+> [...]
+>  }
+>  
+> +isELFExec() {
+> +  grep -ao -P '^\177ELF.{11}\x00\x02' "$1" >/dev/null
+> +}
+> +
+> +isELFDyn() {
+> +  grep -ao -P '^\177ELF.{11}\x00\x03' "$1" >/dev/null
 
-Seems fine.  I used each for a while.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Thanks.
