@@ -1,67 +1,22 @@
-From: "Matt Smith" <matt@offtopica.uk>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubeless: init at 1.0.4
-Date: Fri, 16 Aug 2019 13:37:50 +0000
-Message-ID: <66720.patch.46750099c196@nixpkgs.nixlore.dev>
-In-Reply-To: <66720@nixpkgs.nixlore.dev>
-References: <66720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: Fix python stub template
+Date: Fri, 16 Aug 2019 14:08:57 +0000
+Message-ID: <66718.c522021975@nixpkgs.nixlore.dev>
+In-Reply-To: <66718@nixpkgs.nixlore.dev>
+References: <66718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66720/commits/46750099c196ec1eccc17b0aeb84486cb66b04c5
-X-GitHub-Login: 00-matt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66718#issuecomment-522021975
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubeless/default.nix   | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/kubeless/default.nix
+Notably, our tests didn’t catch that we introduced a broken path in the final bazel.
 
-diff --git a/pkgs/applications/networking/cluster/kubeless/default.nix b/pkgs/applications/networking/cluster/kubeless/default.nix
-new file mode 100644
-index 000000000000..a69dc8890a7b
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/kubeless/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "kubeless";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "kubeless";
-+    repo = "kubeless";
-+    rev = "v${version}";
-+    sha256 = "1f5w6kn9rsaxx9nf6kzyjkzm3s9ycy1c8h78hb61v4x915xd3040";
-+  };
-+  modSha256 = "1pw4pwb8z2kq474jjipjdivlrin5zvw8d2if4317b0w0wyp6isgd";
-+
-+  subPackages = [ "cmd/kubeless" ];
-+
-+  buildFlagsArray = ''
-+    -ldflags=-X github.com/kubeless/kubeless/pkg/version.Version=${version}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://kubeless.io";
-+    description = "The Kubernetes Native Serverless Framework";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ "00-matt" ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3ea05b72d68..d4420b580289 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19141,6 +19141,8 @@ in
- 
-   kubectl = callPackage ../applications/networking/cluster/kubectl { };
- 
-+  kubeless = callPackage ../applications/networking/cluster/kubeless { };
-+
-   k9s = callPackage ../applications/networking/cluster/k9s { };
- 
-   fluxctl = callPackage ../applications/networking/cluster/fluxctl { };
+We were able to find it by letting bazel self-extract and then grepping over the extracted repository, which found it in the main bazel `.jar` file (which you can then check with `strings` from binutils).
+This check needs to be added to our tests, no `/bin/env` should remain in the final bazel jar.
+
+I can provide instructions on how to implement such a test.
+
+cc @abbradar, this was originally introduced by https://github.com/NixOS/nixpkgs/pull/64903/files#diff-4746b81564a01e241a84d455575437e7R311 and slipped through review.
