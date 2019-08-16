@@ -1,27 +1,15 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix build for gimp-with-plugins against exiv2 0.27.1
-Date: Thu, 15 Aug 2019 22:39:44 +0000
-Message-ID: <64607.rc314526344@nixpkgs.nixlore.dev>
-In-Reply-To: <64607.rc314288159@nixpkgs.nixlore.dev>
-References: <64607@nixpkgs.nixlore.dev> <64607.rc314288159@nixpkgs.nixlore.dev>
+Subject: Re: Ensure coc extension plugins work out of the box
+Date: Fri, 16 Aug 2019 07:22:34 +0000
+Message-ID: <64560.c521913633@nixpkgs.nixlore.dev>
+In-Reply-To: <64560@nixpkgs.nixlore.dev>
+References: <64560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64607#discussion_r314526344
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64560#issuecomment-521913633
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ufraw/default.nix b/pkgs/applications/graphics/ufraw/default.nix
-> @@ -1,38 +1,72 @@
-> [...]
-> +    lcms2
-> +    lensfun
-> +    libjpeg
-> +    libtiff
-> +    zlib
->    ] ++ stdenv.lib.optional withGimpPlugin gimp;
->  
-> +  preConfigure = "./autogen.sh";
-
-Thanks, didn't know about that one.
+has anyone figured out how to make coc-python work ? I wanted to give the microsoft python LSP a spin but I am not comfortable with the dotnet ecosystem.
