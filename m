@@ -1,39 +1,31 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brave: fix path to brave in *.desktop file
-Date: Fri, 16 Aug 2019 15:01:43 +0000
-Message-ID: <66721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brave: fix path to brave in *.desktop file
+Date: Fri, 16 Aug 2019 15:01:44 +0000
+Message-ID: <66721.patch.82f02ce0c369@nixpkgs.nixlore.dev>
+In-Reply-To: <66721@nixpkgs.nixlore.dev>
+References: <66721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66721/commits/82f02ce0c3694529b53dc10df2e8ec2a50e8d30a
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-At some point the path to the Brave executable changed in the upstream *.desktop file from `/usr/bin/brave-browser` to `/usr/bin/brave-browser-stable` This prevents the search-and-replace used by the Brave Nix package from fixing the path to the Brave wrapper script. Thus, attempting to launch Brave via the *.desktop file, such as by using `rofi`, fails.
-
-This change updates the search-and-replace code in the Nix package so that it's able to fix the path, as it was doing before.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66721
-base-commit: 332a46b125cea8c0fa04e194da43f765908a2e02
+ pkgs/applications/networking/browsers/brave/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index dcf3224e2077..ca5d3d0b6657 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -119,7 +119,7 @@ stdenv.mkDerivation rec {
+ 
+       # Fix paths
+       substituteInPlace $out/share/applications/brave-browser.desktop \
+-          --replace /usr/bin/brave-browser $out/bin/brave
++          --replace /usr/bin/brave-browser-stable $out/bin/brave
+       substituteInPlace $out/share/gnome-control-center/default-apps/brave-browser.xml \
+           --replace /opt/brave.com $out/opt/brave.com
+       substituteInPlace $out/share/menu/brave-browser.menu \
