@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
-Date: Fri, 16 Aug 2019 19:08:21 +0000
-Message-ID: <66645.rc314854028@nixpkgs.nixlore.dev>
-In-Reply-To: <66645.rc314266036@nixpkgs.nixlore.dev>
-References: <66645@nixpkgs.nixlore.dev> <66645.rc314266036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] httplz: 1.5.0 -> 1.5.1
+Date: Fri, 16 Aug 2019 19:12:58 +0000
+Message-ID: <66726.c522120519@nixpkgs.nixlore.dev>
+In-Reply-To: <66726@nixpkgs.nixlore.dev>
+References: <66726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r314854028
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66726#issuecomment-522120519
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/easysnmp/default.nix b/pkgs/development/python-modules/easysnmp/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +  checkInputs = [
-> +    pytest
-> +    pytestcov
-> +    pytest-flake8
-> +    pytest-sugar
-> +    termcolor
-> +    pkgs.net_snmp
-
-`checkInputs` should get all `buildInputs` too
+@GrahamcOfBorg build httplz
