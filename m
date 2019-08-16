@@ -1,33 +1,29 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codimd: 1.4.0 -> 1.5.0
-Date: Fri, 16 Aug 2019 09:31:34 +0000
-Message-ID: <66711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codimd: 1.4.0 -> 1.5.0
+Date: Fri, 16 Aug 2019 09:31:35 +0000
+Message-ID: <66711.patch.2e9e060ac909@nixpkgs.nixlore.dev>
+In-Reply-To: <66711@nixpkgs.nixlore.dev>
+References: <66711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66711/commits/2e9e060ac909c4a055abb99e304a70814dca4704
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[New release](https://github.com/codimd/server/releases/tag/1.5.0)
-
-###### Things done
-Successfully tested everything under /features.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (x86_64-linux & aarch64-linux)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66711
-base-commit: 75e34adda525472fe2d082f0abef9243e86b69da
+ pkgs/servers/web-apps/codimd/default.nix  |   12 +-
+ pkgs/servers/web-apps/codimd/package.json |   16 +-
+ pkgs/servers/web-apps/codimd/yarn.lock    | 3853 ++++++++++++++++-----
+ pkgs/servers/web-apps/codimd/yarn.nix     | 3570 ++++++++++++++-----
+ 4 files changed, 5679 insertions(+), 1772 deletions(-)
+
+[nixlore: this patch is 463394 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/web-apps/codimd/default.nix b/pkgs/servers/web-apps/codimd/default.nix
+diff --git a/pkgs/servers/web-apps/codimd/package.json b/pkgs/servers/web-apps/codimd/package.json
+diff --git a/pkgs/servers/web-apps/codimd/yarn.lock b/pkgs/servers/web-apps/codimd/yarn.lock
+diff --git a/pkgs/servers/web-apps/codimd/yarn.nix b/pkgs/servers/web-apps/codimd/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/2e9e060ac909c4a055abb99e304a70814dca4704.patch
