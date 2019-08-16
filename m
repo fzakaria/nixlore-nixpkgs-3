@@ -1,36 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armadillo: 9.600.5 -> 9.600.6
-Date: Fri, 16 Aug 2019 20:48:19 +0000
-Message-ID: <66732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armadillo: 9.600.5 -> 9.600.6
+Date: Fri, 16 Aug 2019 20:48:20 +0000
+Message-ID: <66732.patch.f0a0c2ae61d7@nixpkgs.nixlore.dev>
+In-Reply-To: <66732@nixpkgs.nixlore.dev>
+References: <66732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66732/commits/f0a0c2ae61d772b1daaef9a5dae422e1bb1574f3
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Regular update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @knedlsepp @juliendehos
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66732
-base-commit: 21a9aa0fcc83871ef5dbc481e8bab58667a8b5ed
+ pkgs/development/libraries/armadillo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
+index f2b038aa3795..3b93a351f7f9 100644
+--- a/pkgs/development/libraries/armadillo/default.nix
++++ b/pkgs/development/libraries/armadillo/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, cmake, openblasCompat, superlu, hdf5 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "9.600.5";
++  version = "9.600.6";
+   name = "armadillo-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
+-    sha256 = "1gy2rb3klvzx833851qgsbh5k1ds5zffwk0rmy1k8b1g51jdd76x";
++    sha256 = "0wlk1yv9531vpvgja4cpy0sxykrn0p5w376kx86vl45b50yamx7g";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
