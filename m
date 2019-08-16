@@ -1,20 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix: 4.0.9 -> 4.0.11 & 4.2.3 -> 4.2.5
-Date: Fri, 16 Aug 2019 01:24:43 +0000
-Message-ID: <66701.c521851298@nixpkgs.nixlore.dev>
-In-Reply-To: <66701@nixpkgs.nixlore.dev>
-References: <66701@nixpkgs.nixlore.dev>
+Subject: Feature request (or bug?): make "enable allowUnfree" more clean about where $HOME is
+Date: Fri, 16 Aug 2019 01:40:36 +0000
+Message-ID: <66702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66701#issuecomment-521851298
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66702
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build zabbix42.agent
-@GrahamcOfBorg build zabbix42.server-mysql zabbix42.server-pgsql
-@GrahamcOfBorg build zabbix42.proxy-mysql zabbix42.proxy-pgsql zabbix42.proxy-sqlite
-@GrahamcOfBorg build zabbix40.agent
-@GrahamcOfBorg build zabbix40.server-mysql zabbix40.server-pgsql
-@GrahamcOfBorg build zabbix40.proxy-mysql zabbix40.proxy-pgsql zabbix40.proxy-sqlite
+I've often run `sudo nixos-rebuild switch` on a new install and gotten this message:
+```
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+```
+
+then did as it instructed to `~/.config/nixpkgs/config.nix`, without success, until I eventually figure out that `~` refers to `/root` in some scenarios.
+
+Would there be a reason to not replace `~` with a direct path in the error message?
+
+---
+
+(is this the right place for feature requests like this?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66702
