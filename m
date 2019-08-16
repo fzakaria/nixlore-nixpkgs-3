@@ -1,27 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustfmt: use the src as defined by the git submodule in rust
-Date: Fri, 16 Aug 2019 16:09:55 +0000
-Message-ID: <66713.rc314789124@nixpkgs.nixlore.dev>
-In-Reply-To: <66713.patch.4e5d4d5509f1@nixpkgs.nixlore.dev>
-References: <66713@nixpkgs.nixlore.dev> <66713.patch.4e5d4d5509f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: 7.9p1 -> 8.0p1
+Date: Fri, 16 Aug 2019 16:19:39 +0000
+Message-ID: <66708.rc314792651@nixpkgs.nixlore.dev>
+In-Reply-To: <66708.patch.dc257229606b@nixpkgs.nixlore.dev>
+References: <66708@nixpkgs.nixlore.dev> <66708.patch.dc257229606b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66713#discussion_r314789124
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66708#discussion_r314792651
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+> @@ -13,16 +13,16 @@ let
 > [...]
-> +rustPlatform.buildRustPackage rec {
-> +  name = "rustfmt-${version}";
-> +  inherit (rustc) version src;
-> +
-> +  # the rust source tarball already has all the dependencies vendored, no need to fetch them again
-> +  cargoVendorDir = "vendor";
-> +  preBuild = "pushd src/tools/rustfmt";
-> +  postBuild = "popd";
+>    };
+>  
+>  in
+>  with stdenv.lib;
+>  stdenv.mkDerivation rec {
+> -  pname = "openssh";
+> -  version = if hpnSupport then "7.8p1" else "7.9p1";
+> +  name = "openssh-${version}";
 
-This causes the checkPhase to test rustc instead of rustfmt. This might be the causes of the errors you encountered.
+What is the reason of moving away from ```pname```?
