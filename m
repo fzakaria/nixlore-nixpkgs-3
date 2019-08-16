@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] httplz: 1.5.0 -> 1.5.1
-Date: Fri, 16 Aug 2019 19:12:58 +0000
-Message-ID: <66726.c522120519@nixpkgs.nixlore.dev>
-In-Reply-To: <66726@nixpkgs.nixlore.dev>
-References: <66726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apfs-fuse: init at 20190723
+Date: Fri, 16 Aug 2019 19:34:13 +0000
+Message-ID: <66661.r276133016@nixpkgs.nixlore.dev>
+In-Reply-To: <66661@nixpkgs.nixlore.dev>
+References: <66661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66726#issuecomment-522120519
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66661#pullrequestreview-276133016
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build httplz
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
