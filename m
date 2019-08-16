@@ -1,49 +1,37 @@
-From: "mb21" <mb21@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No SSL certificates in nix-shell --pure
-Date: Fri, 16 Aug 2019 12:20:13 +0000
-Message-ID: <66716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 1.4.4 -> 1.5.1
+Date: Fri, 16 Aug 2019 12:30:49 +0000
+Message-ID: <66717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66716
-X-GitHub-Login: mb21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66717
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-On macOS, SSL certificates work when using `nix-shell`, but are non-existing in `nix-shell --pure`.
+Update the package to the latest version
 
-**To Reproduce**
-```
-nix-shell -p curl --pure
+###### Things done
 
-curl https://google.com
-curl: (77) error setting certificate verify locations:
-  CAfile: /no-cert-file.crt
-  CApath: none
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But this doesn't seem limited to `curl`.
+###### Notify maintainers
 
-
-
-**Metadata**
-`nix run nixpkgs.nix-info -c nix-info -m` output:
-
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.7.0, macOS 10.14.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2.2`
- - channels(maurobieg): `"nixpkgs-19.09pre188239.c0e56afddbc"`
- - nixpkgs: `/Users/maurobieg/.nix-defexpr/channels/nixpkgs`
-```
-
-Is this expected? If so, feel free to close this issue.
-
-Maybe related to https://github.com/NixOS/nix/issues/921?
+cc @vdemeester
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/66716
+GitHub: https://github.com/NixOS/nixpkgs/pull/66717
+base-commit: 96ec1bc7b79a77df8695ab94eb6ce28e5e4e52b0
