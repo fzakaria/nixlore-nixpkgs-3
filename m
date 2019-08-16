@@ -1,18 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "cristinecula" <cristinecula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] itk: 5.0.0 -> 5.0.1
-Date: Fri, 16 Aug 2019 08:14:57 +0000
-Message-ID: <66567.c521927439@nixpkgs.nixlore.dev>
-In-Reply-To: <66567@nixpkgs.nixlore.dev>
-References: <66567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartgithg: 18.2.9 -> 19.1.1
+Date: Fri, 16 Aug 2019 08:21:23 +0000
+Message-ID: <66692.r275828110@nixpkgs.nixlore.dev>
+In-Reply-To: <66692@nixpkgs.nixlore.dev>
+References: <66692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66567#issuecomment-521927439
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66692#pullrequestreview-275828110
+X-GitHub-Login: cristinecula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-Odd.
+I've tested this and it works!
 
-@GrahamcOfBorg build simpleitk
+Reviewed-by: cristinecula <cristinecula@users.noreply.github.com>
