@@ -1,17 +1,15 @@
-From: "delneg" <delneg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FSharp is out of date
-Date: Fri, 16 Aug 2019 15:13:42 +0000
-Message-ID: <60242.c522044925@nixpkgs.nixlore.dev>
-In-Reply-To: <60242@nixpkgs.nixlore.dev>
-References: <60242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
+Date: Fri, 16 Aug 2019 17:26:12 +0000
+Message-ID: <60422.c522087659@nixpkgs.nixlore.dev>
+In-Reply-To: <60422@nixpkgs.nixlore.dev>
+References: <60422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60242#issuecomment-522044925
-X-GitHub-Login: delneg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422#issuecomment-522087659
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on this ?
-I've tried compiling https://github.com/fsharp/fsharp/archive/4.5.0.tar.gz with pkgs.mono , but had not luck.
-Seems like the packaging has changed a lot.
+Nothing, except being unexpectedly busy lately. Thanks for the contribution!
