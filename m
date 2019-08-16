@@ -1,38 +1,54 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trezord: adding emulator support (plus test)
-Date: Fri, 16 Aug 2019 15:02:01 +0000
-Message-ID: <66722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trezord: adding emultor support
+Date: Fri, 16 Aug 2019 15:02:02 +0000
+Message-ID: <66722.patch.5712bea91b1b@nixpkgs.nixlore.dev>
+In-Reply-To: <66722@nixpkgs.nixlore.dev>
+References: <66722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66722/commits/5712bea91b1b5f01859a870c212ec520d644dc63
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding support for emulator feature in the trezord service. Also
-adding a test for it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66722
-base-commit: 332a46b125cea8c0fa04e194da43f765908a2e02
+ nixos/modules/services/hardware/trezord.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/trezord.nix b/nixos/modules/services/hardware/trezord.nix
+index c06a0665d02f..bb55cc2a9ad1 100644
+--- a/nixos/modules/services/hardware/trezord.nix
++++ b/nixos/modules/services/hardware/trezord.nix
+@@ -16,6 +16,22 @@ in {
+           Enable Trezor bridge daemon, for use with Trezor hardware bitcoin wallets.
+         '';
+       };
++
++      emulator.enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable Trezor emulator support.
++          '';
++       };
++
++      emulator.port = mkOption {
++        type = types.port;
++        default = 21324;
++        description = ''
++          Listening port for the Trezor emulator.
++          '';
++      };
+     };
+   };
+   
+@@ -44,7 +60,7 @@ in {
+       path = [];
+       serviceConfig = {
+         Type = "simple";
+-        ExecStart = "${pkgs.trezord}/bin/trezord-go";
++        ExecStart = "${pkgs.trezord}/bin/trezord-go ${optionalString cfg.emulator.enable "-e ${builtins.toString cfg.emulator.port}"}";
+         User = "trezord";
+       };
+     };
