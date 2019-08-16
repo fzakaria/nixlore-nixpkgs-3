@@ -1,22 +1,34 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartgithg: 18.2.9 -> 19.1.1
-Date: Fri, 16 Aug 2019 17:02:25 +0000
-Message-ID: <66692.c522080355@nixpkgs.nixlore.dev>
-In-Reply-To: <66692@nixpkgs.nixlore.dev>
-References: <66692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Firefox 68.0.2
+Date: Fri, 16 Aug 2019 17:12:00 +0000
+Message-ID: <66727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66692#issuecomment-522080355
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66727
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couldn't it be that the expected sha256 is simply incorrect? I obtain the exact same sha as @mmahut:
+###### Motivation for this change
+Upstream release
 
-```bash
-$ nix-prefetch-url https://www.syntevo.com/downloads/smartgit/smartgit-linux-19_1_1.tar.gz
-[47.7 MiB DL]
-path is '/nix/store/ifbgm8klj9lzccg59n5pym0dicki5xzn-smartgit-linux-19_1_1.tar.gz'
-0i0dvyy9d63f4hk8czlyk83ai0ywhqp7wbdkq3s87l7irwgs42jy
-```
+###### Things done
+
+My machine can't handle this build so I can't test much :-(
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66727
+base-commit: f426173e30d2f7dcc151b3d67a29ee6e8ca39c1a
