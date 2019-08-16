@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox: Virtual machines fail to start.
-Date: Fri, 16 Aug 2019 17:08:14 +0000
-Message-ID: <65564.c522082121@nixpkgs.nixlore.dev>
-In-Reply-To: <65564@nixpkgs.nixlore.dev>
-References: <65564@nixpkgs.nixlore.dev>
+Subject: Re: What's the difference between utillinux-1003.1-2008 and util-linux-2.33.1?
+Date: Fri, 16 Aug 2019 17:44:10 +0000
+Message-ID: <65812.c522093242@nixpkgs.nixlore.dev>
+In-Reply-To: <65812@nixpkgs.nixlore.dev>
+References: <65812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65564#issuecomment-522082121
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65812#issuecomment-522093242
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case this helps somebody:
-
-I added https://github.com/NixOS/nixpkgs/pull/66725. After using `wrapQtAppsHook` to wrap every executable (and only those, not the `.so` files present in `$out/libexec`), I tried to run the virtualbox tests again (with hardening disabled), see https://github.com/flokli/nixpkgs/commits/wrapqtappshook-virtualbox .
-
-The tests seem to not crash immediately anymore, but the virtual machines still didn't boot up. I did not yet start a machine interactively to investigate.
+Yeah this is confusing, but basically "util-linux-2.33.1" is the Linux upstream version, while "utillinux-1003.1-2008" is a compatibility package that is meant to work on non-Linux systems. This is mostly useful on macOS where we can't actually build the real util-linux, so we use a compatiblity version. Probably should update the name to be consistent.
