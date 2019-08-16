@@ -1,54 +1,58 @@
 From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trezord: adding emultor support
-Date: Fri, 16 Aug 2019 15:02:02 +0000
-Message-ID: <66722.patch.5712bea91b1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests: adding trezord
+Date: Fri, 16 Aug 2019 15:02:03 +0000
+Message-ID: <66722.patch.20ea4b6dd370@nixpkgs.nixlore.dev>
 In-Reply-To: <66722@nixpkgs.nixlore.dev>
 References: <66722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66722/commits/5712bea91b1b5f01859a870c212ec520d644dc63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66722/commits/20ea4b6dd37072f9c4d64c973f04b6ac5123d980
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/trezord.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/trezord.nix   | 20 ++++++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 nixos/tests/trezord.nix
 
-diff --git a/nixos/modules/services/hardware/trezord.nix b/nixos/modules/services/hardware/trezord.nix
-index c06a0665d02f..bb55cc2a9ad1 100644
---- a/nixos/modules/services/hardware/trezord.nix
-+++ b/nixos/modules/services/hardware/trezord.nix
-@@ -16,6 +16,22 @@ in {
-           Enable Trezor bridge daemon, for use with Trezor hardware bitcoin wallets.
-         '';
-       };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c24c8ae61a58..a79130371d92 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -256,6 +256,7 @@ in
+   tinydns = handleTest ./tinydns.nix {};
+   tor = handleTest ./tor.nix {};
+   transmission = handleTest ./transmission.nix {};
++  trezord = handleTest ./trezord.nix {};
+   udisks2 = handleTest ./udisks2.nix {};
+   upnp = handleTest ./upnp.nix {};
+   uwsgi = handleTest ./uwsgi.nix {};
+diff --git a/nixos/tests/trezord.nix b/nixos/tests/trezord.nix
+new file mode 100644
+index 000000000000..1c85bf539345
+--- /dev/null
++++ b/nixos/tests/trezord.nix
+@@ -0,0 +1,20 @@
++import ./make-test.nix ({ pkgs, ... }: {
++  name = "trezord";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ mmahut ];
++  };
 +
-+      emulator.enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Enable Trezor emulator support.
-+          '';
-+       };
++  nodes = {
++    machine = { ... }: {
++      services.trezord.enable = true;
++      services.trezord.emulator.enable = true;
++    };
++  };
 +
-+      emulator.port = mkOption {
-+        type = types.port;
-+        default = 21324;
-+        description = ''
-+          Listening port for the Trezor emulator.
-+          '';
-+      };
-     };
-   };
-   
-@@ -44,7 +60,7 @@ in {
-       path = [];
-       serviceConfig = {
-         Type = "simple";
--        ExecStart = "${pkgs.trezord}/bin/trezord-go";
-+        ExecStart = "${pkgs.trezord}/bin/trezord-go ${optionalString cfg.emulator.enable "-e ${builtins.toString cfg.emulator.port}"}";
-         User = "trezord";
-       };
-     };
++  testScript = ''
++    startAll;
++    $machine->waitForUnit("trezord.service");
++    $machine->waitForOpenPort(21325);
++    $machine->waitUntilSucceeds("curl -L http://localhost:21325/status/ | grep Version");
++  '';
++})
