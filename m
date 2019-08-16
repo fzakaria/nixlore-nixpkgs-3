@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hnix-0.6.1 is broken in master
-Date: Fri, 16 Aug 2019 17:55:08 +0000
-Message-ID: <66623.closed.1565978108@nixpkgs.nixlore.dev>
-In-Reply-To: <66623@nixpkgs.nixlore.dev>
-References: <66623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: Put surfaceless last
+Date: Fri, 16 Aug 2019 17:55:47 +0000
+Message-ID: <66569.c522097059@nixpkgs.nixlore.dev>
+In-Reply-To: <66569@nixpkgs.nixlore.dev>
+References: <66569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66623
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66569#issuecomment-522097059
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing while we wait for upstream response from https://gitlab.freedesktop.org/mesa/mesa/merge_requests/1672
