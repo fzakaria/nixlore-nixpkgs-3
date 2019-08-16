@@ -1,58 +1,41 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests: adding trezord
-Date: Fri, 16 Aug 2019 15:02:03 +0000
-Message-ID: <66722.patch.20ea4b6dd370@nixpkgs.nixlore.dev>
-In-Reply-To: <66722@nixpkgs.nixlore.dev>
-References: <66722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Bazel test shebangs
+Date: Fri, 16 Aug 2019 15:02:41 +0000
+Message-ID: <66723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66722/commits/20ea4b6dd37072f9c4d64c973f04b6ac5123d980
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66723
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/trezord.nix   | 20 ++++++++++++++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 nixos/tests/trezord.nix
+As suggested by @Profpatsch  in https://github.com/NixOS/nixpkgs/pull/66718#issuecomment-522021975 this PR adds a test to Bazel checking that shebangs have been patched appropriately.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c24c8ae61a58..a79130371d92 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -256,6 +256,7 @@ in
-   tinydns = handleTest ./tinydns.nix {};
-   tor = handleTest ./tor.nix {};
-   transmission = handleTest ./transmission.nix {};
-+  trezord = handleTest ./trezord.nix {};
-   udisks2 = handleTest ./udisks2.nix {};
-   upnp = handleTest ./upnp.nix {};
-   uwsgi = handleTest ./uwsgi.nix {};
-diff --git a/nixos/tests/trezord.nix b/nixos/tests/trezord.nix
-new file mode 100644
-index 000000000000..1c85bf539345
---- /dev/null
-+++ b/nixos/tests/trezord.nix
-@@ -0,0 +1,20 @@
-+import ./make-test.nix ({ pkgs, ... }: {
-+  name = "trezord";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ mmahut ];
-+  };
-+
-+  nodes = {
-+    machine = { ... }: {
-+      services.trezord.enable = true;
-+      services.trezord.emulator.enable = true;
-+    };
-+  };
-+
-+  testScript = ''
-+    startAll;
-+    $machine->waitForUnit("trezord.service");
-+    $machine->waitForOpenPort(21325);
-+    $machine->waitUntilSucceeds("curl -L http://localhost:21325/status/ | grep Version");
-+  '';
-+})
+This test flagged a few more instances of invalid python shebangs which are also fixed by this PR.
+
+###### Motivation for this change
+
+See https://github.com/NixOS/nixpkgs/pull/66718#issuecomment-522021975
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Profpatsch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66723
+base-commit: b32d6f1c1629fde344ad2f07fef1f37c38d07835
