@@ -1,17 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove all instances of nix-env -i without -A in the NixOS manual
-Date: Fri, 16 Aug 2019 15:07:26 +0000
-Message-ID: <66668.r276004741@nixpkgs.nixlore.dev>
-In-Reply-To: <66668@nixpkgs.nixlore.dev>
-References: <66668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trezord: adding emulator support (plus test)
+Date: Fri, 16 Aug 2019 15:08:21 +0000
+Message-ID: <66722.c522043052@nixpkgs.nixlore.dev>
+In-Reply-To: <66722@nixpkgs.nixlore.dev>
+References: <66722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66668#pullrequestreview-276004741
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66722#issuecomment-522043052
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+@GrahamcOfBorg test trezord
