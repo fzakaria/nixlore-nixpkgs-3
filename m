@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: add isELFExec, isELFDyn, fix wrappers
-Date: Fri, 16 Aug 2019 17:33:43 +0000
-Message-ID: <66725.c522090100@nixpkgs.nixlore.dev>
-In-Reply-To: <66725@nixpkgs.nixlore.dev>
-References: <66725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.36.0 -> 1.37.0
+Date: Fri, 16 Aug 2019 17:43:34 +0000
+Message-ID: <66714.c522093059@nixpkgs.nixlore.dev>
+In-Reply-To: <66714@nixpkgs.nixlore.dev>
+References: <66714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725#issuecomment-522090100
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66714#issuecomment-522093059
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems alright, but it may take a while for this fix to go through staging (and might miss the release-19.09 cutoff). It would be good if we can get a fix for https://github.com/NixOS/nixpkgs/issues/65564 that avoids mass rebuilds, perhaps just inlining "isELFExec" in wrap-qt-apps-hook.sh would work?
+Closing for https://github.com/NixOS/nixpkgs/pull/66714.
