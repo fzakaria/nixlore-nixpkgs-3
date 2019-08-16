@@ -1,56 +1,32 @@
 From: "Andreas Herrmann" <andreash87@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] bazel: patch #!/usr/bin/env bash
-Date: Fri, 16 Aug 2019 15:02:44 +0000
-Message-ID: <66723.patch.f6572b4e646e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] bazel: shebang-test: Test for all `bin/env ...`
+Date: Fri, 16 Aug 2019 15:02:45 +0000
+Message-ID: <66723.patch.1987d860070d@nixpkgs.nixlore.dev>
 In-Reply-To: <66723@nixpkgs.nixlore.dev>
 References: <66723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66723/commits/f6572b4e646ecfe6f836aef993bb0df874f0082d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66723/commits/1987d860070dfda0f6f6f877eb1d7b72fb985aa6
 X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To point to the custom bash instead of `/nix/store.../bin/env bash`.
+Fail on any form of `bin/env ...` shebang.
 ---
- .../tools/build-managers/bazel/default.nix            | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/tools/build-managers/bazel/shebang-test.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index c0ff09d09767..95617241c1b6 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -5,7 +5,7 @@
- , lr, xe, zip, unzip, bash, writeCBin, coreutils
- , which, gawk, gnused, gnutar, gnugrep, gzip, findutils
- # updater
--, python3, writeScript
-+, python27, python3, writeScript
- # Apple dependencies
- , cctools, libcxx, CoreFoundation, CoreServices, Foundation
- # Allow to independently override the jdks used to build and run respectively
-@@ -328,10 +328,11 @@ stdenv.mkDerivation rec {
-     '';
- 
-     genericPatches = ''
--      # Substitute python's stub shebang to plain python path. (see TODO add pr URL)
-+      # Substitute j2objc and objc wrapper's python shebang to plain python path.
-       # See also `postFixup` where python is added to $out/nix-support
--      substituteInPlace src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt \
--          --replace "#!/usr/bin/env python" "#!${python3}/bin/python"
-+      substituteInPlace tools/j2objc/j2objc_header_map.py --replace "$!/usr/bin/python2.7" "#!${python27}/bin/python"
-+      substituteInPlace tools/j2objc/j2objc_wrapper.py --replace "$!/usr/bin/python2.7" "#!${python27}/bin/python"
-+      substituteInPlace tools/objc/j2objc_dead_code_pruner.py --replace "$!/usr/bin/python2.7" "#!${python27}/bin/python"
- 
-       # md5sum is part of coreutils
-       sed -i 's|/sbin/md5|md5sum|' \
-@@ -343,6 +344,8 @@ stdenv.mkDerivation rec {
-         # Only files containing /bin are taken into account.
-         substituteInPlace "$path" \
-           --replace /bin/bash ${customBash}/bin/bash \
-+          --replace "/usr/bin/env bash" ${customBash}/bin/bash \
-+          --replace "/usr/bin/env python" ${python3}/bin/python \
-           --replace /usr/bin/env ${coreutils}/bin/env \
-           --replace /bin/true ${coreutils}/bin/true
-       done
+diff --git a/pkgs/development/tools/build-managers/bazel/shebang-test.nix b/pkgs/development/tools/build-managers/bazel/shebang-test.nix
+index 8610b036f2cc..fd94f97a7659 100644
+--- a/pkgs/development/tools/build-managers/bazel/shebang-test.nix
++++ b/pkgs/development/tools/build-managers/bazel/shebang-test.nix
+@@ -25,7 +25,7 @@ let
+       check_shebangs() {
+         local dir="$1"
+         { grep -Re '#!/usr/bin' $dir && FAIL=1; } || true
+-        { grep -Re '#![^[:space:]]*/bin/env python' $dir && FAIL=1; } || true
++        { grep -Re '#![^[:space:]]*/bin/env' $dir && FAIL=1; } || true
+       }
+       BAZEL_EXTRACTED=${extracted bazel}/install
+       check_shebangs $BAZEL_EXTRACTED
