@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
-Date: Sat, 17 Aug 2019 07:39:46 +0000
-Message-ID: <65247.r276227819@nixpkgs.nixlore.dev>
-In-Reply-To: <65247@nixpkgs.nixlore.dev>
-References: <65247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-hardkernel: 4.14.120-160 -> 4.14.133-166
+Date: Sat, 17 Aug 2019 08:05:37 +0000
+Message-ID: <65282.c522215437@nixpkgs.nixlore.dev>
+In-Reply-To: <65282@nixpkgs.nixlore.dev>
+References: <65282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#pullrequestreview-276227819
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65282#issuecomment-522215437
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: abbradar <abbradar@users.noreply.github.com>
+(Upstream released an incremented version (166) immediately after 165, apparently with the same tarball. So, I just bumped that version here with an extra little commit.)
