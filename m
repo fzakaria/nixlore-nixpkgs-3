@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
-Date: Fri, 16 Aug 2019 17:26:48 +0000
-Message-ID: <60422.merged.1565976408@nixpkgs.nixlore.dev>
-In-Reply-To: <60422@nixpkgs.nixlore.dev>
-References: <60422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add support for booting as Xen dom0 on EFI systems
+Date: Sat, 17 Aug 2019 10:54:50 +0000
+Message-ID: <60485.c522227102@nixpkgs.nixlore.dev>
+In-Reply-To: <60485@nixpkgs.nixlore.dev>
+References: <60485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60485#issuecomment-522227102
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b750ebf1b3b4b45aea037c6bf6ac9f4faed4966f.
+Can you add a test for this?
