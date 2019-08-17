@@ -1,131 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] vscode-extensions.ms-python.python: 2019.6.24221 -> 2019.8.29288
-Date: Fri, 16 Aug 2019 13:52:37 +0000
-Message-ID: <66501.c522016359@nixpkgs.nixlore.dev>
-In-Reply-To: <66501@nixpkgs.nixlore.dev>
-References: <66501@nixpkgs.nixlore.dev>
+Subject: Re: pyprof2calltree is hard-coded to Python 2, fails for Python 3 profile results
+Date: Sat, 17 Aug 2019 13:41:17 +0000
+Message-ID: <66511.c522237930@nixpkgs.nixlore.dev>
+In-Reply-To: <66511@nixpkgs.nixlore.dev>
+References: <66511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66501#issuecomment-522016359
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66511#issuecomment-522237930
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it's missing files?
-```
-nixpkgs on  develop [⇣$] 
-➜ ls result/share/vscode-insiders/extensions/ms-python.python/languageServer.0.3.40
-'[Content_Types].xml'                                 System.IO.UnmanagedMemoryStream.dll
- createdump                                           System.Linq.dll
- cs                                                   System.Linq.Expressions.dll
- de                                                   System.Linq.Parallel.dll
- env-vars                                             System.Linq.Queryable.dll
- es                                                   System.Memory.dll
- fr                                                   System.Native.a
- get_search_paths.py                                  System.Native.so
- inspector.py                                         System.Net.dll
- it                                                   System.Net.Http.dll
- ja                                                   System.Net.HttpListener.dll
- ko                                                   System.Net.Http.Native.a
- libclrjit.so                                         System.Net.Http.Native.so
- libcoreclr.so                                        System.Net.Mail.dll
- libcoreclrtraceptprovider.so                         System.Net.NameResolution.dll
- libdbgshim.so                                        System.Net.NetworkInformation.dll
- libhostfxr.so                                        System.Net.Ping.dll
- libhostpolicy.so                                     System.Net.Primitives.dll
- libmscordaccore.so                                   System.Net.Requests.dll
- libmscordbi.so                                       System.Net.Security.dll
- libsosplugin.so                                      System.Net.Security.Native.a
- libsos.so                                            System.Net.Security.Native.so
- Microsoft.CSharp.dll                                 System.Net.ServicePoint.dll
- Microsoft.Extensions.FileSystemGlobbing.dll          System.Net.Sockets.dll
- Microsoft.Python.Analysis.Core.dll                   System.Net.WebClient.dll
- Microsoft.Python.Analysis.Core.pdb                   System.Net.WebHeaderCollection.dll
- Microsoft.Python.Analysis.deps.json                  System.Net.WebProxy.dll
- Microsoft.Python.Analysis.dll                        System.Net.WebSockets.Client.dll
- Microsoft.Python.Analysis.pdb                        System.Net.WebSockets.dll
- Microsoft.Python.Core.dll                            System.Numerics.dll
- Microsoft.Python.Core.pdb                            System.Numerics.Vectors.dll
- Microsoft.Python.LanguageServer                      System.ObjectModel.dll
- Microsoft.Python.LanguageServer.deps.json            System.Private.CoreLib.dll
- Microsoft.Python.LanguageServer.dll                  System.Private.DataContractSerialization.dll
- Microsoft.Python.LanguageServer.pdb                  System.Private.Uri.dll
- Microsoft.Python.LanguageServer.runtimeconfig.json   System.Private.Xml.dll
- Microsoft.Python.Parsing.dll                         System.Private.Xml.Linq.dll
- Microsoft.Python.Parsing.pdb                         System.Reflection.DispatchProxy.dll
- Microsoft.VisualBasic.dll                            System.Reflection.dll
- Microsoft.VisualStudio.Threading.dll                 System.Reflection.Emit.dll
- Microsoft.VisualStudio.Validation.dll                System.Reflection.Emit.ILGeneration.dll
- Microsoft.Win32.Primitives.dll                       System.Reflection.Emit.Lightweight.dll
- Microsoft.Win32.Registry.dll                         System.Reflection.Extensions.dll
- mscorlib.dll                                         System.Reflection.Metadata.dll
- Nerdbank.Streams.dll                                 System.Reflection.Primitives.dll
- netstandard.dll                                      System.Reflection.TypeExtensions.dll
- Newtonsoft.Json.dll                                  System.Resources.Reader.dll
- package                                              System.Resources.ResourceManager.dll
- pl                                                   System.Resources.Writer.dll
- pt-BR                                                System.Runtime.CompilerServices.VisualC.dll
- Python-Language-Server-linux-x64.nuspec              System.Runtime.dll
- _rels                                                System.Runtime.Extensions.dll
- ru                                                   System.Runtime.Handles.dll
- scrape_module.py                                     System.Runtime.InteropServices.dll
- SignLayout.deps.json                                 System.Runtime.InteropServices.RuntimeInformation.dll
- sosdocsunix.txt                                      System.Runtime.InteropServices.WindowsRuntime.dll
- SOS.NETCore.dll                                      System.Runtime.Loader.dll
- StreamJsonRpc.dll                                    System.Runtime.Numerics.dll
- Stubs                                                System.Runtime.Serialization.dll
- System.AppContext.dll                                System.Runtime.Serialization.Formatters.dll
- System.Buffers.dll                                   System.Runtime.Serialization.Json.dll
- System.Collections.Concurrent.dll                    System.Runtime.Serialization.Primitives.dll
- System.Collections.dll                               System.Runtime.Serialization.Xml.dll
- System.Collections.Immutable.dll                     System.Security.AccessControl.dll
- System.Collections.NonGeneric.dll                    System.Security.Claims.dll
- System.Collections.Specialized.dll                   System.Security.Cryptography.Algorithms.dll
- System.ComponentModel.Annotations.dll                System.Security.Cryptography.Cng.dll
- System.ComponentModel.DataAnnotations.dll            System.Security.Cryptography.Csp.dll
- System.ComponentModel.dll                            System.Security.Cryptography.Encoding.dll
- System.ComponentModel.EventBasedAsync.dll            System.Security.Cryptography.Native.OpenSsl.a
- System.ComponentModel.Primitives.dll                 System.Security.Cryptography.Native.OpenSsl.so
- System.ComponentModel.TypeConverter.dll              System.Security.Cryptography.OpenSsl.dll
- System.Configuration.dll                             System.Security.Cryptography.Primitives.dll
- System.Console.dll                                   System.Security.Cryptography.X509Certificates.dll
- System.Core.dll                                      System.Security.dll
- System.Data.Common.dll                               System.Security.Principal.dll
- System.Data.dll                                      System.Security.Principal.Windows.dll
- System.Diagnostics.Contracts.dll                     System.Security.SecureString.dll
- System.Diagnostics.Debug.dll                         System.ServiceModel.Web.dll
- System.Diagnostics.DiagnosticSource.dll              System.ServiceProcess.dll
- System.Diagnostics.FileVersionInfo.dll               System.Text.Encoding.dll
- System.Diagnostics.Process.dll                       System.Text.Encoding.Extensions.dll
- System.Diagnostics.StackTrace.dll                    System.Text.RegularExpressions.dll
- System.Diagnostics.TextWriterTraceListener.dll       System.Threading.dll
- System.Diagnostics.Tools.dll                         System.Threading.Overlapped.dll
- System.Diagnostics.TraceSource.dll                   System.Threading.Tasks.Dataflow.dll
- System.Diagnostics.Tracing.dll                       System.Threading.Tasks.dll
- System.dll                                           System.Threading.Tasks.Extensions.dll
- System.Drawing.dll                                   System.Threading.Tasks.Parallel.dll
- System.Drawing.Primitives.dll                        System.Threading.Thread.dll
- System.Dynamic.Runtime.dll                           System.Threading.ThreadPool.dll
- System.Globalization.Calendars.dll                   System.Threading.Timer.dll
- System.Globalization.dll                             System.Transactions.dll
- System.Globalization.Extensions.dll                  System.Transactions.Local.dll
- System.Globalization.Native.so                       System.ValueTuple.dll
- System.IO.Compression.Brotli.dll                     System.Web.dll
- System.IO.Compression.dll                            System.Web.HttpUtility.dll
- System.IO.Compression.FileSystem.dll                 System.Windows.dll
- System.IO.Compression.Native.a                       System.Xml.dll
- System.IO.Compression.Native.so                      System.Xml.Linq.dll
- System.IO.Compression.ZipFile.dll                    System.Xml.ReaderWriter.dll
- System.IO.dll                                        System.Xml.Serialization.dll
- System.IO.FileSystem.AccessControl.dll               System.Xml.XDocument.dll
- System.IO.FileSystem.dll                             System.Xml.XmlDocument.dll
- System.IO.FileSystem.DriveInfo.dll                   System.Xml.XmlSerializer.dll
- System.IO.FileSystem.Primitives.dll                  System.Xml.XPath.dll
- System.IO.FileSystem.Watcher.dll                     System.Xml.XPath.XDocument.dll
- System.IO.IsolatedStorage.dll                        tr
- System.IO.MemoryMappedFiles.dll                      Typeshed
- System.IO.Pipelines.dll                              WindowsBase.dll
- System.IO.Pipes.AccessControl.dll                    zh-Hans
- System.IO.Pipes.dll                                  zh-Hant
-```
+@pmiddend My PR has been merged, does this solve the issue for you?
