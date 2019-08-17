@@ -1,27 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tree-sitter: init at 0.15.7
-Date: Sat, 17 Aug 2019 15:18:44 +0000
-Message-ID: <66758.rc314950218@nixpkgs.nixlore.dev>
-In-Reply-To: <66758.rc314949736@nixpkgs.nixlore.dev>
-References: <66758@nixpkgs.nixlore.dev> <66758.rc314949736@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2019 15:23:51 +0000
+Message-ID: <66758.c522246758@nixpkgs.nixlore.dev>
+In-Reply-To: <66758@nixpkgs.nixlore.dev>
+References: <66758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66758#discussion_r314950218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66758#issuecomment-522246758
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +  #   sha256 = sha256Js;
-> +  # };
-> +  # wasm = fetchDist {
-> +  #   file = "tree-sitter.wasm";
-> +  #   sha256 = sha256Wasm;
-> +  # };
-> +
-> +  # print all the grammar names mentioned in the fetch-fixtures script
-
-… and the other push, were I actually add the new file.
+@GrahamcOfBorg build tree-sitter
