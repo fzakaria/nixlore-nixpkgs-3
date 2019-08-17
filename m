@@ -1,39 +1,42 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] selinux: 2.7 -> 2.9
-Date: Sat, 17 Aug 2019 09:27:42 +0000
-Message-ID: <66748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] libsepol: 2.7 -> 2.9
+Date: Sat, 17 Aug 2019 09:27:43 +0000
+Message-ID: <66748.patch.ca2b2462ed18@nixpkgs.nixlore.dev>
+In-Reply-To: <66748@nixpkgs.nixlore.dev>
+References: <66748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748/commits/ca2b2462ed182f3d857e3ada01374f478f6a4161
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Bump to latest. Part of: #66528
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
-Closes: #56965
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66748
-base-commit: 1f3c2bcefe314553abd2ab571dd3b1fc8d987d35
+ pkgs/os-specific/linux/libsepol/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
+index e96ea01cce42..03bd0252c5ca 100644
+--- a/pkgs/os-specific/linux/libsepol/default.nix
++++ b/pkgs/os-specific/linux/libsepol/default.nix
+@@ -2,15 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsepol";
+-  version = "2.7";
+-  se_release = "20170804";
+-  se_url = "https://raw.githubusercontent.com/wiki/SELinuxProject/selinux/files/releases";
++  version = "2.9";
++  se_release = "20190315";
++  se_url = "https://github.com/SELinuxProject/selinux/releases/download";
+ 
+   outputs = [ "bin" "out" "dev" "man" ];
+ 
+   src = fetchurl {
+     url = "${se_url}/${se_release}/libsepol-${version}.tar.gz";
+-    sha256 = "1rzr90d3f1g5wy1b8sh6fgnqb9migys2zgpjmpakn6lhxkc3p7fn";
++    sha256 = "0p8x7w73jn1nysx1d7416wqrhbi0r6isrjxib7jf68fi72q14jx3";
+   };
+ 
+   nativeBuildInputs = [ flex ];
