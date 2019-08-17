@@ -1,28 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] itk: 5.0.0 -> 5.0.1
-Date: Sat, 17 Aug 2019 19:18:05 +0000
-Message-ID: <66567.c522263621@nixpkgs.nixlore.dev>
-In-Reply-To: <66567@nixpkgs.nixlore.dev>
-References: <66567@nixpkgs.nixlore.dev>
+Subject: Re: lua fails to build when cross-compiling
+Date: Sat, 17 Aug 2019 19:28:49 +0000
+Message-ID: <66742.c522264286@nixpkgs.nixlore.dev>
+In-Reply-To: <66742@nixpkgs.nixlore.dev>
+References: <66742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66567#issuecomment-522263621
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66742#issuecomment-522264286
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails on macos 10.13:
-```
-builder for '/nix/store/l9g39yk5rmqmpvwrp3pcc0342s8av45g-simpleitk-1.2.2.drv' failed with exit code 2; last 10 log lines:
-  [ 97%] Swig source to generate TCL wrapping
-  Scanning dependencies of target SimpleITKTclsh
-  [ 97%] Building CXX object Wrapping/Tcl/CMakeFiles/SimpleITKTclsh.dir/SimpleITKTCL_wrap.cxx.o
-  /tmp/nix-build-simpleitk-1.2.2.drv-0/source/build/Wrapping/Tcl/SimpleITKTCL_wrap.cxx:166:10: fatal error: 'tcl.h' file not found
-  #include <tcl.h>
-           ^~~~~~~
-  1 error generated.
-  make[2]: *** [Wrapping/Tcl/CMakeFiles/SimpleITKTclsh.dir/build.make:407: Wrapping/Tcl/CMakeFiles/SimpleITKTclsh.dir/SimpleITKTCL_wrap.cxx.o] Error 1
-  make[1]: *** [CMakeFiles/Makefile2:2554: Wrapping/Tcl/CMakeFiles/SimpleITKTclsh.dir/all] Error 2
-  make: *** [Makefile:152: all] Error 2
+@vcunat with some hacking (it was very weird but I think I solved it now!) I seem to be able to carry on. As a workaround, I used the following overlay:
+```nix
+let
+  target = "armv7l-linux";
+  host = "i686-linux";
+  fixedLuaJIT = (import <nixpkgs> {
+    crossSystem = { system = target; };
+    localSystem = { system = host; };
+  });
+in self: super: {
+  # Replacing LuaJIT with a fixed version.
+  luajit = fixedLuaJIT;
+  # Some programs depend on Lua. We replace Lua here.
+  # This list is obviously incomplete!
+  highlight = super.highlight.override { lua = fixedLuaJIT; };
+  prosody = super.prosody.override { lua5 = fixedLuaJIT; };
+  # UPD: some sort of API incompatibility?
+  #nmap = super.nmap.override { lua5_3 = fixedLuaJIT; };
+}
 ```
