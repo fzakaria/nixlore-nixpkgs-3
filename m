@@ -1,50 +1,54 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] libselinux: 2.7 -> 2.9
-Date: Sat, 17 Aug 2019 09:27:44 +0000
-Message-ID: <66748.patch.0278e8387e75@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] selinux-sandbox: 2.7 -> 2.9
+Date: Sat, 17 Aug 2019 09:27:45 +0000
+Message-ID: <66748.patch.d09152cb28dd@nixpkgs.nixlore.dev>
 In-Reply-To: <66748@nixpkgs.nixlore.dev>
 References: <66748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748/commits/0278e8387e7530c955dc95a0cb78aec7c69fb921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748/commits/d09152cb28dd868c1026126694a1c722ac66fe2d
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libselinux/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../linux/selinux-sandbox/default.nix            | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
-index 028c008eccf6..d8a2298f3d3f 100644
---- a/pkgs/os-specific/linux/libselinux/default.nix
-+++ b/pkgs/os-specific/linux/libselinux/default.nix
-@@ -9,14 +9,14 @@ with stdenv.lib;
+diff --git a/pkgs/os-specific/linux/selinux-sandbox/default.nix b/pkgs/os-specific/linux/selinux-sandbox/default.nix
+index 99bbfbe7287a..5343c5fae1a9 100644
+--- a/pkgs/os-specific/linux/selinux-sandbox/default.nix
++++ b/pkgs/os-specific/linux/selinux-sandbox/default.nix
+@@ -9,12 +9,12 @@ with python3.pkgs;
  
  stdenv.mkDerivation rec {
-   pname = "libselinux";
+   pname = "selinux-sandbox";
 -  version = "2.7";
+-  se_release = "20170804";
 +  version = "2.9";
-   inherit (libsepol) se_release se_url;
- 
--  outputs = [ "bin" "out" "dev" "man" "py" ];
-+  outputs = [ "bin" "out" "dev" "man" ] ++ optional enablePython "py";
++  inherit (policycoreutils) se_release se_url;
  
    src = fetchurl {
-     url = "${se_url}/${se_release}/libselinux-${version}.tar.gz";
--    sha256 = "0mwcq78v6ngbq06xmb9dvilpg0jnl2vs9fgrpakhmmiskdvc1znh";
-+    sha256 = "14r69mgmz7najf9wbizvp68q56mqx4yjbkxjlbcqg5a47s3wik0v";
+-    url = "https://raw.githubusercontent.com/wiki/SELinuxProject/selinux/files/releases/${se_release}/selinux-sandbox-${version}.tar.gz";
+-    sha256 = "0hf5chm90iapb42njaps6p5460ys3ajh5446ja544vdbh01n544l";
++    url = "${se_url}/${se_release}/selinux-sandbox-${version}.tar.gz";
++    sha256 = "0qj20jyi8v1653xdqj5yak3wwbvg5bw8f2jmx8fpahl6y1bmz481";
    };
  
-   nativeBuildInputs = [ pkgconfig ] ++ optionals enablePython [ swig python ];
-@@ -35,7 +35,8 @@ stdenv.mkDerivation rec {
-     "MAN3DIR=$(man)/share/man/man3"
-     "MAN5DIR=$(man)/share/man/man5"
-     "MAN8DIR=$(man)/share/man/man8"
--    "PYSITEDIR=$(py)/${python.sitePackages}"
-+    "PYTHON=python"
-+    "PYTHONLIBDIR=$(py)/${python.sitePackages}"
-     "SBINDIR=$(bin)/sbin"
-     "SHLIBDIR=$(out)/lib"
+   nativeBuildInputs = [ wrapPython ];
+@@ -42,10 +42,10 @@ stdenv.mkDerivation rec {
+       --replace "/usr/bin/test" "${coreutils}/bin/test" \
+   '';
  
+-  preBuild = ''
+-    makeFlagsArray+=("PREFIX=$out")
+-    makeFlagsArray+=("DESTDIR=$out")
+-  '';
++  makeFlags = [
++    "PREFIX=$(out)"
++    "SYSCONFDIR=$(out)/etc/sysconfig"
++  ];
+ 
+   postFixup = ''
+     wrapPythonPrograms
