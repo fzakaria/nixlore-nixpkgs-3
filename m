@@ -1,15 +1,17 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `vterm` crashes Emacs if compiled with `imagemagick = unstable.imagemagickBig`
-Date: Fri, 16 Aug 2019 20:49:51 +0000
-Message-ID: <66295.c522146958@nixpkgs.nixlore.dev>
-In-Reply-To: <66295@nixpkgs.nixlore.dev>
-References: <66295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocoapods-beta: 1.7.5 -> 1.8.0.beta.1
+Date: Sat, 17 Aug 2019 01:52:40 +0000
+Message-ID: <66251.c522194511@nixpkgs.nixlore.dev>
+In-Reply-To: <66251@nixpkgs.nixlore.dev>
+References: <66251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66295#issuecomment-522146958
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66251#issuecomment-522194511
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@akermu No Emacs backtrace (since it crashes) and no errors in `~/.xsession`. I'll have to test it out with `gdb`. Anyone know how to compile Emacs with debug flags on NixOS?
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/45
