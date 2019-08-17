@@ -1,23 +1,21 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbstripout: moving buildInputs to checkInputs
-Date: Sat, 17 Aug 2019 21:11:03 +0000
-Message-ID: <66793.rc314959686@nixpkgs.nixlore.dev>
-In-Reply-To: <66793.rc314958927@nixpkgs.nixlore.dev>
-References: <66793@nixpkgs.nixlore.dev> <66793.rc314958927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: use wrapQtAppsHook to fix execution
+Date: Sat, 17 Aug 2019 21:11:04 +0000
+Message-ID: <66796.c522270839@nixpkgs.nixlore.dev>
+In-Reply-To: <66796@nixpkgs.nixlore.dev>
+References: <66796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66793#discussion_r314959686
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796#issuecomment-522270839
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/nbstripout/default.nix b/pkgs/applications/version-management/nbstripout/default.nix
-> @@ -9,7 +9,7 @@ buildPythonApplication rec {
->    # Mercurial should be added as a build input but because it's a Python
->    # application, it would mess up the Python environment. Thus, don't add it
->    # here, instead add it to PATH when running unit tests
-> -  buildInputs = [ pytest pytest-flake8 pytest-cram git pytestrunner ];
-> +  checkInputs = [ pytest pytest-flake8 pytest-cram git pytestrunner ];
+> can't we just use `wrapQtAppsHook` directly in the `anki` derivation?
 
-Oh, I see now. Sorry :)
+The OP post says:
+
+> ... by inheriting the hook from the `pyqtwebengine` so that QT versions match.
+
+If we do it directly, we would need add asserts to keep QT versions used in `anki` and `pyqtwebengine` synchronized, or something similarly pointless.
