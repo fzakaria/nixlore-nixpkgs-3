@@ -1,21 +1,23 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] anki: use wrapQtAppsHook to fix execution
-Date: Sat, 17 Aug 2019 21:11:04 +0000
-Message-ID: <66796.c522270839@nixpkgs.nixlore.dev>
-In-Reply-To: <66796@nixpkgs.nixlore.dev>
-References: <66796@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2019 21:11:49 +0000
+Message-ID: <66796.rc314959703@nixpkgs.nixlore.dev>
+In-Reply-To: <66796.patch.39028ee8a760@nixpkgs.nixlore.dev>
+References: <66796@nixpkgs.nixlore.dev> <66796.patch.39028ee8a760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796#issuecomment-522270839
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796#discussion_r314959703
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can't we just use `wrapQtAppsHook` directly in the `anki` derivation?
+> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+> @@ -185,6 +191,6 @@ buildPythonApplication rec {
+>        license = licenses.agpl3Plus;
+>        broken = stdenv.hostPlatform.isAarch64;
+>        platforms = platforms.mesaPlatforms;
+> -      maintainers = with maintainers; [ the-kenny Profpatsch enzime ];
+> +      maintainers = with maintainers; [ oxij the-kenny Profpatsch enzime ];
 
-The OP post says:
-
-> ... by inheriting the hook from the `pyqtwebengine` so that QT versions match.
-
-If we do it directly, we would need add asserts to keep QT versions used in `anki` and `pyqtwebengine` synchronized, or something similarly pointless.
+Can we sort these plz? :)
