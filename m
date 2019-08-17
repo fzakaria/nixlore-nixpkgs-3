@@ -1,15 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugins: 0.8.1 -> 0.8.2
-Date: Sat, 17 Aug 2019 20:56:02 +0000
-Message-ID: <66791.merged.1566075362@nixpkgs.nixlore.dev>
-In-Reply-To: <66791@nixpkgs.nixlore.dev>
-References: <66791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: init at 0.10.1
+Date: Sat, 17 Aug 2019 21:01:36 +0000
+Message-ID: <66730.rc314959454@nixpkgs.nixlore.dev>
+In-Reply-To: <66730.rc314943996@nixpkgs.nixlore.dev>
+References: <66730@nixpkgs.nixlore.dev> <66730.rc314943996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66791
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66730#discussion_r314959454
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6858166004fedefeccbc9fe362a3c7c18375c853.
+> diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "starship";
+> +    repo = "starship";
+> +    rev = "v${version}";
+> +    sha256 = "045lq4nsrdssmqbcj0551f2c5qd2rcvhs8gr4p4iniv7s89yz1xl";
+> +  };
+> +
+> +  buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
+
+#60442
