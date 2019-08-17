@@ -1,36 +1,55 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] androidenv: Fix deployment of google_apis* system images
-Date: Sat, 17 Aug 2019 09:06:29 +0000
-Message-ID: <66746.patch.071657988592@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] androidenv/emulate-app: Fix passing extra args to the sdk composition
+Date: Sat, 17 Aug 2019 09:06:30 +0000
+Message-ID: <66746.patch.119243b80ec4@nixpkgs.nixlore.dev>
 In-Reply-To: <66746@nixpkgs.nixlore.dev>
 References: <66746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66746/commits/07165798859250c32649e133594492f00d3117bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66746/commits/119243b80ec4c04cbc2f7f08fecf736e443958cf
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #56866
+This feature was originally intended but left unfinished, as indicated
+by the unused variables 'args' and 'androidSdkArgNames'.
 ---
- .../mobile/androidenv/compose-android-packages.nix          | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../development/mobile/androidenv/emulate-app.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-index e5802c12e816..28c3b120f39a 100644
---- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
-+++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-@@ -121,6 +121,12 @@ rec {
-         deployAndroidPackage {
-           inherit os;
-           package = system-images-packages.${apiVersion}.${type}.${abiVersion};
-+          # Patch 'google_apis' system images so they're recognized by the sdk.
-+          # Without this, `android list targets` shows 'Tag/ABIs : no ABIs' instead
-+          # of 'Tag/ABIs : google_apis*/*' and the emulator fails with an ABI-related error.
-+          patchInstructions = stdenv.lib.optionalString (stdenv.lib.hasPrefix "google_apis" type) ''
-+            sed -i '/^Addon.Vendor/d' source.properties
-+          '';
-         }
-       ) abiVersions
-     ) systemImageTypes
+diff --git a/pkgs/development/mobile/androidenv/emulate-app.nix b/pkgs/development/mobile/androidenv/emulate-app.nix
+index 6c8f6d664d75..ec9001340db4 100644
+--- a/pkgs/development/mobile/androidenv/emulate-app.nix
++++ b/pkgs/development/mobile/androidenv/emulate-app.nix
+@@ -1,24 +1,21 @@
+ { composeAndroidPackages, stdenv }:
+ { name, app ? null
+-, platformVersion ? "16", abiVersion ? "armeabi-v7a", systemImageType ? "default", useGoogleAPIs ? false
++, platformVersion ? "16", abiVersion ? "armeabi-v7a", systemImageType ? "default"
+ , enableGPU ? false, extraAVDFiles ? []
+ , package ? null, activity ? null
+-, avdHomeDir ? null
+-}@args:
++, avdHomeDir ? null, sdkExtraArgs ? {}
++}:
+ 
+ let
+-  androidSdkArgNames = builtins.attrNames (builtins.functionArgs composeAndroidPackages);
+-
+-  # Extract the parameters meant for the Android SDK
+-  androidParams = {
++  sdkArgs = {
+     platformVersions = [ platformVersion ];
+     includeEmulator = true;
+     includeSystemImages = true;
+     systemImageTypes = [ systemImageType ];
+     abiVersions = [ abiVersion ];
+-  };
++  } // sdkExtraArgs;
+ 
+-  androidsdkComposition = (composeAndroidPackages androidParams).androidsdk;
++  androidsdkComposition = (composeAndroidPackages sdkArgs).androidsdk;
+ in
+ stdenv.mkDerivation {
+   inherit name;
