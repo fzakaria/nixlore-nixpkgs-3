@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.PyGithub: 1.36 -> 1.43.8
-Date: Sat, 17 Aug 2019 10:28:59 +0000
-Message-ID: <65262.merged.1566037739@nixpkgs.nixlore.dev>
-In-Reply-To: <65262@nixpkgs.nixlore.dev>
-References: <65262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installShellFiles: init
+Date: Sat, 17 Aug 2019 10:58:32 +0000
+Message-ID: <65211.c522227337@nixpkgs.nixlore.dev>
+In-Reply-To: <65211@nixpkgs.nixlore.dev>
+References: <65211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65262
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-522227337
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a261f432866f95cf0d10b33b96f72853ed438dfd.
+Something along these lines.
+What matters is to make available the zsh/bash paths to the shell script. __structuredAttrs looked nice but apparenlty it's not good enough. I am thinking of bash arrays/parsable string. Sthg like `makeFlags` that could be named `zshCompletionFiles` for instances.
