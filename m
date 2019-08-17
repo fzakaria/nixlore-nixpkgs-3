@@ -1,15 +1,15 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readline80: 8.0p0 -> 8.0p1
-Date: Sat, 17 Aug 2019 14:24:19 +0000
-Message-ID: <66739.merged.1566051859@nixpkgs.nixlore.dev>
-In-Reply-To: <66739@nixpkgs.nixlore.dev>
-References: <66739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: add isELFExec, isELFDyn, fix wrappers
+Date: Sat, 17 Aug 2019 14:27:27 +0000
+Message-ID: <66725.c522241831@nixpkgs.nixlore.dev>
+In-Reply-To: <66725@nixpkgs.nixlore.dev>
+References: <66725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725#issuecomment-522241831
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fed2b0147941ae4e413be274c56dd16df2c0d91.
+The reason that `isELF` doesn't use grep is to avoid an expensive call to an external program. `read` etc. are all shell built-ins. This matters when you're iterating through thousands of files (calling grep is roughly 100x slower).
