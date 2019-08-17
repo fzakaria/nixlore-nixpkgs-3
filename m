@@ -1,15 +1,15 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `vterm` crashes Emacs if compiled with `imagemagick = unstable.imagemagickBig`
-Date: Sat, 17 Aug 2019 02:35:10 +0000
-Message-ID: <66295.c522197364@nixpkgs.nixlore.dev>
-In-Reply-To: <66295@nixpkgs.nixlore.dev>
-References: <66295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 17 Aug 2019 08:47:38 +0000
+Message-ID: <66381.c522218298@nixpkgs.nixlore.dev>
+In-Reply-To: <66381@nixpkgs.nixlore.dev>
+References: <66381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66295#issuecomment-522197364
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66381#issuecomment-522218298
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I compiled with `imagemagick = pkgs.unstable.imagemagickBig;` and `CFLAGS = attrs.CFLAGS + " " + "-ggdb3 -O0";`, but then I ran `gdb emacs` and got `No executable file specified`. Where does Emacs put core dumps?
+@NixOS/darwin-maintainers are there any ideas how to proceed?
