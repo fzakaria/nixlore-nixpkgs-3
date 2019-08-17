@@ -1,15 +1,17 @@
-From: "JosephSalisbury" <JosephSalisbury@users.noreply.github.com>
+From: "yaroslavros" <yaroslavros@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gsctl: init at 0.15.4
-Date: Sat, 17 Aug 2019 20:28:13 +0000
-Message-ID: <63960.c522268284@nixpkgs.nixlore.dev>
-In-Reply-To: <63960@nixpkgs.nixlore.dev>
-References: <63960@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 support
+Date: Sat, 17 Aug 2019 21:44:38 +0000
+Message-ID: <63720.c522272774@nixpkgs.nixlore.dev>
+In-Reply-To: <63720@nixpkgs.nixlore.dev>
+References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63960#issuecomment-522268284
-X-GitHub-Login: JosephSalisbury
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-522272774
+X-GitHub-Login: yaroslavros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for helping!
+https://github.com/raspberrypi/linux/pull/3159 should fix WiFi issue
+
+I run arm64 gentoolto on RPI4 4G without any trouble now.
