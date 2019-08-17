@@ -1,25 +1,27 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installShellFiles: init
-Date: Sat, 17 Aug 2019 06:44:02 +0000
-Message-ID: <65211.c522210643@nixpkgs.nixlore.dev>
-In-Reply-To: <65211@nixpkgs.nixlore.dev>
-References: <65211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
+Date: Sat, 17 Aug 2019 07:37:56 +0000
+Message-ID: <65247.rc314938510@nixpkgs.nixlore.dev>
+In-Reply-To: <65247.patch.4aaaf515dcf3@nixpkgs.nixlore.dev>
+References: <65247@nixpkgs.nixlore.dev> <65247.patch.4aaaf515dcf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-522210643
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#discussion_r314938510
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have any ideas on how to regain the ability to source shell completions from within `nix-shell`, I'm all ears. Maybe we could do something like encourage people to define a phase like
+> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+> @@ -87,24 +88,20 @@ in makePackage {
+> [...]
+>      # Remove references to bootstrap.
+>      find "$out" -name \*.so | while read lib; do
+> -      new_refs="$(patchelf --print-rpath "$lib" | sed -E 's,:?${bootjdk}[^:]*,,')"
+> +      new_refs="$(patchelf --print-rpath "$lib" | sed -E 's,:?${openjdk11-bootstrap}[^:]*,,')"
+>        patchelf --set-rpath "$new_refs" "$lib"
+>      done
+> -
+> -    # Test to make sure that we don't depend on the bootstrap
 
-```nix
-installShellFilesPhase = ''
-installManPage doc/foobar.1
-'';
-```
-
-and we could configure this automatically to run after `installPhase`, and then you could do something special with `nix-shell` that redefines those shell functions such that you can just invoke `installShellFilesPhase` and it would source the completions.
-
-One downside to this approach is anyone who doesn't use the separate `installShellFilesPhase` wouldn't be compatible with the automatic sourcing for `nix-shell`.
+I remember faintly that for some reason `disallowedReferences` didn't work for me when I wrote this. Then again, I don't see _why_ should they fail and I failed to properly document the reason. If it builds it should work so let's keep it that way.
