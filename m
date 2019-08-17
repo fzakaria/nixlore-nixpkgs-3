@@ -1,38 +1,62 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] semodule-utils: 2.7 -> 2.9
-Date: Sat, 17 Aug 2019 09:27:47 +0000
-Message-ID: <66748.patch.5c1db35ea24a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] libsemanage: 2.7 -> 2.9
+Date: Sat, 17 Aug 2019 09:27:48 +0000
+Message-ID: <66748.patch.41b4342decae@nixpkgs.nixlore.dev>
 In-Reply-To: <66748@nixpkgs.nixlore.dev>
 References: <66748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748/commits/5c1db35ea24a50d4ccd5426b665ba938ed1ccbdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748/commits/41b4342decae3deae0429cb2db23ce7197deeac0
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/semodule-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../os-specific/linux/libsemanage/default.nix | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/semodule-utils/default.nix b/pkgs/os-specific/linux/semodule-utils/default.nix
-index 178d102381e0..bf1f36835b47 100644
---- a/pkgs/os-specific/linux/semodule-utils/default.nix
-+++ b/pkgs/os-specific/linux/semodule-utils/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/os-specific/linux/libsemanage/default.nix b/pkgs/os-specific/linux/libsemanage/default.nix
+index 4fe323ee23de..70b2508451bb 100644
+--- a/pkgs/os-specific/linux/libsemanage/default.nix
++++ b/pkgs/os-specific/linux/libsemanage/default.nix
+@@ -6,25 +6,29 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
-   pname = "semodule-utils";
+   pname = "libsemanage";
 -  version = "2.7";
 +  version = "2.9";
- 
    inherit (libsepol) se_release se_url;
  
    src = fetchurl {
-     url = "${se_url}/${se_release}/${pname}-${version}.tar.gz";
--    sha256 = "1fl60x4w8rn5bcwy68sy48aydwsn1a17d48slni4sfx4c8rqpjch";
-+    sha256 = "01yrwnd3calmw6r8kdh8ld7i7fb250n2yqqqk9p0ymrlwsg6g0w0";
-   };
+     url = "${se_url}/${se_release}/libsemanage-${version}.tar.gz";
+-    sha256 = "0xnlp1yg8b1aqc6kq3pss1i1nl06rfj4x4pyl5blasnf2ivlgs87";
+-  };
++    sha256 = "075w6y3l9hiy5hicgwrmijyxmhfyd1r7cnc08qxyg4j46jfk8xi5";
++   };
++
++  outputs = [ "out" "dev" "man" ] ++ optional enablePython "py";
  
-   buildInputs = [ libsepol ];
+   nativeBuildInputs = [ bison flex pkgconfig ];
+   buildInputs = [ libsepol libselinux bzip2 audit ]
+     ++ optionals enablePython [ swig python ];
+ 
+-  preBuild = ''
+-    makeFlagsArray+=("PREFIX=$out")
+-    makeFlagsArray+=("DESTDIR=$out")
+-    makeFlagsArray+=("MAN3DIR=$out/share/man/man3")
+-    makeFlagsArray+=("MAN5DIR=$out/share/man/man5")
+-    makeFlagsArray+=("PYSITEDIR=$out/lib/${python.libPrefix}/site-packages")
+-  '';
++  makeFlags = [
++    "PREFIX=$(out)"
++    "INCLUDEDIR=$(dev)/include"
++    "MAN3DIR=$(man)/share/man/man3"
++    "MAN5DIR=$(man)/share/man/man5"
++    "PYTHON=python"
++    "PYTHONLIBDIR=$(py)/${python.sitePackages}"
++    "DEFAULT_SEMANAGE_CONF_LOCATION=$(out)/etc/selinux/semanage.conf"
++  ];
+ 
+   installTargets = [ "install" ] ++ optionals enablePython [ "install-pywrap" ];
+ 
