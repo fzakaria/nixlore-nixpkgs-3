@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "jhillyerd" <jhillyerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strip setup hook: Strip using --strip-unneeded instead of --strip-debug.
-Date: Fri, 16 Aug 2019 17:49:47 +0000
-Message-ID: <64540.c522095105@nixpkgs.nixlore.dev>
-In-Reply-To: <64540@nixpkgs.nixlore.dev>
-References: <64540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 1.3.0 -> 1.5.5
+Date: Sat, 17 Aug 2019 18:34:32 +0000
+Message-ID: <64362.c522260832@nixpkgs.nixlore.dev>
+In-Reply-To: <64362@nixpkgs.nixlore.dev>
+References: <64362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64540#issuecomment-522095105
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64362#issuecomment-522260832
+X-GitHub-Login: jhillyerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The most I can do about that is keep using `--strip-debug` on Darwin (I don't own a Mac). Does that seems sensible for now?
+Looks like the builds were successful?  I know nixos folks are overloaded, but do let me know if there is anything else I need to do.  Thanks.
