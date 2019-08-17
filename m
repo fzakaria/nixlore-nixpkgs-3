@@ -1,43 +1,58 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pyqtwebengine: passthru wrapQtAppsHook
-Date: Sat, 17 Aug 2019 20:45:38 +0000
-Message-ID: <66796.patch.eb8e9736604f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] anki: use wrapQtAppsHook from pyqtwebengine
+Date: Sat, 17 Aug 2019 20:45:39 +0000
+Message-ID: <66796.patch.2326319b388f@nixpkgs.nixlore.dev>
 In-Reply-To: <66796@nixpkgs.nixlore.dev>
 References: <66796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796/commits/eb8e9736604f69b9366dc2bfbc15d4902099b8c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796/commits/2326319b388f9c2511a2cfd392455593bdd479ba
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqtwebengine/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/games/anki/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
-index 7d745aa9e105..b48f21b9e78d 100644
---- a/pkgs/development/python-modules/pyqtwebengine/default.nix
-+++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
-@@ -1,5 +1,6 @@
- { lib, fetchurl, pythonPackages, pkgconfig
- , qmake, qtbase, qtsvg, qtwebengine
-+, wrapQtAppsHook
- }:
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index 2530202a565e..8016aea9fd5d 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -92,6 +92,7 @@ buildPythonApplication rec {
  
- let
-@@ -77,9 +78,12 @@ in buildPythonPackage rec {
+     checkInputs = [ pytest glibcLocales nose ];
  
-   doCheck = true;
++    nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
+     buildInputs = [ lame mplayer libpulseaudio  ];
  
--
-   enableParallelBuilding = true;
+     makeWrapperArgs = [
+@@ -131,6 +132,8 @@ buildPythonApplication rec {
+       env HOME=$TMP pytest --ignore tests/test_sync.py
+     '';
  
-+  passthru = {
-+    inherit wrapQtAppsHook;
-+  };
++    dontWrapQtApps = true;
 +
-   meta = with lib; {
-     description = "Python bindings for Qt5";
-     homepage    = http://www.riverbankcomputing.co.uk;
+     installPhase = ''
+       pp=$out/lib/${python.libPrefix}/site-packages
+ 
+@@ -158,6 +161,9 @@ buildPythonApplication rec {
+       cp -rv anki aqt web $pp/
+ 
+       wrapPythonPrograms
++      for program in $out/bin/*; do
++        wrapQtApp "$program"
++      done
+ 
+       # copy the manual into $doc
+       cp -r ${manual}/share/doc/anki/html $doc/share/doc/anki
+@@ -167,7 +173,7 @@ buildPythonApplication rec {
+       inherit manual;
+     };
+ 
+-    meta = with stdenv.lib; {
++    meta = with lib; {
+       homepage = "https://apps.ankiweb.net/";
+       description = "Spaced repetition flashcard program";
+       longDescription = ''
