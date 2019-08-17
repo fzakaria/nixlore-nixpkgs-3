@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] RFC: hostapd: extend module to allow multiple APs.
-Date: Sat, 17 Aug 2019 16:28:33 +0000
-Message-ID: <49171.rc314952258@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2019 16:29:25 +0000
+Message-ID: <49171.rc314952281@nixpkgs.nixlore.dev>
 In-Reply-To: <49171.patch.7b9fb4663137@nixpkgs.nixlore.dev>
 References: <49171@nixpkgs.nixlore.dev> <49171.patch.7b9fb4663137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49171#discussion_r314952258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49171#discussion_r314952281
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,6 @@ Content-Transfer-Encoding: 8bit
 >  #
 >  # asserts
 > +#   ensure interface name is set
+>  #   ensure that the nl80211 module is loaded/compiled in the kernel
 
-It's probably not too complicated to add code for this inside this PR.
+This could be moved into the generic `services.hostapd` description.
