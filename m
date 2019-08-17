@@ -1,59 +1,37 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] policycoreutils: 2.7 -> 2.9
-Date: Sat, 17 Aug 2019 09:27:49 +0000
-Message-ID: <66748.patch.563bb469f79d@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] checkpolicy: 2.7 -> 2.9
+Date: Sat, 17 Aug 2019 09:27:50 +0000
+Message-ID: <66748.patch.6cb99b1f5a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <66748@nixpkgs.nixlore.dev>
 References: <66748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748/commits/563bb469f79d5dc1c01a75c1d4870427a68d5177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748/commits/6cb99b1f5a7cbcba898b4f62517136b5d22f71aa
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/policycoreutils/default.nix         | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ pkgs/os-specific/linux/checkpolicy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/policycoreutils/default.nix b/pkgs/os-specific/linux/policycoreutils/default.nix
-index fb507d4da485..9d229c50000e 100644
---- a/pkgs/os-specific/linux/policycoreutils/default.nix
-+++ b/pkgs/os-specific/linux/policycoreutils/default.nix
+diff --git a/pkgs/os-specific/linux/checkpolicy/default.nix b/pkgs/os-specific/linux/checkpolicy/default.nix
+index b724112af886..fc2faa5b8f57 100644
+--- a/pkgs/os-specific/linux/checkpolicy/default.nix
++++ b/pkgs/os-specific/linux/checkpolicy/default.nix
 @@ -2,12 +2,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "policycoreutils";
+   pname = "checkpolicy";
 -  version = "2.7";
 +  version = "2.9";
    inherit (libsepol) se_release se_url;
  
    src = fetchurl {
-     url = "${se_url}/${se_release}/policycoreutils-${version}.tar.gz";
--    sha256 = "1x742c7lkw30namhkw87yg7z384qzqjz0pvmqs0lk19v6958l6qa";
-+    sha256 = "0yqg5ws5gbl1cbn8msxdk1c3ilmmx58qg5dx883kqyq0517k8g65";
+     url = "${se_url}/${se_release}/checkpolicy-${version}.tar.gz";
+-    sha256 = "009j9jc0hi4l7k8f21hn8fm25n0mqgzdpd4nk30nds6d3nglf4sl";
++    sha256 = "13jz6f8zdrijvn5w1j102b36fs41z0q8ii74axw48cj550mw6im9";
    };
  
-   postPatch = ''
-@@ -20,13 +20,14 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ gettext ];
-   buildInputs = [ libsepol libselinux libsemanage ];
- 
--  preBuild = ''
--    makeFlagsArray+=("PREFIX=$out")
--    makeFlagsArray+=("DESTDIR=$out")
--    makeFlagsArray+=("BASHCOMPLETIONDIR=$out/share/bash-completion/completions")
--    makeFlagsArray+=("LOCALEDIR=$out/share/locale")
--    makeFlagsArray+=("MAN5DIR=$out/share/man/man5")
--  '';
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "SBINDIR=$(out)/sbin"
-+    "ETCDIR=$(out)/etc"
-+    "BASHCOMPLETIONDIR=$out/share/bash-completion/completions"
-+    "LOCALEDIR=$(out)/share/locale"
-+    "MAN5DIR=$(out)/share/man/man5"
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "SELinux policy core utilities";
+   nativeBuildInputs = [ bison flex ];
