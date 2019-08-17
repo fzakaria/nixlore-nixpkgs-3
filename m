@@ -1,19 +1,29 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Extra newlines in `/etc/shadow` break auth
-Date: Sat, 17 Aug 2019 13:03:28 +0000
-Message-ID: <66745.c522234874@nixpkgs.nixlore.dev>
-In-Reply-To: <66745@nixpkgs.nixlore.dev>
-References: <66745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glusterfs: 4.0 -> 6.5
+Date: Sat, 17 Aug 2019 13:06:44 +0000
+Message-ID: <66736.rc314946629@nixpkgs.nixlore.dev>
+In-Reply-To: <66736.rc314946197@nixpkgs.nixlore.dev>
+References: <66736@nixpkgs.nixlore.dev> <66736.rc314946197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66745#issuecomment-522234874
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66736#discussion_r314946629
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `mkpasswd` recommended in https://github.com/NixOS/nixpkgs/blob/a4179730db4bac01403386c943ca5ec4f7d4d3be/nixos/modules/config/users-groups.nix#L29 writes newlines at end of file. If you `mkpasswd -m sha-512 password > fpc/password.enc`, it puts a `\n` at the end.
+> diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
+> @@ -69,17 +69,6 @@ rec {
+> [...]
+>  
+> -  patches = [
+> -    # Remove when https://bugzilla.redhat.com/show_bug.cgi?id=1450546 is fixed
+> -    ./glusterfs-use-PATH-instead-of-hardcodes.patch
+> -    # Remove when https://bugzilla.redhat.com/show_bug.cgi?id=1450593 is fixed
+> -    ./glusterfs-python-remove-find_library.patch
+> -    # Remove when https://bugzilla.redhat.com/show_bug.cgi?id=1489610 is fixed
+> -    ./glusterfs-fix-bug-1489610-glusterfind-var-data-under-prefix.patch
 
-I suspect that nothing checks for illegal characters on the way to its use at https://github.com/NixOS/nixpkgs/blob/a4179730db4bac01403386c943ca5ec4f7d4d3be/nixos/modules/config/update-users-groups.pl#L279
+Just make sure I understand the bug correctly: When you run glusterd (and run actions such as creating volumes) it would crash because it would try to write to the nix store instead of /var.
 
-Probably the `hashedPassword` option should not accept values that break the syntax of `/etc/shadow` with newlines.
+If that is the case, then yes, the bug is fixed now.
