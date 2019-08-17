@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cre2: 0.3.0 -> 0.3.6
-Date: Sat, 17 Aug 2019 00:36:43 +0000
-Message-ID: <66014.merged.1566002203@nixpkgs.nixlore.dev>
-In-Reply-To: <66014@nixpkgs.nixlore.dev>
-References: <66014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macvim: 8.1.1517 -> 8.1.1722
+Date: Sat, 17 Aug 2019 01:52:39 +0000
+Message-ID: <65713.c522194508@nixpkgs.nixlore.dev>
+In-Reply-To: <65713@nixpkgs.nixlore.dev>
+References: <65713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66014
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65713#issuecomment-522194508
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2c1340a585d3f6ffff129336cfb3e1c287f1865.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/45
