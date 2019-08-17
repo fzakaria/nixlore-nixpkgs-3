@@ -1,15 +1,15 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "JosephSalisbury" <JosephSalisbury@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 support
-Date: Sat, 17 Aug 2019 10:01:16 +0000
-Message-ID: <63720.c522223654@nixpkgs.nixlore.dev>
-In-Reply-To: <63720@nixpkgs.nixlore.dev>
-References: <63720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gsctl: init at 0.15.4
+Date: Sat, 17 Aug 2019 19:42:28 +0000
+Message-ID: <63960.c522265245@nixpkgs.nixlore.dev>
+In-Reply-To: <63960@nixpkgs.nixlore.dev>
+References: <63960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-522223654
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63960#issuecomment-522265245
+X-GitHub-Login: JosephSalisbury
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is known upstream: raspberrypi/linux#3157 - for now, I guess limiting to 1G is the best action to take for a stable system (maybe only while downloading with WiFi as the issue suggests - I wouldn't know, there is little else I do with machines :p).
+@worldofpeace hi! does that look better to you?
