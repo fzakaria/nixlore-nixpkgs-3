@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] installShellFiles: init
-Date: Sat, 17 Aug 2019 01:52:38 +0000
-Message-ID: <65211.c522194507@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2019 04:22:06 +0000
+Message-ID: <65211.c522203134@nixpkgs.nixlore.dev>
 In-Reply-To: <65211@nixpkgs.nixlore.dev>
 References: <65211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-522194507
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-522203134
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/45
+the previous structured versions allowed to load completion while in nix-shell (which was great). The new one will work only after postInstall :(
