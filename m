@@ -1,15 +1,27 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "warrenc5" <warrenc5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mongodb: 3.4.10 -> 4.0.12
-Date: Thu, 15 Aug 2019 10:20:34 +0000
-Message-ID: <40082.r275357477@nixpkgs.nixlore.dev>
-In-Reply-To: <40082@nixpkgs.nixlore.dev>
-References: <40082@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant: nl80211: Failed to open /proc/sys/net/ipv4/conf/p2p-dev-wlp4s0/drop_unicast_in_l2_multicast: No such file or directory
+Date: Sat, 17 Aug 2019 14:30:45 +0000
+Message-ID: <40089.c522242191@nixpkgs.nixlore.dev>
+In-Reply-To: <40089@nixpkgs.nixlore.dev>
+References: <40089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082#pullrequestreview-275357477
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40089#issuecomment-522242191
+X-GitHub-Login: warrenc5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are you using multiple nodes in what is basically a single test with different parameters? I would much rather prefer running a single node for single mongodb version and split into multiple tests.
+Having similar issue - custom tuxonice kernel 4.16.0+- old debian system.
+
+https://github.com/albfan/miraclecast/issues/345
+
+I actually do have this file for all my other interfaces, but not the p2p interface that ?just got created.
+
+> ~>vdir /proc/sys/net/ipv4/conf/wlp3s0/drop_unicast_in_l2_multicast
+
+`-rw-r--r-- 1 root root 0 Aug 17 08:00 /proc/sys/net/ipv4/conf/wlp3s0/drop_unicast_in_l2_multicast`
+
+The patch did happen.. will investigate further
+
+https://patchwork.kernel.org/patch/7559041/
