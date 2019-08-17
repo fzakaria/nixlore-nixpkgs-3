@@ -1,55 +1,48 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] androidenv/emulate-app: Fix passing extra args to the sdk composition
-Date: Sat, 17 Aug 2019 09:06:30 +0000
-Message-ID: <66746.patch.119243b80ec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] manual/android: add Play Store to emulator example
+Date: Sat, 17 Aug 2019 09:06:31 +0000
+Message-ID: <66746.patch.de452b86fc46@nixpkgs.nixlore.dev>
 In-Reply-To: <66746@nixpkgs.nixlore.dev>
 References: <66746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66746/commits/119243b80ec4c04cbc2f7f08fecf736e443958cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66746/commits/de452b86fc46a1d6bddda57718b6d96bbc507f1d
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feature was originally intended but left unfinished, as indicated
-by the unused variables 'args' and 'androidSdkArgNames'.
+This system type was previously broken but is now fixed.
+Add it here to showcase the common task of launching a fully-fledged Android
+system with an included app store.
 ---
- .../development/mobile/androidenv/emulate-app.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ doc/languages-frameworks/android.section.md | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/mobile/androidenv/emulate-app.nix b/pkgs/development/mobile/androidenv/emulate-app.nix
-index 6c8f6d664d75..ec9001340db4 100644
---- a/pkgs/development/mobile/androidenv/emulate-app.nix
-+++ b/pkgs/development/mobile/androidenv/emulate-app.nix
-@@ -1,24 +1,21 @@
- { composeAndroidPackages, stdenv }:
- { name, app ? null
--, platformVersion ? "16", abiVersion ? "armeabi-v7a", systemImageType ? "default", useGoogleAPIs ? false
-+, platformVersion ? "16", abiVersion ? "armeabi-v7a", systemImageType ? "default"
- , enableGPU ? false, extraAVDFiles ? []
- , package ? null, activity ? null
--, avdHomeDir ? null
--}@args:
-+, avdHomeDir ? null, sdkExtraArgs ? {}
-+}:
+diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
+index 237f3441874f..f268c5525660 100644
+--- a/doc/languages-frameworks/android.section.md
++++ b/doc/languages-frameworks/android.section.md
+@@ -185,10 +185,9 @@ with import <nixpkgs> {};
  
- let
--  androidSdkArgNames = builtins.attrNames (builtins.functionArgs composeAndroidPackages);
--
--  # Extract the parameters meant for the Android SDK
--  androidParams = {
-+  sdkArgs = {
-     platformVersions = [ platformVersion ];
-     includeEmulator = true;
-     includeSystemImages = true;
-     systemImageTypes = [ systemImageType ];
-     abiVersions = [ abiVersion ];
--  };
-+  } // sdkExtraArgs;
+ androidenv.emulateApp {
+   name = "emulate-MyAndroidApp";
+-  platformVersion = "24";
+-  abiVersion = "armeabi-v7a"; # mips, x86 or x86_64
+-  systemImageType = "default";
+-  useGoogleAPIs = false;
++  platformVersion = "28";
++  abiVersion = "x86_64"; # armeabi-v7a, mips, x86
++  systemImageType = "google_apis_playstore";
+ }
+ ```
  
--  androidsdkComposition = (composeAndroidPackages androidParams).androidsdk;
-+  androidsdkComposition = (composeAndroidPackages sdkArgs).androidsdk;
- in
- stdenv.mkDerivation {
-   inherit name;
+@@ -201,7 +200,7 @@ with import <nixpkgs> {};
+ androidenv.emulateApp {
+   name = "emulate-MyAndroidApp";
+   platformVersion = "24";
+-  abiVersion = "armeabi-v7a"; # mips, x86 or x86_64
++  abiVersion = "armeabi-v7a"; # mips, x86, x86_64
+   systemImageType = "default";
+   useGoogleAPIs = false;
+   app = ./MyApp.apk;
