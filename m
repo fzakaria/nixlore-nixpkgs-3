@@ -1,17 +1,27 @@
-From: "yaroslavros" <yaroslavros@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 support
-Date: Sat, 17 Aug 2019 21:44:38 +0000
-Message-ID: <63720.c522272774@nixpkgs.nixlore.dev>
-In-Reply-To: <63720@nixpkgs.nixlore.dev>
-References: <63720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] installation-device.nix: explain sshd usage, don't include clone-config
+Date: Sat, 17 Aug 2019 22:00:09 +0000
+Message-ID: <63773.rc314960657@nixpkgs.nixlore.dev>
+In-Reply-To: <63773.rc297450240@nixpkgs.nixlore.dev>
+References: <63773@nixpkgs.nixlore.dev> <63773.rc297450240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-522272774
-X-GitHub-Login: yaroslavros
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63773#discussion_r314960657
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/raspberrypi/linux/pull/3159 should fix WiFi issue
+> diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+> @@ -10,10 +10,6 @@ with lib;
+>        ../installer/scan/detected.nix
+>        ../installer/scan/not-detected.nix
+>  
+> -      # Allow "nixos-rebuild" to work properly by providing
+> -      # /etc/nixos/configuration.nix.
+> -      ./clone-config.nix
+> -
 
-I run arm64 gentoolto on RPI4 4G without any trouble now.
+I pushed a new version, which sets `installer.cloneConfig = false;` instead.
+
+This only seemed to be necessary for `sd-image.nix`.
