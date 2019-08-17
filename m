@@ -1,33 +1,37 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nbstripout: moving buildInputs to checkInputs
-Date: Sat, 17 Aug 2019 20:30:11 +0000
-Message-ID: <66793.patch.92571e8a5558@nixpkgs.nixlore.dev>
-In-Reply-To: <66793@nixpkgs.nixlore.dev>
-References: <66793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumble_overlay: fixing the library path
+Date: Sat, 17 Aug 2019 20:39:03 +0000
+Message-ID: <66794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66793/commits/92571e8a55584af739c8a2458b82efc27b30a7d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66794
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://hydra.nixos.org/build/98602011
----
- pkgs/applications/version-management/nbstripout/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/nbstripout/default.nix b/pkgs/applications/version-management/nbstripout/default.nix
-index 18fb672226f2..1a6eda6a04e9 100644
---- a/pkgs/applications/version-management/nbstripout/default.nix
-+++ b/pkgs/applications/version-management/nbstripout/default.nix
-@@ -9,7 +9,8 @@ buildPythonApplication rec {
-   # Mercurial should be added as a build input but because it's a Python
-   # application, it would mess up the Python environment. Thus, don't add it
-   # here, instead add it to PATH when running unit tests
--  buildInputs = [ pytest pytest-flake8 pytest-cram git pytestrunner ];
-+  checkInputs = [ pytest pytest-flake8 pytest-cram git ];
-+  nativeBuildInputs = [ pytestrunner ];
-   propagatedBuildInputs = [ ipython nbformat ];
- 
-   # PyPI source is currently missing tests. Thus, use GitHub instead.
+Fixes https://hydra.nixos.org/build/98761160
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66794
+base-commit: 85def1cb1e736b0a3375c2c22c5c9332f27ed947
