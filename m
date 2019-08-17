@@ -1,26 +1,27 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tusk: init at v0.23.0
-Date: Sat, 17 Aug 2019 00:46:01 +0000
-Message-ID: <66710.rc314926804@nixpkgs.nixlore.dev>
-In-Reply-To: <66710.rc314687629@nixpkgs.nixlore.dev>
-References: <66710@nixpkgs.nixlore.dev> <66710.rc314687629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: init at 0.10.1
+Date: Sat, 17 Aug 2019 01:36:05 +0000
+Message-ID: <66730.rc314929591@nixpkgs.nixlore.dev>
+In-Reply-To: <66730.patch.d90a2245d2bf@nixpkgs.nixlore.dev>
+References: <66730@nixpkgs.nixlore.dev> <66730.patch.d90a2245d2bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66710#discussion_r314926804
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66730#discussion_r314929591
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/tusk/default.nix b/pkgs/applications/office/tusk/default.nix
-> @@ -0,0 +1,33 @@
-> +{ appimageTools, fetchurl, lib, gsettings-desktop-schemas, gtk3 }:
+> diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "starship";
+> +    repo = "starship";
+> +    rev = "v${version}";
+> +    sha256 = "045lq4nsrdssmqbcj0551f2c5qd2rcvhs8gr4p4iniv7s89yz1xl";
+> +  };
 > +
-> +let
-> +  pname = "tusk";
-> +  version = "v0.23.0";
-> +in appimageTools.wrapType2 rec {
-> +  name = "${pname}-${version}";
-> +  src = fetchurl {
+> +  buildInputs = [ openssl pkgconfig ] ++ stdenv.lib.optional stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
 
-Not sure I understand—the AppImage is not in the git repository, only on the release page
+`pkgconfig` belongs in `nativeBuildInputs`.
