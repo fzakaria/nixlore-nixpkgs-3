@@ -1,68 +1,43 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] anki: use wrapQtAppsHook to fix execution
-Date: Sat, 17 Aug 2019 20:45:37 +0000
-Message-ID: <66796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pyqtwebengine: passthru wrapQtAppsHook
+Date: Sat, 17 Aug 2019 20:45:38 +0000
+Message-ID: <66796.patch.eb8e9736604f@nixpkgs.nixlore.dev>
+In-Reply-To: <66796@nixpkgs.nixlore.dev>
+References: <66796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796/commits/eb8e9736604f69b9366dc2bfbc15d4902099b8c7
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# What?
-
-At the moment running `anki` fails with
-
-```
-qt: Could not find the Qt platform plugin "xcb" in ""
-qt: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-```
-
-This PR fixes it, properly, by inheriting the hook from the `pyqtwebengine` so that QT versions match.
-
-# Why?
-
-The use of `wrapQtAppsHook` is now required for Qt apps. See #65399 for more info.
-
-# `git log`
-
-- pyqtwebengine: passthru wrapQtAppsHook
-
-- anki: use wrapQtAppsHook from pyqtwebengine
-
-- anki: add myself as a maintainer
-
-  (Adding to the front of the list because it was I who added this expression to
-  nixpkgs in e00c03101f8d052473fee17e5f7a6a975dc5edb4 7 years ago. :])
-
-# `nix-instantiate` environment
-
-- Host OS: Linux 4.9, SLNOS 19.09
-- Nix: nix-env (Nix) 2.2.2
-- Multi-user: yes
-- Sandbox: yes
-- NIXPKGS_CONFIG:
-
-```nix
-{
-  checkMeta = true;
-  doCheckByDefault = true;
-}
-```
-
-# `nix-env -qaP` diffs
-
-- On x86_64-linux:
-  - Updated (1):
-    - anki
-- On aarch64-linux: noop
-- On x86_64-darwin:
-  - Updated (1):
-    - anki
-
-/cc @Profpatsch @asymmetric @ttuegel
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66796
-base-commit: 3ea29d51565c64ac5dbe68eee77098d902915abd
+ pkgs/development/python-modules/pyqtwebengine/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
+index 7d745aa9e105..b48f21b9e78d 100644
+--- a/pkgs/development/python-modules/pyqtwebengine/default.nix
++++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
+@@ -1,5 +1,6 @@
+ { lib, fetchurl, pythonPackages, pkgconfig
+ , qmake, qtbase, qtsvg, qtwebengine
++, wrapQtAppsHook
+ }:
+ 
+ let
+@@ -77,9 +78,12 @@ in buildPythonPackage rec {
+ 
+   doCheck = true;
+ 
+-
+   enableParallelBuilding = true;
+ 
++  passthru = {
++    inherit wrapQtAppsHook;
++  };
++
+   meta = with lib; {
+     description = "Python bindings for Qt5";
+     homepage    = http://www.riverbankcomputing.co.uk;
