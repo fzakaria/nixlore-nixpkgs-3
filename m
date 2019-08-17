@@ -1,16 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installShellFiles: init
-Date: Sat, 17 Aug 2019 10:58:32 +0000
-Message-ID: <65211.c522227337@nixpkgs.nixlore.dev>
-In-Reply-To: <65211@nixpkgs.nixlore.dev>
-References: <65211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: update packages
+Date: Sat, 17 Aug 2019 18:35:40 +0000
+Message-ID: <65222.c522260903@nixpkgs.nixlore.dev>
+In-Reply-To: <65222@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-522227337
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-522260903
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something along these lines.
-What matters is to make available the zsh/bash paths to the shell script. __structuredAttrs looked nice but apparenlty it's not good enough. I am thinking of bash arrays/parsable string. Sthg like `makeFlags` that could be named `zshCompletionFiles` for instances.
+@GrahamcOfBorg build mariadb-connector-c_2_3 mariadb-connector-c_3_1 mariadb-galera_25
+@GrahamcOfBorg test gitea mysql mysql-backup mysql-replication
