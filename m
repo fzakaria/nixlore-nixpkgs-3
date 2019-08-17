@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lua fails to build when cross-compiling
-Date: Sat, 17 Aug 2019 10:21:24 +0000
-Message-ID: <66742.c522225082@nixpkgs.nixlore.dev>
-In-Reply-To: <66742@nixpkgs.nixlore.dev>
-References: <66742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glusterfs: 4.0 -> 6.5
+Date: Sat, 17 Aug 2019 10:39:40 +0000
+Message-ID: <66736.c522226252@nixpkgs.nixlore.dev>
+In-Reply-To: <66736@nixpkgs.nixlore.dev>
+References: <66736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66742#issuecomment-522225082
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66736#issuecomment-522226252
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might want to try `luajit` as a quick work-around... only for some reason it needs build and host to have the same pointer size &ndash; but one can usually choose x86_64 or i686 as build (i.e. on -linux), e.g.
-```
-nix build -f . --arg crossSystem '(import ./lib).systems.examples.armv7l-hf-multiplatform' --argstr system i686-linux luajit
-```
-(tested the build now on current unstable: 8746c77a)
+(I guess I have lost track even of the list of packages I have auto-updated at some point…)
+
+Argh, they don't have a convenient changelog. But it does seem nothing breaking has happenned, and the test is nice, a separate thanks for that (I have never actually used GlusterFS in a way that would require noticeably more than what this test checks).
