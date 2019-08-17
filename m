@@ -1,22 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugins: 0.8.1 -> 0.8.2
-Date: Sat, 17 Aug 2019 20:55:53 +0000
-Message-ID: <66791.r276251064@nixpkgs.nixlore.dev>
-In-Reply-To: <66791@nixpkgs.nixlore.dev>
-References: <66791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.03] transifex-client: fixing build
+Date: Sat, 17 Aug 2019 20:55:56 +0000
+Message-ID: <66789.merged.1566075356@nixpkgs.nixlore.dev>
+In-Reply-To: <66789@nixpkgs.nixlore.dev>
+References: <66789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66791#pullrequestreview-276251064
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66789
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+Merged into release-19.03 as 67135fbcc5d5d28390c127ef519b09a362ef2466.
