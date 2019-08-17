@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glusterfs: 4.0 -> 6.5
-Date: Sat, 17 Aug 2019 13:06:44 +0000
-Message-ID: <66736.rc314946629@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2019 13:10:45 +0000
+Message-ID: <66736.rc314946720@nixpkgs.nixlore.dev>
 In-Reply-To: <66736.rc314946197@nixpkgs.nixlore.dev>
 References: <66736@nixpkgs.nixlore.dev> <66736.rc314946197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66736#discussion_r314946629
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66736#discussion_r314946720
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    # Remove when https://bugzilla.redhat.com/show_bug.cgi?id=1489610 is fixed
 > -    ./glusterfs-fix-bug-1489610-glusterfind-var-data-under-prefix.patch
 
-Just make sure I understand the bug correctly: When you run glusterd (and run actions such as creating volumes) it would crash because it would try to write to the nix store instead of /var.
+> When you run glusterd (and run actions such as creating volumes)
 
-If that is the case, then yes, the bug is fixed now.
+No, that's not what the bug says. It specifically mentions `glusterfind` and also shows the concrete invocation of that tool that results in the failure.
