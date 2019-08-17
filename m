@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Replace google groups reference with Discourse Patch category
-Date: Sat, 17 Aug 2019 06:59:28 +0000
-Message-ID: <66744.c522211512@nixpkgs.nixlore.dev>
-In-Reply-To: <66744@nixpkgs.nixlore.dev>
-References: <66744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: Fix python stub template
+Date: Sat, 17 Aug 2019 07:43:04 +0000
+Message-ID: <66718.c522214048@nixpkgs.nixlore.dev>
+In-Reply-To: <66718@nixpkgs.nixlore.dev>
+References: <66718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66744#issuecomment-522211512
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66718#issuecomment-522214048
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/where-to-submit-nixpkgs-patch/3735/5
+Thanks for fixing this! I don't like that it didn't fail because of unknown argument; I'll look into this in several weeks (will be busy at CCCamp ;) ).
