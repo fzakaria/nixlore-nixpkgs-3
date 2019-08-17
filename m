@@ -1,27 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: init at 0.10.1
-Date: Sat, 17 Aug 2019 14:18:48 +0000
-Message-ID: <66730.rc314948612@nixpkgs.nixlore.dev>
-In-Reply-To: <66730.rc314943996@nixpkgs.nixlore.dev>
-References: <66730@nixpkgs.nixlore.dev> <66730.rc314943996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: 1.36.0 -> 1.37.0
+Date: Sat, 17 Aug 2019 14:22:39 +0000
+Message-ID: <66686.c522241512@nixpkgs.nixlore.dev>
+In-Reply-To: <66686@nixpkgs.nixlore.dev>
+References: <66686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66730#discussion_r314948612
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66686#issuecomment-522241512
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "starship";
-> +    repo = "starship";
-> +    rev = "v${version}";
-> +    sha256 = "045lq4nsrdssmqbcj0551f2c5qd2rcvhs8gr4p4iniv7s89yz1xl";
-> +  };
-> +
-> +  buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
-
-Thanks!
+Merging since the ofborg failures are timeouts or unrelated.
