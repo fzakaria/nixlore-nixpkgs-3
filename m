@@ -1,42 +1,50 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] libsepol: 2.7 -> 2.9
-Date: Sat, 17 Aug 2019 09:27:43 +0000
-Message-ID: <66748.patch.ca2b2462ed18@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] libselinux: 2.7 -> 2.9
+Date: Sat, 17 Aug 2019 09:27:44 +0000
+Message-ID: <66748.patch.0278e8387e75@nixpkgs.nixlore.dev>
 In-Reply-To: <66748@nixpkgs.nixlore.dev>
 References: <66748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748/commits/ca2b2462ed182f3d857e3ada01374f478f6a4161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748/commits/0278e8387e7530c955dc95a0cb78aec7c69fb921
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libsepol/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/libselinux/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
-index e96ea01cce42..03bd0252c5ca 100644
---- a/pkgs/os-specific/linux/libsepol/default.nix
-+++ b/pkgs/os-specific/linux/libsepol/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
+index 028c008eccf6..d8a2298f3d3f 100644
+--- a/pkgs/os-specific/linux/libselinux/default.nix
++++ b/pkgs/os-specific/linux/libselinux/default.nix
+@@ -9,14 +9,14 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
-   pname = "libsepol";
+   pname = "libselinux";
 -  version = "2.7";
--  se_release = "20170804";
--  se_url = "https://raw.githubusercontent.com/wiki/SELinuxProject/selinux/files/releases";
 +  version = "2.9";
-+  se_release = "20190315";
-+  se_url = "https://github.com/SELinuxProject/selinux/releases/download";
+   inherit (libsepol) se_release se_url;
  
-   outputs = [ "bin" "out" "dev" "man" ];
+-  outputs = [ "bin" "out" "dev" "man" "py" ];
++  outputs = [ "bin" "out" "dev" "man" ] ++ optional enablePython "py";
  
    src = fetchurl {
-     url = "${se_url}/${se_release}/libsepol-${version}.tar.gz";
--    sha256 = "1rzr90d3f1g5wy1b8sh6fgnqb9migys2zgpjmpakn6lhxkc3p7fn";
-+    sha256 = "0p8x7w73jn1nysx1d7416wqrhbi0r6isrjxib7jf68fi72q14jx3";
+     url = "${se_url}/${se_release}/libselinux-${version}.tar.gz";
+-    sha256 = "0mwcq78v6ngbq06xmb9dvilpg0jnl2vs9fgrpakhmmiskdvc1znh";
++    sha256 = "14r69mgmz7najf9wbizvp68q56mqx4yjbkxjlbcqg5a47s3wik0v";
    };
  
-   nativeBuildInputs = [ flex ];
+   nativeBuildInputs = [ pkgconfig ] ++ optionals enablePython [ swig python ];
+@@ -35,7 +35,8 @@ stdenv.mkDerivation rec {
+     "MAN3DIR=$(man)/share/man/man3"
+     "MAN5DIR=$(man)/share/man/man5"
+     "MAN8DIR=$(man)/share/man/man8"
+-    "PYSITEDIR=$(py)/${python.sitePackages}"
++    "PYTHON=python"
++    "PYTHONLIBDIR=$(py)/${python.sitePackages}"
+     "SBINDIR=$(bin)/sbin"
+     "SHLIBDIR=$(out)/lib"
+ 
