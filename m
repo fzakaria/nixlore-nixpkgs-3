@@ -1,27 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/xserver: add option to install custom xkb layouts
-Date: Sat, 17 Aug 2019 08:07:47 +0000
-Message-ID: <47764.c522215588@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2019 14:30:43 +0000
+Message-ID: <47764.c522242187@nixpkgs.nixlore.dev>
 In-Reply-To: <47764@nixpkgs.nixlore.dev>
 References: <47764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-522215588
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-522242187
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But this does not seem to work in gnome.
+The result of localectl... 
+```
+[root@nixos:~]# localectl
+   System Locale: LANG=ro_RO.UTF-8
+       VC Keymap: es
+      X11 Layout: esrodk,es,dk,ro
+       X11 Model: pc104
+     X11 Options: terminate:ctrl_alt_bksp
 
-I'm not a gnome use so I've never tested this. What does `localectl` says? Is the layout selected?
-You could also set `i18n.consoleUseXkbConfig = true;` and see if it works in the linux vt;
+```
 
-> When I build and log in gnome the new layout shows up as a language instead of a variant of a language layout.
+I'll get back when I build with `i18n.consoleUseXkbConfig = true;`
 
-This is intended: this options installs a layout by placing a new file in the xkb source tree.
-To make a layout variant It would have to edit an existing xkb: It can be done but it's more complicated. Maybe in the future...
-
-> Note that esrodk has no human-friendly name.. this might be the reason it has issues with gnome-control-center region settings.
-
-The description should be in there... this maybe be a bug.
+Another thing... it is really needed to build all the gnome packages from source when using `services.xserver.extraLayouts` ?
