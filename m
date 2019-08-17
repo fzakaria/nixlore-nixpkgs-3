@@ -1,27 +1,23 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: init at 0.10.1
-Date: Sat, 17 Aug 2019 21:01:36 +0000
-Message-ID: <66730.rc314959454@nixpkgs.nixlore.dev>
-In-Reply-To: <66730.rc314943996@nixpkgs.nixlore.dev>
-References: <66730@nixpkgs.nixlore.dev> <66730.rc314943996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbstripout: moving buildInputs to checkInputs
+Date: Sat, 17 Aug 2019 21:02:57 +0000
+Message-ID: <66793.rc314959492@nixpkgs.nixlore.dev>
+In-Reply-To: <66793.rc314958927@nixpkgs.nixlore.dev>
+References: <66793@nixpkgs.nixlore.dev> <66793.rc314958927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66730#discussion_r314959454
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66793#discussion_r314959492
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "starship";
-> +    repo = "starship";
-> +    rev = "v${version}";
-> +    sha256 = "045lq4nsrdssmqbcj0551f2c5qd2rcvhs8gr4p4iniv7s89yz1xl";
-> +  };
-> +
-> +  buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
+> diff --git a/pkgs/applications/version-management/nbstripout/default.nix b/pkgs/applications/version-management/nbstripout/default.nix
+> @@ -9,7 +9,7 @@ buildPythonApplication rec {
+>    # Mercurial should be added as a build input but because it's a Python
+>    # application, it would mess up the Python environment. Thus, don't add it
+>    # here, instead add it to PATH when running unit tests
+> -  buildInputs = [ pytest pytest-flake8 pytest-cram git pytestrunner ];
+> +  checkInputs = [ pytest pytest-flake8 pytest-cram git pytestrunner ];
 
-#60442
+It is, but when I tried to remove it, I got ```No local packages or working download links found for pytest-runner```.
