@@ -1,21 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] emacs-packages: Drop deprecated package sets
-Date: Sun, 18 Aug 2019 17:52:16 +0000
-Message-ID: <66301.c522341700@nixpkgs.nixlore.dev>
-In-Reply-To: <66301@nixpkgs.nixlore.dev>
-References: <66301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/systemd: install sysctl snippets
+Date: Sun, 18 Aug 2019 18:19:04 +0000
+Message-ID: <66482.r276290082@nixpkgs.nixlore.dev>
+In-Reply-To: <66482@nixpkgs.nixlore.dev>
+References: <66482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301#issuecomment-522341700
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66482#pullrequestreview-276290082
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OK fair enough, I've dropped all old packages in this PR.
+Approved.
 
-Thanks.
+Docs are good :+1:
 
-> I'm still on the fence about aliases, I don't think that the bisect use case is a good enough reason.
-
-But isn't the ability to build the same `configuration.nix` against 19.03, master, and future 19.09 a good reason?
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
