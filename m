@@ -1,35 +1,37 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "jD91mZM2" <me@krake.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multimc: 0.6.6 -> 0.6.7
-Date: Sun, 18 Aug 2019 12:57:07 +0000
-Message-ID: <66828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multimc: 0.6.6 -> 0.6.7
+Date: Sun, 18 Aug 2019 12:57:08 +0000
+Message-ID: <66828.patch.c86c70428938@nixpkgs.nixlore.dev>
+In-Reply-To: <66828@nixpkgs.nixlore.dev>
+References: <66828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66828/commits/c86c704289386a87654a5de1bcb31f13ec27df26
 X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @cleverca22 
-
-Note: This appears to ignore my QT theme. Not sure if it's the update or just my broken setup.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66828
-base-commit: 3a17a52a2a5f9d7077c1c2273e49062c11e000d4
+ pkgs/games/multimc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
+index a95f88e59b2e..e6fa064f387c 100644
+--- a/pkgs/games/multimc/default.nix
++++ b/pkgs/games/multimc/default.nix
+@@ -4,12 +4,12 @@ let
+   libpath = with xorg; stdenv.lib.makeLibraryPath [ libX11 libXext libXcursor libXrandr libXxf86vm libpulseaudio ];
+ in mkDerivation rec {
+   pname = "multimc";
+-  version = "0.6.6";
++  version = "0.6.7";
+   src = fetchFromGitHub {
+     owner = "MultiMC";
+     repo = "MultiMC5";
+     rev = version;
+-    sha256 = "0a9ciqi73ihw17qmp8l5134py5gjjrdnrk50syl2mllsc1iqj4kf";
++    sha256 = "1i160rmsdvrcnvlr6m2qjwkfx0lqnzrcifjkaklw96ina6z6cg2n";
+     fetchSubmodules = true;
+   };
+   nativeBuildInputs = [ cmake file makeWrapper ];
