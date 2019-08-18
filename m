@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.1.466 -> 1.10.1.469
-Date: Sun, 18 Aug 2019 23:00:34 +0000
-Message-ID: <66418.c522365183@nixpkgs.nixlore.dev>
-In-Reply-To: <66418@nixpkgs.nixlore.dev>
-References: <66418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: init at 2019.07.31-alpha
+Date: Sun, 18 Aug 2019 23:00:35 +0000
+Message-ID: <66344.c522365186@nixpkgs.nixlore.dev>
+In-Reply-To: <66344@nixpkgs.nixlore.dev>
+References: <66344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66418#issuecomment-522365183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66344#issuecomment-522365186
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
