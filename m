@@ -1,46 +1,39 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] kwin: fix xwayland patch
-Date: Sun, 18 Aug 2019 10:47:09 +0000
-Message-ID: <66822.patch.ea1131fc39bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] plasma-workspace: fix patch with new wallpaper path
+Date: Sun, 18 Aug 2019 10:47:10 +0000
+Message-ID: <66822.patch.a1d21260c336@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/ea1131fc39bf314b8615f448fe9bec94f739bc7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/a1d21260c33602a2970ea4191668c18fd77d4d3b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Xwayland code path was moved from ApplicationWayland to a dedicated
-class
-https://phabricator.kde.org/D15020
 ---
- pkgs/desktops/plasma-5/kwin/xwayland.patch | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../plasma-5/plasma-workspace/plasma-workspace.patch       | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/kwin/xwayland.patch b/pkgs/desktops/plasma-5/kwin/xwayland.patch
-index 51f15c87d274..9d405b3bbb86 100644
---- a/pkgs/desktops/plasma-5/kwin/xwayland.patch
-+++ b/pkgs/desktops/plasma-5/kwin/xwayland.patch
-@@ -1,13 +1,13 @@
--Index: kwin-5.7.3/main_wayland.cpp
-+Index: kwin-5.15.5/xwl/xwayland.cpp
- ===================================================================
----- kwin-5.7.3.orig/main_wayland.cpp
--+++ kwin-5.7.3/main_wayland.cpp
--@@ -315,7 +315,7 @@ void ApplicationWayland::startXwaylandSe
-+--- kwin-5.15.5.orig/xwl/xwayland.cpp
-++++ kwin-5.15.5/xwl/xwayland.cpp
-+@@ -143,7 +143,7 @@ void Xwayland::init()
-  
--     m_xwaylandProcess = new Process(kwinApp());
-+     m_xwaylandProcess = new Process(this);
-      m_xwaylandProcess->setProcessChannelMode(QProcess::ForwardedErrorChannel);
- -    m_xwaylandProcess->setProgram(QStringLiteral("Xwayland"));
- +    m_xwaylandProcess->setProgram(QLatin1String(NIXPKGS_XWAYLAND));
--     QProcessEnvironment env = m_environment;
-+     QProcessEnvironment env = m_app->processStartupEnvironment();
-      env.insert("WAYLAND_SOCKET", QByteArray::number(wlfd));
--     m_xwaylandProcess->setProcessEnvironment(env);
-+     env.insert("EGL_PLATFORM", QByteArrayLiteral("DRM"));
+diff --git a/pkgs/desktops/plasma-5/plasma-workspace/plasma-workspace.patch b/pkgs/desktops/plasma-5/plasma-workspace/plasma-workspace.patch
+index 55a4518021ed..5c27eee5010e 100644
+--- a/pkgs/desktops/plasma-5/plasma-workspace/plasma-workspace.patch
++++ b/pkgs/desktops/plasma-5/plasma-workspace/plasma-workspace.patch
+@@ -2,12 +2,13 @@ diff --git a/sddm-theme/theme.conf.cmake b/sddm-theme/theme.conf.cmake
+ index 69d3070..52e9102 100644
+ --- a/sddm-theme/theme.conf.cmake
+ +++ b/sddm-theme/theme.conf.cmake
+-@@ -1,4 +1,4 @@
++@@ -1,5 +1,5 @@
+  [General]
+  type=image
+  color=#1d99f3
+--background=${CMAKE_INSTALL_PREFIX}/${WALLPAPER_INSTALL_DIR}/Next/contents/images/3200x2000.png
+-+background=${NIXPKGS_WALLPAPER_INSTALL_DIR}/Next/contents/images/3200x2000.png
++ fontSize=10
++-background=${CMAKE_INSTALL_PREFIX}/${WALLPAPER_INSTALL_DIR}/Next/contents/images/5120x2880.png
+++background=${NIXPKGS_WALLPAPER_INSTALL_DIR}/Next/contents/images/5120x2880.png
+ diff --git a/startkde/CMakeLists.txt b/startkde/CMakeLists.txt
+ index 6a1a212..f03fd34 100644
+ --- a/startkde/CMakeLists.txt
