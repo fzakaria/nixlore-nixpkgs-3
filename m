@@ -1,26 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: init at 0.10.1
-Date: Sun, 18 Aug 2019 01:55:47 +0000
-Message-ID: <66730.rc314965411@nixpkgs.nixlore.dev>
-In-Reply-To: <66730.rc314929797@nixpkgs.nixlore.dev>
-References: <66730@nixpkgs.nixlore.dev> <66730.rc314929797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: use wrapQtAppsHook to fix execution
+Date: Sun, 18 Aug 2019 01:59:19 +0000
+Message-ID: <66796.rc314965473@nixpkgs.nixlore.dev>
+In-Reply-To: <66796.patch.39028ee8a760@nixpkgs.nixlore.dev>
+References: <66796@nixpkgs.nixlore.dev> <66796.patch.39028ee8a760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66730#discussion_r314965411
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796#discussion_r314965473
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, fetchFromGitHub, rustPlatform, openssl, pkgconfig, libiconv, darwin }:
+> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+> @@ -158,6 +161,9 @@ buildPythonApplication rec {
+>        cp -rv anki aqt web $pp/
+>  
+>        wrapPythonPrograms
+> +      for program in $out/bin/*; do
 
-@risicle yes, this is why you often see declarations like this inside `all-packages.nix`:
-```
-  sit = callPackage ../applications/version-management/sit {
-    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-  };
-```
+Why do we have to do `wrapPythonPrograms` in `buildPythonApplication`? I thought that'd happen automatically.
 
-I'm not a `darwin` person, and I haven't ever really looked at the documentation about working with `darwin` in nix, so I'm genuinely asking which is preferred in nixpkgs :man_shrugging:
+Also by doing this we get two wrappers, maybe give `makeWrapperArgs` `"\${qtWrapperArgs[@]}"`?
