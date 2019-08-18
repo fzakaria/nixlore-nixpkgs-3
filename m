@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tree-wide: fix malformed meta.maintainers
-Date: Sun, 18 Aug 2019 21:20:45 +0000
-Message-ID: <66842.rc315002871@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2019 21:21:14 +0000
+Message-ID: <66842.rc315002889@nixpkgs.nixlore.dev>
 In-Reply-To: <66842.rc315002772@nixpkgs.nixlore.dev>
 References: <66842@nixpkgs.nixlore.dev> <66842.rc315002772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66842#discussion_r315002871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66842#discussion_r315002889
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
