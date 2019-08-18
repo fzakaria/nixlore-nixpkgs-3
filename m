@@ -1,25 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kim0" <kim0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: use wrapQtAppsHook to fix execution
-Date: Sat, 17 Aug 2019 23:18:48 +0000
-Message-ID: <66796.c522277606@nixpkgs.nixlore.dev>
-In-Reply-To: <66796@nixpkgs.nixlore.dev>
-References: <66796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmrig: 2.14.4 -> 3.0.0
+Date: Sun, 18 Aug 2019 00:03:36 +0000
+Message-ID: <66757.rc314963546@nixpkgs.nixlore.dev>
+In-Reply-To: <66757.rc314954737@nixpkgs.nixlore.dev>
+References: <66757@nixpkgs.nixlore.dev> <66757.rc314954737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796#issuecomment-522277606
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66757#discussion_r314963546
+X-GitHub-Login: kim0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 19-08-17 14:11:05, Jan Malakhovski wrote:
->> can't we just use `wrapQtAppsHook` directly in the `anki` derivation?
->
->The OP post says:
->
->> ... by inheriting the hook from the `pyqtwebengine` so that QT versions match.
->
->If we do it directly, we would need add asserts to keep QT versions used in `anki` and `pyqtwebengine` synchronized, or something similarly pointless.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2745,6 +2745,11 @@
+>      github = "kiloreux";
+>      name = "Kiloreux Emperex";
+>    };
+> +  kim0 = {
 
-You're right - I missed that, and it makes a lot of sense. Thanks for
-the clarification!
+Done, thanks @mmahut
