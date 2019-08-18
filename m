@@ -1,19 +1,15 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request (or bug?): make "enable allowUnfree" more clean about where $HOME is
-Date: Sun, 18 Aug 2019 14:36:26 +0000
-Message-ID: <66702.c522327314@nixpkgs.nixlore.dev>
-In-Reply-To: <66702@nixpkgs.nixlore.dev>
-References: <66702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] libreoffice-fresh: 6.2.1.2 -> 6.2.6.2
+Date: Sun, 18 Aug 2019 14:39:39 +0000
+Message-ID: <66831.merged.1566139179@nixpkgs.nixlore.dev>
+In-Reply-To: <66831@nixpkgs.nixlore.dev>
+References: <66831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66702#issuecomment-522327314
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66831
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> for me, allowUnfree in the configuration.nix has never worked
-
-Are you sure you're entering it exactly as specified in the error message?
-
-Please provide the full `configuration.nix`, the `nix-info` stuff (see the issue template), and your terminal log with the command you are using and the error.
+Merged into release-19.03 as 63ca98bc53718c97f3632e180e316fe7b8afcea9.
