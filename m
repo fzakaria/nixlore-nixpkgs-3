@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Perl5: it is not possible to access the gdbm library
-Date: Mon, 01 Oct 2018 15:09:28 +0000
-Message-ID: <4311.c425943377@nixpkgs.nixlore.dev>
-In-Reply-To: <4311@nixpkgs.nixlore.dev>
-References: <4311@nixpkgs.nixlore.dev>
+Subject: Re: nixos/{firewall,nat}: Standardize around an iptables-restore / nftables solution
+Date: Sun, 18 Aug 2019 08:24:16 +0000
+Message-ID: <4155.c522301843@nixpkgs.nixlore.dev>
+In-Reply-To: <4155@nixpkgs.nixlore.dev>
+References: <4155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4311#issuecomment-425943377
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4155#issuecomment-522301843
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m sorry, I don’t have any experience with Perl, so all I can do it point you [to the nixpkgs manual section](https://nixos.org/nixpkgs/manual/#sec-language-perl).
+Any news on this issue?
