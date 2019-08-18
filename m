@@ -1,15 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: init at 0.10.1
-Date: Sun, 18 Aug 2019 16:02:22 +0000
-Message-ID: <66730.merged.1566144142@nixpkgs.nixlore.dev>
-In-Reply-To: <66730@nixpkgs.nixlore.dev>
-References: <66730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: 9.1.0 -> 9.2.0
+Date: Sun, 18 Aug 2019 16:04:19 +0000
+Message-ID: <66836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66730
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66836
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbff757014794bae755eeffaa8c3c3b7f7bce522.
+###### Motivation for this change
+gcc 9.2.0 is a bug-fix release, c.f. https://gcc.gnu.org/gcc-9/changes.html for details.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested compilation of internal packages that use gcc9Stdenv
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc  @Synthetica9, @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66836
+base-commit: fbff757014794bae755eeffaa8c3c3b7f7bce522
