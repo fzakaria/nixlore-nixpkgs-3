@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Channels not advancing
-Date: Sun, 18 Aug 2019 11:27:34 +0000
-Message-ID: <66823.c522313371@nixpkgs.nixlore.dev>
-In-Reply-To: <66823@nixpkgs.nixlore.dev>
-References: <66823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.systemd: remove duplicate copypasta
+Date: Sun, 18 Aug 2019 11:38:49 +0000
+Message-ID: <66825.c522314080@nixpkgs.nixlore.dev>
+In-Reply-To: <66825@nixpkgs.nixlore.dev>
+References: <66825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66823#issuecomment-522313371
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66825#issuecomment-522314080
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see a couple of stuck jobs (queued) up to 5 days old evals, so I'm cancelling them.  I assume that was the blocker.
+@GrahamcOfBorg test systemd
