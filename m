@@ -1,26 +1,15 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plex MPV Shim
-Date: Sun, 18 Aug 2019 00:11:11 +0000
-Message-ID: <66808@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.ModuleBuild (a dependency of git) fails to cross-compile
+Date: Sun, 18 Aug 2019 00:49:17 +0000
+Message-ID: <66741.c522281392@nixpkgs.nixlore.dev>
+In-Reply-To: <66741@nixpkgs.nixlore.dev>
+References: <66741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66808
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66741#issuecomment-522281392
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-This project aims to allow casting of content from a Plex server to MPV, with minimal dependencies to prevent the project from becoming unmaintained.
-
-Plex Media Player is slated to become unmaintained, so a good replacement is in order.
-
-**Metadata**
-
-* homepage URL: https://github.com/iwalton3/plex-mpv-shim
-* source URL: https://github.com/iwalton3/plex-mpv-shim
-* license: none visible
-* platforms: Unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/66808
+I read through the explanation in the manual about creating a stub implementation, but I'm not sure what to do in this case because `Scalar::Util` is part of Perl core.
