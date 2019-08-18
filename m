@@ -1,172 +1,113 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] yakuake: move to kde_applications
-Date: Sun, 18 Aug 2019 10:47:24 +0000
-Message-ID: <66822.patch.fc7f5e7c5530@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] kipi-plugins: move to kde_applications
+Date: Sun, 18 Aug 2019 10:47:25 +0000
+Message-ID: <66822.patch.6d5a90a11191@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/fc7f5e7c5530844e6e28dd4cddb2d96314cac091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/6d5a90a111912cb6e533ae05f0cf902c4dcbe5ff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix          |  1 +
- pkgs/applications/kde/yakuake.nix          | 32 ++++++++++
- pkgs/applications/misc/yakuake/default.nix | 69 ----------------------
- pkgs/top-level/all-packages.nix            |  6 +-
- 4 files changed, 34 insertions(+), 74 deletions(-)
- create mode 100644 pkgs/applications/kde/yakuake.nix
- delete mode 100644 pkgs/applications/misc/yakuake/default.nix
+ .../graphics/kipi-plugins/default.nix         | 30 -------------------
+ pkgs/applications/kde/default.nix             |  1 +
+ pkgs/applications/kde/kipi-plugins.nix        | 23 ++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 4 files changed, 24 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/kipi-plugins/default.nix
+ create mode 100644 pkgs/applications/kde/kipi-plugins.nix
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 01df2bd26316..44d9293047f9 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -171,6 +171,7 @@ let
-       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
-       print-manager = callPackage ./print-manager.nix {};
-       spectacle = callPackage ./spectacle.nix {};
-+      yakuake = callPackage ./yakuake.nix {};
-       # Okteta was removed from kde applications and will now be released independently
-       # Lets keep an alias for compatibility reasons
-       inherit okteta;
-diff --git a/pkgs/applications/kde/yakuake.nix b/pkgs/applications/kde/yakuake.nix
-new file mode 100644
-index 000000000000..6f9c8df30012
---- /dev/null
-+++ b/pkgs/applications/kde/yakuake.nix
-@@ -0,0 +1,32 @@
-+{
-+  mkDerivation, lib, kdoctools, extra-cmake-modules,
-+  karchive, kcrash, kdbusaddons, ki18n, kiconthemes, knewstuff, knotifications,
-+  knotifyconfig, konsole, kparts, kwindowsystem, qtx11extras
-+}:
-+
-+mkDerivation {
-+  name = "yakuake";
-+
-+  buildInputs = [
-+    karchive kcrash kdbusaddons ki18n kiconthemes knewstuff knotifications
-+    knotifyconfig kparts kwindowsystem qtx11extras
-+  ];
-+
-+  propagatedBuildInputs = [
-+    karchive kcrash kdbusaddons ki18n kiconthemes knewstuff knotifications
-+    knotifyconfig kparts kwindowsystem
-+  ];
-+
-+  propagatedUserEnvPkgs = [ konsole ];
-+
-+  nativeBuildInputs = [
-+    extra-cmake-modules kdoctools
-+  ];
-+
-+  meta = {
-+    homepage = https://yakuake.kde.org;
-+    description = "Quad-style terminal emulator for KDE";
-+    maintainers = with lib.maintainers; [ fridh ];
-+    license = lib.licenses.gpl2;
-+  };
-+}
-diff --git a/pkgs/applications/misc/yakuake/default.nix b/pkgs/applications/misc/yakuake/default.nix
+diff --git a/pkgs/applications/graphics/kipi-plugins/default.nix b/pkgs/applications/graphics/kipi-plugins/default.nix
 deleted file mode 100644
-index a3d32f1597f4..000000000000
---- a/pkgs/applications/misc/yakuake/default.nix
+index de51422d1da6..000000000000
+--- a/pkgs/applications/graphics/kipi-plugins/default.nix
 +++ /dev/null
-@@ -1,69 +0,0 @@
--{ mkDerivation
--, lib
--, fetchurl
--, kdoctools
--, wrapGAppsHook
--, extra-cmake-modules
--, karchive
--, kcrash
--, kdbusaddons
--, ki18n
--, kiconthemes
--, knewstuff
--, knotifications
--, knotifyconfig
--, konsole
--, kparts
--, kwindowsystem
--, qtx11extras
+@@ -1,30 +0,0 @@
+-{
+-  stdenv, fetchurl,
+-  extra-cmake-modules,
+-  karchive, kconfig, ki18n, kiconthemes, kio, kservice, kwindowsystem, kxmlgui,
+-  libkipi, qtbase, qtsvg, qtxmlpatterns
 -}:
 -
--mkDerivation rec {
--  pname = "yakuake";
--  version = "3.0.5";
+-stdenv.mkDerivation rec {
+-  pname    = "kipi-plugins";
+-  version = "5.9.1";
 -
--    src = fetchurl {
--      url = "http://download.kde.org/stable/${pname}/${version}/src/${pname}-${version}.tar.xz";
--      sha256 = "021a9mnghffv2mrdl987mn7wbg8bk6bnf6xz8kn2nwsqxp9kpqh8";
--    };
+-  src = fetchurl {
+-    url = "http://download.kde.org/stable/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "0hjm05nkz0w926sn4lav5258rda6zkd6gfnqd8hh3fa2q0dd7cq4";
+-  };
 -
--    buildInputs = [
--      karchive
--      kcrash
--      kdbusaddons
--      ki18n
--      kiconthemes
--      knewstuff
--      knotifications
--      knotifyconfig
--      kparts
--      kwindowsystem
--      qtx11extras
--    ];
--
--  propagatedBuildInputs = [
--    karchive
--    kcrash
--    kdbusaddons
--    ki18n
--    kiconthemes
--    knewstuff
--    knotifications
--    knotifyconfig
--    kparts
--    kwindowsystem
--  ];
--
--  propagatedUserEnvPkgs = [ konsole ];
--
--  nativeBuildInputs = [
--    extra-cmake-modules kdoctools wrapGAppsHook
+-  nativeBuildInputs = [ extra-cmake-modules ];
+-  buildInputs = [
+-    karchive kconfig ki18n kiconthemes kio kservice kwindowsystem kxmlgui libkipi
+-    qtbase qtsvg qtxmlpatterns
 -  ];
 -
 -  meta = {
--    homepage = https://yakuake.kde.org;
--    description = "Quad-style terminal emulator for KDE";
--    maintainers = with lib.maintainers; [ fridh ];
--    license = lib.licenses.gpl2;
+-    description = "Plugins for KDE-based image applications";
+-    license = stdenv.lib.licenses.gpl2;
+-    homepage = https://www.digikam.org;
+-    maintainers = with stdenv.lib.maintainers; [ ttuegel ];
+-    platforms = stdenv.lib.platforms.linux;
 -  };
 -}
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 44d9293047f9..f21d14f94a16 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -116,6 +116,7 @@ let
+       kidentitymanagement = callPackage ./kidentitymanagement.nix {};
+       kig = callPackage ./kig.nix {};
+       kimap = callPackage ./kimap.nix {};
++      kipi-plugins = callPackage ./kipi-plugins.nix {};
+       kitinerary = callPackage ./kitinerary.nix {};
+       kio-extras = callPackage ./kio-extras.nix {};
+       kldap = callPackage ./kldap.nix {};
+diff --git a/pkgs/applications/kde/kipi-plugins.nix b/pkgs/applications/kde/kipi-plugins.nix
+new file mode 100644
+index 000000000000..5fb953acbd62
+--- /dev/null
++++ b/pkgs/applications/kde/kipi-plugins.nix
+@@ -0,0 +1,23 @@
++{
++  mkDerivation, lib,
++  extra-cmake-modules,
++  karchive, kconfig, ki18n, kiconthemes, kio, kservice, kwindowsystem, kxmlgui,
++  libkipi, qtbase, qtsvg, qtxmlpatterns
++}:
++
++mkDerivation {
++  name    = "kipi-plugins";
++
++  nativeBuildInputs = [ extra-cmake-modules ];
++  buildInputs = [
++    karchive kconfig ki18n kiconthemes kio kservice kwindowsystem kxmlgui libkipi
++    qtbase qtsvg qtxmlpatterns
++  ];
++
++  meta = {
++    description = "Plugins for KDE-based image applications";
++    license = lib.licenses.gpl2;
++    homepage = https://cgit.kde.org/kipi-plugins.git;
++    maintainers = with lib.maintainers; [ ttuegel ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14e313e6c4c0..de1d645fa3a6 100644
+index de1d645fa3a6..ef46b185dde6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18978,7 +18978,7 @@ in
-   inherit (kdeApplications)
-     akonadi akregator ark dolphin dragon ffmpegthumbs filelight gwenview k3b
-     kaddressbook kate kcachegrind kcalc kcharselect kcolorchooser kcontacts kdenlive kdf kdialog
--    keditbookmarks kfind kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole
-+    keditbookmarks kfind kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole yakuake
-     kpkpass kitinerary kontact korganizer krdc krfb ksystemlog ktouch kwalletmanager marble minuet okular spectacle;
+@@ -19031,8 +19031,6 @@ in
+     ffmpeg = ffmpeg_2;
+   };
  
-   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
-@@ -21571,10 +21571,6 @@ in
- 
-   yabar-unstable = callPackage ../applications/window-managers/yabar/unstable.nix { };
- 
--  yakuake = libsForQt5.callPackage ../applications/misc/yakuake {
--    inherit (kdeApplications) konsole;
--  };
+-  kipi-plugins = libsForQt5.callPackage ../applications/graphics/kipi-plugins { };
 -
-   yarp = callPackage ../applications/science/robotics/yarp {};
- 
-   yarssr = callPackage ../applications/misc/yarssr { };
+   kitty = callPackage ../applications/misc/kitty {
+     harfbuzz = harfbuzz.override { withCoreText = stdenv.isDarwin; };
+     inherit (darwin.apple_sdk.frameworks) Cocoa CoreGraphics Foundation IOKit Kernel OpenGL;
