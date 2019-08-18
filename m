@@ -1,39 +1,44 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] kinit: fix kdeinit-extra_libs.patch
-Date: Sun, 18 Aug 2019 10:47:17 +0000
-Message-ID: <66822.patch.022db304738c@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] ark: add patch "missing QVector include"
+Date: Sun, 18 Aug 2019 10:47:18 +0000
+Message-ID: <66822.patch.5268987144ba@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/022db304738c2cb65d63f44f1de0a35ebc937260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/5268987144ba690e907d04a22906b985ef7c0b04
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kde-frameworks/kinit/kdeinit-extra_libs.patch   | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/kde/ark/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kinit/kdeinit-extra_libs.patch b/pkgs/development/libraries/kde-frameworks/kinit/kdeinit-extra_libs.patch
-index 75e632d41292..89145e3e1dde 100644
---- a/pkgs/development/libraries/kde-frameworks/kinit/kdeinit-extra_libs.patch
-+++ b/pkgs/development/libraries/kde-frameworks/kinit/kdeinit-extra_libs.patch
-@@ -2,15 +2,13 @@ Index: kinit-5.32.0/src/kdeinit/kinit.cpp
- ===================================================================
- --- kinit-5.32.0.orig/src/kdeinit/kinit.cpp
- +++ kinit-5.32.0/src/kdeinit/kinit.cpp
--@@ -96,11 +96,9 @@ static const char *extra_libs[] = {
-+@@ -96,9 +96,9 @@ static const char *extra_libs[] = {
-      "libKF5Parts.5.dylib",
-      "libKF5Plasma.5.dylib"
-  #else
- -    "libKF5KIOCore.so.5",
- -    "libKF5Parts.so.5",
---//#ifdef __KDE_HAVE_GCC_VISIBILITY // Removed for KF5, we'll see.
- -    "libKF5Plasma.so.5"
---//#endif
- +    NIXPKGS_KF5_KIOCORE,
- +    NIXPKGS_KF5_PARTS,
- +    NIXPKGS_KF5_PLASMA
+diff --git a/pkgs/applications/kde/ark/default.nix b/pkgs/applications/kde/ark/default.nix
+index 6015cb69d778..96332cc91684 100644
+--- a/pkgs/applications/kde/ark/default.nix
++++ b/pkgs/applications/kde/ark/default.nix
+@@ -1,5 +1,5 @@
+ {
+-  mkDerivation, lib, config,
++  mkDerivation, lib, config, fetchpatch,
+ 
+   extra-cmake-modules, kdoctools,
+ 
+@@ -27,6 +27,14 @@ mkDerivation {
+     maintainers = [ lib.maintainers.ttuegel ];
+   };
+ 
++  patches = [
++    # This patch should be backported in 19.04.4 KDE applications
++    (fetchpatch {
++      url = "https://cgit.kde.org/ark.git/patch/?id=7065c5390c78c2b18807721490f19c62761220e5";
++      sha256 = "0sipw5z60gk6l025rk4xsbc10n3bvv9743f4cbvf6hyy4mbm4p1m";
++    })
++  ];
++
+   outputs = [ "out" "dev" ];
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [ libarchive libzip ] ++ extraTools;
