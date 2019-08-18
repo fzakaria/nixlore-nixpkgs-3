@@ -1,17 +1,23 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Minimal: Add top-level for a minimal Python 3 build
-Date: Sun, 18 Aug 2019 06:43:35 +0000
-Message-ID: <66762.r276263116@nixpkgs.nixlore.dev>
-In-Reply-To: <66762@nixpkgs.nixlore.dev>
-References: <66762@nixpkgs.nixlore.dev>
+Subject: Darwin bug on Hydra
+Date: Sun, 18 Aug 2019 06:59:57 +0000
+Message-ID: <66811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66762#pullrequestreview-276263116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66811
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Describe the bug**
+The following build has been failing for 2 weeks on Hydra. https://hydra.nixos.org/build/98372621
 
-the `pname` has to be different, especially when `python3Minimal` is in the top-level.
+@LnL7 and @grahamc were not able to reproduce it.
+https://github.com/NixOS/nixpkgs/pull/66381#issuecomment-521007623
+https://github.com/NixOS/nixpkgs/pull/66381#issuecomment-521015246
+
+I've merged staging-next into master because the longer we wait the worse the merge conflicts get. But, this is going to block the channels from advancing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66811
