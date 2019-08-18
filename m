@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Updated fix for Perl programs on Darwin
-Date: Sun, 18 Aug 2019 21:50:40 +0000
-Message-ID: <66446.c522358850@nixpkgs.nixlore.dev>
-In-Reply-To: <66446@nixpkgs.nixlore.dev>
-References: <66446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
+Date: Sun, 18 Aug 2019 22:20:42 +0000
+Message-ID: <66496.c522361211@nixpkgs.nixlore.dev>
+In-Reply-To: <66496@nixpkgs.nixlore.dev>
+References: <66496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66446#issuecomment-522358850
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-522361211
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This could be also useful for latexindent: https://github.com/NixOS/nixpkgs/pull/59537#issuecomment-491859817
+I did removed `mkKubernetes` as you can change source with `overrideDerivations`. We do not have explicit build functions for versions exposed in other packages that expose multiple versions like openssl.
