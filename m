@@ -1,39 +1,44 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] plasma-workspace: fix patch with new wallpaper path
-Date: Sun, 18 Aug 2019 10:47:10 +0000
-Message-ID: <66822.patch.a1d21260c336@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] gwenview: remove obsolete patch
+Date: Sun, 18 Aug 2019 10:47:11 +0000
+Message-ID: <66822.patch.ef90b86924dc@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/a1d21260c33602a2970ea4191668c18fd77d4d3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/ef90b86924dcc304fb51ceb1154c4d39c3eb8c40
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plasma-5/plasma-workspace/plasma-workspace.patch       | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/kde/gwenview.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/plasma-workspace/plasma-workspace.patch b/pkgs/desktops/plasma-5/plasma-workspace/plasma-workspace.patch
-index 55a4518021ed..5c27eee5010e 100644
---- a/pkgs/desktops/plasma-5/plasma-workspace/plasma-workspace.patch
-+++ b/pkgs/desktops/plasma-5/plasma-workspace/plasma-workspace.patch
-@@ -2,12 +2,13 @@ diff --git a/sddm-theme/theme.conf.cmake b/sddm-theme/theme.conf.cmake
- index 69d3070..52e9102 100644
- --- a/sddm-theme/theme.conf.cmake
- +++ b/sddm-theme/theme.conf.cmake
--@@ -1,4 +1,4 @@
-+@@ -1,5 +1,5 @@
-  [General]
-  type=image
-  color=#1d99f3
---background=${CMAKE_INSTALL_PREFIX}/${WALLPAPER_INSTALL_DIR}/Next/contents/images/3200x2000.png
--+background=${NIXPKGS_WALLPAPER_INSTALL_DIR}/Next/contents/images/3200x2000.png
-+ fontSize=10
-+-background=${CMAKE_INSTALL_PREFIX}/${WALLPAPER_INSTALL_DIR}/Next/contents/images/5120x2880.png
-++background=${NIXPKGS_WALLPAPER_INSTALL_DIR}/Next/contents/images/5120x2880.png
- diff --git a/startkde/CMakeLists.txt b/startkde/CMakeLists.txt
- index 6a1a212..f03fd34 100644
- --- a/startkde/CMakeLists.txt
+diff --git a/pkgs/applications/kde/gwenview.nix b/pkgs/applications/kde/gwenview.nix
+index ceb928acdf2f..3d03d1dea3e7 100644
+--- a/pkgs/applications/kde/gwenview.nix
++++ b/pkgs/applications/kde/gwenview.nix
+@@ -3,7 +3,7 @@
+   extra-cmake-modules, kdoctools,
+   exiv2, lcms2,
+   baloo, kactivities, kdelibs4support, kio, kipi-plugins, libkdcraw, libkipi,
+-  phonon, qtimageformats, qtsvg, qtx11extras, kinit, fetchpatch
++  phonon, qtimageformats, qtsvg, qtx11extras, kinit
+ }:
+ 
+ mkDerivation {
+@@ -18,12 +18,4 @@ mkDerivation {
+     qtimageformats qtsvg qtx11extras
+   ];
+   propagatedUserEnvPkgs = [ kipi-plugins libkipi (lib.getBin kinit) ];
+-
+-  # Fixes build with exiv2-0.27.1. Drop in 19.04.2
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/KDE/gwenview/commit/172560b845460b6121154f88221c855542219943.patch";
+-      sha256 = "0y1l34h2s7rhfknvg6ggcc389jfzhpq69wf0s3xd5ccwfw7c0ycq";
+-    })
+-  ];
+ }
