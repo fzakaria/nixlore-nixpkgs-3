@@ -1,98 +1,172 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] kde_applications: disable obsolete patches
-Date: Sun, 18 Aug 2019 10:47:23 +0000
-Message-ID: <66822.patch.2ac1e31aeaa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] yakuake: move to kde_applications
+Date: Sun, 18 Aug 2019 10:47:24 +0000
+Message-ID: <66822.patch.fc7f5e7c5530@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/2ac1e31aeaa6b9b6405091ea6bae3fc190a0af53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/fc7f5e7c5530844e6e28dd4cddb2d96314cac091
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/ark/default.nix | 10 +---------
- pkgs/applications/kde/kate.nix        | 10 +---------
- pkgs/applications/kde/kmail.nix       | 12 ++----------
- 3 files changed, 4 insertions(+), 28 deletions(-)
+ pkgs/applications/kde/default.nix          |  1 +
+ pkgs/applications/kde/yakuake.nix          | 32 ++++++++++
+ pkgs/applications/misc/yakuake/default.nix | 69 ----------------------
+ pkgs/top-level/all-packages.nix            |  6 +-
+ 4 files changed, 34 insertions(+), 74 deletions(-)
+ create mode 100644 pkgs/applications/kde/yakuake.nix
+ delete mode 100644 pkgs/applications/misc/yakuake/default.nix
 
-diff --git a/pkgs/applications/kde/ark/default.nix b/pkgs/applications/kde/ark/default.nix
-index 96332cc91684..6015cb69d778 100644
---- a/pkgs/applications/kde/ark/default.nix
-+++ b/pkgs/applications/kde/ark/default.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib, config, fetchpatch,
-+  mkDerivation, lib, config,
- 
-   extra-cmake-modules, kdoctools,
- 
-@@ -27,14 +27,6 @@ mkDerivation {
-     maintainers = [ lib.maintainers.ttuegel ];
-   };
- 
--  patches = [
--    # This patch should be backported in 19.04.4 KDE applications
--    (fetchpatch {
--      url = "https://cgit.kde.org/ark.git/patch/?id=7065c5390c78c2b18807721490f19c62761220e5";
--      sha256 = "0sipw5z60gk6l025rk4xsbc10n3bvv9743f4cbvf6hyy4mbm4p1m";
--    })
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 01df2bd26316..44d9293047f9 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -171,6 +171,7 @@ let
+       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
+       print-manager = callPackage ./print-manager.nix {};
+       spectacle = callPackage ./spectacle.nix {};
++      yakuake = callPackage ./yakuake.nix {};
+       # Okteta was removed from kde applications and will now be released independently
+       # Lets keep an alias for compatibility reasons
+       inherit okteta;
+diff --git a/pkgs/applications/kde/yakuake.nix b/pkgs/applications/kde/yakuake.nix
+new file mode 100644
+index 000000000000..6f9c8df30012
+--- /dev/null
++++ b/pkgs/applications/kde/yakuake.nix
+@@ -0,0 +1,32 @@
++{
++  mkDerivation, lib, kdoctools, extra-cmake-modules,
++  karchive, kcrash, kdbusaddons, ki18n, kiconthemes, knewstuff, knotifications,
++  knotifyconfig, konsole, kparts, kwindowsystem, qtx11extras
++}:
++
++mkDerivation {
++  name = "yakuake";
++
++  buildInputs = [
++    karchive kcrash kdbusaddons ki18n kiconthemes knewstuff knotifications
++    knotifyconfig kparts kwindowsystem qtx11extras
++  ];
++
++  propagatedBuildInputs = [
++    karchive kcrash kdbusaddons ki18n kiconthemes knewstuff knotifications
++    knotifyconfig kparts kwindowsystem
++  ];
++
++  propagatedUserEnvPkgs = [ konsole ];
++
++  nativeBuildInputs = [
++    extra-cmake-modules kdoctools
++  ];
++
++  meta = {
++    homepage = https://yakuake.kde.org;
++    description = "Quad-style terminal emulator for KDE";
++    maintainers = with lib.maintainers; [ fridh ];
++    license = lib.licenses.gpl2;
++  };
++}
+diff --git a/pkgs/applications/misc/yakuake/default.nix b/pkgs/applications/misc/yakuake/default.nix
+deleted file mode 100644
+index a3d32f1597f4..000000000000
+--- a/pkgs/applications/misc/yakuake/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{ mkDerivation
+-, lib
+-, fetchurl
+-, kdoctools
+-, wrapGAppsHook
+-, extra-cmake-modules
+-, karchive
+-, kcrash
+-, kdbusaddons
+-, ki18n
+-, kiconthemes
+-, knewstuff
+-, knotifications
+-, knotifyconfig
+-, konsole
+-, kparts
+-, kwindowsystem
+-, qtx11extras
+-}:
+-
+-mkDerivation rec {
+-  pname = "yakuake";
+-  version = "3.0.5";
+-
+-    src = fetchurl {
+-      url = "http://download.kde.org/stable/${pname}/${version}/src/${pname}-${version}.tar.xz";
+-      sha256 = "021a9mnghffv2mrdl987mn7wbg8bk6bnf6xz8kn2nwsqxp9kpqh8";
+-    };
+-
+-    buildInputs = [
+-      karchive
+-      kcrash
+-      kdbusaddons
+-      ki18n
+-      kiconthemes
+-      knewstuff
+-      knotifications
+-      knotifyconfig
+-      kparts
+-      kwindowsystem
+-      qtx11extras
+-    ];
+-
+-  propagatedBuildInputs = [
+-    karchive
+-    kcrash
+-    kdbusaddons
+-    ki18n
+-    kiconthemes
+-    knewstuff
+-    knotifications
+-    knotifyconfig
+-    kparts
+-    kwindowsystem
 -  ];
 -
-   outputs = [ "out" "dev" ];
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [ libarchive libzip ] ++ extraTools;
-diff --git a/pkgs/applications/kde/kate.nix b/pkgs/applications/kde/kate.nix
-index 7051bac404b6..95ff6cf198b2 100644
---- a/pkgs/applications/kde/kate.nix
-+++ b/pkgs/applications/kde/kate.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib, fetchpatch,
-+  mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
-   kactivities, kconfig, kcrash, kdbusaddons, kguiaddons, kiconthemes, ki18n,
-   kinit, kio, kitemmodels, kjobwidgets, knewstuff, knotifications, konsole,
-@@ -14,14 +14,6 @@ mkDerivation {
-     maintainers = [ lib.maintainers.ttuegel ];
-   };
+-  propagatedUserEnvPkgs = [ konsole ];
+-
+-  nativeBuildInputs = [
+-    extra-cmake-modules kdoctools wrapGAppsHook
+-  ];
+-
+-  meta = {
+-    homepage = https://yakuake.kde.org;
+-    description = "Quad-style terminal emulator for KDE";
+-    maintainers = with lib.maintainers; [ fridh ];
+-    license = lib.licenses.gpl2;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 14e313e6c4c0..de1d645fa3a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18978,7 +18978,7 @@ in
+   inherit (kdeApplications)
+     akonadi akregator ark dolphin dragon ffmpegthumbs filelight gwenview k3b
+     kaddressbook kate kcachegrind kcalc kcharselect kcolorchooser kcontacts kdenlive kdf kdialog
+-    keditbookmarks kfind kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole
++    keditbookmarks kfind kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole yakuake
+     kpkpass kitinerary kontact korganizer krdc krfb ksystemlog ktouch kwalletmanager marble minuet okular spectacle;
  
--  patches = [
--    # This patch should be backported in 19.04.4 KDE applications
--    (fetchpatch {
--      url = "https://cgit.kde.org/kate.git/patch/?id=76ec8b55a86a29a90125b2ff3f512df007789cb1";
--      sha256 = "1q0bkb6vl4xvh4aba1rlqii4a75pvl7vbcs4plny8lalzslnbzhj";
--    })
--  ];
+   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
+@@ -21571,10 +21571,6 @@ in
+ 
+   yabar-unstable = callPackage ../applications/window-managers/yabar/unstable.nix { };
+ 
+-  yakuake = libsForQt5.callPackage ../applications/misc/yakuake {
+-    inherit (kdeApplications) konsole;
+-  };
 -
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [ libgit2 ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/applications/kde/kmail.nix b/pkgs/applications/kde/kmail.nix
-index b08444f18bb7..a58b3b8c45d8 100644
---- a/pkgs/applications/kde/kmail.nix
-+++ b/pkgs/applications/kde/kmail.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib, kdepimTeam, fetchpatch,
-+  mkDerivation, lib, kdepimTeam,
-   extra-cmake-modules, kdoctools,
-   akonadi-search, kbookmarks, kcalutils, kcmutils, kcompletion, kconfig,
-   kconfigwidgets, kcoreaddons, kdelibs4support, kdepim-apps-libs, libkdepim,
-@@ -26,13 +26,5 @@ mkDerivation {
-     libksieve mailcommon messagelib pim-sieve-editor qtscript qtwebengine
-   ];
-   propagatedUserEnvPkgs = [ kdepim-runtime kwallet ];
--  patches = [
--    ./kmail.patch
--
--    # This patch should be backported in 19.04.4 KDE applications
--    (fetchpatch {
--      url = "https://cgit.kde.org/kmail.git/patch/?id=28a8cf907b3cd903aef0b963314df219afc6b66a";
--      sha256 = "1gr94zmxnyhhyqjhcmm8aykvmf15pmn751cvdh4ll59rzbra8h0n";
--    })
--  ];
-+  patches = [ ./kmail.patch ];
- }
+   yarp = callPackage ../applications/science/robotics/yarp {};
+ 
+   yarssr = callPackage ../applications/misc/yarssr { };
