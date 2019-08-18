@@ -1,59 +1,15 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] kde: add myself as maintainer
-Date: Sun, 18 Aug 2019 10:47:32 +0000
-Message-ID: <66822.patch.d6ab8baa1bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] Merge pull request #65561 from nyanloutre/plasma_update_5_16_3
+Date: Sun, 18 Aug 2019 10:47:33 +0000
+Message-ID: <66822.patch.ed3cb39bfa72@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/d6ab8baa1bba68800fa6b7b743a96011d2633ab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/ed3cb39bfa7234e5bbf2b50ce6f658ef5fda686a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/default.nix                     | 2 +-
- pkgs/desktops/plasma-5/default.nix                    | 2 +-
- pkgs/development/libraries/kde-frameworks/default.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index f21d14f94a16..6027d8daa9d4 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -60,7 +60,7 @@ let
-         inherit mkDerivation;
- 
-         # Team of maintainers assigned to the KDE PIM suite
--        kdepimTeam = with lib.maintainers; [ ttuegel vandenoever ];
-+        kdepimTeam = with lib.maintainers; [ ttuegel vandenoever nyanloutre ];
-       };
-     in {
-       akonadi = callPackage ./akonadi {};
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index d1bd9e957f71..07c6805c689a 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -86,7 +86,7 @@ let
-                 lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
-               ];
-               platforms = lib.platforms.linux;
--              maintainers = with lib.maintainers; [ ttuegel ];
-+              maintainers = with lib.maintainers; [ ttuegel nyanloutre ];
-               homepage = http://www.kde.org;
-             } // (args.meta or {});
-           in
-diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
-index 7745d78f8fca..e8a7aa7322f3 100644
---- a/pkgs/development/libraries/kde-frameworks/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/default.nix
-@@ -77,7 +77,7 @@ let
-               license = with lib.licenses; [
-                 lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
-               ];
--              maintainers = [ lib.maintainers.ttuegel ];
-+              maintainers = with lib.maintainers; [ ttuegel nyanloutre ];
-               platforms = lib.platforms.linux;
-             } // (args.meta or {});
- 
+[nixlore: commit ed3cb39bfa7234e5bbf2b50ce6f658ef5fda686a is a merge and has no patch of its own.]
