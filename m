@@ -1,44 +1,45 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] ark: add patch "missing QVector include"
-Date: Sun, 18 Aug 2019 10:47:18 +0000
-Message-ID: <66822.patch.5268987144ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] kate: add patch "add missing header"
+Date: Sun, 18 Aug 2019 10:47:19 +0000
+Message-ID: <66822.patch.9825b2ac46b2@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/5268987144ba690e907d04a22906b985ef7c0b04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/9825b2ac46b2dc4de7f6c81551c980e3ec76db5c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/ark/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/applications/kde/kate.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/ark/default.nix b/pkgs/applications/kde/ark/default.nix
-index 6015cb69d778..96332cc91684 100644
---- a/pkgs/applications/kde/ark/default.nix
-+++ b/pkgs/applications/kde/ark/default.nix
+diff --git a/pkgs/applications/kde/kate.nix b/pkgs/applications/kde/kate.nix
+index e6b4f6b6bdd4..7051bac404b6 100644
+--- a/pkgs/applications/kde/kate.nix
++++ b/pkgs/applications/kde/kate.nix
 @@ -1,5 +1,5 @@
  {
--  mkDerivation, lib, config,
-+  mkDerivation, lib, config, fetchpatch,
- 
+-  mkDerivation, lib,
++  mkDerivation, lib, fetchpatch,
    extra-cmake-modules, kdoctools,
- 
-@@ -27,6 +27,14 @@ mkDerivation {
+   kactivities, kconfig, kcrash, kdbusaddons, kguiaddons, kiconthemes, ki18n,
+   kinit, kio, kitemmodels, kjobwidgets, knewstuff, knotifications, konsole,
+@@ -13,6 +13,15 @@ mkDerivation {
+     license = with lib.licenses; [ gpl3 lgpl3 lgpl2 ];
      maintainers = [ lib.maintainers.ttuegel ];
    };
- 
++
 +  patches = [
 +    # This patch should be backported in 19.04.4 KDE applications
 +    (fetchpatch {
-+      url = "https://cgit.kde.org/ark.git/patch/?id=7065c5390c78c2b18807721490f19c62761220e5";
-+      sha256 = "0sipw5z60gk6l025rk4xsbc10n3bvv9743f4cbvf6hyy4mbm4p1m";
++      url = "https://cgit.kde.org/kate.git/patch/?id=76ec8b55a86a29a90125b2ff3f512df007789cb1";
++      sha256 = "1q0bkb6vl4xvh4aba1rlqii4a75pvl7vbcs4plny8lalzslnbzhj";
 +    })
 +  ];
 +
-   outputs = [ "out" "dev" ];
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [ libarchive libzip ] ++ extraTools;
+   buildInputs = [ libgit2 ];
+   propagatedBuildInputs = [
