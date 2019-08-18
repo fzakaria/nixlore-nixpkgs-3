@@ -1,30 +1,27 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] gnome3.gnome-settings-daemon: add cflag G_DISABLE_CAST_CHECKS
-Date: Sun, 18 Aug 2019 10:46:31 +0000
-Message-ID: <66822.patch.c7c727fa9382@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] pantheon.elementary-settings-daemon: add cflag G_DISABLE_CAST_CHECKS
+Date: Sun, 18 Aug 2019 10:46:32 +0000
+Message-ID: <66822.patch.3b085b45b903@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/c7c727fa9382e4f4cc69b63642585f96890add83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/3b085b45b903bd00d37be4fd8e28e4346aa0fd92
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what would have been passed before with the release
-buildtype.
-
-See: https://gitlab.gnome.org/GNOME/gnome-settings-daemon/blob/GNOME_SETTINGS_DAEMON_3_32_1/meson.build#L73
+Mirror c7c727fa9382e4f4cc69b63642585f96890add83.
 ---
- .../desktops/gnome-3/core/gnome-settings-daemon/default.nix | 6 ++++++
+ .../services/elementary-settings-daemon/default.nix         | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
-index 6929f821e379..b9f33ce73a8a 100644
---- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
-@@ -95,6 +95,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+index d8514c51f4f7..b4391b2e1b05 100644
+--- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+@@ -150,6 +150,12 @@ stdenv.mkDerivation rec {
      "-Dudev_dir=${placeholder "out"}/lib/udev"
    ];
  
@@ -34,6 +31,6 @@ index 6929f821e379..b9f33ce73a8a 100644
 +    "-DG_DISABLE_CAST_CHECKS"
 +  ];
 +
-   # So the polkit policy can reference /run/current-system/sw/bin/gnome-settings-daemon/gsd-backlight-helper
-   postFixup = ''
-     mkdir -p $out/bin/gnome-settings-daemon
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = projectName;
