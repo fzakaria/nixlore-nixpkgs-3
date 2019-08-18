@@ -1,17 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Minimal: Add top-level for a minimal Python 3 build
-Date: Sun, 18 Aug 2019 23:01:04 +0000
-Message-ID: <66762.c522365241@nixpkgs.nixlore.dev>
-In-Reply-To: <66762@nixpkgs.nixlore.dev>
-References: <66762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: 7.9p1 -> 8.0p1
+Date: Sun, 18 Aug 2019 23:13:42 +0000
+Message-ID: <66708.rc315006815@nixpkgs.nixlore.dev>
+In-Reply-To: <66708.rc314792651@nixpkgs.nixlore.dev>
+References: <66708@nixpkgs.nixlore.dev> <66708.rc314792651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66762#issuecomment-522365241
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66708#discussion_r315006815
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building with musl might be another way to shave off some bits, but it's not really used anywhere yet.
+> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+> @@ -13,16 +13,16 @@ let
+> [...]
+>    };
+>  
+>  in
+>  with stdenv.lib;
+>  stdenv.mkDerivation rec {
+> -  pname = "openssh";
+> -  version = if hpnSupport then "7.8p1" else "7.9p1";
+> +  name = "openssh-${version}";
 
-Anyway, we both proved the size reductions we could archieve seem to be pretty large, which IMHO should justify its inclusion in nixpkgs, as a separate derivation.
+Whoops. That was a rebase mistake, I'll fix that.
