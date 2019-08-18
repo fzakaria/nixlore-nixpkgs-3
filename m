@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] glib: add cflag G_DISABLE_CAST_CHECKS
-Date: Sun, 18 Aug 2019 10:46:30 +0000
-Message-ID: <66822.patch.60266eb50493@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gnome3.gnome-settings-daemon: add cflag G_DISABLE_CAST_CHECKS
+Date: Sun, 18 Aug 2019 10:46:31 +0000
+Message-ID: <66822.patch.c7c727fa9382@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/60266eb504938631d2162a1fba3044eaa0d62d91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/c7c727fa9382e4f4cc69b63642585f96890add83
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,27 +15,25 @@ Content-Transfer-Encoding: 8bit
 This is what would have been passed before with the release
 buildtype.
 
-See: https://gitlab.gnome.org/GNOME/glib/blob/2.60.4/meson.build#L208
+See: https://gitlab.gnome.org/GNOME/gnome-settings-daemon/blob/GNOME_SETTINGS_DAEMON_3_32_1/meson.build#L73
 ---
- pkgs/development/libraries/glib/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../desktops/gnome-3/core/gnome-settings-daemon/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index ecbcbea13941..ed7c66946faa 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -98,8 +98,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+index 6929f821e379..b9f33ce73a8a 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+@@ -95,6 +95,12 @@ stdenv.mkDerivation rec {
+     "-Dudev_dir=${placeholder "out"}/lib/udev"
+   ];
  
-   LC_ALL = "en_US.UTF-8";
- 
--  NIX_CFLAGS_COMPILE = (optional stdenv.isSunOS "-DBSD_COMP")
--    ++ [ "-Wno-error=nonnull" ];
 +  NIX_CFLAGS_COMPILE = [
-+    "-Wno-error=nonnull"
 +    # Default for release buildtype but passed manually because
 +    # we're using plain
 +    "-DG_DISABLE_CAST_CHECKS"
-+  ] ++ optional stdenv.isSunOS "-DBSD_COMP";
- 
-   postPatch = ''
-     # substitute fix-gio-launch-desktop-path.patch
++  ];
++
+   # So the polkit policy can reference /run/current-system/sw/bin/gnome-settings-daemon/gsd-backlight-helper
+   postFixup = ''
+     mkdir -p $out/bin/gnome-settings-daemon
