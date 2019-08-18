@@ -1,33 +1,53 @@
-From: "parisni" <parisni@users.noreply.github.com>
+From: "parisni" <nicolas.paris@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins: update; add readline.vim
-Date: Sun, 18 Aug 2019 13:26:19 +0000
-Message-ID: <66829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.readline.vim: init at 2019-06-10
+Date: Sun, 18 Aug 2019 13:26:20 +0000
+Message-ID: <66829.patch.ad3186eda9b3@nixpkgs.nixlore.dev>
+In-Reply-To: <66829@nixpkgs.nixlore.dev>
+References: <66829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66829/commits/ad3186eda9b37a9e0fd00eadf23325b5bb22c057
 X-GitHub-Login: parisni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-sorry for the poor testing: just copied others way to add vim plugins and hope that's actually the way.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66829
-base-commit: 3a17a52a2a5f9d7077c1c2273e49062c11e000d4
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index b8e9dd2d9609..4dcfbeecb76d 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2113,6 +2113,17 @@ let
+     };
+   };
+ 
++  readline-vim = buildVimPluginFrom2Nix {
++    pname = "readline-vim";
++    version = "2019-06-10";
++    src = fetchFromGitHub {
++    owner = "ryvnf";
++    repo = "readline.vim";
++    rev = "a7c754acaf0aec922d4a6bde908a636578ef82cc";
++    sha256 = "16fawg7fnlipn1f41cn1qc83dhr63qhr1bwn3qmr8sy7rbk5lihr";
++    };
++  };
++
+   riv-vim = buildVimPluginFrom2Nix {
+     pname = "riv-vim";
+     version = "2019-02-18";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 59b450820c18..681f91f66486 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -323,6 +323,7 @@ roxma/nvim-yarp
+ rust-lang/rust.vim
+ ryanoasis/vim-devicons
+ Rykka/riv.vim
++ryvnf/readline.vim
+ samoshkin/vim-mergetool
+ sbdchd/neoformat
+ scrooloose/nerdcommenter
