@@ -1,15 +1,55 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 6.3.2 -> 6.3.3
-Date: Sun, 18 Aug 2019 12:18:08 +0000
-Message-ID: <66676.merged.1566130688@nixpkgs.nixlore.dev>
-In-Reply-To: <66676@nixpkgs.nixlore.dev>
-References: <66676@nixpkgs.nixlore.dev>
+Subject: Re: support phases with buildCommand?
+Date: Sun, 18 Aug 2019 12:19:05 +0000
+Message-ID: <66826.c522316935@nixpkgs.nixlore.dev>
+In-Reply-To: <66826@nixpkgs.nixlore.dev>
+References: <66826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66676
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66826#issuecomment-522316935
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a17a52a2a5f9d7077c1c2273e49062c11e000d4.
+I think this is pretty ugly, any suggestions?:
+```nix
+rec {
+    runner' = writeShellScriptBin "wikidpad" ''
+      cd ${src}
+      ${python}/bin/python ${src}/WikidPad.py
+      '';
+
+    runner = stdenv.mkDerivation {
+      name = "wikidpad";
+      unpackPhase = ":";
+      installPhase = ''
+        mkdir -p "$out"
+        cp -r "${runner}/bin" "$out"
+        '';
+      nativeBuildInputs = [ wrapGAppsHook ];
+      buildInputs = [ wxGTK.gtk ];      
+      };
+}
+```
+
+Hm. Ok, so the phase overrides would still be necessary.
+If phases worked one could do:
+```nix
+{
+    runner = writeShellScriptBin "wikidpad" ''
+      cd ${src}
+      ${python}/bin/python ${src}/WikidPad.py
+      ''.overrideAttrs (a: {
+        unpackPhase = ":";
+        installPhase = ''
+          mkdir -p "$out"
+          cp -r "${runner}/bin" "$out"
+          '';
+        nativeBuildInputs = [ wrapGAppsHook ];
+        buildInputs = [ wxGTK.gtk ];      
+        });
+}
+```
+
+An alternative _for this specific case_ would be if trivial builders took a `...` argument which they passed on to `runCommand`. Looks like I forgot to open an issue for that.
