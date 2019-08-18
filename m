@@ -1,33 +1,37 @@
-From: "Ahmed Kamal" <email.ahmedkamal@googlemail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] remove kDefaultDonateLevel patch, upstream now defaults it to zero
-Date: Sun, 18 Aug 2019 14:42:39 +0000
-Message-ID: <66832.patch.18e615a7a533@nixpkgs.nixlore.dev>
-In-Reply-To: <66832@nixpkgs.nixlore.dev>
-References: <66832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.hakyll: jailbreak
+Date: Sun, 18 Aug 2019 15:03:53 +0000
+Message-ID: <66833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66832/commits/18e615a7a5330e7872d793a61d6333a8aa213b3d
-X-GitHub-Login: kim0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66833
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xmrig/proxy.nix | 4 ----
- 1 file changed, 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/xmrig/proxy.nix b/pkgs/applications/misc/xmrig/proxy.nix
-index d713f74a7994..18eb2189f2c0 100644
---- a/pkgs/applications/misc/xmrig/proxy.nix
-+++ b/pkgs/applications/misc/xmrig/proxy.nix
-@@ -17,10 +17,6 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libuv libmicrohttpd libuuid openssl ];
- 
-   postPatch = ''
--    # Set default donation level to 0%. Can be increased at runtime via --donate-level option.
--    substituteInPlace src/donate.h \
--      --replace "kDefaultDonateLevel = 2;" "kDefaultDonateLevel = ${toString donateLevel};"
--
-     # Link dynamically against libuuid instead of statically
-     substituteInPlace CMakeLists.txt --replace uuid.a uuid
-   '';
+Removing the version bounds unbreaks the package.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66833
+base-commit: 2ca09a94be5182c8f8cc688eaded558d827312f1
