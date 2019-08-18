@@ -1,15 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parity: 2.5.5 -> 2.5.6, parity-beta: 2.6.0 -> 2.6.1
-Date: Sun, 18 Aug 2019 17:27:24 +0000
-Message-ID: <66816.merged.1566149244@nixpkgs.nixlore.dev>
-In-Reply-To: <66816@nixpkgs.nixlore.dev>
-References: <66816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 1.2.1 -> 1.3.1
+Date: Sun, 18 Aug 2019 17:29:47 +0000
+Message-ID: <66814.r276288372@nixpkgs.nixlore.dev>
+In-Reply-To: <66814@nixpkgs.nixlore.dev>
+References: <66814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66816
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66814#pullrequestreview-276288372
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef1be47edb0f0460891819c661b8924f2f7a758b.
+Approved.
+
+Successfully switched to 1.3.1 with this, thank you :+1:
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
