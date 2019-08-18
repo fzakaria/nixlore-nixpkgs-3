@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AgdaStdlib: 1.0.1 -> 1.1
-Date: Sun, 18 Aug 2019 12:52:00 +0000
-Message-ID: <66783.c522319573@nixpkgs.nixlore.dev>
-In-Reply-To: <66783@nixpkgs.nixlore.dev>
-References: <66783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: use wrapQtAppsHook to fix execution
+Date: Sun, 18 Aug 2019 12:56:07 +0000
+Message-ID: <66796.c522319863@nixpkgs.nixlore.dev>
+In-Reply-To: <66796@nixpkgs.nixlore.dev>
+References: <66796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66783#issuecomment-522319573
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796#issuecomment-522319863
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested with nix review, and built hello-world which relies on this package
+From a quick run, this works as expected.
