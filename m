@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: add isELFExec, isELFDyn, fix wrappers
-Date: Sun, 18 Aug 2019 11:54:19 +0000
-Message-ID: <66725.rc314981984@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2019 11:57:36 +0000
+Message-ID: <66725.rc314982100@nixpkgs.nixlore.dev>
 In-Reply-To: <66725.rc314978894@nixpkgs.nixlore.dev>
 References: <66725@nixpkgs.nixlore.dev> <66725.rc314978894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725#discussion_r314981984
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725#discussion_r314982100
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,7 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +isELFExec() {
 > +    grep -ao -P '^\177ELF.{11}\x00\x02' "$1" >/dev/null
 
-It's currently only used in the `wrapQtApps` hook, and there only run on files with the executable bit set.
-
-I doubt we would even be able to measure the difference if we added that optimization into stdenv.
-I'd be happy to sacrifice a non-measurable performance difference for better readability.
+fair enough.
