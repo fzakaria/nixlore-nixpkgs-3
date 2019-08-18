@@ -1,67 +1,51 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btanks: patching away wrong lua library
-Date: Sun, 18 Aug 2019 21:23:11 +0000
-Message-ID: <66852.patch.2df7a49b72e3@nixpkgs.nixlore.dev>
-In-Reply-To: <66852@nixpkgs.nixlore.dev>
-References: <66852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sd-image: Increase default firmware partition size
+Date: Sun, 18 Aug 2019 21:24:30 +0000
+Message-ID: <66850.c522356840@nixpkgs.nixlore.dev>
+In-Reply-To: <66850@nixpkgs.nixlore.dev>
+References: <66850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66852/commits/2df7a49b72e3d149bd4b937879488464d7b12d01
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66850#issuecomment-522356840
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/btanks/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/games/btanks/default.nix b/pkgs/games/btanks/default.nix
-index 9de90069a375..ad2cef1ac39a 100644
---- a/pkgs/games/btanks/default.nix
-+++ b/pkgs/games/btanks/default.nix
-@@ -2,10 +2,11 @@
- , SDL_image, libvorbis, expat, zip, lua5_1 }:
- 
- stdenv.mkDerivation rec {
--  name = "battle-tanks-0.9.8083";
-+  pname = "btanks";
-+  version = "0.9.8083";
- 
-   src = fetchurl {
--    url = mirror://sourceforge/btanks/btanks-0.9.8083.tar.bz2;
-+    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
-     sha256 = "0ha35kxc8xlbg74wsrbapfgxvcrwy6psjkqi7c6adxs55dmcxliz";
-   };
- 
-@@ -14,21 +15,26 @@ stdenv.mkDerivation rec {
- 
-   NIX_CFLAGS_COMPILE = "-I${SDL_image}/include/SDL";
- 
-+  prePatch = ''
-+    substituteInPlace ./engine/SConscript --replace "lua5.1" "lua" \
-+          --replace "lua5.0" "lua"
-+  '';
-+
-   patches = [
-     (fetchpatch {
--      url = "https://sources.debian.org/data/main/b/btanks/0.9.8083-7/debian/patches/gcc-4.7.patch";
-+      url = "https://salsa.debian.org/games-team/btanks/raw/master/debian/patches/gcc-4.7.patch";
-       sha256 = "1dxlk1xh69gj10sqcsyckiakb8an3h41206wby4z44mpmvxc7pi4";
-     })
-     (fetchpatch {
--      url = "https://sources.debian.org/data/main/b/btanks/0.9.8083-7/debian/patches/pow10f.patch";
-+      url = "https://salsa.debian.org/games-team/btanks/raw/master/debian/patches/pow10f.patch";
-       sha256 = "1h45790v2dpdbccfn6lwfgl8782q54i14cz9gpipkaghcka4y0g9";
-     })
-   ];
- 
-   meta = with stdenv.lib; {
--    homepage = https://sourceforge.net/projects/btanks/;
-+    homepage = "https://sourceforge.net/projects/btanks/";
-     description = "Fast 2d tank arcade game";
-     license = licenses.gpl2Plus;
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-   };
- }
+Ah, OK. I was mostly wondering about the glob that gets included in the image, which went from matching...
+```
+❯ (cd $(nix-build -E 'with import <nixpkgs> { config.allowUnsupportedSystem = true; }; raspberrypifw')/share/raspberrypi/boot && du -sch bootcode.bin fixup*.dat start*.elf)
+37K     bootcode.bin
+4,5K    fixup_cd.dat
+4,5K    fixup.dat
+4,5K    fixup_db.dat
+4,5K    fixup_x.dat
+517K    start_cd.elf
+3,3M    start_db.elf
+2,1M    start.elf
+2,7M    start_x.elf
+8,6M    total
+```
+to
+```
+❯ (cd $(nix-build -E 'with import <nixpkgs> { config.allowUnsupportedSystem = true; }; raspberrypifw')/share/raspberrypi/boot && du -sch bootcode.bin fixup*.dat start*.elf)
+37K     bootcode.bin
+4,5K    fixup4cd.dat
+4,5K    fixup4.dat
+4,5K    fixup4db.dat
+4,5K    fixup4x.dat
+4,5K    fixup_cd.dat
+4,5K    fixup.dat
+4,5K    fixup_db.dat
+4,5K    fixup_x.dat
+569K    start4cd.elf
+3,3M    start4db.elf
+2,0M    start4.elf
+2,6M    start4x.elf
+533K    start_cd.elf
+3,3M    start_db.elf
+2,1M    start.elf
+2,7M    start_x.elf
+17M     total
+```
+I have little to no idea what those files mean in this context. :-)
