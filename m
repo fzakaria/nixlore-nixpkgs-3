@@ -1,15 +1,19 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parity: 2.5.5 -> 2.5.6, parity-beta: 2.6.0 -> 2.6.1
-Date: Sun, 18 Aug 2019 17:34:30 +0000
-Message-ID: <66816.c522340524@nixpkgs.nixlore.dev>
-In-Reply-To: <66816@nixpkgs.nixlore.dev>
-References: <66816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildbot: 2.3.1 -> 2.4.0
+Date: Sun, 18 Aug 2019 17:43:48 +0000
+Message-ID: <66840.rc314995352@nixpkgs.nixlore.dev>
+In-Reply-To: <66840.patch.0732203c3b63@nixpkgs.nixlore.dev>
+References: <66840@nixpkgs.nixlore.dev> <66840.patch.0732203c3b63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66816#issuecomment-522340524
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66840#discussion_r314995352
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb Thank you!!
+> diff --git a/pkgs/development/python-modules/buildbot/plugins.nix b/pkgs/development/python-modules/buildbot/plugins.nix
+> @@ -11,13 +11,13 @@
+>      src = fetchPypi {
+
+I don't think a wheel is needed. `buildbot` does not depend on this plugin.
