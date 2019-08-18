@@ -1,15 +1,27 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
-Date: Sun, 18 Aug 2019 11:43:26 +0000
-Message-ID: <66496.c522314412@nixpkgs.nixlore.dev>
-In-Reply-To: <66496@nixpkgs.nixlore.dev>
-References: <66496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] metabase: service module and test
+Date: Sun, 18 Aug 2019 11:44:50 +0000
+Message-ID: <66399.rc314981515@nixpkgs.nixlore.dev>
+In-Reply-To: <66399.rc314980120@nixpkgs.nixlore.dev>
+References: <66399@nixpkgs.nixlore.dev> <66399.rc314980120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-522314412
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66399#discussion_r314981515
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like kubernetes 1.15 has problems building, will have to take a look what is wrong.
+> diff --git a/nixos/modules/services/misc/metabase.nix b/nixos/modules/services/misc/metabase.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +        };
+> +
+> +        keystore = mkOption {
+> +          type = types.nullOr types.path;
+> +          default = "${dataDir}/metabase.jks";
+> +          example = "/etc/secrets/keystore.jks";
+> +          description = ''
+> +            <link xlink:href="https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores"/>Java KeyStore</link> file containing the certificates.
+
+Good catch.
