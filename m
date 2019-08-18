@@ -1,13 +1,13 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nginx: expose generated config and allow nginx reloads
-Date: Sun, 18 Aug 2019 21:18:23 +0000
-Message-ID: <57429.rc315002783@nixpkgs.nixlore.dev>
-In-Reply-To: <57429.patch.e6ff7089dabe@nixpkgs.nixlore.dev>
-References: <57429@nixpkgs.nixlore.dev> <57429.patch.e6ff7089dabe@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2019 21:30:49 +0000
+Message-ID: <57429.rc315003222@nixpkgs.nixlore.dev>
+In-Reply-To: <57429.rc315002783@nixpkgs.nixlore.dev>
+References: <57429@nixpkgs.nixlore.dev> <57429.rc315002783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57429#discussion_r315002783
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57429#discussion_r315003222
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    environment.etc."nginx/nginx.conf" = mkIf cfg.enableReload {
 
-Hm, why is this only enabled if `enableReload` is `true`? Apart from that, I do have mixed feelings about exposing the config in `/etc`, because I do not want other applications to make certain assumptions about files `/etc` and generally want to keep as much things out of global paths to ensure they don't behave differently in a Nix build sandbox. That said, I can still `mkForce` it to an empty attrset, but maybe adding `exposeConfigFile` with a default of `false` might be a good idea? Maybe depends on how many users want it to occur in `/etc` versus how many do not want that behaviour.
+ohhh, the original commit actually called that right https://github.com/NixOS/nixpkgs/pull/57429/commits/8b036d54acd898c3ac2bd8b8ad734c83ff6f8179#diff-795fa65a7c41a479084de826e4e2e65cR460
+
+It just people suggested that `exposeConfig` isn't a good name and it should actually be `enableReload`
+
+Actually, I'd like to write that file in some other place, but only `/etc` has atomic replaces in NixOS. I don't want to move `nginx.conf` to runtime dir, as I'd like to have post-mortem (after nginx doesn't start) config checks.
