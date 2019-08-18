@@ -1,21 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Minimal: Add top-level for a minimal Python 3 build
-Date: Sun, 18 Aug 2019 08:28:38 +0000
-Message-ID: <66762.c522302145@nixpkgs.nixlore.dev>
-In-Reply-To: <66762@nixpkgs.nixlore.dev>
-References: <66762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixUnstable: pre6779_324a5dc9 -> pre6779_84de8210
+Date: Sun, 18 Aug 2019 08:34:33 +0000
+Message-ID: <66815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66762#issuecomment-522302145
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66815
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I see this correctly, this PR would add an additional 56M (another copy of python3) to the closure size of almost every system. Even after store optimization this is still an extra 30M (all *.pyc and *.so files contain the store path). This seems to go completely against the intent of the PR. In the best case the closure size would only be reduced by a meager 14M.
+###### Motivation for this change
+Update nixUnstable to version pre6779_f435634a (16.08.2019)
 
-Exactly.
+###### Things done
 
-> Wouldn't it make more sense to unbundle the ncurses or sqlite modules like we did with tkinter?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Let's not do that. We had this once before and caused confusion and trouble. See the issue I linked earlier.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66815
+base-commit: 484a541e7bb7ee8eea206be03f93957e0830ad99
