@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: add isELFExec, isELFDyn, fix wrappers
-Date: Sun, 18 Aug 2019 10:34:06 +0000
-Message-ID: <66725.rc314978841@nixpkgs.nixlore.dev>
-In-Reply-To: <66725.rc314949634@nixpkgs.nixlore.dev>
-References: <66725@nixpkgs.nixlore.dev> <66725.rc314949634@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2019 10:35:20 +0000
+Message-ID: <66725.rc314978894@nixpkgs.nixlore.dev>
+In-Reply-To: <66725.patch.e1b80a5a99a3@nixpkgs.nixlore.dev>
+References: <66725@nixpkgs.nixlore.dev> <66725.patch.e1b80a5a99a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725#discussion_r314978841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725#discussion_r314978894
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +isELFExec() {
 > +    grep -ao -P '^\177ELF.{11}\x00\x02' "$1" >/dev/null
 
-It seems impossible to use `read` to read null bytes.
+That one might be possible. Could be over-engineering though.
+
+```suggestion
+    isELF "$1" && grep -ao -P '^\177ELF.{11}\x00\x02' "$1" >/dev/null
+```
