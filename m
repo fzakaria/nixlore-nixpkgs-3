@@ -1,32 +1,15 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapper machinery should produce a tiny compiled binary
-Date: Thu, 15 Aug 2019 23:17:27 +0000
-Message-ID: <23018.c521829735@nixpkgs.nixlore.dev>
-In-Reply-To: <23018@nixpkgs.nixlore.dev>
-References: <23018@nixpkgs.nixlore.dev>
+Subject: Re: Python: get rid of `--prefix PYTHONPATH`
+Date: Sun, 18 Aug 2019 11:13:52 +0000
+Message-ID: <22688.c522312472@nixpkgs.nixlore.dev>
+In-Reply-To: <22688@nixpkgs.nixlore.dev>
+References: <22688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23018#issuecomment-521829735
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22688#issuecomment-522312472
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems that Apple fixed that around MacOS 10.12. Could someone test on 10.11:
->
-> ```
-> cat > definitely_a_bash.sh <<EOF
-> #!/usr/bin/env bash
-> echo "Called with \$*"
-> bash "\${@}"
-> EOF
-> 
-> cat > script.sh <<EOF
-> #!./definitely_a_bash.sh
-> echo 'Hello world!'
-> EOF
-> 
-> chmod +x script.sh definitely_a_bash.sh
-> ./script.sh
-> ```
-I am on MacOS 10.12 and this does indeed work. But not all wrappers seem to work, see for example https://github.com/NixOS/nixpkgs/issues/65351
+The issue described in this ticket is essentially a guideline. There is not much that really can be done aside from fixing occurrences when possible.
