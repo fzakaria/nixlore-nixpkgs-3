@@ -1,24 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] castget: init at 1_2_4
-Date: Sun, 18 Aug 2019 19:44:23 +0000
-Message-ID: <65492.rc314999597@nixpkgs.nixlore.dev>
-In-Reply-To: <65492.patch.22fe3fa48b12@nixpkgs.nixlore.dev>
-References: <65492@nixpkgs.nixlore.dev> <65492.patch.22fe3fa48b12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt: use qt5's mkDerivation
+Date: Sun, 18 Aug 2019 19:44:45 +0000
+Message-ID: <65482.c522349595@nixpkgs.nixlore.dev>
+In-Reply-To: <65482@nixpkgs.nixlore.dev>
+References: <65482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65492#discussion_r314999597
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65482#issuecomment-522349595
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/castget/default.nix b/pkgs/applications/networking/feedreaders/castget/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
-> +, glib, ronn, curl, id3lib, libxml2 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "castget";
-> +  version = "1_2_4";
+> I think the default settings are just scrambled somehow. If I set the panel background color and the launcher icon, then everything seems to work OK; it looks like the defaults just aren't initialized correctly.
 
-I'd prefer having the version in the conventional point-separated style. For the `rev` you can then use `lib.replaceStrings ["."] ["-"] version`.
+Ahh, I think I thought of the same thing. What operation does the application do to modify those things? If it's something environmental it can go in the session script, or maybe something is up with the `startlxqt` script in `lxqt-session`.
