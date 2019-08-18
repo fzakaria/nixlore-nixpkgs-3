@@ -1,47 +1,36 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Evan Stoll" <evan.stoll@rjginc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gitkraken: 6.1.1 -> 6.1.3
-Date: Sun, 18 Aug 2019 02:21:33 +0000
-Message-ID: <66810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gitkraken: 6.1.1 -> 6.1.3
+Date: Sun, 18 Aug 2019 02:21:34 +0000
+Message-ID: <66810.patch.52f36c3db401@nixpkgs.nixlore.dev>
+In-Reply-To: <66810@nixpkgs.nixlore.dev>
+References: <66810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66810/commits/52f36c3db4017eb4d88c8324b32e770be990aa5d
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://support.gitkraken.com/release-notes/current/#version-613
-
-###### Closure size:
-```
-/nix/store/xq2lydbi27gglbrx2lw1vnlal5a6ydzz-gitkraken-6.1.1       817219640
-/nix/store/jbmgyz55zfbf9zc8my7np6gm3s8vgiqg-gitkraken-6.1.3       695967664
-```
-###### Notes:
-- Tested a bit, made some changes and commits, pushed, etc. from the client.
-
-###### Things done
-- Bump to 6.1.3
-- Remove gnome2 (#39976)
-- Add evanjs to maintainers
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @xNWDD
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66810
-base-commit: 49ade7371cb4b4b16a8b29aaeb94efc1804c242b
+ pkgs/applications/version-management/gitkraken/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+index 5b7fc119b5b3..78f24aad572b 100644
+--- a/pkgs/applications/version-management/gitkraken/default.nix
++++ b/pkgs/applications/version-management/gitkraken/default.nix
+@@ -13,11 +13,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "gitkraken-${version}";
+-  version = "6.1.1";
++  version = "6.1.3";
+ 
+   src = fetchurl {
+     url = "https://release.axocdn.com/linux/GitKraken-v${version}.deb";
+-    sha256 = "1ks8dscidqzmxy650xda6gvqg04iwidanidlsmgsi8365iqxvb1k";
++    sha256 = "1ciw9b5qjx2fm1v2n6v41b52qb5smfvgdb7pi5y99gkhx8w5ghqk";
+   };
+ 
+   libPath = makeLibraryPath [
