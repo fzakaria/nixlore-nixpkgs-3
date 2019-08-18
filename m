@@ -1,52 +1,36 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "Lionello Lunesu" <lio+git@lunesu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] pythonPackages.moto: 1.3.10 -> 1.3.13
-Date: Sun, 18 Aug 2019 10:47:41 +0000
-Message-ID: <66822.patch.c23ccccd102a@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] pythonPackages.pygments: 2.3.1 -> 2.4.2
+Date: Sun, 18 Aug 2019 10:47:42 +0000
+Message-ID: <66822.patch.37652735163d@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/c23ccccd102a8362d73972ad869d7f835785c503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/37652735163d9004093e9d78efc18e4291cb56e0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/moto/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/Pygments/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-index 04381d73834f..876b57dd01fa 100644
---- a/pkgs/development/python-modules/moto/default.nix
-+++ b/pkgs/development/python-modules/moto/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27
-+{ lib, buildPythonPackage, fetchPypi, isPy27, fetchpatch
- , aws-xray-sdk
- , backports_tempfile
- , boto
-@@ -26,13 +26,21 @@
+diff --git a/pkgs/development/python-modules/Pygments/default.nix b/pkgs/development/python-modules/Pygments/default.nix
+index 75fceb7deedc..cb0986e1d7f0 100644
+--- a/pkgs/development/python-modules/Pygments/default.nix
++++ b/pkgs/development/python-modules/Pygments/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "moto";
--  version = "1.3.10";
-+  version = "1.3.13";
+   pname = "Pygments";
+-  version = "2.3.1";
++  version = "2.4.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0vlq015irqqwdknk1an7qqkg1zjk18c7jd89r7zbxxfwy3bgzwwj";
-+    sha256 = "0rhbjvqi1khp80gfnl3x632kwlpq3k7m8f13nidznixdpa78vm4m";
+-    sha256 = "5ffada19f6203563680669ee7f53b64dabbeb100eb51b61996085e99c03b284a";
++    sha256 = "15v2sqm5g12bqa0c7wikfh9ck2nl97ayizy1hpqhmws5gqalq748";
    };
  
-+  # Backported fix from 1.3.14.dev for compatibility with botocore >= 1.9.198.
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/spulec/moto/commit/e4a4e6183560489e98b95e815b439c7a1cf3566c.diff";
-+      sha256 = "1fixr7riimnldiikv33z4jwjgcsccps0c6iif40x8wmpvgcfs0cb";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "jsondiff==1.1.2" "jsondiff~=1.1"
+   propagatedBuildInputs = [ docutils ];
