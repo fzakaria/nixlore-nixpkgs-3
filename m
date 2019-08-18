@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/riemann-tools: Add ExtraArgs Config Option
-Date: Sun, 18 Aug 2019 16:47:20 +0000
-Message-ID: <66606.merged.1566146840@nixpkgs.nixlore.dev>
-In-Reply-To: <66606@nixpkgs.nixlore.dev>
-References: <66606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-still: 6.1.5.2 -> 6.2.6.2
+Date: Sun, 18 Aug 2019 16:52:21 +0000
+Message-ID: <66837.merged.1566147141@nixpkgs.nixlore.dev>
+In-Reply-To: <66837@nixpkgs.nixlore.dev>
+References: <66837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66606
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66837
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6fb350cf646ea8a417cbbf9ea0d59ee17c6ea01.
+Merged into master as 9cb419ee2c25b8aa6a36c1d22501547f7e4716fd.
