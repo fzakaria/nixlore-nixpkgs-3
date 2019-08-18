@@ -1,70 +1,59 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] rustc: Provide compiler-rt sources
-Date: Sun, 18 Aug 2019 10:47:31 +0000
-Message-ID: <66822.patch.b7a828031238@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] kde: add myself as maintainer
+Date: Sun, 18 Aug 2019 10:47:32 +0000
+Message-ID: <66822.patch.d6ab8baa1bba@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/b7a828031238b0962cd91131eba50844ef401b93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/d6ab8baa1bba68800fa6b7b743a96011d2633ab3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed to build libprofiler_builtins now.
-
-https://github.com/rust-lang/rust/commit/e59f0cc0d33f3098a883661227c0c14def403cfd#diff-daf9539767b10f18e1517f65cdc2e0e2
-https://github.com/rust-lang-nursery/compiler-builtins/issues/295
 ---
- pkgs/development/compilers/rust/rustc.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/applications/kde/default.nix                     | 2 +-
+ pkgs/desktops/plasma-5/default.nix                    | 2 +-
+ pkgs/development/libraries/kde-frameworks/default.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 78d276c1f16e..daf7af1babdc 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -1,6 +1,6 @@
- { stdenv, removeReferencesTo, pkgsBuildBuild, pkgsBuildHost, pkgsBuildTarget
- , fetchurl, file, python2, tzdata, ps
--, llvm_7, darwin, git, cmake, rustPlatform
-+, llvmPackages_7, darwin, git, cmake, rustPlatform
- , which, libffi, gdb
- , withBundledLLVM ? false
- }:
-@@ -9,13 +9,17 @@ let
-   inherit (stdenv.lib) optional optionalString;
-   inherit (darwin.apple_sdk.frameworks) Security;
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index f21d14f94a16..6027d8daa9d4 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -60,7 +60,7 @@ let
+         inherit mkDerivation;
  
--  llvmSharedForBuild = pkgsBuildBuild.llvm_7.override { enableSharedLibraries = true; };
--  llvmSharedForHost = pkgsBuildHost.llvm_7.override { enableSharedLibraries = true; };
--  llvmSharedForTarget = pkgsBuildTarget.llvm_7.override { enableSharedLibraries = true; };
-+  llvmPackages = llvmPackages_7;
-+
-+  llvmSharedForBuild = pkgsBuildBuild.llvmPackages.llvm.override { enableSharedLibraries = true; };
-+  llvmSharedForHost = pkgsBuildHost.llvmPackages.llvm.override { enableSharedLibraries = true; };
-+  llvmSharedForTarget = pkgsBuildTarget.llvmPackages.llvm.override { enableSharedLibraries = true; };
+         # Team of maintainers assigned to the KDE PIM suite
+-        kdepimTeam = with lib.maintainers; [ ttuegel vandenoever ];
++        kdepimTeam = with lib.maintainers; [ ttuegel vandenoever nyanloutre ];
+       };
+     in {
+       akonadi = callPackage ./akonadi {};
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index d1bd9e957f71..07c6805c689a 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -86,7 +86,7 @@ let
+                 lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
+               ];
+               platforms = lib.platforms.linux;
+-              maintainers = with lib.maintainers; [ ttuegel ];
++              maintainers = with lib.maintainers; [ ttuegel nyanloutre ];
+               homepage = http://www.kde.org;
+             } // (args.meta or {});
+           in
+diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+index 7745d78f8fca..e8a7aa7322f3 100644
+--- a/pkgs/development/libraries/kde-frameworks/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/default.nix
+@@ -77,7 +77,7 @@ let
+               license = with lib.licenses; [
+                 lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
+               ];
+-              maintainers = [ lib.maintainers.ttuegel ];
++              maintainers = with lib.maintainers; [ ttuegel nyanloutre ];
+               platforms = lib.platforms.linux;
+             } // (args.meta or {});
  
-   # For use at runtime
--  llvmShared = llvm_7.override { enableSharedLibraries = true; };
--in stdenv.mkDerivation rec {
-+  llvmShared = llvmPackages.llvm.override { enableSharedLibraries = true; };
-+in
-+
-+stdenv.mkDerivation rec {
-   pname = "rustc";
-   version = "1.37.0";
- 
-@@ -24,6 +28,12 @@ in stdenv.mkDerivation rec {
-     sha256 = "1hrqprybhkhs6d9b5pjskfnc5z9v2l2gync7nb39qjb5s0h703hj";
-   };
- 
-+  # Provide the compiler-rt sources needed for profiling.
-+  preConfigure = ''
-+    mkdir src/llvm-project/compiler-rt
-+    tar xf ${llvmPackages.compiler-rt.src} -C src/llvm-project/compiler-rt --strip-components=1
-+  '';
-+
-   __darwinAllowLocalNetworking = true;
- 
-   # rustc complains about modified source files otherwise
