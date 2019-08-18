@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: 9.1.0 -> 9.2.0
-Date: Sun, 18 Aug 2019 18:08:14 +0000
-Message-ID: <66836.r276289631@nixpkgs.nixlore.dev>
-In-Reply-To: <66836@nixpkgs.nixlore.dev>
-References: <66836@nixpkgs.nixlore.dev>
+Subject: Re: Channels not advancing
+Date: Sun, 18 Aug 2019 18:18:43 +0000
+Message-ID: <66823.c522343536@nixpkgs.nixlore.dev>
+In-Reply-To: <66823@nixpkgs.nixlore.dev>
+References: <66823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66836#pullrequestreview-276289631
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66823#issuecomment-522343536
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@vcunat I see there that machine `d3bcab1f` is executing lots of jobs for 1d 6h already. Is that stuck as well?
 
-Works fine for me.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Also, in case of timeout, is build retried on another, more powerful machine? Is build timeout same for all machines? (yeah, those aarch GHC builds)
