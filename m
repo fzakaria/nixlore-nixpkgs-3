@@ -1,22 +1,37 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "ngerstle" <ngerstle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Minimal: Add top-level for a minimal Python 3 build
-Date: Sun, 18 Aug 2019 19:20:38 +0000
-Message-ID: <66762.c522347869@nixpkgs.nixlore.dev>
-In-Reply-To: <66762@nixpkgs.nixlore.dev>
-References: <66762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Merge pull request #1 from NixOS/master
+Date: Sun, 18 Aug 2019 19:22:25 +0000
+Message-ID: <66843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66762#issuecomment-522347869
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66843
+X-GitHub-Login: ngerstle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH, I don't see the resulting size as "minimal". The size drop is 14% only.
-Maybe move this to wiki? The `if`s are noncontroversial to merge.
+update
 
-Though I understand the intent. Looking into python store dir:
-- it has IDLE build artifact (5.1 Mb). It really isn't needed for minimal image, right?
-- tests are not stripped. `unittest/test` is 2.3Mb, `distutils/tests` is 1.2mb. There are lots of tests there (8.7Mb in total)
-- <strike>why are there both `.py` and `.pyc` versions? Can `.py` be stripped (12 Mb)?</strike> No, for py3 it is no longer possible.
-- even that it is build without `tk`, it still includes `tkinter` (2.5 Mb)
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66843
+base-commit: 44099371b245326a86370a92f5ee0f17a491d764
