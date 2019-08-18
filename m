@@ -1,30 +1,26 @@
-From: "Evan Stoll" <evanjsx@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gitkraken: add evanjs to maintainers
-Date: Sun, 18 Aug 2019 02:21:36 +0000
-Message-ID: <66810.patch.0be1f764fb9c@nixpkgs.nixlore.dev>
-In-Reply-To: <66810@nixpkgs.nixlore.dev>
-References: <66810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] itk: 5.0.0 -> 5.0.1
+Date: Sun, 18 Aug 2019 02:22:32 +0000
+Message-ID: <66567.c522285134@nixpkgs.nixlore.dev>
+In-Reply-To: <66567@nixpkgs.nixlore.dev>
+References: <66567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66810/commits/0be1f764fb9c6b4ebe6d61d2433764da0048c162
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66567#issuecomment-522285134
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitkraken/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@mmahut yes, identical results now:
+```
+https://github.com/NixOS/nixpkgs/pull/66567
+2 package are marked as broken and were skipped:
+c3d seg3d
 
-diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index 5ae637781349..23691a16dd96 100644
---- a/pkgs/applications/version-management/gitkraken/default.nix
-+++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -106,6 +106,6 @@ stdenv.mkDerivation rec {
-     description = "The downright luxurious and most popular Git client for Windows, Mac & Linux";
-     license = licenses.unfree;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ xnwdd ];
-+    maintainers = with maintainers; [ xnwdd evanjs ];
-   };
- }
+4 package failed to build:
+ants elastix ezminc python27Packages.pyezminc
+
+2 package were build:
+itk simpleitk
+```
