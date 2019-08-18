@@ -1,74 +1,52 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] botocore, boto3, awscli: 1.12.160->1.12.205, 1.9.160->1.9.205, 1.16.170->1.16.215
-Date: Sun, 18 Aug 2019 10:47:40 +0000
-Message-ID: <66822.patch.e60f51e9b4f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] pythonPackages.moto: 1.3.10 -> 1.3.13
+Date: Sun, 18 Aug 2019 10:47:41 +0000
+Message-ID: <66822.patch.c23ccccd102a@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/e60f51e9b4f9386773dedbb6837bdf024d1d32aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/c23ccccd102a8362d73972ad869d7f835785c503
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix    | 4 ++--
- pkgs/development/python-modules/botocore/default.nix | 4 ++--
- pkgs/tools/admin/awscli/default.nix                  | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/moto/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 203ef9a4355d..34178befebe4 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
+index 04381d73834f..876b57dd01fa 100644
+--- a/pkgs/development/python-modules/moto/default.nix
++++ b/pkgs/development/python-modules/moto/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27
++{ lib, buildPythonPackage, fetchPypi, isPy27, fetchpatch
+ , aws-xray-sdk
+ , backports_tempfile
+ , boto
+@@ -26,13 +26,21 @@
  
  buildPythonPackage rec {
-   pname =  "boto3";
--  version = "1.9.160"; # N.B: if you change this, change botocore too
-+  version = "1.9.205"; # N.B: if you change this, change botocore too
+   pname = "moto";
+-  version = "1.3.10";
++  version = "1.3.13";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1qxhdmv58k2ipk47fbnpdg6jmbp7dca86s6c6gdm3d79aw17391f";
-+    sha256 = "1zxz1d6w3f4ip04bm26xplpxjhblc2vfmqcs5n63a9y1h43mk171";
+-    sha256 = "0vlq015irqqwdknk1an7qqkg1zjk18c7jd89r7zbxxfwy3bgzwwj";
++    sha256 = "0rhbjvqi1khp80gfnl3x632kwlpq3k7m8f13nidznixdpa78vm4m";
    };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index e3bbdf22ddf1..5c8b00fc6c15 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.12.160"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.12.205"; # N.B: if you change this, change boto3 and awscli to a matching version
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "18jhc6v2xcd20hlq69ykapmxgd9k7szjbp1ndmgxi4g8w37fvcqp";
-+    sha256 = "19ls7hdmcaqrrq8przqy05s8chsy8315ic2zg185k6m64pvr0qhd";
-   };
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index b07db4472627..33526ba11dfc 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -28,11 +28,11 @@ let
- 
- in py.pkgs.buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.16.170"; # N.B: if you change this, change botocore to a matching version too
-+  version = "1.16.215"; # N.B: if you change this, change botocore to a matching version too
- 
-   src = py.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "12kh62imdfy8whvqzdrmdq4zw70gj1g3smqldf4lqpjfzss7cy92";
-+    sha256 = "13r32z8iyza4gvpf81l6l2ywv37yxi4bb08ry7cli5m6ny9xqlq8";
-   };
- 
-   # No tests included
++  # Backported fix from 1.3.14.dev for compatibility with botocore >= 1.9.198.
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/spulec/moto/commit/e4a4e6183560489e98b95e815b439c7a1cf3566c.diff";
++      sha256 = "1fixr7riimnldiikv33z4jwjgcsccps0c6iif40x8wmpvgcfs0cb";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "jsondiff==1.1.2" "jsondiff~=1.1"
