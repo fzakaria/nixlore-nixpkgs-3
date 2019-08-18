@@ -1,15 +1,17 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inconsolata-nerdfont: init at 2.0.0
-Date: Sat, 17 Aug 2019 13:28:21 +0000
-Message-ID: <63079.c522236469@nixpkgs.nixlore.dev>
-In-Reply-To: <63079@nixpkgs.nixlore.dev>
-References: <63079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] michabo: init at 0.1
+Date: Sun, 18 Aug 2019 15:43:01 +0000
+Message-ID: <63330.c522332340@nixpkgs.nixlore.dev>
+In-Reply-To: <63330@nixpkgs.nixlore.dev>
+References: <63330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63079#issuecomment-522236469
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63330#issuecomment-522332340
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that installing all of them at once is not always what you want, but I think for this to be merged a more general solution with an auto-update script that creates derivation for all available fonts will be needed.
+Pointed out the installation during build [here](https://git.pleroma.social/kaniini/michabo/issues/3#note_37587).
+
+Is it a blocker for merging this? Anything else?
