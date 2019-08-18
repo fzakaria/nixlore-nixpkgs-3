@@ -1,64 +1,23 @@
-From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] r128gain: init at 0.9.3
-Date: Sun, 18 Aug 2019 19:37:46 +0000
-Message-ID: <66845.patch.55ece274f462@nixpkgs.nixlore.dev>
-In-Reply-To: <66845@nixpkgs.nixlore.dev>
-References: <66845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: fix malformed meta.maintainers
+Date: Sun, 18 Aug 2019 19:40:01 +0000
+Message-ID: <66842.rc314999458@nixpkgs.nixlore.dev>
+In-Reply-To: <66842.patch.0281599ad264@nixpkgs.nixlore.dev>
+References: <66842@nixpkgs.nixlore.dev> <66842.patch.0281599ad264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66845/commits/55ece274f4624547b863df0b68971ed8ddfe0506
-X-GitHub-Login: AluisioASG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66842#discussion_r314999458
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/r128gain/default.nix | 25 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/audio/r128gain/default.nix
+> diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
+> @@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+>      description = "Assistive Technology Service Provider Interface protocol definitions and daemon for D-Bus";
+>      homepage = https://gitlab.gnome.org/GNOME/at-spi2-core;
+>      license = licenses.lgpl2Plus; # NOTE: 2018-06-06: Please check the license when upstream sorts-out licensing: https://gitlab.gnome.org/GNOME/at-spi2-core/issues/2
+> -    maintainers = with maintainers; [ jtojnar gnome3.maintainers ];
+> +    maintainers = with maintainers; [ jtojnar ] ++ gnome3.maintainers;
 
-diff --git a/pkgs/applications/audio/r128gain/default.nix b/pkgs/applications/audio/r128gain/default.nix
-new file mode 100644
-index 000000000000..c4d8a1c20167
---- /dev/null
-+++ b/pkgs/applications/audio/r128gain/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, python3Packages, ffmpeg }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "r128gain";
-+  version = "0.9.3";
-+
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "0dx2grryp0lj58bawx1zcq9a6b4ijz9r5qrg8h6nvm92kqlya26i";
-+  };
-+
-+  propagatedBuildInputs = [ ffmpeg ]
-+    ++ (with python3Packages; [ crcmod mutagen tqdm ])
-+    ;
-+
-+  doCheck = false; # downloads media files for testing
-+
-+  meta = with lib; {
-+    description = "Fast audio loudness scanner & tagger (ReplayGain v2 / R128)";
-+    homepage = "https://github.com/desbma/r128gain";
-+    license = licenses.lgpl2Plus;
-+    maintainers = [ maintainers.AluisioASG ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 72113ecd6add..4bbf6bb95c2e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24063,6 +24063,8 @@ in
-     pcre = pcre-cpp;
-   });
- 
-+  r128gain = callPackage ../applications/audio/r128gain { };
-+
-   redis-desktop-manager = libsForQt5.callPackage ../applications/misc/redis-desktop-manager { };
- 
-   robin-map = callPackage ../development/libraries/robin-map { };
+jtojnar is already a member of the gnome3 maintainers list
