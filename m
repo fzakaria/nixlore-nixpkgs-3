@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Epic Games Store not working in Lutris
-Date: Sun, 18 Aug 2019 16:27:37 +0000
-Message-ID: <66838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 6.3.2 -> 6.3.3
+Date: Sun, 18 Aug 2019 16:32:46 +0000
+Message-ID: <66676.c522336180@nixpkgs.nixlore.dev>
+In-Reply-To: <66676@nixpkgs.nixlore.dev>
+References: <66676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66838
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66676#issuecomment-522336180
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-First it doesn't install properly without excluding wine from lutris package
-Second it doesn't run after install, it just crash with no useful info in console
-
-https://lutris.net/games/epic-games-store/
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/66838
+backported in 6c1ff5ad9e4d356a1cf96dc36719a5866c0aaa50
