@@ -1,38 +1,50 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [19.03] Security backports for gollum, jekyll, and html-proofer
-Date: Sun, 18 Aug 2019 09:24:02 +0000
-Message-ID: <66818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gollum: Update the dependencies (security, CVE-2019-5477)
+Date: Sun, 18 Aug 2019 09:24:03 +0000
+Message-ID: <66818.patch.0f7e68ef9cdf@nixpkgs.nixlore.dev>
+In-Reply-To: <66818@nixpkgs.nixlore.dev>
+References: <66818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66818/commits/0f7e68ef9cdf8be2f30fa80128a613fa3f52d984
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dependency updates for CVE-2019-5477 in Nokogiri (fixed in 1.10.4+).
-These packages might not be vulnerable to CVE-2019-5477 (I haven't checked it), but better safe than sorry and these updates will also avoid warnings from `bundler-audit`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 2ae080f822aefddacb050f50bbfb7846fa1aa856)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66818
-base-commit: 67135fbcc5d5d28390c127ef519b09a362ef2466
+ pkgs/applications/misc/gollum/Gemfile.lock | 2 +-
+ pkgs/applications/misc/gollum/gemset.nix   | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/gollum/Gemfile.lock b/pkgs/applications/misc/gollum/Gemfile.lock
+index 9a12ba2bfd55..6cd77318754c 100644
+--- a/pkgs/applications/misc/gollum/Gemfile.lock
++++ b/pkgs/applications/misc/gollum/Gemfile.lock
+@@ -36,7 +36,7 @@ GEM
+     mime-types-data (3.2019.0331)
+     mini_portile2 (2.4.0)
+     mustache (0.99.8)
+-    nokogiri (1.10.3)
++    nokogiri (1.10.4)
+       mini_portile2 (~> 2.4.0)
+     posix-spawn (0.3.13)
+     rack (1.6.11)
+diff --git a/pkgs/applications/misc/gollum/gemset.nix b/pkgs/applications/misc/gollum/gemset.nix
+index 6de5553ac7cf..f9bdf94db179 100644
+--- a/pkgs/applications/misc/gollum/gemset.nix
++++ b/pkgs/applications/misc/gollum/gemset.nix
+@@ -151,10 +151,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "02bjydih0j515szfv9mls195cvpyidh6ixm7dwbl3s2sbaxxk5s4";
++      sha256 = "0nmdrqqz1gs0fwkgzxjl4wr554gr8dc1fkrqjc2jpsvwgm41rygv";
+       type = "gem";
+     };
+-    version = "1.10.3";
++    version = "1.10.4";
+   };
+   posix-spawn = {
+     groups = ["default"];
