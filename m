@@ -1,26 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] itk: 5.0.0 -> 5.0.1
-Date: Sun, 18 Aug 2019 13:32:13 +0000
-Message-ID: <66567.c522322416@nixpkgs.nixlore.dev>
-In-Reply-To: <66567@nixpkgs.nixlore.dev>
-References: <66567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tclreadline: init at 2.3.8
+Date: Sun, 18 Aug 2019 13:45:54 +0000
+Message-ID: <66830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66567#issuecomment-522322416
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66830
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting closer...
+###### Motivation for this change
 
-```
-Scanning dependencies of target SimpleITKTclsh
-[ 97%] Building CXX object Wrapping/Tcl/CMakeFiles/SimpleITKTclsh.dir/SimpleITKTCL_wrap.cxx.o
-[ 97%] Linking CXX executable bin/SimpleITKTclsh
-Undefined symbols for architecture x86_64:
-  "_Tcl_MainEx", referenced from:
-      _main in SimpleITKTCL_wrap.cxx.o
-ld: symbol(s) not found for architecture x86_64
-clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-```
+tcl is nice
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66830
+base-commit: 30526f59a11838a45af8031c90ebf818aa74225e
