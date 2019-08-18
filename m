@@ -1,15 +1,37 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: init at 0.10.1
-Date: Sun, 18 Aug 2019 16:04:45 +0000
-Message-ID: <66730.c522334068@nixpkgs.nixlore.dev>
-In-Reply-To: <66730@nixpkgs.nixlore.dev>
-References: <66730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-still: 6.1.5.2 -> 6.2.6.2
+Date: Sun, 18 Aug 2019 16:18:05 +0000
+Message-ID: <66837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66730#issuecomment-522334068
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66837
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone for the help.
+###### Motivation for this change
+
+Forward-port of #66831 with fixes from #63140.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66837
+base-commit: fbff757014794bae755eeffaa8c3c3b7f7bce522
