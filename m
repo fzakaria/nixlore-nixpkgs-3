@@ -1,32 +1,15 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] glib: drop define BSD_COMP
-Date: Sun, 18 Aug 2019 10:46:33 +0000
-Message-ID: <66822.patch.f2eddec042da@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] Merge pull request #66020 from r-ryantm/auto-update/phonon-qt5
+Date: Sun, 18 Aug 2019 10:46:34 +0000
+Message-ID: <66822.patch.369fe2ada8eb@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/f2eddec042da1d6bf38106565f0ee5c33c23c062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/369fe2ada8ebcadd701c70d6604cdd6720fb918e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fail to see where or for what it is useful for.
----
- pkgs/development/libraries/glib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index ed7c66946faa..7b226f9fc80b 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -103,7 +103,7 @@ stdenv.mkDerivation rec {
-     # Default for release buildtype but passed manually because
-     # we're using plain
-     "-DG_DISABLE_CAST_CHECKS"
--  ] ++ optional stdenv.isSunOS "-DBSD_COMP";
-+  ];
- 
-   postPatch = ''
-     # substitute fix-gio-launch-desktop-path.patch
+[nixlore: commit 369fe2ada8ebcadd701c70d6604cdd6720fb918e is a merge and has no patch of its own.]
