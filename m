@@ -1,15 +1,28 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos/refind: init
-Date: Wed, 14 Aug 2019 11:35:49 +0000
-Message-ID: <58121.c521210028@nixpkgs.nixlore.dev>
-In-Reply-To: <58121@nixpkgs.nixlore.dev>
-References: <58121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/isync: init
+Date: Sun, 18 Aug 2019 09:19:19 +0000
+Message-ID: <58088.rc314975990@nixpkgs.nixlore.dev>
+In-Reply-To: <58088.rc312319074@nixpkgs.nixlore.dev>
+References: <58088@nixpkgs.nixlore.dev> <58088.rc312319074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58121#issuecomment-521210028
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58088#discussion_r314975990
+X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea, but I'm not very comfortable with having a bootloader option without tests — breaking people's boot would suck! Any chance you could add tests to this?
+> diff --git a/nixos/modules/services/mail/isync.nix b/nixos/modules/services/mail/isync.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  };
+> +  config = mkIf (cfg.enable || cfg.install) {
+> +    systemd.user.services.isync = {
+> +      description = "Isync: a software to dispose your mailbox(es) as a local Maildir(s)";
+> +      serviceConfig = {
+> +        Type      = "oneshot";
+> +        ExecStart = "${cfg.package}/bin/mbsync -Va";
+> +        TimeoutStartSec = cfg.timeoutStartSec;
+
+with `DynamicUser = true;" produces ther error
+`isync.service: Failed at step USER spawning /nix/store/bwfv5j8x9fbxnn5hy4y50yink1vn6hkz-isync-1.3.0/bin/>
