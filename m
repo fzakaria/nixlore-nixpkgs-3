@@ -1,49 +1,30 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PowerTop service does not work unless restarted
-Date: Sun, 18 Aug 2019 10:28:48 +0000
-Message-ID: <66820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] itk: 5.0.0 -> 5.0.1
+Date: Sun, 18 Aug 2019 10:32:28 +0000
+Message-ID: <66567.c522309778@nixpkgs.nixlore.dev>
+In-Reply-To: <66567@nixpkgs.nixlore.dev>
+References: <66567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66820
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66567#issuecomment-522309778
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Setting `powerManagement.powertop.enable = true;` does not produce good tunables after system restart.
+Getting closer on macos now we're including `tcl` and `tk`:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. set `powerManagement.powertop.enable = true;` in your configuration
-2. `sudo nixos-rebuild switch`
-3. restart
-4. run `sudo powertop` and observe `tunables` tab - most of them are not set
-5. manually running `sudo systemctl restart powertop` makes the tunables good again
-
-**Expected behavior**
-Having `powerManagement.powertop.enable = true;` set would be enough to have a system boot into a tuned state.
-
-**Metadata**
 ```
-➜ nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 5.2.9, NixOS, 19.03.173322.67135fbcc5d (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(cyryl): `"home-manager-19.03, unstable-19.09pre187587.57d65085125"`
- - channels(root): `"nixos-19.03.173322.67135fbcc5d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+  [ 97%] Built target SimpleITKLuaModule_LUA
+  [ 97%] Swig source to generate TCL wrapping
+  Scanning dependencies of target SimpleITKTclsh
+  [ 97%] Building CXX object Wrapping/Tcl/CMakeFiles/SimpleITKTclsh.dir/SimpleITKTCL_wrap.cxx.o
+  [ 97%] Linking CXX executable bin/SimpleITKTclsh
+  ld: framework not found tcl
+  clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+  make[2]: *** [Wrapping/Tcl/CMakeFiles/SimpleITKTclsh.dir/build.make:555: Wrapping/Tcl/bin/SimpleITKTclsh] Error 1
+  make[1]: *** [CMakeFiles/Makefile2:2554: Wrapping/Tcl/CMakeFiles/SimpleITKTclsh.dir/all] Error 2
+  make: *** [Makefile:152: all] Error 2
 ```
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/66820
+I'm trying a rebuild right now with `darwin.apple_sdk.frameworks.Tcl` included...
