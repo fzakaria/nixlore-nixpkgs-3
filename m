@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] github-desktop: add GitHub Desktop to NixOS
-Date: Sun, 18 Aug 2019 00:52:34 +0000
-Message-ID: <53637.r276256847@nixpkgs.nixlore.dev>
-In-Reply-To: <53637@nixpkgs.nixlore.dev>
-References: <53637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fetchArchive: init
+Date: Sun, 18 Aug 2019 08:23:09 +0000
+Message-ID: <53879.c522301748@nixpkgs.nixlore.dev>
+In-Reply-To: <53879@nixpkgs.nixlore.dev>
+References: <53879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53637#pullrequestreview-276256847
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53879#issuecomment-522301748
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Are there any updates on this pull request, please?
