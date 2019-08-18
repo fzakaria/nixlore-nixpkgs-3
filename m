@@ -1,27 +1,27 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 7.9p1 -> 8.0p1
-Date: Sun, 18 Aug 2019 23:13:42 +0000
-Message-ID: <66708.rc315006815@nixpkgs.nixlore.dev>
-In-Reply-To: <66708.rc314792651@nixpkgs.nixlore.dev>
-References: <66708@nixpkgs.nixlore.dev> <66708.rc314792651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cadvisor: allow passing custom arguments
+Date: Sun, 18 Aug 2019 23:14:41 +0000
+Message-ID: <66855.rc315006860@nixpkgs.nixlore.dev>
+In-Reply-To: <66855.rc315006125@nixpkgs.nixlore.dev>
+References: <66855@nixpkgs.nixlore.dev> <66855.rc315006125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66708#discussion_r315006815
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66855#discussion_r315006860
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-> @@ -13,16 +13,16 @@ let
+> diff --git a/nixos/modules/services/monitoring/cadvisor.nix b/nixos/modules/services/monitoring/cadvisor.nix
+> @@ -84,6 +84,16 @@ in {
 > [...]
->    };
->  
->  in
->  with stdenv.lib;
->  stdenv.mkDerivation rec {
-> -  pname = "openssh";
-> -  version = if hpnSupport then "7.8p1" else "7.9p1";
-> +  name = "openssh-${version}";
+> +
+> +      extraOptions = mkOption {
+> +        type = types.listOf types.str;
+> +        default = [];
+> +        description = ''
+> +          Additional cadvisor options.
+> +          
+> +          See https://github.com/google/cadvisor/blob/master/docs/runtime_options.md for available options.
 
-Whoops. That was a rebase mistake, I'll fix that.
+Haha, it vanished from my comment because I didn't quote it, I also wrote `<link xlink:href="https://example.com"/>`
