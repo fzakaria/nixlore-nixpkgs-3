@@ -1,52 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_039/100]_libgudev:_232_=E2=86=92_233?=
-Date: Sun, 18 Aug 2019 10:46:57 +0000
-Message-ID: <66822.patch.af4e271db9e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] git: 2.22.0 -> 2.22.1
+Date: Sun, 18 Aug 2019 10:46:58 +0000
+Message-ID: <66822.patch.ce1b77231a84@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/af4e271db9e3469ebce7a6eae142a943e240ffa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/ce1b77231a8427dba9299ee749a7ea7b2b40b473
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/gnome/sources/folks/0.13/folks-0.13.1.news
 ---
- .../libraries/libgudev/default.nix            | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-index d3dea766cbbb..b52a2b1e0fa9 100644
---- a/pkgs/development/libraries/libgudev/default.nix
-+++ b/pkgs/development/libraries/libgudev/default.nix
-@@ -1,16 +1,21 @@
--{ stdenv, fetchurl, pkgconfig, udev, glib, gobject-introspection, gnome3 }:
-+{ stdenv
-+, fetchurl
-+, pkgconfig
-+, udev
-+, glib
-+, gobject-introspection
-+, gnome3
-+}:
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 4c78963d7fa4..870596347525 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -21,7 +21,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
  
--let
-+stdenv.mkDerivation rec {
-   pname = "libgudev";
--in stdenv.mkDerivation rec {
--  name = "libgudev-${version}";
--  version = "232";
-+  version = "233";
+ let
+-  version = "2.22.0";
++  version = "2.22.1";
+   svn = subversionClient.override { perlBindings = perlSupport; };
  
-   outputs = [ "out" "dev" ];
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+@@ -32,7 +32,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "ee4cb2b9c573cdf354f6ed744f01b111d4b5bed3503ffa956cefff50489c7860";
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "00xvva04lgqamhnf277lg32phjn971wgpc9cxvgf5x13xdq4jz2q";
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "17zj6jwx3s6bybd290f1mj5iym1r64560rmnf0p63x4akxclp7hm";
++    sha256 = "093qjgagha937w96izkpsjkhxf5drsa7rvk5snlyjivqnwxgkqac";
    };
  
-   nativeBuildInputs = [ pkgconfig gobject-introspection ];
+   outputs = [ "out" ];
