@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skaffold: 0.30.0 -> 0.34.1
-Date: Sun, 18 Aug 2019 23:00:28 +0000
-Message-ID: <64341.c522365165@nixpkgs.nixlore.dev>
-In-Reply-To: <64341@nixpkgs.nixlore.dev>
-References: <64341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 0.30.0 -> 0.33.0
+Date: Sun, 18 Aug 2019 23:00:29 +0000
+Message-ID: <64501.c522365170@nixpkgs.nixlore.dev>
+In-Reply-To: <64501@nixpkgs.nixlore.dev>
+References: <64501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64341#issuecomment-522365165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64501#issuecomment-522365170
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
