@@ -1,15 +1,22 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: support phases with buildCommand?
-Date: Sun, 18 Aug 2019 11:48:51 +0000
-Message-ID: <66826.c522314788@nixpkgs.nixlore.dev>
-In-Reply-To: <66826@nixpkgs.nixlore.dev>
-References: <66826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irssi: build bundled OTR plug-in and remove "irssi-otr" package
+Date: Sun, 18 Aug 2019 11:50:56 +0000
+Message-ID: <66821.r276274583@nixpkgs.nixlore.dev>
+In-Reply-To: <66821@nixpkgs.nixlore.dev>
+References: <66821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66826#issuecomment-522314788
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66821#pullrequestreview-276274583
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did peek around for documentation, maybe the intended use mode of `buildCommand` is just unclear to me.
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [x] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
