@@ -1,19 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Clarify wireless examples
-Date: Sun, 18 Aug 2019 18:26:22 +0000
-Message-ID: <66652.r276290335@nixpkgs.nixlore.dev>
-In-Reply-To: <66652@nixpkgs.nixlore.dev>
-References: <66652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildbot: 2.3.1 -> 2.4.0
+Date: Sun, 18 Aug 2019 18:27:00 +0000
+Message-ID: <66840.c522344137@nixpkgs.nixlore.dev>
+In-Reply-To: <66840@nixpkgs.nixlore.dev>
+References: <66840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66652#pullrequestreview-276290335
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66840#issuecomment-522344137
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-How about an example for a hidden network?
-
-Also, should the example in the actual NixOS option be updated?
+@GrahamcOfBorg build buildbot buildbot-full buildbot-worker buildbot-ui
+@GrahamcOfBorg test buildbot
