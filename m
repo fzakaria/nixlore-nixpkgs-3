@@ -1,45 +1,44 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] kate: add patch "add missing header"
-Date: Sun, 18 Aug 2019 10:47:19 +0000
-Message-ID: <66822.patch.9825b2ac46b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] kmail: add patch "fix build by including QMap"
+Date: Sun, 18 Aug 2019 10:47:20 +0000
+Message-ID: <66822.patch.766c8f106e8b@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/9825b2ac46b2dc4de7f6c81551c980e3ec76db5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/766c8f106e8b487a095f682318f84254051c8e2d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kate.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/applications/kde/kmail.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/kate.nix b/pkgs/applications/kde/kate.nix
-index e6b4f6b6bdd4..7051bac404b6 100644
---- a/pkgs/applications/kde/kate.nix
-+++ b/pkgs/applications/kde/kate.nix
+diff --git a/pkgs/applications/kde/kmail.nix b/pkgs/applications/kde/kmail.nix
+index a58b3b8c45d8..b08444f18bb7 100644
+--- a/pkgs/applications/kde/kmail.nix
++++ b/pkgs/applications/kde/kmail.nix
 @@ -1,5 +1,5 @@
  {
--  mkDerivation, lib,
-+  mkDerivation, lib, fetchpatch,
+-  mkDerivation, lib, kdepimTeam,
++  mkDerivation, lib, kdepimTeam, fetchpatch,
    extra-cmake-modules, kdoctools,
-   kactivities, kconfig, kcrash, kdbusaddons, kguiaddons, kiconthemes, ki18n,
-   kinit, kio, kitemmodels, kjobwidgets, knewstuff, knotifications, konsole,
-@@ -13,6 +13,15 @@ mkDerivation {
-     license = with lib.licenses; [ gpl3 lgpl3 lgpl2 ];
-     maintainers = [ lib.maintainers.ttuegel ];
-   };
-+
+   akonadi-search, kbookmarks, kcalutils, kcmutils, kcompletion, kconfig,
+   kconfigwidgets, kcoreaddons, kdelibs4support, kdepim-apps-libs, libkdepim,
+@@ -26,5 +26,13 @@ mkDerivation {
+     libksieve mailcommon messagelib pim-sieve-editor qtscript qtwebengine
+   ];
+   propagatedUserEnvPkgs = [ kdepim-runtime kwallet ];
+-  patches = [ ./kmail.patch ];
 +  patches = [
++    ./kmail.patch
++
 +    # This patch should be backported in 19.04.4 KDE applications
 +    (fetchpatch {
-+      url = "https://cgit.kde.org/kate.git/patch/?id=76ec8b55a86a29a90125b2ff3f512df007789cb1";
-+      sha256 = "1q0bkb6vl4xvh4aba1rlqii4a75pvl7vbcs4plny8lalzslnbzhj";
++      url = "https://cgit.kde.org/kmail.git/patch/?id=28a8cf907b3cd903aef0b963314df219afc6b66a";
++      sha256 = "1gr94zmxnyhhyqjhcmm8aykvmf15pmn751cvdh4ll59rzbra8h0n";
 +    })
 +  ];
-+
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [ libgit2 ];
-   propagatedBuildInputs = [
+ }
