@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Merge pull request #66433 from primeos/scons
-Date: Sun, 18 Aug 2019 10:46:52 +0000
-Message-ID: <66822.patch.ba3196ee9a47@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] mesa: add surfaceless egl platform
+Date: Sun, 18 Aug 2019 10:46:53 +0000
+Message-ID: <66822.patch.a316d71f59c1@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/ba3196ee9a47b042a002e039f56e0d7c5519700d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/a316d71f59c17b29a52255f1709d9ca283bcfe3a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ba3196ee9a47b042a002e039f56e0d7c5519700d is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/mesa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 7b1b5a3cfa96..7610b15296ee 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -8,7 +8,7 @@
+ , galliumDrivers ? ["auto"]
+ , driDrivers ? ["auto"]
+ , vulkanDrivers ? ["auto"]
+-, eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" "drm" ]
++, eglPlatforms ? [ "x11" "surfaceless" ] ++ lib.optionals stdenv.isLinux [ "wayland" "drm" ]
+ , OpenGL, Xplugin
+ , withValgrind ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch32, valgrind-light
+ }:
