@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: add isELFExec, isELFDyn, fix wrappers
-Date: Sun, 18 Aug 2019 11:57:36 +0000
-Message-ID: <66725.rc314982100@nixpkgs.nixlore.dev>
-In-Reply-To: <66725.rc314978894@nixpkgs.nixlore.dev>
-References: <66725@nixpkgs.nixlore.dev> <66725.rc314978894@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2019 11:58:11 +0000
+Message-ID: <66725.merged.1566129491@nixpkgs.nixlore.dev>
+In-Reply-To: <66725@nixpkgs.nixlore.dev>
+References: <66725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725#discussion_r314982100
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66725
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -212,6 +212,18 @@ isELF() {
->      if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
->  }
->  
-> +# Return success if the specified file is an ELF object
-> +# and its e_type is ET_EXEC (executable file)
-> +isELFExec() {
-> +    grep -ao -P '^\177ELF.{11}\x00\x02' "$1" >/dev/null
-
-fair enough.
+Merged into staging as dbd7ea5f294d9d31ea74b4288ec9fa2a5cc78f79.
