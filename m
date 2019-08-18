@@ -1,24 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auditd service: make more useful
-Date: Sun, 18 Aug 2019 18:47:49 +0000
-Message-ID: <62954.rc314997561@nixpkgs.nixlore.dev>
-In-Reply-To: <62954.rc305578057@nixpkgs.nixlore.dev>
-References: <62954@nixpkgs.nixlore.dev> <62954.rc305578057@nixpkgs.nixlore.dev>
+Subject: Re: nix-build haskell callPackage results in `ghc: can't find a package database at`
+Date: Sun, 18 Aug 2019 19:04:32 +0000
+Message-ID: <62906.c522346722@nixpkgs.nixlore.dev>
+In-Reply-To: <62906@nixpkgs.nixlore.dev>
+References: <62906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62954#discussion_r314997561
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62906#issuecomment-522346722
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -6,6 +6,10 @@ with lib;
->    options.security.auditd.enable = mkEnableOption "the Linux Audit daemon";
->  
->    config = mkIf config.security.auditd.enable {
-> +    boot.kernelParams = [ "audit=1" ];
-> +
-> +    environment.systemPackages = [ pkgs.audit ];
+> Found a solution here: https://romanofskiat.wordpress.com/2019/02/07/ghc-cant-find-a-package-database/
+> 
+> `rm .ghc.environment.*`
 
-I see, but isn't one opts in when they enable `auditd` module? Otherwise it's difficult to decide when we should stop with pre-setting options (for example - should we set `audit=1` here?). My usual rule-of-thumb is "if the daemon needs to be controlled by a user we should install the package".
+Thanks for posting this! I had the same issue when using `callCaba2nix` in a previously working project and this also solved it for me.
