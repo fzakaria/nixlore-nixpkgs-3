@@ -1,37 +1,15 @@
 From: "ngerstle" <ngerstle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Merge pull request #1 from NixOS/master
-Date: Sun, 18 Aug 2019 19:22:25 +0000
-Message-ID: <66843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Merge pull request #1 from NixOS/master
+Date: Sun, 18 Aug 2019 19:22:26 +0000
+Message-ID: <66843.patch.045d702e8af1@nixpkgs.nixlore.dev>
+In-Reply-To: <66843@nixpkgs.nixlore.dev>
+References: <66843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66843/commits/045d702e8af1aabdceb93e3d273ac8fb027fe68e
 X-GitHub-Login: ngerstle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/66843
-base-commit: 44099371b245326a86370a92f5ee0f17a491d764
+[nixlore: commit 045d702e8af1aabdceb93e3d273ac8fb027fe68e is a merge and has no patch of its own.]
