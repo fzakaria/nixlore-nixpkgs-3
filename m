@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Channels not advancing
-Date: Sun, 18 Aug 2019 17:32:07 +0000
-Message-ID: <66823.c522340347@nixpkgs.nixlore.dev>
-In-Reply-To: <66823@nixpkgs.nixlore.dev>
-References: <66823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parity: 2.5.5 -> 2.5.6, parity-beta: 2.6.0 -> 2.6.1
+Date: Sun, 18 Aug 2019 17:34:30 +0000
+Message-ID: <66816.c522340524@nixpkgs.nixlore.dev>
+In-Reply-To: <66816@nixpkgs.nixlore.dev>
+References: <66816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66823#issuecomment-522340347
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66816#issuecomment-522340524
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes it happens that I see a [job "executing"](https://hydra.nixos.org/machines) for several days, which is clearly some kind of stuck state, and not even cancelling will stop the state (but it removes the job from "queued" status).  Normally Hydra does apply a timeout and cancels stuff &ndash; actually the limit is now often too short for us on some aarch64 builds (ghc, llvm, fortran).
+@srhb Thank you!!
