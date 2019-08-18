@@ -1,36 +1,32 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] pantheon.elementary-settings-daemon: add cflag G_DISABLE_CAST_CHECKS
-Date: Sun, 18 Aug 2019 10:46:32 +0000
-Message-ID: <66822.patch.3b085b45b903@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] glib: drop define BSD_COMP
+Date: Sun, 18 Aug 2019 10:46:33 +0000
+Message-ID: <66822.patch.f2eddec042da@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/3b085b45b903bd00d37be4fd8e28e4346aa0fd92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/f2eddec042da1d6bf38106565f0ee5c33c23c062
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mirror c7c727fa9382e4f4cc69b63642585f96890add83.
+I fail to see where or for what it is useful for.
 ---
- .../services/elementary-settings-daemon/default.nix         | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/glib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index d8514c51f4f7..b4391b2e1b05 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -150,6 +150,12 @@ stdenv.mkDerivation rec {
-     "-Dudev_dir=${placeholder "out"}/lib/udev"
-   ];
- 
-+  NIX_CFLAGS_COMPILE = [
-+    # Default for release buildtype but passed manually because
-+    # we're using plain
-+    "-DG_DISABLE_CAST_CHECKS"
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index ed7c66946faa..7b226f9fc80b 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -103,7 +103,7 @@ stdenv.mkDerivation rec {
+     # Default for release buildtype but passed manually because
+     # we're using plain
+     "-DG_DISABLE_CAST_CHECKS"
+-  ] ++ optional stdenv.isSunOS "-DBSD_COMP";
 +  ];
-+
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = projectName;
+ 
+   postPatch = ''
+     # substitute fix-gio-launch-desktop-path.patch
