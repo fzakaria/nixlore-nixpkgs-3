@@ -1,15 +1,15 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chezmoi: 1.3.0 -> 1.5.5
-Date: Sat, 17 Aug 2019 18:34:32 +0000
-Message-ID: <64362.c522260832@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2019 02:38:23 +0000
+Message-ID: <64362.merged.1566095903@nixpkgs.nixlore.dev>
 In-Reply-To: <64362@nixpkgs.nixlore.dev>
 References: <64362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64362#issuecomment-522260832
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64362
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the builds were successful?  I know nixos folks are overloaded, but do let me know if there is anything else I need to do.  Thanks.
+Merged into master as 04fb8593bd9a24eb0e693524d9ae153fff89afba.
