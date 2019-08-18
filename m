@@ -1,792 +1,758 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] Revert "Revert "qt 5.12.0 -> 5.12.3""
-Date: Sun, 18 Aug 2019 10:46:42 +0000
-Message-ID: <66822.patch.469d17a3f0d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] Revert "Revert "qt512: Update qtbase.patch""
+Date: Sun, 18 Aug 2019 10:46:43 +0000
+Message-ID: <66822.patch.3a2a980787c4@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/469d17a3f0d8089cd14435b87d3886f1eeac27ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/3a2a980787c464cdcf6835ccb54c273bd56fe0f1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit bf39fc17d46b48e3883dd646bc0ecc0ccfb67df4.
+This reverts commit c220e00d7a4524f59e19d7337aa3d47e9a678e64.
 ---
- .../libraries/qt-5/5.12/default.nix           |   1 -
- pkgs/development/libraries/qt-5/5.12/fetch.sh |   2 +-
- .../libraries/qt-5/5.12/qtbase.patch          |  49 +--
- .../qt-5/5.12/qtwebengine-CVE-2019-5786.patch |  26 --
- pkgs/development/libraries/qt-5/5.12/srcs.nix | 320 +++++++++---------
- .../libraries/qt-5/modules/qtbase.nix         |  31 +-
- pkgs/top-level/all-packages.nix               |   2 +-
- 7 files changed, 216 insertions(+), 215 deletions(-)
- delete mode 100644 pkgs/development/libraries/qt-5/5.12/qtwebengine-CVE-2019-5786.patch
+ .../libraries/qt-5/5.12/qtbase.patch          | 405 ++++++++----------
+ 1 file changed, 182 insertions(+), 223 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-index 1bc63d0e2b9d..7b4addd91617 100644
---- a/pkgs/development/libraries/qt-5/5.12/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.12/default.nix
-@@ -59,7 +59,6 @@ let
-     qtserialport = [ ./qtserialport.patch ];
-     qtwebengine = [
-       ./qtwebengine-no-build-skip.patch
--      ./qtwebengine-CVE-2019-5786.patch
-     ]
-       ++ optional stdenv.isDarwin ./qtwebengine-darwin-no-platform-check.patch;
-     qtwebkit = [ ./qtwebkit.patch ]
-diff --git a/pkgs/development/libraries/qt-5/5.12/fetch.sh b/pkgs/development/libraries/qt-5/5.12/fetch.sh
-index aa3a0fe94898..a4d2fc82ff2d 100644
---- a/pkgs/development/libraries/qt-5/5.12/fetch.sh
-+++ b/pkgs/development/libraries/qt-5/5.12/fetch.sh
-@@ -1 +1 @@
--WGET_ARGS=( http://download.qt.io/official_releases/qt/5.12/5.12.0/submodules/ )
-+WGET_ARGS=( http://download.qt.io/official_releases/qt/5.12/5.12.3/submodules/ )
 diff --git a/pkgs/development/libraries/qt-5/5.12/qtbase.patch b/pkgs/development/libraries/qt-5/5.12/qtbase.patch
-index aa987acbe92e..a3b4e438fe81 100644
+index a3b4e438fe81..118ffaa511e3 100644
 --- a/pkgs/development/libraries/qt-5/5.12/qtbase.patch
 +++ b/pkgs/development/libraries/qt-5/5.12/qtbase.patch
-@@ -2,7 +2,7 @@ diff --git a/mkspecs/common/mac.conf b/mkspecs/common/mac.conf
- index 61bea952b2..9909dae726 100644
- --- a/mkspecs/common/mac.conf
- +++ b/mkspecs/common/mac.conf
--@@ -23,7 +23,7 @@ QMAKE_INCDIR_OPENGL     = \
-+@@ -24,7 +24,7 @@ QMAKE_INCDIR_OPENGL     = \
+@@ -1,8 +1,7 @@
+-diff --git a/mkspecs/common/mac.conf b/mkspecs/common/mac.conf
+-index 61bea952b2..9909dae726 100644
+---- a/mkspecs/common/mac.conf
+-+++ b/mkspecs/common/mac.conf
+-@@ -24,7 +24,7 @@ QMAKE_INCDIR_OPENGL     = \
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/common/mac.conf qtbase-everywhere-src-5.12.3-b/mkspecs/common/mac.conf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/common/mac.conf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/common/mac.conf	2019-07-10 09:35:08.917628566 -0500
++@@ -24,7 +24,7 @@
   
   QMAKE_FIX_RPATH         = install_name_tool -id
   
-@@ -90,7 +90,7 @@ index 2ed708e085..05e60ff45f 100644
+@@ -11,11 +10,10 @@ index 61bea952b2..9909dae726 100644
+  QMAKE_LFLAGS_GCSECTIONS = -Wl,-dead_strip
+  
+  QMAKE_LFLAGS_REL_RPATH  =
+-diff --git a/mkspecs/features/create_cmake.prf b/mkspecs/features/create_cmake.prf
+-index 2ed708e085..05e60ff45f 100644
+---- a/mkspecs/features/create_cmake.prf
+-+++ b/mkspecs/features/create_cmake.prf
+-@@ -21,7 +21,7 @@ load(cmake_functions)
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/create_cmake.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/create_cmake.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/create_cmake.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/create_cmake.prf	2019-07-10 09:35:08.917628566 -0500
++@@ -21,7 +21,7 @@
+  # at cmake time whether package has been found via a symlink, and correct
+  # that to an absolute path. This is only done for installations to
+  # the /usr or / prefix.
+@@ -24,7 +22,7 @@ index 2ed708e085..05e60ff45f 100644
+  contains(CMAKE_INSTALL_LIBS_DIR, ^(/usr)?/lib(64)?.*): CMAKE_USR_MOVE_WORKAROUND = $$CMAKE_INSTALL_LIBS_DIR
+  
+  CMAKE_OUT_DIR = $$MODULE_BASE_OUTDIR/lib/cmake
+-@@ -51,45 +51,20 @@ split_incpath {
++@@ -51,45 +51,20 @@
+          $$cmake_extra_source_includes.output
+  }
+  
+@@ -81,7 +79,7 @@ index 2ed708e085..05e60ff45f 100644
+  
+  static|staticlib:CMAKE_STATIC_TYPE = true
+  
+-@@ -169,7 +144,7 @@ contains(CONFIG, plugin) {
++@@ -169,7 +144,7 @@
+        cmake_target_file
+  
+      cmake_qt5_plugin_file.files = $$cmake_target_file.output
+@@ -90,7 +88,7 @@ index 2ed708e085..05e60ff45f 100644
       INSTALLS += cmake_qt5_plugin_file
   
       return()
--@@ -316,7 +291,7 @@ exists($$cmake_macros_file.input) {
-+@@ -318,7 +293,7 @@ exists($$cmake_macros_file.input) {
+-@@ -318,7 +293,7 @@ exists($$cmake_macros_file.input) {
++@@ -318,7 +293,7 @@
       cmake_qt5_module_files.files += $$cmake_macros_file.output
   }
   
-@@ -263,15 +263,14 @@ diff --git a/mkspecs/features/mac/default_post.prf b/mkspecs/features/mac/defaul
- index 99f68b78f5..dde69cb7c2 100644
- --- a/mkspecs/features/mac/default_post.prf
- +++ b/mkspecs/features/mac/default_post.prf
--@@ -63,199 +63,3 @@ qt {
--         }
-+@@ -64,202 +64,6 @@
+@@ -99,11 +97,10 @@ index 2ed708e085..05e60ff45f 100644
+  
+  # We are generating cmake files. Most developers of Qt are not aware of cmake,
+  # so we require automatic tests to be available. The only module which should
+-diff --git a/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in b/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in
+-index 3ed6dd5889..4c7c8da21a 100644
+---- a/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in
+-+++ b/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in
+-@@ -3,30 +3,6 @@ if (CMAKE_VERSION VERSION_LESS 3.1.0)
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in qtbase-everywhere-src-5.12.3-b/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in	2019-07-10 09:35:08.917628566 -0500
++@@ -3,30 +3,6 @@
+      message(FATAL_ERROR \"Qt 5 $${CMAKE_MODULE_NAME} module requires at least CMake version 3.1.0\")
+  endif()
+  
+@@ -134,7 +131,7 @@ index 3ed6dd5889..4c7c8da21a 100644
+  !!IF !equals(TEMPLATE, aux)
+  # For backwards compatibility only. Use Qt5$${CMAKE_MODULE_NAME}_VERSION instead.
+  set(Qt5$${CMAKE_MODULE_NAME}_VERSION_STRING "$$eval(QT.$${MODULE}.VERSION)")
+-@@ -52,11 +28,7 @@ endmacro()
++@@ -52,11 +28,7 @@
+  macro(_populate_$${CMAKE_MODULE_NAME}_target_properties Configuration LIB_LOCATION IMPLIB_LOCATION)
+      set_property(TARGET Qt5::$${CMAKE_MODULE_NAME} APPEND PROPERTY IMPORTED_CONFIGURATIONS ${Configuration})
+  
+@@ -146,7 +143,7 @@ index 3ed6dd5889..4c7c8da21a 100644
+      _qt5_$${CMAKE_MODULE_NAME}_check_file_exists(${imported_location})
+      set_target_properties(Qt5::$${CMAKE_MODULE_NAME} PROPERTIES
+          \"INTERFACE_LINK_LIBRARIES\" \"${_Qt5$${CMAKE_MODULE_NAME}_LIB_DEPENDENCIES}\"
+-@@ -69,11 +41,7 @@ macro(_populate_$${CMAKE_MODULE_NAME}_target_properties Configuration LIB_LOCATI
++@@ -69,11 +41,7 @@
+      )
+  
+  !!IF !isEmpty(CMAKE_WINDOWS_BUILD)
+@@ -158,7 +155,7 @@ index 3ed6dd5889..4c7c8da21a 100644
+      _qt5_$${CMAKE_MODULE_NAME}_check_file_exists(${imported_implib})
+      if(NOT \"${IMPLIB_LOCATION}\" STREQUAL \"\")
+          set_target_properties(Qt5::$${CMAKE_MODULE_NAME} PROPERTIES
+-@@ -89,24 +57,13 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
++@@ -89,24 +57,13 @@
+  !!IF !no_module_headers
+  !!IF !isEmpty(CMAKE_BUILD_IS_FRAMEWORK)
+      set(_Qt5$${CMAKE_MODULE_NAME}_OWN_INCLUDE_DIRS
+@@ -187,7 +184,7 @@ index 3ed6dd5889..4c7c8da21a 100644
+      )
+  !!ELSE
+      set(Qt5$${CMAKE_MODULE_NAME}_PRIVATE_INCLUDE_DIRS \"\")
+-@@ -122,7 +79,6 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
++@@ -122,7 +79,6 @@
+      set(Qt5$${CMAKE_MODULE_NAME}_PRIVATE_INCLUDE_DIRS \"\")
+  !!ENDIF
+  !!ENDIF
+@@ -195,7 +192,7 @@ index 3ed6dd5889..4c7c8da21a 100644
+  !!IF !isEmpty(CMAKE_ADD_SOURCE_INCLUDE_DIRS)
+      include(\"${CMAKE_CURRENT_LIST_DIR}/ExtraSourceIncludes.cmake\" OPTIONAL)
+  !!ENDIF
+-@@ -272,25 +228,13 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
++@@ -272,25 +228,13 @@
+  !!IF !isEmpty(CMAKE_FIND_OTHER_LIBRARY_BUILD)
+  !!IF isEmpty(CMAKE_DEBUG_TYPE)
+  !!IF !isEmpty(CMAKE_STATIC_WINDOWS_BUILD)
+@@ -221,7 +218,7 @@ index 3ed6dd5889..4c7c8da21a 100644
+          _populate_$${CMAKE_MODULE_NAME}_target_properties(DEBUG \"$${CMAKE_LIB_FILE_LOCATION_DEBUG}\" \"$${CMAKE_IMPLIB_FILE_LOCATION_DEBUG}\" )
+  !!ENDIF // CMAKE_STATIC_WINDOWS_BUILD
+      endif()
+-@@ -309,25 +253,13 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
++@@ -309,25 +253,13 @@
+  !!IF !isEmpty(CMAKE_FIND_OTHER_LIBRARY_BUILD)
+  !!IF isEmpty(CMAKE_RELEASE_TYPE)
+  !!IF !isEmpty(CMAKE_STATIC_WINDOWS_BUILD)
+@@ -247,7 +244,7 @@ index 3ed6dd5889..4c7c8da21a 100644
+          _populate_$${CMAKE_MODULE_NAME}_target_properties(RELEASE \"$${CMAKE_LIB_FILE_LOCATION_RELEASE}\" \"$${CMAKE_IMPLIB_FILE_LOCATION_RELEASE}\" )
+  !!ENDIF // CMAKE_STATIC_WINDOWS_BUILD
+      endif()
+-@@ -346,11 +278,7 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
++@@ -346,11 +278,7 @@
+      macro(_populate_$${CMAKE_MODULE_NAME}_plugin_properties Plugin Configuration PLUGIN_LOCATION)
+          set_property(TARGET Qt5::${Plugin} APPEND PROPERTY IMPORTED_CONFIGURATIONS ${Configuration})
+  
+@@ -259,10 +256,9 @@ index 3ed6dd5889..4c7c8da21a 100644
+          _qt5_$${CMAKE_MODULE_NAME}_check_file_exists(${imported_location})
+          set_target_properties(Qt5::${Plugin} PROPERTIES
+              \"IMPORTED_LOCATION_${Configuration}\" ${imported_location}
+-diff --git a/mkspecs/features/mac/default_post.prf b/mkspecs/features/mac/default_post.prf
+-index 99f68b78f5..dde69cb7c2 100644
+---- a/mkspecs/features/mac/default_post.prf
+-+++ b/mkspecs/features/mac/default_post.prf
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/mac/default_post.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/mac/default_post.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/mac/default_post.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/mac/default_post.prf	2019-07-10 09:35:08.917628566 -0500
+ @@ -64,202 +64,6 @@
       }
   }
---
-+ 
- -# Add the same default rpaths as Xcode does for new projects.
- -# This is especially important for iOS/tvOS/watchOS where no other option is possible.
- -!no_default_rpath {
---    QMAKE_RPATHDIR += @executable_path/Frameworks
-+-    QMAKE_RPATHDIR += @executable_path/../Frameworks
- -    equals(TEMPLATE, lib):!plugin:lib_bundle: QMAKE_RPATHDIR += @loader_path/Frameworks
- -}
- -
-@@ -463,6 +462,10 @@ index 99f68b78f5..dde69cb7c2 100644
- -    xcode_product_bundle_target = ${PRODUCT_NAME:rfc1034identifier}
- -xcode_product_bundle_identifier_setting.value = "$${xcode_product_bundle_identifier_setting.value}.$${xcode_product_bundle_target}"
- -QMAKE_MAC_XCODE_SETTINGS += xcode_product_bundle_identifier_setting
-+-
-+ !macx-xcode {
-+     generate_xcode_project.commands = @$(QMAKE) -spec macx-xcode $(EXPORT__PRO_FILE_)
-+     generate_xcode_project.target = xcodeproj
- diff --git a/mkspecs/features/mac/default_pre.prf b/mkspecs/features/mac/default_pre.prf
- index e3534561a5..3b01424e67 100644
- --- a/mkspecs/features/mac/default_pre.prf
-@@ -532,7 +535,7 @@ diff --git a/mkspecs/features/mac/sdk.prf b/mkspecs/features/mac/sdk.prf
- index 8360dd8b38..8b13789179 100644
- --- a/mkspecs/features/mac/sdk.prf
- +++ b/mkspecs/features/mac/sdk.prf
--@@ -1,58 +1 @@
-+@@ -1,54 +1 @@
+@@ -466,10 +462,9 @@ index 99f68b78f5..dde69cb7c2 100644
+  !macx-xcode {
+      generate_xcode_project.commands = @$(QMAKE) -spec macx-xcode $(EXPORT__PRO_FILE_)
+      generate_xcode_project.target = xcodeproj
+-diff --git a/mkspecs/features/mac/default_pre.prf b/mkspecs/features/mac/default_pre.prf
+-index e3534561a5..3b01424e67 100644
+---- a/mkspecs/features/mac/default_pre.prf
+-+++ b/mkspecs/features/mac/default_pre.prf
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/mac/default_pre.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/mac/default_pre.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/mac/default_pre.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/mac/default_pre.prf	2019-07-10 09:35:08.917628566 -0500
+ @@ -1,60 +1,2 @@
+  CONFIG = asset_catalogs rez $$CONFIG
+  load(default_pre)
+@@ -531,10 +526,9 @@ index e3534561a5..3b01424e67 100644
+ -xcode_copy_phase_strip_setting.name = COPY_PHASE_STRIP
+ -xcode_copy_phase_strip_setting.value = NO
+ -QMAKE_MAC_XCODE_SETTINGS += xcode_copy_phase_strip_setting
+-diff --git a/mkspecs/features/mac/sdk.prf b/mkspecs/features/mac/sdk.prf
+-index 8360dd8b38..8b13789179 100644
+---- a/mkspecs/features/mac/sdk.prf
+-+++ b/mkspecs/features/mac/sdk.prf
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/mac/sdk.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/mac/sdk.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/mac/sdk.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/mac/sdk.prf	2019-07-10 09:35:08.917628566 -0500
+ @@ -1,54 +1 @@
   
  -isEmpty(QMAKE_MAC_SDK): \
- -    error("QMAKE_MAC_SDK must be set when using CONFIG += sdk.")
-@@ -568,10 +571,6 @@ index 8360dd8b38..8b13789179 100644
- -QMAKE_MAC_SDK_PLATFORM_PATH = $$xcodeSDKInfo(PlatformPath)
- -QMAKE_MAC_SDK_VERSION = $$xcodeSDKInfo(SDKVersion)
- -
---sysrootified =
---for(val, QMAKE_INCDIR_OPENGL): sysrootified += $${QMAKE_MAC_SDK_PATH}$$val
---QMAKE_INCDIR_OPENGL = $$sysrootified
---
- -QMAKESPEC_NAME = $$basename(QMAKESPEC)
- -
- -# Resolve SDK version of various tools
-@@ -595,24 +594,24 @@ diff --git a/mkspecs/features/qml_module.prf b/mkspecs/features/qml_module.prf
- index 65212b2abf..accd4c07f0 100644
- --- a/mkspecs/features/qml_module.prf
- +++ b/mkspecs/features/qml_module.prf
--@@ -52,7 +52,7 @@ qmldir.base = $$_PRO_FILE_PWD_
-- # Tools need qmldir and plugins.qmltypes always installed on the file system
-- qmldir.files = $$qmldir_file $$fq_aux_qml_files
-+@@ -54,7 +54,7 @@
-+ 
-+ qmldir.files = $$qmldir_file
-  install_qml_files: qmldir.files += $$fq_qml_files
---qmldir.path = $$instbase/$$TARGETPATH
-+-qmldir.path = $$[QT_INSTALL_QML]/$$TARGETPATH
- +qmldir.path = $$NIX_OUTPUT_QML/$$TARGETPATH
+@@ -590,10 +584,9 @@ index 8360dd8b38..8b13789179 100644
+ -    $$tool = $$sysrooted $$member(value, 1, -1)
+ -    cache($$tool_variable, set stash, $$tool)
+ -}
+-diff --git a/mkspecs/features/qml_module.prf b/mkspecs/features/qml_module.prf
+-index 65212b2abf..accd4c07f0 100644
+---- a/mkspecs/features/qml_module.prf
+-+++ b/mkspecs/features/qml_module.prf
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qml_module.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qml_module.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qml_module.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qml_module.prf	2019-07-10 09:35:08.917628566 -0500
+ @@ -54,7 +54,7 @@
+  
+  qmldir.files = $$qmldir_file
+@@ -603,10 +596,9 @@ index 65212b2abf..accd4c07f0 100644
   INSTALLS += qmldir
   
-- !debug_and_release|!build_all|CONFIG(release, debug|release) {
-+ qmlfiles.base = $$_PRO_FILE_PWD_
- diff --git a/mkspecs/features/qml_plugin.prf b/mkspecs/features/qml_plugin.prf
- index cd6377dcc6..e98bf98151 100644
- --- a/mkspecs/features/qml_plugin.prf
- +++ b/mkspecs/features/qml_plugin.prf
--@@ -56,7 +56,7 @@ qml1_target {
--     instbase = $$[QT_INSTALL_QML]
-- }
-+@@ -50,7 +50,7 @@
-+ 
-+ DESTDIR = $$MODULE_BASE_OUTDIR/qml/$$TARGETPATH
+  qmlfiles.base = $$_PRO_FILE_PWD_
+-diff --git a/mkspecs/features/qml_plugin.prf b/mkspecs/features/qml_plugin.prf
+-index cd6377dcc6..e98bf98151 100644
+---- a/mkspecs/features/qml_plugin.prf
+-+++ b/mkspecs/features/qml_plugin.prf
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qml_plugin.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qml_plugin.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qml_plugin.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qml_plugin.prf	2019-07-10 09:35:08.918628595 -0500
+ @@ -50,7 +50,7 @@
   
---target.path = $$instbase/$$TARGETPATH
-+-target.path = $$[QT_INSTALL_QML]/$$TARGETPATH
- +target.path = $$NIX_OUTPUT_QML/$$TARGETPATH
+  DESTDIR = $$MODULE_BASE_OUTDIR/qml/$$TARGETPATH
+@@ -616,11 +608,10 @@ index cd6377dcc6..e98bf98151 100644
   INSTALLS += target
   
-@@ -746,7 +745,7 @@ index 8f98987b99..21b3bb8b32 100644
-      !static: target.CONFIG = no_dll
-      INSTALLS += target
+  # Some final setup
+-diff --git a/mkspecs/features/qt_app.prf b/mkspecs/features/qt_app.prf
+-index 8354f30eea..62028fef8e 100644
+---- a/mkspecs/features/qt_app.prf
+-+++ b/mkspecs/features/qt_app.prf
+-@@ -30,7 +30,7 @@ host_build:force_bootstrap {
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_app.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_app.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_app.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_app.prf	2019-07-10 09:35:08.918628595 -0500
++@@ -30,7 +30,7 @@
+      target.path = $$[QT_HOST_BINS]
+  } else {
+      !build_pass:qtConfig(debug_and_release): CONFIG += release
+@@ -629,11 +620,10 @@ index 8354f30eea..62028fef8e 100644
+      CONFIG += relative_qt_rpath  # Qt's tools and apps should be relocatable
   }
--@@ -29,33 +23,33 @@
-+@@ -29,35 +23,35 @@
-  #headers
-  qt_install_headers {
-      gen_headers.files = $$SYNCQT.GENERATED_HEADER_FILES
-@@ -762,6 +761,8 @@ index 8f98987b99..21b3bb8b32 100644
-      private_headers.files = $$SYNCQT.PRIVATE_HEADER_FILES $$SYNCQT.INJECTED_PRIVATE_HEADER_FILES
- -    private_headers.path = $$[QT_INSTALL_HEADERS]/$$MODULE_INCNAME/$$VERSION/$$MODULE_INCNAME/private
- +    private_headers.path = $$NIX_OUTPUT_DEV/include/$$MODULE_INCNAME/$$VERSION/$$MODULE_INCNAME/private
-+     generated_privates: \
-+         private_headers.CONFIG += no_check_exist
-      INSTALLS += private_headers
+  INSTALLS += target
+-diff --git a/mkspecs/features/qt_build_paths.prf b/mkspecs/features/qt_build_paths.prf
+-index 3bb3823a8e..655b7b7db8 100644
+---- a/mkspecs/features/qt_build_paths.prf
+-+++ b/mkspecs/features/qt_build_paths.prf
+-@@ -24,6 +24,6 @@ exists($$MODULE_BASE_INDIR/.git): \
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_build_paths.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_build_paths.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_build_paths.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_build_paths.prf	2019-07-10 09:35:08.918628595 -0500
++@@ -24,6 +24,6 @@
+  !force_independent {
+      # If the module is not built independently, everything ends up in qtbase.
+      # This is the case in non-prefix builds, except for selected modules.
+@@ -642,11 +632,10 @@ index 3bb3823a8e..655b7b7db8 100644
+ +    MODULE_BASE_OUTDIR = $$NIX_OUTPUT_OUT
+ +    MODULE_QMAKE_OUTDIR = $$NIX_OUTPUT_OUT
+  }
+-diff --git a/mkspecs/features/qt_common.prf b/mkspecs/features/qt_common.prf
+-index 4ad9946ae0..6d66f29c26 100644
+---- a/mkspecs/features/qt_common.prf
+-+++ b/mkspecs/features/qt_common.prf
+-@@ -34,8 +34,8 @@ contains(TEMPLATE, .*lib) {
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_common.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_common.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_common.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_common.prf	2019-07-10 09:35:08.918628595 -0500
++@@ -34,8 +34,8 @@
+          qqt_libdir = \$\$\$\$[QT_HOST_LIBS]
+          qt_libdir = $$[QT_HOST_LIBS]
+      } else {
+@@ -657,11 +646,10 @@ index 4ad9946ae0..6d66f29c26 100644
+      }
+      contains(QMAKE_DEFAULT_LIBDIRS, $$qt_libdir) {
+          lib_replace.match = "[^ ']*$$rplbase/lib"
+-diff --git a/mkspecs/features/qt_docs.prf b/mkspecs/features/qt_docs.prf
+-index 3139c443c6..1b4f2fddd8 100644
+---- a/mkspecs/features/qt_docs.prf
+-+++ b/mkspecs/features/qt_docs.prf
+-@@ -45,7 +45,7 @@ QMAKE_DOCS_OUTPUTDIR = $$QMAKE_DOCS_BASE_OUTDIR/$$QMAKE_DOCS_TARGETDIR
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_docs.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_docs.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_docs.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_docs.prf	2019-07-10 09:35:08.918628595 -0500
++@@ -45,7 +45,7 @@
   
-      qpa_headers.files = $$SYNCQT.QPA_HEADER_FILES
-@@ -876,7 +877,7 @@ diff --git a/src/corelib/kernel/qcoreapplication.cpp b/src/corelib/kernel/qcorea
- index 463e30e1c3..0e1ab669e4 100644
- --- a/src/corelib/kernel/qcoreapplication.cpp
- +++ b/src/corelib/kernel/qcoreapplication.cpp
--@@ -2665,6 +2665,15 @@ QStringList QCoreApplication::libraryPaths()
+  QDOC += -outputdir $$shell_quote($$QMAKE_DOCS_OUTPUTDIR)
+  !build_online_docs: \
+@@ -670,7 +658,7 @@ index 3139c443c6..1b4f2fddd8 100644
+  PREP_DOC_INDEXES =
+  DOC_INDEXES =
+  !isEmpty(QTREPOS) {
+-@@ -64,8 +64,8 @@ DOC_INDEXES =
++@@ -64,8 +64,8 @@
+          DOC_INDEXES += -indexdir $$shell_quote($$qrep/doc)
+  } else {
+      prepare_docs: \
+@@ -681,7 +669,7 @@ index 3139c443c6..1b4f2fddd8 100644
+  }
+  
+  qtattributionsscanner.target = qtattributionsscanner
+-@@ -88,12 +88,12 @@ prepare_docs {
++@@ -88,12 +88,12 @@
+      qch_docs.commands = $$QHELPGENERATOR $$shell_quote($$QMAKE_DOCS_OUTPUTDIR/$${QMAKE_DOCS_TARGET}.qhp) -o $$shell_quote($$QMAKE_DOCS_BASE_OUTDIR/$${QMAKE_DOCS_TARGET}.qch)
+  
+      inst_html_docs.files = $$QMAKE_DOCS_OUTPUTDIR
+@@ -696,11 +684,10 @@ index 3139c443c6..1b4f2fddd8 100644
+      inst_qch_docs.CONFIG += no_check_exist no_default_install no_build
+      INSTALLS += inst_qch_docs
+  
+-diff --git a/mkspecs/features/qt_example_installs.prf b/mkspecs/features/qt_example_installs.prf
+-index 43b58817fe..e635b8f67a 100644
+---- a/mkspecs/features/qt_example_installs.prf
+-+++ b/mkspecs/features/qt_example_installs.prf
+-@@ -88,7 +88,7 @@ sourcefiles += \
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_example_installs.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_example_installs.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_example_installs.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_example_installs.prf	2019-07-10 09:35:08.918628595 -0500
++@@ -88,7 +88,7 @@
+      $$SOURCES $$HEADERS $$FORMS $$RESOURCES $$TRANSLATIONS \
+      $$DBUS_ADAPTORS $$DBUS_INTERFACES
+  addInstallFiles(sources.files, $$sourcefiles)
+@@ -709,11 +696,10 @@ index 43b58817fe..e635b8f67a 100644
+  INSTALLS += sources
+  
+  check_examples {
+-diff --git a/mkspecs/features/qt_functions.prf b/mkspecs/features/qt_functions.prf
+-index 1903e509c8..ae7b585989 100644
+---- a/mkspecs/features/qt_functions.prf
+-+++ b/mkspecs/features/qt_functions.prf
+-@@ -69,7 +69,7 @@ defineTest(qtHaveModule) {
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_functions.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_functions.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_functions.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_functions.prf	2019-07-10 09:35:08.918628595 -0500
++@@ -69,7 +69,7 @@
+  defineTest(qtPrepareTool) {
+      cmd = $$eval(QT_TOOL.$${2}.binary)
+      isEmpty(cmd) {
+@@ -722,10 +708,9 @@ index 1903e509c8..ae7b585989 100644
+          exists($${cmd}.pl) {
+              $${1}_EXE = $${cmd}.pl
+              cmd = perl -w $$system_path($${cmd}.pl)
+-diff --git a/mkspecs/features/qt_installs.prf b/mkspecs/features/qt_installs.prf
+-index 8f98987b99..21b3bb8b32 100644
+---- a/mkspecs/features/qt_installs.prf
+-+++ b/mkspecs/features/qt_installs.prf
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_installs.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_installs.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_installs.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_installs.prf	2019-07-10 09:35:08.918628595 -0500
+ @@ -12,16 +12,10 @@
+  #library
+  !qt_no_install_library {
+@@ -787,11 +772,10 @@ index 8f98987b99..21b3bb8b32 100644
+          privpritarget.files = $$MODULE_PRIVATE_PRI
+          INSTALLS += privpritarget
+      }
+-diff --git a/mkspecs/features/qt_plugin.prf b/mkspecs/features/qt_plugin.prf
+-index 40528a65e2..903f795284 100644
+---- a/mkspecs/features/qt_plugin.prf
+-+++ b/mkspecs/features/qt_plugin.prf
+-@@ -88,7 +88,7 @@ CONFIG(static, static|shared)|prefix_build {
++diff -aur qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_plugin.prf qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_plugin.prf
++--- qtbase-everywhere-src-5.12.3-a/mkspecs/features/qt_plugin.prf	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/mkspecs/features/qt_plugin.prf	2019-07-10 09:35:08.918628595 -0500
++@@ -88,7 +88,7 @@
+      }
+  }
+  
+@@ -800,11 +784,63 @@ index 40528a65e2..903f795284 100644
+  INSTALLS += target
+  
+  TARGET = $$qt5LibraryTarget($$TARGET)
+-diff --git a/src/corelib/Qt5CoreConfigExtras.cmake.in b/src/corelib/Qt5CoreConfigExtras.cmake.in
+-index e0652fdcf9..450b2a2d28 100644
+---- a/src/corelib/Qt5CoreConfigExtras.cmake.in
+-+++ b/src/corelib/Qt5CoreConfigExtras.cmake.in
+-@@ -3,7 +3,7 @@ if (NOT TARGET Qt5::qmake)
++diff -aur qtbase-everywhere-src-5.12.3-a/src/corelib/kernel/qcoreapplication.cpp qtbase-everywhere-src-5.12.3-b/src/corelib/kernel/qcoreapplication.cpp
++--- qtbase-everywhere-src-5.12.3-a/src/corelib/kernel/qcoreapplication.cpp	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/corelib/kernel/qcoreapplication.cpp	2019-07-10 09:35:08.919628625 -0500
 +@@ -2668,6 +2668,15 @@
-          QStringList *app_libpaths = new QStringList;
-          coreappdata()->app_libpaths.reset(app_libpaths);
-  
-@@ -889,9 +890,9 @@ index 463e30e1c3..0e1ab669e4 100644
- +            }
- +        }
- +
--         const QByteArray libPathEnv = qgetenv("QT_PLUGIN_PATH");
++         QStringList *app_libpaths = new QStringList;
++         coreappdata()->app_libpaths.reset(app_libpaths);
++ 
+++        // Add library paths derived from PATH
+++        const QStringList paths = QFile::decodeName(qgetenv("PATH")).split(':');
+++        const QString plugindir = QStringLiteral("../" NIXPKGS_QT_PLUGIN_PREFIX);
+++        for (const QString &path: paths) {
+++            if (!path.isEmpty()) {
+++                app_libpaths->append(QDir::cleanPath(path + QDir::separator() + plugindir));
+++            }
+++        }
+++
 +         QString libPathEnv = qEnvironmentVariable("QT_PLUGIN_PATH");
-          if (!libPathEnv.isEmpty()) {
--             QStringList paths = QFile::decodeName(libPathEnv).split(QDir::listSeparator(), QString::SkipEmptyParts);
++         if (!libPathEnv.isEmpty()) {
 +             QStringList paths = libPathEnv.split(QDir::listSeparator(), QString::SkipEmptyParts);
- diff --git a/src/corelib/tools/qtimezoneprivate_tz.cpp b/src/corelib/tools/qtimezoneprivate_tz.cpp
- index bed62a02bd..73158993f7 100644
- --- a/src/corelib/tools/qtimezoneprivate_tz.cpp
-diff --git a/pkgs/development/libraries/qt-5/5.12/qtwebengine-CVE-2019-5786.patch b/pkgs/development/libraries/qt-5/5.12/qtwebengine-CVE-2019-5786.patch
-deleted file mode 100644
-index ec9a432ea708..000000000000
---- a/pkgs/development/libraries/qt-5/5.12/qtwebengine-CVE-2019-5786.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
----- a/src/3rdparty/chromium/third_party/blink/renderer/core/fileapi/file_reader_loader.cc
--+++ b/src/3rdparty/chromium/third_party/blink/renderer/core/fileapi/file_reader_loader.cc
--@@ -135,14 +135,16 @@
--   if (!raw_data_ || error_code_)
--     return nullptr;
++diff -aur qtbase-everywhere-src-5.12.3-a/src/corelib/kernel/qcore_mac_p.h qtbase-everywhere-src-5.12.3-b/src/corelib/kernel/qcore_mac_p.h
++--- qtbase-everywhere-src-5.12.3-a/src/corelib/kernel/qcore_mac_p.h	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/corelib/kernel/qcore_mac_p.h	2019-07-10 09:35:08.920628655 -0500
++@@ -212,7 +212,7 @@
++ 
++ // --------------------------------------------------------------------------
++ 
++-#if !defined(QT_BOOTSTRAPPED)
+++#if 0
++ 
++ QT_END_NAMESPACE
++ #include <os/activity.h>
++@@ -290,7 +290,19 @@
++ 
++ #define QT_APPLE_SCOPED_LOG_ACTIVITY(...) QAppleLogActivity scopedLogActivity = QT_APPLE_LOG_ACTIVITY(__VA_ARGS__).enter();
++ 
++-#endif // !defined(QT_BOOTSTRAPPED)
+++#else // !defined(QT_BOOTSTRAPPED)
+++
+++#define QT_APPLE_LOG_ACTIVITY_WITH_PARENT3(...)
+++#define QT_APPLE_LOG_ACTIVITY_WITH_PARENT2(...)
+++#define QT_APPLE_LOG_ACTIVITY_WITH_PARENT(...)
+++
+++#define QT_APPLE_LOG_ACTIVITY2(...)
+++#define QT_APPLE_LOG_ACTIVITY1(...)
+++#define QT_APPLE_LOG_ACTIVITY(...)
+++
+++#define QT_APPLE_SCOPED_LOG_ACTIVITY(...)
+++
+++#endif
++ 
++ // -------------------------------------------------------------------------
++ 
++Only in qtbase-everywhere-src-5.12.3-b/src/corelib/kernel: qcore_mac_p.h.orig
++diff -aur qtbase-everywhere-src-5.12.3-a/src/corelib/Qt5CoreConfigExtras.cmake.in qtbase-everywhere-src-5.12.3-b/src/corelib/Qt5CoreConfigExtras.cmake.in
++--- qtbase-everywhere-src-5.12.3-a/src/corelib/Qt5CoreConfigExtras.cmake.in	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/corelib/Qt5CoreConfigExtras.cmake.in	2019-07-10 09:35:08.918628595 -0500
++@@ -3,7 +3,7 @@
+      add_executable(Qt5::qmake IMPORTED)
+  
+  !!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
+@@ -813,7 +849,7 @@ index e0652fdcf9..450b2a2d28 100644
+  !!ELSE
+      set(imported_location \"$${CMAKE_BIN_DIR}qmake$$CMAKE_BIN_SUFFIX\")
+  !!ENDIF
+-@@ -18,7 +18,7 @@ if (NOT TARGET Qt5::moc)
++@@ -18,7 +18,7 @@
+      add_executable(Qt5::moc IMPORTED)
+  
+  !!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
+@@ -822,7 +858,7 @@ index e0652fdcf9..450b2a2d28 100644
+  !!ELSE
+      set(imported_location \"$${CMAKE_BIN_DIR}moc$$CMAKE_BIN_SUFFIX\")
+  !!ENDIF
+-@@ -35,7 +35,7 @@ if (NOT TARGET Qt5::rcc)
++@@ -35,7 +35,7 @@
+      add_executable(Qt5::rcc IMPORTED)
+  
+  !!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
+@@ -831,7 +867,7 @@ index e0652fdcf9..450b2a2d28 100644
+  !!ELSE
+      set(imported_location \"$${CMAKE_BIN_DIR}rcc$$CMAKE_BIN_SUFFIX\")
+  !!ENDIF
+-@@ -116,7 +116,7 @@ if (NOT TARGET Qt5::WinMain)
++@@ -116,7 +116,7 @@
+  !!IF !isEmpty(CMAKE_RELEASE_TYPE)
+      set_property(TARGET Qt5::WinMain APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+  !!IF isEmpty(CMAKE_LIB_DIR_IS_ABSOLUTE)
+@@ -840,7 +876,7 @@ index e0652fdcf9..450b2a2d28 100644
+  !!ELSE
+      set(imported_location \"$${CMAKE_LIB_DIR}$${CMAKE_WINMAIN_FILE_LOCATION_RELEASE}\")
+  !!ENDIF
+-@@ -130,7 +130,7 @@ if (NOT TARGET Qt5::WinMain)
++@@ -130,7 +130,7 @@
+      set_property(TARGET Qt5::WinMain APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+  
+  !!IF isEmpty(CMAKE_LIB_DIR_IS_ABSOLUTE)
+@@ -849,10 +885,9 @@ index e0652fdcf9..450b2a2d28 100644
+  !!ELSE
+      set(imported_location \"$${CMAKE_LIB_DIR}$${CMAKE_WINMAIN_FILE_LOCATION_DEBUG}\")
+  !!ENDIF
+-diff --git a/src/corelib/Qt5CoreConfigExtrasMkspecDir.cmake.in b/src/corelib/Qt5CoreConfigExtrasMkspecDir.cmake.in
+-index c357237d0e..6f0c75de3c 100644
+---- a/src/corelib/Qt5CoreConfigExtrasMkspecDir.cmake.in
+-+++ b/src/corelib/Qt5CoreConfigExtrasMkspecDir.cmake.in
++diff -aur qtbase-everywhere-src-5.12.3-a/src/corelib/Qt5CoreConfigExtrasMkspecDir.cmake.in qtbase-everywhere-src-5.12.3-b/src/corelib/Qt5CoreConfigExtrasMkspecDir.cmake.in
++--- qtbase-everywhere-src-5.12.3-a/src/corelib/Qt5CoreConfigExtrasMkspecDir.cmake.in	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/corelib/Qt5CoreConfigExtrasMkspecDir.cmake.in	2019-07-10 09:35:08.918628595 -0500
+ @@ -1,6 +1,6 @@
+  
+  !!IF isEmpty(CMAKE_HOST_DATA_DIR_IS_ABSOLUTE)
+@@ -861,10 +896,9 @@ index c357237d0e..6f0c75de3c 100644
+  !!ELSE
+  set(_qt5_corelib_extra_includes \"$${CMAKE_HOST_DATA_DIR}mkspecs/$${CMAKE_MKSPEC}\")
+  !!ENDIF
+-diff --git a/src/corelib/Qt5CoreConfigExtrasMkspecDirForInstall.cmake.in b/src/corelib/Qt5CoreConfigExtrasMkspecDirForInstall.cmake.in
+-index 706304cf34..546420f6ad 100644
+---- a/src/corelib/Qt5CoreConfigExtrasMkspecDirForInstall.cmake.in
+-+++ b/src/corelib/Qt5CoreConfigExtrasMkspecDirForInstall.cmake.in
++diff -aur qtbase-everywhere-src-5.12.3-a/src/corelib/Qt5CoreConfigExtrasMkspecDirForInstall.cmake.in qtbase-everywhere-src-5.12.3-b/src/corelib/Qt5CoreConfigExtrasMkspecDirForInstall.cmake.in
++--- qtbase-everywhere-src-5.12.3-a/src/corelib/Qt5CoreConfigExtrasMkspecDirForInstall.cmake.in	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/corelib/Qt5CoreConfigExtrasMkspecDirForInstall.cmake.in	2019-07-10 09:35:08.918628595 -0500
+ @@ -1,6 +1,6 @@
+  
+  !!IF isEmpty(CMAKE_INSTALL_DATA_DIR_IS_ABSOLUTE)
+@@ -873,31 +907,10 @@ index 706304cf34..546420f6ad 100644
+  !!ELSE
+  set(_qt5_corelib_extra_includes \"$${CMAKE_INSTALL_DATA_DIR}mkspecs/$${CMAKE_MKSPEC}\")
+  !!ENDIF
+-diff --git a/src/corelib/kernel/qcoreapplication.cpp b/src/corelib/kernel/qcoreapplication.cpp
+-index 463e30e1c3..0e1ab669e4 100644
+---- a/src/corelib/kernel/qcoreapplication.cpp
+-+++ b/src/corelib/kernel/qcoreapplication.cpp
+-@@ -2668,6 +2668,15 @@
+-         QStringList *app_libpaths = new QStringList;
+-         coreappdata()->app_libpaths.reset(app_libpaths);
 - 
---  DOMArrayBuffer* result = DOMArrayBuffer::Create(raw_data_->ToArrayBuffer());
---  if (finished_loading_) {
---    array_buffer_result_ = result;
---    AdjustReportedMemoryUsageToV8(
---        -1 * static_cast<int64_t>(raw_data_->ByteLength()));
---    raw_data_.reset();
--+  if (!finished_loading_) {
--+    return DOMArrayBuffer::Create(
--+        ArrayBuffer::Create(raw_data_->Data(), raw_data_->ByteLength()));
--   }
---  return result;
--+  array_buffer_result_ = DOMArrayBuffer::Create(raw_data_->ToArrayBuffer());
--+  AdjustReportedMemoryUsageToV8(-1 *
--+                                static_cast<int64_t>(raw_data_->ByteLength()));
+-+        // Add library paths derived from PATH
+-+        const QStringList paths = QFile::decodeName(qgetenv("PATH")).split(':');
+-+        const QString plugindir = QStringLiteral("../" NIXPKGS_QT_PLUGIN_PREFIX);
+-+        for (const QString &path: paths) {
+-+            if (!path.isEmpty()) {
+-+                app_libpaths->append(QDir::cleanPath(path + QDir::separator() + plugindir));
+-+            }
+-+        }
 -+
--+  raw_data_.reset();
--+  return array_buffer_result_;
-- }
+-         QString libPathEnv = qEnvironmentVariable("QT_PLUGIN_PATH");
+-         if (!libPathEnv.isEmpty()) {
+-             QStringList paths = libPathEnv.split(QDir::listSeparator(), QString::SkipEmptyParts);
+-diff --git a/src/corelib/tools/qtimezoneprivate_tz.cpp b/src/corelib/tools/qtimezoneprivate_tz.cpp
+-index bed62a02bd..73158993f7 100644
+---- a/src/corelib/tools/qtimezoneprivate_tz.cpp
+-+++ b/src/corelib/tools/qtimezoneprivate_tz.cpp
+-@@ -70,7 +70,11 @@ typedef QHash<QByteArray, QTzTimeZone> QTzTimeZoneHash;
++diff -aur qtbase-everywhere-src-5.12.3-a/src/corelib/tools/qtimezoneprivate_tz.cpp qtbase-everywhere-src-5.12.3-b/src/corelib/tools/qtimezoneprivate_tz.cpp
++--- qtbase-everywhere-src-5.12.3-a/src/corelib/tools/qtimezoneprivate_tz.cpp	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/corelib/tools/qtimezoneprivate_tz.cpp	2019-07-10 09:35:08.919628625 -0500
++@@ -70,7 +70,11 @@
+  // Parse zone.tab table, assume lists all installed zones, if not will need to read directories
+  static QTzTimeZoneHash loadTzTimeZones()
+  {
+@@ -910,7 +923,7 @@ index bed62a02bd..73158993f7 100644
+      if (!QFile::exists(path))
+          path = QStringLiteral("/usr/lib/zoneinfo/zone.tab");
+  
+-@@ -644,12 +648,16 @@ void QTzTimeZonePrivate::init(const QByteArray &ianaId)
++@@ -644,12 +648,16 @@
+          if (!tzif.open(QIODevice::ReadOnly))
+              return;
+      } else {
+@@ -932,10 +945,9 @@ index bed62a02bd..73158993f7 100644
+          }
+      }
+  
+-diff --git a/src/dbus/Qt5DBusConfigExtras.cmake.in b/src/dbus/Qt5DBusConfigExtras.cmake.in
+-index 1d947159e2..b36865fc48 100644
+---- a/src/dbus/Qt5DBusConfigExtras.cmake.in
+-+++ b/src/dbus/Qt5DBusConfigExtras.cmake.in
++diff -aur qtbase-everywhere-src-5.12.3-a/src/dbus/Qt5DBusConfigExtras.cmake.in qtbase-everywhere-src-5.12.3-b/src/dbus/Qt5DBusConfigExtras.cmake.in
++--- qtbase-everywhere-src-5.12.3-a/src/dbus/Qt5DBusConfigExtras.cmake.in	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/dbus/Qt5DBusConfigExtras.cmake.in	2019-07-10 09:35:08.919628625 -0500
+ @@ -2,11 +2,7 @@
+  if (NOT TARGET Qt5::qdbuscpp2xml)
+      add_executable(Qt5::qdbuscpp2xml IMPORTED)
+@@ -949,7 +961,7 @@ index 1d947159e2..b36865fc48 100644
+      _qt5_DBus_check_file_exists(${imported_location})
+  
+      set_target_properties(Qt5::qdbuscpp2xml PROPERTIES
+-@@ -17,11 +13,7 @@ endif()
++@@ -17,11 +13,7 @@
+  if (NOT TARGET Qt5::qdbusxml2cpp)
+      add_executable(Qt5::qdbusxml2cpp IMPORTED)
+  
+@@ -962,10 +974,9 @@ index 1d947159e2..b36865fc48 100644
+      _qt5_DBus_check_file_exists(${imported_location})
+  
+      set_target_properties(Qt5::qdbusxml2cpp PROPERTIES
+-diff --git a/src/gui/Qt5GuiConfigExtras.cmake.in b/src/gui/Qt5GuiConfigExtras.cmake.in
+-index 07869efd7d..fb4183bada 100644
+---- a/src/gui/Qt5GuiConfigExtras.cmake.in
+-+++ b/src/gui/Qt5GuiConfigExtras.cmake.in
++diff -aur qtbase-everywhere-src-5.12.3-a/src/gui/Qt5GuiConfigExtras.cmake.in qtbase-everywhere-src-5.12.3-b/src/gui/Qt5GuiConfigExtras.cmake.in
++--- qtbase-everywhere-src-5.12.3-a/src/gui/Qt5GuiConfigExtras.cmake.in	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/gui/Qt5GuiConfigExtras.cmake.in	2019-07-10 09:35:08.919628625 -0500
+ @@ -2,7 +2,7 @@
+  !!IF !isEmpty(CMAKE_ANGLE_EGL_DLL_RELEASE)
+  
+@@ -975,7 +986,7 @@ index 07869efd7d..fb4183bada 100644
+  !!ELSE
+  set(Qt5Gui_EGL_INCLUDE_DIRS \"$$CMAKE_INCLUDE_DIR/QtANGLE\")
+  !!ENDIF
+-@@ -17,13 +17,13 @@ macro(_populate_qt5gui_gl_target_properties TargetName Configuration LIB_LOCATIO
++@@ -17,13 +17,13 @@
+      set_property(TARGET Qt5::${TargetName} APPEND PROPERTY IMPORTED_CONFIGURATIONS ${Configuration})
+  
+  !!IF isEmpty(CMAKE_DLL_DIR_IS_ABSOLUTE)
+@@ -991,11 +1002,10 @@ index 07869efd7d..fb4183bada 100644
+  !!ELSE
+      set(imported_implib \"$${CMAKE_LIB_DIR}${IMPLIB_LOCATION}\")
+  !!ENDIF
+-diff --git a/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp b/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp
+-index b5a0a5bbeb..6c20305f4d 100644
+---- a/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp
+-+++ b/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp
+-@@ -265,12 +265,9 @@ void TableGenerator::initPossibleLocations()
++diff -aur qtbase-everywhere-src-5.12.3-a/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp qtbase-everywhere-src-5.12.3-b/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp
++--- qtbase-everywhere-src-5.12.3-a/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp	2019-07-10 09:35:08.919628625 -0500
++@@ -265,12 +265,9 @@
+      m_possibleLocations.reserve(7);
+      if (qEnvironmentVariableIsSet("QTCOMPOSE"))
+          m_possibleLocations.append(QString::fromLocal8Bit(qgetenv("QTCOMPOSE")));
+@@ -1009,11 +1019,10 @@ index b5a0a5bbeb..6c20305f4d 100644
+  }
+  
+  QString TableGenerator::findComposeFile()
+-diff --git a/src/plugins/platforms/xcb/qxcbcursor.cpp b/src/plugins/platforms/xcb/qxcbcursor.cpp
+-index 57629ac03a..8a7f219a98 100644
+---- a/src/plugins/platforms/xcb/qxcbcursor.cpp
+-+++ b/src/plugins/platforms/xcb/qxcbcursor.cpp
+-@@ -316,10 +316,10 @@ QXcbCursor::QXcbCursor(QXcbConnection *conn, QXcbScreen *screen)
++diff -aur qtbase-everywhere-src-5.12.3-a/src/plugins/platforms/xcb/qxcbcursor.cpp qtbase-everywhere-src-5.12.3-b/src/plugins/platforms/xcb/qxcbcursor.cpp
++--- qtbase-everywhere-src-5.12.3-a/src/plugins/platforms/xcb/qxcbcursor.cpp	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/plugins/platforms/xcb/qxcbcursor.cpp	2019-07-10 09:35:08.919628625 -0500
++@@ -317,10 +317,10 @@
+  #if QT_CONFIG(xcb_xlib) && QT_CONFIG(library)
+      static bool function_ptrs_not_initialized = true;
+      if (function_ptrs_not_initialized) {
+@@ -1026,10 +1035,10 @@ index 57629ac03a..8a7f219a98 100644
+              xcursorFound = xcursorLib.load();
+          }
+          if (xcursorFound) {
+-diff --git a/src/plugins/platformthemes/gtk3/main.cpp b/src/plugins/platformthemes/gtk3/main.cpp
+-index fb1c425d8e..bb8bab9795 100644
+---- a/src/plugins/platformthemes/gtk3/main.cpp
+-+++ b/src/plugins/platformthemes/gtk3/main.cpp
++Only in qtbase-everywhere-src-5.12.3-b/src/plugins/platforms/xcb: qxcbcursor.cpp.orig
++diff -aur qtbase-everywhere-src-5.12.3-a/src/plugins/platformthemes/gtk3/main.cpp qtbase-everywhere-src-5.12.3-b/src/plugins/platformthemes/gtk3/main.cpp
++--- qtbase-everywhere-src-5.12.3-a/src/plugins/platformthemes/gtk3/main.cpp	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/plugins/platformthemes/gtk3/main.cpp	2019-07-10 09:35:08.919628625 -0500
+ @@ -39,6 +39,7 @@
+  
+  #include <qpa/qplatformthemeplugin.h>
+@@ -1038,7 +1047,7 @@ index fb1c425d8e..bb8bab9795 100644
+  
+  QT_BEGIN_NAMESPACE
+  
+-@@ -54,8 +55,22 @@ public:
++@@ -54,8 +55,22 @@
+  QPlatformTheme *QGtk3ThemePlugin::create(const QString &key, const QStringList &params)
+  {
+      Q_UNUSED(params);
+@@ -1062,10 +1071,21 @@ index fb1c425d8e..bb8bab9795 100644
+  
+      return 0;
+  }
+-diff --git a/src/testlib/qtestassert.h b/src/testlib/qtestassert.h
+-index 6498ea84ef..d821ced7fc 100644
+---- a/src/testlib/qtestassert.h
+-+++ b/src/testlib/qtestassert.h
++diff -aur qtbase-everywhere-src-5.12.3-a/src/testlib/qappletestlogger.cpp qtbase-everywhere-src-5.12.3-b/src/testlib/qappletestlogger.cpp
++--- qtbase-everywhere-src-5.12.3-a/src/testlib/qappletestlogger.cpp	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/testlib/qappletestlogger.cpp	2019-07-10 09:35:08.920628655 -0500
++@@ -43,7 +43,7 @@
++ 
++ QT_BEGIN_NAMESPACE
++ 
++-#if defined(QT_USE_APPLE_UNIFIED_LOGGING)
+++#if defined(QT_USE_APPLE_UNIFIED_LOGGING) && 0
++ 
++ using namespace QTestPrivate;
++ 
++diff -aur qtbase-everywhere-src-5.12.3-a/src/testlib/qtestassert.h qtbase-everywhere-src-5.12.3-b/src/testlib/qtestassert.h
++--- qtbase-everywhere-src-5.12.3-a/src/testlib/qtestassert.h	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/testlib/qtestassert.h	2019-07-10 09:35:08.919628625 -0500
+ @@ -44,10 +44,13 @@
+  
+  QT_BEGIN_NAMESPACE
+@@ -1082,11 +1102,10 @@ index 6498ea84ef..d821ced7fc 100644
+  
+  QT_END_NAMESPACE
+  
+-diff --git a/src/widgets/Qt5WidgetsConfigExtras.cmake.in b/src/widgets/Qt5WidgetsConfigExtras.cmake.in
+-index 99d87e2e46..a4eab2aa72 100644
+---- a/src/widgets/Qt5WidgetsConfigExtras.cmake.in
+-+++ b/src/widgets/Qt5WidgetsConfigExtras.cmake.in
+-@@ -3,7 +3,7 @@ if (NOT TARGET Qt5::uic)
++diff -aur qtbase-everywhere-src-5.12.3-a/src/widgets/Qt5WidgetsConfigExtras.cmake.in qtbase-everywhere-src-5.12.3-b/src/widgets/Qt5WidgetsConfigExtras.cmake.in
++--- qtbase-everywhere-src-5.12.3-a/src/widgets/Qt5WidgetsConfigExtras.cmake.in	2019-04-09 04:51:26.000000000 -0500
+++++ qtbase-everywhere-src-5.12.3-b/src/widgets/Qt5WidgetsConfigExtras.cmake.in	2019-07-10 09:35:08.919628625 -0500
++@@ -3,7 +3,7 @@
+      add_executable(Qt5::uic IMPORTED)
+  
+  !!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
+@@ -1095,63 +1114,3 @@ index 99d87e2e46..a4eab2aa72 100644
+  !!ELSE
+      set(imported_location \"$${CMAKE_BIN_DIR}uic$$CMAKE_BIN_SUFFIX\")
+  !!ENDIF
+-diff --git a/src/corelib/kernel/qcore_mac_p.h b/src/corelib/kernel/qcore_mac_p.h
+-index b14a494296..779c4eda95 100644
+---- a/src/corelib/kernel/qcore_mac_p.h
+-+++ b/src/corelib/kernel/qcore_mac_p.h
+-@@ -211,7 +211,7 @@ private:
 - 
-- String FileReaderLoader::StringResult() {
-diff --git a/pkgs/development/libraries/qt-5/5.12/srcs.nix b/pkgs/development/libraries/qt-5/5.12/srcs.nix
-index d83edc97e94f..ce567c3a2bcd 100644
---- a/pkgs/development/libraries/qt-5/5.12/srcs.nix
-+++ b/pkgs/development/libraries/qt-5/5.12/srcs.nix
-@@ -3,323 +3,323 @@
- 
- {
-   qt3d = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qt3d-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1nii8qz8791ripmqd158qah40j2dj50zn7lmqksqz8gz2jfdqam1";
--      name = "qt3d-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qt3d-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "8997f07c816bbc6dd43fc2171801178bc65e704d35039998530cfa49837eaa7d";
-+      name = "qt3d-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtactiveqt = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtactiveqt-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0gkdx3mc6ysqlf0ci77kf9c961dc9sbi4j3z5q237d1w4js7ca52";
--      name = "qtactiveqt-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtactiveqt-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "15a5fde0a069f402bea9f422d8d2c46af440d202122c6307c2a6be642d20dc0f";
-+      name = "qtactiveqt-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtandroidextras = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtandroidextras-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0s083ngvya8bknp0bvgb3hyk6zr8shg8rmkzn98956dqz0xs3agm";
--      name = "qtandroidextras-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtandroidextras-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "866b3fbcfc2cbebdb83b5adec4e5d0bd29b0e0b0762d66fb3fef0b400e37254f";
-+      name = "qtandroidextras-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtbase = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtbase-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1jzfx8c0hzch0kmz2m4vkn65s7ikiymnm29lsymil4hfg0fj40sy";
--      name = "qtbase-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtbase-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "fddfd8852ef7503febeed67b876d1425160869ae2b1ae8e10b3fb0fedc5fe701";
-+      name = "qtbase-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtcanvas3d = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtcanvas3d-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0a61z5amp409aq9v7j0fyk003fbz2i247idl7lgfbl4qqh0ry6xj";
--      name = "qtcanvas3d-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtcanvas3d-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "c0821f1232c6bcd00648af9a5d1eade8e0397c6bfff60621e0fcdfc75561baea";
-+      name = "qtcanvas3d-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtcharts = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtcharts-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0l6lrrwqbqaf6agsghaw4ysm2vb6b4n9j5lgrs1i0q8h9i51rmww";
--      name = "qtcharts-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtcharts-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "820c94b2bf5d73e921fe99be1e3a03a6f012d96574a08e504d68db237522b3a9";
-+      name = "qtcharts-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtconnectivity = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtconnectivity-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1912a4my72wcqmmdyj24wkwq9p9ih4gzzzvgiq75pfwyhnxa3g4f";
--      name = "qtconnectivity-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtconnectivity-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "01518cee71a8d53b9c2387f8c7facbcc2c4d63ab3b79462edfa06ba3bfeae661";
-+      name = "qtconnectivity-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtdatavis3d = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtdatavis3d-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0czlj088gf2r6w5ahh0p8n36lbwmds86mxqijshmhzax5cspxnjf";
--      name = "qtdatavis3d-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtdatavis3d-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "f6d073c4575542f8ff6de3ac3b6e8dde6ae2d87e98119de7a13bc984aa967313";
-+      name = "qtdatavis3d-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtdeclarative = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtdeclarative-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0yr29hm3bqlwxcmna0bzyxw8k4hw3x8k3k4iiw2sw52p5c85izag";
--      name = "qtdeclarative-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtdeclarative-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "839881cd6996e35c351bc7d560372ebb91e61f3688957c33248c4f31ea007fa7";
-+      name = "qtdeclarative-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtdoc = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtdoc-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1k8caa1nmc9nrhb29vq1qzaz608klnjxy509w6ppxlzz2zbpcr9h";
--      name = "qtdoc-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtdoc-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "ce5e9d0f48d108c48d742ab2127ead735270d7b525103c6cf409683d7fc8334f";
-+      name = "qtdoc-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtgamepad = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtgamepad-everywhere-src-5.12.0.tar.xz";
--      sha256 = "14b0np15gm5lzvip33pg6w9dfs065wwdfz18na28bhbxj6wh06ac";
--      name = "qtgamepad-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtgamepad-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "5d046869e9646912936e3622efa755d85ccc8eddba91f5b12880cfb5e6489642";
-+      name = "qtgamepad-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtgraphicaleffects = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtgraphicaleffects-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0m9l031zhw8il66ld8bj1lwqlc2xx89nl6dvssz1kl2d5nqqy1c1";
--      name = "qtgraphicaleffects-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtgraphicaleffects-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "772c98a009cc82ac290f868906c5aa719e4608ef3c5905d69ef7402b15924a73";
-+      name = "qtgraphicaleffects-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtimageformats = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtimageformats-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0bkkk5skpplwfbqv7g41rhgynyxs3khvf8gk2rl2gdixdplpv42z";
--      name = "qtimageformats-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtimageformats-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "db5a9e784f9c327c1e6830b1550311024cc91202d3b8dde82cd0944164298be2";
-+      name = "qtimageformats-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtlocation = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtlocation-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0ja4cwj59y1xhwwf4f5gzr0fdrrsxbh14g2x812n03x0yd6i78xh";
--      name = "qtlocation-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtlocation-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "52d589be2852ada0c000b06cc411b61e521cd0797470be567fd1625bcc9d75c6";
-+      name = "qtlocation-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtmacextras = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtmacextras-everywhere-src-5.12.0.tar.xz";
--      sha256 = "00xhkj66i3srwmzzin1mcx9m94l5ns08f93c1za3wl23ani7n2nr";
--      name = "qtmacextras-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtmacextras-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "38dedd29d07ea9e4e92a7ef28f9e03c06cf9a1525aee4f8084310c519f5b47ed";
-+      name = "qtmacextras-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtmultimedia = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtmultimedia-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1a96x6c2w9rs6vfsdcnzmmad4w32dxy2dvismldcwmwcq2whqjsw";
--      name = "qtmultimedia-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtmultimedia-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "a30beeb37fb284d93522e29c01fb8d12726f40e9248e80b70b1f8ab60197a301";
-+      name = "qtmultimedia-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtnetworkauth = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtnetworkauth-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0x877ra8375pf8d8p6hgdkyw8yzjqfca6rgki6vi1q8fyi31j4a1";
--      name = "qtnetworkauth-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtnetworkauth-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "dd6bf334be29fb82adaeecb184779328b4ad33a069528b9954d9c07f2d889332";
-+      name = "qtnetworkauth-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtpurchasing = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtpurchasing-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1nk0dp247v1rfbnj84g99zsj6iv86pq32f478r92adz9qcgfs2yr";
--      name = "qtpurchasing-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtpurchasing-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "a848f1e1022af38571f5ab0c4ec4b904c12fa6ef19154d44abbcaeb35156753e";
-+      name = "qtpurchasing-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtquickcontrols = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtquickcontrols-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0wyd24aphpixi3k9vbxw73z3dy1xnf8hwc99wimr5mpf1cj67yrb";
--      name = "qtquickcontrols-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtquickcontrols-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "68ae03b35eaa44a24c3f663b842252053c9f2b00b18841fd39ff7d2150986f46";
-+      name = "qtquickcontrols-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtquickcontrols2 = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtquickcontrols2-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1ikxj32rd9pipnrz81l5ln700lnw8w6bx573w01x424sx0p7wxw9";
--      name = "qtquickcontrols2-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtquickcontrols2-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "e855e8369c3cb5a2ebcd2028a2a195ba73945fd9d5bc26134706c2fa14e99b3a";
-+      name = "qtquickcontrols2-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtremoteobjects = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtremoteobjects-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0pwx2m17yw1qqv8qigfndgj1yd5kq8w5cbiaqlw4zdk1m6jd0h09";
--      name = "qtremoteobjects-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtremoteobjects-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "3475a409127739930e0bf833cea5f7f605adc66ab25fac39b72ce4bf3039cc42";
-+      name = "qtremoteobjects-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtscript = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtscript-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1a7ziipvy8cfmrpw2b868167sw21zrqhfv2la0w9vs6hwli1mzlp";
--      name = "qtscript-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtscript-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "0f37bf032a2370bd08667aad053f5a57717ea49596c16bf6cfb32b0d6e5c1f9e";
-+      name = "qtscript-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtscxml = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtscxml-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0syx3bx9pxxrsxanfv245ifppjhbj7sbrndh8il86xlrcr9cwvnw";
--      name = "qtscxml-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtscxml-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "70c4b1f8e23560cf54e69aeb3ded4078434e6f78e1b9573fbad1ddace5fc4b19";
-+      name = "qtscxml-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtsensors = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtsensors-everywhere-src-5.12.0.tar.xz";
--      sha256 = "19n5vlx0j5a0h86mpgs86qzsxbyq8fcrls7yqnjdaw0zga234cf5";
--      name = "qtsensors-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtsensors-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "7f63fedf60fdf110a3fc529568c7226d7acd59cc5eaee908f4d5a969e34005fc";
-+      name = "qtsensors-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtserialbus = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtserialbus-everywhere-src-5.12.0.tar.xz";
--      sha256 = "16imi82v17n18a5m0i2fcfj6hqdpnzn2z9kdcf6a8h93fv4qd4kb";
--      name = "qtserialbus-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtserialbus-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "792cd2d411d2ebd737f5d09580f8db479cd35f2f7e7cedb4412075ef20fcfe4d";
-+      name = "qtserialbus-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtserialport = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtserialport-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1fx9fm0418jq05j2hlb52lblq8nr4m0hj8sizi86p708jmb01m2r";
--      name = "qtserialport-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtserialport-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "1faf7df4a1f9028bef1ce79330badb4e5cbbba9f717c53cafc5aea41eed1de51";
-+      name = "qtserialport-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtspeech = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtspeech-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1yx4wahl7iaj6lgpvnw8pdi2q4wc2fkpzfidd3j1bc98wpna4f8r";
--      name = "qtspeech-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtspeech-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "ed211822765744553fb5abeb97058420668b18a50d985061d949a0e068ee64f5";
-+      name = "qtspeech-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtsvg = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtsvg-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1kpvqd0p7dblgh26p3a99npqr0wmyg5yv0dcmf78ssrvsy58vrpb";
--      name = "qtsvg-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtsvg-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "f666438dbf6816b7534e539b95e3fa4405f11d7e2e2bbcde34f2db5ae0f27dc2";
-+      name = "qtsvg-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qttools = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qttools-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1hyschrj568h65m3kl35xqz25hpk61vr98r08375vkavdr5y6k2p";
--      name = "qttools-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qttools-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "c9e92d2f0d369e44bb1a60e9fa6d970f8d9893d653212305e04be5e6daec2cd8";
-+      name = "qttools-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qttranslations = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qttranslations-everywhere-src-5.12.0.tar.xz";
--      sha256 = "023m68vdjj75xnbpc1jflyg85amnjc9i6nwv650k0w4n1dp1hksv";
--      name = "qttranslations-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qttranslations-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "eefcec0a91c302548f9d948a138b8ec77d78570ce818931bd8475b1bff1205ca";
-+      name = "qttranslations-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtvirtualkeyboard = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtvirtualkeyboard-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1nnns0i577zda6qxxd7pxcy06dq0y7lnni8ghn4adh9yl6dvi4yv";
--      name = "qtvirtualkeyboard-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtvirtualkeyboard-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "7b83af4527310de4ab81146622f3a46677daabf05556d0e33a2e25ca2aa13b22";
-+      name = "qtvirtualkeyboard-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtwayland = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtwayland-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1mvyv4wkcxj4h3q0mqw53zb1d0pahf8mz3r29kckadvk64djsp2m";
--      name = "qtwayland-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtwayland-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "f0b45ad84180730e2d5a1249eb20c6357869b4b78f45eb266c2f2b17f77d86ff";
-+      name = "qtwayland-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtwebchannel = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtwebchannel-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1w2b31d7xjzdcgwkb4mz3qrl9ci7c9l4c3v4h8y59isip45g66l5";
--      name = "qtwebchannel-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtwebchannel-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "72d1620bcc94e14caa91ddf344c84cd1288aa9479e00b1bb3b5e51f92efe088a";
-+      name = "qtwebchannel-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtwebengine = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtwebengine-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0z38ad25n7ckylxnmqrxy95ds4pn7i5k7qxh856zgq1h18wiwn5x";
--      name = "qtwebengine-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtwebengine-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "3ff3bac12d75aa0f3fd993bb7077fe411f7b0e6a3993af6f8b039d48e3dc4317";
-+      name = "qtwebengine-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtwebglplugin = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtwebglplugin-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0bk5dg33kn2l5lmgd6slsrs9xg15x9h9li91lr1q7qs67b8kl8k5";
--      name = "qtwebglplugin-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtwebglplugin-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "23da63013101e97c4e663bb4f6dbb1c7b4386679c634680d3b8d79bcc59d26b3";
-+      name = "qtwebglplugin-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtwebsockets = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtwebsockets-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0gzwfjnlgcijym5bn9gi93qlvzizrhf1q9dq06576419sg0s2ka4";
--      name = "qtwebsockets-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtwebsockets-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "258883225c5e089015c4036f31019aa8f5bb013ecd8eecd193342e606319a577";
-+      name = "qtwebsockets-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtwebview = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtwebview-everywhere-src-5.12.0.tar.xz";
--      sha256 = "11b16b31bxcazqzg1ag9rzh4gj9pif2cf3jz2mj1sdprxp22ra5p";
--      name = "qtwebview-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtwebview-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "f904e7fd7e755527e5bc4633c6f7c144065a3ffea473bf01fffb730385a983c5";
-+      name = "qtwebview-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtwinextras = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtwinextras-everywhere-src-5.12.0.tar.xz";
--      sha256 = "1l6s140vrfxb9ar4p1dq9w2gfk3zvgrpqdxbbzs4ngfpwk6mlky6";
--      name = "qtwinextras-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtwinextras-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "2b6319f7dd19fc19b028685c163a69f0a10e610d7554411d4660c1b5e42ada3b";
-+      name = "qtwinextras-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtx11extras = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtx11extras-everywhere-src-5.12.0.tar.xz";
--      sha256 = "114b4akzpcgx57c6gkl558bl0mbasi34r22fmq3ny84dhvlv9m06";
--      name = "qtx11extras-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtx11extras-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "85e3ae5177970c2d8656226d7535d0dff5764c100e55a79a59161d80754ba613";
-+      name = "qtx11extras-everywhere-src-5.12.3.tar.xz";
-     };
-   };
-   qtxmlpatterns = {
--    version = "5.12.0";
-+    version = "5.12.3";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.12/5.12.0/submodules/qtxmlpatterns-everywhere-src-5.12.0.tar.xz";
--      sha256 = "0xckcw1j6f5l92c269pb8cx77d21sghp7m7dc05jl1dqmyy7jqpk";
--      name = "qtxmlpatterns-everywhere-src-5.12.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.12/5.12.3/submodules/qtxmlpatterns-everywhere-src-5.12.3.tar.xz";
-+      sha256 = "e0b98e7c92cd791a9b354d090788347db78f14c47579384fe22d0b650c1d8a61";
-+      name = "qtxmlpatterns-everywhere-src-5.12.3.tar.xz";
-     };
-   };
- }
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index 458946b803d2..8506a80ddf3f 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -229,6 +229,8 @@ stdenv.mkDerivation {
-       "-widgets"
-       "-opengl desktop"
-       "-icu"
-+      "-L" "${icu.out}/lib"
-+      "-I" "${icu.dev}/include"
-       "-pch"
-     ]
-     ++ lib.optionals (compareVersion "5.11.0" < 0)
-@@ -265,10 +267,18 @@ stdenv.mkDerivation {
- 
-     ++ [
-       "-system-zlib"
-+      "-L" "${zlib.out}/lib"
-+      "-I" "${zlib.dev}/include"
-       "-system-libjpeg"
-+      "-L" "${libjpeg.out}/lib"
-+      "-I" "${libjpeg.dev}/include"
-       "-system-harfbuzz"
-+      "-L" "${harfbuzz.out}/lib"
-+      "-I" "${harfbuzz.dev}/include"
-       "-system-pcre"
-       "-openssl-linked"
-+      "-L" "${openssl.out}/lib"
-+      "-I" "${openssl.dev}/include"
-       "-system-sqlite"
-       ''-${if mysql != null then "plugin" else "no"}-sql-mysql''
-       ''-${if postgresql != null then "plugin" else "no"}-sql-psql''
-@@ -297,10 +307,14 @@ stdenv.mkDerivation {
-           "-system-xcb"
-           "-xcb"
-           "-qpa xcb"
-+          "-L" "${libX11.out}/lib"
-+          "-I" "${libX11.out}/include"
-+          "-L" "${libXext.out}/lib"
-+          "-I" "${libXext.out}/include"
-+          "-L" "${libXrender.out}/lib"
-+          "-I" "${libXrender.out}/include"
- 
--          "-system-xkbcommon"
-           "-libinput"
--          "-xkbcommon-evdev"
- 
-           "-no-eglfs"
-           "-no-gbm"
-@@ -321,6 +335,19 @@ stdenv.mkDerivation {
-           "-no-feature-renameat2"
-           "-no-feature-getentropy"
-         ]
-+        ++ lib.optionals (compareVersion "5.12.1" < 0) [
-+          # use -xkbcommon and -xkbcommon-evdev for versions before 5.12.1
-+          "-system-xkbcommon"
-+          "-xkbcommon-evdev"
-+        ]
-+        ++ lib.optionals (cups != null) [
-+          "-L" "${cups.lib}/lib"
-+          "-I" "${cups.dev}/include"
-+        ]
-+        ++ lib.optionals (mysql != null) [
-+          "-L" "${mysql.out}/lib"
-+          "-I" "${mysql.out}/include"
-+        ]
-     );
- 
-   enableParallelBuilding = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1eb600bd429..a352a56ed316 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12960,7 +12960,7 @@ in
-       inherit stdenv fetchurl fetchFromGitHub makeSetupHook makeWrapper;
-       bison = bison2; # error: too few arguments to function 'int yylex(...
-       inherit cups;
--      harfbuzz = harfbuzzFull;
-+      inherit harfbuzz;
-       inherit libGL;
-       inherit perl;
-       inherit gtk3;
+- // --------------------------------------------------------------------------
+- 
+--#if !defined(QT_BOOTSTRAPPED)
+-+#if 0
+- 
+- QT_END_NAMESPACE
+- #include <os/activity.h>
+-@@ -289,7 +289,19 @@ QT_MAC_WEAK_IMPORT(_os_activity_current);
+- 
+- #define QT_APPLE_SCOPED_LOG_ACTIVITY(...) QAppleLogActivity scopedLogActivity = QT_APPLE_LOG_ACTIVITY(__VA_ARGS__).enter();
+- 
+--#endif // !defined(QT_BOOTSTRAPPED)
+-+#else // !defined(QT_BOOTSTRAPPED)
+-+
+-+#define QT_APPLE_LOG_ACTIVITY_WITH_PARENT3(...)
+-+#define QT_APPLE_LOG_ACTIVITY_WITH_PARENT2(...)
+-+#define QT_APPLE_LOG_ACTIVITY_WITH_PARENT(...)
+-+
+-+#define QT_APPLE_LOG_ACTIVITY2(...)
+-+#define QT_APPLE_LOG_ACTIVITY1(...)
+-+#define QT_APPLE_LOG_ACTIVITY(...)
+-+
+-+#define QT_APPLE_SCOPED_LOG_ACTIVITY(...)
+-+
+-+#endif
+- 
+- // -------------------------------------------------------------------------
+- 
+-diff --git a/src/testlib/qappletestlogger.cpp b/src/testlib/qappletestlogger.cpp
+-index 2c1005ad80..244147ea7d 100644
+---- a/src/testlib/qappletestlogger.cpp
+-+++ b/src/testlib/qappletestlogger.cpp
+-@@ -43,7 +43,7 @@
+- 
+- QT_BEGIN_NAMESPACE
+- 
+--#if defined(QT_USE_APPLE_UNIFIED_LOGGING)
+-+#if defined(QT_USE_APPLE_UNIFIED_LOGGING) && 0
+- 
+- using namespace QTestPrivate;
+- 
+-diff --git a/src/testlib/qtestlog.cpp b/src/testlib/qtestlog.cpp
+-index 1268730cc6..a50e9b0764 100644
+---- a/src/testlib/qtestlog.cpp
+-+++ b/src/testlib/qtestlog.cpp
+-@@ -524,7 +524,7 @@ void QTestLog::addLogger(LogMode mode, const char *filename)
+- #endif
+-     }
+- 
+--#if defined(QT_USE_APPLE_UNIFIED_LOGGING)
+-+#if defined(QT_USE_APPLE_UNIFIED_LOGGING) && 0
+-     // Logger that also feeds messages to AUL. It needs to wrap the existing
+-     // logger, as it needs to be able to short circuit the existing logger
+-     // in case AUL prints to stderr.
