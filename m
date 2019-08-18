@@ -1,15 +1,15 @@
-From: "shepting" <shepting@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundlerEnv does not match bundler gem to ruby version
-Date: Wed, 14 Aug 2019 18:13:31 +0000
-Message-ID: <54303.c521357802@nixpkgs.nixlore.dev>
-In-Reply-To: <54303@nixpkgs.nixlore.dev>
-References: <54303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mfc9340cdw{lpr,cupswrapper}: init at 1.1.2-1 and 1.1.4-0
+Date: Sun, 18 Aug 2019 08:23:18 +0000
+Message-ID: <54533.c522301765@nixpkgs.nixlore.dev>
+In-Reply-To: <54533@nixpkgs.nixlore.dev>
+References: <54533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54303#issuecomment-521357802
-X-GitHub-Login: shepting
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54533#issuecomment-522301765
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@immae Thanks so much for sharing your workaround! This was the last blocker for us getting a proof-of-concept set up with `ruby_2_3`. I'd be happy to share a little sample project with a `works.nix` and `broken.nix` if that would help get this sort out in Nix 2.3
+Are there any updates on this pull request, please?
