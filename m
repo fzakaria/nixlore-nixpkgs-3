@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Minimal: Add top-level for a minimal Python 3 build
-Date: Sun, 18 Aug 2019 22:24:05 +0000
-Message-ID: <66762.c522361528@nixpkgs.nixlore.dev>
-In-Reply-To: <66762@nixpkgs.nixlore.dev>
-References: <66762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: Update dependencies for steamrt
+Date: Sun, 18 Aug 2019 22:27:52 +0000
+Message-ID: <66853.c522361907@nixpkgs.nixlore.dev>
+In-Reply-To: <66853@nixpkgs.nixlore.dev>
+References: <66853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66762#issuecomment-522361528
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66853#issuecomment-522361907
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, removing .pyc files might have large performance impacts, but that seems to be how small we can get (by not changing compiler flags etc.)
+I moved the mirror to a cloud server in https://github.com/NixOS/nixpkgs/commit/e848ffe48cca1aa2caa48912dec642aa41278ee3.
