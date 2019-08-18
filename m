@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocsigen-start: 1.5.0 -> 1.8.0; ocsigen-toolkit: 2.0.0 -> 2.2.0
-Date: Sun, 18 Aug 2019 09:24:39 +0000
-Message-ID: <66467.merged.1566120279@nixpkgs.nixlore.dev>
-In-Reply-To: <66467@nixpkgs.nixlore.dev>
-References: <66467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update aws python packages: botocore, boto3, awscli, moto
+Date: Sun, 18 Aug 2019 09:59:31 +0000
+Message-ID: <66465.c522307822@nixpkgs.nixlore.dev>
+In-Reply-To: <66465@nixpkgs.nixlore.dev>
+References: <66465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66467
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66465#issuecomment-522307822
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d4c8fb9f7c29b42e8050d372fd4cc7e4cceb473.
+Thanks. Pushed to staging.
