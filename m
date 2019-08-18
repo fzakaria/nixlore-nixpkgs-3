@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cadvisor: allow passing custom arguments
-Date: Sun, 18 Aug 2019 22:58:39 +0000
-Message-ID: <66855.r276299700@nixpkgs.nixlore.dev>
-In-Reply-To: <66855@nixpkgs.nixlore.dev>
-References: <66855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 0.30.0 -> 0.35.0
+Date: Sun, 18 Aug 2019 23:00:29 +0000
+Message-ID: <66691.c522365167@nixpkgs.nixlore.dev>
+In-Reply-To: <66691@nixpkgs.nixlore.dev>
+References: <66691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66855#pullrequestreview-276299700
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66691#issuecomment-522365167
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/53
