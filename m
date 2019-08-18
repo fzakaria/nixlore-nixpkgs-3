@@ -1,24 +1,15 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "duckfullstop" <duckfullstop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: fix malformed meta.maintainers
-Date: Sun, 18 Aug 2019 21:21:30 +0000
-Message-ID: <66842.rc315002896@nixpkgs.nixlore.dev>
-In-Reply-To: <66842.rc315002772@nixpkgs.nixlore.dev>
-References: <66842@nixpkgs.nixlore.dev> <66842.rc315002772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sd-image: Increase default firmware partition size
+Date: Sun, 18 Aug 2019 21:21:36 +0000
+Message-ID: <66850.c522356611@nixpkgs.nixlore.dev>
+In-Reply-To: <66850@nixpkgs.nixlore.dev>
+References: <66850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66842#discussion_r315002896
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66850#issuecomment-522356611
+X-GitHub-Login: duckfullstop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-> @@ -44,6 +44,6 @@ buildPythonPackage rec {
->      description = "Python library for communicating with TREZOR Bitcoin Hardware Wallet";
->      homepage = "https://github.com/trezor/trezor-firmware/tree/master/python";
->      license = lib.licenses.gpl3;
-> -    maintainers = with lib.maintainers; [ np prusnak mmahut "1000101" ];
-> +    maintainers = with lib.maintainers; [ np prusnak mmahut ] ++ [ lib.maintainers."1000101" ];
->    };
-
-Very good point, one moment
+I have no idea with regards to your question, but it probably makes sense here to just increase the firmware partition size (it's only going to get larger, most likely) - especially as it's such a small increase.
