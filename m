@@ -1,35 +1,38 @@
-From: "kim0" <kim0@users.noreply.github.com>
+From: "Ahmed Kamal" <email.ahmedkamal@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Xmrigproxy300
-Date: Sun, 18 Aug 2019 14:42:37 +0000
-Message-ID: <66832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xmrig-proxy: 2.14.4 -> 3.0.0
+Date: Sun, 18 Aug 2019 14:42:38 +0000
+Message-ID: <66832.patch.03fbb136f410@nixpkgs.nixlore.dev>
+In-Reply-To: <66832@nixpkgs.nixlore.dev>
+References: <66832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66832/commits/03fbb136f410f642d162d3f7749c35b46b2e13b6
 X-GitHub-Login: kim0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mmahut @fpletz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66832
-base-commit: 2ca09a94be5182c8f8cc688eaded558d827312f1
+ pkgs/applications/misc/xmrig/proxy.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmrig/proxy.nix b/pkgs/applications/misc/xmrig/proxy.nix
+index 4922d3c6aed1..d713f74a7994 100644
+--- a/pkgs/applications/misc/xmrig/proxy.nix
++++ b/pkgs/applications/misc/xmrig/proxy.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xmrig-proxy-${version}";
+-  version = "2.14.4";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xmrig";
+     repo = "xmrig-proxy";
+     rev = "v${version}";
+-    sha256 = "11q4w5ncyyf2vgrb64zlr01n3adyaxja2pcqm5id9if0nvwwn4ga";
++    sha256 = "19rv5zmxwr3kmb2m3fas91aq1493cnkhvs88zcflnijr1ra218ks";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
