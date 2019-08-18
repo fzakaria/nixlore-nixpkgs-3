@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
-Date: Sun, 18 Aug 2019 22:20:42 +0000
-Message-ID: <66496.c522361211@nixpkgs.nixlore.dev>
-In-Reply-To: <66496@nixpkgs.nixlore.dev>
-References: <66496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Updated fix for Perl programs on Darwin
+Date: Sun, 18 Aug 2019 22:29:17 +0000
+Message-ID: <66446.c522362040@nixpkgs.nixlore.dev>
+In-Reply-To: <66446@nixpkgs.nixlore.dev>
+References: <66446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-522361211
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66446#issuecomment-522362040
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did removed `mkKubernetes` as you can change source with `overrideDerivations`. We do not have explicit build functions for versions exposed in other packages that expose multiple versions like openssl.
+@veprbl I did test the execution of the scripts at *some* point, but apparently I made other changes in the meantime that broke the files’ modes. Sorry about that! The issue should be fixed now.
