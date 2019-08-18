@@ -1,15 +1,21 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2: 2.0.9 -> 2.0.10
-Date: Sun, 18 Aug 2019 16:17:34 +0000
-Message-ID: <66145.closed.1566145054@nixpkgs.nixlore.dev>
-In-Reply-To: <66145@nixpkgs.nixlore.dev>
-References: <66145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] emacs-packages: Drop deprecated package sets
+Date: Sun, 18 Aug 2019 17:52:16 +0000
+Message-ID: <66301.c522341700@nixpkgs.nixlore.dev>
+In-Reply-To: <66301@nixpkgs.nixlore.dev>
+References: <66301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66145
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66301#issuecomment-522341700
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> OK fair enough, I've dropped all old packages in this PR.
+
+Thanks.
+
+> I'm still on the fence about aliases, I don't think that the bisect use case is a good enough reason.
+
+But isn't the ability to build the same `configuration.nix` against 19.03, master, and future 19.09 a good reason?
