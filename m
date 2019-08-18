@@ -1,39 +1,109 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nftables: enable all features in kernel
-Date: Sun, 18 Aug 2019 17:23:27 +0000
-Message-ID: <66841@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] buildbot: add lopsided98 as maintainer
+Date: Sun, 18 Aug 2019 17:23:28 +0000
+Message-ID: <66840.patch.7c9483209c78@nixpkgs.nixlore.dev>
+In-Reply-To: <66840@nixpkgs.nixlore.dev>
+References: <66840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66841
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66840/commits/7c9483209c78c99f72091f981e285abda1008046
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Enable all nftables features in kernel 5.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/66841)
+ pkgs/development/python-modules/buildbot/default.nix |  2 +-
+ pkgs/development/python-modules/buildbot/pkg.nix     |  2 +-
+ pkgs/development/python-modules/buildbot/plugins.nix | 10 +++++-----
+ pkgs/development/python-modules/buildbot/worker.nix  |  2 +-
+ 4 files changed, 8 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/66841
-base-commit: 1299a4288f268ae9d1ff649e25b277b950177762
+diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
+index 0480368a6278..c19fc280c7f6 100644
+--- a/pkgs/development/python-modules/buildbot/default.nix
++++ b/pkgs/development/python-modules/buildbot/default.nix
+@@ -95,7 +95,7 @@ let
+     meta = with lib; {
+       homepage = http://buildbot.net/;
+       description = "Buildbot is an open-source continuous integration framework for automating software build, test, and release processes";
+-      maintainers = with maintainers; [ nand0p ryansydnor ];
++      maintainers = with maintainers; [ nand0p ryansydnor lopsided98 ];
+       license = licenses.gpl2;
+     };
+   };
+diff --git a/pkgs/development/python-modules/buildbot/pkg.nix b/pkgs/development/python-modules/buildbot/pkg.nix
+index d12bbc92a6e3..dababe48e996 100644
+--- a/pkgs/development/python-modules/buildbot/pkg.nix
++++ b/pkgs/development/python-modules/buildbot/pkg.nix
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     homepage = http://buildbot.net/;
+     description = "Buildbot Packaging Helper";
+-    maintainers = with maintainers; [ nand0p ryansydnor ];
++    maintainers = with maintainers; [ nand0p ryansydnor lopsided98 ];
+     license = licenses.gpl2;
+   };
+ }
+diff --git a/pkgs/development/python-modules/buildbot/plugins.nix b/pkgs/development/python-modules/buildbot/plugins.nix
+index 4aeb3df0099a..e9615fa569d1 100644
+--- a/pkgs/development/python-modules/buildbot/plugins.nix
++++ b/pkgs/development/python-modules/buildbot/plugins.nix
+@@ -17,7 +17,7 @@
+     meta = with lib; {
+       homepage = http://buildbot.net/;
+       description = "Buildbot UI";
+-      maintainers = with maintainers; [ nand0p ryansydnor ];
++      maintainers = with maintainers; [ nand0p ryansydnor lopsided98 ];
+       license = licenses.gpl2;
+     };
+   };
+@@ -37,7 +37,7 @@
+     meta = with lib; {
+       homepage = http://buildbot.net/;
+       description = "Buildbot Console View Plugin";
+-      maintainers = with maintainers; [ nand0p ryansydnor ];
++      maintainers = with maintainers; [ nand0p ryansydnor lopsided98 ];
+       license = licenses.gpl2;
+     };
+   };
+@@ -57,7 +57,7 @@
+     meta = with lib; {
+       homepage = http://buildbot.net/;
+       description = "Buildbot Waterfall View Plugin";
+-      maintainers = with maintainers; [ nand0p ryansydnor ];
++      maintainers = with maintainers; [ nand0p ryansydnor lopsided98 ];
+       license = licenses.gpl2;
+     };
+   };
+@@ -77,7 +77,7 @@
+     meta = with lib; {
+       homepage = http://buildbot.net/;
+       description = "Buildbot Grid View Plugin";
+-      maintainers = with maintainers; [ nand0p ];
++      maintainers = with maintainers; [ nand0p lopsided98 ];
+       license = licenses.gpl2;
+     };
+   };
+@@ -97,7 +97,7 @@
+     meta = with lib; {
+       homepage = http://buildbot.net/;
+       description = "Buildbot WSGI dashboards Plugin";
+-      maintainers = with maintainers; [ ];
++      maintainers = with maintainers; [ lopsided98 ];
+       license = licenses.gpl2;
+     };
+   };
+diff --git a/pkgs/development/python-modules/buildbot/worker.nix b/pkgs/development/python-modules/buildbot/worker.nix
+index 4a1c7c74ebb8..8cfc56678c02 100644
+--- a/pkgs/development/python-modules/buildbot/worker.nix
++++ b/pkgs/development/python-modules/buildbot/worker.nix
+@@ -22,7 +22,7 @@ buildPythonPackage (rec {
+   meta = with lib; {
+     homepage = http://buildbot.net/;
+     description = "Buildbot Worker Daemon";
+-    maintainers = with maintainers; [ nand0p ryansydnor ];
++    maintainers = with maintainers; [ nand0p ryansydnor lopsided98 ];
+     license = licenses.gpl2;
+   };
+ })
