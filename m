@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Sun, 18 Aug 2019 01:48:50 +0000
-Message-ID: <65222.c522283757@nixpkgs.nixlore.dev>
-In-Reply-To: <65222@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installShellFiles: init
+Date: Sun, 18 Aug 2019 05:01:18 +0000
+Message-ID: <65211.c522291435@nixpkgs.nixlore.dev>
+In-Reply-To: <65211@nixpkgs.nixlore.dev>
+References: <65211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-522283757
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-522291435
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin well @lheckemann didn't say no... so how about you sort out the remaining issues and then we merge it? We still have a few weeks until the freeze, so if we do this soon it should give us enough time to deal with any potential issues which could arise.
+The problem is anything complex, people aren't going to use. With the current approach, it works pretty much the way people normally expect, except instead of having to remember where exactly the files get installed, they just use this shell function to install it (but it's otherwise done at the same time, in `installPhase`).
+
+I liked the structured approach because it preserved structured data in a way you could take advantage of e.g. with what you're proposing, but it was definitely more complicated and harder for people to understand exactly what it's doing.
+
+I'm not really sure how to get the best of both worlds. Like I said, we might possibly convince people to do something like write their shell script installations in a separate var `installShellFilesPhase`, but I'm not all that optimistic about it when the "obvious" solution is to just stick the shell functions into `installPhase`.
