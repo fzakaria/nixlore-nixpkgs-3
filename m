@@ -1,19 +1,36 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: init at 0.15.7
-Date: Sun, 18 Aug 2019 10:10:56 +0000
-Message-ID: <66758.rc314977949@nixpkgs.nixlore.dev>
-In-Reply-To: <66758@nixpkgs.nixlore.dev>
-References: <66758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] emacs-packages: Make elpa & org package sets overrideable
+Date: Sun, 18 Aug 2019 10:12:16 +0000
+Message-ID: <66819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66758#discussion_r314977949
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66819
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/0001-cli-disable-web-ui.patch b/pkgs/development/tools/parsing/tree-sitter/0001-cli-disable-web-ui.patch
-> @@ -0,0 +1,41 @@
-> +From b0862845bbeac903ebb32308cc22b691ba76ed9d Mon Sep 17 00:00:00 2001
+###### Motivation for this change
+This is a follow up to https://github.com/NixOS/nixpkgs/pull/65874 implementing the same override mechanism for the rest of the emacs package sets.
 
-I think this file is redundant?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66819
+base-commit: ffbb4d26f9f93681576815be82142d14f2aa8234
