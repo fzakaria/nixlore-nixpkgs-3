@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ocrmypdf: init
-Date: Sun, 18 Aug 2019 06:18:51 +0000
-Message-ID: <65775.c522294851@nixpkgs.nixlore.dev>
-In-Reply-To: <65775@nixpkgs.nixlore.dev>
-References: <65775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlaplusToolbox: 1.5.7 -> 1.6.0
+Date: Sun, 18 Aug 2019 08:14:19 +0000
+Message-ID: <65948.r276266387@nixpkgs.nixlore.dev>
+In-Reply-To: <65948@nixpkgs.nixlore.dev>
+References: <65948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65775#issuecomment-522294851
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65948#pullrequestreview-276266387
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've merged it despite requesting further changes. After a week or so of making changes I think it is "good enough".
+Approved.
+
+I don't feel related to this in any way, but I can't see why block the merge.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
