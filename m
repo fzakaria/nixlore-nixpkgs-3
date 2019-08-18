@@ -1,68 +1,73 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] pythonPackages.nipype: 1.1.9 -> 1.2.0
-Date: Sun, 18 Aug 2019 10:47:50 +0000
-Message-ID: <66822.patch.f40a1ef0cc07@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] pythonPackages.pytest: remove old version
+Date: Sun, 18 Aug 2019 10:47:51 +0000
+Message-ID: <66822.patch.dcf786eb2322@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/f40a1ef0cc07b08b4d481bf9528fdaad717d5a17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/dcf786eb232273f1ba9a7eb2e5efb3ecb0b33ea6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Follow-up to c0dc032e42b42222c82f4ad75e1b1832d91dc6b2
 ---
- pkgs/development/python-modules/nipype/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/pytest/3.10.nix            | 47 -------------------
+ 1 file changed, 47 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pytest/3.10.nix
 
-diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 42fb2de9dca6..5f33a5fe63ca 100644
---- a/pkgs/development/python-modules/nipype/default.nix
-+++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -16,6 +16,7 @@
- , packaging
- , prov
- , psutil
-+, pybids
- , pydot
- , pytest
- , pytest_xdist
-@@ -44,11 +45,11 @@ in
- 
- buildPythonPackage rec {
-   pname = "nipype";
--  version = "1.1.9";
-+  version = "1.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f80096ec6cfd7cffc05764bba1749e424877140ef1373193f076bdd843f19016";
-+    sha256 = "09azgfmb0992c3xqmi7n93pz95i4v37vc9kqmjh8c9jjxjzszdd5";
-   };
- 
-   postPatch = ''
-@@ -79,6 +80,7 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
-+    pybids
-     codecov
-     glibcLocales
-     mock
-@@ -89,13 +91,11 @@ buildPythonPackage rec {
-     which
-   ];
- 
-+  # ignore tests which incorrect fail to detect xvfb
-   checkPhase = ''
--    LC_ALL="en_US.UTF-8" pytest -v --doctest-modules nipype
-+    LC_ALL="en_US.UTF-8" pytest -v nipype -k 'not display'
-   '';
- 
--  # See: https://github.com/nipy/nipype/issues/2839
--  doCheck = false;
+diff --git a/pkgs/development/python-modules/pytest/3.10.nix b/pkgs/development/python-modules/pytest/3.10.nix
+deleted file mode 100644
+index 2b4dd41bc2ec..000000000000
+--- a/pkgs/development/python-modules/pytest/3.10.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, attrs, hypothesis, py
+-, setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k, more-itertools
+-, atomicwrites, mock, writeText, pathlib2
+-}:
+-buildPythonPackage rec {
+-  version = "3.10.1";
+-  pname = "pytest";
 -
-   meta = with stdenv.lib; {
-     homepage = https://nipy.org/nipype/;
-     description = "Neuroimaging in Python: Pipelines and Interfaces";
+-  preCheck = ''
+-    # don't test bash builtins
+-    rm testing/test_argcomplete.py
+-  '';
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "e246cf173c01169b9617fc07264b7b1316e78d7a650055235d6d897bc80d9660";
+-  };
+-
+-  checkInputs = [ hypothesis mock ];
+-  buildInputs = [ setuptools_scm ];
+-  propagatedBuildInputs = [ attrs py setuptools six pluggy more-itertools atomicwrites]
+-    ++ stdenv.lib.optionals (!isPy3k) [ funcsigs ]
+-    ++ stdenv.lib.optionals (pythonOlder "3.6") [ pathlib2 ];
+-
+-  checkPhase = ''
+-    runHook preCheck
+-    $out/bin/py.test -x testing/ -k "not test_raises_exception_looks_iterable" --ignore testing/test_assertion.py --ignore testing/test_config.py
+-    runHook postCheck
+-  '';
+-
+-  # Remove .pytest_cache when using py.test in a Nix build
+-  setupHook = writeText "pytest-hook" ''
+-    pytestcachePhase() {
+-        find $out -name .pytest_cache -type d -exec rm -rf {} +
+-    }
+-
+-    preDistPhases+=" pytestcachePhase"
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://docs.pytest.org;
+-    description = "Framework for writing tests";
+-    maintainers = with maintainers; [ domenkozar lovek323 madjar lsix ];
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-  };
+-}
