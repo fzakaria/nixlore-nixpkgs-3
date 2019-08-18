@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tortoisehg: untie from mercurial and update to 5.0.2
-Date: Sun, 18 Aug 2019 15:29:51 +0000
-Message-ID: <66173.c522331356@nixpkgs.nixlore.dev>
-In-Reply-To: <66173@nixpkgs.nixlore.dev>
-References: <66173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxr-loader: init at 1.0.1
+Date: Sun, 18 Aug 2019 15:33:48 +0000
+Message-ID: <66358.c522331678@nixpkgs.nixlore.dev>
+In-Reply-To: <66358@nixpkgs.nixlore.dev>
+References: <66358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66173#issuecomment-522331356
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66358#issuecomment-522331678
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll sacrifice bot upgrades for now. The stability of thg and easier to upgrade mercurial is more important.
+Thanks!
