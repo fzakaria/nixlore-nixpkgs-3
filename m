@@ -1,67 +1,68 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] pythonPackages.nibabel: 2.4.1 -> 2.5.0
-Date: Sun, 18 Aug 2019 10:47:49 +0000
-Message-ID: <66822.patch.2087bc4bc2c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] pythonPackages.nipype: 1.1.9 -> 1.2.0
+Date: Sun, 18 Aug 2019 10:47:50 +0000
+Message-ID: <66822.patch.f40a1ef0cc07@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/2087bc4bc2c0feda84dfc5114235034186bfc685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/f40a1ef0cc07b08b4d481bf9528fdaad717d5a17
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nibabel/default.nix        | 22 ++++++-------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/nipype/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
-index 76494c70b2ea..365f741c57fa 100644
---- a/pkgs/development/python-modules/nibabel/default.nix
-+++ b/pkgs/development/python-modules/nibabel/default.nix
-@@ -2,20 +2,20 @@
- , buildPythonPackage
- , fetchPypi
- , isPy3k
--, numpy
--, six
- , bz2file
--, nose
- , mock
-+, nose
-+, numpy
-+, six
- }:
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index 42fb2de9dca6..5f33a5fe63ca 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -16,6 +16,7 @@
+ , packaging
+ , prov
+ , psutil
++, pybids
+ , pydot
+ , pytest
+ , pytest_xdist
+@@ -44,11 +45,11 @@ in
  
  buildPythonPackage rec {
-   pname = "nibabel";
--  version = "2.4.1";
-+  version = "2.5.0";
+   pname = "nipype";
+-  version = "1.1.9";
++  version = "1.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f165ff1cb4464902d6594eb2694e2cfb6f8b9fe233b856c976c3cff623ee0e17";
-+    sha256 = "07v1gsq1v43v0z06cnp82ij9sqx3972c9bc6vsdj7pa9ddpa2yjw";
+-    sha256 = "f80096ec6cfd7cffc05764bba1749e424877140ef1373193f076bdd843f19016";
++    sha256 = "09azgfmb0992c3xqmi7n93pz95i4v37vc9kqmjh8c9jjxjzszdd5";
    };
  
-   propagatedBuildInputs = [
-@@ -25,16 +25,8 @@ buildPythonPackage rec {
+   postPatch = ''
+@@ -79,6 +80,7 @@ buildPythonPackage rec {
+   ];
  
-   checkInputs = [ nose mock ];
+   checkInputs = [
++    pybids
+     codecov
+     glibcLocales
+     mock
+@@ -89,13 +91,11 @@ buildPythonPackage rec {
+     which
+   ];
  
--  checkPhase = let
--    excludeTests = lib.optionals isPy3k [
--      # https://github.com/nipy/nibabel/issues/691
--      "nibabel.gifti.tests.test_giftiio.test_read_deprecated"
--      "nibabel.gifti.tests.test_parse_gifti_fast.test_parse_dataarrays"
--      "nibabel.tests.test_minc1.test_old_namespace"
--    ];
--  # TODO: Add --with-doctest once all doctests pass
--  in ''
--    nosetests ${lib.concatMapStrings (test: "-e '${test}' ") excludeTests}
-+  checkPhase = ''
-+    nosetests
++  # ignore tests which incorrect fail to detect xvfb
+   checkPhase = ''
+-    LC_ALL="en_US.UTF-8" pytest -v --doctest-modules nipype
++    LC_ALL="en_US.UTF-8" pytest -v nipype -k 'not display'
    '';
  
-   meta = with lib; {
+-  # See: https://github.com/nipy/nipype/issues/2839
+-  doCheck = false;
+-
+   meta = with stdenv.lib; {
+     homepage = https://nipy.org/nipype/;
+     description = "Neuroimaging in Python: Pipelines and Interfaces";
