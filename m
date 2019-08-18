@@ -1,62 +1,88 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] pythonPackages.bid-validator: init at 1.2.4
-Date: Sun, 18 Aug 2019 10:47:47 +0000
-Message-ID: <66822.patch.00a4b9d3390d@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] pythonPackages.pybids: init at 0.9.2
+Date: Sun, 18 Aug 2019 10:47:48 +0000
+Message-ID: <66822.patch.70127bd216c0@nixpkgs.nixlore.dev>
 In-Reply-To: <66822@nixpkgs.nixlore.dev>
 References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/00a4b9d3390defe455ed311234012c2b89180793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822/commits/70127bd216c0a0f4ef8c65972ab8056fbb6b643a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bids-validator/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/bids-validator/default.nix
+ .../python-modules/pybids/default.nix         | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pybids/default.nix
 
-diff --git a/pkgs/development/python-modules/bids-validator/default.nix b/pkgs/development/python-modules/bids-validator/default.nix
+diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
 new file mode 100644
-index 000000000000..ec66124e3c78
+index 000000000000..8779ad36ca2a
 --- /dev/null
-+++ b/pkgs/development/python-modules/bids-validator/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/pybids/default.nix
+@@ -0,0 +1,49 @@
 +{ buildPythonPackage
 +, lib
 +, fetchPypi
++, isPy27
++, num2words
++, numpy
++, scipy
++, pandas
++, nibabel
++, patsy
++, bids-validator
++, sqlalchemy
++, pytest
++, pathlib
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.2.4";
-+  pname = "bids-validator";
++  version = "0.9.2";
++  pname = "pybids";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1mvp1mi1k6yqgyj7rxij8mlwclqlyfzq08s67v0qaycw44l68ifg";
++    sha256 = "16c0v800yklp043prbrx1357vx1mq5gddxz5zqlcnf4akhzcqrxs";
 +  };
 +
-+  propagatedBuildInputs = [ ];
++  propagatedBuildInputs = [
++    num2words
++    numpy
++    scipy
++    pandas
++    nibabel
++    patsy
++    bids-validator
++    sqlalchemy
++  ];
++
++  checkInputs = [ pytest ] ++ lib.optionals isPy27 [ pathlib ];
++
++  checkPhase = ''
++    pytest
++  '';
 +
 +  meta = with lib; {
-+    description = "Validator for the Brain Imaging Data Structure";
-+    homepage = "https://github.com/bids-standard/bids-validator";
++    description = "Python tools for querying and manipulating BIDS datasets";
++    homepage = https://github.com/bids-standard/pybids;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d0f7e2991773..a74f73275ff6 100644
+index a74f73275ff6..2acad1551283 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1482,6 +1482,8 @@ in {
+@@ -839,6 +839,8 @@ in {
  
-   bidict = callPackage ../development/python-modules/bidict { };
+   pyaxmlparser = callPackage ../development/python-modules/pyaxmlparser { };
  
-+  bids-validator = callPackage ../development/python-modules/bids-validator { };
++  pybids = callPackage ../development/python-modules/pybids { };
 +
-   binwalk = callPackage ../development/python-modules/binwalk { };
+   pybind11 = callPackage ../development/python-modules/pybind11 { };
  
-   binwalk-full = appendToName "full" (self.binwalk.override {
+   pybullet = callPackage ../development/python-modules/pybullet { };
