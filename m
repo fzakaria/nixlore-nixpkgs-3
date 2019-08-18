@@ -1,37 +1,51 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avro-tools: properly installing the jar file
-Date: Sun, 18 Aug 2019 20:16:57 +0000
-Message-ID: <66848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avro-tools: properly installing the jar file
+Date: Sun, 18 Aug 2019 20:16:58 +0000
+Message-ID: <66848.patch.1ebcffe1993e@nixpkgs.nixlore.dev>
+In-Reply-To: <66848@nixpkgs.nixlore.dev>
+References: <66848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66848/commits/1ebcffe1993e96d76bbfdade8f6f0ccab5d28a18
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixing https://hydra.nixos.org/build/98448493
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @NeQuissimus
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66848
-base-commit: 79ebe562fb758b0f0fe62c5b4ffa066ff9fe7b0d
+ pkgs/development/tools/avro-tools/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/avro-tools/default.nix b/pkgs/development/tools/avro-tools/default.nix
+index ee2367d28bba..678988480ece 100644
+--- a/pkgs/development/tools/avro-tools/default.nix
++++ b/pkgs/development/tools/avro-tools/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, makeWrapper, jre, lib }:
+ 
+ stdenv.mkDerivation rec {
++  pname = "avro-tools";
+   version = "1.9.0";
+-  name = "avro-tools-${version}";
+ 
+   src = fetchurl {
+     url =
+-    "https://repo1.maven.org/maven2/org/apache/avro/avro-tools/${version}/${name}.jar";
++    "https://repo1.maven.org/maven2/org/apache/avro/avro-tools/${version}/${pname}-${version}.jar";
+     sha256 = "164mcz7ljd2ikwsq9ba98galcjar4g4n6ag7kkh466nwrpbmd2zi";
+   };
+ 
+@@ -19,11 +19,10 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin
+     mkdir -p $out/libexec/avro-tools
+-    mv $src ${name}.jar
+-    cp ${name}.jar $out/libexec/avro-tools
++    cp $src $out/libexec/avro-tools/${pname}.jar
+ 
+     makeWrapper ${jre}/bin/java $out/bin/avro-tools \
+-    --add-flags "-jar $out/libexec/avro-tools/${name}.jar"
++    --add-flags "-jar $out/libexec/avro-tools/${pname}.jar"
+   '';
+ 
+   meta = with stdenv.lib; {
