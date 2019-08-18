@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmrig: 2.14.4 -> 3.0.0
-Date: Sun, 18 Aug 2019 09:53:40 +0000
-Message-ID: <66757.c522307505@nixpkgs.nixlore.dev>
-In-Reply-To: <66757@nixpkgs.nixlore.dev>
-References: <66757@nixpkgs.nixlore.dev>
+Subject: Re: `kitty` term info copy does not work
+Date: Sun, 18 Aug 2019 09:56:23 +0000
+Message-ID: <66583.c522307651@nixpkgs.nixlore.dev>
+In-Reply-To: <66583@nixpkgs.nixlore.dev>
+References: <66583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66757#issuecomment-522307505
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66583#issuecomment-522307651
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build xmrig
+Tested works. Thanks! ❤️
