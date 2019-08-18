@@ -1,19 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildbot: 2.3.1 -> 2.4.0
-Date: Sun, 18 Aug 2019 17:43:48 +0000
-Message-ID: <66840.rc314995352@nixpkgs.nixlore.dev>
-In-Reply-To: <66840.patch.0732203c3b63@nixpkgs.nixlore.dev>
-References: <66840@nixpkgs.nixlore.dev> <66840.patch.0732203c3b63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: use wrapQtAppsHook to fix execution
+Date: Sun, 18 Aug 2019 17:46:20 +0000
+Message-ID: <66796.c522341342@nixpkgs.nixlore.dev>
+In-Reply-To: <66796@nixpkgs.nixlore.dev>
+References: <66796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66840#discussion_r314995352
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796#issuecomment-522341342
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/buildbot/plugins.nix b/pkgs/development/python-modules/buildbot/plugins.nix
-> @@ -11,13 +11,13 @@
->      src = fetchPypi {
+@worldofpeace
 
-I don't think a wheel is needed. `buildbot` does not depend on this plugin.
+These are good suggestions, applied both. Thanks!
+
+@symphorien
+
+> I think "keeping the version of qt in qtwebengine and anki" is the job of libsForQt5.callPackage.
+
+Normally, yes, but it is `pyqtwebengine`, not `qtwebengine`, i.e. it is a package from `pythonPackages`, not from `qtPackages`.
