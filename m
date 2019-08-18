@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] metabase: service module and test
-Date: Sun, 18 Aug 2019 11:07:24 +0000
-Message-ID: <66399.r276272814@nixpkgs.nixlore.dev>
-In-Reply-To: <66399@nixpkgs.nixlore.dev>
-References: <66399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/systemd: install sysctl snippets
+Date: Sun, 18 Aug 2019 11:25:41 +0000
+Message-ID: <66482.rc314980812@nixpkgs.nixlore.dev>
+In-Reply-To: <66482.rc314964689@nixpkgs.nixlore.dev>
+References: <66482@nixpkgs.nixlore.dev> <66482.rc314964689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66399#pullrequestreview-276272814
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66482#discussion_r314980812
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -424,6 +424,37 @@
+> [...]
+> +       These sysctl snippets can be found in <literal>/etc/sysctl.d/50-*.conf</literal>,
+> +       and overridden via <link linkend="opt-boot.kernel.sysctl">boot.kernel.sysctl</link>
+> +       (which will place the parameters in <literal>/etc/sysctl.d/60-nixos.conf</literal>).
+> +     </para>
+> +   </listitem>
+> +   <listitem>
+> +    <para>
+> +      The <literal>systemd.coredump</literal> module has been merged into the systemd module.
+
+Right - I dropped that line.
