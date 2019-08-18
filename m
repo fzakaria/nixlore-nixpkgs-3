@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
-Date: Sun, 18 Aug 2019 21:28:51 +0000
-Message-ID: <66496.c522357176@nixpkgs.nixlore.dev>
-In-Reply-To: <66496@nixpkgs.nixlore.dev>
-References: <66496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinboard-notes-backup: init at 1.0.4.1
+Date: Sun, 18 Aug 2019 21:48:09 +0000
+Message-ID: <66334.merged.1566164889@nixpkgs.nixlore.dev>
+In-Reply-To: <66334@nixpkgs.nixlore.dev>
+References: <66334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-522357176
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66334
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good on not having patch specific versions in `all-packages.nix`, also I think the removal of `mkKubernetes` needs feedback from @yurrriq.
+Merged into master as 91e9d5229646c3e4816e98903802906fe6ff772f.
