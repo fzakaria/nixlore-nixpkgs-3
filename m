@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] umockdev: disable failed test
-Date: Mon, 19 Aug 2019 13:57:06 +0000
-Message-ID: <66909.merged.1566223026@nixpkgs.nixlore.dev>
-In-Reply-To: <66909@nixpkgs.nixlore.dev>
-References: <66909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.appindicator: 29 -> 30
+Date: Mon, 19 Aug 2019 14:01:26 +0000
+Message-ID: <66906.c522588924@nixpkgs.nixlore.dev>
+In-Reply-To: <66906@nixpkgs.nixlore.dev>
+References: <66906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66909
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66906#issuecomment-522588924
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d96d2bedbcc0a73a7db7c28c595006003c9489f.
+This bumps the requirements to GNOME Shell 3.34:
+
+https://github.com/Ubuntu/gnome-shell-extension-appindicator/compare/v29...v30
+
+We have to wait until it is released in September.
