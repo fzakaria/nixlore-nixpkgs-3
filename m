@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linker limit workaround on Darwin causes buildEnv environments to conflict
-Date: Mon, 19 Aug 2019 11:29:53 +0000
-Message-ID: <25627.c522529547@nixpkgs.nixlore.dev>
-In-Reply-To: <25627@nixpkgs.nixlore.dev>
-References: <25627@nixpkgs.nixlore.dev>
+Subject: Re: lshd service not work
+Date: Mon, 19 Aug 2019 17:54:51 +0000
+Message-ID: <25676.c522686424@nixpkgs.nixlore.dev>
+In-Reply-To: <25676@nixpkgs.nixlore.dev>
+References: <25676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25627#issuecomment-522529547
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25676#issuecomment-522686424
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this issue?
+Cheked service in NixOS 19.09 - not worked.
