@@ -1,95 +1,57 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] iptables-compat: init iptables with nftables compatibility
-Date: Mon, 19 Aug 2019 17:31:56 +0000
-Message-ID: <66953.patch.4deb74b760d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/firewall: add package option
+Date: Mon, 19 Aug 2019 17:31:57 +0000
+Message-ID: <66953.patch.32f6ce33eda1@nixpkgs.nixlore.dev>
 In-Reply-To: <66953@nixpkgs.nixlore.dev>
 References: <66953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953/commits/4deb74b760d43d28e9ce6c32fc54aa83cfffa684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953/commits/32f6ce33eda127e643e9232863749b28a8429e17
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/iptables/default.nix | 32 +++++++++++++++------
- pkgs/top-level/all-packages.nix             |  4 ++-
- 2 files changed, 27 insertions(+), 9 deletions(-)
+ nixos/modules/services/networking/firewall.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
-index cf06ff353253..6b25342ed4c3 100644
---- a/pkgs/os-specific/linux/iptables/default.nix
-+++ b/pkgs/os-specific/linux/iptables/default.nix
-@@ -1,32 +1,48 @@
--{ stdenv, fetchurl, bison, flex, pkgconfig, pruneLibtoolFiles
--, libnetfilter_conntrack, libnftnl, libmnl, libpcap }:
-+{ stdenv, fetchurl, pkgconfig, pruneLibtoolFiles, flex, bison
-+, libmnl, libnetfilter_conntrack, libnfnetlink, libnftnl, libpcap
-+, modeCompat ? false
-+}:
+diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+index 5b3aa19af3bb..a1755fd84d4a 100644
+--- a/nixos/modules/services/networking/firewall.nix
++++ b/nixos/modules/services/networking/firewall.nix
+@@ -331,6 +331,16 @@ in
+           '';
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        default = pkgs.iptables;
++        example = pkgs.iptables-compat;
++        description =
++          ''
++            The iptables package to use for running the firewall service."
++          '';
++      };
 +
-+with stdenv.lib;
+       logRefusedConnections = mkOption {
+         type = types.bool;
+         default = true;
+@@ -536,7 +546,7 @@ in
  
- stdenv.mkDerivation rec {
--  pname = "iptables";
-   version = "1.8.3";
-+  pname = "iptables";
+     networking.firewall.trustedInterfaces = [ "lo" ];
  
-   src = fetchurl {
-     url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
-     sha256 = "106xkkg5crsscjlinxvqvprva23fwwqfgrzl8m2nn841841sqg52";
-   };
+-    environment.systemPackages = [ pkgs.iptables ] ++ cfg.extraPackages;
++    environment.systemPackages = [ cfg.package ] ++ cfg.extraPackages;
  
--  nativeBuildInputs = [ bison flex pkgconfig pruneLibtoolFiles ];
-+  nativeBuildInputs = [ pkgconfig pruneLibtoolFiles flex bison ];
+     boot.kernelModules = (optional cfg.autoLoadConntrackHelpers "nf_conntrack")
+       ++ map (x: "nf_conntrack_${x}") cfg.connectionTrackingModules;
+@@ -555,7 +565,7 @@ in
+       before = [ "network-pre.target" ];
+       after = [ "systemd-modules-load.service" ];
  
--  buildInputs = [ libnetfilter_conntrack libnftnl libmnl libpcap ];
-+  buildInputs = [ libmnl libnetfilter_conntrack libnfnetlink libnftnl libpcap ];
+-      path = [ pkgs.iptables ] ++ cfg.extraPackages;
++      path = [ cfg.package ] ++ cfg.extraPackages;
  
-   preConfigure = ''
-     export NIX_LDFLAGS="$NIX_LDFLAGS -lmnl -lnftnl"
-   '';
- 
-   configureFlags = [
-+    "--enable-bpf-compiler"
-     "--enable-devel"
-+    "--enable-libipq"
-+    "--enable-nfsynproxy"
-     "--enable-shared"
--    "--enable-bpf-compiler"
--  ];
-+  ] ++ optional (!modeCompat) "--disable-nftables";
- 
-   outputs = [ "out" "dev" ];
- 
--  meta = with stdenv.lib; {
-+  postInstall = optional modeCompat ''
-+    rm $out/sbin/{iptables,iptables-restore,iptables-save,ip6tables,ip6tables-restore,ip6tables-save}
-+    ln -sv xtables-nft-multi $out/bin/iptables
-+    ln -sv xtables-nft-multi $out/bin/iptables-restore
-+    ln -sv xtables-nft-multi $out/bin/iptables-save
-+    ln -sv xtables-nft-multi $out/bin/ip6tables
-+    ln -sv xtables-nft-multi $out/bin/ip6tables-restore
-+    ln -sv xtables-nft-multi $out/bin/ip6tables-save
-+  '';
-+
-+  meta = {
-     description = "A program to configure the Linux IP packet filtering ruleset";
-     homepage = https://www.netfilter.org/projects/iptables/index.html;
-     platforms = platforms.linux;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0205c331b89..f946f432ae4e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15629,7 +15629,9 @@ in
- 
-   iputils = callPackage ../os-specific/linux/iputils { };
- 
--  iptables = callPackage ../os-specific/linux/iptables { };
-+  iptables = iptables-legacy;
-+  iptables-legacy = callPackage ../os-specific/linux/iptables { };
-+  iptables-compat = callPackage ../os-specific/linux/iptables { modeCompat = true; };
- 
-   iptstate = callPackage ../os-specific/linux/iptstate { } ;
- 
+       # FIXME: this module may also try to load kernel modules, but
+       # containers don't have CAP_SYS_MODULE.  So the host system had
