@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromiumSuidSandbox does not work for (non-free) Chrome
-Date: Sun, 18 Aug 2019 08:24:31 +0000
-Message-ID: <22422.c522301863@nixpkgs.nixlore.dev>
-In-Reply-To: <22422@nixpkgs.nixlore.dev>
-References: <22422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Export haskellSrc2nix, hackage2nix. Prefer local builds. Name arg optional.
+Date: Mon, 19 Aug 2019 11:38:21 +0000
+Message-ID: <22471.c522532162@nixpkgs.nixlore.dev>
+In-Reply-To: <22471@nixpkgs.nixlore.dev>
+References: <22471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22422#issuecomment-522301863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22471#issuecomment-522532162
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this issue?
+Closing due to lack of activity, feel free to reopen this if needed.
