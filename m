@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: remove cross suffix from envHook
-Date: Mon, 19 Aug 2019 11:28:59 +0000
-Message-ID: <50881.c522529248@nixpkgs.nixlore.dev>
-In-Reply-To: <50881@nixpkgs.nixlore.dev>
-References: <50881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam-hardware: fix uinput udev rule
+Date: Mon, 19 Aug 2019 13:15:20 +0000
+Message-ID: <50901.c522569319@nixpkgs.nixlore.dev>
+In-Reply-To: <50901@nixpkgs.nixlore.dev>
+References: <50901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50881#issuecomment-522529248
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50901#issuecomment-522569319
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this pull request, please?
+Please see #66916
