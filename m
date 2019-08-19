@@ -1,35 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvisio: 0.1.6 -> 0.1.7
-Date: Mon, 19 Aug 2019 19:50:12 +0000
-Message-ID: <66969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvisio: 0.1.6 -> 0.1.7
+Date: Mon, 19 Aug 2019 19:50:13 +0000
+Message-ID: <66969.patch.8ded2cf4401a@nixpkgs.nixlore.dev>
+In-Reply-To: <66969@nixpkgs.nixlore.dev>
+References: <66969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66969/commits/8ded2cf4401a732d00b38b61ca2345e1145cf793
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://gerrit.libreoffice.org/plugins/gitiles/libvisio/+/libvisio-0.1.7/NEWS
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66969
-base-commit: 3b6258946fce8767a2f452237c85ba4c93c420fc
+ pkgs/development/libraries/libvisio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvisio/default.nix b/pkgs/development/libraries/libvisio/default.nix
+index a09e2cf2f72a..5cb1c673be50 100644
+--- a/pkgs/development/libraries/libvisio/default.nix
++++ b/pkgs/development/libraries/libvisio/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libvisio-${version}";
+-  version = "0.1.6";
++  version = "0.1.7";
+ 
+   outputs = [ "out" "bin" "dev" "doc" ];
+ 
+   src = fetchurl {
+     url = "https://dev-www.libreoffice.org/src/libvisio/${name}.tar.xz";
+-    sha256 = "1yahpfl13qk6178irv8jn5ppxdn7isafqisyqsdw0lqxcz9h447y";
++    sha256 = "0k7adcbbf27l7n453cca1m6s9yj6qvb5j6bsg2db09ybf3w8vbwg";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig cppunit doxygen ];
