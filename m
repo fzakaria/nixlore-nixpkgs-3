@@ -1,27 +1,39 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.gtimelog: 0.9.1 -> unstable-2020-05-16
-Date: Mon, 19 Aug 2019 19:43:28 +0000
-Message-ID: <66332.rc315379491@nixpkgs.nixlore.dev>
-In-Reply-To: <66332.rc314942908@nixpkgs.nixlore.dev>
-References: <66332@nixpkgs.nixlore.dev> <66332.rc314942908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qt5: init
+Date: Mon, 19 Aug 2019 19:44:51 +0000
+Message-ID: <66392.rc315380114@nixpkgs.nixlore.dev>
+In-Reply-To: <66392.rc315372573@nixpkgs.nixlore.dev>
+References: <66392@nixpkgs.nixlore.dev> <66392.rc315372573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66332#discussion_r315379491
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66392#discussion_r315380114
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gtimelog/default.nix b/pkgs/development/python-modules/gtimelog/default.nix
-> @@ -1,43 +1,58 @@
+> diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
+> @@ -0,0 +1,108 @@
 > [...]
-> -  propagatedBuildInputs = [ pkgs.gobject-introspection pygobject3 pkgs.makeWrapper pkgs.gtk3 ];
-> +  propagatedBuildInputs = [
-> +    pygobject3 freezegun mock
-> +  ];
->  
->    checkPhase = ''
-> -    substituteInPlace runtests --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
-> +    substituteInPlace runtests --replace "/usr/bin/env python3" "${python}/bin/python"
+> +            </varlistentry>
+> +          </variablelist>
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf (cfg.enable == true && cfg.platformTheme != null && cfg.style != null) {
 
-Thanks for your feedback. I have updated the PR.
+I see, maybe then a
+```nix
+{
+  config = mkIf cfg.enable (mkMerge [
+    (mkIf (cfg.platformTheme != null) {
+      # ... cfg.platformTheme stuff
+    })
+    (mkIf (cfg.style != null) {
+      # ... cfg.style stuff
+    })
+  ]);
+}
+```
