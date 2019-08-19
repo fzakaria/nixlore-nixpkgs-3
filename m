@@ -1,27 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qt5: init
-Date: Mon, 19 Aug 2019 19:27:13 +0000
-Message-ID: <66392.rc315373391@nixpkgs.nixlore.dev>
-In-Reply-To: <66392.patch.1d0d69a214a8@nixpkgs.nixlore.dev>
-References: <66392@nixpkgs.nixlore.dev> <66392.patch.1d0d69a214a8@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2019 19:27:17 +0000
+Message-ID: <66392.r276764816@nixpkgs.nixlore.dev>
+In-Reply-To: <66392@nixpkgs.nixlore.dev>
+References: <66392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66392#discussion_r315373391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66392#pullrequestreview-276764816
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +
-> +    environment.variables.QT_QPA_PLATFORMTHEME = cfg.platformTheme;
-> +
-> +    environment.variables.QT_STYLE_OVERRIDE = cfg.style;
-> +
-> +    environment.systemPackages = [
-> +      platformThemePackage
-> +      stylePackage
-
-Are these needed in `systemPackages?`
+Changes requested.
