@@ -1,15 +1,15 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: adding widevine CDM support for qutebrowser
-Date: Sun, 18 Aug 2019 21:13:10 +0000
-Message-ID: <46506.c522355908@nixpkgs.nixlore.dev>
-In-Reply-To: <46506@nixpkgs.nixlore.dev>
-References: <46506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnaf-loader: init at 2018-09-10
+Date: Mon, 19 Aug 2019 04:16:29 +0000
+Message-ID: <46139.c522405267@nixpkgs.nixlore.dev>
+In-Reply-To: <46139@nixpkgs.nixlore.dev>
+References: <46139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46506#issuecomment-522355908
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46139#issuecomment-522405267
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has there been any progress on this front? It looks like Qutebrowser still doesn't have support for drm content like Netflix and Spotify.
+Feel free to take over the PR @mmahut, I'm not working on this atm.
