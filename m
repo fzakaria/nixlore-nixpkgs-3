@@ -1,38 +1,33 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell: mark termonad and focuslist as unbroken
-Date: Mon, 19 Aug 2019 01:10:52 +0000
-Message-ID: <66858.patch.48857ff5b554@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell: Run termonad tests
+Date: Mon, 19 Aug 2019 01:10:53 +0000
+Message-ID: <66858.patch.550ee2f7836e@nixpkgs.nixlore.dev>
 In-Reply-To: <66858@nixpkgs.nixlore.dev>
 References: <66858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66858/commits/48857ff5b5541221738e3cbe91ee56ebe69d3156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66858/commits/550ee2f7836e6352d9cef4f430891d306c1a49d3
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 5f51b12a2e55..89f9df7faa56 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -4832,7 +4832,6 @@ broken-packages:
-   - fmark
-   - FModExRaw
-   - fn-extra
--  - focuslist
-   - foldl-incremental
-   - foldl-statistics
-   - folds-common
-@@ -9463,7 +9462,6 @@ broken-packages:
-   - terminal-punch
-   - terminal-text
-   - termination-combinators
--  - termonad
-   - termplot
-   - terntup
-   - terrahs
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index e5bd0e26408e..29483b56a7db 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -531,10 +531,6 @@ self: super: builtins.intersectAttrs super {
+     librarySystemDepends = drv.librarySystemDepends or [] ++ [ pkgs.cyrus_sasl.dev ];
+   }));
+ 
+-  # Doctests hang only when compiling with nix.
+-  # https://github.com/cdepillabout/termonad/issues/15
+-  termonad = dontCheck super.termonad;
+-
+   # Expects z3 to be on path so we replace it with a hard
+   sbv = overrideCabal super.sbv (drv: {
+     postPatch = ''
