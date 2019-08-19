@@ -1,26 +1,25 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Huddo121" <Huddo121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] help2man: 1.47.10 -> 1.47.11
-Date: Mon, 19 Aug 2019 12:53:34 +0000
-Message-ID: <66911.c522559947@nixpkgs.nixlore.dev>
-In-Reply-To: <66911@nixpkgs.nixlore.dev>
-References: <66911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: add bs-platform
+Date: Mon, 19 Aug 2019 12:55:38 +0000
+Message-ID: <66914.c522560857@nixpkgs.nixlore.dev>
+In-Reply-To: <66914@nixpkgs.nixlore.dev>
+References: <66914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66911#issuecomment-522559947
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66914#issuecomment-522560857
+X-GitHub-Login: Huddo121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the changelog :
+Well, running nix-shell with a file like the following seems to work so maybe I am being a bit of a numpty with my `nix-shell` command from above.
+
 ```
-help2man (1.47.11) unstable; urgency=medium
-
-  * Adjust maintainer sanity check again, this time to handle binary NMUs
-    (closes: #934601).
-
- -- […] <[…]>  Mon, 12 Aug 2019 22:52:07 +1000
+let
+  pkgs = import (/Users/mhudson/Development/nixpkgs) {};
+in
+with pkgs;
+mkShell {
+  buildInputs = [ nodejs yarn nodePackages.bs-platform ];
+}
 ```
-The new version seems to be for a debian related issue (https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=934601). It should be safe to merge in `staging`.
-
-I am building it for tests at the moment.
