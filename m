@@ -1,39 +1,28 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1.gst-plugins-base: fix build on ARM
-Date: Mon, 19 Aug 2019 03:24:03 +0000
-Message-ID: <66862.patch.23ca337e2e30@nixpkgs.nixlore.dev>
-In-Reply-To: <66862@nixpkgs.nixlore.dev>
-References: <66862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/xfce4-14: init
+Date: Mon, 19 Aug 2019 03:40:05 +0000
+Message-ID: <66859.rc315029374@nixpkgs.nixlore.dev>
+In-Reply-To: <66859.patch.ae1cb0bdf98a@nixpkgs.nixlore.dev>
+References: <66859@nixpkgs.nixlore.dev> <66859.patch.ae1cb0bdf98a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66862/commits/23ca337e2e30776c0de43a887732d48c9d88e47a
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66859#discussion_r315029374
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/base/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/x11/desktop-managers/xfce4-14.nix b/nixos/modules/services/x11/desktop-managers/xfce4-14.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    assertions = [
+> +      { assertion = (config.services.xserver.desktopManager.xfce.enable == false);
+> +        message = "You cannot enable both Xfce 4.12 and Xfce 4.14. Please use either services.xserver.desktopManager.xfce4-14.enable or services.xserver.desktopManager.xfce.enable standalone.";
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index 87bbef227de8..94110da8002a 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -6,6 +6,7 @@
- , libjpeg
- , libvisual
- , tremor # provides 'virbisidec'
-+, libGL
- , gtk-doc, docbook_xsl, docbook_xml_dtd_412
- , enableX11 ? stdenv.isLinux, libXv
- , enableWayland ? stdenv.isLinux, wayland
-@@ -75,7 +76,7 @@ stdenv.mkDerivation rec {
-   ++ lib.optional (!enableCdparanoia) "-Dcdparanoia=disabled"
-   ;
- 
--  buildInputs = [ orc libtheora libintl libopus isocodes libjpeg tremor ]
-+  buildInputs = [ orc libtheora libintl libopus isocodes libjpeg tremor libGL ]
-     ++ lib.optional (!stdenv.isDarwin) libvisual
-     ++ lib.optional enableAlsa alsaLib
-     ++ lib.optionals enableX11 [ libXv pango ]
+Oh it prevents both being enabled but doesn't succinctly prevent the downgrade from occurring.
+As someone could not have them both enabled but still switch between them with successive rebuilds. I guess that's something we'd have to allow as I don't think there's a way to track that?
