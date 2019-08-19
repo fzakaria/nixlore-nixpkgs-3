@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Verify doc examples
-Date: Mon, 12 Aug 2019 10:40:56 +0000
-Message-ID: <48497.c520375559@nixpkgs.nixlore.dev>
-In-Reply-To: <48497@nixpkgs.nixlore.dev>
-References: <48497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libusb-compat: 0.1.5 -> 0.1.7 && change libusb source to GitHub
+Date: Mon, 19 Aug 2019 11:28:57 +0000
+Message-ID: <48434.c522529238@nixpkgs.nixlore.dev>
+In-Reply-To: <48434@nixpkgs.nixlore.dev>
+References: <48434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48497#issuecomment-520375559
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48434#issuecomment-522529238
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc has this been abandoned?
+Are there any updates on this pull request, please?
