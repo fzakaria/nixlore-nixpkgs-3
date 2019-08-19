@@ -1,15 +1,19 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cadvisor: expose interval options
-Date: Sun, 18 Aug 2019 21:30:24 +0000
-Message-ID: <62071.closed.1566163824@nixpkgs.nixlore.dev>
-In-Reply-To: <62071@nixpkgs.nixlore.dev>
-References: <62071@nixpkgs.nixlore.dev>
+Subject: Re: Add missing KDE applications
+Date: Mon, 19 Aug 2019 14:18:07 +0000
+Message-ID: <62168.c522595706@nixpkgs.nixlore.dev>
+In-Reply-To: <62168@nixpkgs.nixlore.dev>
+References: <62168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62071
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62168#issuecomment-522595706
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There seem to be missing plugins as well (e.g. I miss kdepim-addons).
+
+As for apps themselves, I would add the following:
+
+- [ ] kaidan
