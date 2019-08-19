@@ -1,23 +1,17 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua: fix cross-compilation; fixes #66742
-Date: Mon, 19 Aug 2019 08:36:39 +0000
-Message-ID: <66883.rc315094807@nixpkgs.nixlore.dev>
-In-Reply-To: <66883.rc315094050@nixpkgs.nixlore.dev>
-References: <66883@nixpkgs.nixlore.dev> <66883.rc315094050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sl: 5.04 -> 5.05
+Date: Mon, 19 Aug 2019 08:37:59 +0000
+Message-ID: <66626.c522470939@nixpkgs.nixlore.dev>
+In-Reply-To: <66626@nixpkgs.nixlore.dev>
+References: <66626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66883#discussion_r315094807
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66626#issuecomment-522470939
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-> @@ -40,14 +40,17 @@ self = stdenv.mkDerivation rec {
->      "PLAT=macosx"
->    ] else [
->      "PLAT=linux"
-> -  ])
-> +  ]) ++ (if stdenv.buildPlatform != stdenv.hostPlatform then [
+Thank you :)
 
-I think it's cleaner that way. Because if platforms are equal, we don't even need these args, we'll let the build system sort it out.
+@GrahamcOfBorg build sl
