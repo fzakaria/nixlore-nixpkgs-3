@@ -1,28 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.10.1 -> 0.12.0
-Date: Mon, 19 Aug 2019 17:29:33 +0000
-Message-ID: <66947.r276705427@nixpkgs.nixlore.dev>
-In-Reply-To: <66947@nixpkgs.nixlore.dev>
-References: <66947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plata-theme: 0.8.8 -> 0.8.9
+Date: Mon, 19 Aug 2019 17:31:13 +0000
+Message-ID: <66952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66947#pullrequestreview-276705427
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66952
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`nix-review` passes on NixOS
-diff LGTM (trivial bump)
-executable seems to work
-leaf package
-```
-[4 built, 37 copied (595.2 MiB), 161.4 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/66947
-1 package were build:
-starship
-```
+Routine version bump.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66952
+base-commit: 5765f22879c2f94f559b52f9e8d516d55e439c47
