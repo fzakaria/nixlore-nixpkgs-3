@@ -1,35 +1,22 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycangjie: moving ibtool autoconf automake cython to nativeBuildInputs
-Date: Mon, 19 Aug 2019 14:28:35 +0000
-Message-ID: <66926.patch.7750a48f1b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <66926@nixpkgs.nixlore.dev>
-References: <66926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: enable cgroup accounting
+Date: Mon, 19 Aug 2019 14:30:45 +0000
+Message-ID: <66922.c522601157@nixpkgs.nixlore.dev>
+In-Reply-To: <66922@nixpkgs.nixlore.dev>
+References: <66922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66926/commits/7750a48f1b9a2216a8d5cb9a2999ea29927e2f80
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66922#issuecomment-522601157
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycangjie/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+I verified that cgroup accounting is actually enabled by:
 
-diff --git a/pkgs/development/python-modules/pycangjie/default.nix b/pkgs/development/python-modules/pycangjie/default.nix
-index 80b17034aa03..163477a27251 100644
---- a/pkgs/development/python-modules/pycangjie/default.nix
-+++ b/pkgs/development/python-modules/pycangjie/default.nix
-@@ -14,10 +14,8 @@ in buildPythonPackage rec {
-     sha256 = "12yi09nyffmn4va7lzk4irw349qzlbxgsnb89dh15cnw0xmrin05";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [
--    autoconf automake libtool libcangjie sqlite cython
--  ];
-+  nativeBuildInputs = [ pkgconfig libtool autoconf automake cython ];
-+  buildInputs = [ libcangjie sqlite ];
- 
-   preConfigure = ''
-     find . -name '*.sh' -exec sed -e 's@#!/bin/bash@${bash}/bin/bash@' -i '{}' ';'
+1. build test vm with `[davidak:~/code/nixpkgs]$ nix-build nixos/tests/netdata.nix -A driver`
+2. run test vm with `result/bin/nixos-run-vms`
+3. login as root (empty password)
+4. run `systemd-cgtop` (you should see RAM usage and maybe CPU when any process is doing anything)
+
+![Screenshot from 2019-08-19 16-29-07](https://user-images.githubusercontent.com/91113/63273576-8300cd80-c29e-11e9-8ce7-34a8ada2f099.png)
