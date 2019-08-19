@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apmplanner2: fix build against qt 5.12
-Date: Mon, 19 Aug 2019 09:02:32 +0000
-Message-ID: <66871.r276425591@nixpkgs.nixlore.dev>
-In-Reply-To: <66871@nixpkgs.nixlore.dev>
-References: <66871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildbot: 2.3.1 -> 2.4.0
+Date: Mon, 19 Aug 2019 09:02:35 +0000
+Message-ID: <66840.merged.1566205355@nixpkgs.nixlore.dev>
+In-Reply-To: <66840@nixpkgs.nixlore.dev>
+References: <66840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66871#pullrequestreview-276425591
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66840
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Merged into master as d022202b73af8a151ea5c225c3ea2f77e0b8fb28.
