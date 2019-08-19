@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.10.1 -> 0.12.0
-Date: Mon, 19 Aug 2019 23:29:09 +0000
-Message-ID: <66947.c522792600@nixpkgs.nixlore.dev>
-In-Reply-To: <66947@nixpkgs.nixlore.dev>
-References: <66947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/gvfs: set GIO_EXTRA_MODULES
+Date: Mon, 19 Aug 2019 23:36:30 +0000
+Message-ID: <66956.merged.1566257790@nixpkgs.nixlore.dev>
+In-Reply-To: <66956@nixpkgs.nixlore.dev>
+References: <66956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66947#issuecomment-522792600
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66956
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe sandboxing on NixOS allows access to `/etc`? I'm only assuming it disallows it on macOS because the test failed. I'm not sure how to actually test what's available right now.
+Merged into master as 4b90f549ee4eeffbab8cf6c7d9ad17e8323cfe17.
