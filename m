@@ -1,15 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Minimal: Add top-level for a minimal Python 3 build
-Date: Mon, 19 Aug 2019 09:21:03 +0000
-Message-ID: <66762.c522486800@nixpkgs.nixlore.dev>
-In-Reply-To: <66762@nixpkgs.nixlore.dev>
-References: <66762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python.pkgs.python-unshare: init at 0.2
+Date: Mon, 19 Aug 2019 09:23:18 +0000
+Message-ID: <66893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66762#issuecomment-522486800
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66893
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst extension modules will then point to `python3` instead of minimal, so you don't gain anything, in fact, it takes more size
+###### Motivation for this change
+Add a package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I'll merge it when tests pass.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66893
+base-commit: 187f634953e94fc3af161523611f3014db184d45
