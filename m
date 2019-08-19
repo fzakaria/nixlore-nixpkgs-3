@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytest: introduce runTests function
-Date: Mon, 19 Aug 2019 11:30:44 +0000
-Message-ID: <53142.closed.1566214244@nixpkgs.nixlore.dev>
-In-Reply-To: <53142@nixpkgs.nixlore.dev>
-References: <53142@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.idris broken after megaparsec update
+Date: Mon, 19 Aug 2019 16:27:24 +0000
+Message-ID: <53406.c522652541@nixpkgs.nixlore.dev>
+In-Reply-To: <53406@nixpkgs.nixlore.dev>
+References: <53406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53142
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53406#issuecomment-522652541
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yay, thanks for the prompt patch. ^_^
