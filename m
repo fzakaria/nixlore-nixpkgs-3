@@ -1,17 +1,15 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] translations for libreoffice-still and libreoffice-fresh, mythtv 29.1 -> 30.0
-Date: Mon, 19 Aug 2019 20:13:14 +0000
-Message-ID: <66975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
+Date: Mon, 19 Aug 2019 20:14:15 +0000
+Message-ID: <66645.c522735633@nixpkgs.nixlore.dev>
+In-Reply-To: <66645@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66975
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#issuecomment-522735633
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed by mistake and resubmitted here: https://github.com/NixOS/nixpkgs/pull/67128
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/66975
-base-commit: bacf5619e253214212dfc004eb18a6f0be07d367
+Oops hold on, I missed something
