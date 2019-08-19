@@ -1,15 +1,17 @@
-From: "davidweichiang" <davidweichiang@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3+tkinter doesn't work on Darwin
-Date: Mon, 19 Aug 2019 20:10:52 +0000
-Message-ID: <66647.c522734549@nixpkgs.nixlore.dev>
-In-Reply-To: <66647@nixpkgs.nixlore.dev>
-References: <66647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] translations for libreoffice-still and libreoffice-fresh, mythtv 29.1 -> 30.0
+Date: Mon, 19 Aug 2019 20:13:14 +0000
+Message-ID: <66975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66647#issuecomment-522734549
-X-GitHub-Login: davidweichiang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66975
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, please let me know if I can help.
+Closed by mistake and resubmitted here: https://github.com/NixOS/nixpkgs/pull/67128
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66975
+base-commit: bacf5619e253214212dfc004eb18a6f0be07d367
