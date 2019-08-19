@@ -1,33 +1,23 @@
-From: "Chris Rendle-Short" <chris@killred.net>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: rename .desktop file to match app_id
-Date: Mon, 19 Aug 2019 08:36:26 +0000
-Message-ID: <66885.patch.8a4dee9f66b2@nixpkgs.nixlore.dev>
-In-Reply-To: <66885@nixpkgs.nixlore.dev>
-References: <66885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix cross-compilation; fixes #66742
+Date: Mon, 19 Aug 2019 08:36:39 +0000
+Message-ID: <66883.rc315094807@nixpkgs.nixlore.dev>
+In-Reply-To: <66883.rc315094050@nixpkgs.nixlore.dev>
+References: <66883@nixpkgs.nixlore.dev> <66883.rc315094050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66885/commits/8a4dee9f66b218d4ea66ea02612c138163f55569
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66883#discussion_r315094807
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the problem where the app icon would not show under
-Gnome/Wayland.
----
- pkgs/applications/misc/calibre/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+> @@ -40,14 +40,17 @@ self = stdenv.mkDerivation rec {
+>      "PLAT=macosx"
+>    ] else [
+>      "PLAT=linux"
+> -  ])
+> +  ]) ++ (if stdenv.buildPlatform != stdenv.hostPlatform then [
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index abcbe4434506..1c364fa50a1b 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -105,7 +105,7 @@ stdenv.mkDerivation rec {
-   disallowedReferences = [ podofo.dev ];
- 
-   calibreDesktopItem = makeDesktopItem {
--    name = "calibre";
-+    name = "calibre-gui";
-     desktopName = "calibre";
-     exec = "@out@/bin/calibre --detach %F";
-     genericName = "E-book library management";
+I think it's cleaner that way. Because if platforms are equal, we don't even need these args, we'll let the build system sort it out.
