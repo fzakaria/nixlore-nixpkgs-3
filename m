@@ -1,27 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofumpt: Init at 2019-07-29
-Date: Mon, 19 Aug 2019 11:07:23 +0000
-Message-ID: <66892.rc315155072@nixpkgs.nixlore.dev>
-In-Reply-To: <66892.patch.4d30eb6e7e97@nixpkgs.nixlore.dev>
-References: <66892@nixpkgs.nixlore.dev> <66892.patch.4d30eb6e7e97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btanks: patching away wrong lua library
+Date: Mon, 19 Aug 2019 11:07:57 +0000
+Message-ID: <66852.rc315155268@nixpkgs.nixlore.dev>
+In-Reply-To: <66852.rc315154357@nixpkgs.nixlore.dev>
+References: <66852@nixpkgs.nixlore.dev> <66852.rc315154357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66892#discussion_r315155072
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66852#discussion_r315155268
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gofumpt/default.nix b/pkgs/development/tools/gofumpt/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/games/btanks/default.nix b/pkgs/games/btanks/default.nix
+> @@ -14,19 +15,24 @@ stdenv.mkDerivation rec {
 > [...]
-> +    repo = "gofumpt";
-> +    rev = "96300e3d49fbb3b7bc9c6dc74f8a5cc0ef46f84b";
-> +    sha256 = "169hwggbhlr6ga045d6sa7xsan3mnj19qbh63i3h4rynqlppzvpf";
-> +  };
-> +
-> +  modSha256 = "1g7dkl60zwlk4q2gwx2780xys8rf2c4kqyy8gr99s5y342wsbx2g";
-> +
-> +  meta = with lib; {
+> +      url = "https://salsa.debian.org/games-team/btanks/raw/master/debian/patches/pow10f.patch";
+>        sha256 = "1h45790v2dpdbccfn6lwfgl8782q54i14cz9gpipkaghcka4y0g9";
+>      })
+>    ];
+>  
+>    meta = with stdenv.lib; {
+> -    homepage = https://sourceforge.net/projects/btanks/;
+> +    homepage = "https://sourceforge.net/projects/btanks/";
 
-can you add a description ?
+there were some talks of not recognizing urls from nix anymore so some people have been preemptively converting these to strings.
