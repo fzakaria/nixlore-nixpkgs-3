@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dconf: cleanup
-Date: Mon, 19 Aug 2019 15:59:07 +0000
-Message-ID: <66860.merged.1566230347@nixpkgs.nixlore.dev>
-In-Reply-To: <66860@nixpkgs.nixlore.dev>
-References: <66860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rls: tie version to rustc's
+Date: Mon, 19 Aug 2019 16:02:17 +0000
+Message-ID: <66728.c522642849@nixpkgs.nixlore.dev>
+In-Reply-To: <66728@nixpkgs.nixlore.dev>
+References: <66728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66860
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66728#issuecomment-522642849
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9125f51b7068fa63d2fb3092862720a584229073.
+I can confirm `nix-build -A rustPackages.rls` works on MacOS.
