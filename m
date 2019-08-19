@@ -1,15 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] ghcjs-ng: Enable Hydra builds
-Date: Mon, 19 Aug 2019 20:26:37 +0000
-Message-ID: <65722.c522740092@nixpkgs.nixlore.dev>
-In-Reply-To: <65722@nixpkgs.nixlore.dev>
-References: <65722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20190615 -> 20190802
+Date: Mon, 19 Aug 2019 21:52:11 +0000
+Message-ID: <66013.r276835024@nixpkgs.nixlore.dev>
+In-Reply-To: <66013@nixpkgs.nixlore.dev>
+References: <66013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65722#issuecomment-522740092
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66013#pullrequestreview-276835024
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it works, then yea this should be in hydra
+Approved.
+
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
