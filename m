@@ -1,15 +1,23 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] selinux: 2.7 -> 2.9
-Date: Mon, 19 Aug 2019 08:31:54 +0000
-Message-ID: <66748.c522468876@nixpkgs.nixlore.dev>
-In-Reply-To: <66748@nixpkgs.nixlore.dev>
-References: <66748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix cross-compilation; fixes #66742
+Date: Mon, 19 Aug 2019 08:34:30 +0000
+Message-ID: <66883.rc315094050@nixpkgs.nixlore.dev>
+In-Reply-To: <66883.patch.68847aeef420@nixpkgs.nixlore.dev>
+References: <66883@nixpkgs.nixlore.dev> <66883.patch.68847aeef420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748#issuecomment-522468876
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66883#discussion_r315094050
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can close #56965 if this gets merged.
+> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+> @@ -40,14 +40,17 @@ self = stdenv.mkDerivation rec {
+>      "PLAT=macosx"
+>    ] else [
+>      "PLAT=linux"
+> -  ])
+> +  ]) ++ (if stdenv.buildPlatform != stdenv.hostPlatform then [
+
+do  we need the if there ? if platfroms are equal then it won't matter
