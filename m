@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/timesyncd: run migration even if stateVersion is unset
-Date: Mon, 19 Aug 2019 21:12:08 +0000
-Message-ID: <66982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/timesyncd: run migration even if stateVersion is unset
+Date: Mon, 19 Aug 2019 21:12:09 +0000
+Message-ID: <66982.patch.8d80b3c9d929@nixpkgs.nixlore.dev>
+In-Reply-To: <66982@nixpkgs.nixlore.dev>
+References: <66982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66982/commits/8d80b3c9d9296f83eed1bd654543562804496616
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +18,20 @@ installed. We have any easy check for it in ‘[ -L
 should run it for unset stateVersion configurations too.
 
 Fixes #64922
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66982
-base-commit: 1c44d26f9132865ad5c69dcd009b9323c9d14122
+ nixos/modules/system/boot/timesyncd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
+index 8282cdd6f3aa..dbaf54cb56a6 100644
+--- a/nixos/modules/system/boot/timesyncd.nix
++++ b/nixos/modules/system/boot/timesyncd.nix
+@@ -40,7 +40,7 @@ with lib;
+     users.users.systemd-timesync.uid = config.ids.uids.systemd-timesync;
+     users.groups.systemd-timesync.gid = config.ids.gids.systemd-timesync;
+ 
+-    system.activationScripts.systemd-timesyncd-migration = mkIf (versionOlder config.system.stateVersion "19.09") ''
++    system.activationScripts.systemd-timesyncd-migration = mkIf ((versionOlder config.system.stateVersion "19.09") || !(config.system ? stateVersion)) ''
+       # workaround an issue of systemd-timesyncd not starting due to upstream systemd reverting their dynamic users changes
+       #  - https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492423742
+       #  - https://github.com/systemd/systemd/issues/12131
