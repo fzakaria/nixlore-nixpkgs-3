@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo: fix cross compilation
-Date: Mon, 19 Aug 2019 11:29:00 +0000
-Message-ID: <51268.c522529254@nixpkgs.nixlore.dev>
-In-Reply-To: <51268@nixpkgs.nixlore.dev>
-References: <51268@nixpkgs.nixlore.dev>
+Subject: Re: aarch64 raspberry pi sha256 hashes do not match
+Date: Mon, 19 Aug 2019 19:04:30 +0000
+Message-ID: <51149.c522712487@nixpkgs.nixlore.dev>
+In-Reply-To: <51149@nixpkgs.nixlore.dev>
+References: <51149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51268#issuecomment-522529254
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51149#issuecomment-522712487
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this pull request, please?
+*Closing since we now have upstream sd_image building for aarch64 on Hydra.*
