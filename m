@@ -1,19 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mox3: disabling tests
-Date: Mon, 19 Aug 2019 14:54:51 +0000
-Message-ID: <66930.r276616046@nixpkgs.nixlore.dev>
-In-Reply-To: <66930@nixpkgs.nixlore.dev>
-References: <66930@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_gnome-video-effects:_0.4.3_=E2=86=92_0.5.0?=
+Date: Mon, 19 Aug 2019 14:56:15 +0000
+Message-ID: <66934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66930#pullrequestreview-276616046
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66934
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://gitlab.gnome.org/GNOME/gnome-video-effects/blob/0.5.0/NEWS#L4-6
 
-Personally, I see hydra actually running tests very helpful to spot breakages.
-
-The test requirements don't look too weird - could we probably just add them to `checkInputs` and keep running tests?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66934
+base-commit: 5765f22879c2f94f559b52f9e8d516d55e439c47
