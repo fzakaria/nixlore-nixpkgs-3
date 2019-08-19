@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boltztrap2: moving cmake to nativeBuildInputs
-Date: Mon, 19 Aug 2019 15:38:51 +0000
-Message-ID: <66939.c522632983@nixpkgs.nixlore.dev>
-In-Reply-To: <66939@nixpkgs.nixlore.dev>
-References: <66939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Androidenv fixes
+Date: Mon, 19 Aug 2019 15:40:56 +0000
+Message-ID: <66747.r276646585@nixpkgs.nixlore.dev>
+In-Reply-To: <66747@nixpkgs.nixlore.dev>
+References: <66747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66939#issuecomment-522632983
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66747#pullrequestreview-276646585
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.boltztrap2
+Approved.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
