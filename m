@@ -1,25 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnome-terminal: init
-Date: Mon, 19 Aug 2019 23:09:44 +0000
-Message-ID: <66990.c522787911@nixpkgs.nixlore.dev>
-In-Reply-To: <66990@nixpkgs.nixlore.dev>
-References: <66990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.10.1 -> 0.12.0
+Date: Mon, 19 Aug 2019 23:13:55 +0000
+Message-ID: <66947.c522788923@nixpkgs.nixlore.dev>
+In-Reply-To: <66947@nixpkgs.nixlore.dev>
+References: <66947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66990#issuecomment-522787911
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66947#issuecomment-522788923
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  would suggest to split it to a VTE module to make it easier to find.
+It seems the test failures boil down to `starship module directory --path=somethingThatDoesntExist` panicking. I'm surprised you were able to build it on NixOS since the check phase fails for me when `HOME=/homeless-shelter` or when building with sandboxing (due to `/etc` not being available).
 
-I didn't really like that idea too strongly, as vte is just a terminal widget for GTK.
-So it would be a super "for this" module which I'm not fond of.
-
-See https://github.com/NixOS/nixpkgs/issues/40878#issuecomment-491730881
-It'd be
-* `programs.vte.enable*Integration` (not a program)
-* `vte.enable*Integration`
-
-I found `environment.gnome3.enable*Integration` to appear more pleasant, but if you have suggestions I'd be happy to hear them.
+This is being tracked in https://github.com/starship/starship/issues/199. In the meantime, we could just disable the check phase on the package.
