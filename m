@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.boltztrap2: 19.1.1 -> 19.7.3
-Date: Mon, 19 Aug 2019 17:31:25 +0000
-Message-ID: <66035.rc315326575@nixpkgs.nixlore.dev>
-In-Reply-To: <66035.patch.85c32f3ed1be@nixpkgs.nixlore.dev>
-References: <66035@nixpkgs.nixlore.dev> <66035.patch.85c32f3ed1be@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2019 17:36:34 +0000
+Message-ID: <66035.rc315328620@nixpkgs.nixlore.dev>
+In-Reply-To: <66035.rc315326575@nixpkgs.nixlore.dev>
+References: <66035@nixpkgs.nixlore.dev> <66035.rc315326575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66035#discussion_r315326575
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66035#discussion_r315328620
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ cmake ];
 > +  buildInputs = [ cython ];
 
-should also be native I think
+you're right :)
