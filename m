@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 16.0.3 -> 16.0.4
-Date: Mon, 19 Aug 2019 22:46:29 +0000
-Message-ID: <66979.r276853241@nixpkgs.nixlore.dev>
-In-Reply-To: <66979@nixpkgs.nixlore.dev>
-References: <66979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.nautilus: 3.32.1 -> 3.32.3
+Date: Mon, 19 Aug 2019 22:48:36 +0000
+Message-ID: <66981.r276853907@nixpkgs.nixlore.dev>
+In-Reply-To: <66981@nixpkgs.nixlore.dev>
+References: <66981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66979#pullrequestreview-276853241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66981#pullrequestreview-276853907
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nix-review` passed on NixOS
-`nix--build ./nixpkgs/ -A nixosTests.nextcloud` passed on NixOS
-diff LGTM
-leaf package
+`nix-review` passes on NixOS
+Diff LGTM
+nautilus binary works
 
 ```
-[nix-shell:~/.cache/nix-review/pr-66979-1]$ nix-build ./nixpkgs/ -A nixosTests.nextcloud
-...
-/nix/store/hlcz9zq8cz2gd4igyyswrrd04yq4sl69-vm-test-run-nextcloud-basic
-/nix/store/kiyk82043214a8kfmncbwwdjjv94asbm-vm-test-run-nextcloud-with-mysql-and-memcached
-/nix/store/laxaak0rqc8pk3r65lar30piihlgx3li-vm-test-run-nextcloud-with-postgresql-and-redis
+[45 built, 140 copied (366.8 MiB), 78.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/66981
+15 package were build:
+deja-dup dropbox-cli empathy gnome3.cheese gnome3.file-roller gnome3.gnome-contacts gnome3.gnome-control-center gnome3.gnome-terminal gnome3.gnome-tweaks gnome3.gnome-user-share gnome3.nautilus gnome3.nautilus-python gnome3.totem gnomeExtensions.gsconnect pantheon.extra-elementary-contracts
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
