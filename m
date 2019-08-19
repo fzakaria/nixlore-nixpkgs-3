@@ -1,41 +1,41 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/dconf: cleanup
-Date: Mon, 19 Aug 2019 02:02:01 +0000
-Message-ID: <66860.patch.918b7d572f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/gnome3: use programs.dconf
+Date: Mon, 19 Aug 2019 02:02:02 +0000
+Message-ID: <66860.patch.a7b5d6142f17@nixpkgs.nixlore.dev>
 In-Reply-To: <66860@nixpkgs.nixlore.dev>
 References: <66860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66860/commits/918b7d572f4caf5b4a91be1eded7aef49bc35f55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66860/commits/a7b5d6142f17a3be686db0bd296d17208dee66e9
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add dconf to systemPackages and make GIO_EXTRA_MODULES
-a list so it can actually merge.
 ---
- nixos/modules/programs/dconf.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-index b7bfb8504b6f..eeebc3558bdf 100644
---- a/nixos/modules/programs/dconf.nix
-+++ b/nixos/modules/programs/dconf.nix
-@@ -34,11 +34,11 @@ in
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index cbfd2d3c2ea2..b0e2b34a31e2 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -161,6 +161,7 @@ in {
+     xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
  
-     services.dbus.packages = [ pkgs.gnome3.dconf ];
+     # Enable default programs
++    programs.dconf.enable = true;
+     programs.evince.enable = mkDefault true;
+     programs.file-roller.enable = mkDefault true;
+     programs.gnome-disks.enable = mkDefault true;
+@@ -230,8 +231,8 @@ in {
  
--    environment.variables.GIO_EXTRA_MODULES = optional cfg.enable
--      "${pkgs.gnome3.dconf.lib}/lib/gio/modules";
--    # https://github.com/NixOS/nixpkgs/pull/31891
--    #environment.variables.XDG_DATA_DIRS = optional cfg.enable
--    #  "$(echo ${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/gsettings-desktop-schemas-*)";
-+    # For dconf executable
-+    environment.systemPackages = [ pkgs.gnome3.dconf ];
+     services.xserver.updateDbusEnvironment = true;
+ 
+-    environment.variables.GIO_EXTRA_MODULES = [ "${lib.getLib pkgs.gnome3.dconf}/lib/gio/modules"
+-                                                "${pkgs.gnome3.gvfs}/lib/gio/modules" ];
++    environment.variables.GIO_EXTRA_MODULES = [ "${pkgs.gnome3.gvfs}/lib/gio/modules" ];
 +
-+    # Needed for unwrapped applications
-+    environment.variables.GIO_EXTRA_MODULES = mkIf cfg.enable [ "${pkgs.gnome3.dconf.lib}/lib/gio/modules" ];
-   };
- 
- }
+     environment.systemPackages = pkgs.gnome3.corePackages ++ cfg.sessionPath
+       ++ (pkgs.gnome3.removePackagesByName pkgs.gnome3.optionalPackages config.environment.gnome3.excludePackages) ++ [
+       pkgs.xdg-user-dirs # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
