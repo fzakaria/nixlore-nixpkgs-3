@@ -1,22 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Use upstream units for mdadm
-Date: Mon, 19 Aug 2019 00:18:46 +0000
-Message-ID: <65376.rc315009760@nixpkgs.nixlore.dev>
-In-Reply-To: <65376.patch.717b8b3219e0@nixpkgs.nixlore.dev>
-References: <65376@nixpkgs.nixlore.dev> <65376.patch.717b8b3219e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseview,pavucontrol-qt: use qt5.mkDerivation
+Date: Mon, 19 Aug 2019 06:16:50 +0000
+Message-ID: <65366.c522428545@nixpkgs.nixlore.dev>
+In-Reply-To: <65366@nixpkgs.nixlore.dev>
+References: <65366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65376#discussion_r315009760
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65366#issuecomment-522428545
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -497,11 +498,14 @@ in
->        '';
->      };
->  
-> -    systemd.generator-packages = mkOption {
+> @bjornfor said 3 weeks ago:
+> But anyway, please split the commit in two, one for each package you're updating.
 
-We would need a changelog entry for that, explaining people should use `systemd.packages` instead.
+In the meantime I merged https://github.com/NixOS/nixpkgs/pull/66869, since it had pulseview/single package as a separate commit. Please rebase.
