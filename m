@@ -1,33 +1,42 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.mox3: disabling tests
-Date: Mon, 19 Aug 2019 14:40:04 +0000
-Message-ID: <66930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.mox3: disabling tests
+Date: Mon, 19 Aug 2019 14:40:05 +0000
+Message-ID: <66930.patch.462643b89115@nixpkgs.nixlore.dev>
+In-Reply-To: <66930@nixpkgs.nixlore.dev>
+References: <66930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66930/commits/462643b89115d65cb48567b34235922e22ae4a83
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixing https://hydra.nixos.org/build/98975821
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66930
-base-commit: 93a03177f25d86757d484340c51745b66a88ffc6
+ pkgs/development/python-modules/mox3/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mox3/default.nix b/pkgs/development/python-modules/mox3/default.nix
+index be6a4c7c8a5d..8885401ae5f1 100644
+--- a/pkgs/development/python-modules/mox3/default.nix
++++ b/pkgs/development/python-modules/mox3/default.nix
+@@ -20,16 +20,12 @@ buildPythonPackage rec {
+     sha256 = "b13c0b8459d6fb0688f9a4e70feeec43fa2cca05b727fc01156789596e083bb1";
+   };
+ 
+-  patchPhase = ''
+-    sed -i 's@python@${python.interpreter}@' .testr.conf
+-  '';
+-
+   buildInputs = [ subunit testrepository testtools six ];
+   propagatedBuildInputs = [ pbr fixtures ];
+ 
+-  #  FAIL: mox3.tests.test_mox.RegexTest.testReprWithFlags
+-  #  ValueError: cannot use LOCALE flag with a str pattern
+-  doCheck = !isPy36;
++  # Disabling as several tests depdencies are missing:
++  # https://opendev.org/openstack/mox3/src/branch/master/test-requirements.txt
++  doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     description = "Mock object framework for Python";
