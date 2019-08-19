@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdk-pixbuf: 2.38.1 -> 2.39.2
-Date: Mon, 19 Aug 2019 13:25:58 +0000
-Message-ID: <66903.closed.1566221158@nixpkgs.nixlore.dev>
-In-Reply-To: <66903@nixpkgs.nixlore.dev>
-References: <66903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btanks: patching away wrong lua library
+Date: Mon, 19 Aug 2019 13:29:45 +0000
+Message-ID: <66852.c522575838@nixpkgs.nixlore.dev>
+In-Reply-To: <66852@nixpkgs.nixlore.dev>
+References: <66852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66903
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66852#issuecomment-522575838
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@teto looks like it did broke back in January with the scons update.
