@@ -1,40 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: 1.4.2 -> 1.4.3
-Date: Mon, 19 Aug 2019 22:09:20 +0000
-Message-ID: <66988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: 1.4.2 -> 1.4.3
+Date: Mon, 19 Aug 2019 22:09:21 +0000
+Message-ID: <66988.patch.ea9a298236a2@nixpkgs.nixlore.dev>
+In-Reply-To: <66988@nixpkgs.nixlore.dev>
+References: <66988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66988/commits/ea9a298236a26e652386f9284053283e9b3b002f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/facebook/zstd/releases/tag/v1.4.3
-
-cc #65409, since it was just merged we may want to merge this quickly
-following it, as it fixes issues in 1.4.2.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @orivej
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66988
-base-commit: 93a514af4a414e957a48872e3715b6c0f9633ec0
+ pkgs/tools/compression/zstd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index c49c70aa3659..5a153393ccdb 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -5,10 +5,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zstd";
+-  version = "1.4.2";
++  version = "1.4.3";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0ihvkzp9v740sm43wan1f8ah8z29fhiwd4nxq11vp541sf66834g";
++    sha256 = "0mmgs98cfh92gcbjyv37vz8nq7x4x7fbzymlxyqd9awwpv9v0i5n";
+     rev = "v${version}";
+     repo = "zstd";
+     owner = "facebook";
