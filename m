@@ -1,35 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netdata: enable cgroup accounting
-Date: Mon, 19 Aug 2019 13:55:36 +0000
-Message-ID: <66922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netdata: enable cgroup accounting
+Date: Mon, 19 Aug 2019 13:55:37 +0000
+Message-ID: <66922.patch.6d4c69e6404a@nixpkgs.nixlore.dev>
+In-Reply-To: <66922@nixpkgs.nixlore.dev>
+References: <66922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66922/commits/6d4c69e6404a964dc921db3a376a49d2b0c3ec69
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/29095
-
-Not needed when https://github.com/NixOS/nixpkgs/pull/66984 get merged 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66922
-base-commit: 147b7ab692bf8e0b020989279bfdfb4680a93e6c
+ nixos/modules/services/monitoring/netdata.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index f9b7550af23a..463b1b882acf 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -156,6 +156,8 @@ in {
+       };
+     };
+ 
++    systemd.enableCgroupAccounting = true;
++
+     security.wrappers."apps.plugin" = {
+       source = "${pkgs.netdata}/libexec/netdata/plugins.d/apps.plugin.org";
+       capabilities = "cap_dac_read_search,cap_sys_ptrace+ep";
