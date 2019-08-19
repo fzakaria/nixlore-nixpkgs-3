@@ -1,15 +1,23 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpcli: 3.2 -> 3.3
-Date: Mon, 19 Aug 2019 18:49:54 +0000
-Message-ID: <66946.merged.1566240594@nixpkgs.nixlore.dev>
-In-Reply-To: <66946@nixpkgs.nixlore.dev>
-References: <66946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
+Date: Mon, 19 Aug 2019 18:50:27 +0000
+Message-ID: <66645.rc315359470@nixpkgs.nixlore.dev>
+In-Reply-To: <66645.rc314394626@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev> <66645.rc314394626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66946
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r315359470
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c03dee386f6bedf7b16d759fc43f28bce576152e.
+> diff --git a/pkgs/development/python-modules/poster3/default.nix b/pkgs/development/python-modules/poster3/default.nix
+> @@ -0,0 +1,40 @@
+> +{ lib
+> +, pkgs
+> +, buildPythonPackage
+> +, fetchPypi
+> +, python
+
+I have a lot of suggestions, if you use the default build/install phases, then it's not required.
