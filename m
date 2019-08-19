@@ -1,23 +1,37 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] translations for libreoffice-still and libreoffice-fresh, mythtv 29.1 -> 30.0
-Date: Mon, 19 Aug 2019 20:31:49 +0000
-Message-ID: <66975.rc315398088@nixpkgs.nixlore.dev>
-In-Reply-To: <66975@nixpkgs.nixlore.dev>
-References: <66975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
+Date: Mon, 19 Aug 2019 20:33:13 +0000
+Message-ID: <66978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66975#discussion_r315398088
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/libreoffice/still.nix b/pkgs/applications/office/libreoffice/still.nix
-> @@ -13,7 +13,7 @@
->  , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
->  , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
->  , gnome3, glib, ncurses, epoxy, gpgme
-> -, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "ru" "sl" "zh-CN" ]
-> +, langs ? [ "ab" "af" "am" "an" "ar" "as" "ast" "az" "be" "bg" "bn" "bn-IN" "bo" "br" "brx" "bs" "ca" "ca-valencia" "cs" "cy" "da" "de" "dgo" "dsb" "dz" "el" "en-GB" "en-ZA" "eo" "es" "et" "eu" "fa" "fi" "fr" "fy" "ga" "gd" "gl" "gu" "gug" "he" "hi" "hr" "hsb" "hu" "id" "is" "it" "ja" "jv" "ka" "kab" "kk" "kl" "km" "kmr-Latn" "kn" "ko" "kok" "ks" "ky" "lb" "lo" "lt" "lv" "mai" "mk" "ml" "mn" "mni" "mr" "my" "nb" "ne" "nl" "nn" "nr" "nso" "oc" "om" "or" "pa-IN" "pl" "pt" "pt-BR" "ro" "ru" "rw" "sah" "sa-IN" "sat" "sd" "si" "sid" "sk" "sl" "sq" "sr" "sr-Latn" "ss" "st" "sv" "sw-TZ" "szl" "ta" "te" "tg" "th" "ti" "tn" "tr" "ts" "tt" "ug" "uk" "ur" "uz" "ve" "vec" "vi" "xh" "zh-CN" "zh-TW" "zu" ]
+###### Motivation for this change
 
-There is also an "ALL" option. I wonder if that would be safer. I suspect these are all of them here though.
+A fork of the stalled #58464 made at @arianvp's suggestion, containing various fixes and changes that were brought up in review of the original PR (is a merge preferred here or is rebase fine?)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @eamsden @Infinisil
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66978
+base-commit: 195c263a812dec532656dcfd5d0360458cdc93fd
