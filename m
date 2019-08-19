@@ -1,32 +1,25 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-repeat: moving pytest to checkInputs
-Date: Mon, 19 Aug 2019 14:09:55 +0000
-Message-ID: <66923.patch.42ca4ea8fb04@nixpkgs.nixlore.dev>
-In-Reply-To: <66923@nixpkgs.nixlore.dev>
-References: <66923@nixpkgs.nixlore.dev>
+Subject: ease the use of `perf probe`
+Date: Mon, 19 Aug 2019 14:12:59 +0000
+Message-ID: <66924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66923/commits/42ca4ea8fb0494e8e3941108d55aa285c987d2de
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66924
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-repeat/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I need to trace some variables in the kernel. I tried using perf on nixos but this was not straightforward
+`strace -olog perf probe -L tcp_cong_avoid_ai`
+fails with
+```
+Failed to find the path for the kernel: No such file or directory
+  Error: Failed to show lines.
+```
+I started developing a patch to add vmlinux (present in ${kernel.dev}/vmlinux) to tools/perf/util/symbol.c but there is no stable path to that file.
 
-diff --git a/pkgs/development/python-modules/pytest-repeat/default.nix b/pkgs/development/python-modules/pytest-repeat/default.nix
-index 0669c22f9211..afd36155cf78 100644
---- a/pkgs/development/python-modules/pytest-repeat/default.nix
-+++ b/pkgs/development/python-modules/pytest-repeat/default.nix
-@@ -24,7 +24,8 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  buildInputs = [ setuptools_scm pytest ];
-+  buildInputs = [ setuptools_scm ];
-+  checkInputs = [ pytest ];
- 
-   checkPhase = ''
-     py.test
+I've then stumbled on https://www.mail-archive.com/nix-commits-bounces@lists.science.uu.nl/msg04507.html that puts vmlinux in a stable path but it doesn't explain how perf looks into that folder: @viric  do you have a custom patch in your repo ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/66924
