@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeconnect: init module
-Date: Sun, 18 Aug 2019 10:02:35 +0000
-Message-ID: <51474.closed.1566122555@nixpkgs.nixlore.dev>
-In-Reply-To: <51474@nixpkgs.nixlore.dev>
-References: <51474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: fix cross compilation
+Date: Mon, 19 Aug 2019 11:29:00 +0000
+Message-ID: <51268.c522529254@nixpkgs.nixlore.dev>
+In-Reply-To: <51268@nixpkgs.nixlore.dev>
+References: <51268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51474
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51268#issuecomment-522529254
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are there any updates on this pull request, please?
