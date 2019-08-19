@@ -1,22 +1,23 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfilezilla: 0.18.0 -> 0.18.1
-Date: Mon, 19 Aug 2019 18:46:44 +0000
-Message-ID: <66944.r276746292@nixpkgs.nixlore.dev>
-In-Reply-To: <66944@nixpkgs.nixlore.dev>
-References: <66944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
+Date: Mon, 19 Aug 2019 18:46:59 +0000
+Message-ID: <66645.rc315358021@nixpkgs.nixlore.dev>
+In-Reply-To: <66645.rc314394626@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev> <66645.rc314394626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66944#pullrequestreview-276746292
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r315358021
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/poster3/default.nix b/pkgs/development/python-modules/poster3/default.nix
+> @@ -0,0 +1,40 @@
+> +{ lib
+> +, pkgs
+> +, buildPythonPackage
+> +, fetchPypi
+> +, python
 
-- [X] reviewed the diff and commit messages
-- [X] made sure ofBorg build succeeded for all applicable platforms
-- [X] run nix-review without any failures
-- [X] run and tested the binaries
-
-Reviewed-by: mmahut <mmahut@users.noreply.github.com>
+This is needed for accessing python.sitePackages. I see this done in a lot of other packages too. Is there a more preferred way?
