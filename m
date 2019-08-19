@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
-Date: Mon, 19 Aug 2019 12:42:21 +0000
-Message-ID: <66496.c522555180@nixpkgs.nixlore.dev>
-In-Reply-To: <66496@nixpkgs.nixlore.dev>
-References: <66496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: init at 2019.07.31-alpha
+Date: Mon, 19 Aug 2019 14:10:28 +0000
+Message-ID: <66344.c522592590@nixpkgs.nixlore.dev>
+In-Reply-To: <66344@nixpkgs.nixlore.dev>
+References: <66344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-522555180
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66344#issuecomment-522592590
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build kubernetes kubernetes_1_11 kubernetes_1_12 kubernetes_1_13 kubernetes_1_14 kubernetes_1_15 kubectl
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/increase-ofborg-timeout/3762/1
