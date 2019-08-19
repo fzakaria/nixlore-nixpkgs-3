@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fnotifystat: 0.02.02 -> 0.02.03
-Date: Mon, 19 Aug 2019 09:46:26 +0000
-Message-ID: <66880.merged.1566207986@nixpkgs.nixlore.dev>
-In-Reply-To: <66880@nixpkgs.nixlore.dev>
-References: <66880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.12.7 -> 1.12.8, 1.11.12 -> 1.11.13
+Date: Mon, 19 Aug 2019 09:46:33 +0000
+Message-ID: <66595.c522495810@nixpkgs.nixlore.dev>
+In-Reply-To: <66595@nixpkgs.nixlore.dev>
+References: <66595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66880
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66595#issuecomment-522495810
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e961c51c0efdbddab86f1eb4745f4f3252e6718.
+Fixed builds and updated to 1.12.9 in https://github.com/NixOS/nixpkgs/pull/66894 (added @fmpwizard as co-author)
