@@ -1,20 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/gnome-terminal: init
-Date: Mon, 19 Aug 2019 22:32:01 +0000
-Message-ID: <66990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/vte: init
+Date: Mon, 19 Aug 2019 22:32:02 +0000
+Message-ID: <66990.patch.79dd78b911e9@nixpkgs.nixlore.dev>
+In-Reply-To: <66990@nixpkgs.nixlore.dev>
+References: <66990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66990/commits/79dd78b911e9d3d0a4b1b407a1a233a288f44ff8
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module obsoletes services.gnome3.gnome-terminal-server
-as that's a confusing option for users, and sounds internal.
-It's much simpler to have a gnome-terminal module.
-
-This module also correctly includes the vte.sh script
+This module correctly includes the vte.sh script
 required for vte terminals like gnome-terminal to show the
 CWD in the window title and preserved across instances.
 
@@ -24,29 +22,81 @@ This is achieved with the options:
 
 as it's best to keep this configuration unguarded by gnome3.enable
 to support other vte terminals (such as elementary-terminal).
-Note that the distinction between Zsh and Bash doesn't include
+Note the distinction between Zsh and Bash doesn't include
 a different script, as this script only supports those two shells.
-
-###### Motivation for this change
-Fixes #40878.
-
-We should probably check if other desktop managers default include a vte terminal and enable
-the appropriate option.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66990
-base-commit: a887feda74aaf6abfdc756a5f96e38d13259d31d
+ nixos/modules/config/vte.nix  | 52 +++++++++++++++++++++++++++++++++++
+ nixos/modules/module-list.nix |  1 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 nixos/modules/config/vte.nix
+
+diff --git a/nixos/modules/config/vte.nix b/nixos/modules/config/vte.nix
+new file mode 100644
+index 000000000000..9024ceddaee8
+--- /dev/null
++++ b/nixos/modules/config/vte.nix
+@@ -0,0 +1,52 @@
++# VTE
++
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++let
++
++  vteInitSnippet = ''
++    # Show current working directory in VTE terminals window title.
++    # Supports both bash and zsh, requires interactive shell.
++    . ${pkgs.vte}/etc/profile.d/vte.sh
++  '';
++
++in
++
++{
++
++  options = {
++
++    programs.bash.vteIntegration = mkOption {
++      default = false;
++      type = types.bool;
++      description = ''
++        Whether to enable Bash integration for VTE terminals.
++        This allows it to preserve the current directory of the shell
++        across terminals.
++      '';
++    };
++
++    programs.zsh.vteIntegration = mkOption {
++      default = false;
++      type = types.bool;
++      description = ''
++        Whether to enable Zsh integration for VTE terminals.
++        This allows it to preserve the current directory of the shell
++        across terminals.
++      '';
++    };
++
++  };
++
++  config = mkMerge [
++    (mkIf config.programs.bash.vteIntegration {
++      programs.bash.interactiveShellInit = vteInitSnippet;
++    })
++
++    (mkIf config.programs.zsh.vteIntegration {
++      programs.zsh.interactiveShellInit = vteInitSnippet;
++    })
++  ];
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bcf1f38ac8d2..fc5821f6030a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -37,6 +37,7 @@
+   ./config/unix-odbc-drivers.nix
+   ./config/users-groups.nix
+   ./config/vpnc.nix
++  ./config/vte.nix
+   ./config/zram.nix
+   ./hardware/acpilight.nix
+   ./hardware/all-firmware.nix
