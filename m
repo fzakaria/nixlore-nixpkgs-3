@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 3.3.0 -> 3.4.0
-Date: Mon, 19 Aug 2019 15:18:45 +0000
-Message-ID: <64051.r276632230@nixpkgs.nixlore.dev>
-In-Reply-To: <64051@nixpkgs.nixlore.dev>
-References: <64051@nixpkgs.nixlore.dev>
+Subject: Re: Brave and Chromium unresponsive : possibly graphical issue
+Date: Mon, 19 Aug 2019 16:19:44 +0000
+Message-ID: <63968.c522649544@nixpkgs.nixlore.dev>
+In-Reply-To: <63968@nixpkgs.nixlore.dev>
+References: <63968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64051#pullrequestreview-276632230
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63968#issuecomment-522649544
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@alexameen just FYI: https://unix.stackexchange.com/questions/524205/help-chromium-display-frozen-but-the-app-keeps-working
 
-This breaks the mtime library.
+I have not yet tried anything but that seems to relate to the problems we are experiencing
