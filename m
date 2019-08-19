@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] umockdev: disable failed test
-Date: Mon, 19 Aug 2019 13:39:29 +0000
-Message-ID: <66909.c522579899@nixpkgs.nixlore.dev>
-In-Reply-To: <66909@nixpkgs.nixlore.dev>
-References: <66909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli: 1.16.170 -> 1.16.220
+Date: Mon, 19 Aug 2019 13:46:07 +0000
+Message-ID: <66912.c522582554@nixpkgs.nixlore.dev>
+In-Reply-To: <66912@nixpkgs.nixlore.dev>
+References: <66912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66909#issuecomment-522579899
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66912#issuecomment-522582554
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build umockdev
+@FRidh yeah 1.16.215. closing
