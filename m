@@ -1,15 +1,29 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lua fails to build when cross-compiling
-Date: Mon, 19 Aug 2019 07:20:09 +0000
-Message-ID: <66742.c522445480@nixpkgs.nixlore.dev>
-In-Reply-To: <66742@nixpkgs.nixlore.dev>
-References: <66742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: build with cryptsetup support, add cryptsetup generators
+Date: Mon, 19 Aug 2019 07:24:06 +0000
+Message-ID: <66856.rc315068640@nixpkgs.nixlore.dev>
+In-Reply-To: <66856.rc315062648@nixpkgs.nixlore.dev>
+References: <66856@nixpkgs.nixlore.dev> <66856.rc315062648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66742#issuecomment-522445480
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66856#discussion_r315068640
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto I'm doing this because of my reasons, but why not contribute? armv7l-linux cross-compile needs more love and I'm gonna provide it! Expect more patches and issues coming ahead as I'm reporting my findings while trying to build a working system :3
+> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+> @@ -65,30 +64,26 @@ stdenv.mkDerivation {
+> [...]
+>  
+>    # Install systemd stuff.
+> -  #installTargets = "install install_systemd_generators install_systemd_units install_tmpfiles_configuration";
+> -
+> -  postInstall =
+> -    ''
+> -      substituteInPlace $out/lib/udev/rules.d/13-dm-disk.rules \
+> -        --replace $out/sbin/blkid ${utillinux}/sbin/blkid
+
+No, lvm doesn't shell out to blkid anymore - see the corresponding commit message in 7d75a7a81ce67595072fdeea7b789e22af14a3f0:
+
+> The call to the blkid binary in lvm2's 13-dm-disk.rules file disappeared (so we don't need to patch in blkid anymore). lvm seems to rely on udev's internal blkid functionality.
