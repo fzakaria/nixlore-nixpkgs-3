@@ -1,31 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lsp-plugins: disable on aarch64
-Date: Mon, 19 Aug 2019 19:08:23 +0000
-Message-ID: <66963.patch.9008b890fffe@nixpkgs.nixlore.dev>
-In-Reply-To: <66963@nixpkgs.nixlore.dev>
-References: <66963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
+Date: Mon, 19 Aug 2019 19:14:04 +0000
+Message-ID: <66645.rc315368575@nixpkgs.nixlore.dev>
+In-Reply-To: <66645.rc314396998@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev> <66645.rc314396998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66963/commits/9008b890fffe7515b9507f7e03dd8e6a7a2db324
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r315368575
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-does not build on aarch64 https://github.com/sadko4u/lsp-plugins/issues/56
----
- pkgs/applications/audio/lsp-plugins/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/easysnmp/default.nix b/pkgs/development/python-modules/easysnmp/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +  patches = [./easysnmp.patch];
+> +
+> +  buildPhase = ''
+> +    python setup.py build --basedir=${pkgs.net_snmp}/bin
+> +  '';
+> +
+> +  installPhase= ''
 
-diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-index 9048a0d5bf83..47d8f165ad05 100644
---- a/pkgs/applications/audio/lsp-plugins/default.nix
-+++ b/pkgs/applications/audio/lsp-plugins/default.nix
-@@ -154,6 +154,6 @@ stdenv.mkDerivation rec {
-       homepage = https://lsp-plug.in;
-       maintainers = with maintainers; [ magnetophon ];
-       license = licenses.gpl2;
--      platforms = platforms.linux;
-+      platforms = [ "x86_64-linux" ];
-     };
- }
+it's because you're overriding the buildPhase, buildPhase normally builds a wheel which would be `python setup.py build bdist_wheel`
+
+this worked:
+```
+
+  buildPhase = ''
+    python setup.py build bdist_wheel --basedir=${net_snmp}/bin
+  '';
+
+  # Unable to get tests to pass, even running by hand. The pytest tests have
+  # become stale.
+  doCheck = false;
+
+```
