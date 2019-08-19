@@ -1,43 +1,60 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] directfb: fix build on ARM
-Date: Mon, 19 Aug 2019 03:09:12 +0000
-Message-ID: <66861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flux: init at 2013-09-20
+Date: Mon, 19 Aug 2019 03:09:13 +0000
+Message-ID: <66861.patch.ffca877a7fc1@nixpkgs.nixlore.dev>
+In-Reply-To: <66861@nixpkgs.nixlore.dev>
+References: <66861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66861/commits/ffca877a7fc16a1e0e6c95c8463747754b85f608
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`directfb` does not currently build on ARM and its source URL is defunct.
-
-###### Things done
-
-I was initially going to apply the [patch that Debian uses](https://salsa.debian.org/debian/directfb/blob/master/debian/patches/0004-Add-missing-files-from-upstream.patch) to fix this issue, but I noticed that the source URL is not longer valid. `tarballs.nixos.org` has a copy, which prevented anyone from noticing that it disappeared. The `directfb.org` domain expired and was taken over by a squatter a couple of years ago.
-
-The main author of the package created a [repository on GitHub](https://github.com/deniskropp/DirectFB), so I switched the package to use that instead. This required adding a package for the `flux` compiler, which was previously run when creating the tarball.
-
-Switching to the GitHub source had the side effect of adding the file that was missing from the autotools created tarball, fixing the build on ARM.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @bjornfor
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66861
-base-commit: 62f8fd75130c23684124428582226a98421328ff
+ pkgs/development/compilers/flux/default.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/compilers/flux/default.nix
+
+diff --git a/pkgs/development/compilers/flux/default.nix b/pkgs/development/compilers/flux/default.nix
+new file mode 100644
+index 000000000000..c599c9f8baf5
+--- /dev/null
++++ b/pkgs/development/compilers/flux/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  pname = "flux";
++  version = "2013-09-20";
++
++  src = fetchFromGitHub {
++    owner = "deniskropp";
++    repo = pname;
++    rev = "e45758aa9384b9740ff021ea952399fd113eb0e9";
++    sha256 = "11f3ypg0sdq5kj69zgz6kih1yrzgm48r16spyvzwvlswng147410";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++
++  meta = with lib; {
++    description = "An interface description language used by DirectFB";
++    homepage = "https://github.com/deniskropp/flux";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 72113ecd6add..b38bc9b876e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3054,6 +3054,8 @@ in
+     stdenv = gccStdenv;
+   };
+ 
++  flux = callPackage ../development/compilers/flux { };
++
+   fierce = callPackage ../tools/security/fierce { };
+ 
+   figlet = callPackage ../tools/misc/figlet { };
