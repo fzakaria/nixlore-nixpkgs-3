@@ -1,40 +1,39 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: 1.0.0.59 -> 1.0.0.61
-Date: Mon, 19 Aug 2019 13:13:36 +0000
-Message-ID: <66916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: 1.0.0.59 -> 1.0.0.61
+Date: Mon, 19 Aug 2019 13:13:37 +0000
+Message-ID: <66916.patch.6eec41564420@nixpkgs.nixlore.dev>
+In-Reply-To: <66916@nixpkgs.nixlore.dev>
+References: <66916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66916/commits/6eec41564420575fcdea1b0c6aec878336cd5916
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The udev rules are updated upstream so it doesn't need a patch anymore to make the controllers work
-
-Close #49367
-Close #50901
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jagajaga
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66916
-base-commit: a3eef72b6ec54fc5b87c59a00cf18fbe871ce319
+ pkgs/games/steam/steam.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
+index 3e29ceb5b01f..9bbdf0474e1a 100644
+--- a/pkgs/games/steam/steam.nix
++++ b/pkgs/games/steam/steam.nix
+@@ -2,14 +2,14 @@
+ 
+ let
+   traceLog = "/tmp/steam-trace-dependencies.log";
+-  version = "1.0.0.59";
++  version = "1.0.0.61";
+ 
+ in stdenv.mkDerivation rec {
+   name = "steam-original-${version}";
+ 
+   src = fetchurl {
+     url = "http://repo.steampowered.com/steam/pool/steam/s/steam/steam_${version}.tar.gz";
+-    sha256 = "17yrziy2bmzcppp5v3ycdjll250k4idak4rjakmw8gvr96whs255";
++    sha256 = "0c5xy57gwr14vp3wy3jpqi5dl6y7n01p2dy4jlgl9bf9x7616r6n";
+   };
+ 
+   makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
