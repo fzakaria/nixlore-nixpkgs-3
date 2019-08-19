@@ -1,41 +1,33 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "Chris Rendle-Short" <chris@killred.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: fix missing app icon and name when running under Wayland
-Date: Mon, 19 Aug 2019 08:36:25 +0000
-Message-ID: <66885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: rename .desktop file to match app_id
+Date: Mon, 19 Aug 2019 08:36:26 +0000
+Message-ID: <66885.patch.8a4dee9f66b2@nixpkgs.nixlore.dev>
+In-Reply-To: <66885@nixpkgs.nixlore.dev>
+References: <66885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66885/commits/8a4dee9f66b218d4ea66ea02612c138163f55569
 X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes the problem where the app icon would not show under Gnome/Wayland.
-
-See https://honk.sigxcpu.org/con/GTK__and_the_application_id.html for context. In this case the `app_id` is `calibre-gui`.
-
-Tested on Gnome/Wayland with the QT backend forced to Wayland, ie `QT_QPA_PLATFORM=wayland calibre`. If `QT_QPA_PLATFORM` is unset (or is set to `xcb`) it uses XWayland.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @domenkozar @pSub @AndersonTorres
-
+Fixes the problem where the app icon would not show under
+Gnome/Wayland.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66885
-base-commit: e6238c8fc8c77762232febeda2f0e03034f10ab0
+ pkgs/applications/misc/calibre/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index abcbe4434506..1c364fa50a1b 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -105,7 +105,7 @@ stdenv.mkDerivation rec {
+   disallowedReferences = [ podofo.dev ];
+ 
+   calibreDesktopItem = makeDesktopItem {
+-    name = "calibre";
++    name = "calibre-gui";
+     desktopName = "calibre";
+     exec = "@out@/bin/calibre --detach %F";
+     genericName = "E-book library management";
