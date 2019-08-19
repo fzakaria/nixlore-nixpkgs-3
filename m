@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sortmerna: init at 3.0.3
-Date: Sun, 18 Aug 2019 22:33:30 +0000
-Message-ID: <64669.rc315005326@nixpkgs.nixlore.dev>
-In-Reply-To: <64669.patch.bc22c2e07f95@nixpkgs.nixlore.dev>
-References: <64669@nixpkgs.nixlore.dev> <64669.patch.bc22c2e07f95@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2019 09:27:49 +0000
+Message-ID: <64669.rc315117070@nixpkgs.nixlore.dev>
+In-Reply-To: <64669.rc315005326@nixpkgs.nixlore.dev>
+References: <64669@nixpkgs.nixlore.dev> <64669.rc315005326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64669#discussion_r315005326
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64669#discussion_r315117070
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "CMakeInstallPrefix.patch";
 > +      url="https://github.com/biocore/sortmerna/commit/4d36d620a3207e26cf3f588d4ec39889ea21eb79.patch";
 
-```suggestion
-      url = "https://github.com/biocore/sortmerna/commit/4d36d620a3207e26cf3f588d4ec39889ea21eb79.patch";
-```
+Thanks! fixed.
