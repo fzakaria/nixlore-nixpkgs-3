@@ -1,13 +1,13 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ibus-engines.table: fix after update of settings infrastructure
-Date: Mon, 19 Aug 2019 18:12:28 +0000
-Message-ID: <61978.rc315343570@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2019 18:23:21 +0000
+Message-ID: <61978.rc315348125@nixpkgs.nixlore.dev>
 In-Reply-To: <61978.rc315341442@nixpkgs.nixlore.dev>
 References: <61978@nixpkgs.nixlore.dev> <61978.rc315341442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61978#discussion_r315343570
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61978#discussion_r315348125
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  stdenv.mkDerivation rec {
 >    name = "ibus-table-${version}";
 
-Is this a new(ish) convention? And I guess we still want the line `name = "${pname}-${version}"`?
+We imported it from `mkPythonModule`. `name = "${pname}-${version}"` is not necessary any more.
