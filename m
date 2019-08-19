@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/prosody: update prosody tests
-Date: Mon, 19 Aug 2019 23:14:30 +0000
-Message-ID: <63150.c522789054@nixpkgs.nixlore.dev>
-In-Reply-To: <63150@nixpkgs.nixlore.dev>
-References: <63150@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_ExifTool_11.50_won=E2=80=99t_launch_on_macOS?=
+Date: Mon, 19 Aug 2019 23:18:22 +0000
+Message-ID: <63111.closed.1566256702@nixpkgs.nixlore.dev>
+In-Reply-To: <63111@nixpkgs.nixlore.dev>
+References: <63111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63150#issuecomment-522789054
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63111
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+Closed.
