@@ -1,49 +1,37 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydot_ng: moving pytest and mock to checkInputs
-Date: Mon, 19 Aug 2019 14:22:53 +0000
-Message-ID: <66925.patch.510b1c78fac4@nixpkgs.nixlore.dev>
-In-Reply-To: <66925@nixpkgs.nixlore.dev>
-References: <66925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pycangjie: moving ibtool autoconf automake cython to nativeBuildInputs
+Date: Mon, 19 Aug 2019 14:28:34 +0000
+Message-ID: <66926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66925/commits/510b1c78fac4609c4ae324dbbed909d131c76c9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66926
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabling not working test, given this is an archived project
-by upstream.
----
- pkgs/development/python-modules/pydot_ng/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pydot_ng/default.nix b/pkgs/development/python-modules/pydot_ng/default.nix
-index ba754e9959bf..c2eecde77b3a 100644
---- a/pkgs/development/python-modules/pydot_ng/default.nix
-+++ b/pkgs/development/python-modules/pydot_ng/default.nix
-@@ -5,6 +5,7 @@
- , pytest
- , unittest2
- , pkgs
-+, mock
- }:
- 
- buildPythonPackage rec {
-@@ -16,12 +17,13 @@ buildPythonPackage rec {
-     sha256 = "8c8073b97aa7030c28118961e2c6c92f046e4cb57aeba7df87146f7baa6530c5";
-   };
- 
--  buildInputs = [ pytest unittest2 ];
-+  buildInputs = [ unittest2 ];
-+  checkInputs = [ pytest mock ];
-   propagatedBuildInputs = [ pkgs.graphviz pyparsing ];
- 
-   checkPhase = ''
--    mkdir test/my_tests
--    py.test test
-+    rm test/test_pydot.py test/test_rendering_dot_files.py
-+    py.test
-   '';
- 
-   meta = with stdenv.lib; {
+Fixing https://hydra.nixos.org/build/98958048.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @linquize
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66926
+base-commit: 1d96d2bedbcc0a73a7db7c28c595006003c9489f
