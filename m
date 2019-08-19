@@ -1,39 +1,41 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/dconf: cleanup
-Date: Mon, 19 Aug 2019 02:02:00 +0000
-Message-ID: <66860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/dconf: cleanup
+Date: Mon, 19 Aug 2019 02:02:01 +0000
+Message-ID: <66860.patch.918b7d572f4c@nixpkgs.nixlore.dev>
+In-Reply-To: <66860@nixpkgs.nixlore.dev>
+References: <66860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66860/commits/918b7d572f4caf5b4a91be1eded7aef49bc35f55
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I really just want the modules to set `environment.variables.GIO_EXTRA_MODULES`
-so we can do away with it entirely one day :smile:
-
-Perhaps I should do this for gvfs also.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Add dconf to systemPackages and make GIO_EXTRA_MODULES
+a list so it can actually merge.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/66860
-base-commit: 918e1e0925c4bd26814280e9147a87291d434e9d
+ nixos/modules/programs/dconf.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+index b7bfb8504b6f..eeebc3558bdf 100644
+--- a/nixos/modules/programs/dconf.nix
++++ b/nixos/modules/programs/dconf.nix
+@@ -34,11 +34,11 @@ in
+ 
+     services.dbus.packages = [ pkgs.gnome3.dconf ];
+ 
+-    environment.variables.GIO_EXTRA_MODULES = optional cfg.enable
+-      "${pkgs.gnome3.dconf.lib}/lib/gio/modules";
+-    # https://github.com/NixOS/nixpkgs/pull/31891
+-    #environment.variables.XDG_DATA_DIRS = optional cfg.enable
+-    #  "$(echo ${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/gsettings-desktop-schemas-*)";
++    # For dconf executable
++    environment.systemPackages = [ pkgs.gnome3.dconf ];
++
++    # Needed for unwrapped applications
++    environment.variables.GIO_EXTRA_MODULES = mkIf cfg.enable [ "${pkgs.gnome3.dconf.lib}/lib/gio/modules" ];
+   };
+ 
+ }
