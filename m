@@ -1,30 +1,36 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update default.nix
-Date: Mon, 19 Aug 2019 12:27:33 +0000
-Message-ID: <66909.patch.5cf3c8defec4@nixpkgs.nixlore.dev>
-In-Reply-To: <66909@nixpkgs.nixlore.dev>
-References: <66909@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Boto3 upp
+Date: Mon, 19 Aug 2019 12:28:38 +0000
+Message-ID: <66910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66909/commits/5cf3c8defec4774790c33a322c01264504cb2a85
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66910
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/umockdev/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
-index 6c04ffa4fedc..6a2285563064 100644
---- a/pkgs/development/libraries/umockdev/default.nix
-+++ b/pkgs/development/libraries/umockdev/default.nix
-@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./fix-test-paths.patch
-+    # https://github.com/NixOS/nixpkgs/commit/9960a2be9b32a6d868046c5bfa188b9a0dd66682#commitcomment-34734461
-     ./disable-failed-test.patch
-     # https://github.com/martinpitt/umockdev/pull/93
-     (fetchpatch {
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66910
+base-commit: e1dc295c4db895f2efc3c325dd6628e48f9185c5
