@@ -1,27 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/xfce4-14: init
-Date: Mon, 19 Aug 2019 14:59:03 +0000
-Message-ID: <66859.rc315257622@nixpkgs.nixlore.dev>
-In-Reply-To: <66859.patch.ae1cb0bdf98a@nixpkgs.nixlore.dev>
-References: <66859@nixpkgs.nixlore.dev> <66859.patch.ae1cb0bdf98a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kronometer: name -> pname, version
+Date: Mon, 19 Aug 2019 14:59:25 +0000
+Message-ID: <66935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66859#discussion_r315257622
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66935
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/xfce4-14.nix b/nixos/modules/services/x11/desktop-managers/xfce4-14.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +      { assertion = (config.services.xserver.desktopManager.xfce.enable == false);
-> +        message = "You cannot enable both Xfce 4.12 and Xfce 4.14. Please use either services.xserver.desktopManager.xfce4-14.enable or services.xserver.desktopManager.xfce.enable standalone.";
-> +      }
-> +    ];
-> +
-> +    environment.systemPackages = with pkgs.xfce4-14 // pkgs; [
-> +      glib # for gsettings
-> +      gtk2.out # gtk-update-icon-cache
 
-Do we need this?
+###### Motivation for this change
+
+Minor cleanup - should go into staging with the other kde changes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/66935
+base-commit: 6141829b4da38792e8d8e03e79d033b1151d5163
