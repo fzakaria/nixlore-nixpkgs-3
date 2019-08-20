@@ -1,27 +1,16 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keeperrl: init at alpha28
-Date: Tue, 20 Aug 2019 21:06:09 +0000
-Message-ID: <67076.rc315903239@nixpkgs.nixlore.dev>
-In-Reply-To: <67076.patch.7823a68d2a96@nixpkgs.nixlore.dev>
-References: <67076@nixpkgs.nixlore.dev> <67076.patch.7823a68d2a96@nixpkgs.nixlore.dev>
+Subject: Re: pants: No module named 'wheel.install'
+Date: Tue, 20 Aug 2019 21:07:30 +0000
+Message-ID: <67122.c523195178@nixpkgs.nixlore.dev>
+In-Reply-To: <67122@nixpkgs.nixlore.dev>
+References: <67122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67076#discussion_r315903239
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67122#issuecomment-523195178
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/keeperrl/default.nix b/pkgs/games/keeperrl/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    sha256 = "0115pxdzdyma2vicxgr0j21pp82gxdyrlj090s8ihp0b50f0nk53";
-> +  } else null;
-> +
-> +  sourceRoot = "source";
-> +
-> +  srcs = [free-src] ++ lists.optional unfree_assets assets;
-> +
-> +  postUnpack = strings.optionalString unfree_assets ''
-
-same here, `strings` is unnecessary
+This package, (I think it's this package) has been marked as broken
+* https://github.com/NixOS/nixpkgs/commit/9dc262c65964f481fe22b2651f5a2e79072c6a90
