@@ -1,15 +1,15 @@
-From: "mirh" <mirh@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build fails with 8GB space on /tmp - No space left on device
-Date: Tue, 20 Aug 2019 12:05:51 +0000
-Message-ID: <54707.c522983574@nixpkgs.nixlore.dev>
-In-Reply-To: <54707@nixpkgs.nixlore.dev>
-References: <54707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-logstash: init at 0.4.6
+Date: Tue, 20 Aug 2019 20:38:17 +0000
+Message-ID: <54975.c523184907@nixpkgs.nixlore.dev>
+In-Reply-To: <54975@nixpkgs.nixlore.dev>
+References: <54975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54707#issuecomment-522983574
-X-GitHub-Login: mirh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54975#issuecomment-523184907
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, it would make sense to have a free space check in either scenario.
+Are there any updates on this pull request, please?
