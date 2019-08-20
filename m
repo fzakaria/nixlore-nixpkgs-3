@@ -1,17 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rivalcfg: init at 3.6.0
-Date: Tue, 20 Aug 2019 09:07:53 +0000
-Message-ID: <66534.c522925932@nixpkgs.nixlore.dev>
-In-Reply-To: <66534@nixpkgs.nixlore.dev>
-References: <66534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
+Date: Tue, 20 Aug 2019 10:04:08 +0000
+Message-ID: <66540.c522946035@nixpkgs.nixlore.dev>
+In-Reply-To: <66540@nixpkgs.nixlore.dev>
+References: <66540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66534#issuecomment-522925932
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#issuecomment-522946035
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think dropping the module is necessary, but instead include a simple module which adds the package to `udev.packages` and `environment.systemPackages`
+@JustinLovinger fair enough. I thought I'd at least give it a try.
 
-A bit like https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/light.nix
+Who were you working with on IRC? I'd like them to give this a review.
