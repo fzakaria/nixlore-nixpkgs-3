@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ejabberd: 19.05 -> 19.08
-Date: Tue, 20 Aug 2019 09:36:33 +0000
-Message-ID: <66215.c522936394@nixpkgs.nixlore.dev>
-In-Reply-To: <66215@nixpkgs.nixlore.dev>
-References: <66215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
+Date: Tue, 20 Aug 2019 11:38:56 +0000
+Message-ID: <66274.c522974539@nixpkgs.nixlore.dev>
+In-Reply-To: <66274@nixpkgs.nixlore.dev>
+References: <66274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66215#issuecomment-522936394
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#issuecomment-522974539
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test ejabberd
+Hm, just noticed that `services.postgresql.ensureDatabases` isn't in stable, so the backwards compatibility stuff I implemented is probably not necessary. I'll get rid of it.
