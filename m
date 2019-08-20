@@ -1,27 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/xfce4-14: init
-Date: Tue, 20 Aug 2019 16:13:00 +0000
-Message-ID: <66859.rc315779987@nixpkgs.nixlore.dev>
-In-Reply-To: <66859.rc315257622@nixpkgs.nixlore.dev>
-References: <66859@nixpkgs.nixlore.dev> <66859.rc315257622@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 16:14:08 +0000
+Message-ID: <66859.rc315780489@nixpkgs.nixlore.dev>
+In-Reply-To: <66859.rc315661129@nixpkgs.nixlore.dev>
+References: <66859@nixpkgs.nixlore.dev> <66859.rc315661129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66859#discussion_r315779987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66859#discussion_r315780489
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/xfce4-14.nix b/nixos/modules/services/x11/desktop-managers/xfce4-14.nix
-> @@ -0,0 +1,159 @@
+> diff --git a/pkgs/desktops/xfce4-14/default.nix b/pkgs/desktops/xfce4-14/default.nix
+> @@ -110,4 +108,10 @@ makeScope newScope (self: with self; {
 > [...]
-> +      { assertion = (config.services.xserver.desktopManager.xfce.enable == false);
-> +        message = "You cannot enable both Xfce 4.12 and Xfce 4.14. Please use either services.xserver.desktopManager.xfce4-14.enable or services.xserver.desktopManager.xfce.enable standalone.";
-> +      }
-> +    ];
+>  
+>    xfce4-windowck-plugin = callPackage ../xfce/panel-plugins/xfce4-windowck-plugin.nix { };
 > +
-> +    environment.systemPackages = with pkgs.xfce4-14 // pkgs; [
-> +      glib # for gsettings
-> +      gtk2.out # gtk-update-icon-cache
+> +
+> +  ## ALIASES
+> +
+> +  # added 2019-08-18
+> +  xfce4-mixer = throw "deprecated 2019-08-18: obsoleted by xfce4-pulseaudio-plugin";
 
-I assumed it might've been possible since things still, although optionally, want gtk2?
+I think the panel plugins are loaded from `/run/current-system/sw` so `nix-env` wouldn't have been supported.
