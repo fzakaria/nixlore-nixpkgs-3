@@ -1,27 +1,29 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keeperrl: init at alpha28
-Date: Tue, 20 Aug 2019 21:38:03 +0000
-Message-ID: <67076.rc315915202@nixpkgs.nixlore.dev>
-In-Reply-To: <67076.rc315900480@nixpkgs.nixlore.dev>
-References: <67076@nixpkgs.nixlore.dev> <67076.rc315900480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.yamllint: 1.16.0 -> 1.17.0
+Date: Tue, 20 Aug 2019 21:39:13 +0000
+Message-ID: <67116.r277455984@nixpkgs.nixlore.dev>
+In-Reply-To: <67116@nixpkgs.nixlore.dev>
+References: <67116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67076#discussion_r315915202
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67116#pullrequestreview-277455984
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/keeperrl/default.nix b/pkgs/games/keeperrl/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +with stdenv.lib;
-> +
-> +let
-> +  pname = "keeperrl";
-> +
-> +in stdenv.mkDerivation rec {
-> +  name = "${pname}-${version}";
+Approved.
 
-I think that is a further reason to get rid of name here, and potentially `assets` should be defined in a let clause at the top because I think it is quite unclear atm
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
+leaf package
+
+```
+[4 built, 2 copied (0.3 MiB), 0.1 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/67116
+2 package were build:
+python27Packages.yamllint python37Packages.yamllint
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
