@@ -1,49 +1,27 @@
-From: "Emily" <vcs@emily.moe>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] libftdi: extend platforms and fix on Darwin
-Date: Tue, 20 Aug 2019 05:01:59 +0000
-Message-ID: <67022.patch.5ef0de236859@nixpkgs.nixlore.dev>
-In-Reply-To: <67022@nixpkgs.nixlore.dev>
-References: <67022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Enable work variant firewall with iptables-compat
+Date: Tue, 20 Aug 2019 05:03:13 +0000
+Message-ID: <66953.rc315507345@nixpkgs.nixlore.dev>
+In-Reply-To: <66953.rc315472432@nixpkgs.nixlore.dev>
+References: <66953@nixpkgs.nixlore.dev> <66953.rc315472432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67022/commits/5ef0de236859f8de6ca1bab5b59ec7f3cc077c7a
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953#discussion_r315507345
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libftdi/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -31,21 +31,35 @@ in
+> [...]
+>  
+> +      package = mkOption {
+> +        default = pkgs.fail2ban;
+> +        type = types.package;
+> +        description = "The fail2ban package to use for running the fail2ban service.";
+> +      };
+> +
+> +      packageFirewall = mkOption {
 
-diff --git a/pkgs/development/libraries/libftdi/default.nix b/pkgs/development/libraries/libftdi/default.nix
-index 74b87a46ef0a..08ec1d84a3f0 100644
---- a/pkgs/development/libraries/libftdi/default.nix
-+++ b/pkgs/development/libraries/libftdi/default.nix
-@@ -1,6 +1,6 @@
- {stdenv, fetchurl, libusb}:
- 
--stdenv.mkDerivation rec {
-+with stdenv; mkDerivation rec {
-   name = "libftdi-0.20";
- 
-   src = fetchurl {
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
- 
-   # Hack to avoid TMPDIR in RPATHs.
-   preFixup = ''rm -rf "$(pwd)" '';
--  configureFlags = [ "--with-async-mode" ];
-+  configureFlags = lib.optional (!isDarwin) [ "--with-async-mode" ];
- 
-   # allow async mode. from ubuntu. see:
-   #   https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/trusty/libftdi/trusty/view/head:/debian/patches/04_async_mode.diff
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "A library to talk to FTDI chips using libusb";
-     homepage = https://www.intra2net.com/en/developer/libftdi/;
--    license = stdenv.lib.licenses.lgpl21;
--    platforms = stdenv.lib.platforms.linux;
-+    license = lib.licenses.lgpl21;
-+    platforms = lib.platforms.all;
-   };
- }
+Without this parameter fail2ban will access the package pkgs.iptables directly. And we need to use pkgs.iptables-compat. Also then use pkgs.nftables (need change actions to nftables-multiport)
