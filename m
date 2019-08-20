@@ -1,36 +1,58 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xdis: 4.0.1 -> 4.0.3
-Date: Tue, 20 Aug 2019 22:31:10 +0000
-Message-ID: <67133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.xdis: 4.0.1 -> 4.0.3
+Date: Tue, 20 Aug 2019 22:31:11 +0000
+Message-ID: <67133.patch.061b65489f24@nixpkgs.nixlore.dev>
+In-Reply-To: <67133@nixpkgs.nixlore.dev>
+References: <67133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67133/commits/061b65489f241d460125ded593a2302111092f38
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken while reviewing a few other packages
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67133
-base-commit: e2b47524a38f74d14015700c287a78c9fd00b215
+ .../python-modules/xdis/default.nix            | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+index e5d06a3c6943..5fc7f55d4197 100644
+--- a/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/xdis/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
++{ lib, buildPythonPackage, fetchFromGitHub
++, click
+ , pytest
+ , six
+-, click
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "xdis";
+-  version = "4.0.1";
++  version = "4.0.3";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1ifakxxawyxw4w4p58m4xdc0c955miqyaq3dfbl386ipw0f50kyz";
++  src = fetchFromGitHub {
++    owner = "rocky";
++    repo = "python-xdis";
++    rev = version;
++    sha256 = "1h4j8hincf49zyd0rvn4bh0ypj8836y8vz3d496ycb9gjzkr6044";
+   };
+ 
+   checkInputs = [ pytest ];
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     make check
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Python cross-version byte-code disassembler and marshal routines";
+     homepage = https://github.com/rocky/python-xdis/;
+     license = licenses.gpl2;
