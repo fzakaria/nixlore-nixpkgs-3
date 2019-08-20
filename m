@@ -1,22 +1,36 @@
-From: "christian-marie" <christian-marie@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Does runInLinuxVM really need "kvm" in systemFeatures?
-Date: Tue, 20 Aug 2019 13:03:13 +0000
-Message-ID: <67079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liburing: bump to 0.1 tag + some extra patches
+Date: Tue, 20 Aug 2019 13:19:56 +0000
+Message-ID: <67080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67079
-X-GitHub-Login: christian-marie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67080
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to build docker images on a hydra build server that doesn't have KVM support; the build job is never scheduled as "kvm" is propagated as a requiredSystemFeature via dockerTools.buildImage.runAsRoot: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/vm/default.nix#L302
+Normally changing the version of the tag in this manner would be nasty
+for users -- `nix-env -u` would not see this as an upgrade on the
+channel, for instance, if you had a previous version installed. But
+liburing is a *library* and does not really come included with any
+useful end-user tools. Most cases will use it directly as a build
+dependency, in which case, an appropriate rebuild will happen anyway.
 
-One year ago the same build server was successfully building .ovf artefacts, which I assume used runInLinuxVM; I suspect that qemu falls back to emulation if missing KVM support.
+This also re-introduces AArch64 builds, which was previously broken due
+to some internal changes requiring memory barrier support. In a twist of
+fate, however, this was later broken by another patch, which was written
+to fix a *different* regression for users. So we simply apply both of
+these patches, as well as a third patch that re-fixes AArch64 support,
+which I will submit upstream to Jens. Life is never easy.
 
-I can successfully build the docker layers locally after removing all kvm kernel modules and removing /dev/kvm. This was surprising to me as I was under the impression that the systemFeatures came from here: https://github.com/NixOS/nix/blob/fb35aaa42295940ca8dbfef17b081729636f9775/src/libstore/globals.cc#L101
+###### Things done
 
-Nevertheless, this local test along with the previous year's successful .ovf build leades me to believe that the KVM requirement may be superflous. Is there some way I can work around this without patching build-support to remove the requirement?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] other Linux distributions
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67079
+GitHub: https://github.com/NixOS/nixpkgs/pull/67080
+base-commit: 151d86c4554d810c3b6a3b89379a7585f16d37c3
