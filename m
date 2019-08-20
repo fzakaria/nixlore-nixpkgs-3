@@ -1,15 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhubctl: init at unstable-2019-07-31
-Date: Tue, 20 Aug 2019 09:57:22 +0000
-Message-ID: <67053.c522943676@nixpkgs.nixlore.dev>
-In-Reply-To: <67053@nixpkgs.nixlore.dev>
-References: <67053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/systemd: enable systemd cgroup accounting by default
+Date: Tue, 20 Aug 2019 10:03:30 +0000
+Message-ID: <66984.r277060440@nixpkgs.nixlore.dev>
+In-Reply-To: <66984@nixpkgs.nixlore.dev>
+References: <66984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67053#issuecomment-522943676
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66984#pullrequestreview-277060440
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build uhubctl
+Approved.
+
+I tested it using the provided tests and can verify that the option and tests work!
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
