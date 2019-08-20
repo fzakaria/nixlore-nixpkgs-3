@@ -1,15 +1,16 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Tue, 20 Aug 2019 04:51:56 +0000
-Message-ID: <65222.c522852103@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 05:06:39 +0000
+Message-ID: <65222.c522854844@nixpkgs.nixlore.dev>
 In-Reply-To: <65222@nixpkgs.nixlore.dev>
 References: <65222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-522852103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-522854844
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test mysql-backup mysql-replication
+@GrahamcOfBorg test mysqlBackup mysqlReplication
+@GrahamcOfBorg test gitea mysql
