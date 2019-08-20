@@ -1,39 +1,29 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] All available translations added for libreoffice-fresh and libreoffice-still
-Date: Tue, 20 Aug 2019 21:56:35 +0000
-Message-ID: <67128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapid-photo-downloader: 0.9.15 -> 0.9.16
+Date: Tue, 20 Aug 2019 21:58:17 +0000
+Message-ID: <67126.r277463930@nixpkgs.nixlore.dev>
+In-Reply-To: <67126@nixpkgs.nixlore.dev>
+References: <67126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67128
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67126#pullrequestreview-277463930
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ATTN: Pull req resubmitted due to https://github.com/NixOS/nixpkgs/pull/66975 closed by mistake.
+Approved.
 
-###### Motivation for this change
+`nix-review` passes on NixOS
+diff LGTM
+binaries seem to work
+leaf package
 
-I would like all available translations added for libreoffice-fresh and libreoffice-still to be added
+```
+[3 built, 1 copied (12.9 MiB), 1.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/67126
+1 package were build:
+rapid-photo-downloader
+```
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-Michael Raskin <7c6f434c@mail.ru>
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/67128
-base-commit: 8b57a7573c04cc02b86228bc263afe16bc3fe748
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
