@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
-Date: Tue, 20 Aug 2019 19:27:38 +0000
-Message-ID: <65480.rc315864055@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 19:35:42 +0000
+Message-ID: <65480.rc315867103@nixpkgs.nixlore.dev>
 In-Reply-To: <65480.rc315803386@nixpkgs.nixlore.dev>
 References: <65480@nixpkgs.nixlore.dev> <65480.rc315803386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#discussion_r315864055
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#discussion_r315867103
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,20 +19,8 @@ Content-Transfer-Encoding: 8bit
 > +, cmake, kio, plasma-framework, qttools
 > +, webviewProvider ? null
 
-Yes, you can check if they are `null`, but that's not a good way to do it. `callPackage` could "accidentally" pass a non-null value and enable a feature the user doesn't want enabled.
+> If the differences between the webview implementations aren't important, it may also be reasonable to just choose one and not offer the choice.
 
-You could for example have
+IMO the difference is rather significant, both webview packages are pretty big so a user may wish to choose the implementation that he uses with other packages as well.
 
-```
-{ webviewPackage ? packageA
-, enableWebview ? true
-, ...
-}:
-```
-
-Or alternatively default to `null` but add
-```
-assert enableWebview -> webviewPackage != null
-```
-
-If the differences between the webview implementations aren't important, it may also be reasonable to just choose one and not offer the choice.
+I'm not sure I understood your suggestion. Could you please give a fuller example / diff? Thanks.
