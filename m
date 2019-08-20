@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/xfce4-14: init
-Date: Tue, 20 Aug 2019 16:21:35 +0000
-Message-ID: <66859.rc315783979@nixpkgs.nixlore.dev>
-In-Reply-To: <66859.rc315661129@nixpkgs.nixlore.dev>
-References: <66859@nixpkgs.nixlore.dev> <66859.rc315661129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.elementpath: 1.1.8 -> 1.2.0
+Date: Tue, 20 Aug 2019 16:22:16 +0000
+Message-ID: <67048.r277287761@nixpkgs.nixlore.dev>
+In-Reply-To: <67048@nixpkgs.nixlore.dev>
+References: <67048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66859#discussion_r315783979
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67048#pullrequestreview-277287761
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/xfce4-14/default.nix b/pkgs/desktops/xfce4-14/default.nix
-> @@ -110,4 +108,10 @@ makeScope newScope (self: with self; {
-> [...]
->  
->    xfce4-windowck-plugin = callPackage ../xfce/panel-plugins/xfce4-windowck-plugin.nix { };
-> +
-> +
-> +  ## ALIASES
-> +
-> +  # added 2019-08-18
-> +  xfce4-mixer = throw "deprecated 2019-08-18: obsoleted by xfce4-pulseaudio-plugin";
+this is seems to break 3 packages, I would hold off
 
-Hmm, I misremembered. The issue was with `trace`: https://github.com/NixOS/nixpkgs/pull/19315
+PR
+```
+[3 built (2 failed), 6 copied (3.8 MiB), 0.5 MiB DL]
+error: build of '/nix/store/fynzim2q7igmj4lziskzyg7nks1nxzx0-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/67048
+4 package failed to build:
+python27Packages.xmlschema python37Packages.fints python37Packages.sepaxml python37Packages.xmlschema
+
+2 package were build:
+python27Packages.elementpath python37Packages.elementpath
+```
+master
+```
+[16:07:54] jon@jon-workstation ~/projects/nixpkgs (master)
+$ nix build -f . python27Packages.xmlschema python37Packages.fints python37Packages.sepaxml python37Packages.xmlschema
+[6 copied (5.3 MiB), 0.9 MiB DL]
+```
