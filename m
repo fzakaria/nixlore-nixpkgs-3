@@ -1,25 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodelife: init at 0.8.3.93
-Date: Tue, 20 Aug 2019 16:16:32 +0000
-Message-ID: <67067.rc315781646@nixpkgs.nixlore.dev>
-In-Reply-To: <67067.rc315767422@nixpkgs.nixlore.dev>
-References: <67067@nixpkgs.nixlore.dev> <67067.rc315767422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2: update create-amis script
+Date: Tue, 20 Aug 2019 16:33:18 +0000
+Message-ID: <67088.c523093834@nixpkgs.nixlore.dev>
+In-Reply-To: <67088@nixpkgs.nixlore.dev>
+References: <67088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67067#discussion_r315781646
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67088#issuecomment-523093834
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/kodelife/default.nix b/pkgs/applications/graphics/kodelife/default.nix
-> @@ -0,0 +1,53 @@
-> +{ stdenv
-> +, fetchzip
-> +, alsaLib
-> +, glib
-> +, gst_all_1
-> +, libGLU_combined
-> +, xlibs
-
-Fixed in 8492dfeaba2569f3eba6e910ecd970d7ed45e028
+There's some overlap with my changes in #62042
