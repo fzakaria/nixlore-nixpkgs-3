@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.Wand: 0.5.5 -> 0.5.6
-Date: Tue, 20 Aug 2019 17:57:36 +0000
-Message-ID: <67102.r277340463@nixpkgs.nixlore.dev>
-In-Reply-To: <67102@nixpkgs.nixlore.dev>
-References: <67102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update globin's maintained drvs
+Date: Tue, 20 Aug 2019 17:57:48 +0000
+Message-ID: <67103.merged.1566323868@nixpkgs.nixlore.dev>
+In-Reply-To: <67103@nixpkgs.nixlore.dev>
+References: <67103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67102#pullrequestreview-277340463
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67103
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-
-```
-[6 built, 4 copied (18.6 MiB), 7.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67102
-4 package were build:
-python27Packages.SQLAlchemy-ImageAttach python27Packages.Wand python37Packages.SQLAlchemy-ImageAttach python37Packages.Wand
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 8c0786babe5599dfb03cbdf34dffa78a855d7f4d.
