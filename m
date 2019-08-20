@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
-Date: Tue, 20 Aug 2019 16:58:23 +0000
-Message-ID: <65480.rc315799884@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 17:00:49 +0000
+Message-ID: <65480.rc315800912@nixpkgs.nixlore.dev>
 In-Reply-To: <65480.patch.6484a7339b06@nixpkgs.nixlore.dev>
 References: <65480@nixpkgs.nixlore.dev> <65480.patch.6484a7339b06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#discussion_r315799884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#discussion_r315800912
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,26 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +
-> +mkDerivation rec {
-> +  version = "0.9.1";
-> +  pname = "syncthingtray";
-> +
-> +  src = fetchFromGitHub {
-> +    owner  = "Martchus";
 > +    repo   = pname;
+> +    rev    = "v${version}";
+> +    sha256 = "0ijwpwlwwbfh9fdfbwz6dgi6hpmaav2jm56mzxm6as50iwnb59fx";
+> +  };
+> +
+> +  buildInputs = [ qtbase cpp-utilities qtutilities webviewProvider jsProvider ] 
+> +    ++ lib.optional enableKioPluginSupport kio
+> +    ++ lib.optional enablePlasmoidSupport [ extra-cmake-modules plasma-framework ]
 
-I'd personally not use `pname` here. Its not at all important and a matter of taste, but I'll explain my reasoning anyway and you can change it if you agree (or don't).
+This doesn't look right. `lib.optional` only  takes one argument and implicitly wraps it in a list, so
 
-I think there's a difference between values that just happen to be the same and values that refer to the same concept. I prefer to only use the same variable in the second case. The simple litmus test is to ask yourself "do these two concepts change together?", which is not the case here. In the future we may want to change the package name (although that's rare), but the repo would presumably remain the same. Or we may want to move to a fork with a different repository name, but the package name should remain the same. So I'd just write `repo = "synthingtray"`.
+```
+   lib.optional true attribute
+```
 
-Also I think you shouldn't vertically align on equal signs, as it just messes with git diffs and merges. But this is part of the "my personal opinion, feel free to ignore" rant ;)
+is equivalent to
+
+```
+   lib.optionals true [attribute]
+```
+
+In my opinion you should just always use `lib.optionals` and `lib.optional` should never have been added, but :man_shrugging: 
+In either case, `lib.optional` with a list as the second argument is most likely wrong.
