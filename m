@@ -1,38 +1,40 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agdaIowaStdlib: 1.4.0 -> 1.5.0, also agdaPrelude update
-Date: Tue, 20 Aug 2019 14:36:26 +0000
-Message-ID: <67087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agdaIowaStdlib: 1.4.0 -> 1.5.0
+Date: Tue, 20 Aug 2019 14:36:27 +0000
+Message-ID: <67087.patch.d215144cc929@nixpkgs.nixlore.dev>
+In-Reply-To: <67087@nixpkgs.nixlore.dev>
+References: <67087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67087/commits/d215144cc9296aaa94fc39a67c7053403f1f1b55
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-agdaIowaStdlib: https://hydra.nixos.org/build/98831905
-agdaPrelude: https://hydra.nixos.org/build/98865987
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Fuuzetsu @mpickering
-
+https://hydra.nixos.org/build/98831905
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67087
-base-commit: bc185504caf67ce70119da6e631df98ce5d04aca
+ pkgs/development/libraries/agda/agda-iowa-stdlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/agda/agda-iowa-stdlib/default.nix b/pkgs/development/libraries/agda/agda-iowa-stdlib/default.nix
+index 3ab4ed3e9623..e2d64841985c 100644
+--- a/pkgs/development/libraries/agda/agda-iowa-stdlib/default.nix
++++ b/pkgs/development/libraries/agda/agda-iowa-stdlib/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, agda, fetchFromGitHub }:
+ 
+ agda.mkDerivation (self: rec {
+-  version = "1.4.0";
++  version = "1.5.0";
+   name = "agda-iowa-stdlib-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "cedille";
+     repo  = "ial";
+     rev = "v${version}";
+-    sha256 = "1gwxpybxwdj5ipbb3gapm7r5hfl3g6sj9kp13954pdmx8d5b0gma";
++    sha256 = "0dlis6v6nzbscf713cmwlx8h9n2gxghci8y21qak3hp18gkxdp0g";
+   };
+ 
+   sourceDirectories = [ "./." ];
