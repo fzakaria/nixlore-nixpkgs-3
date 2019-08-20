@@ -1,15 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic: override libunwind
-Date: Tue, 13 Aug 2019 16:47:04 +0000
-Message-ID: <65537.merged.1565714824@nixpkgs.nixlore.dev>
-In-Reply-To: <65537@nixpkgs.nixlore.dev>
-References: <65537@nixpkgs.nixlore.dev>
+Subject: Re: VBoxClient --clipboard terminates silently
+Date: Tue, 20 Aug 2019 17:04:41 +0000
+Message-ID: <65542.c523106099@nixpkgs.nixlore.dev>
+In-Reply-To: <65542@nixpkgs.nixlore.dev>
+References: <65542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65537
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65542#issuecomment-523106099
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 554a789403efbbeb8d096b6b77b7db2f8e5b7e08.
+Same problem here. I noticed that I also have duplicate VBoxClient processes running with --display, --seamless, and --draganddrop. I think there's supposed to only be one of each...
+```
+> ps ax | grep VirtualBox
+ 1126 ?        S      0:00 /nix/store/7qx6mzcxz3rm1bn8wbgm353y40bl9wy6-VirtualBox-GuestAdditions-6.0.10-4.19.67/bin/VBoxClient --display
+ 1127 ?        S      0:00 /nix/store/7qx6mzcxz3rm1bn8wbgm353y40bl9wy6-VirtualBox-GuestAdditions-6.0.10-4.19.67/bin/VBoxClient --display
+ 1132 ?        S      0:00 /nix/store/7qx6mzcxz3rm1bn8wbgm353y40bl9wy6-VirtualBox-GuestAdditions-6.0.10-4.19.67/bin/VBoxClient --seamless
+ 1133 ?        Sl     0:00 /nix/store/7qx6mzcxz3rm1bn8wbgm353y40bl9wy6-VirtualBox-GuestAdditions-6.0.10-4.19.67/bin/VBoxClient --seamless
+ 1138 ?        S      0:00 /nix/store/7qx6mzcxz3rm1bn8wbgm353y40bl9wy6-VirtualBox-GuestAdditions-6.0.10-4.19.67/bin/VBoxClient --draganddrop
+ 1139 ?        Sl     0:01 /nix/store/7qx6mzcxz3rm1bn8wbgm353y40bl9wy6-VirtualBox-GuestAdditions-6.0.10-4.19.67/bin/VBoxClient --draganddrop
+ 2721 pts/2    S+     0:00 grep VirtualBox
+```
