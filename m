@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] [19.03] gitlab updates
-Date: Tue, 20 Aug 2019 15:49:23 +0000
-Message-ID: <66622.c523076369@nixpkgs.nixlore.dev>
-In-Reply-To: <66622@nixpkgs.nixlore.dev>
-References: <66622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owl-lisp: 0.1.16 -> 0.1.19
+Date: Tue, 20 Aug 2019 16:02:47 +0000
+Message-ID: <67028.c523081888@nixpkgs.nixlore.dev>
+In-Reply-To: <67028@nixpkgs.nixlore.dev>
+References: <67028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66622#issuecomment-523076369
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67028#issuecomment-523081888
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather not break the gitlab vm tests on 19.03. will have a look later today, thanks for the pointer!
+@GrahamcOfBorg build owl-lisp
