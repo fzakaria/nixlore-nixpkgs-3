@@ -1,33 +1,37 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/systemd: enable systemd cgroup accounting by default
-Date: Tue, 20 Aug 2019 09:30:27 +0000
-Message-ID: <66984.c522934204@nixpkgs.nixlore.dev>
-In-Reply-To: <66984@nixpkgs.nixlore.dev>
-References: <66984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jormungandr: removing rustup
+Date: Tue, 20 Aug 2019 09:31:48 +0000
+Message-ID: <67051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66984#issuecomment-522934204
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67051
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas said in 2018:
+###### Motivation for this change
 
->I think having it false by default is ok, we can have a different discussion about it if we want to enable this or not and when.
+We do not require rustup anymore, therefore it won't be trying to create the .rustup.
 
-Source: https://github.com/NixOS/nixpkgs/pull/36772#issuecomment-376421699
+###### Things done
 
-So here we are.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For me, it's OK to have it just enabled when needed (e.g. for netdata). I havn't used it outside that.
+###### Notify maintainers
 
-But since Ubuntu, Fedora and Arch Linux have it enabled by default, we could enable it too by default for everyone. Or just desktop users.
+cc @
 
-Source: https://docs.netdata.cloud/collectors/cgroups.plugin/#monitoring-systemd-services
-
-And since systemd now enables some options by default, we should have at least enabled them. And why not all to provide the full feature to our users.
-
-Source: https://github.com/NixOS/nixpkgs/issues/29095#issuecomment-522609939
-
-Like said earlier, i had no performance issues, but i didn't measure the difference.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67051
+base-commit: fa12335f425808f53121713f501f3335878e6901
