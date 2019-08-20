@@ -1,12 +1,12 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qt5: init
-Date: Tue, 20 Aug 2019 03:04:14 +0000
-Message-ID: <66392.rc315489865@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 03:07:20 +0000
+Message-ID: <66392.rc315490368@nixpkgs.nixlore.dev>
 In-Reply-To: <66392.patch.1d0d69a214a8@nixpkgs.nixlore.dev>
 References: <66392@nixpkgs.nixlore.dev> <66392.patch.1d0d69a214a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66392#discussion_r315489865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66392#discussion_r315490368
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
 > @@ -0,0 +1,102 @@
 > [...]
+> +  cfg = config.qt5;
 > +
-> +      enable = mkEnableOption "Qt5 themeing configuration";
+> +  isQGnome = cfg.platformTheme == "gnome" && cfg.style == "adwaita";
+> +  isQtStyle = cfg.platformTheme == "gtk2" && cfg.style != "adwaita";
 > +
-> +      platformTheme = mkOption {
-> +        type = types.enum [
-> +          "gtk2"
-> +          "gnome"
-> +        ];
+> +  packages = if isQGnome then [ pkgs.qgnomeplatform pkgs.adwaita-qt ]
+> +    else if isQtStyle then [ pkgs.qtstyleplugins ]
+> +    else throw "`qt5.platformTheme` ${cfg.platformTheme} and `qt5.style` ${cfg.style} are not compatable.";
 
-What about other options, like qt5ct?
-
-```
-.../nixpkgs/nixpkgs $ nix-locate -r plugins/platformthemes.*.so | cut -d/ -f9 | sort -u
-KDEPlasmaPlatformTheme.so
-liblthemeengine.so
-libqdeepin.so
-libqgnomeplatform.so
-libqgtk2.so
-libqgtk3.so
-libqt5ct.so
-libqtlxqt.so
-libqflatpak.so
-libqxdgdesktopportal.so
-```
-
-(What exactly are [qxdgdesktopportal](https://github.com/qt/qtbase/tree/5.12/src/plugins/platformthemes/xdgdesktopportal) and qflatpak here? From a cursory look looks like it's an implementation detail for portals...)
+compatable → compatible
