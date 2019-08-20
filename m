@@ -1,19 +1,32 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.9.0 -> 1.10.1
-Date: Tue, 20 Aug 2019 12:46:02 +0000
-Message-ID: <67068.r277137865@nixpkgs.nixlore.dev>
-In-Reply-To: <67068@nixpkgs.nixlore.dev>
-References: <67068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keeperrl: init at alpha28
+Date: Tue, 20 Aug 2019 12:55:03 +0000
+Message-ID: <67076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67068#pullrequestreview-277137865
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67076
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+New package.
 
-LGTM :tiger:
+###### Things done
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67076
+base-commit: 4603dcc462c409447839979199728e630e39dd3e
