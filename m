@@ -1,32 +1,36 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please create a new repository nixpkgs-draft for imperfect packages
-Date: Tue, 20 Aug 2019 05:37:13 +0000
-Message-ID: <67026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] khal: build and install man page
+Date: Tue, 20 Aug 2019 05:39:03 +0000
+Message-ID: <66962.c522861371@nixpkgs.nixlore.dev>
+In-Reply-To: <66962@nixpkgs.nixlore.dev>
+References: <66962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67026
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66962#issuecomment-522861371
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have submitted a new package in the past https://github.com/NixOS/nixpkgs/pull/60666 and the amazingly nice maintainers @teto @symphorien  @alexarice  spoon fed me the steps which will make the PR worthy of inclusion. I couldn't afford to spend any more time on the project and hence I had to leave it there. I am also on a limited data and learned only yesterday from irc user spharelite that the repo could be upto 1.8GB. While I think that the current monorepo approach is probably *the* best approach by far, and responsible for rank #1 on repology, I also think that nix makes packaging too simple and hence there might be people besides me who don't go the extra mile to make it perfect.
+On Mon, 19 Aug 2019 22:07:52 -0700, Matthieu Coudron <notifications@github.com> wrote:
+> While at it maybe you could install https://github.com/pimutils/khal/blob/master/misc/khal.desktop else I will do it in a follow up PR
 
-Two more examples of this- https://www.reddit.com/r/NixOS/comments/cq8zdj/gtick_metronome/ and https://discourse.nixos.org/t/where-to-submit-nixpkgs-patch/3735
+I started, the following addition to postInstall should do the trick:
+```
+    # desktop
+    install -Dm755 misc/khal.desktop -t $out/share/applications
+```
+This doesn't work as-is however, since the current khal release doesn't
+have the `.desktop` file.
+Looks like someone we know was behind the PR adding it! ;)
 
-Besides, I have two other packages, both of which are in arch official repositories and not in nixpkgs lying in my custom nix config (because I cannot afford to spend any more time).
+Accordingly I may let you tackle this.  I'll give it a go..
 
-If there were a repository which would accept draft (under a free-for-all license), I think a lot of custom packages people have built using `import <nixpkgs>`  would show up.
+Maybe just fetchpatch the commit (in addition to snippet above),
+drop the patch when bumping khal?
 
-The repository would have a very loose structure-
-
-1) License in root dir.
-
-2) User created directory per project. Someone in their free time could go and take on, fix it and make it movable to nixpkgs and then delete it from there. The user created directory could have a README in a fixed format so it's easy to glance what needs to be done.
-
-I have created a repository with points I mentioned above- see- https://github.com/srgom/nixpkgs-draft. Please feel free to copy paste stuff from it into the new repo if you agree to create one.
-
-I don't have a discourse account so unforunately cannot discuss this idea there.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/67026
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/66962#issuecomment-522855013Non-text part: text/html
