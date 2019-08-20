@@ -1,38 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.plotly: 4.0.0 -> 4.1.0
-Date: Tue, 20 Aug 2019 18:34:19 +0000
-Message-ID: <67090.r277361419@nixpkgs.nixlore.dev>
-In-Reply-To: <67090@nixpkgs.nixlore.dev>
-References: <67090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trezord: add docs
+Date: Tue, 20 Aug 2019 18:34:30 +0000
+Message-ID: <67109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67090#pullrequestreview-277361419
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67109
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Add documentation for Trezor service.
 
-`nix-review` passes on NixOS (1 package broken on master)
-diff LGTM
+###### Things done
 
-```
-[8 built (2 failed), 77 copied (754.6 MiB), 105.1 MiB DL]
-error: build of '/nix/store/dny0z0ak0d6lgdzngzll2379wmhaisdk-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/67090
-2 package failed to build:
-python27Packages.cufflinks python37Packages.cufflinks
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-7 package were build:
-python27Packages.kmapper python27Packages.plotly python37Packages.kmapper python37Packages.optuna python37Packages.plotly python37Packages.scikit-tda theharvester
-```
-master:
-```
-$ nix build -f . python27Packages.cufflinks python37Packages.cufflinks
-...
-[0 built (1 failed), 2 copied (107.3 MiB), 5.5 MiB DL]
-error: build of '/nix/store/3v9mfa4rvka6k0a15d480m33vngh0q8x-python2.7-cufflinks-0.15.drv', '/nix/store/4shrb6aky5bzl90b2kn1h8lxb6ib5ibi-python3.7-cufflinks-0.15.drv' failed
-```
+###### Notify maintainers
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+cc @mmahut
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67109
+base-commit: cc2f671815c7998fc32fac3173164ecd70dd8076
