@@ -1,27 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Enable work variant firewall with iptables-compat
-Date: Tue, 20 Aug 2019 05:03:13 +0000
-Message-ID: <66953.rc315507345@nixpkgs.nixlore.dev>
-In-Reply-To: <66953.rc315472432@nixpkgs.nixlore.dev>
-References: <66953@nixpkgs.nixlore.dev> <66953.rc315472432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] khal: build and install man page
+Date: Tue, 20 Aug 2019 05:06:37 +0000
+Message-ID: <66962.rc315507877@nixpkgs.nixlore.dev>
+In-Reply-To: <66962.rc315505105@nixpkgs.nixlore.dev>
+References: <66962@nixpkgs.nixlore.dev> <66962.rc315505105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953#discussion_r315507345
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66962#discussion_r315507877
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -31,21 +31,35 @@ in
+> diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+> @@ -26,11 +26,16 @@ with python3.pkgs; buildPythonApplication rec {
 > [...]
+>    checkInputs = [ pytest ];
 >  
-> +      package = mkOption {
-> +        default = pkgs.fail2ban;
-> +        type = types.package;
-> +        description = "The fail2ban package to use for running the fail2ban service.";
-> +      };
+>    postInstall = ''
+> +    # zsh completion
+>      install -D misc/__khal $out/share/zsh/site-functions/__khal
 > +
-> +      packageFirewall = mkOption {
+> +    # man page
+> +    make -C doc man
 
-Without this parameter fail2ban will access the package pkgs.iptables directly. And we need to use pkgs.iptables-compat. Also then use pkgs.nftables (need change actions to nftables-multiport)
+doesn't seem like it https://github.com/pimutils/khal/blob/master/doc/Makefile
