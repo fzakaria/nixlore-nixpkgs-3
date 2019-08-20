@@ -1,12 +1,12 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sampler: init at 1.0.3
-Date: Tue, 20 Aug 2019 20:52:35 +0000
-Message-ID: <67036.rc315897733@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 20:52:59 +0000
+Message-ID: <67036.rc315897888@nixpkgs.nixlore.dev>
 In-Reply-To: <67036.patch.1104a9724efe@nixpkgs.nixlore.dev>
 References: <67036@nixpkgs.nixlore.dev> <67036.patch.1104a9724efe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67036#discussion_r315897733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67036#discussion_r315897888
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,26 @@
 > [...]
 > +
-> +  modSha256 = "0wgwnn50lrg6ix5ll2jdwi421wgqgsv4y9xd5hfj81kya3dxcbw0";
-> +
-> +  subPackages = [ "." ];
-> +
 > +  buildInputs = [ alsaLib ];
 > +
 > +  meta = with stdenv.lib; {
+> +    description = "Tool for shell commands execution, visualization and alerting";
+> +    homepage = "https://sampler.dev";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ uvnikita ];
 
-`stdenv` isn't used anywhere else so you could just have `lib` as an argument at the top and put `with lib;` here
+Do go modules usually have a platforms meta field?
