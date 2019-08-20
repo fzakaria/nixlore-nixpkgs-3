@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins-job-builder: 2.10.1 -> 3.0.1
-Date: Tue, 20 Aug 2019 19:35:13 +0000
-Message-ID: <67061.r277393174@nixpkgs.nixlore.dev>
-In-Reply-To: <67061@nixpkgs.nixlore.dev>
-References: <67061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.phonenumbers: 8.10.15 -> 8.10.16
+Date: Tue, 20 Aug 2019 19:35:43 +0000
+Message-ID: <67072.merged.1566329743@nixpkgs.nixlore.dev>
+In-Reply-To: <67072@nixpkgs.nixlore.dev>
+References: <67072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67061#pullrequestreview-277393174
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67072
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-leaf package
-executable seems to work
-
-```
-[3 built, 2 copied (0.2 MiB), 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67061
-1 package were build:
-jenkins-job-builder
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 05d186ffcafc578084db80409fb995d3b5bdb139.
