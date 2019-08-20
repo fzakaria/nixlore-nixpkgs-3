@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeoffice: init at 966
-Date: Tue, 20 Aug 2019 18:14:06 +0000
-Message-ID: <67105.rc315833129@nixpkgs.nixlore.dev>
-In-Reply-To: <67105.patch.760fe2226a16@nixpkgs.nixlore.dev>
-References: <67105@nixpkgs.nixlore.dev> <67105.patch.760fe2226a16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.urwid: 1.3.1 -> 2.0.1
+Date: Tue, 20 Aug 2019 18:14:37 +0000
+Message-ID: <67096.rc315833369@nixpkgs.nixlore.dev>
+In-Reply-To: <67096.rc315805421@nixpkgs.nixlore.dev>
+References: <67096@nixpkgs.nixlore.dev> <67096.rc315805421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67105#discussion_r315833129
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67096#discussion_r315833369
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/freeoffice/desktop_items.nix b/pkgs/applications/office/freeoffice/desktop_items.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
+> @@ -2,31 +2,13 @@
 > [...]
-> +    desktopName = "FreeOffice PlanMaker";
-> +    icon = "${pname}-pml.png";
-> +    categories = "Application;Office;SpreadSheet;";
-> +    exec = "${pname}-planmaker %F";
-> +    mimeType = "application/x-pmd;application/x-pmdx;application/x-pmv;application/excel;application/x-excel;application/x-ms-excel;application/x-msexcel;application/x-sylk;application/x-xls;application/xls;application/vnd.ms-excel;application/vnd.stardivision.calc;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.openxmlformats-officedocument.spreadsheetml.template;application/vnd.ms-excel.sheet.macroenabled.12;application/vnd.openxmlformats-officedocument.spreadsheetml.template;application/vnd.ms-excel.template.macroEnabled.12;application/x-dif;text/spreadsheet;text/csv;application/x-prn;application/vnd.ms-excel.sheet.binary.macroenabled.12";
-> +    extraEntries = ''
-> +      TryExec=${pname}-planmaker
-> +      StartupWMClass=tm
+> -     url = "https://github.com/floppym/urwid/commit/f68f2cf089cfd5ec45863baf59a91d5aeb0cf5c3.patch";
+> -     sha256 = "1b3vz7mrwz2bqvdwvbyv2j835f9lzapgw0j2km4sam76bxmgfpgq";
+> -   })
+> -  ];
+> -
+> -  postPatch = ''
+> -    # Several tests keep failing on Hydra
+> -    rm urwid/tests/test_vterm.py
 
-Do all the apps really have the same WM_CLASS?
+it is a major bump, they could have fixed some of their flakey tests
