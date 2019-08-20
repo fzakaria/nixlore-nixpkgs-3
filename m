@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "reanimus" <reanimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qt5: init
-Date: Tue, 20 Aug 2019 00:30:44 +0000
-Message-ID: <66392.c522804466@nixpkgs.nixlore.dev>
-In-Reply-To: <66392@nixpkgs.nixlore.dev>
-References: <66392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] roon-server: disable DynamicUser
+Date: Tue, 20 Aug 2019 01:46:11 +0000
+Message-ID: <66291.c522818488@nixpkgs.nixlore.dev>
+In-Reply-To: <66291@nixpkgs.nixlore.dev>
+References: <66291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66392#issuecomment-522804466
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66291#issuecomment-522818488
+X-GitHub-Login: reanimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Infinisil :sparkles: 
-
-@ttuegel Do you approve?
+Anything else I ought to clean up here?
