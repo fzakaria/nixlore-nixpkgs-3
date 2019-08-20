@@ -1,27 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.wsproto: 0.14.1 -> 0.15.0
-Date: Tue, 20 Aug 2019 21:59:35 +0000
-Message-ID: <67124.r277464483@nixpkgs.nixlore.dev>
-In-Reply-To: <67124@nixpkgs.nixlore.dev>
-References: <67124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 19.5 -> 19.6
+Date: Tue, 20 Aug 2019 22:00:41 +0000
+Message-ID: <67125.r277464918@nixpkgs.nixlore.dev>
+In-Reply-To: <67125@nixpkgs.nixlore.dev>
+References: <67125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67124#pullrequestreview-277464483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67125#pullrequestreview-277464918
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like they cut support for python2 with this release, we should freeze package
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+binary seems to work
+leaf package
 
 ```
-  ERROR: wsproto requires Python '>=3.6.1' but the running Python is 2.7.16
-cannot build derivation '/nix/store/vji98zwjcqshi87p08hmmygkln1znc7n-env.drv': 1 dependencies couldn't be built
-[6 built (1 failed), 3 copied (0.4 MiB), 0.1 MiB DL]
-error: build of '/nix/store/vji98zwjcqshi87p08hmmygkln1znc7n-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/67124
-1 package failed to build:
-python27Packages.wsproto
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/67125
+1 package were build:
+snd
+```
 
-5 package were build:
-mitmproxy python37Packages.fastapi python37Packages.starlette python37Packages.uvicorn python37Packages.wsproto```
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
