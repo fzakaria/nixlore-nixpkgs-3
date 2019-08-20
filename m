@@ -1,15 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libusb-compat: 0.1.5 -> 0.1.7 && change libusb source to GitHub
-Date: Mon, 19 Aug 2019 11:28:57 +0000
-Message-ID: <48434.c522529238@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 14:33:28 +0000
+Message-ID: <48434.c523043047@nixpkgs.nixlore.dev>
 In-Reply-To: <48434@nixpkgs.nixlore.dev>
 References: <48434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48434#issuecomment-522529238
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48434#issuecomment-523043047
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this pull request, please?
+`v0.1.7` still seems to be the most recent release, and changing the source to GitHub is probably a good idea. It appears there have been some changes on staging already, I'll see whether this PR still makes sense for `libusb1` and then rebase accordingly.
+
+---
+
+Forgot about this for a while, putting it on the top of my todo list.
