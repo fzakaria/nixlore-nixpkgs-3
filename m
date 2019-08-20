@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.node-semver: 0.6.1 -> 0.7.0
-Date: Tue, 20 Aug 2019 22:06:26 +0000
-Message-ID: <67058.merged.1566338786@nixpkgs.nixlore.dev>
-In-Reply-To: <67058@nixpkgs.nixlore.dev>
-References: <67058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.django-webpack-loader: 0.2.4 -> 0.6.0
+Date: Tue, 20 Aug 2019 22:07:02 +0000
+Message-ID: <67056.merged.1566338822@nixpkgs.nixlore.dev>
+In-Reply-To: <67056@nixpkgs.nixlore.dev>
+References: <67056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67056
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 581ce32933d3080669949b0cb7f390b0baaf0b86.
+Merged into master as aa9ee0ac689219b2e40b51856ffe764dbd5512b3.
