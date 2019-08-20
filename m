@@ -1,24 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
-Date: Tue, 20 Aug 2019 21:15:09 +0000
-Message-ID: <66274.rc315906575@nixpkgs.nixlore.dev>
-In-Reply-To: <66274.rc315694937@nixpkgs.nixlore.dev>
-References: <66274@nixpkgs.nixlore.dev> <66274.rc315694937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mpv: 0.1 -> 0.3.9
+Date: Tue, 20 Aug 2019 21:17:59 +0000
+Message-ID: <66351.c523198689@nixpkgs.nixlore.dev>
+In-Reply-To: <66351@nixpkgs.nixlore.dev>
+References: <66351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r315906575
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66351#issuecomment-523198689
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -92,14 +92,64 @@ in
->          '';
->        };
->  
-> -      ensureDatabases = mkOption {
-> -        type = types.listOf types.str;
-> +      createDatabases = mkOption {
-
-Hm, I'm not sure what you mean by that - in what way is it less reproducible than `ensureDatabases`?
+Thanks!
