@@ -1,111 +1,69 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tests for Haskell package fail with linker errors
-Date: Tue, 20 Aug 2019 06:43:10 +0000
-Message-ID: <67032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python37Packages.azure-cli-core: 2.0.69 -> 2.0.71
+Date: Tue, 20 Aug 2019 06:43:23 +0000
+Message-ID: <67033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67032
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67033
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-With the steps below I get
-```
-Preprocessing test suite 'lapack-test' for lapack-0.3.1..
-Building test suite 'lapack-test' for lapack-0.3.1..
-[ 1 of 24] Compiling Test.Format      ( test/Test/Format.hs, dist/build/lapack-test/lapack-test-tmp/Test/Format.o )
-[ 2 of 24] Compiling Test.Utility     ( test/Test/Utility.hs, dist/build/lapack-test/lapack-test-tmp/Test/Utility.o )
-[ 3 of 24] Compiling Test.Shape       ( test/Test/Shape.hs, dist/build/lapack-test/lapack-test-tmp/Test/Shape.o )
-[ 4 of 24] Compiling Test.Multiply    ( test/Test/Multiply.hs, dist/build/lapack-test/lapack-test-tmp/Test/Multiply.o )
-[ 5 of 24] Compiling Test.Logic       ( test/Test/Logic.hs, dist/build/lapack-test/lapack-test-tmp/Test/Logic.o )
-[ 6 of 24] Compiling Test.Generator   ( test/Test/Generator.hs, dist/build/lapack-test/lapack-test-tmp/Test/Generator.o )
-[ 7 of 24] Compiling Test.Symmetric   ( test/Test/Symmetric.hs, dist/build/lapack-test/lapack-test-tmp/Test/Symmetric.o )
-[ 8 of 24] Compiling Test.Singular    ( test/Test/Singular.hs, dist/build/lapack-test/lapack-test-tmp/Test/Singular.o )
-[ 9 of 24] Compiling Test.Indexed     ( test/Test/Indexed.hs, dist/build/lapack-test/lapack-test-tmp/Test/Indexed.o )
-[10 of 24] Compiling Test.Permutation ( test/Test/Permutation.hs, dist/build/lapack-test/lapack-test-tmp/Test/Permutation.o )
-[11 of 24] Compiling Test.Generic     ( test/Test/Generic.hs, dist/build/lapack-test/lapack-test-tmp/Test/Generic.o )
-[12 of 24] Compiling Test.Matrix      ( test/Test/Matrix.hs, dist/build/lapack-test/lapack-test-tmp/Test/Matrix.o )
-[13 of 24] Compiling Test.Example     ( test/Test/Example.hs, dist/build/lapack-test/lapack-test-tmp/Test/Example.o )
-[14 of 24] Compiling Test.Divide      ( test/Test/Divide.hs, dist/build/lapack-test/lapack-test-tmp/Test/Divide.o )
-[15 of 24] Compiling Test.Triangular  ( test/Test/Triangular.hs, dist/build/lapack-test/lapack-test-tmp/Test/Triangular.o )
-[16 of 24] Compiling Test.Square      ( test/Test/Square.hs, dist/build/lapack-test/lapack-test-tmp/Test/Square.o )
-[17 of 24] Compiling Test.Orthogonal  ( test/Test/Orthogonal.hs, dist/build/lapack-test/lapack-test-tmp/Test/Orthogonal.o )
-[18 of 24] Compiling Test.LowerUpper  ( test/Test/LowerUpper.hs, dist/build/lapack-test/lapack-test-tmp/Test/LowerUpper.o )
-[19 of 24] Compiling Test.Hermitian   ( test/Test/Hermitian.hs, dist/build/lapack-test/lapack-test-tmp/Test/Hermitian.o )
-[20 of 24] Compiling Test.Banded.Utility ( test/Test/Banded/Utility.hs, dist/build/lapack-test/lapack-test-tmp/Test/Banded/Utility.o )
-[21 of 24] Compiling Test.BandedHermitian ( test/Test/BandedHermitian.hs, dist/build/lapack-test/lapack-test-tmp/Test/BandedHermitian.o )
-[22 of 24] Compiling Test.Banded      ( test/Test/Banded.hs, dist/build/lapack-test/lapack-test-tmp/Test/Banded.o )
-[23 of 24] Compiling Test.Vector      ( test/Test/Vector.hs, dist/build/lapack-test/lapack-test-tmp/Test/Vector.o )
-[24 of 24] Compiling Main             ( test/Main.hs, dist/build/lapack-test/lapack-test-tmp/Main.o )
-Linking dist/build/lapack-test/lapack-test ...
-Undefined symbols for architecture x86_64:
-  "__gfortran_st_write", referenced from:
-      _xerbla_ in liblapack.a(xerbla.f.o)
-  "__gfortran_string_len_trim", referenced from:
-      _xerbla_ in liblapack.a(xerbla.f.o)
-  "__gfortran_transfer_character_write", referenced from:
-      _xerbla_ in liblapack.a(xerbla.f.o)
-  "__gfortran_transfer_integer_write", referenced from:
-      _xerbla_ in liblapack.a(xerbla.f.o)
-  "__gfortran_st_write_done", referenced from:
-      _xerbla_ in liblapack.a(xerbla.f.o)
-  "__gfortran_stop_string", referenced from:
-      _xerbla_ in liblapack.a(xerbla.f.o)
-  "__gfortran_concat_string", referenced from:
-      _cgesvd_ in liblapack.a(cgesvd.f.o)
-      _dgesvd_ in liblapack.a(dgesvd.f.o)
-      _sgesvd_ in liblapack.a(sgesvd.f.o)
-      _zgesvd_ in liblapack.a(zgesvd.f.o)
-      _chseqr_ in liblapack.a(chseqr.f.o)
-      _ctrtri_ in liblapack.a(ctrtri.f.o)
-      _cunmbr_ in liblapack.a(cunmbr.f.o)
-      ...
-ld: symbol(s) not found for architecture x86_64
-clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-`cc' failed in phase `Linker'. (Exit code: 1)
-builder for '/nix/store/x75j2l3wvmqsscfq1zyzryakmir3k7ck-lapack-0.3.1.drv' failed with exit code 1
-cannot build derivation '/nix/store/8yzs26byw80jhq84hzvml2dypjnn9caj-ghc-8.6.5-with-packages.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/8yzs26byw80jhq84hzvml2dypjnn9caj-ghc-8.6.5-with-packages.drv' failed
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. git clone https://github.com/idontgetoutmuch/lapack.git
-2. cd lapack/lapack
-3. git clone https://github.com/NixOS/nixpkgs.git
-4. nix-shell -I <path-to-nixpkgs>
+Semi-automatic update generated by https://github.com/ryantm/nixpkgs-update tools. This update was made based on information from https://repology.org/metapackage/python3.7-azure-cli-core/versions.
 
-**Expected behavior**
-I expect to get a shell in which I can invoke `ghci` and then `import qualified Numeric.LAPACK.Matrix as Matrix`.
+meta.description for python37Packages.azure-cli-core is: '"Next generation multi-platform command line experience for Azure"'.
 
-**Additional context**
-1. This fails on both macos and ubuntu.
-```
-Linking dist/build/lapack-test/lapack-test ...
-/nix/store/mgdjnsrkqgmxqjaqaxgqyqm7fwyi96fk-binutils-2.31.1/bin/ld: /nix/store/8qfdbhycf15g7i9pgj994lki5ijypzdd-liblapack-3.8.0/lib/liblapack.a(xerbla.f.o): undefined reference to symbol '_gfortran_string_len_trim@@GFORTRAN_7'
-/nix/store/mgdjnsrkqgmxqjaqaxgqyqm7fwyi96fk-binutils-2.31.1/bin/ld: /nix/store/mdpm4b2w8y5ybrv4rqyg98npvkwj7wg3-gfortran-7.4.0-lib/lib/libgfortran.so.4: error adding symbols: DSO missing from command line
-collect2: error: ld returned 1 exit status
-`cc' failed in phase `Linker'. (Exit code: 1)
-builder for '/nix/store/f5bhv09gwwf1h5w5v9cqjlizsq0hadvz-lapack-0.3.1.drv' failed with exit code 1
-cannot build derivation '/nix/store/3d31h7hhh9xvwv2pllw22bi5dapzsphk-ghc-8.6.5-with-packages.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/3d31h7hhh9xvwv2pllw22bi5dapzsphk-ghc-8.6.5-with-packages.drv' failed
-```
-2. If I comment out the test stanza in the .cabal file then everything builds and I can import the module `import qualified Numeric.LAPACK.Matrix as Matrix` as desired.
+meta.homepage for python37Packages.azure-cli-core is: '"https://github.com/Azure/azure-cli"
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+Checks done (click to expand)
+- built on NixOS
+- Warning: a test defined in `passthru.tests` did not pass
+
+- 0 of 0 passed binary check by having a zero exit code.
+- 0 of 0 passed binary check by having the new version present in output.
+- found 2.0.71 with grep in /nix/store/59c2pqf642ink7w26fx6nkj32xfvkpb4-python3.7-azure-cli-core-2.0.71
+- directory tree listing: https://gist.github.com/d4b382bbe2f783233bdb73390bc4a994
+
+- du listing: https://gist.github.com/8bd1f02783f48cf0269312f1090967c0
+
+Rebuild report (if merged into master) (click to expand)
+8 total rebuild path(s)
+
+2 package rebuild(s)
+
+2 x86_64-linux rebuild(s)
+2 i686-linux rebuild(s)
+2 x86_64-darwin rebuild(s)
+2 aarch64-linux rebuild(s)
+
+First fifty rebuilds by attrpath
+python27Packages.azure-cli-core
+python37Packages.azure-cli-core
+
+Instructions to test this update (click to expand)
+Either download from Cachix:
 ```
-sundials@sundials:~$ nix run nixpkgs.nix-info -c nix-info -m
-[1 copied, 0.0 MiB DL]
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.0-1024-azure, Ubuntu, 18.04.2 LTS (Bionic Beaver)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(sundials): `"nixpkgs-19.09pre186574.88d9f776091"`
- - nixpkgs: `/home/sundials/.nix-defexpr/channels/nixpkgs`
+nix-store -r /nix/store/59c2pqf642ink7w26fx6nkj32xfvkpb4-python3.7-azure-cli-core-2.0.71 \
+  --option binary-caches 'https://cache.nixos.org/ https://r-ryantm.cachix.org/' \
+  --option trusted-public-keys '
+  r-ryantm.cachix.org-1:gkUbLkouDAyvBdpBX0JOdIiD2/DP1ldF3Z3Y6Gqcc4c=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
 ```
+(r-ryantm's Cachix cache is only trusted for this store-path realization.)
+
+Or, build yourself:
+```
+nix-build -A python37Packages.azure-cli-core https://github.com/r-ryantm/nixpkgs/archive/583569ac54a19d1889f9b49cd668af8784c98481.tar.gz
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/59c2pqf642ink7w26fx6nkj32xfvkpb4-python3.7-azure-cli-core-2.0.71
+ls -la /nix/store/59c2pqf642ink7w26fx6nkj32xfvkpb4-python3.7-azure-cli-core-2.0.71/bin
+```
+cc @jonringer for testing.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67032
+GitHub: https://github.com/NixOS/nixpkgs/pull/67033
+base-commit: 8665cc4f20bd44abfec592dd964bb23dfe72b508
