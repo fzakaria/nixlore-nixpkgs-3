@@ -1,15 +1,16 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwacom: 0.33 -> 0.99.901
-Date: Tue, 20 Aug 2019 03:46:19 +0000
-Message-ID: <66961.c522841010@nixpkgs.nixlore.dev>
-In-Reply-To: <66961@nixpkgs.nixlore.dev>
-References: <66961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joypixels: init at 5.0.2
+Date: Tue, 20 Aug 2019 03:51:24 +0000
+Message-ID: <67014.c522841847@nixpkgs.nixlore.dev>
+In-Reply-To: <67014@nixpkgs.nixlore.dev>
+References: <67014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66961#issuecomment-522841010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67014#issuecomment-522841847
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird this is labeled a pre-release https://github.com/linuxwacom/libwacom/releases/tag/libwacom-0.99.901
+As for needing to disable `penultimate`, I'm pretty sure it's complicated story with fontconfig :smile: . Perhaps we need to fix the config somehow 
+* https://github.com/ttuegel/fontconfig-penultimate
