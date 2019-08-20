@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: 2.4.47 -> 2.4.48
-Date: Tue, 20 Aug 2019 19:27:37 +0000
-Message-ID: <66010.c523160547@nixpkgs.nixlore.dev>
-In-Reply-To: <66010@nixpkgs.nixlore.dev>
-References: <66010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/phpfpm: module cleanup
+Date: Tue, 20 Aug 2019 23:03:43 +0000
+Message-ID: <65706.c523228371@nixpkgs.nixlore.dev>
+In-Reply-To: <65706@nixpkgs.nixlore.dev>
+References: <65706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66010#issuecomment-523160547
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65706#issuecomment-523228371
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build openldap
+With the feature freeze coming up the need to merge this is rising. I'm hoping for some positive feedback in the next week, but if this is going to be merged it needs to happen before feature freeze. That being said if there are no more requests for change I'll be merging this within the next few days.
