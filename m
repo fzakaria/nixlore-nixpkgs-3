@@ -1,40 +1,58 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hakyll: patch Cabal file from upstream
-Date: Tue, 20 Aug 2019 11:17:55 +0000
-Message-ID: <67065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hakyll: patch Cabal file from upstream
+Date: Tue, 20 Aug 2019 11:17:56 +0000
+Message-ID: <67065.patch.d765c515ed20@nixpkgs.nixlore.dev>
+In-Reply-To: <67065@nixpkgs.nixlore.dev>
+References: <67065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67065/commits/d765c515ed208a675ba98233890aef535a1b43be
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continuation of #66833.
+hakyll complains about our QuickCheck version being too high. Upstream
+solved that problem already, so let's use that patch [0].
 
-Hakyll complains about our QuickCheck version being too high. Upstream
-solved that problem already, so let's use that [patch](https://github.com/jaspervdj/hakyll/pull/721).
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+[0] https://github.com/jaspervdj/hakyll/pull/721
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67065
-base-commit: 8a9b00f6d6676d5c899b39a5060b1a164a1fd480
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++--
+ .../haskell-modules/configuration-hackage2nix.yaml       | 1 -
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8c1e1f0191c1..f8ddab1023c6 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -149,11 +149,16 @@ self: super: {
+     else super.halive;
+ 
+   # Hakyll's tests are broken on Darwin (3 failures); and they require util-linux
+-  hakyll = if pkgs.stdenv.isDarwin
++  hakyll = appendPatch
++    (if pkgs.stdenv.isDarwin
+     then dontCheck (overrideCabal super.hakyll (drv: {
+       testToolDepends = [];
+     }))
+-    else super.hakyll;
++    else super.hakyll)
++    (pkgs.fetchpatch {
++      url = https://github.com/jaspervdj/hakyll/commit/25a4460b75b3c9f3ce339b3311b084d92994f5f1.patch;
++      sha256 = "sha256-F59WHt52LOKGsGoaD3LAIZFEMe9s9WHfGxQgSh9Q8uQ=";
++    });
+ 
+   double-conversion = if !pkgs.stdenv.isDarwin
+     then super.double-conversion
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 89f9df7faa56..52be6ef65211 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5360,7 +5360,6 @@ broken-packages:
+   - hakismet
+   - hakka
+   - hako
+-  - hakyll
+   - hakyll-agda
+   - hakyll-blaze-templates
+   - hakyll-contrib
