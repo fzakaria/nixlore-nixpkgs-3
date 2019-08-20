@@ -1,23 +1,27 @@
-From: "akamaus" <akamaus@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] added pythonPackages.tensorboardX
-Date: Tue, 20 Aug 2019 19:11:15 +0000
-Message-ID: <52939.rc315857697@nixpkgs.nixlore.dev>
-In-Reply-To: <52939.rc313370135@nixpkgs.nixlore.dev>
-References: <52939@nixpkgs.nixlore.dev> <52939.rc313370135@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 19:14:17 +0000
+Message-ID: <52939.rc315858831@nixpkgs.nixlore.dev>
+In-Reply-To: <52939@nixpkgs.nixlore.dev>
+References: <52939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52939#discussion_r315857697
-X-GitHub-Login: akamaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52939#discussion_r315858831
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
-> @@ -0,0 +1,28 @@
-> +{lib, fetchFromGitHub, buildPythonPackage, matplotlib, numpy, pillow, pytorch, protobuf, six, pytest, torchvision }:
+> diff --git a/pkgs/development/python-modules/crc32c/default.nix b/pkgs/development/python-modules/crc32c/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "ICRAR";
+> +    repo = "crc32c";
+> +    rev = "v${version}";
+> +    sha256 = "0c3wwxwkm7ax6lw5w053iw16izaqd6fq6j5185fnv8mg6liflaad";
+> +  };
 > +
-> +buildPythonPackage rec {
-> +  pname = "tensorboardx";
-> +  version = "1.6";
+> +  checkInputs = [ ];
 
-@mmahut, done. Library became even larger. I had to disable some tests. Most failed for spurious reasons, like "44100" vs "44100.0" in audioclip in serialized prototxt.
+Any reason to keep these around if they are empty?
