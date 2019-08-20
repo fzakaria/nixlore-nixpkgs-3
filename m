@@ -1,28 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.lark-parser: 0.7.2 -> 0.7.3
-Date: Tue, 20 Aug 2019 18:36:01 +0000
-Message-ID: <67084.r277362399@nixpkgs.nixlore.dev>
-In-Reply-To: <67084@nixpkgs.nixlore.dev>
-References: <67084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnome3.gnome-characters: correct entry point
+Date: Tue, 20 Aug 2019 18:37:30 +0000
+Message-ID: <67110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67084#pullrequestreview-277362399
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67110
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Fix #31168
 
-`nix-review` passes on NixOS
-diff LGTM
-leaf package
+@jtojnar Do you remember if this was an edge case or a general issue?
+If in general, maybe we could have a setup-hook to do this.
 
-```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67084
-2 package were build:
-python27Packages.lark-parser python37Packages.lark-parser
-```
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67110
+base-commit: caa1f4ab632ba49b9e2342a69370341f3442da78
