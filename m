@@ -1,15 +1,37 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia: 1.0.3 -> 1.0.4 and 1.1.0 -> 1.1.1
-Date: Tue, 20 Aug 2019 20:31:17 +0000
-Message-ID: <67099.merged.1566333077@nixpkgs.nixlore.dev>
-In-Reply-To: <67099@nixpkgs.nixlore.dev>
-References: <67099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xen: 4.8.3 -> 4.8.5, unbreak
+Date: Tue, 20 Aug 2019 20:34:22 +0000
+Message-ID: <67119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67099
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67119
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86d496fd76c5bc98570cfc0f07e8dbf2811e0c66.
+It was broken during GlusterFs upgrade: https://github.com/NixOS/nixpkgs/pull/66736
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @oxij @Shados
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67119
+base-commit: a4c06198032cf37d83c4e889cd5fd2cb1a7f25bc
