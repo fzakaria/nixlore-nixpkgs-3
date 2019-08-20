@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andrewchambers" <andrewchambers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 19.7.3 -> 19.8.6, use qt's mkDerivation
-Date: Tue, 20 Aug 2019 04:17:52 +0000
-Message-ID: <66987.c522846163@nixpkgs.nixlore.dev>
-In-Reply-To: <66987@nixpkgs.nixlore.dev>
-References: <66987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet: 1.1.0 -> 1.2.0
+Date: Tue, 20 Aug 2019 04:22:04 +0000
+Message-ID: <66920.c522846843@nixpkgs.nixlore.dev>
+In-Reply-To: <66920@nixpkgs.nixlore.dev>
+References: <66920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66987#issuecomment-522846163
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66920#issuecomment-522846843
+X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you squash your commits @dtzWill?
+thanks :)
