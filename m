@@ -1,15 +1,15 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hdajackretask (from alsaTools) segfaults
-Date: Tue, 20 Aug 2019 22:11:46 +0000
-Message-ID: <25558.c523215092@nixpkgs.nixlore.dev>
-In-Reply-To: <25558@nixpkgs.nixlore.dev>
-References: <25558@nixpkgs.nixlore.dev>
+Subject: Re: upowerd: critical action configuration
+Date: Tue, 20 Aug 2019 22:43:06 +0000
+Message-ID: <25815.c523223374@nixpkgs.nixlore.dev>
+In-Reply-To: <25815@nixpkgs.nixlore.dev>
+References: <25815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25558#issuecomment-523215092
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25815#issuecomment-523223374
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't checked lately, but the ~binaries~ executables that come with the package are probably still broken.
+@mmahut I disabled upowerd and forgot about it. I ought to spend some time on the module and get a PR in.
