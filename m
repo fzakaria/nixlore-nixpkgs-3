@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-providers: bump versions
-Date: Tue, 20 Aug 2019 22:40:30 +0000
-Message-ID: <66587.merged.1566340830@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 22:40:38 +0000
+Message-ID: <66587.c523222758@nixpkgs.nixlore.dev>
 In-Reply-To: <66587@nixpkgs.nixlore.dev>
 References: <66587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66587#issuecomment-523222758
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b15d8686ad149f8fdfb442f6a1a1aa06b8722987.
+LGTM
