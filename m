@@ -1,58 +1,43 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xdis: 4.0.1 -> 4.0.3
-Date: Tue, 20 Aug 2019 22:31:11 +0000
-Message-ID: <67133.patch.061b65489f24@nixpkgs.nixlore.dev>
-In-Reply-To: <67133@nixpkgs.nixlore.dev>
-References: <67133@nixpkgs.nixlore.dev>
+Subject: Re: NixOS don't use CPUs full potential
+Date: Tue, 20 Aug 2019 22:32:21 +0000
+Message-ID: <67113.c523220674@nixpkgs.nixlore.dev>
+In-Reply-To: <67113@nixpkgs.nixlore.dev>
+References: <67113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67133/commits/061b65489f241d460125ded593a2302111092f38
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67113#issuecomment-523220674
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/xdis/default.nix            | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+My broadwell (E5-2650v4) has similar problems:
 
-diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
-index e5d06a3c6943..5fc7f55d4197 100644
---- a/pkgs/development/python-modules/xdis/default.nix
-+++ b/pkgs/development/python-modules/xdis/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv
--, buildPythonPackage
--, fetchPypi
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, click
- , pytest
- , six
--, click
- }:
- 
- buildPythonPackage rec {
-   pname = "xdis";
--  version = "4.0.1";
-+  version = "4.0.3";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1ifakxxawyxw4w4p58m4xdc0c955miqyaq3dfbl386ipw0f50kyz";
-+  src = fetchFromGitHub {
-+    owner = "rocky";
-+    repo = "python-xdis";
-+    rev = version;
-+    sha256 = "1h4j8hincf49zyd0rvn4bh0ypj8836y8vz3d496ycb9gjzkr6044";
-   };
- 
-   checkInputs = [ pytest ];
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     make check
-   '';
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Python cross-version byte-code disassembler and marshal routines";
-     homepage = https://github.com/rocky/python-xdis/;
-     license = licenses.gpl2;
+    [jack@needle:~]$ sudo cpupower monitor
+        | Nehalem                   || Mperf              
+     CPU| C3   | C6   | PC3  | PC6   || C0   | Cx   | Freq  
+       0|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      12|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2499
+       1|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      13|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+       2|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2499
+      14|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+       3|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      15|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+       4|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2499
+      16|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+       5|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      17|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+       6|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      18|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+       7|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      19|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+       8|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      20|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2499 
+       9|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      21|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500  
+      10|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2499
+      22|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      11|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2500
+      23|  0.00|  0.00|  0.00|  0.00|| 99.97|  0.03|  2499
