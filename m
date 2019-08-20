@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-terminal: new windows doesn't inherit working directory of current terminal
-Date: Mon, 19 Aug 2019 21:47:54 +0000
-Message-ID: <40878.c522767115@nixpkgs.nixlore.dev>
-In-Reply-To: <40878@nixpkgs.nixlore.dev>
-References: <40878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hledger: initial web/api services
+Date: Tue, 20 Aug 2019 20:38:37 +0000
+Message-ID: <40777.c523185051@nixpkgs.nixlore.dev>
+In-Reply-To: <40777@nixpkgs.nixlore.dev>
+References: <40777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40878#issuecomment-522767115
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40777#issuecomment-523185051
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay, great suggestion @Kjuvi. I can do that :+1:
+Are there any updates on this pull request, please?
