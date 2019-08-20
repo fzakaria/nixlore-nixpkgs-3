@@ -1,19 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qt5: init
-Date: Tue, 20 Aug 2019 00:23:11 +0000
-Message-ID: <66392.r276877886@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 00:30:44 +0000
+Message-ID: <66392.c522804466@nixpkgs.nixlore.dev>
 In-Reply-To: <66392@nixpkgs.nixlore.dev>
 References: <66392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66392#pullrequestreview-276877886
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66392#issuecomment-522804466
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks @Infinisil :sparkles: 
 
-LGTM :)
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+@ttuegel Do you approve?
