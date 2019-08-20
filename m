@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: revert name -> pname
-Date: Tue, 20 Aug 2019 21:05:20 +0000
-Message-ID: <67100.merged.1566335120@nixpkgs.nixlore.dev>
-In-Reply-To: <67100@nixpkgs.nixlore.dev>
-References: <67100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keeperrl: init at alpha28
+Date: Tue, 20 Aug 2019 21:05:48 +0000
+Message-ID: <67076.rc315903089@nixpkgs.nixlore.dev>
+In-Reply-To: <67076.patch.7823a68d2a96@nixpkgs.nixlore.dev>
+References: <67076@nixpkgs.nixlore.dev> <67076.patch.7823a68d2a96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67100
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67076#discussion_r315903089
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 1e2ad9e6bc55a399396809fc0685c148efd371ae.
+> diff --git a/pkgs/games/keeperrl/default.nix b/pkgs/games/keeperrl/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      "nix-prefetch-url file://\$PWD/${name}".
+> +    '';
+> +    sha256 = "0115pxdzdyma2vicxgr0j21pp82gxdyrlj090s8ihp0b50f0nk53";
+> +  } else null;
+> +
+> +  sourceRoot = "source";
+> +
+> +  srcs = [free-src] ++ lists.optional unfree_assets assets;
+
+`lists` is not needed here as optional is inherited into the global `lib` scope
