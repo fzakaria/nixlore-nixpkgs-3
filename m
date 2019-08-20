@@ -1,17 +1,22 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.distributed: 1.28.1 -> 2.2.0
-Date: Tue, 20 Aug 2019 07:32:21 +0000
-Message-ID: <67029.c522892297@nixpkgs.nixlore.dev>
-In-Reply-To: <67029@nixpkgs.nixlore.dev>
-References: <67029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo: 19.04 -> 19.07
+Date: Tue, 20 Aug 2019 07:32:27 +0000
+Message-ID: <66985.r276978703@nixpkgs.nixlore.dev>
+In-Reply-To: <66985@nixpkgs.nixlore.dev>
+References: <66985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67029#issuecomment-522892297
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66985#pullrequestreview-276978703
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a 2.3.0 version available (https://distributed.dask.org/en/latest/changelog.html)
+Approved.
 
-The PR should probably be updated to jump to that version directly.
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
