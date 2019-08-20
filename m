@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: zsh: setopt prompt_sp to workaround a zsh bug
-Date: Tue, 20 Aug 2019 18:25:47 +0000
-Message-ID: <66992.c523138274@nixpkgs.nixlore.dev>
-In-Reply-To: <66992@nixpkgs.nixlore.dev>
-References: <66992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.3.1 -> 0.4.1
+Date: Tue, 20 Aug 2019 18:26:11 +0000
+Message-ID: <67012.c523138449@nixpkgs.nixlore.dev>
+In-Reply-To: <67012@nixpkgs.nixlore.dev>
+References: <67012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66992#issuecomment-523138274
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67012#issuecomment-523138449
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be eligible for backporting as well.
+@GrahamcOfBorg build eksctl
