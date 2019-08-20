@@ -1,28 +1,41 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fpp: 0.7.2 -> 0.8.2
-Date: Tue, 20 Aug 2019 18:08:07 +0000
-Message-ID: <67016.c523131183@nixpkgs.nixlore.dev>
-In-Reply-To: <67016@nixpkgs.nixlore.dev>
-References: <67016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protozero: 1.6.7 -> 1.6.8
+Date: Tue, 20 Aug 2019 18:08:44 +0000
+Message-ID: <67035.r277346775@nixpkgs.nixlore.dev>
+In-Reply-To: <67035@nixpkgs.nixlore.dev>
+References: <67035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67016#issuecomment-523131183
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67035#pullrequestreview-277346775
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
- ./bin/fpp 
-Traceback (most recent call last):
-  File "/nix/store/580bsdd6b8gp81barj8h5v2l1f5vbr66-fpp-0.8.2/share/fpp/src/processInput.py", line 12, in <module>
-    import format
-  File "/nix/store/580bsdd6b8gp81barj8h5v2l1f5vbr66-fpp-0.8.2/share/fpp/src/format.py", line 13, in <module>
-    from formattedText import FormattedText
-  File "/nix/store/580bsdd6b8gp81barj8h5v2l1f5vbr66-fpp-0.8.2/share/fpp/src/formattedText.py", line 9, in <module>
-    from colorPrinter import ColorPrinter
-  File "/nix/store/580bsdd6b8gp81barj8h5v2l1f5vbr66-fpp-0.8.2/share/fpp/src/colorPrinter.py", line 7, in <module>
-    import output
-  File "/nix/store/580bsdd6b8gp81barj8h5v2l1f5vbr66-fpp-0.8.2/share/fpp/src/output.py", line 8, in <module>
-    from builtins import str
-```
+Approved.
+
+:shipit: Ship it!
+
+Tests done:
+* built application osmium-tool, which depends on this library:
+  ```bash
+  nix-build -A osmium-tool https://github.com/r-ryantm/nixpkgs/archive/f4df1281c2e17ceecdb1ef39768c11676cd9b59f.tar.gz
+  ```
+* smoke-tested the resulting binary:
+   * ```bash
+     /nix/store/5866xrhsa7j29gir5fp90favazzry2k5-osmium-tool-1.10.0/bin/osmium --version
+     ```
+     ```
+     osmium version 1.10.0
+     libosmium version 2.15.1
+     Copyright (C) 2013-2018  Jochen Topf <jochen@topf.org>
+     License: GNU GENERAL PUBLIC LICENSE Version 3 <https://gnu.org/licenses/gpl.html>.
+     This is free software: you are free to change and redistribute it.
+     There is NO WARRANTY, to the extent permitted by law.
+     ```
+   * ```bash
+     /nix/store/5866xrhsa7j29gir5fp90favazzry2k5-osmium-tool-1.10.0/bin/osmium fileinfo $SOME_PBF_FILE
+     ```
+     (output looked sensible and identical to `nix run nixpkgs.osmium-tool -c osmium fileinfo $SOME_PBF_FILE` on NixOS 19.03)
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
