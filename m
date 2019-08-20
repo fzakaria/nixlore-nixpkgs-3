@@ -1,37 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Pontus Stenetorp" <pontus@stenetorp.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] julia: 1.0.3 -> 1.0.4 and 1.1.0 -> 1.1.1
-Date: Tue, 20 Aug 2019 17:11:21 +0000
-Message-ID: <67099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] julia: 1.0.3 -> 1.0.4
+Date: Tue, 20 Aug 2019 17:11:22 +0000
+Message-ID: <67099.patch.599f42576a4f@nixpkgs.nixlore.dev>
+In-Reply-To: <67099@nixpkgs.nixlore.dev>
+References: <67099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67099/commits/599f42576a4f846697d039fb89df3bfd18d50ba4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The Julia stack has not received updates since May, this bring us up to speed. Missing is [v1.2.0](https://discourse.julialang.org/t/julia-v1-2-0-has-been-released/27742) that was just released, but they switched to using [BinaryBuilder.jl](https://github.com/JuliaPackaging/BinaryBuilder.jl) for their dependencies which broke our build scripts – will work on this later to see how this can get integrated idiomatically. I should also consider removing v0.7.0 and v1.1.1 and in a PR at a later stage since they are unmaintained.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rbvermaa (seems to be the most active)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67099
-base-commit: 89da4d678d10ef760adf2fd104af1fe6556020c4
+ pkgs/development/compilers/julia/1.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/julia/1.0.nix b/pkgs/development/compilers/julia/1.0.nix
+index a679eda33066..3cd9daee1416 100644
+--- a/pkgs/development/compilers/julia/1.0.nix
++++ b/pkgs/development/compilers/julia/1.0.nix
+@@ -1,8 +1,8 @@
+ import ./shared.nix {
+   majorVersion = "1";
+   minorVersion = "0";
+-  maintenanceVersion = "3";
+-  src_sha256 = "0666chsc19wx02k5m1yilf6wbc9bw27ay8p1d00jkh8m0jkrpf7l";
++  maintenanceVersion = "4";
++  src_sha256 = "1dfx68wbrrzpbh74rla7i2g3r5z6wa1pxq3ahyfm5m27vfyjbkhg";
+ 
+   libuvVersion = "ed3700c849289ed01fe04273a7bf865340b2bd7e";
+   libuvSha256 = "137w666zsjw1p0ma3lf94d75hr1q45sgkfmbizkyji2qm57cnxjs";
