@@ -1,30 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
-Date: Tue, 20 Aug 2019 17:33:04 +0000
-Message-ID: <65480.rc315814855@nixpkgs.nixlore.dev>
-In-Reply-To: <65480.rc315803847@nixpkgs.nixlore.dev>
-References: <65480@nixpkgs.nixlore.dev> <65480.rc315803847@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 17:34:18 +0000
+Message-ID: <65480.rc315815376@nixpkgs.nixlore.dev>
+In-Reply-To: <65480.rc315802350@nixpkgs.nixlore.dev>
+References: <65480@nixpkgs.nixlore.dev> <65480.rc315802350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#discussion_r315814855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#discussion_r315815376
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20510,6 +20510,17 @@ in
->  
->    syncthing-tray = callPackage ../applications/misc/syncthing-tray { };
->  
-> +  syncthingtray-minimal = libsForQt5.callPackage ../applications/misc/syncthingtray { };
+> diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  # Without this hook, `make install` fails since it tries to write to ${qtbase.out}/lib/qt-<version>/...
+> +  # This is kind of ugly, but it works and it'll probably be quicker than to
+> +  # bother the author of this program as he's using arch Linux and he'll probably be surprised that we
+> +  # modify the prefix of our packages and not using `make DESTDIR= install`.
+> +  preInstall = ''
+> +    echo grepping for ${qtbase.out} as \$qtbase in install files inside the build directory
+> +    grep -l -R ${qtbase.out}/lib/qt- | while read f; do
+> +      substituteInPlace $f --replace ${qtbase.out} $out
 
-> Also is this package actually different from `syncthing-tray`?
-
-Oh yes it's different. I wonder how come all of these developers implemented these similar applications but I can justify `@Marcthus` since I think his application is the best.
-
-> Do we actually need the minimal version? It will just lead to duplicate builds on hydra.
-
-Personally, I don't have any use in the non minimal version as it includes all of the file browsers' integration and some users (like me) who don't use desktop environments with full fledged file browser don't need this integration compiled.
-
-However, I think that users who do have such a file browser will expect these features to be compiled as well.
+I used a `placeholder`.
