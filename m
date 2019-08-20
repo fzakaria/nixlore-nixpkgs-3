@@ -1,27 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keeperrl: init at alpha28
-Date: Tue, 20 Aug 2019 21:36:45 +0000
-Message-ID: <67076.rc315914788@nixpkgs.nixlore.dev>
-In-Reply-To: <67076.rc315900480@nixpkgs.nixlore.dev>
-References: <67076@nixpkgs.nixlore.dev> <67076.rc315900480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.trollius: 2.2 -> 2.2.post1
+Date: Tue, 20 Aug 2019 21:37:58 +0000
+Message-ID: <67118.r277455471@nixpkgs.nixlore.dev>
+In-Reply-To: <67118@nixpkgs.nixlore.dev>
+References: <67118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67076#discussion_r315914788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67118#pullrequestreview-277455471
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/keeperrl/default.nix b/pkgs/games/keeperrl/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +with stdenv.lib;
-> +
-> +let
-> +  pname = "keeperrl";
-> +
-> +in stdenv.mkDerivation rec {
-> +  name = "${pname}-${version}";
+Approved.
 
-oh, i think you're right, it would get shadowed. That is very confusing.
+`nix-review` passes on NixOS
+diff LGTM
+
+```
+[16 built, 53 copied (86.7 MiB), 18.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/67118
+10 package were build:
+neovim-qt python27Packages.aiodns python27Packages.aioeventlet python27Packages.autobahn python27Packages.magic-wormhole python27Packages.magic-wormhole-mailbox-server python27Packages.pynvim python27Packages.python-binance python27Packages.trollius tahoe-lafs
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
