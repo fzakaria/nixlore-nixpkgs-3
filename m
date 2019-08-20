@@ -1,37 +1,73 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: 1.9.0 -> 1.10.1
-Date: Tue, 20 Aug 2019 11:49:41 +0000
-Message-ID: <67068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: 1.9.0 -> 1.10.1
+Date: Tue, 20 Aug 2019 11:49:42 +0000
+Message-ID: <67068.patch.8d3dd54f531d@nixpkgs.nixlore.dev>
+In-Reply-To: <67068@nixpkgs.nixlore.dev>
+References: <67068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67068/commits/8d3dd54f531d31c140565a809deeb5f3fb94bd8b
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Update buildah to the latest version and adapt the package regarding it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vdemeester @Profpatsch
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67068
-base-commit: f5dbf0534df0b9b6c9f8558b7d11f83cde16bf92
+ pkgs/development/tools/buildah/default.nix | 26 +++++++++-------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 3c04f8a12af6..3ef3c75ca4ef 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, buildGoPackage, fetchFromGitHub
+ , gpgme, libgpgerror, lvm2, btrfs-progs, pkgconfig, ostree, libselinux, libseccomp
+-, go-md2man }:
++}:
+ 
+ let
+-  version = "1.9.0";
++  version = "1.10.1";
+ 
+   src = fetchFromGitHub {
+     rev    = "v${version}";
+     owner  = "containers";
+     repo   = "buildah";
+-    sha256 = "19yf93pq4vw24h76kl32c6ryvg5fp5mixakw9c6sqydf7m74z9i8";
++    sha256 = "0dki2v8j2jzbw49sdzcyjqbalbh70m0lgzrldgj6cc92mj896pxk";
+   };
+ 
+   goPackagePath = "github.com/containers/buildah";
+@@ -26,22 +26,18 @@ in buildGoPackage rec {
+   # Optimizations break compilation of libseccomp c bindings
+   hardeningDisable = [ "fortify" ];
+ 
+-  nativeBuildInputs = [ pkgconfig go-md2man.bin ];
++  nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ gpgme libgpgerror lvm2 btrfs-progs ostree libselinux libseccomp ];
+ 
+-  # Copied from the skopeo package, doesn’t seem to make a difference?
+-  # If something related to these libs failed, uncomment these lines.
+-  /*preBuild = with lib; ''
+-    export CGO_CFLAGS="-I${getDev gpgme}/include -I${getDev libgpgerror}/include -I${getDev devicemapper}/include -I${getDev btrfs-progs}/include"
+-    export CGO_LDFLAGS="-L${getLib gpgme}/lib -L${getLib libgpgerror}/lib -L${getLib devicemapper}/lib"
+-  '';*/
++  buildPhase = ''
++    pushd go/src/${goPackagePath}
++    patchShebangs .
++    make GIT_COMMIT="unknown"
++    install -Dm755 buildah $bin/bin/buildah
++  '';
+ 
+   postBuild = ''
+-    # depends on buildGoPackage not changing …
+-    pushd ./go/src/${goPackagePath}/docs
+-    make docs
+-    make install PREFIX="$man"
+-    popd
++    make -C docs install PREFIX="$man"
+   '';
+ 
+   meta = {
