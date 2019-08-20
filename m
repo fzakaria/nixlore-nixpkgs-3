@@ -1,32 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.spark_parser: 1.8.7 -> 1.8.9
-Date: Tue, 20 Aug 2019 21:43:02 +0000
-Message-ID: <67123.r277457639@nixpkgs.nixlore.dev>
-In-Reply-To: <67123@nixpkgs.nixlore.dev>
-References: <67123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postman: 7.0.7 -> 7.6.0
+Date: Tue, 20 Aug 2019 21:43:13 +0000
+Message-ID: <67115.rc315917000@nixpkgs.nixlore.dev>
+In-Reply-To: <67115.rc315912245@nixpkgs.nixlore.dev>
+References: <67115@nixpkgs.nixlore.dev> <67115.rc315912245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67123#pullrequestreview-277457639
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67115#discussion_r315917000
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+> @@ -1,18 +1,53 @@
+> [...]
+> +    sha256 = "1g1lg3pba1gqkfj7s4s50qyzl0j7i1wk4fsgwmk6rzmy714bwgg0";
+>      name = "${name}.tar.gz";
+>    };
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> -
+> -  dontPatchELF = true;
+> +  libPath = makeLibraryPath [
 
-`nix-review` passes on NixOS
-diff LGTM
-executable seems to work
-
-```
-[4 built (1 failed), 3 copied (2.2 MiB), 1.2 MiB DL]
-error: build of '/nix/store/gp72d07rgvlkcvbrqhkixgcz35xpbhn2-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/67123
-1 package failed to build:
-python37Packages.uncompyle6
-
-3 package were build:
-python27Packages.spark_parser python27Packages.uncompyle6 python37Packages.spark_parser
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+When you say build, do you mean buildPhase?
+Wasn't sure how it impacts this expression since we're not doing anything there right now.
+`buildPhase = ":";`
