@@ -1,15 +1,22 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: 0.19.3 -> 0.19.4
-Date: Tue, 20 Aug 2019 07:33:31 +0000
-Message-ID: <66957.c522892675@nixpkgs.nixlore.dev>
-In-Reply-To: <66957@nixpkgs.nixlore.dev>
-References: <66957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2019.6 -> 2019.7
+Date: Tue, 20 Aug 2019 07:34:24 +0000
+Message-ID: <66977.r276979591@nixpkgs.nixlore.dev>
+In-Reply-To: <66977@nixpkgs.nixlore.dev>
+References: <66977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66957#issuecomment-522892675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66977#pullrequestreview-276979591
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gegl_0_3
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
