@@ -1,17 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Enable work variant firewall with iptables-compat
-Date: Tue, 20 Aug 2019 01:22:43 +0000
-Message-ID: <66953.r276888257@nixpkgs.nixlore.dev>
-In-Reply-To: <66953@nixpkgs.nixlore.dev>
-References: <66953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 1.14 -> 1.14.1
+Date: Tue, 20 Aug 2019 01:23:53 +0000
+Message-ID: <66999.r276889789@nixpkgs.nixlore.dev>
+In-Reply-To: <66999@nixpkgs.nixlore.dev>
+References: <66999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953#pullrequestreview-276888257
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66999#pullrequestreview-276889789
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-@Izorkin overall looks like a good change :+1: I don't know enough about the networking stack to merge this, but we can ping a few people and try to get a good thorough review+merge.
+tested successfully :+1:
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
