@@ -1,69 +1,27 @@
-From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trezord: add docs
-Date: Tue, 20 Aug 2019 18:34:31 +0000
-Message-ID: <67109.patch.8033c6638961@nixpkgs.nixlore.dev>
-In-Reply-To: <67109@nixpkgs.nixlore.dev>
-References: <67109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.parsel: 1.5.1 -> 1.5.2
+Date: Tue, 20 Aug 2019 18:35:19 +0000
+Message-ID: <67089.r277361970@nixpkgs.nixlore.dev>
+In-Reply-To: <67089@nixpkgs.nixlore.dev>
+References: <67089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67109/commits/8033c663896189ef9c89484fec459c89bf86c37b
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67089#pullrequestreview-277361970
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/trezord.nix |  6 +++++
- nixos/modules/services/hardware/trezord.xml | 26 +++++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 nixos/modules/services/hardware/trezord.xml
+Approved.
 
-diff --git a/nixos/modules/services/hardware/trezord.nix b/nixos/modules/services/hardware/trezord.nix
-index c06a0665d02f..20bcbf83109e 100644
---- a/nixos/modules/services/hardware/trezord.nix
-+++ b/nixos/modules/services/hardware/trezord.nix
-@@ -4,6 +4,12 @@ with lib;
- let
-   cfg = config.services.trezord;
- in {
-+
-+  ### docs
-+
-+  meta = {
-+    doc = ./trezord.xml;
-+  };
-   
-   ### interface
- 
-diff --git a/nixos/modules/services/hardware/trezord.xml b/nixos/modules/services/hardware/trezord.xml
-new file mode 100644
-index 000000000000..972d409d9d0e
---- /dev/null
-+++ b/nixos/modules/services/hardware/trezord.xml
-@@ -0,0 +1,26 @@
-+<chapter xmlns="http://docbook.org/ns/docbook"
-+         xmlns:xlink="http://www.w3.org/1999/xlink"
-+         xmlns:xi="http://www.w3.org/2001/XInclude"
-+         version="5.0"
-+         xml:id="trezor">
-+ <title>Trezor</title>
-+ <para>
-+  Trezor is an open-source cryptocurrency hardware wallet and security token
-+  allowing secure storage of private keys.
-+ </para>
-+ <para>
-+  It offers advanced features such U2F two-factor authorization, SSH login
-+  through
-+  <link xlink:href="https://wiki.trezor.io/Apps:SSH_agent">Trezor SSH agent</link>,
-+  <link xlink:href="https://wiki.trezor.io/GPG">GPG</link> and a
-+  <link xlink:href="https://wiki.trezor.io/Trezor_Password_Manager">password manager</link>.
-+  For more information, guides and documentation, see <link xlink:href="https://wiki.trezor.io"/>.
-+ </para>
-+ <para>
-+  To enable Trezor support, add the following to your <filename>configuration.nix</filename>:
-+<programlisting>
-+<xref linkend="opt-services.trezord.enable"/> = true;
-+</programlisting>
-+  This will add all necessary udev rules and start Trezor Bridge.
-+ </para>
-+</chapter>
+`nix-review` passes on NixOS
+diff LGTM
+
+```
+[6 built, 2 copied (0.2 MiB), 0.1 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/67089
+4 package were build:
+python27Packages.parsel python27Packages.scrapy python37Packages.parsel python37Packages.scrapy
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
