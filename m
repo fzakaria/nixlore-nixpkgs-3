@@ -1,39 +1,52 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnome3.gnome-characters: correct entry point
-Date: Tue, 20 Aug 2019 18:37:30 +0000
-Message-ID: <67110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome3.gnome-characters: correct entry point
+Date: Tue, 20 Aug 2019 18:37:31 +0000
+Message-ID: <67110.patch.d21e4a95144d@nixpkgs.nixlore.dev>
+In-Reply-To: <67110@nixpkgs.nixlore.dev>
+References: <67110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67110/commits/d21e4a95144d18faaf047dcccd2c7ad4b962ed88
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #31168
+By wraping the files, the `*-.wrapped` file will be recognized as the
+entry point, which is used as a base for loading additional files so
+we need to override the entry point function.
 
-@jtojnar Do you remember if this was an edge case or a general issue?
-If in general, maybe we could have a setup-hook to do this.
+We also ensure BackgroundService gets wrapped with wrapGAppsHook.
 
-###### Things done
+Fixes #31168
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67110
-base-commit: caa1f4ab632ba49b9e2342a69370341f3442da78
+ .../gnome-3/apps/gnome-characters/default.nix      | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix b/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
+index c95d135e9e73..a634330d0b7a 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
+@@ -34,6 +34,20 @@ stdenv.mkDerivation rec {
+     "-Ddbus_service_dir=${placeholder "out"}/share/dbus-1/services"
+   ];
+ 
++  dontWrapGApps = true;
++
++  # Fixes https://github.com/NixOS/nixpkgs/issues/31168
++  postFixup = ''
++    for file in $out/share/org.gnome.Characters/org.gnome.Characters \
++       $out/share/org.gnome.Characters/org.gnome.Characters.BackgroundService
++    do
++      sed -e $"2iimports.package._findEffectiveEntryPointName = () => \'$(basename $file)\' " \
++        -i $file
++
++      wrapProgram $file "''${gappsWrapperArgs[@]}"
++    done
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Design/Apps/CharacterMap;
+     description = "Simple utility application to find and insert unusual characters";
