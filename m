@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Bazel test shebangs
-Date: Tue, 20 Aug 2019 15:27:50 +0000
-Message-ID: <66723.rc315756552@nixpkgs.nixlore.dev>
-In-Reply-To: <66723.patch.1f3187c1b2ae@nixpkgs.nixlore.dev>
-References: <66723@nixpkgs.nixlore.dev> <66723.patch.1f3187c1b2ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jormungandr: removing rustup
+Date: Tue, 20 Aug 2019 15:48:04 +0000
+Message-ID: <67051.merged.1566316084@nixpkgs.nixlore.dev>
+In-Reply-To: <67051@nixpkgs.nixlore.dev>
+References: <67051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66723#discussion_r315756552
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67051
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -321,10 +322,11 @@ stdenv.mkDerivation rec {
->      '';
->  
->      genericPatches = ''
-> -      # Substitute python's stub shebang to plain python path. (see TODO add pr URL)
-> +      # Substitute j2objc and objc wrapper's python shebang to plain python path.
-
-we should explain why we replace python2 stuff here, but python3 further down
+Merged into master as 20d253112d6499c757988360e5f607fee88840b1.
