@@ -1,34 +1,22 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update FOSS EDA tools again
-Date: Tue, 20 Aug 2019 19:17:29 +0000
-Message-ID: <67022.c523157115@nixpkgs.nixlore.dev>
-In-Reply-To: <67022@nixpkgs.nixlore.dev>
-References: <67022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] padthv1: 0.9.8 -> 0.9.9
+Date: Tue, 20 Aug 2019 19:18:06 +0000
+Message-ID: <67006.r277384645@nixpkgs.nixlore.dev>
+In-Reply-To: <67006@nixpkgs.nixlore.dev>
+References: <67006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67022#issuecomment-523157115
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67006#pullrequestreview-277384645
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like we'll also need to make `--with-async-mode` in libftdi optional and turn it off for darwin:
+Approved.
 
-https://logs.nix.ci/?key=nixos/nixpkgs.67022&attempt_id=033bb25f-0eea-40c3-a82d-f483ee994a31
-```
-ftdi.c:44:10: fatal error: 'linux/usbdevice_fs.h' file not found
-#include <linux/usbdevice_fs.h>
-         ^~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-```
-see:
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries
 
-https://github.com/nblock/libftdi/blob/d0fc6f3f412090025bf8d4a07dec0f55466f457a/configure.in#L37
-
-and
-
-https://github.com/nblock/libftdi/blob/d0fc6f3f412090025bf8d4a07dec0f55466f457a/src/ftdi.c#L39
-
----
-
-A simple `configureFlags = optional (!stdenv.isDarwin) [ "--with-async-mode" ];` should probably do the trick.
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
