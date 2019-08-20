@@ -1,33 +1,28 @@
-From: "Pontus Stenetorp" <pontus@stenetorp.se>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] julia: 1.1.0 -> 1.1.1
-Date: Tue, 20 Aug 2019 17:11:23 +0000
-Message-ID: <67099.patch.2f40250ec241@nixpkgs.nixlore.dev>
-In-Reply-To: <67099@nixpkgs.nixlore.dev>
-References: <67099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.urwid: 1.3.1 -> 2.0.1
+Date: Tue, 20 Aug 2019 17:11:26 +0000
+Message-ID: <67096.rc315805421@nixpkgs.nixlore.dev>
+In-Reply-To: <67096.patch.45d36237ba70@nixpkgs.nixlore.dev>
+References: <67096@nixpkgs.nixlore.dev> <67096.patch.45d36237ba70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67099/commits/2f40250ec241d6b9f169615f341774e151dc8988
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67096#discussion_r315805421
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/julia/1.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
+> @@ -2,31 +2,13 @@
+> [...]
+> -     url = "https://github.com/floppym/urwid/commit/f68f2cf089cfd5ec45863baf59a91d5aeb0cf5c3.patch";
+> -     sha256 = "1b3vz7mrwz2bqvdwvbyv2j835f9lzapgw0j2km4sam76bxmgfpgq";
+> -   })
+> -  ];
+> -
+> -  postPatch = ''
+> -    # Several tests keep failing on Hydra
+> -    rm urwid/tests/test_vterm.py
 
-diff --git a/pkgs/development/compilers/julia/1.1.nix b/pkgs/development/compilers/julia/1.1.nix
-index a868f949d27c..5be34b4c4b4c 100644
---- a/pkgs/development/compilers/julia/1.1.nix
-+++ b/pkgs/development/compilers/julia/1.1.nix
-@@ -1,8 +1,8 @@
- import ./shared.nix {
-   majorVersion = "1";
-   minorVersion = "1";
--  maintenanceVersion = "0";
--  src_sha256 = "08fyck4qcdv9nnrdqh1wb7lb8pkkikh67xx5lc872sjl9w3p0sak";
-+  maintenanceVersion = "1";
-+  src_sha256 = "1yqjd0n42xf9hzxpvc9vysyjj98p42by216jkdqakdy7dkjcmnhq";
- 
-   libuvVersion = "2348256acf5759a544e5ca7935f638d2bc091d60";
-   libuvSha256 = "1363f4vqayfcv5zqg07qmzjff56yhad74k16c22ian45lram8mv8";
+Are we certain the test still won't fail?
+* https://github.com/urwid/urwid/blob/master/urwid/tests/test_vterm.py
