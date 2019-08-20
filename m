@@ -1,15 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeoffice: init at 966
-Date: Tue, 20 Aug 2019 23:37:30 +0000
-Message-ID: <67105.c523235953@nixpkgs.nixlore.dev>
-In-Reply-To: <67105@nixpkgs.nixlore.dev>
-References: <67105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] out-of-tree: init at 1.0.1
+Date: Tue, 20 Aug 2019 23:38:05 +0000
+Message-ID: <67136.rc315947354@nixpkgs.nixlore.dev>
+In-Reply-To: <67136.patch.abf17cb6acb8@nixpkgs.nixlore.dev>
+References: <67136@nixpkgs.nixlore.dev> <67136.patch.abf17cb6acb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67105#issuecomment-523235953
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67136#discussion_r315947354
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They need to match the `WM_CLASS` property of a window. You can find it out by running `nix run -f '<nixpkgs>' xorg.xprop -c xprop WM_CLASS` and clicking the window in question.
+> diff --git a/pkgs/development/tools/out-of-tree/default.nix b/pkgs/development/tools/out-of-tree/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, buildGoPackage, fetchgit, qemu, docker }:
+> +
+> +buildGoPackage rec {
+> +  name = "out-of-tree-${version}";
+
+```suggestion
+  pname = "out-of-tree";
+```
+
+pname and version get joined automatically as `name = "${pname}-${version}"`
