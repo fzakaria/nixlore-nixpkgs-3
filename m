@@ -1,23 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch-bower: 0.10 -> 0.11
-Date: Tue, 20 Aug 2019 07:30:27 +0000
-Message-ID: <66971.c522891644@nixpkgs.nixlore.dev>
-In-Reply-To: <66971@nixpkgs.nixlore.dev>
-References: <66971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.distributed: 1.28.1 -> 2.2.0
+Date: Tue, 20 Aug 2019 07:32:21 +0000
+Message-ID: <67029.c522892297@nixpkgs.nixlore.dev>
+In-Reply-To: <67029@nixpkgs.nixlore.dev>
+References: <67029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66971#issuecomment-522891644
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67029#issuecomment-522892297
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When trying to run ``bower`` it doesn't find notmuch:
+There is a 2.3.0 version available (https://distributed.dask.org/en/latest/changelog.html)
 
-```
-# ./bower 
-/bin/sh: line 0: exec: notmuch: not found
-Errors in configuration file:
-process returned with exit code 127
-could not derive default from_address from .notmuch-config
-```
+The PR should probably be updated to jump to that version directly.
