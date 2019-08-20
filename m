@@ -1,17 +1,15 @@
-From: "markasoftware" <markasoftware@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
-Date: Fri, 16 Aug 2019 21:24:32 +0000
-Message-ID: <56720.c522156182@nixpkgs.nixlore.dev>
-In-Reply-To: <56720@nixpkgs.nixlore.dev>
-References: <56720@nixpkgs.nixlore.dev>
+Subject: Re: androidenv's `run-test-emulator` breaks when using Google APIs
+Date: Tue, 20 Aug 2019 17:38:04 +0000
+Message-ID: <56866.closed.1566322684@nixpkgs.nixlore.dev>
+In-Reply-To: <56866@nixpkgs.nixlore.dev>
+References: <56866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-522156182
-X-GitHub-Login: markasoftware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56866
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I don't see this anywhere on https://nixos.org/nixos/manual/options.html. Maybe it did break something?~~
-
-Don't mind me, just forgetting how releases work :)
+Closed.
