@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: hdajackretask (from alsaTools) segfaults
-Date: Tue, 20 Aug 2019 22:00:39 +0000
-Message-ID: <25558.closed.1566338439@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 22:11:46 +0000
+Message-ID: <25558.c523215092@nixpkgs.nixlore.dev>
 In-Reply-To: <25558@nixpkgs.nixlore.dev>
 References: <25558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25558
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25558#issuecomment-523215092
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I haven't checked lately, but the ~binaries~ executables that come with the package are probably still broken.
