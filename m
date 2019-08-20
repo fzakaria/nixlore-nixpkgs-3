@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snd: 19.5 -> 19.6
-Date: Tue, 20 Aug 2019 22:00:41 +0000
-Message-ID: <67125.r277464918@nixpkgs.nixlore.dev>
-In-Reply-To: <67125@nixpkgs.nixlore.dev>
-References: <67125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.rasterio: 1.0.24 -> 1.0.25
+Date: Tue, 20 Aug 2019 22:02:15 +0000
+Message-ID: <67114.merged.1566338535@nixpkgs.nixlore.dev>
+In-Reply-To: <67114@nixpkgs.nixlore.dev>
+References: <67114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67125#pullrequestreview-277464918
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67114
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-binary seems to work
-leaf package
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67125
-1 package were build:
-snd
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 279e6d0172c35f577f3b99e45fabbef4e7459b97.
