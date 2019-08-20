@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20190615 -> 20190802
-Date: Mon, 19 Aug 2019 21:52:34 +0000
-Message-ID: <66013.merged.1566251554@nixpkgs.nixlore.dev>
-In-Reply-To: <66013@nixpkgs.nixlore.dev>
-References: <66013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: 2.4.47 -> 2.4.48
+Date: Tue, 20 Aug 2019 19:27:37 +0000
+Message-ID: <66010.c523160547@nixpkgs.nixlore.dev>
+In-Reply-To: <66010@nixpkgs.nixlore.dev>
+References: <66010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66013
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66010#issuecomment-523160547
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d3f0203c9cd9276fad0f033596e12091e802b5e.
+@GrahamcOfBorg build openldap
