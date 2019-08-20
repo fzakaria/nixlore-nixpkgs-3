@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pythonparser: init at 1.3
-Date: Sun, 18 Aug 2019 08:23:38 +0000
-Message-ID: <54231.c522301797@nixpkgs.nixlore.dev>
-In-Reply-To: <54231@nixpkgs.nixlore.dev>
-References: <54231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moolticute: init at 0.30.8
+Date: Tue, 20 Aug 2019 02:01:30 +0000
+Message-ID: <54090.merged.1566266490@nixpkgs.nixlore.dev>
+In-Reply-To: <54090@nixpkgs.nixlore.dev>
+References: <54090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54231#issuecomment-522301797
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54090
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this pull request, please?
+Merged into master as 8ffb3cced1967f30baa4b8c7e7b4f8e84b6490f6.
