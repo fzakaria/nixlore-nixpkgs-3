@@ -1,16 +1,19 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeoffice: init at 966
-Date: Tue, 20 Aug 2019 23:48:43 +0000
-Message-ID: <67105.c523238298@nixpkgs.nixlore.dev>
-In-Reply-To: <67105@nixpkgs.nixlore.dev>
-References: <67105@nixpkgs.nixlore.dev>
+Subject: Re: NixOS don't use CPUs full potential
+Date: Tue, 20 Aug 2019 23:50:55 +0000
+Message-ID: <67113.c523238815@nixpkgs.nixlore.dev>
+In-Reply-To: <67113@nixpkgs.nixlore.dev>
+References: <67113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67105#issuecomment-523238298
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67113#issuecomment-523238815
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I've played around with this expression, and in terms of functionality, it LGTM.
-I'd love to have this in the next NixOS release, if possible.
+Hmm, i seem to be in the same boat as well, (although my max is 4.2Ghz, so less of a loss).
+
+`$ watch -n.1 "cat /proc/cpuinfo | grep \"^[c]pu MHz\""` shows me at only 3.99-4Ghz
+
+Although, I'm okay with that since my temps are around ~80C. Those large `nix-review`s really get every ounce out of the silicon :)
