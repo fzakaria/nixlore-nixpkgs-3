@@ -1,36 +1,69 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trezord: add docs
-Date: Tue, 20 Aug 2019 18:34:30 +0000
-Message-ID: <67109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trezord: add docs
+Date: Tue, 20 Aug 2019 18:34:31 +0000
+Message-ID: <67109.patch.8033c6638961@nixpkgs.nixlore.dev>
+In-Reply-To: <67109@nixpkgs.nixlore.dev>
+References: <67109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67109/commits/8033c663896189ef9c89484fec459c89bf86c37b
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add documentation for Trezor service.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mmahut
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67109
-base-commit: cc2f671815c7998fc32fac3173164ecd70dd8076
+ nixos/modules/services/hardware/trezord.nix |  6 +++++
+ nixos/modules/services/hardware/trezord.xml | 26 +++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/trezord.xml
+
+diff --git a/nixos/modules/services/hardware/trezord.nix b/nixos/modules/services/hardware/trezord.nix
+index c06a0665d02f..20bcbf83109e 100644
+--- a/nixos/modules/services/hardware/trezord.nix
++++ b/nixos/modules/services/hardware/trezord.nix
+@@ -4,6 +4,12 @@ with lib;
+ let
+   cfg = config.services.trezord;
+ in {
++
++  ### docs
++
++  meta = {
++    doc = ./trezord.xml;
++  };
+   
+   ### interface
+ 
+diff --git a/nixos/modules/services/hardware/trezord.xml b/nixos/modules/services/hardware/trezord.xml
+new file mode 100644
+index 000000000000..972d409d9d0e
+--- /dev/null
++++ b/nixos/modules/services/hardware/trezord.xml
+@@ -0,0 +1,26 @@
++<chapter xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         version="5.0"
++         xml:id="trezor">
++ <title>Trezor</title>
++ <para>
++  Trezor is an open-source cryptocurrency hardware wallet and security token
++  allowing secure storage of private keys.
++ </para>
++ <para>
++  It offers advanced features such U2F two-factor authorization, SSH login
++  through
++  <link xlink:href="https://wiki.trezor.io/Apps:SSH_agent">Trezor SSH agent</link>,
++  <link xlink:href="https://wiki.trezor.io/GPG">GPG</link> and a
++  <link xlink:href="https://wiki.trezor.io/Trezor_Password_Manager">password manager</link>.
++  For more information, guides and documentation, see <link xlink:href="https://wiki.trezor.io"/>.
++ </para>
++ <para>
++  To enable Trezor support, add the following to your <filename>configuration.nix</filename>:
++<programlisting>
++<xref linkend="opt-services.trezord.enable"/> = true;
++</programlisting>
++  This will add all necessary udev rules and start Trezor Bridge.
++ </para>
++</chapter>
