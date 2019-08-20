@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update FOSS EDA tools again
-Date: Tue, 20 Aug 2019 19:18:56 +0000
-Message-ID: <67022.c523157615@nixpkgs.nixlore.dev>
-In-Reply-To: <67022@nixpkgs.nixlore.dev>
-References: <67022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.0.16 -> 2.0.17
+Date: Tue, 20 Aug 2019 19:19:09 +0000
+Message-ID: <66993.merged.1566328749@nixpkgs.nixlore.dev>
+In-Reply-To: <66993@nixpkgs.nixlore.dev>
+References: <66993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67022#issuecomment-523157615
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66993
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Also note: we can also just revert the changes to the platforms settings for now, if you'd like me to merge this sooner instead of us playing whack-a-mole with borg, and we can add darwin support for `libftdi/icestorm` in another PR)
+Merged into master as 33ae280675fd1ae1a9ca189403c5ace9e4f492f3.
