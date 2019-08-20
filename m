@@ -1,15 +1,22 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glusterfs: 4.0 -> 6.5
-Date: Tue, 20 Aug 2019 18:45:26 +0000
-Message-ID: <66736.c523145815@nixpkgs.nixlore.dev>
-In-Reply-To: <66736@nixpkgs.nixlore.dev>
-References: <66736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.uuidm: 0.9.6 -> 0.9.7
+Date: Tue, 20 Aug 2019 19:01:23 +0000
+Message-ID: <67015.r277376434@nixpkgs.nixlore.dev>
+In-Reply-To: <67015@nixpkgs.nixlore.dev>
+References: <67015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66736#issuecomment-523145815
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67015#pullrequestreview-277376434
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unfortunately I'm distant of that as well. But I can try to update Xen
+Approved.
+
+- [X] reviewed the diff and commit messages
+- [X] made sure ofBorg build succeeded for all applicable platforms
+- [X] run nix-review without any failures
+- [X] run and tested the binaries (stog)
+
+Reviewed-by: mmahut <mmahut@users.noreply.github.com>
