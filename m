@@ -1,15 +1,23 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.dominate: 2.3.5 -> 2.4.0
-Date: Tue, 20 Aug 2019 07:21:25 +0000
-Message-ID: <67034.merged.1566285685@nixpkgs.nixlore.dev>
-In-Reply-To: <67034@nixpkgs.nixlore.dev>
-References: <67034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch-bower: 0.10 -> 0.11
+Date: Tue, 20 Aug 2019 07:30:27 +0000
+Message-ID: <66971.c522891644@nixpkgs.nixlore.dev>
+In-Reply-To: <66971@nixpkgs.nixlore.dev>
+References: <66971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67034
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66971#issuecomment-522891644
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49406d1a24037512e6fff1db1f69bc38df22b559.
+When trying to run ``bower`` it doesn't find notmuch:
+
+```
+# ./bower 
+/bin/sh: line 0: exec: notmuch: not found
+Errors in configuration file:
+process returned with exit code 127
+could not derive default from_address from .notmuch-config
+```
