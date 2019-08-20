@@ -1,111 +1,74 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS don't use CPUs full potential
-Date: Tue, 20 Aug 2019 19:53:26 +0000
-Message-ID: <67113@nixpkgs.nixlore.dev>
+Subject: Re: Fabric broken
+Date: Tue, 20 Aug 2019 19:57:55 +0000
+Message-ID: <67112.c523170885@nixpkgs.nixlore.dev>
+In-Reply-To: <67112@nixpkgs.nixlore.dev>
+References: <67112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67112#issuecomment-523170885
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-I bought a Workstation with Intel i9-9900K CPU.
-
-On Windows or elementary OS (based on Ubuntu), the CPU runs at 4.8 GHz under load. In NixOS it don't goes beyond 4 GHz.
-
-`powerManagement.cpuFreqGovernor = "performance";` makes no difference.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. buy that 500€ CPU and system that supports it
-2. install windows
-3. run NixOS from installer usb drive
-4. produce load with `for i in {1..10}; do while : ; do : ; done & done`
-5. see if "CPU MHz" goes beyond `4000`
+On 19.03:
 
 ```
-[root@testtst-host:~]# lscpu
-Architecture:        x86_64
-CPU op-mode(s):      32-bit, 64-bit
-Byte Order:          Little Endian
-Address sizes:       39 bits physical, 48 bits virtual
-CPU(s):              16
-On-line CPU(s) list: 0-15
-Thread(s) per core:  2
-Core(s) per socket:  8
-Socket(s):           1
-NUMA node(s):        1
-Vendor ID:           GenuineIntel
-CPU family:          6
-Model:               158
-Model name:          Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz
-Stepping:            12
-CPU MHz:             4000.000
-CPU max MHz:         5000.0000
-CPU min MHz:         800.0000
-BogoMIPS:            7200.00
-Virtualization:      VT-x
-L1d cache:           32K
-L1i cache:           32K
-L2 cache:            256K
-L3 cache:            16384K
-NUMA node0 CPU(s):   0-15
-Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault invpcid_single ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp flush_l1d arch_capabilities
+[davidak@ethmoid:~]$ nix-shell -p Fabric --run "Fabric --help"
+these paths will be fetched (1.70 MiB download, 10.56 MiB unpacked):
+  /nix/store/16l69ny0jndfshbph1l6i8kixcl3j092-python2.7-enum34-1.1.6
+  /nix/store/29dwvdanj9j0j7qmad9kq2nw9nj8dkhn-python2.7-bcrypt-3.1.6
+  /nix/store/35b9vzmjvgniyxpdcgiib4573496rx23-python2.7-cryptography-2.5
+  /nix/store/3fbwi1yq4b9dyq727rys2d2c1pcdj0i0-python2.7-pycparser-2.19
+  /nix/store/9cq8i54vxk169vjnximp662qlrmf6fzv-python2.7-packaging-19.0
+  /nix/store/a9lf49dq9bn0505gs2h71w0yr1d9kcz6-python2.7-asn1crypto-0.24.0
+  /nix/store/admzxfrv54gmppr4f8hc8drpxj4qb23l-python2.7-pyasn1-0.4.5
+  /nix/store/crv0068nnwz9cahg6anz0hfr0d332jli-python2.7-invoke-1.2.0
+  /nix/store/hi6h9j17mvh31cfkaww03vhrjx7l60vz-python2.7-fabric-2.4.0
+  /nix/store/i1c74daj9xzxaw5kfjc6s8sqsa6ay3wc-python2.7-pynacl-1.3.0
+  /nix/store/lnpgx7lk7hhppbv7bjmsivygns3cbdbi-python2.7-pyparsing-2.3.1
+  /nix/store/s2zxdvr0wlm2i8jz29szss8wmmzvgwwg-python2.7-cryptography-2.5-dev
+  /nix/store/v4j9z2c94cidrdk58hmz7jdj3fx6hhdh-python2.7-ipaddress-1.0.22
+  /nix/store/wa2jmp3pxdc90qn619lwlpnl63aqxql7-python2.7-cffi-1.12.1-dev
+  /nix/store/ycsv4m75b7pwzbwck60h04b01335glpa-python2.7-paramiko-2.4.2
+  /nix/store/zm5nf4srpk7300aqvjz9ada5zf5kxqai-python2.7-cffi-1.12.1
+  /nix/store/zrpgg1brslzb20prwissnqklgsyc7475-python2.7-six-1.12.0
+copying path '/nix/store/a9lf49dq9bn0505gs2h71w0yr1d9kcz6-python2.7-asn1crypto-0.24.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/zm5nf4srpk7300aqvjz9ada5zf5kxqai-python2.7-cffi-1.12.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/35b9vzmjvgniyxpdcgiib4573496rx23-python2.7-cryptography-2.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/16l69ny0jndfshbph1l6i8kixcl3j092-python2.7-enum34-1.1.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/crv0068nnwz9cahg6anz0hfr0d332jli-python2.7-invoke-1.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/v4j9z2c94cidrdk58hmz7jdj3fx6hhdh-python2.7-ipaddress-1.0.22' from 'https://cache.nixos.org'...
+copying path '/nix/store/admzxfrv54gmppr4f8hc8drpxj4qb23l-python2.7-pyasn1-0.4.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/3fbwi1yq4b9dyq727rys2d2c1pcdj0i0-python2.7-pycparser-2.19' from 'https://cache.nixos.org'...
+copying path '/nix/store/lnpgx7lk7hhppbv7bjmsivygns3cbdbi-python2.7-pyparsing-2.3.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/zrpgg1brslzb20prwissnqklgsyc7475-python2.7-six-1.12.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/wa2jmp3pxdc90qn619lwlpnl63aqxql7-python2.7-cffi-1.12.1-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/29dwvdanj9j0j7qmad9kq2nw9nj8dkhn-python2.7-bcrypt-3.1.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/i1c74daj9xzxaw5kfjc6s8sqsa6ay3wc-python2.7-pynacl-1.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/9cq8i54vxk169vjnximp662qlrmf6fzv-python2.7-packaging-19.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/s2zxdvr0wlm2i8jz29szss8wmmzvgwwg-python2.7-cryptography-2.5-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/ycsv4m75b7pwzbwck60h04b01335glpa-python2.7-paramiko-2.4.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/hi6h9j17mvh31cfkaww03vhrjx7l60vz-python2.7-fabric-2.4.0' from 'https://cache.nixos.org'...
+/tmp/nix-shell-13754-0/rc: line 1: Fabric: command not found
 ```
 
+but this works:
+
 ```
-root@elementary:~# lscpu
-Architecture:        x86_64
-CPU op-mode(s):      32-bit, 64-bit
-Byte Order:          Little Endian
-CPU(s):              16
-On-line CPU(s) list: 0-15
-Thread(s) per core:  2
-Core(s) per socket:  8
-Socket(s):           1
-NUMA node(s):        1
-Vendor ID:           GenuineIntel
-CPU family:          6
-Model:               158
-Model name:          Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz
-Stepping:            12
-CPU MHz:             4888.011
-CPU max MHz:         5000.0000
-CPU min MHz:         800.0000
-BogoMIPS:            7200.00
-Virtualization:      VT-x
-L1d cache:           32K
-L1i cache:           32K
-L2 cache:            256K
-L3 cache:            16384K
-NUMA node0 CPU(s):   0-15
-Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault invpcid_single ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp flush_l1d arch_capabilities
-
-root@elementary:~# uname -a
-Linux elementary 4.15.0-36-generic #39-Ubuntu SMP Mon Sep 24 16:19:09 UTC 2018 x86_64 x86_64 x86_64 GNU/Linux
+[davidak@ethmoid:~]$ nix-shell -p Fabric --run "fab --help"
+Usage: fab [--core-opts] task1 [--task1-opts] ... taskN [--taskN-opts]
+...
 ```
-
-**Expected behavior**
-NixOS should use the CPUs max frequency like other linux distros!
-
-**Metadata**
-[root@testtst-host:~]# nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.62, NixOS, 19.03.git.cc26704 (Koi)`
-hangs there because the system has no internet access
-
-It's on this branch: `https://github.com/NixOS/nixpkgs/pull/66205`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+So i can't reproduce it. Maybe add some more details.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67113
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.62, NixOS, 19.03.173202.31d476b8797 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173202.31d476b8797, nixos-hardware, nixos-unstable-19.09pre186857.239fffc90d7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
