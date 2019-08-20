@@ -1,17 +1,17 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please create a new repository nixpkgs-draft for imperfect packages
-Date: Tue, 20 Aug 2019 10:21:29 +0000
-Message-ID: <67026.c522952003@nixpkgs.nixlore.dev>
-In-Reply-To: <67026@nixpkgs.nixlore.dev>
-References: <67026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhubctl: init at unstable-2019-07-31
+Date: Tue, 20 Aug 2019 10:22:37 +0000
+Message-ID: <67053.r277067911@nixpkgs.nixlore.dev>
+In-Reply-To: <67053@nixpkgs.nixlore.dev>
+References: <67053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67026#issuecomment-522952003
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67053#pullrequestreview-277067911
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair point. My intention though wasn't for maintainers to pick up those from draft, it was for other volunteers... Maintainers are already overburdened as I see... 
+Changes requested.
 
-Thank you for the discussion and your help with NixOS in general
+I've taken a very quick look and noticed a few small things.
