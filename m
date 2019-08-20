@@ -1,28 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.rasterio: 1.0.24 -> 1.0.25
-Date: Tue, 20 Aug 2019 21:17:20 +0000
-Message-ID: <67114.r277445754@nixpkgs.nixlore.dev>
-In-Reply-To: <67114@nixpkgs.nixlore.dev>
-References: <67114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keeperrl: init at alpha28
+Date: Tue, 20 Aug 2019 21:17:29 +0000
+Message-ID: <67076.rc315907453@nixpkgs.nixlore.dev>
+In-Reply-To: <67076.rc315900480@nixpkgs.nixlore.dev>
+References: <67076@nixpkgs.nixlore.dev> <67076.rc315900480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67114#pullrequestreview-277445754
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67076#discussion_r315907453
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/keeperrl/default.nix b/pkgs/games/keeperrl/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +with stdenv.lib;
+> +
+> +let
+> +  pname = "keeperrl";
+> +
+> +in stdenv.mkDerivation rec {
+> +  name = "${pname}-${version}";
 
-`nix-review` passes on NixOS
-diff LGTM
-leaf package
-
-```
-[4 built, 10 copied (33.1 MiB), 7.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67114
-2 package were build:
-python27Packages.rasterio python37Packages.rasterio
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I think I'm getting majorly confused by the nested rec sets but aren't the two uses of `name` from the inner rec set?
