@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postman: 7.0.7 -> 7.6.0
-Date: Tue, 20 Aug 2019 21:29:18 +0000
-Message-ID: <67115.rc315912245@nixpkgs.nixlore.dev>
-In-Reply-To: <67115.patch.e4c243d6a0cc@nixpkgs.nixlore.dev>
-References: <67115@nixpkgs.nixlore.dev> <67115.patch.e4c243d6a0cc@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2019 21:33:29 +0000
+Message-ID: <67115.rc315913662@nixpkgs.nixlore.dev>
+In-Reply-To: <67115.rc315912245@nixpkgs.nixlore.dev>
+References: <67115@nixpkgs.nixlore.dev> <67115.rc315912245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67115#discussion_r315912245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67115#discussion_r315913662
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  dontPatchELF = true;
 > +  libPath = makeLibraryPath [
 
-```suggestion
-  libPath = lib.makeLibraryPath [
-```
+I would prefer this to be in a let binding, above the derivation (don't feel strongly about this), but it would avoid `$libPath` being set during the build
