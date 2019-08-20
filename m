@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at-spi2-core: provide fallback dbus_daemon manually
-Date: Tue, 20 Aug 2019 17:39:15 +0000
-Message-ID: <66634.merged.1566322755@nixpkgs.nixlore.dev>
-In-Reply-To: <66634@nixpkgs.nixlore.dev>
-References: <66634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weechat-autojoin: init at 0.3.1; weechat-text-item: init at 0.9
+Date: Tue, 20 Aug 2019 17:44:06 +0000
+Message-ID: <66786.c523121497@nixpkgs.nixlore.dev>
+In-Reply-To: <66786@nixpkgs.nixlore.dev>
+References: <66786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66634
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66786#issuecomment-523121497
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d02e0b6020b615a552d27b2ca0da78f27c1ffe6d.
+The text_item looks the same from both sources here.
