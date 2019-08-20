@@ -1,23 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.invoke: 1.2.0 -> 1.3.0
-Date: Tue, 20 Aug 2019 19:28:39 +0000
-Message-ID: <67063.r277389909@nixpkgs.nixlore.dev>
-In-Reply-To: <67063@nixpkgs.nixlore.dev>
-References: <67063@nixpkgs.nixlore.dev>
+Subject: Fabric broken
+Date: Tue, 20 Aug 2019 19:30:24 +0000
+Message-ID: <67112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67063#pullrequestreview-277389909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67112
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+Here to remind myself to fix the package when i have time
 
-`nix-review` passes on NixOS
-diff LGTM
+**To Reproduce**
+nix-shell -p Fabric --run "fab --help"
 
-Fabric executable is broken for python2/3 mixup reasons.
+EDIT: fix executable name
 ```
 [nix-shell:~/.cache/nix-review/pr-67063]$ ./results/Fabric/bin/fab --help
 Traceback (most recent call last):
@@ -37,5 +36,18 @@ Traceback (most recent call last):
     from . import _bcrypt
 ImportError: cannot import name _bcrypt
 ```
+**Expected behavior**
+To work
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+**Screenshots**
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+Maintainer information:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67112
