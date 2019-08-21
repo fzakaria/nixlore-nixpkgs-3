@@ -1,22 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boot.kernelPackages: check for conflicts
-Date: Wed, 21 Aug 2019 04:25:41 +0000
-Message-ID: <58207.rc315993794@nixpkgs.nixlore.dev>
-In-Reply-To: <58207.rc268458132@nixpkgs.nixlore.dev>
-References: <58207@nixpkgs.nixlore.dev> <58207.rc268458132@nixpkgs.nixlore.dev>
+Subject: Re: warn upon setting several boot.kernelPackages
+Date: Wed, 21 Aug 2019 05:19:59 +0000
+Message-ID: <58117.c523300326@nixpkgs.nixlore.dev>
+In-Reply-To: <58117@nixpkgs.nixlore.dev>
+References: <58117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58207#discussion_r315993794
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58117#issuecomment-523300326
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-> @@ -36,6 +36,7 @@ in
->  
->      boot.kernelPackages = mkOption {
->        default = pkgs.linuxPackages;
-> +      type = types.unspecified // { merge = mergeEqualOption; };
-
-My nixops configuration. Used for multiple remote systems.
+fixed by https://github.com/NixOS/nixpkgs/pull/58207
