@@ -1,37 +1,38 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] oracle-instantclient: 12.2.0.1.0 -> 19.3.0.0.0
-Date: Wed, 21 Aug 2019 15:27:56 +0000
-Message-ID: <67206.rc316250921@nixpkgs.nixlore.dev>
-In-Reply-To: <67206.rc316243573@nixpkgs.nixlore.dev>
-References: <67206@nixpkgs.nixlore.dev> <67206.rc316243573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetalk: fixed cross-compilation
+Date: Wed, 21 Aug 2019 15:33:04 +0000
+Message-ID: <67207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67206#discussion_r316250921
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67207
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
-> @@ -1,71 +1,130 @@
-> [...]
-> +
-> +    # provide alias
-> +    ln -sfn $out/bin/sqlplus $out/bin/sqlplus64
->  
->      # PECL::oci8 will not build without this
->      # this symlink only exists in dist zipfiles for some platforms
-> -    ln -sfn $out/lib/libclntsh${extLib}.12.1 $out/lib/libclntsh${extLib}
-> +    ln -sfn $lib/lib/libclntsh${extLib}.12.1 $lib/lib/libclntsh${extLib}
+###### Motivation for this change
+Some build-time and run-time dependencies were mixed. I put them in a right place!
 
-Not sure. The package ships multiple versions:
-```
-/nix/store/a9bwgf3w7xq1019kacjbwkfssp1g7n7y-oracle-instantclient-19.3.0.0.0-lib/lib/libclntsh.so # <- our created link
-/nix/store/a9bwgf3w7xq1019kacjbwkfssp1g7n7y-oracle-instantclient-19.3.0.0.0-lib/lib/libclntsh.so.10.1
-/nix/store/a9bwgf3w7xq1019kacjbwkfssp1g7n7y-oracle-instantclient-19.3.0.0.0-lib/lib/libclntsh.so.11.1
-/nix/store/a9bwgf3w7xq1019kacjbwkfssp1g7n7y-oracle-instantclient-19.3.0.0.0-lib/lib/libclntsh.so.12.1
-/nix/store/a9bwgf3w7xq1019kacjbwkfssp1g7n7y-oracle-instantclient-19.3.0.0.0-lib/lib/libclntsh.so.18.1
-/nix/store/a9bwgf3w7xq1019kacjbwkfssp1g7n7y-oracle-instantclient-19.3.0.0.0-lib/lib/libclntsh.so.19.1
-/nix/store/a9bwgf3w7xq1019kacjbwkfssp1g7n7y-oracle-instantclient-19.3.0.0.0-lib/lib/libclntshcore.so.19.1
-```
-I think the better fix would be to get `PECL::oci8` to `dlopen`/link against the version it works with.
+(I hope texinfo isn't really required at runtime, but moving it to a build-time dependency seemed to work, so it doesn't link to it.)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67207
+base-commit: cbf76c739ade57f1cb386935c1d30ac1e93498a9
