@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keeperrl: init at alpha28
-Date: Wed, 21 Aug 2019 07:49:55 +0000
-Message-ID: <67076.rc316041340@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2019 07:51:38 +0000
+Message-ID: <67076.rc316042053@nixpkgs.nixlore.dev>
 In-Reply-To: <67076.rc315900612@nixpkgs.nixlore.dev>
 References: <67076@nixpkgs.nixlore.dev> <67076.rc315900612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67076#discussion_r316041340
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67076#discussion_r316042053
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "miki151";
 > +    repo = "keeperrl";
 
-there's plenty of expression that do pname, and plenty that don't. I would say it's maintainer's choice
+Fair enough, this is fine with me then
