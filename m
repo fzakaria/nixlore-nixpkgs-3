@@ -1,27 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keeperrl: init at alpha28
-Date: Wed, 21 Aug 2019 07:51:38 +0000
-Message-ID: <67076.rc316042053@nixpkgs.nixlore.dev>
-In-Reply-To: <67076.rc315900612@nixpkgs.nixlore.dev>
-References: <67076@nixpkgs.nixlore.dev> <67076.rc315900612@nixpkgs.nixlore.dev>
+Subject: Re: Does runInLinuxVM really need "kvm" in systemFeatures?
+Date: Wed, 21 Aug 2019 07:51:51 +0000
+Message-ID: <67079.c523341224@nixpkgs.nixlore.dev>
+In-Reply-To: <67079@nixpkgs.nixlore.dev>
+References: <67079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67076#discussion_r316042053
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67079#issuecomment-523341224
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/keeperrl/default.nix b/pkgs/games/keeperrl/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +in stdenv.mkDerivation rec {
-> +  name = "${pname}-${version}";
-> +  version = "alpha28";
-> +
-> +  free-src = fetchFromGitHub {
-> +    owner = "miki151";
-> +    repo = "keeperrl";
+>I'm questioning if kvm in requiredSystemFeatures is needed for kvm support.
 
-Fair enough, this is fine with me then
+I don't think Nix has support for picking KVM-capable builders if they exist and ignoring the requirement otherwise.
