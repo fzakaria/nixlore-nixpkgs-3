@@ -1,37 +1,55 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Vika" <kisik21@fireburn.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uwimap: Fixed cross-compilation
-Date: Wed, 21 Aug 2019 13:52:43 +0000
-Message-ID: <67202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uwimap: Fixed cross-compilation
+Date: Wed, 21 Aug 2019 13:52:44 +0000
+Message-ID: <67202.patch.a2b474b9b569@nixpkgs.nixlore.dev>
+In-Reply-To: <67202@nixpkgs.nixlore.dev>
+References: <67202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67202/commits/a2b474b9b56956b0126cba6b88597db6e03f1ba5
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is my second cross-compilation fix, discovered when building PHP. The build system, as with Lua, couldn't find cc, ar and ranlib - I helped it a little.
-
-Note: this PR shouldn't cause any rebuilds of native packages!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-This package doesn't seem to have a maintainer, sorry!
-
+Shouldn't cause a rebuild of native package. The build system, as with
+Lua, couldn't find cc, ar and ranlib - I helped it a little.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67202
-base-commit: 9f237fe44493d99506cacb07529b056e03e0102f
+ pkgs/tools/networking/uwimap/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/uwimap/default.nix b/pkgs/tools/networking/uwimap/default.nix
+index 7cb489a3f213..9035024a49c3 100644
+--- a/pkgs/tools/networking/uwimap/default.nix
++++ b/pkgs/tools/networking/uwimap/default.nix
+@@ -1,6 +1,6 @@
+ {stdenv, fetchurl, pam, openssl}:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation ({
+   name = "uw-imap-2007f";
+ 
+   src = fetchurl {
+@@ -12,7 +12,8 @@ stdenv.mkDerivation {
+     then "osx"
+     else "lnp" # Linux with PAM modules;
+     # -fPIC is required to compile php with imap on x86_64 systems
+-    + stdenv.lib.optionalString stdenv.isx86_64 " EXTRACFLAGS=-fPIC";
++    + stdenv.lib.optionalString stdenv.isx86_64 " EXTRACFLAGS=-fPIC"
++    + stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " CC=${stdenv.hostPlatform.config}-gcc RANLIB=${stdenv.hostPlatform.config}-ranlib";
+ 
+   hardeningDisable = [ "format" ];
+ 
+@@ -46,4 +47,11 @@ stdenv.mkDerivation {
+   passthru = {
+     withSSL = true;
+   };
+-}
++} // stdenv.lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) {
++  # This is set here to prevent rebuilds on native compilation.
++  # Configure phase is a no-op there, because this package doesn't use ./configure scripts.
++  configurePhase = ''
++    echo "Cross-compilation, injecting make flags"
++    makeFlagsArray+=("ARRC=${stdenv.hostPlatform.config}-ar rc")
++  '';
++})
