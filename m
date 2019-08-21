@@ -1,34 +1,29 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mate: enable vte integration
-Date: Wed, 21 Aug 2019 21:21:17 +0000
-Message-ID: <67219.patch.1156146e74bd@nixpkgs.nixlore.dev>
-In-Reply-To: <67219@nixpkgs.nixlore.dev>
-References: <67219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wishbone-tool: init at 0.2.8
+Date: Wed, 21 Aug 2019 21:25:14 +0000
+Message-ID: <67220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67219/commits/1156146e74bda21396e3799804cbd084d17ba56d
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67220
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Default terminal is mate-terminal which uses vte.
----
- nixos/modules/services/x11/desktop-managers/mate.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Things done
 
-diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
-index 12999ec6d980..e1084b0053cc 100644
---- a/nixos/modules/services/x11/desktop-managers/mate.nix
-+++ b/nixos/modules/services/x11/desktop-managers/mate.nix
-@@ -94,6 +94,10 @@ in
-       ];
- 
-     programs.dconf.enable = true;
-+    # Shell integration for VTE terminals
-+    programs.bash.vteIntegration = mkDefault true;
-+    programs.zsh.vteIntegration = mkDefault true;
-+
-     services.gnome3.at-spi2-core.enable = true;
-     services.gnome3.gnome-keyring.enable = true;
-     services.gnome3.gnome-settings-daemon.enable = true;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67220
+base-commit: 8b6b9533ef823ea259d5a9363e7948eee5138b66
