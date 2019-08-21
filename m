@@ -1,17 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 19.07.15 -> 19.08.16
-Date: Wed, 21 Aug 2019 08:39:34 +0000
-Message-ID: <67143.r277638702@nixpkgs.nixlore.dev>
-In-Reply-To: <67143@nixpkgs.nixlore.dev>
-References: <67143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/xserver: refactor/fix xml tags for keyboard layout overrides
+Date: Wed, 21 Aug 2019 08:40:23 +0000
+Message-ID: <67181.c523358673@nixpkgs.nixlore.dev>
+In-Reply-To: <67181@nixpkgs.nixlore.dev>
+References: <67181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67143#pullrequestreview-277638702
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67181#issuecomment-523358673
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: woffs <woffs@users.noreply.github.com>
+Looks good, @dasj19 can you make commit msg the title of your PR? (and with a summary in the body)
