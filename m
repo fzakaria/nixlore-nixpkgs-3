@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: fix imperative containers
-Date: Wed, 21 Aug 2019 06:59:44 +0000
-Message-ID: <67179.c523324899@nixpkgs.nixlore.dev>
-In-Reply-To: <67179@nixpkgs.nixlore.dev>
-References: <67179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.yamllint: 1.16.0 -> 1.17.0
+Date: Wed, 21 Aug 2019 06:59:45 +0000
+Message-ID: <67116.merged.1566370785@nixpkgs.nixlore.dev>
+In-Reply-To: <67116@nixpkgs.nixlore.dev>
+References: <67116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67179#issuecomment-523324899
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67116
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could either use `recursiveUpdate` instead of `//` on the top merge, or simply `environment = unit.environment // ...` locally, if you want.
+Merged into master as ac827e0e35b8a3f7370ff0dbaea7387dbc514c6c.
