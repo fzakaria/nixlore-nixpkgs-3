@@ -1,25 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adoptopenjdk-icedtea-web: rename from icedtea_web
-Date: Wed, 21 Aug 2019 19:36:34 +0000
-Message-ID: <67214.rc316366363@nixpkgs.nixlore.dev>
-In-Reply-To: <67214.patch.a6d234e9e991@nixpkgs.nixlore.dev>
-References: <67214@nixpkgs.nixlore.dev> <67214.patch.a6d234e9e991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wiredtiger: 2.6.1 -> 3.2.0
+Date: Wed, 21 Aug 2019 19:37:33 +0000
+Message-ID: <67170.c523617493@nixpkgs.nixlore.dev>
+In-Reply-To: <67170@nixpkgs.nixlore.dev>
+References: <67170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67214#discussion_r316366363
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67170#issuecomment-523617493
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix b/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix
-> @@ -1,7 +1,7 @@
->  { stdenv, fetchFromGitHub, cargo, rustc, autoreconfHook, jdk, glib, xulrunner, zip, pkgconfig, npapi_sdk, bash, bc }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "icedtea-web-${version}";
-> +  name = "adoptopenjdk-icedtea-web-${version}";
-
-```suggestion
-  pname = "adoptopenjdk-icedtea-web";
-```
+I can build and run it locally just fine, unbreaking it to see what ofborg says about it.
