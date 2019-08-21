@@ -1,27 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: default support for color emoji
-Date: Wed, 21 Aug 2019 21:13:35 +0000
-Message-ID: <67215.rc316405861@nixpkgs.nixlore.dev>
-In-Reply-To: <67215.rc316396243@nixpkgs.nixlore.dev>
-References: <67215@nixpkgs.nixlore.dev> <67215.rc316396243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackage.cohttp: 2.0.0 -> 2.1.3
+Date: Wed, 21 Aug 2019 21:17:10 +0000
+Message-ID: <67218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67215#discussion_r316405861
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67218
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -170,12 +170,16 @@ in {
-> [...]
-> +      cantarell-fonts
-> +      dejavu_fonts
-> +      noto-fonts-emoji
-> +      source-code-pro # Default monospace font in 3.32
-> +      source-sans-pro
->      ];
->  
-> +    fonts.fontconfig.penultimate.enable = false;
+###### Motivation for this change
 
-@matthewbauer It appears penultimate is missing an emoji family.
+cohttp has been broken by #67008 This update fixes it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67218
+base-commit: 88f57d450108cf291766c6f72e0927ac84e3cc95
