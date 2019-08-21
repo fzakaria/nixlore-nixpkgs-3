@@ -1,42 +1,42 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/xserver: refactor/fix xml tags for keyboard layout overrides
-Date: Wed, 21 Aug 2019 07:40:52 +0000
-Message-ID: <67181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Removing underscores from xml tags definitions.
+Date: Wed, 21 Aug 2019 07:40:53 +0000
+Message-ID: <67181.patch.991b11c13fdc@nixpkgs.nixlore.dev>
+In-Reply-To: <67181@nixpkgs.nixlore.dev>
+References: <67181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67181/commits/991b11c13fdcc849f222db04959fa5ac7ef5850f
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With the current XML tags there is an issue when building with a custom keyboard.
-As described here: https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-521997293 the description of the new keyboard layout will be missing in the built file: xkeyboard-config-2.27/share/X11/xkb/rules/evdev.lst
-
-@rnhmjoj explains that this broke when xkb dropped intltool ... https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-523237183
-
-###### Things done
-
-I built with `https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-523237183` and checked the output in xkeyboard-config-2.27/share/X11/xkb/rules/evdev.lst
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rnhmjoj
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67181
-base-commit: 078f7c0674fc76deea2095b1e2d7d18efa3f35f8
+ pkgs/servers/x11/xorg/overrides.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 80b0addd6ec8..f25517e99ed6 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -468,7 +468,7 @@ self: super:
+         <model>
+           <configItem>
+             <name>${name}</name>
+-            <_description>${layout.description}</_description>
++            <description>${layout.description}</description>
+             <vendor>${layout.description}</vendor>
+           </configItem>
+         </model>
+@@ -484,8 +484,8 @@ self: super:
+         <layout>
+           <configItem>
+             <name>${name}</name>
+-            <_shortDescription>${name}</_shortDescription>
+-            <_description>${layout.description}</_description>
++            <shortDescription>${name}</shortDescription>
++            <description>${layout.description}</description>
+             <languageList>
+               ${concatMapStrings (lang: "<iso639Id>${lang}</iso639Id>\n") layout.languages}
+             </languageList>
