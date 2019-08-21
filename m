@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] boot.kernelPackages: check for conflicts
-Date: Wed, 21 Aug 2019 03:32:30 +0000
-Message-ID: <58207.rc315986296@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2019 04:25:41 +0000
+Message-ID: <58207.rc315993794@nixpkgs.nixlore.dev>
 In-Reply-To: <58207.rc268458132@nixpkgs.nixlore.dev>
 References: <58207@nixpkgs.nixlore.dev> <58207.rc268458132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58207#discussion_r315986296
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58207#discussion_r315993794
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        default = pkgs.linuxPackages;
 > +      type = types.unspecified // { merge = mergeEqualOption; };
 
-is that a nixops file or yours ? can't find it. Seems like it works as intended otherwise.
+My nixops configuration. Used for multiple remote systems.
