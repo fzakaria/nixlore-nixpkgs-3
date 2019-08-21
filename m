@@ -1,36 +1,37 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] perlPackages.DBDOracle: 1.76 -> 1.80
-Date: Wed, 21 Aug 2019 14:43:45 +0000
-Message-ID: <67206.patch.47c60b38230a@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] perlPackages.DBDOracle: fix darwin build
+Date: Wed, 21 Aug 2019 14:43:46 +0000
+Message-ID: <67206.patch.472f3254a884@nixpkgs.nixlore.dev>
 In-Reply-To: <67206@nixpkgs.nixlore.dev>
 References: <67206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67206/commits/47c60b38230acc69f586088623933171267aa7b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67206/commits/472f3254a88481835f67814e3bb63c398c642280
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/perl-modules/DBD-Oracle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/perl-modules/DBD-Oracle/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/perl-modules/DBD-Oracle/default.nix b/pkgs/development/perl-modules/DBD-Oracle/default.nix
-index a9d6a2798eb5..19c4e308289f 100644
+index 19c4e308289f..0658dd4248dd 100644
 --- a/pkgs/development/perl-modules/DBD-Oracle/default.nix
 +++ b/pkgs/development/perl-modules/DBD-Oracle/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,4 +1,4 @@
+-{ fetchurl, buildPerlPackage, DBI, TestNoWarnings, oracle-instantclient }:
++{ stdenv, fetchurl, buildPerlPackage, DBI, TestNoWarnings, oracle-instantclient }:
  
  buildPerlPackage {
    pname = "DBD-Oracle";
--  version = "1.76";
-+  version = "1.80";
+@@ -13,4 +13,8 @@ buildPerlPackage {
  
-   src = fetchurl {
-     url = mirror://cpan/authors/id/Z/ZA/ZARQUON/DBD-Oracle-1.76.tar.gz;
--    sha256 = "b6db7f43c6252179274cfe99c1950b93e248f8f0fe35b07e50388c85d814d5f3";
-+    sha256 = "1wym2kc8b31qa1zb0dgyy3w4iqlk1faw36gy9hkpj895qr1pznxn";
-   };
- 
-   ORACLE_HOME = "${oracle-instantclient.lib}/lib";
+   buildInputs = [ TestNoWarnings oracle-instantclient ] ;
+   propagatedBuildInputs = [ DBI ];
++
++  postBuild = stdenv.lib.optionalString stdenv.isDarwin ''
++    install_name_tool -add_rpath "${oracle-instantclient.lib}/lib" blib/arch/auto/DBD/Oracle/Oracle.bundle
++  '';
+ }
