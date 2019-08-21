@@ -1,36 +1,45 @@
-From: "Evan Stoll" <evanjsx@gmail.com>
+From: "caaaaaa" <caaaaaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitkraken: 6.1.3 -> 6.1.4
-Date: Wed, 21 Aug 2019 17:04:55 +0000
-Message-ID: <67209.patch.6d74533300e8@nixpkgs.nixlore.dev>
-In-Reply-To: <67209@nixpkgs.nixlore.dev>
-References: <67209@nixpkgs.nixlore.dev>
+Subject: SSL certificate not OK for cache.nixos.org installing nixos from Fedora
+Date: Wed, 21 Aug 2019 17:08:19 +0000
+Message-ID: <67210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67209/commits/6d74533300e8d1fc61599a74c383342ac77315e1
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67210
+X-GitHub-Login: caaaaaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitkraken/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+I am installing NixOS from a running Fedora installation as is described in chapter 2.5.4 of the manual. 
+After issuing 
 
-diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index 23691a16dd96..f766ddbd42c9 100644
---- a/pkgs/applications/version-management/gitkraken/default.nix
-+++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -13,11 +13,11 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "gitkraken-${version}";
--  version = "6.1.3";
-+  version = "6.1.4";
- 
-   src = fetchurl {
-     url = "https://release.axocdn.com/linux/GitKraken-v${version}.deb";
--    sha256 = "1ciw9b5qjx2fm1v2n6v41b52qb5smfvgdb7pi5y99gkhx8w5ghqk";
-+    sha256 = "10m6pwdwdxj6x64bc7mrvlvwkgqrd5prh9xx7xhvbz55q6gx4vdr";
-   };
- 
-   libPath = makeLibraryPath [
+    bash-5.0$ sudo PATH="$PATH" NIX_PATH="$NIX_PATH" `which nixos-install` --root /mnt 
+
+the installer tries to get binaries from the cache, but fails.
+
+    warning: unable to download 'https://cache.nixos.org/nix-cache-info': SSL peer certificate or SSH remote key was not OK (60); retrying in 340 ms
+    warning: unable to download 'https://cache.nixos.org/nix-cache-info': SSL peer certificate or SSH remote key was not OK (60); retrying in 523 ms
+    [...]
+
+It then continues to build some 2000 packages, which is all good, but might be improved by using the cache. 
+
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Follow the instructions on https://nixos.org/nixos/manual/index.html#sec-installing-from-other-distro (using Fedora 30)
+2. Start the Installation
+3. Wait
+
+**Expected behavior**
+I could not find any information where the keys were supposed to come from, or might be acquired, so either the documentation should be updated to include steps to get them, or they should be installed automatically. 
+
+**Additional context**
+I install NixOS for the first time, and so don't know much about what i am doing, but thought, since those that use it already probably don't test the installation so often, a bug report might be helpful. Feel free to close if not. 
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+Sorry, nixos-install is running for probably some days
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67210
