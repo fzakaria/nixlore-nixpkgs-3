@@ -1,13 +1,13 @@
-From: "wfranzini" <wfranzini@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] WIP: improve support for crosscompiling to musl32
-Date: Wed, 21 Aug 2019 15:25:22 +0000
-Message-ID: <62817.rc316249599@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2019 15:51:51 +0000
+Message-ID: <62817.rc316264064@nixpkgs.nixlore.dev>
 In-Reply-To: <62817.rc291731367@nixpkgs.nixlore.dev>
 References: <62817@nixpkgs.nixlore.dev> <62817.rc291731367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62817#discussion_r316249599
-X-GitHub-Login: wfranzini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62817#discussion_r316264064
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -    })
 > +    ./30-linux-makefile.patch
 
-@matthewbauer Alpinelinux creates a small libssp_nonshared library in the musl-dev package.
-https://git.alpinelinux.org/aports/tree/main/musl?h=master
+You probably need to put it in musl's $out/lib/libssp_nonshared.a. Unfortunately we also need to apply this patch to GCC:
 
-I've recreated it in my local nixpkgs repo, however I'm not sure how to automatically link with libssp_nonshared.a.
+https://git.alpinelinux.org/aports/tree/main/gcc/gcc-6.1-musl-libssp.patch
 
-Do you have a hint?
+That would probably be okay to apply to GCC, but maybe only on i686-musl builds.
