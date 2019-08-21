@@ -1,50 +1,67 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "zokrezyl" <zokrezyl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: clearer origin for settings configuration
-Date: Wed, 21 Aug 2019 13:24:56 +0000
-Message-ID: <67192.patch.8d127163c645@nixpkgs.nixlore.dev>
-In-Reply-To: <67192@nixpkgs.nixlore.dev>
-References: <67192@nixpkgs.nixlore.dev>
+Subject: Conflicting file while installing python packages
+Date: Wed, 21 Aug 2019 13:26:38 +0000
+Message-ID: <67193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67192/commits/8d127163c645a7409973f9215751007866ec1b8f
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67193
+X-GitHub-Login: zokrezyl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds _file so that nix may have a chance to display what file the conflictings settings come
-from.
----
- pkgs/os-specific/linux/kernel/generic.nix       | 4 ++--
- pkgs/os-specific/linux/kernel/manual-config.nix | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+**Describe the bug**
+```
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 2c01dcb97312..e6e1bd842363 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -151,8 +151,8 @@ let
-       moduleStructuredConfig = (lib.evalModules {
-         modules = [
-           module
--          { settings = commonStructuredConfig; }
--          { settings = structuredExtraConfig; }
-+          { settings = commonStructuredConfig; _file = "pkgs/os-specific/linux/kernel/common-config.nix"; }
-+          { settings = structuredExtraConfig; _file = "structuredExtraConfig"; }
-         ]
-         ++  structuredConfigFromPatches
-         ;
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 7a663fca6948..257aec751429 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -278,7 +278,8 @@ in
- assert stdenv.lib.versionAtLeast version "4.14" -> libelf != null;
- assert stdenv.lib.versionAtLeast version "4.15" -> utillinux != null;
- stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches configfile) // {
--  name = "linux-${version}";
-+  pname = "linux";
-+  inherit version;
- 
-   enableParallelBuilding = true;
- 
+/nix/store/my9s36hmlg79nic1v8fcf6w28mz0s3ys-python3-3.7.4-env.drv
+building '/nix/store/my9s36hmlg79nic1v8fcf6w28mz0s3ys-python3-3.7.4-env.drv'...
+collision between `/nix/store/kjw53bn6h89clwjq2v9w2dhg9zcwxn9j-python3.7-uvicorn-0.8.6/LICENSE.md' and `/nix/store/gs2hkkg9qygybv4pnqh0q45gmdlh8rrz-python3.7-starlette-0.12.6/LICENSE.md'
+builder for '/nix/store/my9s36hmlg79nic1v8fcf6w28mz0s3ys-python3-3.7.4-env.drv' failed with exit code 25
+```
+**To Reproduce**
+nix-env -if build.nix, with build.nix exerpt:
+```
+with import <nixpkgs> {};                                                                                                                                                                          
+  let                                 
+     uvicorn = python37.pkgs.buildPythonPackage rec {                                                        
+       pname = "uvicorn";                                                                                    
+       version = "0.8.6";                                                                                    
+       src = fetchurl {                                                                                      
+         sha256 = "8aa44f9d9c3082ef693950387ea25d376e32944df6d4071dbd8edc3c25a40c74";                        
+         url = "https://files.pythonhosted.org/packages/c3/e5/5aa944f5b0f6987b7f9d629fd876ffe59815958e3a7f0d1  336c552f409d3/uvicorn-0.8.6.tar.gz";                                                                        
+       };                                                                                                    
+                                                                                                             
+       doCheck = false;                                                                                      
+       propagatedBuildInputs = [httptools uvloop h11 websockets Click];                                      
+                                                                                                             
+       meta = {                                                                                              
+         homepage = "https://github.com/encode/uvicorn";                                                     
+         description = "The lightning-fast ASGI server.";                                                    
+       };                                                                                                    
+     }; 
+     starlette = python37.pkgs.buildPythonPackage rec {                                                      
+        pname = "starlette";                                                                                          version = "0.12.6";                                                                                   
+        src = python37.pkgs.fetchPypi {                                                                       
+          inherit pname version;                                                                              
+          sha256 = "c270f78af93c4ff4d7fbb9c10f9d9e15be1726284c39805f93ea48e3f45997d7";                        
+        };                                                                                                    
+                                                                                                              
+        doCheck = false;                                                                                      
+                                                                                                              
+        meta = {                                                                                              
+          homepage = "https://www.starlette.io/";                                                             
+          description = "Starlette is a lightweight ASGI framework/toolkit, which is ideal for building high p  erformance asyncio services";                                                                               
+        };                                                                                                    
+      }; 
+
+******
+******
+******
+in python37.withPackages (ps: [ps.jedi ps.ordered-set ps.ipython ps.bpython ps.ptpython ps.hvac ps.influxd  b ps.lxml ps.mistune ps.cryptography ps.requests ps.pyyaml ps.rpyc ps.ujson ps.aiohttp ps.netaddr ps.paramik  o ps.jedi ps.jmespath ps.scapy ps.pip starlette stringcase deepdiff mmh3 itsdangerous httptools uvicorn ])  
+                                                                                                                             
+```
+**Expected behavior**
+Not sure... but there should be a way to avoid the conflict? Maybe a hook for the buildPythonPackage where one could delete a certain file to avoid the conflict
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67193
