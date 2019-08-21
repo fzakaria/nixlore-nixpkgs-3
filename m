@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bump libosinfo packages
-Date: Wed, 21 Aug 2019 17:38:39 +0000
-Message-ID: <67147.c523569959@nixpkgs.nixlore.dev>
-In-Reply-To: <67147@nixpkgs.nixlore.dev>
-References: <67147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xdis: 4.0.1 -> 4.0.3
+Date: Wed, 21 Aug 2019 17:40:23 +0000
+Message-ID: <67133.rc316312937@nixpkgs.nixlore.dev>
+In-Reply-To: <67133.rc316144521@nixpkgs.nixlore.dev>
+References: <67133@nixpkgs.nixlore.dev> <67133.rc316144521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67147#issuecomment-523569959
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67133#discussion_r316312937
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, thanks.
+> diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+> @@ -1,28 +1,35 @@
+> [...]
+> +  ];
+> +
+>    checkInputs = [ pytest ];
+>    propagatedBuildInputs = [ six click ];
+>  
+>    checkPhase = ''
+> -    make check
+> +    pytest
+
+hmm, you're right. I'll change.
