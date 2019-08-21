@@ -1,49 +1,41 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.cohttp: 2.0.0 -> 2.1.3
-Date: Wed, 21 Aug 2019 21:17:12 +0000
-Message-ID: <67218.patch.e1d3ea68361d@nixpkgs.nixlore.dev>
-In-Reply-To: <67218@nixpkgs.nixlore.dev>
-References: <67218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Enable programs.$shell.vteIntegration where needed
+Date: Wed, 21 Aug 2019 21:21:15 +0000
+Message-ID: <67219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67218/commits/e1d3ea68361df734eff4ad00f75559b728b028ac
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67219
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/cohttp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+pantheon and mate's terminals need this.
 
-diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
-index 3d293b1a1ac4..22a4e6371a9c 100644
---- a/pkgs/development/ocaml-modules/cohttp/default.nix
-+++ b/pkgs/development/ocaml-modules/cohttp/default.nix
-@@ -1,22 +1,22 @@
- { lib, fetchFromGitHub, buildDunePackage
- , ppx_fields_conv, ppx_sexp_conv
--, base64, fieldslib, jsonm, re, stringext, uri
-+, base64, fieldslib, jsonm, re, stringext, uri-sexp
- }:
- 
- buildDunePackage rec {
-   pname = "cohttp";
--	version = "2.0.0";
-+	version = "2.1.3";
- 
- 	src = fetchFromGitHub {
- 		owner = "mirage";
- 		repo = "ocaml-cohttp";
- 		rev = "v${version}";
--		sha256 = "0nz9y7l5s9a2rq5sb1m5705h99wvf4dk3fhcgragwhy5nwwzcya8";
-+		sha256 = "16k4ldmz6ljryhr139adlma130frb5wh13qswkrwc5gxx6d2wh8d";
- 	};
- 
- 	buildInputs = [ jsonm ppx_fields_conv ppx_sexp_conv ];
- 
--	propagatedBuildInputs = [ base64 fieldslib re stringext uri ];
-+	propagatedBuildInputs = [ base64 fieldslib re stringext uri-sexp ];
- 
- 	meta = {
- 		description = "HTTP(S) library for Lwt, Async and Mirage";
+`xfce.xfce4-terminal` uses `gnome2.vte` which doesn't have that script.
+Though I'll be sure to add it for the new xfce module.
+
+Also note that for pantheon, this won't do anything for their terminal because we don't use a patched ubuntu vte.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67219
+base-commit: 88f57d450108cf291766c6f72e0927ac84e3cc95
