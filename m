@@ -1,44 +1,42 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-expand: 0.4.13 -> 0.4.14
-Date: Wed, 21 Aug 2019 02:04:59 +0000
-Message-ID: <67152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-expand: 0.4.13 -> 0.4.14
+Date: Wed, 21 Aug 2019 02:05:00 +0000
+Message-ID: <67152.patch.d2e381608e14@nixpkgs.nixlore.dev>
+In-Reply-To: <67152@nixpkgs.nixlore.dev>
+References: <67152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67152/commits/d2e381608e14b8f37c004cd82588e094a58bf5bd
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `cargo-expand` to the latest release.
-- https://github.com/dtolnay/cargo-expand/releases/tag/0.4.14
-
-`cargo-expand` is a subcommand for `cargo`. You need to invoke `cargo-expand` via `cargo` command.
-To test the binary files in `./result/bin`, consider the following commands:
-```
-[john@nixos:~/result/bin] PATH=.:$PATH cargo expand --version
-cargo-expand 0.4.14
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67152
-base-commit: 249b4ad942811160ea22aaa772283e991cc9329f
+ pkgs/development/tools/rust/cargo-expand/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
+index 0a36efa79eb4..d7e37e61d50e 100644
+--- a/pkgs/development/tools/rust/cargo-expand/default.nix
++++ b/pkgs/development/tools/rust/cargo-expand/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-expand";
+-  version = "0.4.13";
++  version = "0.4.14";
+ 
+   src = fetchFromGitHub {
+     owner = "dtolnay";
+     repo = pname;
+     rev = version;
+-    sha256 = "0s3xd9dr0n64j0m38gd4cafrdr5vnpl557ks4wr0jszyhldnlfkz";
++    sha256 = "0i59m34lav3cmrazaxfraj3jk5mdi5fgaq8p7l4s8qr1fpmmw9vy";
+   };
+ 
+-  cargoSha256 = "13zz3n1p75267h3qrmvpmd8agnkbk8vfbr8s38wcyysck81pr4px";
++  cargoSha256 = "1sjbcgscgvjq4qpcljrsj1dyxbr10jl6wpp27xh3bv8c2rv4bzz8";
+ 
+   buildInputs = [ llvmPackages.libclang ]
+     ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
