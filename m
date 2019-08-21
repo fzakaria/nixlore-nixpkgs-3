@@ -1,21 +1,37 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xdis: 4.0.1 -> 4.0.3
-Date: Wed, 21 Aug 2019 17:56:33 +0000
-Message-ID: <67133.c523578343@nixpkgs.nixlore.dev>
-In-Reply-To: <67133@nixpkgs.nixlore.dev>
-References: <67133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos: adding jormungandr service
+Date: Wed, 21 Aug 2019 17:57:20 +0000
+Message-ID: <67213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67133#issuecomment-523578343
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67213
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's odd, but ok.
+###### Motivation for this change
 
-I can run `nix-review`, everything builds fine.
+Adding service for jormungandr blockchain node, along with a test.
 
-Thanks for the great work!
+###### Things done
 
-I’ll merge shortly
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aanderse, my guru
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67213
+base-commit: 8b56d205b2e1fa88f21b6b0aa0c709a5b7d4e8ce
