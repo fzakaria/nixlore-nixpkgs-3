@@ -1,34 +1,34 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/pantheon: enable vte integration
-Date: Wed, 21 Aug 2019 21:21:16 +0000
-Message-ID: <67219.patch.034eb3b3cd30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mate: enable vte integration
+Date: Wed, 21 Aug 2019 21:21:17 +0000
+Message-ID: <67219.patch.1156146e74bd@nixpkgs.nixlore.dev>
 In-Reply-To: <67219@nixpkgs.nixlore.dev>
 References: <67219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67219/commits/034eb3b3cd3020cc3e0d8b02097f2cad46d62f7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67219/commits/1156146e74bda21396e3799804cbd084d17ba56d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Default terminal is elementary-terminal which uses vte.
+Default terminal is mate-terminal which uses vte.
 ---
- nixos/modules/services/x11/desktop-managers/pantheon.nix | 4 ++++
+ nixos/modules/services/x11/desktop-managers/mate.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 75633681e7b6..ae23015d2005 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -146,6 +146,10 @@ in
-     programs.evince.enable = mkDefault true;
-     programs.file-roller.enable = mkDefault true;
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index 12999ec6d980..e1084b0053cc 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -94,6 +94,10 @@ in
+       ];
  
+     programs.dconf.enable = true;
 +    # Shell integration for VTE terminals
 +    programs.bash.vteIntegration = mkDefault true;
 +    programs.zsh.vteIntegration = mkDefault true;
 +
-     # Harmonize Qt5 applications under Pantheon
-     qt5.enable = true;
-     qt5.platformTheme = "gnome";
+     services.gnome3.at-spi2-core.enable = true;
+     services.gnome3.gnome-keyring.enable = true;
+     services.gnome3.gnome-settings-daemon.enable = true;
