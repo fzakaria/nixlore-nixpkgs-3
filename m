@@ -1,27 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xdis: 4.0.1 -> 4.0.3
-Date: Wed, 21 Aug 2019 16:42:40 +0000
-Message-ID: <67133.rc316287802@nixpkgs.nixlore.dev>
-In-Reply-To: <67133.rc316144521@nixpkgs.nixlore.dev>
-References: <67133@nixpkgs.nixlore.dev> <67133.rc316144521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bump libosinfo packages
+Date: Wed, 21 Aug 2019 16:43:34 +0000
+Message-ID: <67147.rc316288237@nixpkgs.nixlore.dev>
+In-Reply-To: <67147.rc316149228@nixpkgs.nixlore.dev>
+References: <67147@nixpkgs.nixlore.dev> <67147.rc316149228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67133#discussion_r316287802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67147#discussion_r316288237
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
-> @@ -1,28 +1,35 @@
-> [...]
-> +  ];
-> +
->    checkInputs = [ pytest ];
->    propagatedBuildInputs = [ six click ];
+> diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
+> @@ -19,21 +19,6 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ glib libsoup libxml2 libxslt ];
+>    checkInputs = [ check curl perl ];
 >  
->    checkPhase = ''
-> -    make check
-> +    pytest
+> -  patches = [
+> -    ./osinfo-db-data-dir.patch
 
-because the pypi package no longer ships the `pytest` directory. See https://github.com/rocky/python-xdis/issues/51
+that's my bad :(
