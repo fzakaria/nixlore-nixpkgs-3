@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: use environment variable for script name
-Date: Tue, 20 Aug 2019 20:39:22 +0000
-Message-ID: <24525.c523185308@nixpkgs.nixlore.dev>
-In-Reply-To: <24525@nixpkgs.nixlore.dev>
-References: <24525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx service: reload instead of restart
+Date: Wed, 21 Aug 2019 13:38:05 +0000
+Message-ID: <24476.c523460912@nixpkgs.nixlore.dev>
+In-Reply-To: <24476@nixpkgs.nixlore.dev>
+References: <24476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24525#issuecomment-523185308
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24476#issuecomment-523460912
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this issue, please
+Then we should close this one in favour of #57429
