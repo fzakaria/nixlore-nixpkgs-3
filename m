@@ -1,38 +1,49 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Vika" <kisik21@fireburn.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetalk: fixed cross-compilation
-Date: Wed, 21 Aug 2019 15:33:04 +0000
-Message-ID: <67207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetalk: fixed cross-compilation
+Date: Wed, 21 Aug 2019 15:33:05 +0000
+Message-ID: <67207.patch.bed7172639b9@nixpkgs.nixlore.dev>
+In-Reply-To: <67207@nixpkgs.nixlore.dev>
+References: <67207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67207/commits/bed7172639b93005265a9d064ceaa51e4307ac4f
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Some build-time and run-time dependencies were mixed. I put them in a right place!
-
-(I hope texinfo isn't really required at runtime, but moving it to a build-time dependency seemed to work, so it doesn't link to it.)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @7c6f434c
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67207
-base-commit: cbf76c739ade57f1cb386935c1d30ac1e93498a9
+ .../instant-messengers/freetalk/default.nix           | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/freetalk/default.nix b/pkgs/applications/networking/instant-messengers/freetalk/default.nix
+index 2c27853c9442..ea793e3c0aac 100644
+--- a/pkgs/applications/networking/instant-messengers/freetalk/default.nix
++++ b/pkgs/applications/networking/instant-messengers/freetalk/default.nix
+@@ -1,9 +1,7 @@
+ { stdenv, fetchFromGitHub
+ , guile, pkgconfig, glib, loudmouth, gmp, libidn, readline, libtool
+ , libunwind, ncurses, curl, jansson, texinfo
+-, automake, autoconf
+-}:
+-
++, automake, autoconf }:
+ stdenv.mkDerivation rec {
+   name = "freetalk-${version}";
+   version = "4.1";
+@@ -19,11 +17,10 @@ stdenv.mkDerivation rec {
+     ./autogen.sh
+   '';
+ 
+- nativeBuildInputs = [ pkgconfig ];
+- buildInputs = [
++  nativeBuildInputs = [ pkgconfig texinfo autoconf automake ];
++  buildInputs = [
+     guile glib loudmouth gmp libidn readline libtool
+-    libunwind ncurses curl jansson texinfo
+-    autoconf automake
++    libunwind ncurses curl jansson
+   ];
+ 
+   meta = with stdenv.lib; {
