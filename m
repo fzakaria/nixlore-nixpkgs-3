@@ -1,17 +1,26 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsl: 2.5 -> 2.6
-Date: Wed, 21 Aug 2019 21:43:26 +0000
-Message-ID: <67182.c523661318@nixpkgs.nixlore.dev>
-In-Reply-To: <67182@nixpkgs.nixlore.dev>
-References: <67182@nixpkgs.nixlore.dev>
+Subject: Package request: SwiftFormat
+Date: Wed, 21 Aug 2019 21:44:00 +0000
+Message-ID: <67221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67182#issuecomment-523661318
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67221
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `doCheck` constraint needs to remain as it is.
+**Project description**
 
-We can properly build without disabling fma, but I’d prefer to leave it as it is for consistency.
+SwiftFormat is a code formatting and linting tool for Swift.
+
+Homebrew [has a formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/swiftformat.rb) for this program. It seems to be straightforward to build… as long as you have an Xcode toolchain.
+
+**Metadata**
+
+* homepage URL: https://github.com/nicklockwood/SwiftFormat
+* license: MIT
+* platforms: Probably only possible to build on Darwin. (Probably most useful on Darwin, though.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67221
