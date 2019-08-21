@@ -1,27 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Bump libosinfo packages
-Date: Wed, 21 Aug 2019 17:09:32 +0000
-Message-ID: <67147.rc316299050@nixpkgs.nixlore.dev>
-In-Reply-To: <67147.rc316153082@nixpkgs.nixlore.dev>
-References: <67147@nixpkgs.nixlore.dev> <67147.rc316153082@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2019 17:10:50 +0000
+Message-ID: <67147.rc316299552@nixpkgs.nixlore.dev>
+In-Reply-To: <67147.rc316149228@nixpkgs.nixlore.dev>
+References: <67147@nixpkgs.nixlore.dev> <67147.rc316149228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67147#discussion_r316299050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67147#discussion_r316299552
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/osinfo-db-tools/default.nix b/pkgs/tools/misc/osinfo-db-tools/default.nix
-> @@ -1,18 +1,18 @@
-> [...]
+> diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
+> @@ -19,21 +19,6 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ glib libsoup libxml2 libxslt ];
+>    checkInputs = [ check curl perl ];
 >  
->    src = fetchurl {
->      url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.gz";
-> -    sha256 = "1pihjwajmahldxi3isnq6wcsbwj0hsnq8z5kp3w4j615ygrn0cgl";
-> +    sha256 = "0x155d4hqz7mabgqvgydqjm9d8aabc78vr0v0pnsp9vkdlcv3mfh";
->    };
->  
->    nativeBuildInputs = [ pkgconfig intltool ];
+> -  patches = [
+> -    ./osinfo-db-data-dir.patch
 
-i had to add perl to the nativeBuildInputs as well because it requires the `pod2man` command
+added back :)
