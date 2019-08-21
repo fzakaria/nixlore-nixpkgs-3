@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] facter: 3.13.2 -> 3.14.5
-Date: Tue, 20 Aug 2019 22:11:56 +0000
-Message-ID: <64019.c523215142@nixpkgs.nixlore.dev>
-In-Reply-To: <64019@nixpkgs.nixlore.dev>
-References: <64019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-networkd: Add wireguard-related options.
+Date: Wed, 21 Aug 2019 09:55:01 +0000
+Message-ID: <64040.c523386764@nixpkgs.nixlore.dev>
+In-Reply-To: <64040@nixpkgs.nixlore.dev>
+References: <64040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64019#issuecomment-523215142
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64040#issuecomment-523386764
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build facter
+Closing in favor of #45392
