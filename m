@@ -1,15 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xxHash: 0.7.0 -> 0.7.1
-Date: Wed, 21 Aug 2019 20:38:00 +0000
-Message-ID: <67180.merged.1566419880@nixpkgs.nixlore.dev>
-In-Reply-To: <67180@nixpkgs.nixlore.dev>
-References: <67180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: default support for color emoji
+Date: Wed, 21 Aug 2019 20:50:35 +0000
+Message-ID: <67215.rc316396243@nixpkgs.nixlore.dev>
+In-Reply-To: <67215.patch.f9ad13951265@nixpkgs.nixlore.dev>
+References: <67215@nixpkgs.nixlore.dev> <67215.patch.f9ad13951265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67180
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67215#discussion_r316396243
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88f57d450108cf291766c6f72e0927ac84e3cc95.
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -170,12 +170,16 @@ in {
+> [...]
+> +      cantarell-fonts
+> +      dejavu_fonts
+> +      noto-fonts-emoji
+> +      source-code-pro # Default monospace font in 3.32
+> +      source-sans-pro
+>      ];
+>  
+> +    fonts.fontconfig.penultimate.enable = false;
+
+Does this interfere with emojis?
