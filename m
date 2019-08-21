@@ -1,37 +1,38 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Das Gupta" <raphael.das.gupta@hsr.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libosmium: 2.15.1 -> 2.15.2
-Date: Wed, 21 Aug 2019 12:54:53 +0000
-Message-ID: <67190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libosmium: 2.15.1 -> 2.15.2
+Date: Wed, 21 Aug 2019 12:54:54 +0000
+Message-ID: <67190.patch.aa0f96cfb44b@nixpkgs.nixlore.dev>
+In-Reply-To: <67190@nixpkgs.nixlore.dev>
+References: <67190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67190/commits/aa0f96cfb44b9f33ed14b0ef8b323c19a6adbd1a
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-upstream released an update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @das-g
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67190
-base-commit: 609d408970362522c3b85ea5f903321247ed502f
+ pkgs/development/libraries/libosmium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libosmium/default.nix b/pkgs/development/libraries/libosmium/default.nix
+index 791e4d890f93..885880c54c36 100644
+--- a/pkgs/development/libraries/libosmium/default.nix
++++ b/pkgs/development/libraries/libosmium/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libosmium-${version}";
+-  version = "2.15.1";
++  version = "2.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "osmcode";
+     repo = "libosmium";
+     rev = "v${version}";
+-    sha256 = "1v1m068lcjngxnwirpi0vqjhqnxn9gqvafjp3sy14vzmgl2sw2kr";
++    sha256 = "1fh8wl4grs1c0g9whx90kd4jva3k9b6zbb1cl3isay489gwndgss";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
