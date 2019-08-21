@@ -1,15 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/phpfpm: module cleanup
-Date: Tue, 20 Aug 2019 23:03:43 +0000
-Message-ID: <65706.c523228371@nixpkgs.nixlore.dev>
-In-Reply-To: <65706@nixpkgs.nixlore.dev>
-References: <65706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] ghcjs-ng: Enable Hydra builds
+Date: Wed, 21 Aug 2019 02:11:48 +0000
+Message-ID: <65722.r277526916@nixpkgs.nixlore.dev>
+In-Reply-To: <65722@nixpkgs.nixlore.dev>
+References: <65722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65706#issuecomment-523228371
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65722#pullrequestreview-277526916
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the feature freeze coming up the need to merge this is rising. I'm hoping for some positive feedback in the next week, but if this is going to be merged it needs to happen before feature freeze. That being said if there are no more requests for change I'll be merging this within the next few days.
+Changes requested.
+
+Hi! Thanks for the contribution.
+
+As is usual with the stable branch, [all changes have to go through master first, then the change can be backported with cherry-pick](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches).
+
+I see that [it currently is still disabled](https://github.com/NixOS/nixpkgs/blob/249b4ad942811160ea22aaa772283e991cc9329f/pkgs/development/compilers/ghcjs-ng/default.nix#L108) on master. This would have to be first changed on master.
