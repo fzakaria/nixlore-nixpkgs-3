@@ -1,22 +1,22 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] pythonPackages.vcard: init at 0.13.0
-Date: Wed, 21 Aug 2019 07:44:46 +0000
-Message-ID: <66738.rc316039297@nixpkgs.nixlore.dev>
-In-Reply-To: <66738.rc314943844@nixpkgs.nixlore.dev>
-References: <66738@nixpkgs.nixlore.dev> <66738.rc314943844@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2019 07:46:32 +0000
+Message-ID: <66738.rc316040041@nixpkgs.nixlore.dev>
+In-Reply-To: <66738.rc315142907@nixpkgs.nixlore.dev>
+References: <66738@nixpkgs.nixlore.dev> <66738.rc315142907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66738#discussion_r316039297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66738#discussion_r316040041
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3039,6 +3039,16 @@
->      github = "lnl7";
->      name = "Daiderd Jordan";
->    };
-> +  l0b0 = {
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6157,6 +6157,8 @@ in {
+>  
+>    stringcase = callPackage ../development/python-modules/stringcase { };
+>  
+> +  vcard = callPackage ../tools/text/vcard { };
 
-That's great, thanks
+I believe that error is because when you use `pythonPackages`, `toPythonApplication` tries to check that it can run your application with python 2, sees that this is disabled, then runs an error.
