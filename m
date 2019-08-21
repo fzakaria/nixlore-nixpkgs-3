@@ -1,27 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: default support for color emoji
-Date: Wed, 21 Aug 2019 23:49:17 +0000
-Message-ID: <67215.rc316447367@nixpkgs.nixlore.dev>
-In-Reply-To: <67215.rc316396243@nixpkgs.nixlore.dev>
-References: <67215@nixpkgs.nixlore.dev> <67215.rc316396243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
+Date: Wed, 21 Aug 2019 23:52:19 +0000
+Message-ID: <67187.c523692151@nixpkgs.nixlore.dev>
+In-Reply-To: <67187@nixpkgs.nixlore.dev>
+References: <67187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67215#discussion_r316447367
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-523692151
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -170,12 +170,16 @@ in {
-> [...]
-> +      cantarell-fonts
-> +      dejavu_fonts
-> +      noto-fonts-emoji
-> +      source-code-pro # Default monospace font in 3.32
-> +      source-sans-pro
->      ];
->  
-> +    fonts.fontconfig.penultimate.enable = false;
+> We need help to figure out how to build the tiledb documentation. https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#step-8---build-tiledb and also how to run its gtest for the checkPhase. Anybody know how to do this?
 
-/cc @ttuegel
+for the docs:
+```
+preInstall = ''
+  make doc
+'';
+```
+for the gtest, no idea
