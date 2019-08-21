@@ -1,55 +1,37 @@
-From: "Vika" <kisik21@fireburn.ru>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwimap: Fixed cross-compilation
-Date: Wed, 21 Aug 2019 13:52:44 +0000
-Message-ID: <67202.patch.a2b474b9b569@nixpkgs.nixlore.dev>
-In-Reply-To: <67202@nixpkgs.nixlore.dev>
-References: <67202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs-test: Allow overriding kernel packages
+Date: Wed, 21 Aug 2019 13:53:48 +0000
+Message-ID: <67203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67202/commits/a2b474b9b56956b0126cba6b88597db6e03f1ba5
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67203
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't cause a rebuild of native package. The build system, as with
-Lua, couldn't find cc, ar and ranlib - I helped it a little.
----
- pkgs/tools/networking/uwimap/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/uwimap/default.nix b/pkgs/tools/networking/uwimap/default.nix
-index 7cb489a3f213..9035024a49c3 100644
---- a/pkgs/tools/networking/uwimap/default.nix
-+++ b/pkgs/tools/networking/uwimap/default.nix
-@@ -1,6 +1,6 @@
- {stdenv, fetchurl, pam, openssl}:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation ({
-   name = "uw-imap-2007f";
- 
-   src = fetchurl {
-@@ -12,7 +12,8 @@ stdenv.mkDerivation {
-     then "osx"
-     else "lnp" # Linux with PAM modules;
-     # -fPIC is required to compile php with imap on x86_64 systems
--    + stdenv.lib.optionalString stdenv.isx86_64 " EXTRACFLAGS=-fPIC";
-+    + stdenv.lib.optionalString stdenv.isx86_64 " EXTRACFLAGS=-fPIC"
-+    + stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " CC=${stdenv.hostPlatform.config}-gcc RANLIB=${stdenv.hostPlatform.config}-ranlib";
- 
-   hardeningDisable = [ "format" ];
- 
-@@ -46,4 +47,11 @@ stdenv.mkDerivation {
-   passthru = {
-     withSSL = true;
-   };
--}
-+} // stdenv.lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) {
-+  # This is set here to prevent rebuilds on native compilation.
-+  # Configure phase is a no-op there, because this package doesn't use ./configure scripts.
-+  configurePhase = ''
-+    echo "Cross-compilation, injecting make flags"
-+    makeFlagsArray+=("ARRC=${stdenv.hostPlatform.config}-ar rc")
-+  '';
-+})
+This lets end-users override the kernel package used in the test with the one their system is (going to) run, hence confirming that it'll still be able to boot. Since the most common cause of ZFS boot failures is Linux kernel incompatibilities, testing against a different kernel than is booted has only limited usefulness.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Ekleog
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67203
+base-commit: 88825bbbde73fd16c9d75b12f693c7661aeedbec
