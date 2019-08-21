@@ -1,23 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
-Date: Wed, 21 Aug 2019 23:52:19 +0000
-Message-ID: <67187.c523692151@nixpkgs.nixlore.dev>
-In-Reply-To: <67187@nixpkgs.nixlore.dev>
-References: <67187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnome-hexgl: init at unstable-2019-08-21
+Date: Wed, 21 Aug 2019 23:53:36 +0000
+Message-ID: <67222.rc316448211@nixpkgs.nixlore.dev>
+In-Reply-To: <67222.patch.9ad99a811da8@nixpkgs.nixlore.dev>
+References: <67222@nixpkgs.nixlore.dev> <67222.patch.9ad99a811da8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-523692151
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67222#discussion_r316448211
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We need help to figure out how to build the tiledb documentation. https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#step-8---build-tiledb and also how to run its gtest for the checkPhase. Anybody know how to do this?
+> diff --git a/pkgs/development/libraries/mutest/default.nix b/pkgs/development/libraries/mutest/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, meson
+> +, ninja
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "mutest";
 
-for the docs:
+```suggestion
+  pname = "mutest";
 ```
-preInstall = ''
-  make doc
-'';
-```
-for the gtest, no idea
