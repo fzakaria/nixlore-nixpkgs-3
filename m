@@ -1,16 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postman: 7.0.7 -> 7.6.0
-Date: Wed, 21 Aug 2019 18:27:29 +0000
-Message-ID: <67115.c523591490@nixpkgs.nixlore.dev>
-In-Reply-To: <67115@nixpkgs.nixlore.dev>
-References: <67115@nixpkgs.nixlore.dev>
+Subject: Re: firefox global config not working
+Date: Wed, 21 Aug 2019 18:34:42 +0000
+Message-ID: <67117.c523594312@nixpkgs.nixlore.dev>
+In-Reply-To: <67117@nixpkgs.nixlore.dev>
+References: <67117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67115#issuecomment-523591490
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67117#issuecomment-523594312
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah.  I think I just mistyped some things in my initial attempt based on your suggestions.
-Had to move the `makeLibraryPath` to `postFixup` rather than `preFixup`, but everything seems to work now.
+See #57554 and #58195 for my attempts at implementing this.
