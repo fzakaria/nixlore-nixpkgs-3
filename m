@@ -1,64 +1,25 @@
-From: "edef" <edef@edef.eu>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wishbone-tool: init at 0.2.8
-Date: Wed, 21 Aug 2019 21:25:15 +0000
-Message-ID: <67220.patch.e9ccd6fa3d89@nixpkgs.nixlore.dev>
-In-Reply-To: <67220@nixpkgs.nixlore.dev>
-References: <67220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xen: 4.8.3 -> 4.8.5, unbreak
+Date: Wed, 21 Aug 2019 21:29:30 +0000
+Message-ID: <67119.rc316411513@nixpkgs.nixlore.dev>
+In-Reply-To: <67119.rc316361008@nixpkgs.nixlore.dev>
+References: <67119@nixpkgs.nixlore.dev> <67119.rc316361008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67220/commits/e9ccd6fa3d89c87ecb51970176a962f86db88922
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67119#discussion_r316411513
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/wishbone-tool/default.nix      | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/tools/misc/wishbone-tool/default.nix
+> diff --git a/pkgs/applications/virtualization/xen/4.8.nix b/pkgs/applications/virtualization/xen/4.8.nix
+> @@ -43,18 +43,23 @@ let
+>      sha256 = "0gaz93kb33qc0jx6iphvny0yrd17i8zhcl3a9ky5ylc2idz0wiwa";
+>    };
+>  
+> +  # Ported from
+> +  #"https://xenbits.xen.org/gitweb/?p=qemu-xen.git;a=patch;h=e014dbe74e0484188164c61ff6843f8a04a8cb9d";
+> +  #"https://xenbits.xen.org/gitweb/?p=qemu-xen.git;a=patch;h=0e3b891fefacc0e49f3c8ffa3a753b69eb7214d2";
+> +  qemuGlusterfs6Fix = ./qemu-gluster-6-compat.diff;
 
-diff --git a/pkgs/development/tools/misc/wishbone-tool/default.nix b/pkgs/development/tools/misc/wishbone-tool/default.nix
-new file mode 100644
-index 000000000000..6b2c944f7016
---- /dev/null
-+++ b/pkgs/development/tools/misc/wishbone-tool/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchFromGitHub, rustPlatform, libusb }:
-+let
-+  version = "0.2.8";
-+  src = fetchFromGitHub {
-+    owner = "xobs";
-+    repo = "wishbone-utils";
-+    rev = "v${version}";
-+    sha256 = "0v6s5yl0y6bd2snf12x6c77rwvqkg6ybi1sm4wr7qdgbwq563nxp";
-+  };
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "wishbone-tool";
-+  inherit version;
-+  src = "${src}/wishbone-tool";
-+  cargoSha256 = "0pj8kf6s1c666p4kc6q1hlvaqm0lm9aqnsx5r034g1y8sxnnyri2";
-+  buildInputs = [ libusb ];
-+
-+  meta = with lib; {
-+    description = "Manipulate a Wishbone device over some sort of bridge";
-+    homepage = "https://github.com/xobs/wishbone-utils#wishbone-tool";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ edef ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d270d8e2d0a..908725babef1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24446,6 +24446,8 @@ in
-     inherit (gnome3) zenity;
-   };
- 
-+  wishbone-tool = callPackage ../development/tools/misc/wishbone-tool { };
-+
-   with-shell = callPackage ../applications/misc/with-shell { };
- 
-   wmutils-core = callPackage ../tools/X11/wmutils-core { };
+Fair enough then.
