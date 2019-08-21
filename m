@@ -1,15 +1,31 @@
-From: "parisni" <parisni@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[bisected]_Locale_broken_with_nixpkgs_on_Fedora_{29?= =?utf-8?q?=E2=80=A631}?=
-Date: Tue, 20 Aug 2019 22:52:13 +0000
-Message-ID: <60414.c523225573@nixpkgs.nixlore.dev>
-In-Reply-To: <60414@nixpkgs.nixlore.dev>
-References: <60414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: Add peers.*.publicKeyFile as an alternative to publicKey
+Date: Wed, 21 Aug 2019 13:56:41 +0000
+Message-ID: <60339.rc316199154@nixpkgs.nixlore.dev>
+In-Reply-To: <60339.patch.678854f271ae@nixpkgs.nixlore.dev>
+References: <60339@nixpkgs.nixlore.dev> <60339.patch.678854f271ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60414#issuecomment-523225573
-X-GitHub-Login: parisni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60339#discussion_r316199154
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I am having the same concern with both mutt/neomutt on both ubuntu/archlinux: accents are displayed as ???
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -124,8 +124,16 @@ let
+> [...]
+> -        description = "The base64 public key the peer.";
+> +        type = with types; nullOr str;
+> +        default = null;
+> +        description = "The base64 public key of the peer.";
+> +      };
+> +
+> +      publicKeyFile = mkOption {
+> +        example = "/var/wireguard/pubkey";
+
+```suggestion
+        example = "/var/lib/wireguard/pubkey";
+```
+
+https://www.freedesktop.org/software/systemd/man/file-hierarchy.html#/var/lib/
