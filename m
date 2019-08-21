@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uuidm: 0.9.6 -> 0.9.7
-Date: Wed, 21 Aug 2019 06:32:34 +0000
-Message-ID: <67015.c523317488@nixpkgs.nixlore.dev>
-In-Reply-To: <67015@nixpkgs.nixlore.dev>
-References: <67015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sampler: init at 1.0.3
+Date: Wed, 21 Aug 2019 06:39:01 +0000
+Message-ID: <67036.r277583134@nixpkgs.nixlore.dev>
+In-Reply-To: <67036@nixpkgs.nixlore.dev>
+References: <67036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67015#issuecomment-523317488
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67036#pullrequestreview-277583134
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maurer do you mind checking what the breakage is? I did not find anything upstream.
+Approved.
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>
