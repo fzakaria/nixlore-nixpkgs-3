@@ -1,19 +1,24 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] pythonPackages.vcard: init at 0.13.0
-Date: Wed, 21 Aug 2019 07:53:35 +0000
-Message-ID: <66738.r277614482@nixpkgs.nixlore.dev>
-In-Reply-To: <66738@nixpkgs.nixlore.dev>
-References: <66738@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2019 07:56:20 +0000
+Message-ID: <66738.rc316043797@nixpkgs.nixlore.dev>
+In-Reply-To: <66738.rc314943844@nixpkgs.nixlore.dev>
+References: <66738@nixpkgs.nixlore.dev> <66738.rc314943844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66738#pullrequestreview-277614482
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66738#discussion_r316043797
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3039,6 +3039,16 @@
+>      github = "lnl7";
+>      name = "Daiderd Jordan";
+>    };
+> +  l0b0 = {
 
-Builds via nix-review and the resulting program runs though I can't really test it as I have no idea what a vcard is
+generally I see "maintainers: add l0b0"
 
-Reviewed-by: alexarice <alexarice@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/commits/6f1445ce9eee3ee3e7efe5bedd5c2a4718671c30/maintainers/maintainer-list.nix
