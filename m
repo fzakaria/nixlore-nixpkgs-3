@@ -1,21 +1,42 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postman: 7.0.7 -> 7.6.0
-Date: Wed, 21 Aug 2019 16:51:35 +0000
-Message-ID: <67115.c523547880@nixpkgs.nixlore.dev>
-In-Reply-To: <67115@nixpkgs.nixlore.dev>
-References: <67115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 6.1.3 -> 6.1.4
+Date: Wed, 21 Aug 2019 17:04:54 +0000
+Message-ID: <67209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67115#issuecomment-523547880
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67209
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `./result/bin/postman: error while loading shared libraries: libgtk-3.so.0: cannot open shared object file: No such file or directory`
+###### Motivation for this change
+https://support.gitkraken.com/release-notes/current/#version-614
 
-I'm not sure given the information, you can use `ldd` on a .so or elf to see where it did or didn't a given link. You may want to try `dontPatchELF = true;`, this will prevent the default phases from trying to reset rpath.
+###### Closure size change
+```
+/nix/store/fsps72dl6hpwwfb4lwzcy4q256cyy99p-gitkraken-6.1.3       696097904
+/nix/store/adc62pp8pgx9fqznac0wj55s6fjg09j0-gitkraken-6.1.4       695969736
+```
+###### Things done
+- Bump version
 
-> Furthermore, is breaking the default patching even a concern with binary packages like this?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I find that most pre-built binaries are usually patched in this way :(.
+###### Notify maintainers
+
+cc @xNWDD
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67209
+base-commit: 7498f0971be9d92556e46ad8b97d268fb77e026d
