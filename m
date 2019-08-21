@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bump libosinfo packages
-Date: Wed, 21 Aug 2019 16:43:34 +0000
-Message-ID: <67147.rc316288237@nixpkgs.nixlore.dev>
-In-Reply-To: <67147.rc316149228@nixpkgs.nixlore.dev>
-References: <67147@nixpkgs.nixlore.dev> <67147.rc316149228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xen: 4.8.3 -> 4.8.5, unbreak
+Date: Wed, 21 Aug 2019 16:48:13 +0000
+Message-ID: <67119.c523546522@nixpkgs.nixlore.dev>
+In-Reply-To: <67119@nixpkgs.nixlore.dev>
+References: <67119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67147#discussion_r316288237
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67119#issuecomment-523546522
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
-> @@ -19,21 +19,6 @@ stdenv.mkDerivation rec {
->    buildInputs = [ glib libsoup libxml2 libxslt ];
->    checkInputs = [ check curl perl ];
->  
-> -  patches = [
-> -    ./osinfo-db-data-dir.patch
-
-that's my bad :(
+@flokli yes, ofborg failed as well. I'll look into that, maybe I've used `nix-prefetch-git` but should use TOFU instead
