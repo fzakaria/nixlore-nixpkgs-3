@@ -1,19 +1,17 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: expose cc-wrapper script
-Date: Wed, 21 Aug 2019 21:28:37 +0000
-Message-ID: <65813.c523656621@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2019 22:21:30 +0000
+Message-ID: <65813.c523672017@nixpkgs.nixlore.dev>
 In-Reply-To: <65813@nixpkgs.nixlore.dev>
 References: <65813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65813#issuecomment-523656621
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65813#issuecomment-523672017
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Thanks for your comment. 
+@davidtwco In your case you might not need the value of `targetPrefix`, it is an empty string unless you cross compile. Also you don't even need to override, you can put extra logic to the `extraBuildCommands` argument.
 
-If I'm not mistaken, to apply your proposed solution to the package that I am writing, I would need to invoke `wrapCCWith`/`wrapCC` on the package, and then override the result of that? I think this would be the only way to get a value for `targetPrefix`?
-
-I'm not sure if that would be a better solution to my problem than what I've submitted in this PR. If my description of the motivation was unclear, you can see the package I am writing [here](https://github.com/davidtwco/nixfiles/blob/fe05d146db03b3f22d85a9b494cf3cb4ebf694e8/overlay.nix#L74-L87) and [here](https://github.com/davidtwco/nixfiles/blob/master/packages/computecpp.nix).
+This PR, as it is now, doesn't make `cc-wrapper` more flexible. It seems to cover only your specific case, and this functionality will have to be maintained in the future. My approach does not introduce any feature specific to your case, it just makes it more convenient to do overrides on the wrapper.
