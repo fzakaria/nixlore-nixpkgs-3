@@ -1,31 +1,127 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-subrepo: init at 0.4.0
-Date: Wed, 21 Aug 2019 20:57:43 +0000
-Message-ID: <67217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-subrepo: init at 0.4.0
+Date: Wed, 21 Aug 2019 20:57:44 +0000
+Message-ID: <67217.patch.529a4389ed63@nixpkgs.nixlore.dev>
+In-Reply-To: <67217@nixpkgs.nixlore.dev>
+References: <67217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67217/commits/529a4389ed6321962a978b350019fe188c4805cf
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] N/A (nothing depends on this) Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67217
-base-commit: 9730ab8867df05686f25d152e8680a24e192f530
+ .../git-and-tools/default.nix                 |  2 +
+ .../git-and-tools/git-subrepo/default.nix     | 48 +++++++++++++++++++
+ .../git-subrepo/zsh-completion.patch          | 32 +++++++++++++
+ 3 files changed, 82 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-subrepo/zsh-completion.patch
+
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index c7d77bf34981..e64254ed29f1 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -121,6 +121,8 @@ let
+ 
+   git-stree = callPackage ./git-stree { };
+ 
++  git-subrepo = callPackage ./git-subrepo { };
++
+   git-sync = callPackage ./git-sync { };
+ 
+   git-test = callPackage ./git-test { };
+diff --git a/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix b/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix
+new file mode 100644
+index 000000000000..d1bd340cd7c4
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix
+@@ -0,0 +1,48 @@
++{ stdenv, fetchFromGitHub, git, which }:
++
++stdenv.mkDerivation rec {
++  name = "git-subrepo-${version}";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "ingydotnet";
++    repo = "git-subrepo";
++    rev = "${version}";
++    sha256 = "05m2dm9gq2nggwnxxdyq2kjj584sn2lxk66pr1qhjxnk81awj9l7";
++  };
++
++  buildInputs = [
++    git which
++  ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    "INSTALL_LIB=$(out)/bin"
++    "INSTALL_MAN=$(out)/share/man/man1"
++  ];
++
++  patches = [
++    # Allow zsh completion to work even though we aren't installing from a git
++    # clone.  Also submitted upstream as
++    # https://github.com/ingydotnet/git-subrepo/pull/420
++    ./zsh-completion.patch
++  ];
++
++  postInstall = ''
++    ZSH_COMP_DIR="$out/share/zsh/vendor-completions"
++    mkdir -p "$ZSH_COMP_DIR"
++    cp share/zsh-completion/_git-subrepo "$ZSH_COMP_DIR/"
++
++    BASH_COMP_DIR="$out/share/bash-completion/completions"
++    mkdir -p "$BASH_COMP_DIR"
++    cp share/completion.bash "$BASH_COMP_DIR/git-subrepo"
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/ingydotnet/git-subrepo;
++    description = "Git submodule alternative";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.ryantrinkle ];
++  };
++}
+diff --git a/pkgs/applications/version-management/git-and-tools/git-subrepo/zsh-completion.patch b/pkgs/applications/version-management/git-and-tools/git-subrepo/zsh-completion.patch
+new file mode 100644
+index 000000000000..dcba5ba6eea1
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/git-subrepo/zsh-completion.patch
+@@ -0,0 +1,32 @@
++diff --git a/pkg/bin/generate-completion.pl b/pkg/bin/generate-completion.pl
++index 85ae3b8..d3e423c 100644
++--- a/pkg/bin/generate-completion.pl
+++++ b/pkg/bin/generate-completion.pl
++@@ -82,11 +82,6 @@ sub generate_zsh {
++ 
++ # DO NOT EDIT. This file generated by pkg/bin/generate-completion.pl.
++ 
++-if [[ -z $GIT_SUBREPO_ROOT ]]; then
++-	echo 'GIT_SUBREPO_ROOT is null; has `/path/to/git-subrepo/.rc` been sourced?'
++-	return 3
++-fi
++-
++ _git-subrepo() {
++     typeset -A opt_args
++     local curcontext="$curcontext" state line context
++diff --git a/share/zsh-completion/_git-subrepo b/share/zsh-completion/_git-subrepo
++index fc82be2..a8069d9 100644
++--- a/share/zsh-completion/_git-subrepo
+++++ b/share/zsh-completion/_git-subrepo
++@@ -3,11 +3,6 @@
++ 
++ # DO NOT EDIT. This file generated by pkg/bin/generate-completion.pl.
++ 
++-if [[ -z $GIT_SUBREPO_ROOT ]]; then
++-	echo 'GIT_SUBREPO_ROOT is null; has `/path/to/git-subrepo/.rc` been sourced?'
++-	return 3
++-fi
++-
++ _git-subrepo() {
++     typeset -A opt_args
++     local curcontext="$curcontext" state line context
