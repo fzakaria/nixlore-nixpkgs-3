@@ -1,15 +1,15 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakounePlugins.kak-ansi: init at 0.2.1
-Date: Wed, 21 Aug 2019 01:40:13 +0000
-Message-ID: <64310.c523259827@nixpkgs.nixlore.dev>
-In-Reply-To: <64310@nixpkgs.nixlore.dev>
-References: <64310@nixpkgs.nixlore.dev>
+Subject: Re: Create a package for Rubinius.
+Date: Wed, 21 Aug 2019 06:08:36 +0000
+Message-ID: <64457.c523311415@nixpkgs.nixlore.dev>
+In-Reply-To: <64457@nixpkgs.nixlore.dev>
+References: <64457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64310#issuecomment-523259827
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-523311415
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I missed a requested change way back when, but it is resolved now.
+@alyssais @brixen I'm willing to help with anything as well if needed. I hope to see this patch merged.
