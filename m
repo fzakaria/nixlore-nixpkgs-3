@@ -1,15 +1,23 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "multun" <multun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: 5.2-rc7 -> 5.3-rc8
-Date: Wed, 21 Aug 2019 12:42:59 +0000
-Message-ID: <67111.c523439493@nixpkgs.nixlore.dev>
-In-Reply-To: <67111@nixpkgs.nixlore.dev>
-References: <67111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] warsow,warsow-engine: fix mirror URL
+Date: Wed, 21 Aug 2019 12:47:41 +0000
+Message-ID: <67184.rc316164420@nixpkgs.nixlore.dev>
+In-Reply-To: <67184.patch.e79212611ea8@nixpkgs.nixlore.dev>
+References: <67184@nixpkgs.nixlore.dev> <67184.patch.e79212611ea8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67111#issuecomment-523439493
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67184#discussion_r316164420
+X-GitHub-Login: multun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry guys, I was running the test overnight, only now saw that it wasn't quite right. Figured last night I'd get early feedback :)
+> diff --git a/pkgs/games/warsow/engine.nix b/pkgs/games/warsow/engine.nix
+> @@ -24,6 +24,10 @@ in stdenv.mkDerivation (libs // rec {
+>      libpng
+>    ];
+>  
+> +  prePatch = stdenv.lib.optional stdenv.isAarch64 ''
+
+how about `prePatch = stdenv.lib.optional !stdenv.isx86` ?
+Even better, as `-msse2` is enabled by default on x86_64, you could also always remove the flag
