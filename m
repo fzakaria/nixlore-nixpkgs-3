@@ -1,26 +1,15 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: SwiftFormat
-Date: Wed, 21 Aug 2019 21:44:00 +0000
-Message-ID: <67221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsl: 2.5 -> 2.6
+Date: Wed, 21 Aug 2019 21:52:13 +0000
+Message-ID: <67182.merged.1566424333@nixpkgs.nixlore.dev>
+In-Reply-To: <67182@nixpkgs.nixlore.dev>
+References: <67182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67221
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67182
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-SwiftFormat is a code formatting and linting tool for Swift.
-
-Homebrew [has a formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/swiftformat.rb) for this program. It seems to be straightforward to build… as long as you have an Xcode toolchain.
-
-**Metadata**
-
-* homepage URL: https://github.com/nicklockwood/SwiftFormat
-* license: MIT
-* platforms: Probably only possible to build on Darwin. (Probably most useful on Darwin, though.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/67221
+Merged into staging as e43834650fb0ad99c9fb45f54a31cd2fb2f7a942.
