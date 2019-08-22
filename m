@@ -1,33 +1,36 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cypress: 3.4.0 -> 3.4.1
-Date: Thu, 22 Aug 2019 13:02:56 +0000
-Message-ID: <67250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cypress: 3.4.0 -> 3.4.1
+Date: Thu, 22 Aug 2019 13:02:57 +0000
+Message-ID: <67250.patch.ecde012fdc52@nixpkgs.nixlore.dev>
+In-Reply-To: <67250@nixpkgs.nixlore.dev>
+References: <67250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67250/commits/ecde012fdc525c18b46d2b222d03fdb310abd019
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-cypress: 3.4.0 -> 3.4.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67250
-base-commit: cac55a5cfea4812addc2066421334cace1b6f60b
+ pkgs/development/web/cypress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+index 0768e98f73bf..b0ede63fb6c1 100644
+--- a/pkgs/development/web/cypress/default.nix
++++ b/pkgs/development/web/cypress/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec{
+   pname = "cypress";
+-  version = "3.4.0";
++  version = "3.4.1";
+ 
+   src = fetchzip {
+     url = "https://cdn.cypress.io/desktop/${version}/linux-x64/cypress.zip";
+-    sha256 = "1j59az9j37a61ryvh975bc7bj43qi3dq0871fyambh1j2mby00qn";
++    sha256 = "1gyl5c86gr5sv6z5rkg0afdxqrmsxmyrimm1p5q6jlrlyzki1bfs";
+   };
+ 
+   # don't remove runtime deps
