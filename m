@@ -1,41 +1,35 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ktouch: add missing Qt5QuickControls2 dependency
-Date: Thu, 22 Aug 2019 12:07:31 +0000
-Message-ID: <67245.patch.405f6a29cac4@nixpkgs.nixlore.dev>
-In-Reply-To: <67245@nixpkgs.nixlore.dev>
-References: <67245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt48: Fix build for gcc8
+Date: Thu, 22 Aug 2019 12:08:40 +0000
+Message-ID: <67246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67245/commits/405f6a29cac459ad879d851e01291131058e7d54
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67246
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/ktouch.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/kde/ktouch.nix b/pkgs/applications/kde/ktouch.nix
-index 64179f2e64dc..7e300ea7157e 100644
---- a/pkgs/applications/kde/ktouch.nix
-+++ b/pkgs/applications/kde/ktouch.nix
-@@ -3,7 +3,8 @@
- , kconfig, kconfigwidgets, kcoreaddons, kdeclarative, ki18n
- , kitemviews, kcmutils, kio, knewstuff, ktexteditor, kwidgetsaddons
- , kwindowsystem, kxmlgui, qtscript, qtdeclarative, kqtquickcharts
--, qtx11extras, qtgraphicaleffects, qtxmlpatterns, xorg
-+, qtx11extras, qtgraphicaleffects, qtxmlpatterns, qtquickcontrols2
-+, xorg
- }:
- 
- 
-@@ -19,7 +20,7 @@
-       kconfig kconfigwidgets kcoreaddons kdeclarative ki18n
-       kitemviews kcmutils kio knewstuff ktexteditor kwidgetsaddons
-       kwindowsystem kxmlgui qtscript qtdeclarative kqtquickcharts
--      qtx11extras qtgraphicaleffects qtxmlpatterns
-+      qtx11extras qtgraphicaleffects qtxmlpatterns qtquickcontrols2
-       xorg.libxkbfile xorg.libxcb
-     ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @orivej @lovek323 @phreedom @sander @vcunat @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67246
+base-commit: 45d6ccea3357c65135b985f2eebf88020ca6461e
