@@ -1,69 +1,25 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] solarus{,-quest-editor}: use qt's mkDerivation, fix
-Date: Thu, 22 Aug 2019 18:12:52 +0000
-Message-ID: <67271.patch.a986f7d46c60@nixpkgs.nixlore.dev>
-In-Reply-To: <67271@nixpkgs.nixlore.dev>
-References: <67271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dolphin-emu fixes and updates
+Date: Thu, 22 Aug 2019 18:14:22 +0000
+Message-ID: <67235.rc316818717@nixpkgs.nixlore.dev>
+In-Reply-To: <67235.rc316528203@nixpkgs.nixlore.dev>
+References: <67235@nixpkgs.nixlore.dev> <67235.rc316528203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67271/commits/a986f7d46c605d248b6bcc20978a149442325120
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235#discussion_r316818717
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/solarus-quest-editor/default.nix | 6 +++---
- pkgs/games/solarus/default.nix                          | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+> @@ -18,29 +18,29 @@ let
+>      categories = "Game;Emulator;";
+>      startupNotify = "false";
+>    };
+> -in stdenv.mkDerivation rec {
+> +in mkDerivation rec {
+>    name = "dolphin-emu-${version}";
+>    version = "5.0-10751";
 
-diff --git a/pkgs/development/tools/solarus-quest-editor/default.nix b/pkgs/development/tools/solarus-quest-editor/default.nix
-index 33c5d94a31c8..e0a078415eb5 100644
---- a/pkgs/development/tools/solarus-quest-editor/default.nix
-+++ b/pkgs/development/tools/solarus-quest-editor/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, fetchFromGitLab, cmake, luajit,
-+{ lib, mkDerivation, fetchFromGitLab, cmake, luajit,
-   SDL2, SDL2_image, SDL2_ttf, physfs,
-   openal, libmodplug, libvorbis, solarus,
-   qtbase, qttools, glm }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "solarus-quest-editor";
-   version = "1.6.2";
- 
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     openal libmodplug libvorbis
-     solarus qtbase qttools glm ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "The editor for the Zelda-like ARPG game engine, Solarus";
-     longDescription = ''
-       Solarus is a game engine for Zelda-like ARPG games written in lua.
-diff --git a/pkgs/games/solarus/default.nix b/pkgs/games/solarus/default.nix
-index a2d0975ab084..68d0f642aefc 100644
---- a/pkgs/games/solarus/default.nix
-+++ b/pkgs/games/solarus/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, fetchFromGitLab, cmake, luajit,
-+{ lib, mkDerivation, fetchFromGitLab, cmake, luajit,
-   SDL2, SDL2_image, SDL2_ttf, physfs,
-   openal, libmodplug, libvorbis,
-   qtbase, qttools }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "solarus";
-   version = "1.6.2";
- 
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A Zelda-like ARPG game engine";
-     longDescription = ''
-       Solarus is a game engine for Zelda-like ARPG games written in lua.
+good catch, thanks
