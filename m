@@ -1,45 +1,35 @@
-From: "sgillespie" <sgillespie@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request / Help building: evolution-ews
-Date: Thu, 22 Aug 2019 18:42:17 +0000
-Message-ID: <67281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] boost171: init at 1.71.0
+Date: Thu, 22 Aug 2019 18:45:35 +0000
+Message-ID: <67282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67281
-X-GitHub-Login: sgillespie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67282
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Microsoft Exchange server support for Evolution
+###### Motivation for this change
 
-**Metadata**
+https://www.boost.org/users/history/version_1_71_0.html
 
-* homepage URL: https://wiki.gnome.org/Apps/Evolution
-* source URL: https://gitlab.gnome.org/GNOME/evolution-ews.git
-* license: lgpl
-* platforms: linux
+###### Things done
 
-I've begun the process here: https://github.com/sgillespie/nixpkgs/commit/05c592e84e9a8ebe5376569e41b1e59590a70673. Unfortunately this doesn't build because it's trying to update evolution-data-server, and I'm not smart enough to get past it.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
--- Installing: /nix/store/r1jiqcmdjmzai3zm8hkvw8xsmx8jl32a-evolution-data-server-3.32.4/lib/evolution-data-server/addressbook-backends/libebookbackendews.so
-CMake Error at src/addressbook/cmake_install.cmake:55 (file):
-  file INSTALL cannot copy file
-  "/build/evolution-ews-3.32.2/build/src/addressbook/libebookbackendews.so"
-  to
-  "/nix/store/r1jiqcmdjmzai3zm8hkvw8xsmx8jl32a-evolution-data-server-3.32.4/lib/evolution-data-server/addressbook-backends/libebookbackendews.so".
-Call Stack (most recent call first):
-  src/cmake_install.cmake:42 (include)
-  cmake_install.cmake:55 (include)
-
-
-FAILED: CMakeFiles/install.util
-cd /build/evolution-ews-3.32.2/build && /nix/store/rlp98mmbvp008720p25k73w2khzs9rzn-cmake-3.14.5/bin/cmake -P cmake_install.cmake
-ninja: build stopped: subcommand failed.
-builder for '/nix/store/dhnhdfbhvzqzwpfiw62nyizsp77ab224-evolution-ews-3.32.2.drv' failed with exit code 1
-error: build of '/nix/store/dhnhdfbhvzqzwpfiw62nyizsp77ab224-evolution-ews-3.32.2.drv' failed
-```
+FWIW, using this as my default boost so LGTM :).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67281
+GitHub: https://github.com/NixOS/nixpkgs/pull/67282
+base-commit: 0c20b6a9df7489f8a3a69b23a9fc8a7e17aceb41
