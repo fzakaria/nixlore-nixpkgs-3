@@ -1,20 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: avoid hard-coded requests version (use the nix package version)
-Date: Thu, 22 Aug 2019 22:37:25 +0000
-Message-ID: <67286.c524104043@nixpkgs.nixlore.dev>
-In-Reply-To: <67286@nixpkgs.nixlore.dev>
-References: <67286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.nltk: 3.2.5 -> 3.4.5 (security fix - backport to release-19.03)
+Date: Thu, 22 Aug 2019 22:41:13 +0000
+Message-ID: <67307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67286#issuecomment-524104043
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67307
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems that the requests library is faithful to SemVer according to https://2.python-requests.org/en/master/dev/philosophy/#semantic-versioning . So i think it's safe to do the `request<3`.
+###### Motivation for this change
 
-However, I also want to point out that the left side of the replace needs to match exactly each time they decide to bump it as well. It might be worth while to do just a sed -i replace line command like:
-```
-sed -i '/requests==/c\requests<3' requirements/base.txt
-```
+Port #67278 to release-19.93
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67307
+base-commit: ec2cacb15ef9a74e38876def980efdd3f35808e2
