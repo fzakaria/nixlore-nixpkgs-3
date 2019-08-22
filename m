@@ -1,40 +1,89 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teamviewer: 14.4.2269 -> 14.5.1691
-Date: Thu, 22 Aug 2019 11:21:38 +0000
-Message-ID: <67244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamviewer: 14.4.2269 -> 14.5.1691
+Date: Thu, 22 Aug 2019 11:21:39 +0000
+Message-ID: <67244.patch.1fc1fe7e6ad8@nixpkgs.nixlore.dev>
+In-Reply-To: <67244@nixpkgs.nixlore.dev>
+References: <67244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67244/commits/1fc1fe7e6ad86b616c16ce09b4ba7c0c6b34905a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://community.teamviewer.com/t5/Change-Logs/Linux-v14-5-1691-Full-Change-Log/m-p/69997
 
 Also ensured that QT is wrapped properly to avoid startup issues with
 different system-wide QT versions.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jagajaga
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67244
-base-commit: 8b6b9533ef823ea259d5a9363e7948eee5138b66
+ .../networking/remote/teamviewer/default.nix  | 21 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 949c85bf9427..832a6c5e088e 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -1,13 +1,16 @@
+-{ stdenv, fetchurl, autoPatchelfHook, makeWrapper, xdg_utils, dbus, qtbase, qtwebkit, qtx11extras, qtquickcontrols, glibc, libXrandr, libX11 }:
++{ mkDerivation, lib, fetchurl, autoPatchelfHook, makeWrapper, xdg_utils, dbus
++, qtbase, qtwebkit, qtx11extras, qtquickcontrols, glibc, libXrandr, libX11
++, wrapQtAppsHook
++}:
+ 
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   name = "teamviewer-${version}";
+-  version = "14.4.2669";
++  version = "14.5.1691";
+ 
+   src = fetchurl {
+     url = "https://dl.tvcdn.de/download/linux/version_14x/teamviewer_${version}_amd64.deb";
+-    sha256 = "0vk782xpp8plbaz8cfggp0jrw7n8d5p9lv605pzmgxyq5h8z72za";
++    sha256 = "1dzvjyvcqcah6z1dvw4zvmbdn8iks9j2909slbkksavn1rp3akxc";
+   };
+ 
+   unpackPhase = ''
+@@ -15,7 +18,7 @@ stdenv.mkDerivation rec {
+     tar xf data.tar.*
+   '';
+ 
+-  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
++  nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
+   buildInputs = [ dbus qtbase qtwebkit qtx11extras libX11 ];
+   propagatedBuildInputs = [ qtquickcontrols ];
+ 
+@@ -41,13 +44,15 @@ stdenv.mkDerivation rec {
+       --replace '/lib64/ld-linux-x86-64.so.2' '${glibc.out}/lib/ld-linux-x86-64.so.2'
+     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
+       --replace '/var/run/' '/run/'
+-    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
+-    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
++
++    wrapQtApp $out/bin/teamviewer
+   '';
+ 
+   dontStrip = true;
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     homepage = http://www.teamviewer.com;
+     license = licenses.unfree;
+     description = "Desktop sharing application, providing remote support and online meetings";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3d270d8e2d0a..9812ae5b73ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6342,7 +6342,7 @@ in
+ 
+   ted = callPackage ../tools/typesetting/ted { };
+ 
+-  teamviewer = libsForQt56.callPackage ../applications/networking/remote/teamviewer { };
++  teamviewer = libsForQt5.callPackage ../applications/networking/remote/teamviewer { };
+ 
+   teleconsole = callPackage ../tools/misc/teleconsole { };
+ 
