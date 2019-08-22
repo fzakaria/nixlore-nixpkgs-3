@@ -1,33 +1,38 @@
-From: "t184256" <t184256@users.noreply.github.com>
+From: "Alexander Sosedkin" <monk@unboiled.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omegat: 4.1.5.2 -> 4.3.0
-Date: Thu, 22 Aug 2019 20:43:15 +0000
-Message-ID: <67300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omegat: 4.1.5.2 -> 4.3.0
+Date: Thu, 22 Aug 2019 20:43:16 +0000
+Message-ID: <67300.patch.ec901a087fea@nixpkgs.nixlore.dev>
+In-Reply-To: <67300@nixpkgs.nixlore.dev>
+References: <67300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67300/commits/ec901a087fea639fb474abdf6316591a8d50422a
 X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Release of a fresh and stable version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67300
-base-commit: 23dfcf42dbba3ebd258c163c9a7b082e4e450682
+ pkgs/applications/misc/omegat.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/omegat.nix b/pkgs/applications/misc/omegat.nix
+index 660b5db61058..411b318a3925 100644
+--- a/pkgs/applications/misc/omegat.nix
++++ b/pkgs/applications/misc/omegat.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, unzip, jdk, makeWrapper}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.1.5.2";
++  version = "4.3.0";
+   pname = "omegat";
+ 
+   src = fetchurl {  # their zip has repeated files or something, so no fetchzip
+-    url = mirror://sourceforge/project/omegat/OmegaT%20-%20Latest/OmegaT%204.1.5%20update%202/OmegaT_4.1.5_02_Beta_Without_JRE.zip;
+-    sha256 = "1mdnsvjgsccpd5xwpqzgva5jjp8yd1akq9aqpild4v6k70lqql2b";
++    url = mirror://sourceforge/project/omegat/OmegaT%20-%20Standard/OmegaT%204.3.0/OmegaT_4.3.0_Without_JRE.zip;
++    sha256 = "0axz7r30p34z5hgvdglznc82g7yvm3g56dv5190jixskx6ba58rs";
+   };
+ 
+   buildInputs = [ unzip makeWrapper ];
