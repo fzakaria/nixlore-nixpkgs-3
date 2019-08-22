@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meta priority is ignored
-Date: Sun, 18 Aug 2019 08:24:26 +0000
-Message-ID: <7425.c522301856@nixpkgs.nixlore.dev>
-In-Reply-To: <7425@nixpkgs.nixlore.dev>
-References: <7425@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Live USB/DVD fails in UEFI mode
+Date: Thu, 22 Aug 2019 14:53:38 +0000
+Message-ID: <7132.c523940960@nixpkgs.nixlore.dev>
+In-Reply-To: <7132@nixpkgs.nixlore.dev>
+References: <7132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7425#issuecomment-522301856
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7132#issuecomment-523940960
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this issue?
+> Nonetheless, I still get `mount: mounting /dev/root on /mnt-root/iso failed: No such file or directory`.
+
+I was having this problem too and eventually "solved" it by using an external SSD as bootable medium. I think there was something wrong with my USB stick. I ran into a similar sounding problem when trying to boot ubuntu from said USB stick.
