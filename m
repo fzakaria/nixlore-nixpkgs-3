@@ -1,38 +1,27 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 7.11 -> 7.12
-Date: Thu, 22 Aug 2019 05:25:22 +0000
-Message-ID: <67230.patch.205266b98e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <67230@nixpkgs.nixlore.dev>
-References: <67230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: adding jormungandr service
+Date: Thu, 22 Aug 2019 05:27:10 +0000
+Message-ID: <67213.rc316501211@nixpkgs.nixlore.dev>
+In-Reply-To: <67213.rc316465264@nixpkgs.nixlore.dev>
+References: <67213@nixpkgs.nixlore.dev> <67213.rc316465264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67230/commits/205266b98e3d06b73b6cdd217bd5212efbbd7271
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67213#discussion_r316501211
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/jormungandr.nix b/nixos/modules/services/networking/jormungandr.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  inherit (lib) mkEnableOption mkIf mkOption;
+> +  inherit (lib) optionalString types;
+> +
+> +  dataDir = "/var/lib/jormungandr";
+> +
+> +  # Default settings so far, as the service matures we will
+> +  # move these out as separate settings
+> +  configSettings = {
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index e326e9c10087..6e9296da267b 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "gpxsee";
--  version = "7.11";
-+  version = "7.12";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = version;
--    sha256 = "1b4ky7m990h3rmam9lb1w6vns1mxd8ri6is3a8qgdl8kd6xcl5d7";
-+    sha256 = "0c3axs3mm6xzabwbvy9vgq1sryjpi4h91nwzy9iyv9zjxz7phgzc";
-   };
- 
-   nativeBuildInputs = [ qmake ];
+This is pretty nice, I will be maybe use it later as the upstream product matures as right now this is not needed. Right now I'm doing this like this because it requires a valid JSON and putting it as it is messed my indentation.
