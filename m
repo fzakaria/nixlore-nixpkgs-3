@@ -1,15 +1,15 @@
-From: "pstch" <pstch@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11: provide selected session to custom session
-Date: Thu, 22 Aug 2019 14:32:29 +0000
-Message-ID: <67260.c523932164@nixpkgs.nixlore.dev>
-In-Reply-To: <67260@nixpkgs.nixlore.dev>
-References: <67260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: 3.4.0 -> 3.4.1
+Date: Thu, 22 Aug 2019 14:42:17 +0000
+Message-ID: <67250.merged.1566484937@nixpkgs.nixlore.dev>
+In-Reply-To: <67250@nixpkgs.nixlore.dev>
+References: <67250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67260#issuecomment-523932164
-X-GitHub-Login: pstch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67250
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this change is most useful with a corresponding change in `home-manager` (actually using the forwarded arguments), that I will submit if this PR is accepted. It is also useful for those who use custom `.Xsession` scripts.
+Merged into master as d1959f4f577ff789758b8991ae528144b813348a.
