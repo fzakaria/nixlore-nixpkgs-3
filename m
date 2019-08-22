@@ -1,65 +1,93 @@
 From: "ash lea" <ashlea@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] dolphinEmu: fix build
-Date: Thu, 22 Aug 2019 07:06:31 +0000
-Message-ID: <67235.patch.91997f8f1d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] dolphinEmuMaster: use wrapQtAppsHook
+Date: Thu, 22 Aug 2019 07:06:32 +0000
+Message-ID: <67235.patch.29fef5725ee2@nixpkgs.nixlore.dev>
 In-Reply-To: <67235@nixpkgs.nixlore.dev>
 References: <67235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235/commits/91997f8f1d727052d0205eb865f5a684ba97ecc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235/commits/29fef5725ee2e55688854182d850e31750d4a45e
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/dolphin-emu/default.nix | 27 ++++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ pkgs/misc/emulators/dolphin-emu/master.nix | 26 +++++++++++-----------
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 2 files changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/misc/emulators/dolphin-emu/default.nix b/pkgs/misc/emulators/dolphin-emu/default.nix
-index 392f5618b6e5..269fc1c527bf 100644
---- a/pkgs/misc/emulators/dolphin-emu/default.nix
-+++ b/pkgs/misc/emulators/dolphin-emu/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, pkgconfig, cmake, bluez, ffmpeg, libao, gtk2, glib, libGLU_combined
--, gettext, libpthreadstubs, libXrandr, libXext, readline, openal
--, libXdmcp, portaudio, fetchFromGitHub, libusb, libevdev
-+{ stdenv, fetchpatch, pkgconfig, cmake, bluez, ffmpeg, libao, gtk2, glib
-+, libGLU_combined , gettext, libpthreadstubs, libXrandr, libXext, readline
-+, openal , libXdmcp, portaudio, fetchFromGitHub, libusb, libevdev
- , wxGTK30, soundtouch, miniupnpc, mbedtls, curl, lzo, sfml
- , libpulseaudio ? null }:
+diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+index 4f48f1248f49..cc072df72f03 100644
+--- a/pkgs/misc/emulators/dolphin-emu/master.nix
++++ b/pkgs/misc/emulators/dolphin-emu/master.nix
+@@ -1,8 +1,9 @@
+-{ stdenv, fetchFromGitHub, makeWrapper, makeDesktopItem, pkgconfig, cmake, qt5
+-, bluez, ffmpeg, libao, libGLU_combined, pcre, gettext, libXrandr, libusb, lzo
+-, libpthreadstubs, libXext, libXxf86vm, libXinerama, libSM, libXdmcp, readline
+-, openal, udev, libevdev, portaudio, curl, alsaLib, miniupnpc, enet, mbedtls
+-, soundtouch, sfml, vulkan-loader ? null, libpulseaudio ? null
++{ lib, stdenv, fetchFromGitHub, makeDesktopItem, pkgconfig, cmake
++, wrapQtAppsHook, qtbase, bluez, ffmpeg, libao, libGLU_combined, pcre, gettext
++, libXrandr, libusb, lzo, libpthreadstubs, libXext, libXxf86vm, libXinerama
++, libSM, libXdmcp, readline, openal, udev, libevdev, portaudio, curl, alsaLib
++, miniupnpc, enet, mbedtls, soundtouch, sfml
++, vulkan-loader ? null, libpulseaudio ? null
  
-@@ -15,17 +15,26 @@ stdenv.mkDerivation rec {
-     sha256 = "07mlfnh0hwvk6xarcg315x7z2j0qbg9g7cm040df9c8psiahc3g6";
-   };
- 
-+  patches = [
-+    # Fix build with soundtouch 2.1.2
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/dolphin-emu/raw/a1b91fdf94981e12c8889a02cba0ec2267d0f303/f/dolphin-emu-5.0-soundtouch-exception-fix.patch";
-+      name = "dolphin-emu-5.0-soundtouch-exception-fix.patch";
-+      sha256 = "0yd3l46nja5qiknnl30ryad98f3v8911jwnr67hn61dzx2kwbbaw";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace Source/Core/VideoBackends/OGL/RasterFont.cpp \
-       --replace " CHAR_WIDTH " " CHARWIDTH "
-   '';
- 
--  cmakeFlags = ''
--    -DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include
--    -DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2.out}/lib/gtk-2.0/include
--    -DGTK2_INCLUDE_DIRS=${gtk2.dev}/include/gtk-2.0
--    -DENABLE_LTO=True
--  '';
-+  cmakeFlags = [
-+    "-DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include"
-+    "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2.out}/lib/gtk-2.0/include"
-+    "-DGTK2_INCLUDE_DIRS=${gtk2.dev}/include/gtk-2.0"
-+    "-DENABLE_LTO=True"
-+  ];
+ # - Inputs used for Darwin
+ , CoreBluetooth, ForceFeedback, IOKit, OpenGL, libpng, hidapi }:
+@@ -31,13 +32,13 @@ in stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
+   nativeBuildInputs = [ cmake pkgconfig ]
+-  ++ stdenv.lib.optionals stdenv.isLinux [ makeWrapper ];
++  ++ lib.optional stdenv.isLinux wrapQtAppsHook;
+ 
+   buildInputs = [
+     curl ffmpeg libao libGLU_combined pcre gettext libpthreadstubs libpulseaudio
+     libXrandr libXext libXxf86vm libXinerama libSM readline openal libXdmcp lzo
+     portaudio libusb libpng hidapi miniupnpc enet mbedtls soundtouch sfml
+-    qt5.qtbase
++    qtbase
+   ] ++ stdenv.lib.optionals stdenv.isLinux [
+     bluez udev libevdev alsaLib vulkan-loader
+   ] ++ stdenv.lib.optionals stdenv.isDarwin [
+@@ -54,8 +55,12 @@ in stdenv.mkDerivation rec {
+     "-DOSX_USE_DEFAULT_SEARCH_PATH=True"
+   ];
+ 
++  qtWrapperArgs = lib.optionals stdenv.isLinux [
++    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
++  ];
++
+   # - Allow Dolphin to use nix-provided libraries instead of building them
+-  preConfigure = ''
++  postPatch = ''
+     sed -i -e 's,DISTRIBUTOR "None",DISTRIBUTOR "NixOS",g' CMakeLists.txt
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     sed -i -e 's,if(NOT APPLE),if(true),g' CMakeLists.txt
+@@ -66,11 +71,6 @@ in stdenv.mkDerivation rec {
+   postInstall = ''
+     cp -r ${desktopItem}/share/applications $out/share
+     ln -sf $out/bin/dolphin-emu $out/bin/dolphin-emu-master
+-  '' + stdenv.lib.optionalString stdenv.isLinux ''
+-    wrapProgram $out/bin/dolphin-emu-nogui \
+-      --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
+-    wrapProgram $out/bin/dolphin-emu \
+-      --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
+   '';
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3ea05b72d68..b1b4efb5b854 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2661,7 +2661,7 @@ in
+   dotnetfx40 = callPackage ../development/libraries/dotnetfx40 { };
+ 
+   dolphinEmu = callPackage ../misc/emulators/dolphin-emu { };
+-  dolphinEmuMaster = callPackage ../misc/emulators/dolphin-emu/master.nix {
++  dolphinEmuMaster = qt5.callPackage ../misc/emulators/dolphin-emu/master.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreBluetooth ForceFeedback IOKit OpenGL;
+   };
  
