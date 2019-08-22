@@ -1,37 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nltk: 3.4.4 -> 3.4.5 (security)
-Date: Thu, 22 Aug 2019 18:34:43 +0000
-Message-ID: <67278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nltk: 3.4.4 -> 3.4.5 (security)
+Date: Thu, 22 Aug 2019 18:34:44 +0000
+Message-ID: <67278.patch.6d20635bc320@nixpkgs.nixlore.dev>
+In-Reply-To: <67278@nixpkgs.nixlore.dev>
+References: <67278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67278/commits/6d20635bc320f1f897f14f63bde43d4beb8df106
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://www.nltk.org/news.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67278
-base-commit: 0c20b6a9df7489f8a3a69b23a9fc8a7e17aceb41
+ pkgs/development/python-modules/nltk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nltk/default.nix b/pkgs/development/python-modules/nltk/default.nix
+index 6e9b5ce61cd2..ef6d51cb19a4 100644
+--- a/pkgs/development/python-modules/nltk/default.nix
++++ b/pkgs/development/python-modules/nltk/default.nix
+@@ -1,13 +1,13 @@
+ { fetchPypi, buildPythonPackage, lib, six, singledispatch, isPy3k }:
+ 
+ buildPythonPackage rec {
+-  version = "3.4.4";
++  version = "3.4.5";
+   pname = "nltk";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "1dbwwhsbsp31bvvksq7kyrfs6s27lp8wgwqs4qf6hajkz2jj0k3n";
++    sha256 = "153x2clrnigs74jdgnn3qmljdjj4gprmvpdvh49i18ls4m8mbm5y";
+   };
+ 
+   propagatedBuildInputs = [ six ] ++ lib.optional (!isPy3k) singledispatch;
