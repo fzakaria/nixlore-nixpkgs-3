@@ -1,19 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deluge: 1.3.15 -> 2.0.3 [WIP]
-Date: Thu, 22 Aug 2019 20:33:40 +0000
-Message-ID: <67264.r278671013@nixpkgs.nixlore.dev>
-In-Reply-To: <67264@nixpkgs.nixlore.dev>
-References: <67264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] riot-{web,desktop}: 1.3.0 -> 1.3.3
+Date: Thu, 22 Aug 2019 20:33:51 +0000
+Message-ID: <67293.c524066524@nixpkgs.nixlore.dev>
+In-Reply-To: <67293@nixpkgs.nixlore.dev>
+References: <67293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67264#pullrequestreview-278671013
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67293#issuecomment-524066524
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I observed the `libtorrentRasterbar` changes.
-
-Reviewed-by: Anton-Latukha <Anton-Latukha@users.noreply.github.com>
+You might consider closing #67129 :)
