@@ -1,36 +1,57 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk-vnc: fixups
-Date: Thu, 22 Aug 2019 21:15:02 +0000
-Message-ID: <67302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk-vnc: fixups
+Date: Thu, 22 Aug 2019 21:15:03 +0000
+Message-ID: <67302.patch.4f4d2295fbf8@nixpkgs.nixlore.dev>
+In-Reply-To: <67302@nixpkgs.nixlore.dev>
+References: <67302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67302/commits/4f4d2295fbf8d096c1b4f4bf3fed023829fa2d07
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Left review on https://github.com/NixOS/nixpkgs/pull/67255 but it got merged before I could submit it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67302
-base-commit: c8e4568752e2a3378f48b028ac30da6dc3dc93b2
+ pkgs/tools/admin/gtk-vnc/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/admin/gtk-vnc/default.nix b/pkgs/tools/admin/gtk-vnc/default.nix
+index 2201020c159e..37a27127bab0 100644
+--- a/pkgs/tools/admin/gtk-vnc/default.nix
++++ b/pkgs/tools/admin/gtk-vnc/default.nix
+@@ -16,6 +16,8 @@
+ , gettext
+ , perl
+ , gnome3
++, gdk-pixbuf
++, zlib
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -30,6 +32,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
++    # Fix undeclared gio-unix-2.0 in example program.
+     (fetchpatch {
+       url = "https://gitlab.gnome.org/GNOME/gtk-vnc/commit/8588bc1c8321152ddc5086ca9b2c03a7f511e0d0.patch";
+       sha256 = "0i1iapsbngl1mhnz22dd73mnzk68qc4n51pqdhnm18zqc8pawvh4";
+@@ -49,6 +52,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gnutls
+     cairo
++    gdk-pixbuf
++    zlib
+     glib
+     libgcrypt
+     cyrus_sasl
+@@ -58,7 +63,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome3.updateScript {
+-      packageName = "gtk-vnc";
++      packageName = pname;
+       versionPolicy = "none";
+     };
+   };
