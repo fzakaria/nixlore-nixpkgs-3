@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk-vnc:_0.9.0_=E2=86=92_1.0.0?=
-Date: Thu, 22 Aug 2019 20:20:14 +0000
-Message-ID: <67255.c524061815@nixpkgs.nixlore.dev>
-In-Reply-To: <67255@nixpkgs.nixlore.dev>
-References: <67255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dolphin-emu fixes and updates
+Date: Thu, 22 Aug 2019 20:20:44 +0000
+Message-ID: <67235.rc316868200@nixpkgs.nixlore.dev>
+In-Reply-To: <67235.patch.9e8a56d335db@nixpkgs.nixlore.dev>
+References: <67235@nixpkgs.nixlore.dev> <67235.patch.9e8a56d335db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67255#issuecomment-524061815
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235#discussion_r316868200
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is `gvncviewer` binary no longer built?
+> diff --git a/pkgs/misc/emulators/dolphin-emu/default.nix b/pkgs/misc/emulators/dolphin-emu/default.nix
+> @@ -15,17 +15,25 @@ stdenv.mkDerivation rec {
+>      sha256 = "07mlfnh0hwvk6xarcg315x7z2j0qbg9g7cm040df9c8psiahc3g6";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+
+```suggestion
+    # Fix build with soundtouch
+    (fetchpatch {
+```
