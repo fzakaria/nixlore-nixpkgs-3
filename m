@@ -1,37 +1,54 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] minikube: restore kvm2 plugin
-Date: Thu, 22 Aug 2019 09:40:43 +0000
-Message-ID: <67242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] docker-machine-kvm2: update for changes to minikube
+Date: Thu, 22 Aug 2019 09:40:44 +0000
+Message-ID: <67242.patch.9232a335ef19@nixpkgs.nixlore.dev>
+In-Reply-To: <67242@nixpkgs.nixlore.dev>
+References: <67242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67242/commits/9232a335ef19af4926739335c0617c0f64d751f7
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+In "minikube: 1.0.1 -> 1.2.0" [1], the package changed from
+buildGoPackage to buildGoModule. This package, docker-machine-kvm2, is
+built from the same sources and must follow the same packaging.
 
-Run minikube with kvm2 backend
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ebzzry @copumpkin @vdemeester
-
+[1] a12efe947f90ec816d5a9b5a03922a8eefd476bd
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67242
-base-commit: 8b6b9533ef823ea259d5a9363e7948eee5138b66
+ .../networking/cluster/docker-machine/kvm2.nix            | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/docker-machine/kvm2.nix b/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
+index d8fa1a04507a..b8b9fa035d18 100644
+--- a/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
++++ b/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, buildGoPackage, libvirt, pkgconfig, minikube }:
++{ stdenv, buildGoModule, libvirt, pkgconfig, minikube }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "docker-machine-kvm2";
+   name = "${pname}-${version}";
+   version = minikube.version;
+@@ -10,6 +10,8 @@ buildGoPackage rec {
+ 
+   src = minikube.src;
+ 
++  modSha256 = minikube.go-modules.outputHash;
++
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ libvirt ];
+ 
+@@ -18,7 +20,7 @@ buildGoPackage rec {
+   '';
+ 
+   postInstall = ''
+-    mv $bin/bin/kvm $bin/bin/docker-machine-driver-kvm2
++    mv $out/bin/kvm $out/bin/docker-machine-driver-kvm2
+   '';
+ 
+   meta = with stdenv.lib; {
