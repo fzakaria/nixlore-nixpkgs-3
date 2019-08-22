@@ -1,19 +1,22 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk-vnc:_0.9.0_=E2=86=92_1.0.0?=
-Date: Thu, 22 Aug 2019 13:38:44 +0000
-Message-ID: <67255.c523910359@nixpkgs.nixlore.dev>
-In-Reply-To: <67255@nixpkgs.nixlore.dev>
-References: <67255@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_celluloid:_0.16_=E2=86=92_0.17?=
+Date: Thu, 22 Aug 2019 13:52:16 +0000
+Message-ID: <67256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67255#issuecomment-523910359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67256
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:heavy_check_mark: Successfully built all dependent packages:
+Renamed from gnome-mpv.
 
-```
-nix-build -A gnome3.gnome-boxes -A gnome3.vinagre -A virt-viewer -A virtmanager
-```
+https://github.com/celluloid-player/celluloid/releases/tag/v0.17
+
+- [x] Built on NixOS (sandboxed).
+- [x] Tested playing a video.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67256
+base-commit: b67b08518eb09571e838707e3ffad2b597d027a1
