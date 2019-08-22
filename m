@@ -1,17 +1,39 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.9.1 -> 1.9.2
-Date: Thu, 22 Aug 2019 19:45:58 +0000
-Message-ID: <67292.c524049731@nixpkgs.nixlore.dev>
-In-Reply-To: <67292@nixpkgs.nixlore.dev>
-References: <67292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] riot-{web,desktop}: 1.3.0 -> 1.3.3
+Date: Thu, 22 Aug 2019 19:55:09 +0000
+Message-ID: <67293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67292#issuecomment-524049731
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67293
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.gitea
+###### Motivation for this change
 
-Regardless of the cherry picking flag we can change the actual changes in the meanwhile.
+Supersedes #67129.
+"Desktop" app tested and confirmed to work.
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @worldofpeace @bachp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67293
+base-commit: 8b5557c49381e09ccb5adb8fa2b6ce8f363c8bc1
