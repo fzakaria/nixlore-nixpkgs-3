@@ -1,21 +1,40 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: init at 0.44.0
-Date: Thu, 22 Aug 2019 19:11:52 +0000
-Message-ID: <67226.c524037987@nixpkgs.nixlore.dev>
-In-Reply-To: <67226@nixpkgs.nixlore.dev>
-References: <67226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dlib: 19.16 -> 19.17
+Date: Thu, 22 Aug 2019 19:12:14 +0000
+Message-ID: <67290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67226#issuecomment-524037987
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67290
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg fails with:
 
-```xcode-select: error: no developer tools were found at '/Applications/Xcode.app', and no install could be requested (perhaps no UI is present), please install manually from 'developer.apple.com'.```
+###### Motivation for this change
+https://github.com/davisking/dlib/releases/tag/v19.17
 
-On my mac mini, I get:
+Also had to change the expression for setup.py flags as 19.17 doesn't
+support `--yes` anymore.
 
-```  /nix/store/ffl5ag647lkglhgd2yjdisajn5zzrr78-stdenv-darwin/setup: line 1325: xcodebuild: command not found```.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67290
+base-commit: 8d31c947f5269086eee267bebbcf2ce7215456f6
