@@ -1,39 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libcbor: 2019-02-23 -> 2019-07-25
-Date: Thu, 22 Aug 2019 19:11:13 +0000
-Message-ID: <67289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libcbor: 2019-02-23 -> 2019-07-25
+Date: Thu, 22 Aug 2019 19:11:14 +0000
+Message-ID: <67289.patch.66e93cb96e14@nixpkgs.nixlore.dev>
+In-Reply-To: <67289@nixpkgs.nixlore.dev>
+References: <67289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67289/commits/66e93cb96e145d22da1d1582ba6dd12db08e47fe
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 git bump, including removal of stray printf
-
-printf was causing issues (via libfido2)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67289
-base-commit: 8d31c947f5269086eee267bebbcf2ce7215456f6
+ pkgs/development/libraries/libcbor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcbor/default.nix b/pkgs/development/libraries/libcbor/default.nix
+index fe2f0eadeeb3..105b1f43aec1 100644
+--- a/pkgs/development/libraries/libcbor/default.nix
++++ b/pkgs/development/libraries/libcbor/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcbor";
+-  version = "2019-02-23";
++  version = "2019-07-25";
+ 
+   src = fetchFromGitHub {
+     owner = "PJK";
+     repo = pname;
+-    rev = "87f977e732ca216682a8583a0e43803eb6b9c028";
+-    sha256 = "17p1ahdcpf5d4r472lhciscaqjq4pyxy9xjhqqx8mv646xmyripm";
++    rev = "82512d851205fbc7f65d96a0b4a8e1bad2e4f3c6";
++    sha256 = "01hy7n21gxz4gp3gdwm2ywz822p415bj2k9ccxgwz3plvncs4xa1";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
