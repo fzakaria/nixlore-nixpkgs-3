@@ -1,29 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnome-hexgl: init at unstable-2019-08-21
-Date: Thu, 22 Aug 2019 01:13:23 +0000
-Message-ID: <67222.c523706627@nixpkgs.nixlore.dev>
-In-Reply-To: <67222@nixpkgs.nixlore.dev>
-References: <67222@nixpkgs.nixlore.dev>
+Subject: Re: Default window manager (pantheon) not found.
+Date: Thu, 22 Aug 2019 01:14:41 +0000
+Message-ID: <67224.c523706848@nixpkgs.nixlore.dev>
+In-Reply-To: <67224@nixpkgs.nixlore.dev>
+References: <67224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67222#issuecomment-523706627
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67224#issuecomment-523706848
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS tests are annoying like that, I need to redirect `stderr` to `stdout` like `gnome-desktop-testing-runner -d '${pkgs.graphene.installedTests}/share' graphene-1.0/quad.test 2>&1` to be able to see everything in context:
-
+Do you mean this `trace`?
 ```
-Running test: graphene-1.0/quad.test
-
-  graphene_quad_t
-    has bounds
-      ✓ converting rect corners into a quad yields the same bounds
-      ✓ converting a rect into a quad yields the same bounds
-      ✓ point[0] to be top left
-free(): invalid pointer
-FAIL: graphene-1.0/quad.test (Child process killed by signal 6)
+trace: Default desktop manager (pantheon) not found at evaluation time.
+These are the known valid session names:
+  services.xserver.desktopManager.default = "xterm";
+  services.xserver.desktopManager.default = "none";
+It's also possible the default can be found in one of these packages:
+  elementary-session-settings-5.0.3
 ```
 
-Opened an issue: https://github.com/ebassi/graphene/issues/168
+That's a known issue with using the upstream xsessions.
