@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] stig: init at 0.10.1a0
-Date: Thu, 22 Aug 2019 18:24:05 +0000
-Message-ID: <67233.rc316822817@nixpkgs.nixlore.dev>
-In-Reply-To: <67233.patch.a440dfa1cf79@nixpkgs.nixlore.dev>
-References: <67233@nixpkgs.nixlore.dev> <67233.patch.a440dfa1cf79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: default support for color emoji
+Date: Thu, 22 Aug 2019 18:25:07 +0000
+Message-ID: <67215.rc316823257@nixpkgs.nixlore.dev>
+In-Reply-To: <67215.rc316396243@nixpkgs.nixlore.dev>
+References: <67215@nixpkgs.nixlore.dev> <67215.rc316396243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67233#discussion_r316822817
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67215#discussion_r316823257
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16951,6 +16951,8 @@ in
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -170,12 +170,16 @@ in {
+> [...]
+> +      cantarell-fonts
+> +      dejavu_fonts
+> +      noto-fonts-emoji
+> +      source-code-pro # Default monospace font in 3.32
+> +      source-sans-pro
+>      ];
 >  
->    starship = callPackage ../tools/misc/starship { };
->  
-> +  stig = callPackage ../applications/networking/p2p/stig { };
+> +    fonts.fontconfig.penultimate.enable = false;
 
-```suggestion
-  stig = callPackage ../applications/networking/p2p/stig { python = python3; };
-```
+@ttuegel in `45-generic.conf` & `60-generic.conf` in `fontconfig` package, there is `emoji` family defined.
