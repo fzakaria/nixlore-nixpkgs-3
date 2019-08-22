@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeipmi: 1.6.3 -> 1.6.4
-Date: Thu, 22 Aug 2019 08:44:50 +0000
-Message-ID: <67238.merged.1566463490@nixpkgs.nixlore.dev>
-In-Reply-To: <67238@nixpkgs.nixlore.dev>
-References: <67238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-make: 0.22.0 -> 0.22.1
+Date: Thu, 22 Aug 2019 09:06:38 +0000
+Message-ID: <67151.c523819273@nixpkgs.nixlore.dev>
+In-Reply-To: <67151@nixpkgs.nixlore.dev>
+References: <67151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67238
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67151#issuecomment-523819273
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4ac0ceba0c8e9b037d186416b2753710c259ce3.
+Built and tested locally :+1:
