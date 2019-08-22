@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-subrepo: init at 0.4.0
-Date: Thu, 22 Aug 2019 01:33:32 +0000
-Message-ID: <67217.rc316465515@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2019 01:33:52 +0000
+Message-ID: <67217.rc316465586@nixpkgs.nixlore.dev>
 In-Reply-To: <67217.patch.7f16f4b71b17@nixpkgs.nixlore.dev>
 References: <67217@nixpkgs.nixlore.dev> <67217.patch.7f16f4b71b17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67217#discussion_r316465515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67217#discussion_r316465586
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix b/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix
 > @@ -0,0 +1,48 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  name = "git-subrepo-${version}";
-> +  version = "0.4.0";
+> +  };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "ingydotnet";
-> +    repo = "git-subrepo";
-> +    rev = "${version}";
+> +  buildInputs = [
+> +    git which
+> +  ];
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
 
 ```suggestion
-    rev = version;
+    "PREFIX=${placeholder ''out''}"
 ```
