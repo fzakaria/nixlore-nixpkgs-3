@@ -1,36 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc: mention extraConfig -> settings change in pdns-recursor
-Date: Thu, 22 Aug 2019 13:13:55 +0000
-Message-ID: <67251.patch.d5f098a96c29@nixpkgs.nixlore.dev>
-In-Reply-To: <67251@nixpkgs.nixlore.dev>
-References: <67251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cddl: 0.8.5 -> 0.8.9
+Date: Thu, 22 Aug 2019 13:25:14 +0000
+Message-ID: <67252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67251/commits/d5f098a96c29486e901e12de3c5f59cf1754c29a
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67252
+X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1909.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+Update cddl to the latest version
+###### Things done
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index b02d99438de0..4d636fb2b584 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -284,6 +284,13 @@
-        Squid 3 has been removed and the <option>squid</option> derivation now refers to Squid 4.
-      </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       The <option>services.pdns-recursor.extraConfig</option> option has been replaced by
-+       <option>services.pdns-recursor.settings</option>. The new option allows setting extra
-+       configuration while being better type-checked and mergeable.
-+     </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fdns
+cc @nicknovitski
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67252
+base-commit: 3d91781151e69ea3519d30241635f8de5d11db65
