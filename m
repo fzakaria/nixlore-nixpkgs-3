@@ -1,10 +1,12 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evdi: Unbreak on Linux 5.2 and lower
-Date: Thu, 22 Aug 2019 15:36:56 +0000
-Message-ID: <67262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evdi: Unbreak on Linux 5.2 and lower
+Date: Thu, 22 Aug 2019 15:36:57 +0000
+Message-ID: <67262.patch.cd5376cb4b0b@nixpkgs.nixlore.dev>
+In-Reply-To: <67262@nixpkgs.nixlore.dev>
+References: <67262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67262/commits/cd5376cb4b0bfde17c9d3002c64c30e452e22a30
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 The changelog mentions 5.2 support:
 https://github.com/DisplayLink/evdi/releases/tag/v1.6.2
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67262
-base-commit: b67b08518eb09571e838707e3ffad2b597d027a1
+ pkgs/os-specific/linux/evdi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+index d4a23f3ed072..2508fb851a88 100644
+--- a/pkgs/os-specific/linux/evdi/default.nix
++++ b/pkgs/os-specific/linux/evdi/default.nix
+@@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     license = with licenses; [ lgpl21 gpl2 ];
+     homepage = https://www.displaylink.com/;
+-    broken = versionOlder kernel.version "4.9" || versionAtLeast kernel.version "4.18" || stdenv.isAarch64;
++    broken = versionOlder kernel.version "4.9" || versionAtLeast kernel.version "5.3" || stdenv.isAarch64;
+   };
+ }
