@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-make: 0.22.0 -> 0.22.1
-Date: Thu, 22 Aug 2019 09:08:15 +0000
-Message-ID: <67151.c523819870@nixpkgs.nixlore.dev>
-In-Reply-To: <67151@nixpkgs.nixlore.dev>
-References: <67151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: disable mhash
+Date: Thu, 22 Aug 2019 09:11:17 +0000
+Message-ID: <67212.merged.1566465077@nixpkgs.nixlore.dev>
+In-Reply-To: <67212@nixpkgs.nixlore.dev>
+References: <67212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67151#issuecomment-523819870
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67212
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 You're welcome!
+Merged into master as 8b6b9533ef823ea259d5a9363e7948eee5138b66.
