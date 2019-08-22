@@ -1,39 +1,15 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lid close event gets handled incorrect
-Date: Thu, 22 Aug 2019 20:05:09 +0000
-Message-ID: <67295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 2.6.0 -> 3.0.2, buildGoModule
+Date: Thu, 22 Aug 2019 20:05:31 +0000
+Message-ID: <67283.merged.1566504331@nixpkgs.nixlore.dev>
+In-Reply-To: <67283@nixpkgs.nixlore.dev>
+References: <67283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67295
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67283
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. If I close my lid with the Notebook in docking station and shut down my monitor it suspends
-2. if I unplug my notebook from everything and close the lid it stays awake (ignore).
-
-**Expected behavior**
-The opposite, in docking station it should never suspend automatically, without power/dockingstation it should suspend if I close the lid.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.59, NixOS, 19.03.173147.77295b0bd26 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(black): `"nixos-19.03.173147.77295b0bd26"`
- - channels(root): `"nixos-19.03.173147.77295b0bd26"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-> /etc/systemd/logind.conf 
-> [Login]
-> KillUserProcesses=no
-> HandleLidSwitch=suspend
-> HandleLidSwitchDocked=ignore
-> HandleLidSwitchExternalPower=suspend
-
-It's a Thinkpad X250
-(after a fresh reboot in lightdm / exwm)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/67295
+Merged into master as 619a97c68a4f8aa9941f24e91def111504ab55fd.
