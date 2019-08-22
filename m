@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Packages for the python coreapi client
-Date: Thu, 22 Aug 2019 12:23:30 +0000
-Message-ID: <66391.c523882450@nixpkgs.nixlore.dev>
-In-Reply-To: <66391@nixpkgs.nixlore.dev>
-References: <66391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django-anymail: init at 6.1.0
+Date: Thu, 22 Aug 2019 12:23:39 +0000
+Message-ID: <66350.c523882494@nixpkgs.nixlore.dev>
+In-Reply-To: <66350@nixpkgs.nixlore.dev>
+References: <66350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391#issuecomment-523882450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66350#issuecomment-523882494
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
