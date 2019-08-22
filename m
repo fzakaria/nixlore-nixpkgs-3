@@ -1,37 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: 0.4.0.5 -> 0.4.1.5
-Date: Thu, 22 Aug 2019 18:23:16 +0000
-Message-ID: <67273.patch.65f5e4512c97@nixpkgs.nixlore.dev>
-In-Reply-To: <67273@nixpkgs.nixlore.dev>
-References: <67273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osslsigncode: init at unstable-2019-07-25
+Date: Thu, 22 Aug 2019 18:23:22 +0000
+Message-ID: <67237.rc316822474@nixpkgs.nixlore.dev>
+In-Reply-To: <67237.rc316812132@nixpkgs.nixlore.dev>
+References: <67237@nixpkgs.nixlore.dev> <67237.rc316812132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67273/commits/65f5e4512c97e361b576448d6cf8f2d0f92e0637
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67237#discussion_r316822474
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-0415
----
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/osslsigncode/default.nix b/pkgs/development/tools/osslsigncode/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "mtrojnar";
+> +    repo = pname;
+> +    rev = "18810b7e0bb1d8e0d25b6c2565a065cf66bce5d7";
+> +    sha256 = "02jnbr3xdsb5dpll3k65080ryrfr7agawmjavwxd0v40w0an5yq8";
+> +  };
+> +
+> +  nativeBuildInputs = [ automake autoconf libtool libgsf pkgconfig openssl_1_1 curl ];
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index b3b71a16eb88..249ff435c5fc 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tor";
--  version = "0.4.0.5";
-+  version = "0.4.1.5";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
--    sha256 = "0vk9j3ybz5dwwbmqrdj1bjcsxy76pc8frmfvflkdzwfkvkqcp8mm";
-+    sha256 = "0984jb6hdcc10f7aq8xzl7l4jf93skp45wkv2v63z4zv0nvf0r58";
-   };
- 
-   outputs = [ "out" "geoip" ];
+Neat trick, thank you!
