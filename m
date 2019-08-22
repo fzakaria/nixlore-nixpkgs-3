@@ -1,28 +1,37 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS don't use CPUs full potential
-Date: Thu, 22 Aug 2019 01:53:23 +0000
-Message-ID: <67113.c523714079@nixpkgs.nixlore.dev>
-In-Reply-To: <67113@nixpkgs.nixlore.dev>
-References: <67113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alsa: allow 'sound.mediaKeys.enable' to work even when 'hardware.pulseaudio.enable' is used
+Date: Thu, 22 Aug 2019 02:11:43 +0000
+Message-ID: <67227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67113#issuecomment-523714079
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67227
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+This resolves #66854 by adding new functionality to actkbd, allowing it to selectively deploy a systemd user service when a special 'userMode' toggle is set in the bindings attribute set. This does not work globally, but per binding so you can still have system-wide bindings for those that work fine that way, and user session bindings for any program which requires user permissions. I have split the config files for each instance so that the same binding will not be called by both services.
 
-Hrm. My laptop (skylake) (i7-6820HQ) running `19.09.git.51186de` *does* turbo to what ark.intel.com says it should (3.6GHz). Under a single threaded load:
+Additionally, I have modified 'sound.mediaKeys.enable' to take advantage of this new feature so that bindings for volume control will still work even when 'hardware.pulseaudio.enable' is set.
 
-         | Nehalem                   || Mperf              || Idle_Stats                                                   
-     CPU| C3   | C6   | PC3  | PC6   || C0   | Cx   | Freq  || POLL | C1   | C1E  | C3   | C6   | C7s  | C8   | C9   | C10   
-       0|  0.00|  0.00|  0.00|  0.00|| 98.31|  1.69|  3603||  0.00|  0.00|  0.00|  0.00|  0.00|  0.00|  0.00|  0.00|  0.00
-       4|  0.00|  0.00|  0.00|  0.00||  0.05| 99.95|  3182||  0.00|  0.00|  0.00|  0.00|  0.57|  0.00|  0.70|  0.00| 98.62
-       1|  0.01|  1.18|  0.00|  0.00||  0.18| 99.82|  3001||  0.00|  0.00|  0.01|  0.00|  0.00|  0.00|  3.28|  0.53| 95.91
-       5|  0.01|  1.18|  0.00|  0.00||  0.18| 99.82|  2988||  0.00|  0.01|  0.00|  0.00|  1.24|  0.00|  2.57|  0.00| 95.93
-       2|  0.00|  1.89|  0.00|  0.00||  0.22| 99.78|  2980||  0.00|  0.23|  0.08|  0.00|  1.69|  0.00|  1.78|  0.00| 95.87
-       6|  0.00|  1.89|  0.00|  0.00||  0.10| 99.90|  3070||  0.00|  0.00|  0.00|  0.00|  0.29|  0.00|  0.79|  0.74| 98.01
-       3|  0.03|  0.13|  0.00|  0.00||  0.02| 99.98|  2770||  0.00|  0.00|  0.00|  0.00|  0.15|  0.00|  0.00|  0.00| 99.77
-       7|  0.03|  0.13|  0.00|  0.00||  0.18| 99.82|  3103||  0.00|  0.00|  0.00|  0.04|  0.00|  0.00|  0.00|  0.00| 99.69
-... might the kernel config require some tuning?
+I imagine many users of NixOS are advanced users that use a lightweight window manager and not a full DE, so this should benefit anybody in that situation to have volume keys that 'just work' even when using a Wayland session or no graphical session at all.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67227
+base-commit: 03e90ff4328b192cd19aa5a682e3e06e2f1e08f9
