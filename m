@@ -1,50 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lego: 2.6.0 -> 3.0.2, buildGoModule
-Date: Thu, 22 Aug 2019 18:52:34 +0000
-Message-ID: <67283.patch.9c0decd27768@nixpkgs.nixlore.dev>
-In-Reply-To: <67283@nixpkgs.nixlore.dev>
-References: <67283@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] (compilers): add version and pname
+Date: Thu, 22 Aug 2019 18:53:10 +0000
+Message-ID: <67284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67283/commits/9c0decd2776807f675ab350a83c4849da9fd3adb
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67284
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/go-acme/lego/releases/tag/v3.0.2
+###### Motivation for this change
 
-Notes for this and intermediate releases:
+It's annoying to have to use `getVersion` with clang and friends. Might as well add the `pname` while we're at it.
 
-https://github.com/go-acme/lego/blob/v3.0.2/CHANGELOG.md
+###### Things done
+
+I ran the rebuild for a little bit (on NixOS) to check it wasn't totally broken.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- pkgs/tools/admin/lego/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
-index 688ff3c7ca08..bf4261682cf9 100644
---- a/pkgs/tools/admin/lego/default.nix
-+++ b/pkgs/tools/admin/lego/default.nix
-@@ -1,17 +1,17 @@
--{ lib, fetchFromGitHub, buildGoPackage }:
-+{ lib, fetchFromGitHub, buildGoModule }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "lego";
--  version = "2.6.0";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "go-acme";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0jxwdqqx6qn09jf658968s9vy9b59ji998j3x1hldq3w9wcrn6sn";
-+    sha256 = "0q73522yblcjsyscsppwnxfw6m249zr9whb93bhv5i5z012gy6mx";
-   };
- 
--  goPackagePath = "github.com/go-acme/lego";
-+  modSha256 = "00pl8l8h01rfxyd0l4487x55kfqhpm0ls84kxmgz3vph7irm6hcq";
- 
-   meta = with lib; {
-     description = "Let's Encrypt client and ACME library written in Go";
+GitHub: https://github.com/NixOS/nixpkgs/pull/67284
+base-commit: c02134ff3ce28bf7008463d5efec6bd24cfb4fc0
