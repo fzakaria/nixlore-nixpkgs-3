@@ -1,37 +1,39 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "kolaente" <k@knt.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea: 1.9.1 -> 1.9.2
-Date: Thu, 22 Aug 2019 19:17:53 +0000
-Message-ID: <67292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: 1.9.1 -> 1.9.2
+Date: Thu, 22 Aug 2019 19:17:54 +0000
+Message-ID: <67292.patch.2a30ff514e0c@nixpkgs.nixlore.dev>
+In-Reply-To: <67292@nixpkgs.nixlore.dev>
+References: <67292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67292/commits/2a30ff514e0cb8a21e1e989314d93dd7c12fcdb8
 X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow-up from #67269
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 3ddb1a09fc7c8ba6472814d18822eb3c7604a778)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67292
-base-commit: 3c83ad6ac13b67101cc3e2e07781963a010c1624
+ pkgs/applications/version-management/gitea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 95e098f0cf17..3cc6d9b2a7ec 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -7,13 +7,13 @@ with stdenv.lib;
+ 
+ buildGoPackage rec {
+   pname = "gitea";
+-  version = "1.9.1";
++  version = "1.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "go-gitea";
+     repo = "gitea";
+     rev = "v${version}";
+-    sha256 = "0sk877rp6zhch1b9c7zbmk8pnlyqjp4nws2gzq24qvw5f4chlprw";
++    sha256 = "1i7h6scycwzil87fcx1a19w5pl0986g5ax7y030w0wgmrq3zj53a";
+     # Required to generate the same checksum on MacOS due to unicode encoding differences
+     # More information: https://github.com/NixOS/nixpkgs/pull/48128
+     extraPostFetch = ''
