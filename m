@@ -1,33 +1,85 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "Benjamin Esham" <benjamin@esham.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftformat: init at 0.44.0
-Date: Thu, 22 Aug 2019 01:38:25 +0000
-Message-ID: <67226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftformat: init at 0.44.0
+Date: Thu, 22 Aug 2019 01:38:26 +0000
+Message-ID: <67226.patch.6e1acb024ce5@nixpkgs.nixlore.dev>
+In-Reply-To: <67226@nixpkgs.nixlore.dev>
+References: <67226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67226/commits/6e1acb024ce528032494f9a09da37531cea0dca3
 X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-SwiftFormat is a code formatting and linting tool for Swift. I requested a derivation for it in #67221; it turned out to be pretty easy to package, with the caveat that it impurely uses the user’s Xcode toolchain. I would welcome an approach that doesn’t require such a hack.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Closes #67221.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67226
-base-commit: ad3f0d9829119b611350a9be1c226fb625f1f310
+ .../development/tools/swiftformat/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/tools/swiftformat/default.nix
+
+diff --git a/pkgs/development/tools/swiftformat/default.nix b/pkgs/development/tools/swiftformat/default.nix
+new file mode 100644
+index 000000000000..e87728b1a30e
+--- /dev/null
++++ b/pkgs/development/tools/swiftformat/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv, lib, fetchFromGitHub, runCommand }:
++
++# This derivation is impure: it relies on an Xcode toolchain being installed
++# and available in the expected place. The values of sandboxProfile and
++# hydraPlatforms are copied pretty directly from the MacVim derivation, which
++# is also impure.
++
++stdenv.mkDerivation rec {
++  pname = "swiftformat";
++  version = "0.44.0";
++
++  src = fetchFromGitHub {
++    owner = "nicklockwood";
++    repo = "SwiftFormat";
++    rev = "${version}";
++    sha256 = "13s6syzpxklkv07s1dzdccnqz6p316rrhjpxg8y8dy19ynj5jzvg";
++  };
++
++  preConfigure = "LD=$CC";
++
++  buildPhase = ''
++    /usr/bin/xcodebuild -project SwiftFormat.xcodeproj \
++      -scheme "SwiftFormat (Command Line Tool)" \
++      CODE_SIGN_IDENTITY= SYMROOT=build OBJROOT=build
++  '';
++
++  installPhase = ''
++    install -D -m 0555 build/Release/swiftformat $out/bin/swiftformat
++  '';
++
++  sandboxProfile = ''
++    (allow file-read* file-write* process-exec mach-lookup)
++    ; block homebrew dependencies
++    (deny file-read* file-write* process-exec mach-lookup (subpath "/usr/local") (with no-log))
++  '';
++
++  meta = with lib; {
++    description = "A code formatting and linting tool for Swift";
++    homepage = "https://github.com/nicklockwood/SwiftFormat";
++    license = licenses.mit;
++    maintainers = [ maintainers.bdesham ];
++    platforms = platforms.darwin;
++    hydraPlatforms = [];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01275b028667..e0dd23305f10 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10676,6 +10676,8 @@ in
+ 
+   swarm = callPackage ../development/tools/analysis/swarm { };
+ 
++  swiftformat = callPackage ../development/tools/swiftformat { };
++
+   swig1 = callPackage ../development/tools/misc/swig { };
+   swig2 = callPackage ../development/tools/misc/swig/2.x.nix { };
+   swig3 = callPackage ../development/tools/misc/swig/3.x.nix { };
