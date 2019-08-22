@@ -1,35 +1,31 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt48: Fix build for gcc8
-Date: Thu, 22 Aug 2019 12:08:40 +0000
-Message-ID: <67246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt48: Fix build for gcc8
+Date: Thu, 22 Aug 2019 12:08:41 +0000
+Message-ID: <67246.patch.bd9d24a2dc8b@nixpkgs.nixlore.dev>
+In-Reply-To: <67246@nixpkgs.nixlore.dev>
+References: <67246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67246/commits/bd9d24a2dc8b8e9d0760c68819fe85f8b9f98134
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @orivej @lovek323 @phreedom @sander @vcunat @fpletz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67246
-base-commit: 45d6ccea3357c65135b985f2eebf88020ca6461e
+ pkgs/development/libraries/qt-4.x/4.8/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-4.x/4.8/default.nix b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+index d5bd065ab648..1d0429e9e752 100644
+--- a/pkgs/development/libraries/qt-4.x/4.8/default.nix
++++ b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+@@ -47,6 +47,8 @@ stdenv.mkDerivation rec {
+   prePatch = ''
+     substituteInPlace configure --replace /bin/pwd pwd
+     substituteInPlace src/corelib/global/global.pri --replace /bin/ls ${coreutils}/bin/ls
++    substituteInPlace src/3rdparty/javascriptcore/JavaScriptCore/jit/JITStubs.cpp \
++      --replace 'asm volatile' 'asm'
+     sed -e 's@/\(usr\|opt\)/@/var/empty/@g' -i config.tests/*/*.test -i mkspecs/*/*.conf
+   '' + lib.optionalString stdenv.isDarwin ''
+     # remove impure reference to /usr/lib/libstdc++.6.dylib
