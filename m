@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_celluloid:_0.16_=E2=86=92_0.17?=
-Date: Thu, 22 Aug 2019 17:48:44 +0000
-Message-ID: <67256.rc316807438@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2019 17:53:13 +0000
+Message-ID: <67256.rc316809391@nixpkgs.nixlore.dev>
 In-Reply-To: <67256.rc316804865@nixpkgs.nixlore.dev>
 References: <67256@nixpkgs.nixlore.dev> <67256.rc316804865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67256#discussion_r316807438
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67256#discussion_r316809391
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    epoxy
 
-See the discussion here: https://github.com/NixOS/nixpkgs/pull/43150#issuecomment-450056204
+ah, interesting, guess i should install some icons then :smile:
