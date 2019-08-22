@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/xfce4-14: init
-Date: Thu, 22 Aug 2019 02:05:38 +0000
-Message-ID: <66859.c523716508@nixpkgs.nixlore.dev>
-In-Reply-To: <66859@nixpkgs.nixlore.dev>
-References: <66859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: 1.12.7 -> 1.12.9, 1.11.12 -> 1.11.13
+Date: Thu, 22 Aug 2019 03:52:54 +0000
+Message-ID: <66894.c523736197@nixpkgs.nixlore.dev>
+In-Reply-To: <66894@nixpkgs.nixlore.dev>
+References: <66894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66859#issuecomment-523716508
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66894#issuecomment-523736197
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a copy cat test of the one we already have so this can be in the tested jobset.
+@GrahamcOfBorg build pet jx
