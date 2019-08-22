@@ -1,24 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_celluloid:_0.16_=E2=86=92_0.17?=
-Date: Thu, 22 Aug 2019 17:34:28 +0000
-Message-ID: <67256.rc316800977@nixpkgs.nixlore.dev>
-In-Reply-To: <67256.patch.991c1ebeb1a9@nixpkgs.nixlore.dev>
-References: <67256@nixpkgs.nixlore.dev> <67256.patch.991c1ebeb1a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sam-cli: update requests dependency to 2.22.0
+Date: Thu, 22 Aug 2019 17:36:32 +0000
+Message-ID: <67267.r278578310@nixpkgs.nixlore.dev>
+In-Reply-To: <67267@nixpkgs.nixlore.dev>
+References: <67267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67256#discussion_r316800977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67267#pullrequestreview-278578310
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -111,6 +111,7 @@ mapAliases ({
->    gettextWithExpat = gettext; # 2016-02-19
->    git-hub = gitAndTools.git-hub; # added 2016-04-29
->    glib_networking = glib-networking; # added 2018-02-25
-> +  gnome-mpv = celluloid; # added 2019-10-22
+Approved.
 
-```suggestion
-  gnome-mpv = celluloid; # added 2019-08-22
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
+leaf package
+
 ```
+[2 built, 15 copied (4.4 MiB), 1.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/67267
+1 package were build:
+aws-sam-cli
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
