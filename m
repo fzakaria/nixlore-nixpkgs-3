@@ -1,66 +1,58 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "MasseR" <MasseR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] Conventionalise python2/3 after discussion in PR review
-Date: Thu, 22 Aug 2019 06:35:58 +0000
-Message-ID: <67233.patch.a440dfa1cf79@nixpkgs.nixlore.dev>
-In-Reply-To: <67233@nixpkgs.nixlore.dev>
-References: <67233@nixpkgs.nixlore.dev>
+Subject: Problem starting chromium
+Date: Thu, 22 Aug 2019 06:52:07 +0000
+Message-ID: <67234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67233/commits/a440dfa1cf7901daec9a7ac2d6c2731a74eb73f3
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67234
+X-GitHub-Login: MasseR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/stig/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix                   | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+**Problem starting chromium**
+Starting chromium ends with "undefined symbol".
 
-diff --git a/pkgs/applications/networking/p2p/stig/default.nix b/pkgs/applications/networking/p2p/stig/default.nix
-index 36fcfdedd58c..80b8251f2a3f 100644
---- a/pkgs/applications/networking/p2p/stig/default.nix
-+++ b/pkgs/applications/networking/p2p/stig/default.nix
-@@ -1,9 +1,9 @@
- { lib
- , fetchFromGitHub
--, python
-+, python3
- }:
- 
--python.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "stig";
-   # This project has a different concept for pre release / alpha,
-   # Read the project's README for details: https://github.com/rndusr/stig#stig
-@@ -26,7 +26,7 @@ python.pkgs.buildPythonApplication rec {
-       --replace "urwidtrees>=1.0.3dev0" "urwidtrees"
-   '';
- 
--  buildInputs = with python.pkgs; [
-+  buildInputs = with python3.pkgs; [
-     urwid
-     urwidtrees
-     aiohttp
-@@ -38,7 +38,7 @@ python.pkgs.buildPythonApplication rec {
-     setproctitle
-   ];
- 
--  checkInputs = with python.pkgs; [
-+  checkInputs = with python3.pkgs; [
-     asynctest
-     pytest
-   ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bcad20ba7811..67d9c7b2e0e9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16951,7 +16951,7 @@ in
- 
-   starship = callPackage ../tools/misc/starship { };
- 
--  stig = callPackage ../applications/networking/p2p/stig { python = python3; };
-+  stig = callPackage ../applications/networking/p2p/stig { };
- 
-   stix-otf = callPackage ../data/fonts/stix-otf { };
- 
+**To Reproduce**
+Steps to reproduce the behavior:
+
+```
+$ nix run nixpkgs.chromium -c chromium
+grep: symbol lookup error: grep: undefined symbol: pcre_jit_stack_alloc
+/nix/store/ypm0s05hl2cxicy5nwgqh96nrp0cjabq-chromium-unwrapped-76.0.3809.100/libexec/chromium/chromium: symbol lookup error: /nix/store/hx3mk2bnjp4vlqfwzmycvdq3hh6vf71j-libselinux-2.7/lib/libselinux.so.1: undefined symbol: pcre_free_study
+```
+
+**Expected behavior**
+I would expect chromium to start.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+If I check what the actual binary is from `readlink -f $(which chromium)`, I can start the browser, so the problem is one of the environment variables.
+
+I tried commenting out the exports and I could "fix" the problem locally by commenting out the `LD_LIBRARY_PATH`.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.2.9, NixOS, 19.09pre189585.1412af4b2cf (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"home-manager, nixos-19.09pre189585.1412af4b2cf, unstable-19.09pre186574.88d9f776091"`
+ - channels(masse): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67234
