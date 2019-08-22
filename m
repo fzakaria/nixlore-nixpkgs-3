@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create a package for Rubinius.
-Date: Wed, 21 Aug 2019 06:08:36 +0000
-Message-ID: <64457.c523311415@nixpkgs.nixlore.dev>
-In-Reply-To: <64457@nixpkgs.nixlore.dev>
-References: <64457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale: 1.4.3 -> 1.5.0
+Date: Thu, 22 Aug 2019 05:42:30 +0000
+Message-ID: <64489.r278199974@nixpkgs.nixlore.dev>
+In-Reply-To: <64489@nixpkgs.nixlore.dev>
+References: <64489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-523311415
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64489#pullrequestreview-278199974
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais @brixen I'm willing to help with anything as well if needed. I hope to see this patch merged.
+Approved.
+
+Everything seems to work for me.
+
+Reviewed-by: jonafato <jonafato@users.noreply.github.com>
