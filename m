@@ -1,15 +1,38 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 7.11 -> 7.12
-Date: Thu, 22 Aug 2019 07:50:57 +0000
-Message-ID: <67230.merged.1566460257@nixpkgs.nixlore.dev>
-In-Reply-To: <67230@nixpkgs.nixlore.dev>
-References: <67230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Lua: consolidate setup hooks
+Date: Thu, 22 Aug 2019 08:13:32 +0000
+Message-ID: <67239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67230
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67239
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8c92757c2fa49ccd345be4651d0e94dc45e8752.
+###### Motivation for this change
+- Means there are no longer two separate setup hooks for Lua packages, with partially-overlapping functionality.
+- Fixes pre-existing issues that came to light [here](https://github.com/NixOS/nixpkgs/pull/63108#issuecomment-508670438).
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @teto @vcunat can one of you two poke ofborg for this? I know from last time it would take me a couple days to do a nix-review for all the builds >.>.
+
+Both prosody tests pass, I've manually tested luakit, and I've tested a handful of `buildLuaPackage` and `buildLuarocksPackage` derivations, all have worked fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67239
+base-commit: 59d85b9910e8b76be9b2970bb268c6689bebc205
