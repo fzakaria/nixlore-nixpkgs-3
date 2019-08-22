@@ -1,45 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arping: 2.19 -> 2.20
-Date: Thu, 22 Aug 2019 18:25:35 +0000
-Message-ID: <67274.patch.01902aec9380@nixpkgs.nixlore.dev>
-In-Reply-To: <67274@nixpkgs.nixlore.dev>
-References: <67274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yubikey-manager-qt: 1.1.2 -> 1.1.3
+Date: Thu, 22 Aug 2019 18:27:00 +0000
+Message-ID: <67275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67274/commits/01902aec9380638fd9db74a530b0c046ac9d31d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67275
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ThomasHabets/arping/releases/tag/arping-2.20
----
- pkgs/tools/networking/arping/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/arping/default.nix b/pkgs/tools/networking/arping/default.nix
-index 4358d22142d9..5d1ebc748003 100644
---- a/pkgs/tools/networking/arping/default.nix
-+++ b/pkgs/tools/networking/arping/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, fetchFromGitHub, autoreconfHook, libnet, libpcap }:
- 
- stdenv.mkDerivation rec {
--  version = "2.19";
--  name = "arping-${version}";
-+  version = "2.20";
-+  pname = "arping";
- 
-   buildInputs = [ libnet libpcap ];
- 
-   src = fetchFromGitHub {
-     owner = "ThomasHabets";
--    repo = "arping";
--    rev = "arping-${version}";
--    sha256 = "10gpil6ic17x8v628vhz9s98rnw1k8ci2xs56i52pr103irirczw";
-+    repo = pname;
-+    rev = "${pname}-${version}";
-+    sha256 = "0gmyip552k6mq7013cvy5yc4akn2rz28s3g4x4vdq35vnxf66cyk";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+https://developers.yubico.com/yubikey-manager-qt/Release_Notes.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67275
+base-commit: 0c20b6a9df7489f8a3a69b23a9fc8a7e17aceb41
