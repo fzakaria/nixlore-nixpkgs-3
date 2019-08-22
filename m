@@ -1,39 +1,36 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] riot-{web,desktop}: 1.3.0 -> 1.3.3
-Date: Thu, 22 Aug 2019 19:55:09 +0000
-Message-ID: <67293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] riot-web: 1.3.0 -> 1.3.3
+Date: Thu, 22 Aug 2019 19:55:10 +0000
+Message-ID: <67293.patch.b79ef23828e4@nixpkgs.nixlore.dev>
+In-Reply-To: <67293@nixpkgs.nixlore.dev>
+References: <67293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67293/commits/b79ef23828e4076dd5df43abd1ec7555e7b4a817
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Supersedes #67129.
-"Desktop" app tested and confirmed to work.
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace @bachp
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67293
-base-commit: 8b5557c49381e09ccb5adb8fa2b6ce8f363c8bc1
+ .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index 9a2e2df80f29..383952f2a893 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name= "riot-web-${version}";
+-  version = "1.3.0";
++  version = "1.3.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "1rppxcc4m00bf73ghgli967wwrri2jdj865623pn8nk4kny4wxyq";
++    sha256 = "1n5h7q3h0akw09p4z7nwprxsa8jnmwbvwn2npq7zz62ccasb4fv9";
+   };
+ 
+   installPhase = let
