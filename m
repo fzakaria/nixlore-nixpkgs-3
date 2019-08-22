@@ -1,31 +1,50 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vale: 1.4.3 -> 1.7.1, buildGoModule
-Date: Thu, 22 Aug 2019 18:33:58 +0000
-Message-ID: <67277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vale: 1.4.3 -> 1.7.1, buildGoModule
+Date: Thu, 22 Aug 2019 18:33:59 +0000
+Message-ID: <67277.patch.699a3aef6c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <67277@nixpkgs.nixlore.dev>
+References: <67277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67277/commits/699a3aef6c7aa0d8c7868a975d0d59684b73ae1e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67277
-base-commit: 0c20b6a9df7489f8a3a69b23a9fc8a7e17aceb41
+ pkgs/tools/text/vale/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
+index 3e436b80be8a..b73015dd19f3 100644
+--- a/pkgs/tools/text/vale/default.nix
++++ b/pkgs/tools/text/vale/default.nix
+@@ -1,10 +1,8 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
+-  name = "vale-${version}";
+-  version = "1.4.3";
+-
+-  goPackagePath = "github.com/errata-ai/vale";
++buildGoModule rec {
++  pname = "vale";
++  version = "1.7.1";
+ 
+   subPackages = [ "." ];
+ 
+@@ -12,9 +10,11 @@ buildGoPackage rec {
+     owner  = "errata-ai";
+     repo   = "vale";
+     rev    = "v${version}";
+-    sha256 = "1dgh2frf577048cacwnrl0xx5hha055z42sqq38lf07ybwyxdxms";
++    sha256 = "1qi3brjppiymk6as0xic2n3bhq8g8qw1z8d9a24w60x9gp52yq5m";
+   };
+ 
++  modSha256 = "0av728w22rrlw2030d09q5dz9ks58p3n4g1hx4xcs0gi33sdsdb8";
++
+   meta = with stdenv.lib; {
+     homepage = https://errata-ai.github.io/vale/;
+     description = "A syntax-aware linter for prose built with speed and extensibility in mind";
