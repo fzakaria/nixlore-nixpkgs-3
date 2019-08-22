@@ -1,15 +1,15 @@
-From: "tdenniston" <tdenniston@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
-Date: Thu, 22 Aug 2019 12:40:44 +0000
-Message-ID: <67187.c523888292@nixpkgs.nixlore.dev>
-In-Reply-To: <67187@nixpkgs.nixlore.dev>
-References: <67187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 14.4.2269 -> 14.5.1691
+Date: Thu, 22 Aug 2019 12:55:33 +0000
+Message-ID: <67244.merged.1566478533@nixpkgs.nixlore.dev>
+In-Reply-To: <67244@nixpkgs.nixlore.dev>
+References: <67244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-523888292
-X-GitHub-Login: tdenniston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67244
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, Tyler from TileDB here. Unless there is a reason otherwise, we recommend you update your package to the latest stable release of TileDB, [version 1.6.2](https://github.com/TileDB-Inc/TileDB/releases/tag/1.6.2). Now that major release 1.6 is available, bugfixes and support for older releases (such as 1.5.1) will be minimal.
+Merged into master as cac55a5cfea4812addc2066421334cace1b6f60b.
