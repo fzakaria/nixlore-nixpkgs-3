@@ -1,78 +1,61 @@
 From: "Calvin Kim" <ccychc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libgestures: init at 2.0.1
-Date: Thu, 22 Aug 2019 09:21:09 +0000
-Message-ID: <67241.patch.b084a3dcccd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] xf86-input-cmt: init at 2.0.2
+Date: Thu, 22 Aug 2019 09:21:10 +0000
+Message-ID: <67241.patch.5df060547857@nixpkgs.nixlore.dev>
 In-Reply-To: <67241@nixpkgs.nixlore.dev>
 References: <67241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67241/commits/b084a3dcccd95f4838408e629932f2414f55c2e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67241/commits/5df0605478575fda145f1d0a394ed40505d0d97f
 X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/libgestures/default.nix | 33 +++++++++++++++++++
- .../linux/libgestures/include-fix.patch       | 12 +++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/os-specific/linux/libgestures/default.nix
- create mode 100644 pkgs/os-specific/linux/libgestures/include-fix.patch
+ .../linux/xf86-input-cmt/default.nix          | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/xf86-input-cmt/default.nix
 
-diff --git a/pkgs/os-specific/linux/libgestures/default.nix b/pkgs/os-specific/linux/libgestures/default.nix
+diff --git a/pkgs/os-specific/linux/xf86-input-cmt/default.nix b/pkgs/os-specific/linux/xf86-input-cmt/default.nix
 new file mode 100644
-index 000000000000..4c51525727af
+index 000000000000..2422b70b0685
 --- /dev/null
-+++ b/pkgs/os-specific/linux/libgestures/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, glib, jsoncpp }:
++++ b/pkgs/os-specific/linux/xf86-input-cmt/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, pkgconfig, xorgserver, xorgproto,
++  utilmacros, libgestures, libevdevc }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libgestures-${version}";
-+  version = "2.0.1";
++  name = "xf86-input-cmt-${version}";
++  version = "2.0.2";
 +  src = fetchFromGitHub {
 +    owner = "hugegreenbug";
-+    repo = "libgestures";
++    repo = "xf86-input-cmt";
 +    rev = "v${version}";
-+    sha256 = "0dfvads2adzx4k8cqc1rbwrk1jm2wn9wl2jk51m26xxpmh1g0zab";
++    sha256 = "1cnwf518nc0ybc1r3rsgc1gcql1k3785khffv0i4v3akrm9wdw98";
 +  };
-+  patches = [ ./include-fix.patch ];
 +
 +  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace -Werror -Wno-error \
-+      --replace '$(DESTDIR)/usr/include' '$(DESTDIR)/include'
++    patchShebangs ./apply_patches.sh
++    ./apply_patches.sh
 +  '';
 +
 +  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ glib jsoncpp ];
++  buildInputs = [
++    xorgserver xorgproto utilmacros
++    libgestures libevdevc
++  ];
 +
-+
-+  makeFlags = [ "DESTDIR=$(out)" "LIBDIR=/lib" ];
++  configureFlags = [
++    "--with-sdkdir=${placeholder "out"}"
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "ChromiumOS libgestures modified to compile for Linux.";
++    description = "Chromebook touchpad driver.";
 +    license = licenses.bsd3;
 +    platforms = platforms.linux;
-+    homepage = "https://chromium.googlesource.com/chromiumos/platform/gestures";
++    homepage = "www.github.com/hugegreenbug/xf86-input-cmt";
 +    maintainers = with maintainers; [ kcalvinalvin ];
 +  };
 +}
-diff --git a/pkgs/os-specific/linux/libgestures/include-fix.patch b/pkgs/os-specific/linux/libgestures/include-fix.patch
-new file mode 100644
-index 000000000000..851be4771434
---- /dev/null
-+++ b/pkgs/os-specific/linux/libgestures/include-fix.patch
-@@ -0,0 +1,12 @@
-+diff -ur a/include/gestures/include/finger_metrics.h b/include/gestures/include/finger_metrics.h
-+--- a/include/gestures/include/finger_metrics.h    1970-01-01 09:00:01.000000000 +0900
-++++ b/include/gestures/include/finger_metrics.h    2018-12-01 16:58:51.590718511 +0900
-+@@ -5,6 +5,8 @@
-+ #ifndef GESTURES_FINGER_METRICS_H_
-+ #define GESTURES_FINGER_METRICS_H_
-+ 
-++#include <math.h>
-++
-+ #include "gestures/include/gestures.h"
-+ #include "gestures/include/prop_registry.h"
-+#include "gestures/include/vector.h"
