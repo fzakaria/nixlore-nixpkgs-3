@@ -1,39 +1,121 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] (compilers): add version and pname
-Date: Thu, 22 Aug 2019 18:53:10 +0000
-Message-ID: <67284@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] gcc: add version attribute
+Date: Thu, 22 Aug 2019 18:53:11 +0000
+Message-ID: <67284.patch.d7fd7ff6f18f@nixpkgs.nixlore.dev>
+In-Reply-To: <67284@nixpkgs.nixlore.dev>
+References: <67284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67284/commits/d7fd7ff6f18fcde4072924c6beb71d6b3a664de8
 X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's annoying to have to use `getVersion` with clang and friends. Might as well add the `pname` while we're at it.
-
-###### Things done
-
-I ran the rebuild for a little bit (on NixOS) to check it wasn't totally broken.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67284
-base-commit: c02134ff3ce28bf7008463d5efec6bd24cfb4fc0
+ pkgs/development/compilers/gcc/4.8/default.nix      | 1 +
+ pkgs/development/compilers/gcc/4.9/default.nix      | 1 +
+ pkgs/development/compilers/gcc/5/default.nix        | 1 +
+ pkgs/development/compilers/gcc/6/default.nix        | 1 +
+ pkgs/development/compilers/gcc/7/default.nix        | 1 +
+ pkgs/development/compilers/gcc/8/default.nix        | 1 +
+ pkgs/development/compilers/gcc/9/default.nix        | 1 +
+ pkgs/development/compilers/gcc/snapshot/default.nix | 1 +
+ 8 files changed, 8 insertions(+)
+
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index eee2c1a97a8c..9f26900a6e4c 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -111,6 +111,7 @@ assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) ==
+ 
+ stdenv.mkDerivation ({
+   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
++  inherit version;
+ 
+   builder = ../builder.sh;
+ 
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index b4ac68be1a33..baa78122d837 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -116,6 +116,7 @@ assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) ==
+ 
+ stdenv.mkDerivation ({
+   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
++  inherit version;
+ 
+   builder = ../builder.sh;
+ 
+diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
+index cb327864f6e4..d506e15dcbe6 100644
+--- a/pkgs/development/compilers/gcc/5/default.nix
++++ b/pkgs/development/compilers/gcc/5/default.nix
+@@ -107,6 +107,7 @@ assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) ==
+ 
+ stdenv.mkDerivation ({
+   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
++  inherit version;
+ 
+   builder = ../builder.sh;
+ 
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index 2cecc5bbaa05..ed5f871193c3 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -103,6 +103,7 @@ assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) ==
+ 
+ stdenv.mkDerivation ({
+   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
++  inherit version;
+ 
+   builder = ../builder.sh;
+ 
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index c1592dbcb9b0..f6d392789cc7 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -78,6 +78,7 @@ in
+ 
+ stdenv.mkDerivation ({
+   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
++  inherit version;
+ 
+   builder = ../builder.sh;
+ 
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 2f222a8bc943..1899f29824ba 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -70,6 +70,7 @@ in
+ 
+ stdenv.mkDerivation ({
+   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
++  inherit version;
+ 
+   builder = ../builder.sh;
+ 
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index 1fdba1baa299..a349dc354518 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -69,6 +69,7 @@ in
+ 
+ stdenv.mkDerivation ({
+   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
++  inherit version;
+ 
+   builder = ../builder.sh;
+ 
+diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
+index 0519f04629ea..fd465eeba38f 100644
+--- a/pkgs/development/compilers/gcc/snapshot/default.nix
++++ b/pkgs/development/compilers/gcc/snapshot/default.nix
+@@ -66,6 +66,7 @@ in
+ 
+ stdenv.mkDerivation ({
+   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
++  inherit version;
+ 
+   builder = ../builder.sh;
+ 
