@@ -1,39 +1,15 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex: 1.16.4.1469 -> 1.16.5.1488
-Date: Thu, 22 Aug 2019 20:33:59 +0000
-Message-ID: <67298.patch.c17bb171dec6@nixpkgs.nixlore.dev>
-In-Reply-To: <67298@nixpkgs.nixlore.dev>
-References: <67298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimplugin-unison-syntax: init at 1.0M1c
+Date: Thu, 22 Aug 2019 20:38:18 +0000
+Message-ID: <67229.c524068052@nixpkgs.nixlore.dev>
+In-Reply-To: <67229@nixpkgs.nixlore.dev>
+References: <67229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67298/commits/c17bb171dec6f97d27cf06708ce35251340dee70
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67229#issuecomment-524068052
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index 94e8519fcc93..16007c3e8fca 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -8,14 +8,14 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.16.4.1469-6d5612c2f";
-+  version = "1.16.5.1488-deeb86e7f";
-   pname = "plexmediaserver";
-   name = "${pname}-${version}";
- 
-   # Fetch the source
-   src = fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/redhat/plexmediaserver-${version}.x86_64.rpm";
--    sha256 = "16ifgqsxgpqyd1m0xmwrrv4cic1yccklv1jlv7fhq8wc6vz9l6lx";
-+    sha256 = "0kgcbq3jfvmigza8a9ak215q2cpi18vh96gx01hppk51m9ibkrwi";
-   };
- 
-   outputs = [ "out" "basedb" ];
+@GrahamcOfBorg build vimPlugins.unisonSyntax
