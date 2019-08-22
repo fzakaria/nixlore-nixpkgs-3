@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxmlb:_0.1.10_=E2=86=92_0.1.11?=
-Date: Thu, 22 Aug 2019 23:39:58 +0000
-Message-ID: <67308.rc316927016@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2019 23:44:04 +0000
+Message-ID: <67308.rc316927877@nixpkgs.nixlore.dev>
 In-Reply-To: <67308.rc316926866@nixpkgs.nixlore.dev>
 References: <67308@nixpkgs.nixlore.dev> <67308.rc316926866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67308#discussion_r316927016
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67308#discussion_r316927877
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    tests = {
 > +      installed-tests = nixosTests.libxmlb;
 
-No idea, just wanted to try it out.
+Checked, guess it's not :+1:
