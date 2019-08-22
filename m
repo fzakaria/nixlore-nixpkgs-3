@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVIDIA/Xorg segfaults with hardened profile
-Date: Wed, 21 Aug 2019 21:31:20 +0000
-Message-ID: <61489.c523657509@nixpkgs.nixlore.dev>
-In-Reply-To: <61489@nixpkgs.nixlore.dev>
-References: <61489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: Build with latest qt5
+Date: Thu, 22 Aug 2019 11:23:11 +0000
+Message-ID: <61105.c523863673@nixpkgs.nixlore.dev>
+In-Reply-To: <61105@nixpkgs.nixlore.dev>
+References: <61105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61489#issuecomment-523657509
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61105#issuecomment-523863673
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future reference regarding incompatibilities with hardened_malloc https://github.com/GrapheneOS/hardened_malloc/issues/89#issuecomment-522236117
+Would you mind having a look at #67244? This bumps teamviewer to the latest version and wraps QT properly. Also didn't encounter any issues with the new teamviewer version :)
