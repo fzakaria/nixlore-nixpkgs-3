@@ -1,15 +1,21 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarr: 2.0.0.5322 -> 2.0.0.5338
-Date: Thu, 22 Aug 2019 21:08:54 +0000
-Message-ID: <67141.merged.1566508134@nixpkgs.nixlore.dev>
-In-Reply-To: <67141@nixpkgs.nixlore.dev>
-References: <67141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] (compilers): add version and pname
+Date: Thu, 22 Aug 2019 21:09:31 +0000
+Message-ID: <67284.rc316886309@nixpkgs.nixlore.dev>
+In-Reply-To: <67284.rc316851002@nixpkgs.nixlore.dev>
+References: <67284@nixpkgs.nixlore.dev> <67284.rc316851002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67141
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67284#discussion_r316886309
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7226a61853e3a0925e0fa5745b72201c713de81d.
+> diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+> @@ -167,6 +167,7 @@ assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) ==
+>  
+>  stdenv.mkDerivation ({
+>    name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
+
+Oh, I forgot to mention this. The later gcc versions have the `crossNameAddon` at the _end_ of the name, after the version, so I wasn't sure what to make of it.
