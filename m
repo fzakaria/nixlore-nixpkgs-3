@@ -1,27 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_celluloid:_0.16_=E2=86=92_0.17?=
-Date: Thu, 22 Aug 2019 17:53:13 +0000
-Message-ID: <67256.rc316809391@nixpkgs.nixlore.dev>
-In-Reply-To: <67256.rc316804865@nixpkgs.nixlore.dev>
-References: <67256@nixpkgs.nixlore.dev> <67256.rc316804865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ns-3: 3.29 -> 3.30
+Date: Thu, 22 Aug 2019 17:54:45 +0000
+Message-ID: <67240.rc316810064@nixpkgs.nixlore.dev>
+In-Reply-To: <67240.patch.39f645ac5b18@nixpkgs.nixlore.dev>
+References: <67240@nixpkgs.nixlore.dev> <67240.patch.39f645ac5b18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67256#discussion_r316809391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67240#discussion_r316810064
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/celluloid/default.nix b/pkgs/applications/video/celluloid/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    gettext
-> +    pkgconfig
-> +    desktop-file-utils
-> +    wrapGAppsHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    epoxy
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23433,7 +23433,7 @@ in
+>  
+>    netlogo = callPackage ../applications/science/misc/netlogo { };
+>  
+> -  ns-3 = callPackage ../development/libraries/science/networking/ns3 { };
+> +  ns-3 = callPackage ../development/libraries/science/networking/ns-3 { python = python3; };
 
-ah, interesting, guess i should install some icons then :smile:
+or change directory name
+```suggestion
+  ns-3 = callPackage ../development/libraries/science/networking/ns3 { python = python3; };
+```
