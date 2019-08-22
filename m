@@ -1,27 +1,24 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osslsigncode: init at unstable-2019-07-25
-Date: Thu, 22 Aug 2019 18:23:22 +0000
-Message-ID: <67237.rc316822474@nixpkgs.nixlore.dev>
-In-Reply-To: <67237.rc316812132@nixpkgs.nixlore.dev>
-References: <67237@nixpkgs.nixlore.dev> <67237.rc316812132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] stig: init at 0.10.1a0
+Date: Thu, 22 Aug 2019 18:24:05 +0000
+Message-ID: <67233.rc316822817@nixpkgs.nixlore.dev>
+In-Reply-To: <67233.patch.a440dfa1cf79@nixpkgs.nixlore.dev>
+References: <67233@nixpkgs.nixlore.dev> <67233.patch.a440dfa1cf79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67237#discussion_r316822474
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67233#discussion_r316822817
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/osslsigncode/default.nix b/pkgs/development/tools/osslsigncode/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "mtrojnar";
-> +    repo = pname;
-> +    rev = "18810b7e0bb1d8e0d25b6c2565a065cf66bce5d7";
-> +    sha256 = "02jnbr3xdsb5dpll3k65080ryrfr7agawmjavwxd0v40w0an5yq8";
-> +  };
-> +
-> +  nativeBuildInputs = [ automake autoconf libtool libgsf pkgconfig openssl_1_1 curl ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16951,6 +16951,8 @@ in
+>  
+>    starship = callPackage ../tools/misc/starship { };
+>  
+> +  stig = callPackage ../applications/networking/p2p/stig { };
 
-Neat trick, thank you!
+```suggestion
+  stig = callPackage ../applications/networking/p2p/stig { python = python3; };
+```
