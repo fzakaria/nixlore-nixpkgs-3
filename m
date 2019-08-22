@@ -1,28 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dynomite: init at 0.6.15
-Date: Thu, 22 Aug 2019 17:48:37 +0000
-Message-ID: <67243.rc316807404@nixpkgs.nixlore.dev>
-In-Reply-To: <67243.patch.fb177879b3dd@nixpkgs.nixlore.dev>
-References: <67243@nixpkgs.nixlore.dev> <67243.patch.fb177879b3dd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_celluloid:_0.16_=E2=86=92_0.17?=
+Date: Thu, 22 Aug 2019 17:48:44 +0000
+Message-ID: <67256.rc316807438@nixpkgs.nixlore.dev>
+In-Reply-To: <67256.rc316804865@nixpkgs.nixlore.dev>
+References: <67256@nixpkgs.nixlore.dev> <67256.rc316804865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67243#discussion_r316807404
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67256#discussion_r316807438
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dynomite/default.nix b/pkgs/servers/dynomite/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/applications/video/celluloid/default.nix b/pkgs/applications/video/celluloid/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +
-> +  NIX_CFLAGS_COMPILE = [
-> +    "-Wformat"
+> +    gettext
+> +    pkgconfig
+> +    desktop-file-utils
+> +    wrapGAppsHook
 > +  ];
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "
-> +    A generic dynamo implementation for different k-v storage engines
+> +  buildInputs = [
+> +    epoxy
 
-I would just move the description into a single line.
-`description = "A generic dynamo implementation for different k-v storage engines";`
+See the discussion here: https://github.com/NixOS/nixpkgs/pull/43150#issuecomment-450056204
