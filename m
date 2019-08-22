@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go: 1.12.7 -> 1.12.9, 1.11.12 -> 1.11.13
-Date: Thu, 22 Aug 2019 03:52:54 +0000
-Message-ID: <66894.c523736197@nixpkgs.nixlore.dev>
-In-Reply-To: <66894@nixpkgs.nixlore.dev>
-References: <66894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: 2.4.1 -> 2.4.3
+Date: Thu, 22 Aug 2019 04:20:21 +0000
+Message-ID: <66572.r278183894@nixpkgs.nixlore.dev>
+In-Reply-To: <66572@nixpkgs.nixlore.dev>
+References: <66572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66894#issuecomment-523736197
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66572#pullrequestreview-278183894
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pet jx
+Approved.
+
+Reviewed-by: jonafato <jonafato@users.noreply.github.com>
