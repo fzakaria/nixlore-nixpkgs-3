@@ -1,34 +1,66 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] Mention why it's safe to use urwid 1.0.2
-Date: Thu, 22 Aug 2019 06:35:57 +0000
-Message-ID: <67233.patch.4969af4b103b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] Conventionalise python2/3 after discussion in PR review
+Date: Thu, 22 Aug 2019 06:35:58 +0000
+Message-ID: <67233.patch.a440dfa1cf79@nixpkgs.nixlore.dev>
 In-Reply-To: <67233@nixpkgs.nixlore.dev>
 References: <67233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67233/commits/4969af4b103b6e28083c80444a774056fd14434e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67233/commits/a440dfa1cf7901daec9a7ac2d6c2731a74eb73f3
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/stig/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/networking/p2p/stig/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                   | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/p2p/stig/default.nix b/pkgs/applications/networking/p2p/stig/default.nix
-index 263032baab9d..36fcfdedd58c 100644
+index 36fcfdedd58c..80b8251f2a3f 100644
 --- a/pkgs/applications/networking/p2p/stig/default.nix
 +++ b/pkgs/applications/networking/p2p/stig/default.nix
-@@ -16,6 +16,11 @@ python.pkgs.buildPythonApplication rec {
-     sha256 = "076rlial6h1nhwdxf1mx5nf2zld5ci43cadj9wf8xms7zn8s6c8v";
-   };
+@@ -1,9 +1,9 @@
+ { lib
+ , fetchFromGitHub
+-, python
++, python3
+ }:
  
-+  # urwidtrees 1.0.3 is requested by the developer because 1.0.2 (which is packaged
-+  # in nixpkgs) is not uploaded to pypi and 1.0.1 has a problematic `setup.py`.
-+  # As long as we don't have any problems installing it, no special features / specific bugs
-+  # were fixed in 1.0.3 that aren't available in 1.0.2 are used by stig.
-+  # See https://github.com/rndusr/stig/issues/120
-   postPatch = ''
-     substituteInPlace setup.py \
+-python.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "stig";
+   # This project has a different concept for pre release / alpha,
+   # Read the project's README for details: https://github.com/rndusr/stig#stig
+@@ -26,7 +26,7 @@ python.pkgs.buildPythonApplication rec {
        --replace "urwidtrees>=1.0.3dev0" "urwidtrees"
+   '';
+ 
+-  buildInputs = with python.pkgs; [
++  buildInputs = with python3.pkgs; [
+     urwid
+     urwidtrees
+     aiohttp
+@@ -38,7 +38,7 @@ python.pkgs.buildPythonApplication rec {
+     setproctitle
+   ];
+ 
+-  checkInputs = with python.pkgs; [
++  checkInputs = with python3.pkgs; [
+     asynctest
+     pytest
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bcad20ba7811..67d9c7b2e0e9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16951,7 +16951,7 @@ in
+ 
+   starship = callPackage ../tools/misc/starship { };
+ 
+-  stig = callPackage ../applications/networking/p2p/stig { python = python3; };
++  stig = callPackage ../applications/networking/p2p/stig { };
+ 
+   stix-otf = callPackage ../data/fonts/stix-otf { };
+ 
