@@ -1,17 +1,37 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nltk: 3.4.4 -> 3.4.5 (security)
-Date: Thu, 22 Aug 2019 22:20:41 +0000
-Message-ID: <67278.c524099901@nixpkgs.nixlore.dev>
-In-Reply-To: <67278@nixpkgs.nixlore.dev>
-References: <67278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Change ISO image defaults
+Date: Thu, 22 Aug 2019 22:22:02 +0000
+Message-ID: <67305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67278#issuecomment-524099901
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67305
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`release-19.03` has 3.2.5.
+###### Motivation for this change
+The ISO image has some bad and outdated defaults.
+Let's update them before 19.09.
 
-From http://www.nltk.org/news.html it looks like it should be safe to upgrade to 3.4.5 (only api additions). Unless you have a reason not to backport it, I’ll do it shortly.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67305
+base-commit: b3a06f10d1e950e1349e08e8952c2e1d0f8bf473
