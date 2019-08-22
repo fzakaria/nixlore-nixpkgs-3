@@ -1,17 +1,17 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Thu, 22 Aug 2019 15:22:06 +0000
-Message-ID: <66978.c523952830@nixpkgs.nixlore.dev>
-In-Reply-To: <66978@nixpkgs.nixlore.dev>
-References: <66978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: 1.12.7 -> 1.12.9, 1.11.12 -> 1.11.13
+Date: Thu, 22 Aug 2019 15:53:57 +0000
+Message-ID: <66894.r278522123@nixpkgs.nixlore.dev>
+In-Reply-To: <66894@nixpkgs.nixlore.dev>
+References: <66894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#issuecomment-523952830
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66894#pullrequestreview-278522123
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, is it possible to include a test with it?
+Approved.
 
-No idea how to do this, I guess we could build the image - is there somewhere that's appropriate to introduce that? All the services require DO's internal network environment so I imagine testing any other parts would be a pretty involved process.
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
