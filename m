@@ -1,37 +1,41 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "Dave Nicponski" <dave.nicponski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimplugin-unison-syntax: init at 1.0M1c
-Date: Thu, 22 Aug 2019 02:57:32 +0000
-Message-ID: <67229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimplugin-unison-syntax: init at 1.0M1c
+Date: Thu, 22 Aug 2019 02:57:33 +0000
+Message-ID: <67229.patch.c9b13ee17a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <67229@nixpkgs.nixlore.dev>
+References: <67229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67229/commits/c9b13ee17a7d74b9e1d6a1e3160e8c0e6a7948be
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Simple syntax highlighting plugin for unison language.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67229
-base-commit: 8b56d205b2e1fa88f21b6b0aa0c709a5b7d4e8ce
+ pkgs/misc/vim-plugins/overrides.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 0c0a883f80a0..3df87085c772 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -260,6 +260,18 @@ self: super: {
+       };
+     });
+ 
++  unisonSyntax = buildVimPluginFrom2Nix {
++    pname = "unison-syntax";
++    version = "2019-08-21";
++    src = fetchFromGitHub {
++      owner = "unisonweb";
++      repo = "unison";
++      rev = "08effd4535d2f388d9548ed238755bb38d48175b";
++      sha256 = "0kbx5h41hsqzmfq6kb2c3p3a59z0xjvwg6ixyv4gs0kwkj7bvdfj";
++    };
++    preInstall = "cd editor-support/vim";
++    meta.maintainers = with stdenv.lib.maintainers; [ virusdave ];
++  };
+ 
+   vimshell-vim = super.vimshell-vim.overrideAttrs(old: {
+     dependencies = with super; [ vimproc-vim ];
