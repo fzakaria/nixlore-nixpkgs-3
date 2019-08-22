@@ -1,40 +1,59 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seafile-client: Use qt5's mkDerivation
-Date: Thu, 22 Aug 2019 17:41:53 +0000
-Message-ID: <67270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seafile-client: Use qt5's mkDerivation
+Date: Thu, 22 Aug 2019 17:41:54 +0000
+Message-ID: <67270.patch.041c82eb4077@nixpkgs.nixlore.dev>
+In-Reply-To: <67270@nixpkgs.nixlore.dev>
+References: <67270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67270/commits/041c82eb407717eba18e22e63745ddbd6238b051
 X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Following #65399 this update seafile-client to use qt5's mkDerivation.
-
-Launching seafile-applet from systemd user unit was not working, with these changes it's working again.
-This is my first contribution to nixpkg, feel free to comment and suggest improvements.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Following guidelines from #65399
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67270
-base-commit: 39f9042e650d2b558c65675e789c78f4ddb4e818
+ .../networking/seafile-client/default.nix         | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
+index 543afc696ea0..e93410d2669c 100644
+--- a/pkgs/applications/networking/seafile-client/default.nix
++++ b/pkgs/applications/networking/seafile-client/default.nix
+@@ -1,10 +1,10 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, cmake, qtbase, qttools
+-, seafile-shared, ccnet, makeWrapper
++{ stdenv, mkDerivation, fetchFromGitHub, pkgconfig, cmake, qtbase, qttools
++, seafile-shared, ccnet
+ , withShibboleth ? true, qtwebengine }:
+ 
+ with stdenv.lib;
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   version = "6.2.11";
+   name = "seafile-client-${version}";
+ 
+@@ -15,17 +15,16 @@ stdenv.mkDerivation rec {
+     sha256 = "1b8jqmr2qd3bpb3sr4p5w2a76x5zlknkj922sxrvw1rdwqhkb2pj";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
++  nativeBuildInputs = [ pkgconfig cmake ];
+   buildInputs = [ qtbase qttools seafile-shared ]
+     ++ optional withShibboleth qtwebengine;
+ 
+   cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ]
+     ++ optional withShibboleth "-DBUILD_SHIBBOLETH_SUPPORT=ON";
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/seafile-applet \
+-      --suffix PATH : ${stdenv.lib.makeBinPath [ ccnet seafile-shared ]}
+-  '';
++  qtWrapperArgs = [
++    "--suffix PATH : ${stdenv.lib.makeBinPath [ ccnet seafile-shared ]}"
++  ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/haiwen/seafile-client;
