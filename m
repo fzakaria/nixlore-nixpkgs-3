@@ -1,15 +1,15 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dolphin-emu fixes and updates
-Date: Thu, 22 Aug 2019 07:21:33 +0000
-Message-ID: <67235.r278230365@nixpkgs.nixlore.dev>
-In-Reply-To: <67235@nixpkgs.nixlore.dev>
-References: <67235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update: easyjson, quicktemplate, statik, qtchan, vlang
+Date: Thu, 22 Aug 2019 07:32:46 +0000
+Message-ID: <67236.c523786328@nixpkgs.nixlore.dev>
+In-Reply-To: <67236@nixpkgs.nixlore.dev>
+References: <67236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235#pullrequestreview-278230365
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67236#issuecomment-523786328
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@grahamcofborg build easyjson quicktemplate statik qtchan vlang
