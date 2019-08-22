@@ -1,27 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dolphin-emu fixes and updates
-Date: Thu, 22 Aug 2019 07:16:29 +0000
-Message-ID: <67235.rc316528044@nixpkgs.nixlore.dev>
-In-Reply-To: <67235.patch.9e8a56d335db@nixpkgs.nixlore.dev>
-References: <67235@nixpkgs.nixlore.dev> <67235.patch.9e8a56d335db@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2019 07:17:05 +0000
+Message-ID: <67235.rc316528203@nixpkgs.nixlore.dev>
+In-Reply-To: <67235.patch.c793e0a96181@nixpkgs.nixlore.dev>
+References: <67235@nixpkgs.nixlore.dev> <67235.patch.c793e0a96181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235#discussion_r316528044
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235#discussion_r316528203
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/dolphin-emu/default.nix b/pkgs/misc/emulators/dolphin-emu/default.nix
-> @@ -1,10 +1,10 @@
-> [...]
-> +{ mkDerivation, lib, pkgconfig, cmake, bluez, ffmpeg, libao, gtk2, glib, libGLU_combined
->  , gettext, libpthreadstubs, libXrandr, libXext, readline, openal
->  , libXdmcp, portaudio, fetchFromGitHub, libusb, libevdev
->  , wxGTK30, soundtouch, miniupnpc, mbedtls, curl, lzo, sfml
->  , libpulseaudio ? null }:
->  
-> -stdenv.mkDerivation rec {
-> +mkDerivation rec {
+> diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+> @@ -18,29 +18,29 @@ let
+>      categories = "Game;Emulator;";
+>      startupNotify = "false";
+>    };
+> -in stdenv.mkDerivation rec {
+> +in mkDerivation rec {
+>    name = "dolphin-emu-${version}";
+>    version = "5.0-10751";
 
-I don't see anything qt related in the `buildInputs`?
+Please make sure to change the version when bumping the revision! The latest version number can be found on dolphin's website in the nightly builds. For the commit you specified, that version would be 5.0-10879
