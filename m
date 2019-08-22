@@ -1,33 +1,70 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osslsigncode: init at unstable-2019-07-25
-Date: Thu, 22 Aug 2019 07:37:27 +0000
-Message-ID: <67237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osslsigncode: init at unstable-2019-07-25
+Date: Thu, 22 Aug 2019 07:37:28 +0000
+Message-ID: <67237.patch.c6edb741c195@nixpkgs.nixlore.dev>
+In-Reply-To: <67237@nixpkgs.nixlore.dev>
+References: <67237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67237/commits/c6edb741c195707bd7d5ac87ffd3528ba5e94253
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
- init at unstable-2019-07-25
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67237
-base-commit: 7305796f85caae3cc00b756388f72974f3530f3f
+ .../tools/osslsigncode/default.nix            | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/osslsigncode/default.nix
+
+diff --git a/pkgs/development/tools/osslsigncode/default.nix b/pkgs/development/tools/osslsigncode/default.nix
+new file mode 100644
+index 000000000000..d49f649d18be
+--- /dev/null
++++ b/pkgs/development/tools/osslsigncode/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv
++, fetchFromGitHub
++, autoreconfHook
++, libgsf
++, pkgconfig
++, openssl_1_1
++, curl
++}:
++
++stdenv.mkDerivation rec {
++  pname = "osslsigncode";
++  version = "unstable-2019-07-25";
++
++  src = fetchFromGitHub {
++    owner = "mtrojnar";
++    repo = pname;
++    rev = "18810b7e0bb1d8e0d25b6c2565a065cf66bce5d7";
++    sha256 = "02jnbr3xdsb5dpll3k65080ryrfr7agawmjavwxd0v40w0an5yq8";
++  };
++
++  nativeBuildInputs = [ autoreconfHook libgsf pkgconfig openssl_1_1 curl ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/mtrojnar/osslsigncode";
++    description = "OpenSSL based Authenticode signing for PE/MSI/Java CAB files";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.mmahut ];
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3ea05b72d68..4f04ff3333d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5240,6 +5240,8 @@ in
+ 
+   ossec = callPackage ../tools/security/ossec {};
+ 
++  osslsigncode = callPackage ../development/tools/osslsigncode {};
++
+   ostree = callPackage ../tools/misc/ostree { };
+ 
+   otfcc = callPackage ../tools/misc/otfcc { };
