@@ -1,15 +1,15 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "freeman42x" <freeman42x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] x11idle: update version, repository
-Date: Mon, 15 Jul 2019 00:45:53 +0000
-Message-ID: <35676.c511249170@nixpkgs.nixlore.dev>
-In-Reply-To: <35676@nixpkgs.nixlore.dev>
-References: <35676@nixpkgs.nixlore.dev>
+Subject: Re: Nix Pill 8.1 fails with "ar: Command not found"
+Date: Thu, 22 Aug 2019 11:15:47 +0000
+Message-ID: <35572.c523861445@nixpkgs.nixlore.dev>
+In-Reply-To: <35572@nixpkgs.nixlore.dev>
+References: <35572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35676#issuecomment-511249170
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35572#issuecomment-523861445
+X-GitHub-Login: freeman42x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chreekat @matthewbauer Please review as available.
+@vitiral I run into the same issue when doing a `cabal v1-install --dependencies-only` on WSL and your solution to install the Nix package `binutils.bintools` fixed it.
