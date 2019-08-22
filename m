@@ -1,31 +1,39 @@
 From: "ash lea" <ashlea@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] dolphinEmuMaster: add ashkitten as maintainer
-Date: Thu, 22 Aug 2019 07:06:36 +0000
-Message-ID: <67235.patch.232169f06dec@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] dolphinEmuMaster: update to latest upstream
+Date: Thu, 22 Aug 2019 07:06:37 +0000
+Message-ID: <67235.patch.c793e0a96181@nixpkgs.nixlore.dev>
 In-Reply-To: <67235@nixpkgs.nixlore.dev>
 References: <67235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235/commits/232169f06dec64a76b37c0e49ed377ae2044cd10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235/commits/c793e0a96181c9f9c6456f48cea07d392e28cabb
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/dolphin-emu/master.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/emulators/dolphin-emu/master.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
-index 5c2dfe6aa802..fd6bb0bacf48 100644
+index fd6bb0bacf48..ab8ec6868cf2 100644
 --- a/pkgs/misc/emulators/dolphin-emu/master.nix
 +++ b/pkgs/misc/emulators/dolphin-emu/master.nix
-@@ -77,7 +77,7 @@ in stdenv.mkDerivation rec {
-     homepage = "https://dolphin-emu.org";
-     description = "Gamecube/Wii/Triforce emulator for x86_64 and ARMv8";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ MP2E ];
-+    maintainers = with maintainers; [ MP2E ashkitten ];
-     branch = "master";
-     # x86_32 is an unsupported platform.
-     # Enable generic build if you really want a JIT-less binary.
+@@ -21,13 +21,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   name = "dolphin-emu-${version}";
+-  version = "5.0-10751";
++  version = "5.0-10879";
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
+-    rev = "64c0ff576c6d3ea2ee35e6b6d7ea8c814442d53f";
+-    sha256 = "19351j3gys9kgxpdjv1dckaiv74dylcdh1kx0z9qz8llv9s1r0s3";
++    rev = "c7fc9126aaf447a014af4aed195b17aa593dd49b";
++    sha256 = "1pf4mxacxhrkvvh9j49ackm8hahl8x0ligmann1pafsb4lw0xbnj";
+   };
+ 
+   enableParallelBuilding = true;
