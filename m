@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-client: Use qt5's mkDerivation
-Date: Thu, 22 Aug 2019 20:43:39 +0000
-Message-ID: <67270.c524069778@nixpkgs.nixlore.dev>
-In-Reply-To: <67270@nixpkgs.nixlore.dev>
-References: <67270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.4.0.5 -> 0.4.1.5
+Date: Thu, 22 Aug 2019 20:46:39 +0000
+Message-ID: <67273.c524070740@nixpkgs.nixlore.dev>
+In-Reply-To: <67273@nixpkgs.nixlore.dev>
+References: <67273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67270#issuecomment-524069778
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67273#issuecomment-524070740
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you link the tracking issue in the commit body @greizgh?
+Works fine, thank you.
