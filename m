@@ -1,15 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: add unprivileged option
-Date: Fri, 23 Aug 2019 02:43:17 +0000
-Message-ID: <67130.c524150762@nixpkgs.nixlore.dev>
-In-Reply-To: <67130@nixpkgs.nixlore.dev>
-References: <67130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkcert: 1.3.0 -> 1.4.0
+Date: Fri, 23 Aug 2019 02:44:03 +0000
+Message-ID: <67314.r278773888@nixpkgs.nixlore.dev>
+In-Reply-To: <67314@nixpkgs.nixlore.dev>
+References: <67314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67130#issuecomment-524150762
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67314#pullrequestreview-278773888
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About return code: `machinectl shell` was once introduced and then got reverted (https://github.com/NixOS/nixpkgs/commit/cb49c1432417f9576ed12613f0374b3bc23587c2#diff-de8d44b6decd56e2faadb52ff18e2eba). See https://github.com/NixOS/nixpkgs/issues/21044
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
