@@ -1,18 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud update: General error: 1 no such table: oc_appconfig
-Date: Fri, 23 Aug 2019 10:29:58 +0000
-Message-ID: <67323.c524263877@nixpkgs.nixlore.dev>
-In-Reply-To: <67323@nixpkgs.nixlore.dev>
-References: <67323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yq-go: init at 2.4.0
+Date: Fri, 23 Aug 2019 10:36:20 +0000
+Message-ID: <67333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67323#issuecomment-524263877
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67333
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's a local checkout with some changes (but none to nextcloud).
-`system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.3pre20190712_aa82f8b, channels(teto): "", channels(root): "", nixpkgs: /home/teto/nixpkgs`
+###### Motivation for this change
 
-I've just tried running the nixops deploy `NIX_PATH=nixpkgs=channel:nixos-unstable ./dev-shell` (which would now be 54c76638733ca5e85aefea3caefd3286e8b537c5) with the same result.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67333
+base-commit: d9e7601926990ae3ece73d248a518548e2840018
