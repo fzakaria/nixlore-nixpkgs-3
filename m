@@ -1,426 +1,276 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] tracker-miners: move from gnome3
-Date: Fri, 23 Aug 2019 01:18:06 +0000
-Message-ID: <67318.patch.b8ba71d6333c@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] gnome-photos: move from gnome3
+Date: Fri, 23 Aug 2019 01:18:07 +0000
+Message-ID: <67318.patch.c241e9756bf8@nixpkgs.nixlore.dev>
 In-Reply-To: <67318@nixpkgs.nixlore.dev>
 References: <67318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67318/commits/b8ba71d6333cdb38220aa0ea6150c7f393de0898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67318/commits/c241e9756bf80ca7f672925e2d83ec7746ee80af
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/gnome3/tracker-miners.nix        |   6 +-
- .../gnome-3/core/tracker-miners/default.nix   | 140 ------------------
- .../core/tracker-miners/fix-paths.patch       |  20 ---
- pkgs/desktops/gnome-3/default.nix             |   4 +-
- .../libraries/tracker-miners/default.nix      | 140 ++++++++++++++++++
- .../libraries/tracker-miners/fix-paths.patch  |  20 +++
- pkgs/top-level/all-packages.nix               |   2 +
- 7 files changed, 166 insertions(+), 166 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-3/core/tracker-miners/default.nix
- delete mode 100644 pkgs/desktops/gnome-3/core/tracker-miners/fix-paths.patch
- create mode 100644 pkgs/development/libraries/tracker-miners/default.nix
- create mode 100644 pkgs/development/libraries/tracker-miners/fix-paths.patch
+ .../graphics/gnome-photos/default.nix         | 96 ++++++++++++++++++
+ .../gnome-3/apps/gnome-photos/default.nix     | 97 -------------------
+ pkgs/desktops/gnome-3/default.nix             |  8 +-
+ pkgs/top-level/all-packages.nix               |  4 +
+ 4 files changed, 102 insertions(+), 103 deletions(-)
+ create mode 100644 pkgs/applications/graphics/gnome-photos/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
 
-diff --git a/nixos/modules/services/desktops/gnome3/tracker-miners.nix b/nixos/modules/services/desktops/gnome3/tracker-miners.nix
-index 20154fc2fed3..b390d8368c65 100644
---- a/nixos/modules/services/desktops/gnome3/tracker-miners.nix
-+++ b/nixos/modules/services/desktops/gnome3/tracker-miners.nix
-@@ -30,11 +30,11 @@ with lib;
- 
-   config = mkIf config.services.gnome3.tracker-miners.enable {
- 
--    environment.systemPackages = [ pkgs.gnome3.tracker-miners ];
-+    environment.systemPackages = [ pkgs.tracker-miners ];
- 
--    services.dbus.packages = [ pkgs.gnome3.tracker-miners ];
-+    services.dbus.packages = [ pkgs.tracker-miners ];
- 
--    systemd.packages = [ pkgs.gnome3.tracker-miners ];
-+    systemd.packages = [ pkgs.tracker-miners ];
- 
-   };
- 
-diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix b/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
+diff --git a/pkgs/applications/graphics/gnome-photos/default.nix b/pkgs/applications/graphics/gnome-photos/default.nix
+new file mode 100644
+index 000000000000..e6072b1211dd
+--- /dev/null
++++ b/pkgs/applications/graphics/gnome-photos/default.nix
+@@ -0,0 +1,96 @@
++{ stdenv
++, fetchurl
++, babl
++, dbus
++, desktop-file-utils
++, dleyna-renderer
++, gdk-pixbuf
++, gegl
++, geocode-glib
++, gettext
++, gexiv2
++, gfbgraph
++, glib
++, gnome-online-accounts
++, gnome3
++, grilo
++, grilo-plugins
++, gsettings-desktop-schemas
++, gtk3
++, itstool
++, libdazzle
++, libgdata
++, libxml2
++, meson
++, ninja
++, pkgconfig
++, python3
++, tracker
++, tracker-miners
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gnome-photos";
++  version = "3.32.1";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "0nxa2jz1g73wypdsj19r4plf4hfkhs9mpl7gbhsiyqp1rkn84ahn";
++  };
++
++  # doCheck = true;
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    gettext
++    itstool
++    libxml2
++    meson
++    ninja
++    pkgconfig
++    python3
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    babl
++    dbus
++    dleyna-renderer
++    gdk-pixbuf
++    gegl
++    geocode-glib
++    gexiv2
++    gfbgraph
++    glib
++    gnome-online-accounts
++    gnome3.adwaita-icon-theme
++    grilo
++    grilo-plugins
++    gsettings-desktop-schemas
++    gtk3
++    libdazzle
++    libgdata
++    tracker
++    tracker-miners # For 'org.freedesktop.Tracker.Miner.Files' GSettings schema
++  ];
++
++  postPatch = ''
++    chmod +x meson_post_install.py
++    patchShebangs meson_post_install.py
++  '';
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
++
++  meta = with stdenv.lib; {
++    description = "Access, organize and share your photos";
++    homepage = https://wiki.gnome.org/Apps/Photos;
++    license = licenses.gpl3Plus;
++    maintainers = gnome3.maintainers;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix b/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
 deleted file mode 100644
-index 9f31e70ad531..000000000000
---- a/pkgs/desktops/gnome-3/core/tracker-miners/default.nix
+index 7080e724c1db..000000000000
+--- a/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
 +++ /dev/null
-@@ -1,140 +0,0 @@
+@@ -1,97 +0,0 @@
 -{ stdenv
 -, fetchurl
--, substituteAll
--, intltool
--, itstool
--, libxslt
+-, babl
+-, dbus
+-, desktop-file-utils
+-, dleyna-renderer
+-, gdk-pixbuf
+-, gegl
+-, geocode-glib
+-, gettext
 -, gexiv2
--, tracker
+-, gfbgraph
+-, glib
+-, gnome-online-accounts
+-, gnome3
+-, grilo
+-, grilo-plugins
+-, gsettings-desktop-schemas
+-, gtk3
+-, itstool
+-, libdazzle
+-, libgdata
+-, libxml2
 -, meson
 -, ninja
 -, pkgconfig
--, vala
+-, python3
+-, tracker
+-, tracker-miners
 -, wrapGAppsHook
--, bzip2
--, dbus
--, evolution-data-server
--, exempi
--, flac
--, giflib
--, glib
--, gnome3
--, gst_all_1
--, icu
--, json-glib
--, libcue
--, libexif
--, libgrss
--, libgsf
--, libgxps
--, libiptcdata
--, libjpeg
--, libosinfo
--, libpng
--, libseccomp
--, libsoup
--, libtiff
--, libuuid
--, libvorbis
--, libxml2
--, poppler
--, taglib
--, upower
--, totem-pl-parser
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "tracker-miners";
--  version = "2.2.2";
+-  pname = "gnome-photos";
+-  version = "3.32.1";
 -
 -  src = fetchurl {
 -    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0kk5xaajamb8jlm6cfdbc2m3axzr6bnph84m7697xmb0pkg8hdiw";
+-    sha256 = "0nxa2jz1g73wypdsj19r4plf4hfkhs9mpl7gbhsiyqp1rkn84ahn";
 -  };
 -
+-  # doCheck = true;
+-
 -  nativeBuildInputs = [
--    intltool
+-    desktop-file-utils
+-    gettext
 -    itstool
--    libxslt
+-    libxml2
 -    meson
 -    ninja
 -    pkgconfig
--    vala
+-    python3
 -    wrapGAppsHook
 -  ];
 -
--  # TODO: add libenca, libosinfo
 -  buildInputs = [
--    bzip2
+-    babl
 -    dbus
--    evolution-data-server
--    exempi
--    flac
--    giflib
--    glib
+-    dleyna-renderer
+-    gdk-pixbuf
+-    gegl
+-    geocode-glib
 -    gexiv2
--    totem-pl-parser
+-    gfbgraph
+-    glib
+-    gnome-online-accounts
+-    gnome3.adwaita-icon-theme
+-    grilo
+-    grilo-plugins
+-    gsettings-desktop-schemas
+-    gtk3
+-    libdazzle
+-    libgdata
 -    tracker
--    gst_all_1.gst-plugins-base
--    gst_all_1.gstreamer
--    icu
--    json-glib
--    libcue
--    libexif
--    libgrss
--    libgsf
--    libgxps
--    libiptcdata
--    libjpeg
--    libosinfo
--    libpng
--    libseccomp
--    libsoup
--    libtiff
--    libuuid
--    libvorbis
--    libxml2
--    poppler
--    taglib
--    upower
+-    tracker-miners # For 'org.freedesktop.Tracker.Miner.Files' GSettings schema
 -  ];
 -
--  mesonFlags = [
--    # TODO: tests do not like our sandbox
--    "-Dfunctional_tests=false"
--    "-Ddbus_services=${placeholder "out"}/share/dbus-1/services"
--    "-Dsystemd_user_services=${placeholder "out"}/lib/systemd/user"
--  ];
--
--  patches = [
--    (substituteAll {
--      src = ./fix-paths.patch;
--      inherit tracker;
--    })
--    # https://bugzilla.gnome.org/show_bug.cgi?id=795576
--    (fetchurl {
--      url = https://bugzilla.gnome.org/attachment.cgi?id=371427;
--      sha256 = "187flswvzymjfxwfrrhizb1cvs780zm39aa3i2vwa5fbllr7kcpf";
--    })
--  ];
--
--  postInstall = ''
--    glib-compile-schemas "$out/share/glib-2.0/schemas"
+-  postPatch = ''
+-    chmod +x meson_post_install.py
+-    patchShebangs meson_post_install.py
 -  '';
 -
 -  passthru = {
 -    updateScript = gnome3.updateScript {
 -      packageName = pname;
 -      attrPath = "gnome3.${pname}";
--      versionPolicy = "none";
 -    };
 -  };
 -
 -  meta = with stdenv.lib; {
--    homepage = https://wiki.gnome.org/Projects/Tracker;
--    description = "Desktop-neutral user information store, search tool and indexer";
+-    description = "Access, organize and share your photos";
+-    homepage = https://wiki.gnome.org/Apps/Photos;
+-    license = licenses.gpl3Plus;
 -    maintainers = gnome3.maintainers;
--    license = licenses.gpl2Plus;
 -    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/desktops/gnome-3/core/tracker-miners/fix-paths.patch b/pkgs/desktops/gnome-3/core/tracker-miners/fix-paths.patch
-deleted file mode 100644
-index 724c51cb56f8..000000000000
---- a/pkgs/desktops/gnome-3/core/tracker-miners/fix-paths.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
----- a/src/libtracker-miners-common/tracker-domain-ontology.c
--+++ b/src/libtracker-miners-common/tracker-domain-ontology.c
--@@ -323,7 +323,7 @@
-- 			goto end;
-- 		}
-- 	} else {
---		path = g_build_filename (SHAREDIR, "tracker", "domain-ontologies",
--+		path = g_build_filename ("@tracker@", "share", "tracker", "domain-ontologies",
-- 		                         DEFAULT_RULE, NULL);
-- 
-- 		if (!g_file_test (path, G_FILE_TEST_IS_REGULAR)) {
--@@ -388,7 +388,7 @@
-- 	if (!priv->ontology_location) {
-- 		gchar *ontology_path;
-- 
---		ontology_path = g_build_filename (SHAREDIR, "tracker", "ontologies",
--+		ontology_path = g_build_filename ("@tracker@", "share", "tracker", "ontologies",
-- 		                                  priv->ontology_name, NULL);
-- 
-- 		if (!g_file_test (ontology_path, G_FILE_TEST_IS_DIR)) {
 diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index 8070ec159538..4f78efc8bc20 100644
+index 4f78efc8bc20..7820c32e2a69 100644
 --- a/pkgs/desktops/gnome-3/default.nix
 +++ b/pkgs/desktops/gnome-3/default.nix
-@@ -190,8 +190,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -37,7 +37,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+     gnome-calculator gnome-contacts gnome-font-viewer gnome-screenshot
+     gnome-system-monitor simple-scan
+     gnome-terminal gnome-user-docs evolution file-roller gedit
+-    gnome-clocks gnome-music gnome-tweaks gnome-photos
++    gnome-clocks gnome-music gnome-tweaks pkgs.gnome-photos
+     nautilus-sendto dconf-editor vinagre gnome-weather gnome-logs
+     gnome-maps gnome-characters gnome-calendar accerciser gnome-nettool
+     gnome-getting-started-docs gnome-packagekit gnome-software
+@@ -241,10 +241,6 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   totem = callPackage ./core/totem { };
+   gnome-notes = callPackage ./apps/gnome-notes { };
  
--  tracker-miners = callPackage ./core/tracker-miners { };
+-  gnome-photos = callPackage ./apps/gnome-photos {
+-    gegl = gegl_0_4;
+-  };
 -
-   vino = callPackage ./core/vino { };
+   gnome-power-manager = callPackage ./apps/gnome-power-manager { };
  
-   yelp = callPackage ./core/yelp { };
-@@ -383,7 +381,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   gnome-sound-recorder = callPackage ./apps/gnome-sound-recorder { };
+@@ -381,7 +377,7 @@ lib.makeScope pkgs.newScope (self: with self; {
        clutter clutter-gst clutter-gtk cogl gtk-vnc libdazzle libgda libgit2-glib libgxps libgdata libgepub libcroco libpeas libgee geocode-glib libgweather librest libzapojit libmediaart gfbgraph gexiv2 folks totem-pl-parser gcr gsound libgnomekbd vte vte_290 vte-ng gnome-menus gdl;
    inherit (pkgs) gsettings-desktop-schemas; # added 2019-04-16
    inherit (pkgs) gnome-video-effects; # added 2019-08-19
--  inherit (pkgs) gnome-online-accounts grilo grilo-plugins tracker; # added 2019-08-23
-+  inherit (pkgs) gnome-online-accounts grilo grilo-plugins tracker tracker-miners; # added 2019-08-23
+-  inherit (pkgs) gnome-online-accounts grilo grilo-plugins tracker tracker-miners; # added 2019-08-23
++  inherit (pkgs) gnome-online-accounts grilo grilo-plugins tracker tracker-miners gnome-photos; # added 2019-08-23
  
    defaultIconTheme = adwaita-icon-theme;
    gtk = gtk3;
-diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
-new file mode 100644
-index 000000000000..9f31e70ad531
---- /dev/null
-+++ b/pkgs/development/libraries/tracker-miners/default.nix
-@@ -0,0 +1,140 @@
-+{ stdenv
-+, fetchurl
-+, substituteAll
-+, intltool
-+, itstool
-+, libxslt
-+, gexiv2
-+, tracker
-+, meson
-+, ninja
-+, pkgconfig
-+, vala
-+, wrapGAppsHook
-+, bzip2
-+, dbus
-+, evolution-data-server
-+, exempi
-+, flac
-+, giflib
-+, glib
-+, gnome3
-+, gst_all_1
-+, icu
-+, json-glib
-+, libcue
-+, libexif
-+, libgrss
-+, libgsf
-+, libgxps
-+, libiptcdata
-+, libjpeg
-+, libosinfo
-+, libpng
-+, libseccomp
-+, libsoup
-+, libtiff
-+, libuuid
-+, libvorbis
-+, libxml2
-+, poppler
-+, taglib
-+, upower
-+, totem-pl-parser
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "tracker-miners";
-+  version = "2.2.2";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "0kk5xaajamb8jlm6cfdbc2m3axzr6bnph84m7697xmb0pkg8hdiw";
-+  };
-+
-+  nativeBuildInputs = [
-+    intltool
-+    itstool
-+    libxslt
-+    meson
-+    ninja
-+    pkgconfig
-+    vala
-+    wrapGAppsHook
-+  ];
-+
-+  # TODO: add libenca, libosinfo
-+  buildInputs = [
-+    bzip2
-+    dbus
-+    evolution-data-server
-+    exempi
-+    flac
-+    giflib
-+    glib
-+    gexiv2
-+    totem-pl-parser
-+    tracker
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gstreamer
-+    icu
-+    json-glib
-+    libcue
-+    libexif
-+    libgrss
-+    libgsf
-+    libgxps
-+    libiptcdata
-+    libjpeg
-+    libosinfo
-+    libpng
-+    libseccomp
-+    libsoup
-+    libtiff
-+    libuuid
-+    libvorbis
-+    libxml2
-+    poppler
-+    taglib
-+    upower
-+  ];
-+
-+  mesonFlags = [
-+    # TODO: tests do not like our sandbox
-+    "-Dfunctional_tests=false"
-+    "-Ddbus_services=${placeholder "out"}/share/dbus-1/services"
-+    "-Dsystemd_user_services=${placeholder "out"}/lib/systemd/user"
-+  ];
-+
-+  patches = [
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      inherit tracker;
-+    })
-+    # https://bugzilla.gnome.org/show_bug.cgi?id=795576
-+    (fetchurl {
-+      url = https://bugzilla.gnome.org/attachment.cgi?id=371427;
-+      sha256 = "187flswvzymjfxwfrrhizb1cvs780zm39aa3i2vwa5fbllr7kcpf";
-+    })
-+  ];
-+
-+  postInstall = ''
-+    glib-compile-schemas "$out/share/glib-2.0/schemas"
-+  '';
-+
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+      attrPath = "gnome3.${pname}";
-+      versionPolicy = "none";
-+    };
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://wiki.gnome.org/Projects/Tracker;
-+    description = "Desktop-neutral user information store, search tool and indexer";
-+    maintainers = gnome3.maintainers;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/development/libraries/tracker-miners/fix-paths.patch b/pkgs/development/libraries/tracker-miners/fix-paths.patch
-new file mode 100644
-index 000000000000..724c51cb56f8
---- /dev/null
-+++ b/pkgs/development/libraries/tracker-miners/fix-paths.patch
-@@ -0,0 +1,20 @@
-+--- a/src/libtracker-miners-common/tracker-domain-ontology.c
-++++ b/src/libtracker-miners-common/tracker-domain-ontology.c
-+@@ -323,7 +323,7 @@
-+ 			goto end;
-+ 		}
-+ 	} else {
-+-		path = g_build_filename (SHAREDIR, "tracker", "domain-ontologies",
-++		path = g_build_filename ("@tracker@", "share", "tracker", "domain-ontologies",
-+ 		                         DEFAULT_RULE, NULL);
-+ 
-+ 		if (!g_file_test (path, G_FILE_TEST_IS_REGULAR)) {
-+@@ -388,7 +388,7 @@
-+ 	if (!priv->ontology_location) {
-+ 		gchar *ontology_path;
-+ 
-+-		ontology_path = g_build_filename (SHAREDIR, "tracker", "ontologies",
-++		ontology_path = g_build_filename ("@tracker@", "share", "tracker", "ontologies",
-+ 		                                  priv->ontology_name, NULL);
-+ 
-+ 		if (!g_file_test (ontology_path, G_FILE_TEST_IS_DIR)) {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7eb1d85ae6b..b5052ed872ba 100644
+index b5052ed872ba..7c341a69d609 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2780,6 +2780,8 @@ in
+@@ -3408,6 +3408,10 @@ in
  
-   tracker = callPackage ../development/libraries/tracker { };
+   gnome-podcasts = callPackage ../applications/audio/gnome-podcasts { };
  
-+  tracker-miners = callPackage ../development/libraries/tracker-miners { };
++  gnome-photos = callPackage ../applications/graphics/gnome-photos {
++    gegl = gnome3.gegl_0_4;
++  };
 +
-   tridactyl-native = callPackage ../tools/networking/tridactyl-native { };
+   gnokii = callPackage ../tools/misc/gnokii { };
  
-   trompeloeil = callPackage ../development/libraries/trompeloeil { };
+   gnuapl = callPackage ../development/interpreters/gnu-apl { };
