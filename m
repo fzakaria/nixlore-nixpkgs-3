@@ -1,32 +1,36 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] font-awesome: 5.10.1 -> 5.10.2
-Date: Fri, 23 Aug 2019 07:23:44 +0000
-Message-ID: <67329.patch.54e5878ecd14@nixpkgs.nixlore.dev>
-In-Reply-To: <67329@nixpkgs.nixlore.dev>
-References: <67329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalafmt: 2.0.0 -> 2.0.1
+Date: Fri, 23 Aug 2019 07:30:14 +0000
+Message-ID: <67330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67329/commits/54e5878ecd14bfe9834c503150f5051dd2358245
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67330
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/font-awesome-5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update scalafmt (code formatter) to 2.0.1
 
-diff --git a/pkgs/data/fonts/font-awesome-5/default.nix b/pkgs/data/fonts/font-awesome-5/default.nix
-index 451e3feecb6f..422258f84d11 100644
---- a/pkgs/data/fonts/font-awesome-5/default.nix
-+++ b/pkgs/data/fonts/font-awesome-5/default.nix
-@@ -39,7 +39,7 @@ in {
-     sha256 = "1j8i32dq6rrlv3kf2hnq81iqks06kczaxjks7nw3zyq1231winm9";
-   };
-   v5 = font-awesome {
--    version = "5.10.1";
--    sha256 = "1ckr7n0hlhvyl8nkhyjr7k6r07czpcfp0s2mnb48mvfgxd3j992p";
-+    version = "5.10.2";
-+    sha256 = "0bg28zn2lhrcyj7mbavphkvw3hrbnjsnn84305ax93nj3qd0d4hx";
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67330
+base-commit: 6dba65eebacc4f86533d3510488a9ece798bbd3f
