@@ -1,17 +1,15 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
-Date: Fri, 23 Aug 2019 16:18:23 +0000
-Message-ID: <65480.r279096440@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2019 16:18:57 +0000
+Message-ID: <65480.merged.1566577137@nixpkgs.nixlore.dev>
 In-Reply-To: <65480@nixpkgs.nixlore.dev>
 References: <65480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#pullrequestreview-279096440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+Merged into master as b4ae37b39a62460a993596e821ae9ce1a9a229c3.
