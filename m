@@ -1,43 +1,123 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/9]_gnome3.gnome-photos:_3.32.0_=E2=86=92_3.32.1?=
-Date: Fri, 23 Aug 2019 01:18:00 +0000
-Message-ID: <67318.patch.bd3d9788cc41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] gnome3.gnome-photos: clean up expression
+Date: Fri, 23 Aug 2019 01:18:01 +0000
+Message-ID: <67318.patch.4a558194cbf0@nixpkgs.nixlore.dev>
 In-Reply-To: <67318@nixpkgs.nixlore.dev>
 References: <67318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67318/commits/bd3d9788cc411763cf7df218e112961decc151d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67318/commits/4a558194cbf015186795f126e1874a98b44fe97e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-photos/blob/3.32.1/NEWS#L1-10
 ---
- pkgs/desktops/gnome-3/apps/gnome-photos/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../gnome-3/apps/gnome-photos/default.nix     | 77 +++++++++++++++----
+ 1 file changed, 60 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix b/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
-index e5bd4d8b950f..121e85f57e9b 100644
+index 121e85f57e9b..7080e724c1db 100644
 --- a/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
 +++ b/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
-@@ -6,15 +6,13 @@
- , gnome3, gdk-pixbuf, gexiv2, geocode-glib
- , dleyna-renderer, dbus, meson, ninja, python3, gsettings-desktop-schemas }:
+@@ -1,10 +1,34 @@
+-{ stdenv, gettext, fetchurl, libxml2, libgdata
+-, pkgconfig, gtk3, glib, tracker, tracker-miners
+-, itstool, gegl, babl, libdazzle, gfbgraph, grilo-plugins
+-, grilo, gnome-online-accounts
+-, desktop-file-utils, wrapGAppsHook
+-, gnome3, gdk-pixbuf, gexiv2, geocode-glib
+-, dleyna-renderer, dbus, meson, ninja, python3, gsettings-desktop-schemas }:
++{ stdenv
++, fetchurl
++, babl
++, dbus
++, desktop-file-utils
++, dleyna-renderer
++, gdk-pixbuf
++, gegl
++, geocode-glib
++, gettext
++, gexiv2
++, gfbgraph
++, glib
++, gnome-online-accounts
++, gnome3
++, grilo
++, grilo-plugins
++, gsettings-desktop-schemas
++, gtk3
++, itstool
++, libdazzle
++, libgdata
++, libxml2
++, meson
++, ninja
++, pkgconfig
++, python3
++, tracker
++, tracker-miners
++, wrapGAppsHook
++}:
  
--let
-+stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
    pname = "gnome-photos";
--  version = "3.32.0";
--in stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
-+  version = "3.32.1";
+@@ -18,18 +42,37 @@ stdenv.mkDerivation rec {
+   # doCheck = true;
  
-   src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "160vqmcqvyzby27wd2lzwzgbfl6jxxk7phhnqh9498r3clr73haj";
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "0nxa2jz1g73wypdsj19r4plf4hfkhs9mpl7gbhsiyqp1rkn84ahn";
+   nativeBuildInputs = [
+-    pkgconfig gettext itstool meson ninja libxml2
+-    desktop-file-utils wrapGAppsHook python3
++    desktop-file-utils
++    gettext
++    itstool
++    libxml2
++    meson
++    ninja
++    pkgconfig
++    python3
++    wrapGAppsHook
+   ];
++
+   buildInputs = [
+-    gtk3 glib gegl babl libgdata libdazzle
++    babl
++    dbus
++    dleyna-renderer
++    gdk-pixbuf
++    gegl
++    geocode-glib
++    gexiv2
++    gfbgraph
++    glib
++    gnome-online-accounts
++    gnome3.adwaita-icon-theme
++    grilo
++    grilo-plugins
+     gsettings-desktop-schemas
+-    gdk-pixbuf gnome3.adwaita-icon-theme
+-    gfbgraph grilo-plugins grilo
+-    gnome-online-accounts tracker
+-    gexiv2 geocode-glib dleyna-renderer
++    gtk3
++    libdazzle
++    libgdata
++    tracker
+     tracker-miners # For 'org.freedesktop.Tracker.Miner.Files' GSettings schema
+-    dbus
+   ];
+ 
+   postPatch = ''
+@@ -45,10 +88,10 @@ stdenv.mkDerivation rec {
    };
  
-   # doCheck = true;
+   meta = with stdenv.lib; {
+-    homepage = https://wiki.gnome.org/Apps/Photos;
+     description = "Access, organize and share your photos";
+-    maintainers = gnome3.maintainers;
++    homepage = https://wiki.gnome.org/Apps/Photos;
+     license = licenses.gpl3Plus;
++    maintainers = gnome3.maintainers;
+     platforms = platforms.linux;
+   };
+ }
