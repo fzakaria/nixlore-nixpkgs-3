@@ -1,17 +1,25 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_4: Enable support for AV1 decoding via dav1d by default
-Date: Wed, 21 Aug 2019 16:14:31 +0000
-Message-ID: <66527.c523530861@nixpkgs.nixlore.dev>
-In-Reply-To: <66527@nixpkgs.nixlore.dev>
-References: <66527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
+Date: Fri, 23 Aug 2019 04:28:00 +0000
+Message-ID: <66540.c524167813@nixpkgs.nixlore.dev>
+In-Reply-To: <66540@nixpkgs.nixlore.dev>
+References: <66540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66527#issuecomment-523530861
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#issuecomment-524167813
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If that's really the case we should just add libaom too. I'll investigate!
+@srhb Given your concerns about these Debian libraries, I took another look at removing them. I tried replacing the Debian binary of `seadrive-daemon` with the CentOS binary. Looks like the CentOS binary has better compatability with nix libraries :D. `seadrive-daemon` can now run using only nix libraries as dependencies.
 
-@adisbladis  I just gave `libaom` a quick test with a few AV1 videos (Netflix/YouTube) and wasn't able to play any of them. At least the decoder currently doesn't seem to perform well at all (I didn't test the encoder though). See https://github.com/NixOS/nixpkgs/issues/54990#issuecomment-482973126 and https://github.com/NixOS/nixpkgs/issues/54990#issuecomment-522157367.
+There is still a warning when `seadrive-daemon` runs
+
+```
+/nix/store/7dsisl4gxr16rfa53k8c2grayzdmqz0w-seadrive-daemon-1.0.7/lib/libcrypto.so.10: no version information available (required by /tmp/result/bin/seadrive)
+```
+
+but it doesn't seem to result in any runtime errors. I believe the warning is benign, and caused by a lack of, or difference in, an identifier string in `libcrypto.so.1.0.0`
+
+Also, a happy side effect of switching to the CentOS binary is that `seadrive-daemon` is bumped to version 1.0.7. Apparently CentOS has a newer version than Debian.
