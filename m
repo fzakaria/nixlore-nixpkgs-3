@@ -1,25 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel : init at 4.11.7
-Date: Fri, 23 Aug 2019 20:33:28 +0000
-Message-ID: <67357.rc317292382@nixpkgs.nixlore.dev>
-In-Reply-To: <67357.patch.a98de94a13bd@nixpkgs.nixlore.dev>
-References: <67357@nixpkgs.nixlore.dev> <67357.patch.a98de94a13bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.loguru: 0.3.1 -> 0.3.2
+Date: Fri, 23 Aug 2019 20:33:37 +0000
+Message-ID: <67066.c524452967@nixpkgs.nixlore.dev>
+In-Reply-To: <67066@nixpkgs.nixlore.dev>
+References: <67066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67357#discussion_r317292382
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67066#issuecomment-524452967
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-> @@ -0,0 +1,91 @@
-> +{stdenv, mkDerivation,fetchFromGitHub,
-> +cmake, gcc, pkgconfig,glew,opencv3,libusb,libopus,
-> +boost,qtbase,qtwebsockets,qtmultimedia,wrapQtAppsHook,
-> +fftw,fftwFloat,fftwLongDouble,fftwSinglePrec,
-> +limesuite,
-> +ocl-icd,
-> +pulseaudioSupport ? true,libpulseaudio,libav,libiio
-
-It is OK to always have `pulseaudio`. I would not make it optional.
+@mmahut succeeds for me on macos 10.13, but looking at the tests there's a bit of a telling factor - the use of `sleep` - so I'm not that surprised these tests aren't completely reliable. Perhaps should disable the `sleep`-reliant ones?
