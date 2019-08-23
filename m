@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 2.5.2 -> 2.5.3
-Date: Fri, 23 Aug 2019 13:45:15 +0000
-Message-ID: <67306.c524321094@nixpkgs.nixlore.dev>
-In-Reply-To: <67306@nixpkgs.nixlore.dev>
-References: <67306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.nltk: 3.2.5 -> 3.4.5 (security fix - backport to release-19.03)
+Date: Fri, 23 Aug 2019 13:53:26 +0000
+Message-ID: <67307.merged.1566568406@nixpkgs.nixlore.dev>
+In-Reply-To: <67307@nixpkgs.nixlore.dev>
+References: <67307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67306#issuecomment-524321094
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67307
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the absence of ability to use `--define-variable`, the current patch will have to suffice.
-
-I doubt it is upstreamable though. Opened an issue against CMake: https://gitlab.kitware.com/cmake/cmake/issues/19632
+Merged into release-19.03 as e6ad5e75f3bfaab5e7b7f0f128bf13d534879e65.
