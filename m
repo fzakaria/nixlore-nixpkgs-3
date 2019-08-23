@@ -1,38 +1,46 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "Nikita Uvarov" <uv.nikita@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-container: use systemd-run instead of nsenter
-Date: Fri, 23 Aug 2019 10:26:09 +0000
-Message-ID: <67332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-container: use systemd-run instead of nsenter
+Date: Fri, 23 Aug 2019 10:26:10 +0000
+Message-ID: <67332.patch.7cb100b6833e@nixpkgs.nixlore.dev>
+In-Reply-To: <67332@nixpkgs.nixlore.dev>
+References: <67332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67332/commits/7cb100b6833e020d4a4b25c3766cfde507e763e6
 X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This is the first step for unprivileged nixos containers support.
 Fixes #30019. See also #18825, #57083, and #67130.
-
-@Mic92 I see you commented about `--pty` and `--pipe` options in #30019. I'm not sure if I should add it here or not.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @danbst @mmahut @Mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67332
-base-commit: f096e5a46d89d3b4834732fd017fb27d85cc64b6
+ .../virtualization/nixos-container/nixos-container.pl     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+index b5ceb522e230..2a9625501b65 100755
+--- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
++++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+@@ -9,7 +9,6 @@ use Getopt::Long qw(:config gnu_getopt);
+ use Cwd 'abs_path';
+ use Time::HiRes;
+ 
+-my $nsenter = "@utillinux@/bin/nsenter";
+ my $su = "@su@";
+ 
+ # Ensure a consistent umask.
+@@ -270,9 +269,10 @@ sub restartContainer {
+ # Run a command in the container.
+ sub runInContainer {
+     my @args = @_;
+-    my $leader = getLeader;
+-    exec($nsenter, "-t", $leader, "-m", "-u", "-i", "-n", "-p", "--", @args);
+-    die "cannot run ‘nsenter’: $!\n";
++
++    exec("systemd-run", "--machine", $containerName, "--pty", "--quiet", "--", @args);
++
++    die "cannot run ‘systemd-run’: $!\n";
+ }
+ 
+ # Remove a directory while recursively unmounting all mounted filesystems within
