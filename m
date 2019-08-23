@@ -1,41 +1,37 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.dogtail: fix sniff
-Date: Fri, 23 Aug 2019 14:14:05 +0000
-Message-ID: <67352.patch.ac9d14c5ff41@nixpkgs.nixlore.dev>
-In-Reply-To: <67352@nixpkgs.nixlore.dev>
-References: <67352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] system-syzygy: init at 1.0.1
+Date: Fri, 23 Aug 2019 14:17:34 +0000
+Message-ID: <67353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67352/commits/ac9d14c5ff41aa3128a4daae3f12d242b00ea756
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67353
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dogtail/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Wanted to add this game.
 
-diff --git a/pkgs/development/python-modules/dogtail/default.nix b/pkgs/development/python-modules/dogtail/default.nix
-index 804267268d78..deeb8ce06420 100644
---- a/pkgs/development/python-modules/dogtail/default.nix
-+++ b/pkgs/development/python-modules/dogtail/default.nix
-@@ -11,6 +11,7 @@
- , fetchurl
- , dbus
- , xvfb_run
-+, wrapGAppsHook
- # , fetchPypi
- }:
- 
-@@ -32,8 +33,9 @@ buildPythonPackage rec {
-     ./nix-support.patch
-   ];
- 
--  nativeBuildInputs = [ gobject-introspection dbus xvfb_run ]; # for setup hooks
-+  nativeBuildInputs = [ gobject-introspection dbus xvfb_run wrapGAppsHook ]; # for setup hooks
-   propagatedBuildInputs = [ at-spi2-core gtk3 pygobject3 pyatspi pycairo ];
-+  strictDeps = false; # issue 56943
- 
-   checkPhase = ''
-     runHook preCheck
+###### Things done
+Not sure this will work on macos, but the game is compatible. I don't have a macOS device to test this.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67353
+base-commit: c45bf10e9f314ffd3ddf089761f2ec905b288878
