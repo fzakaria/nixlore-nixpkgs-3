@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
-Date: Fri, 23 Aug 2019 18:32:47 +0000
-Message-ID: <65480.c524418194@nixpkgs.nixlore.dev>
-In-Reply-To: <65480@nixpkgs.nixlore.dev>
-References: <65480@nixpkgs.nixlore.dev>
+Subject: Re: Certain paths don't link if multi outputs are used
+Date: Fri, 23 Aug 2019 19:13:04 +0000
+Message-ID: <65325.c524430585@nixpkgs.nixlore.dev>
+In-Reply-To: <65325@nixpkgs.nixlore.dev>
+References: <65325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#issuecomment-524418194
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65325#issuecomment-524430585
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :) it was a pleasure.
+I actually have a PR that actually would fix this, but it was considered too much of a breaking change:
+
+https://github.com/NixOS/nixpkgs/pull/44168
