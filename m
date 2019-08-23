@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dbus: don't make datadir /etc, set runstatedir to /run
-Date: Fri, 23 Aug 2019 22:01:56 +0000
-Message-ID: <67363.rc317315727@nixpkgs.nixlore.dev>
-In-Reply-To: <67363.rc317266145@nixpkgs.nixlore.dev>
-References: <67363@nixpkgs.nixlore.dev> <67363.rc317266145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.starlette: 0.12.4 -> 0.12.7
+Date: Fri, 23 Aug 2019 22:10:52 +0000
+Message-ID: <67092.c524477981@nixpkgs.nixlore.dev>
+In-Reply-To: <67092@nixpkgs.nixlore.dev>
+References: <67092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363#discussion_r317315727
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67092#issuecomment-524477981
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-> @@ -1,92 +1,115 @@
-> [...]
-> -                  && libSM != null;
-> +  && libICE != null
-> +  && libSM != null
-> +;
->  
->  let
-> +
-> +dbus = stdenv.mkDerivation rec {
-
-There's probably a few expressions that could benefit from this change.
+I'll post a separate PR fixing `python37Packages.uvloop` on darwin.
