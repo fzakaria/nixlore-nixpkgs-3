@@ -1,17 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ktor" <ktor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] WIP: improve support for crosscompiling to musl32
-Date: Thu, 22 Aug 2019 20:16:17 +0000
-Message-ID: <62817.c524060514@nixpkgs.nixlore.dev>
-In-Reply-To: <62817@nixpkgs.nixlore.dev>
-References: <62817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcompare: init at 4.2.10.23938
+Date: Fri, 23 Aug 2019 15:46:56 +0000
+Message-ID: <62708.rc317193335@nixpkgs.nixlore.dev>
+In-Reply-To: <62708.rc309044042@nixpkgs.nixlore.dev>
+References: <62708@nixpkgs.nixlore.dev> <62708.rc309044042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62817#issuecomment-524060514
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708#discussion_r317193335
+X-GitHub-Login: ktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For context: is this problem irrelevant in 64-bit case?
+> diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    cp -R usr/bin $out/
+> +
+> +    # Remove library that refuses to be autoPatchelf'ed
+> +    rm $out/lib/beyondcompare/ext/bcompare_ext_kde.amd64.so
+> +
+> +    substituteInPlace $out/bin/bcompare \
+> +      --replace "/usr/lib/beyondcompare" "$out/lib/beyondcompare" \
+> +      --replace "/bin/bash" "/usr/bin/env bash"
 
-I have never seen it on x86_64. I think it could be possible to hit it with some messy linking, but I would prefer to limit the patching to just i*86 for now.
+done, thx!!
