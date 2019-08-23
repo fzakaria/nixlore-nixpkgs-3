@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.loguru: 0.3.1 -> 0.3.2
-Date: Fri, 23 Aug 2019 20:33:37 +0000
-Message-ID: <67066.c524452967@nixpkgs.nixlore.dev>
-In-Reply-To: <67066@nixpkgs.nixlore.dev>
-References: <67066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel : init at 4.11.7
+Date: Fri, 23 Aug 2019 20:34:40 +0000
+Message-ID: <67357.rc317292751@nixpkgs.nixlore.dev>
+In-Reply-To: <67357.patch.a98de94a13bd@nixpkgs.nixlore.dev>
+References: <67357@nixpkgs.nixlore.dev> <67357.patch.a98de94a13bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67066#issuecomment-524452967
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67357#discussion_r317292751
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut succeeds for me on macos 10.13, but looking at the tests there's a bit of a telling factor - the use of `sleep` - so I'm not that surprised these tests aren't completely reliable. Perhaps should disable the `sleep`-reliant ones?
+> diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      rev = "ec22056cbf43f1150c610fd14df447cdadeadd45";
+> +      sha256 = "05vijflnydl10l0h7ib6pwi06fmg6k740vcbkm0g5293s2z85j14";
+> +      fetchSubmodules = false;
+> +    };
+> +    buildInputs = [
+> +      cmake gcc pkgconfig glew opencv3 libusb boost libopus limesuite libav libiio
+> +    ]
+> +    ++qtlibs
+
+I would not group inputs in that case. You can just add all inputs directly here.
