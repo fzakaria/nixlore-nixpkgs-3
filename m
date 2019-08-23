@@ -1,37 +1,47 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.vg: 0.9.1 -> 0.9.3
-Date: Fri, 23 Aug 2019 05:59:15 +0000
-Message-ID: <67324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.vg: 0.9.1 -> 0.9.3
+Date: Fri, 23 Aug 2019 05:59:16 +0000
+Message-ID: <67324.patch.4b1e33a312c2@nixpkgs.nixlore.dev>
+In-Reply-To: <67324@nixpkgs.nixlore.dev>
+References: <67324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67324/commits/4b1e33a312c20a815a49240708f3b6213f3f83f6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with recent Js-of-OCaml.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jirkamarsik
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67324
-base-commit: dfc6d580bcc76f92a7ef2ab502a18ea4251594c2
+ pkgs/development/ocaml-modules/vg/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/vg/default.nix b/pkgs/development/ocaml-modules/vg/default.nix
+index cffbd77351c2..9980b3f10830 100644
+--- a/pkgs/development/ocaml-modules/vg/default.nix
++++ b/pkgs/development/ocaml-modules/vg/default.nix
+@@ -11,11 +11,13 @@ let
+   inherit (stdenv.lib) optionals versionAtLeast;
+ 
+   pname = "vg";
+-  version = "0.9.1";
++  version = "0.9.3";
+   webpage = "https://erratique.ch/software/${pname}";
+ in
+ 
+-assert versionAtLeast ocaml.version "4.02.0";
++if !versionAtLeast ocaml.version "4.03"
++then throw "vg is not available for OCaml ${ocaml.version}"
++else
+ 
+ stdenv.mkDerivation rec {
+ 
+@@ -23,7 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "${webpage}/releases/${pname}-${version}.tbz";
+-    sha256 = "07h9a464v0x066mjg3ldkaq94ah47b7rvh54z4rndrg7v6bk7kyp";
++    sha256 = "0jj5hrqxdb6yyplnz0r7am4mbjzgcn876qp7sqs2x93a97fk6lwd";
+   };
+ 
+   buildInputs = [ ocaml findlib ocamlbuild topkg ];
