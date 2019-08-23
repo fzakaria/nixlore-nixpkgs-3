@@ -1,19 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 2.5.2 -> 2.5.3
-Date: Fri, 23 Aug 2019 14:47:50 +0000
-Message-ID: <67306.c524343828@nixpkgs.nixlore.dev>
-In-Reply-To: <67306@nixpkgs.nixlore.dev>
-References: <67306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vte: ensure bash vte snippet appears first
+Date: Fri, 23 Aug 2019 14:48:48 +0000
+Message-ID: <67351.c524344169@nixpkgs.nixlore.dev>
+In-Reply-To: <67351@nixpkgs.nixlore.dev>
+References: <67351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67306#issuecomment-524343828
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67351#issuecomment-524344169
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I doubt it is upstreamable though.
+> In the initial post, it was proposed without much explanation why it is better #40878 (comment)
 
-I'm aware of that. I figured that it's the best solution for now to add a simple patch which explicitly copies dbus configs to a store dir as Nix(OS) doesn't allow to imperatively alter global directories :) 
+Right, think it's because it's "global" but these very options operate on files in `/etc`
 
-Will fix the review comment of @worldofpeace, then this should be good to go.
+> Won’t we need the same for zsh?
+
+I'd check, but it looks like that module orders things differently.
