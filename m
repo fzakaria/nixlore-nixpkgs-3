@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
-Date: Fri, 23 Aug 2019 16:19:43 +0000
-Message-ID: <65480.c524376207@nixpkgs.nixlore.dev>
-In-Reply-To: <65480@nixpkgs.nixlore.dev>
-References: <65480@nixpkgs.nixlore.dev>
+Subject: Re: e2fsprogs 1.45.2 transient failures
+Date: Fri, 23 Aug 2019 17:05:19 +0000
+Message-ID: <65471.c524390720@nixpkgs.nixlore.dev>
+In-Reply-To: <65471@nixpkgs.nixlore.dev>
+References: <65471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#issuecomment-524376207
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65471#issuecomment-524390720
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the contribution and your patience :) Feel free to ping me if you want me to review one of your PRs in the future.
+It seems to fail consistently on zfs for me, but work if I mount a tmpfs to /tmp.
