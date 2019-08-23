@@ -1,31 +1,39 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "juselius" <juselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
-Date: Sat, 17 Aug 2019 14:40:28 +0000
-Message-ID: <34645.rc314949260@nixpkgs.nixlore.dev>
-In-Reply-To: <34645.patch.4aca016313e0@nixpkgs.nixlore.dev>
-References: <34645@nixpkgs.nixlore.dev> <34645.patch.4aca016313e0@nixpkgs.nixlore.dev>
+Subject: Re: cifs-utils mount.cifs fails if using kerberos auth
+Date: Fri, 23 Aug 2019 12:10:42 +0000
+Message-ID: <34638.c524291643@nixpkgs.nixlore.dev>
+In-Reply-To: <34638@nixpkgs.nixlore.dev>
+References: <34638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#discussion_r314949260
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34638#issuecomment-524291643
+X-GitHub-Login: juselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-> @@ -20,9 +20,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +    sha256 = "1gydwlklvci30f5dpp5ccw2p2qpph5y41r55wx9idamjlq66fbb3";
-> +  }) ];
-> +
->    configureFlags =
->      [ "--enable-cplusplus" ]
-> -    ++ lib.optional enableLargeConfig "--enable-large-config";
-> +    ++ lib.optional enableLargeConfig "--enable-large-config"
-> +    ++ lib.optional (stdenv.hostPlatform.libc == "musl") "--disable-static";
+I just tested (using the icky /sbin link) on 19.09pre189585.1412af4b2cf:
 
-@dtzWill @matthewbauer Why was this needed?
+```sh
+sudo mount -t cifs //itpfil/data /mnt -o user=$USER,cruid=$USER,sec=krb5
+mount error(126): Required key not available
+```
+It turns out that `${keyutils}/etc/request-key.conf` looks like this:
+```
+#OP     TYPE    DESCRIPTION     CALLOUT INFO    PROGRAM ARG1 ARG2 ARG3 ...
+#====== ======= =============== =============== ===============================
+create  dns_resolver *          *               /sbin/key.dns_resolver %k
+create  user    debug:*         negate          /bin/keyctl negate %k 30 %S
+create  user    debug:*         rejected        /bin/keyctl reject %k 30 %c %S
+create  user    debug:*         expired         /bin/keyctl reject %k 30 %c %S
+create  user    debug:*         revoked         /bin/keyctl reject %k 30 %c %S
+create  user    debug:loop:*    *               |/bin/cat
+create  user    debug:*         *               /usr/share/keyutils/request-key-debug.sh %k %d %c %S
+negate  *       *               *               /bin/keyctl negate %k 30 %S
+```
 
-Doesn't the true-by-default `dontDisableStatic` do this already?
-
-I'm trying to purge hardcoded `--disable-static` flags everywhere, and this one left me unsure.
+This doesn't look even remotely correct. Also, there is no configuration for cifs, e.g.:
+```
+create  cifs.spnego     *       * /sbin/cifs.upcall %k
+```
+I tried fixing the issues using an overlay for `keyutils` in `configuration.nix`, but you end up almost recompiling the whole system. I gave up after 2+ hours of compilation.
