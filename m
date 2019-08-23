@@ -1,37 +1,82 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius851000" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] system-syzygy: init at 1.0.1
-Date: Fri, 23 Aug 2019 14:17:34 +0000
-Message-ID: <67353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] system-syzygy: init at 1.0.1
+Date: Fri, 23 Aug 2019 14:17:35 +0000
+Message-ID: <67353.patch.1477e101e346@nixpkgs.nixlore.dev>
+In-Reply-To: <67353@nixpkgs.nixlore.dev>
+References: <67353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67353/commits/1477e101e34640439c913f348ada2357b5806030
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted to add this game.
-
-###### Things done
-Not sure this will work on macos, but the game is compatible. I don't have a macOS device to test this.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67353
-base-commit: c45bf10e9f314ffd3ddf089761f2ec905b288878
+ pkgs/games/system-syzygy/default.nix | 43 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/games/system-syzygy/default.nix
+
+diff --git a/pkgs/games/system-syzygy/default.nix b/pkgs/games/system-syzygy/default.nix
+new file mode 100644
+index 000000000000..ee47bd545066
+--- /dev/null
++++ b/pkgs/games/system-syzygy/default.nix
+@@ -0,0 +1,43 @@
++{lib, rustPlatform, fetchFromGitHub, fetchurl, SDL2, makeWrapper, makeDesktopItem}:
++
++let
++  desktopFile = makeDesktopItem {
++    name = "system-syzygy";
++    exec = "%out%/bin/syzygy";
++    comment = "A puzzle game";
++    desktopName = "System Syzygy";
++    categories = "Game;";
++  };
++in
++rustPlatform.buildRustPackage rec {
++  pname = "system-syzygy";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "mdsteele";
++    repo = "syzygy";
++    rev = "5ba148fed7aae14bf35108d7303e4194e8ffe5e8";
++    sha256 = "07mzwx8ql33q865snnw4gm3dgf0mnm60lnq1f5fgas2yjy9g9vwa";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ SDL2 ];
++
++  cargoSha256 = "03724z33dqxbbrzpvz172qh45qrgnyb801algjdcm32v8xsx81qg";
++
++  postInstall = ''
++    mkdir -p $out/share/syzygy/
++    cp -r ${src}/data/* $out/share/syzygy/
++    wrapProgram $out/bin/syzygy --set SYZYGY_DATA_DIR $out/share/syzygy
++    mkdir -p $out/share/applications
++    substituteAll ${desktopFile}/share/applications/system-syzygy.desktop $out/share/applications/system-syzygy.desktop
++  '';
++
++
++  meta = with lib; {
++    description = "A story and a puzzle game, where you solve a variety of puzzle";
++    homepage = "https://mdsteele.games/syzygy";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.marius851000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3d270d8e2d0a..74228830c13a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22372,6 +22372,8 @@ in
+ 
+   synthv1 = callPackage ../applications/audio/synthv1 { };
+ 
++  system-syzygy = callPackage ../games/system-syzygy { };
++
+   t4kcommon = callPackage ../games/t4kcommon { };
+ 
+   tcl2048 = callPackage ../games/tcl2048 { };
