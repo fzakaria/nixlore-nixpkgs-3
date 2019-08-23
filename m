@@ -1,23 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
-Date: Fri, 23 Aug 2019 14:38:03 +0000
-Message-ID: <65480.rc317162857@nixpkgs.nixlore.dev>
-In-Reply-To: <65480.rc316866169@nixpkgs.nixlore.dev>
-References: <65480@nixpkgs.nixlore.dev> <65480.rc316866169@nixpkgs.nixlore.dev>
+Subject: Re: Certain paths don't link if multi outputs are used
+Date: Fri, 23 Aug 2019 14:53:29 +0000
+Message-ID: <65325.c524345947@nixpkgs.nixlore.dev>
+In-Reply-To: <65325@nixpkgs.nixlore.dev>
+References: <65325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#discussion_r317162857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65325#issuecomment-524345947
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20749,6 +20749,15 @@ in
->  
->    syncthing-tray = callPackage ../applications/misc/syncthing-tray { };
->  
-> +  syncthingtray-minimal = libsForQt5.callPackage ../applications/misc/syncthingtray { };
-> +  syncthingtray = libsForQt5.callPackage ../applications/misc/syncthingtray {
+BTW the same issue goes with `ncurses`' `dev` output which provides the executable `infocmp` (I needed it for a script of mine) - installing `nixpkgs.ncurses.dev` doesn't make this executable available in `~/.nix-profile/bin/`. I've applied the following overlay:
 
-You are right.
+```
+self: super:
+
+{
+  ncurses = super.ncurses.overrideAttrs (oldAttrs: rec {
+    meta = oldAttrs.meta // {
+      outputsToInstall = oldAttrs.outputs;
+    };
+  });
+}
+```
+
+Almost identical to the overlay suggested by @lilyball in the [discourse thread](https://discourse.nixos.org/t/cant-find-a-way-to-install-gnumake-info-files-to-user-environment/3534/11).
