@@ -1,40 +1,48 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] dbus: delete systemd.patch
-Date: Fri, 23 Aug 2019 18:39:00 +0000
-Message-ID: <67363.patch.d35a71a2da1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] make-dbus-conf: use share/xml/dbus-1
+Date: Fri, 23 Aug 2019 18:39:01 +0000
+Message-ID: <67363.patch.9ff1601dc734@nixpkgs.nixlore.dev>
 In-Reply-To: <67363@nixpkgs.nixlore.dev>
 References: <67363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363/commits/d35a71a2da1a22b403eb1dc77424563e330326bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363/commits/9ff1601dc734a9a01aec79802d548cb4195d2304
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not used anymore.
 ---
- pkgs/development/libraries/dbus/systemd.patch | 14 --------------
- 1 file changed, 14 deletions(-)
- delete mode 100644 pkgs/development/libraries/dbus/systemd.patch
+ pkgs/development/libraries/dbus/default.nix        | 5 -----
+ pkgs/development/libraries/dbus/make-dbus-conf.nix | 2 +-
+ 2 files changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/dbus/systemd.patch b/pkgs/development/libraries/dbus/systemd.patch
-deleted file mode 100644
-index 7e6cb1f87d07..000000000000
---- a/pkgs/development/libraries/dbus/systemd.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/configure.ac b/configure.ac
--index 24fcc9e..98e0459 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -1167,7 +1167,8 @@ else
--     PKG_CHECK_MODULES(SYSTEMD,
--         [libsystemd-login >= 32, libsystemd-daemon >= 32],
--         have_systemd=yes,
---        have_systemd=no)
--+        have_systemd=yes)
--+    AC_MSG_NOTICE([NixOS: do not care whether we found systemd or not])
-- fi
-- 
-- if test x$have_systemd = xyes; then
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index c962f50d3b89..616ad869d57c 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -85,11 +85,6 @@ stdenv.mkDerivation rec {
+     "datadir=${placeholder ''out''}/share"
+   ];
+ 
+-  postInstall = ''
+-    mkdir -p "$out/share/xml/dbus"
+-    cp doc/*.dtd "$out/share/xml/dbus"
+-  '';
+-
+   # it's executed from $lib by absolute path
+   postFixup = ''
+     moveToOutput bin/dbus-launch "$lib"
+diff --git a/pkgs/development/libraries/dbus/make-dbus-conf.nix b/pkgs/development/libraries/dbus/make-dbus-conf.nix
+index 5d441c5d1331..e714b96b7e9f 100644
+--- a/pkgs/development/libraries/dbus/make-dbus-conf.nix
++++ b/pkgs/development/libraries/dbus/make-dbus-conf.nix
+@@ -22,7 +22,7 @@ runCommand "dbus-1"
+       <catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+         <rewriteSystem
+           systemIdStartString="http://www.freedesktop.org/standards/dbus/1.0/"
+-          rewritePrefix="file://${dbus}/share/xml/dbus/"/>
++          rewritePrefix="file://${dbus}/share/xml/dbus-1/"/>
+       </catalog>
+     '';
+     nativeBuildInputs = [ libxslt.bin ];
