@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "dhl" <dhl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solarus{,-quest-editor}: 1.6.0 -> 1.6.2
-Date: Fri, 23 Aug 2019 06:06:24 +0000
-Message-ID: <67271.merged.1566540384@nixpkgs.nixlore.dev>
-In-Reply-To: <67271@nixpkgs.nixlore.dev>
-References: <67271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sam-cli: avoid hard-coded requests version (use the nix package version)
+Date: Fri, 23 Aug 2019 06:07:13 +0000
+Message-ID: <67286.c524185285@nixpkgs.nixlore.dev>
+In-Reply-To: <67286@nixpkgs.nixlore.dev>
+References: <67286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67271
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67286#issuecomment-524185285
+X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c805c7657d3334c8ab42c8115783eb447c47b394.
+I've been feeling guilty for neglecting this package, and seeing this gives me a rush of relief. Thank you @scoates and @jonringer!
