@@ -1,15 +1,15 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dolphin-emu fixes and updates
-Date: Fri, 23 Aug 2019 09:42:23 +0000
-Message-ID: <67235.c524249354@nixpkgs.nixlore.dev>
-In-Reply-To: <67235@nixpkgs.nixlore.dev>
-References: <67235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omegat: 4.1.5.2 -> 4.3.0
+Date: Fri, 23 Aug 2019 09:43:32 +0000
+Message-ID: <67300.c524249746@nixpkgs.nixlore.dev>
+In-Reply-To: <67300@nixpkgs.nixlore.dev>
+References: <67300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235#issuecomment-524249354
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67300#issuecomment-524249746
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, merged. Thank you for the PR!
+Built and tested locally :+1:
