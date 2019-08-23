@@ -1,15 +1,27 @@
-From: "tdenniston" <tdenniston@users.noreply.github.com>
+From: "ldelelis" <ldelelis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
-Date: Fri, 23 Aug 2019 13:18:05 +0000
-Message-ID: <67187.c524311821@nixpkgs.nixlore.dev>
-In-Reply-To: <67187@nixpkgs.nixlore.dev>
-References: <67187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pyfcm: init at 1.4.7
+Date: Fri, 23 Aug 2019 13:31:49 +0000
+Message-ID: <67321.rc317132600@nixpkgs.nixlore.dev>
+In-Reply-To: <67321.rc316999108@nixpkgs.nixlore.dev>
+References: <67321@nixpkgs.nixlore.dev> <67321.rc316999108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-524311821
-X-GitHub-Login: tdenniston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67321#discussion_r317132600
+X-GitHub-Login: ldelelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Rakesh4G if possible could you please try building the TileDB branch at https://github.com/TileDB-Inc/TileDB/tree/ttd/test-missing-include-fix? Commit hash `21279ea5a24cabc60d0ab6c75ad0e19db6004967`. The branch is based off of TileDB 1.6.2 and if it fixes the build issue for you, we will include it in release 1.6.3.
+> diff --git a/pkgs/development/python-modules/pyfcm/default.nix b/pkgs/development/python-modules/pyfcm/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "cce6c999d8ffe39a44c42329f40c73306586102c6379fc726ea217070b72b967";
+> +  };
+> +
+> +  propagatedBuildInputs = [ requests-toolbelt ];
+> +
+> +  # Pypi does not provide test files
+> +  doCheck = false;
+
+That's fair. I'll get around changing this as soon as I'm free. Thanks for the review!
