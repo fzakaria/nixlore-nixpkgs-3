@@ -1,16 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calls: init at 0.0.1
-Date: Fri, 23 Aug 2019 14:25:57 +0000
-Message-ID: <65362.c524335846@nixpkgs.nixlore.dev>
-In-Reply-To: <65362@nixpkgs.nixlore.dev>
-References: <65362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] syncthingtray: init at 0.9.1
+Date: Fri, 23 Aug 2019 14:37:29 +0000
+Message-ID: <65480.rc317162612@nixpkgs.nixlore.dev>
+In-Reply-To: <65480.rc316865550@nixpkgs.nixlore.dev>
+References: <65480@nixpkgs.nixlore.dev> <65480.rc316865550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65362#issuecomment-524335846
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65480#discussion_r317162612
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't this need other software/services like how #57614 mentioned?
-I'd think without it this wouldn't be very useful.
+> diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +, qtutilities
+> +, cmake
+> +, kio
+> +, plasma-framework
+> +, qttools
+> +, webviewSupport ? false
+> +, jsSupport ? false
+> +, enableKioPluginSupport ? false
+
+Makes sense.
