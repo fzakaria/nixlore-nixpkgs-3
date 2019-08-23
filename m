@@ -1,15 +1,15 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint: 0.9.3 -> 0.10.1
-Date: Fri, 23 Aug 2019 02:25:40 +0000
-Message-ID: <67317.c524147507@nixpkgs.nixlore.dev>
-In-Reply-To: <67317@nixpkgs.nixlore.dev>
-References: <67317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkcert: 1.3.0 -> 1.4.0
+Date: Fri, 23 Aug 2019 02:26:52 +0000
+Message-ID: <67314.c524147720@nixpkgs.nixlore.dev>
+In-Reply-To: <67314@nixpkgs.nixlore.dev>
+References: <67314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67317#issuecomment-524147507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67314#issuecomment-524147720
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tflint
+@GrahamcOfBorg build mkcert
