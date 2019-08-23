@@ -1,15 +1,17 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Google clasp
-Date: Thu, 22 Aug 2019 13:23:13 +0000
-Message-ID: <43376.c523904238@nixpkgs.nixlore.dev>
-In-Reply-To: <43376@nixpkgs.nixlore.dev>
-References: <43376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: add GNOME
+Date: Fri, 23 Aug 2019 03:29:45 +0000
+Message-ID: <43150.c524158775@nixpkgs.nixlore.dev>
+In-Reply-To: <43150@nixpkgs.nixlore.dev>
+References: <43150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43376#issuecomment-523904238
-X-GitHub-Login: michojel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43150#issuecomment-524158775
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Ma27 and @turboMaCk!
+Here I am hinting at the future of GLib infrastructure in nixpkgs:
+
+https://github.com/NixOS/nixpkgs/pull/67320#issuecomment-524158181
