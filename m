@@ -1,30 +1,46 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] palemoon: 28.6.0.1 -> 28.7.0, drop hardeningDisable
-Date: Fri, 23 Aug 2019 09:12:51 +0000
-Message-ID: <66669.c524239281@nixpkgs.nixlore.dev>
-In-Reply-To: <66669@nixpkgs.nixlore.dev>
-References: <66669@nixpkgs.nixlore.dev>
+Subject: Re: Tests for Haskell package fail with linker errors
+Date: Fri, 23 Aug 2019 09:17:13 +0000
+Message-ID: <67032.c524240718@nixpkgs.nixlore.dev>
+In-Reply-To: <67032@nixpkgs.nixlore.dev>
+References: <67032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66669#issuecomment-524239281
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67032#issuecomment-524240718
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the following build error.
+@idontgetoutmuch
 
+It looks like `libquadmath` is distributed along with `gcc`:
+```console
+$ find /nix/store -name "libquadmath*"
+/nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib/lib/libquadmath.so.0
+/nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib/lib/libquadmath.la
+/nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib/lib/libquadmath.so
+/nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib/lib/libquadmath.so.0.0.0
+/nix/store/d4n93jn9fdq8fkmkm1q8f32lfagvibjk-gcc-7.4.0/lib/libquadmath.a
+...
 ```
-builder for '/nix/store/zwbi8p1ixd8xw653m8dr6zq2zmyw8wi0-palemoon-28.6.1.drv' failed with exit code 2; last 10 log lines:
-   7:42.97              ^
-   7:47.44 libgfx_layers.a.desc
-   7:53.01 make[4]: *** [/build/source/config/recurse.mk:71: layout/base/target] Error 2
-   7:59.98 make[4]: *** [/build/source/config/recurse.mk:71: dom/bindings/target] Error 2
-   7:59.99 make[3]: *** [/build/source/config/recurse.mk:33: compile] Error 2
-   8:00.01 make[2]: *** [/build/source/config/rules.mk:494: default] Error 2
-   8:00.01 make[1]: *** [/build/source/client.mk:414: realbuild] Error 2
-   8:00.01 make: *** [client.mk:170: build] Error 2
-   8:00.08 63 compiler warnings present.
-   8:00.22 Notification center failed: Install the python dbus module to get a notification when the build finishes.
-cannot build derivation '/nix/store/m4klrfw44kblz9ikjcjfm16v4y0ci6zy-env.drv': 1 dependencies couldn't be built
+You can get access to this `libquadmath.a` file by using an expression like `gcc.cc`:
+```console
+$ nix repl
+> nixpkgs = import <nixpkgs> {}
+> :b nixpkgs.gcc.cc
+this derivation produced the following outputs:
+  info -> /nix/store/rm8ln66zgp9zana6g1ckj7vwlmmj023k-gcc-7.4.0-info
+  lib -> /nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib
+  man -> /nix/store/7s666ag87vpcjjlc85pqbj7iybc2q31r-gcc-7.4.0-man
+  out -> /nix/store/d4n93jn9fdq8fkmkm1q8f32lfagvibjk-gcc-7.4.0
 ```
+So you might be able to override the `lapack` derivation you pasted above and set `quadmath = gcc.cc` (or maybe `gcc.cc.lib`):
+```nix
+...
+  lapack = hself.callPackage ./lapack.nix {
+    quadmath = gcc.cc;
+  };
+...
+```
+However, there are not many other places in nixpkgs that are referring to `gcc.cc`, so I don't know if the above is correct.  I had thought that these types of libraries would be available as long as you are using `ld` provided by `gcc` (which I think you should be), and you set something like `-lquadmath` on the command line.
