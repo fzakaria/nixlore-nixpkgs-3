@@ -1,66 +1,102 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ec2/create-amis.sh: register root device as /dev/xvda
-Date: Fri, 23 Aug 2019 14:11:54 +0000
-Message-ID: <67349.patch.bd61216f555b@nixpkgs.nixlore.dev>
-In-Reply-To: <67349@nixpkgs.nixlore.dev>
-References: <67349@nixpkgs.nixlore.dev>
+Subject: loginctl lock-session isn't working as services.xserver.xautolock.locker
+Date: Fri, 23 Aug 2019 14:13:15 +0000
+Message-ID: <67350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67349/commits/bd61216f555bbff05b64622ca575421b031435c0
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67350
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the case of blkfront drives, there appears to be no difference
-between /dev/sda1 and /dev/xvda: the drive always appears as the
-kernel device /dev/xvda.
+I'm trying to setup ```xautolock``` with ```slimlock``` as locker. Using ```slimlock``` directly as ```services.xserver.xautolock.locker``` does not preserve ```SLIM_CFGFILE``` and ```SLIM_THEMESDIR``` environment variables so ```slimlock``` uses default slim theme.
+There is workaround to start ```slimlock``` via ```xss-lock``` triggered by ```loginctl lock-session``` but here is what i get:
+```
+Aug 23 16:26:08 localhost xautolock[27959]: Failed to issue method call: Caller does not belong to any known session
+```
 
-For the case of nvme drives, the root device typically appears as
-/dev/nvme0n1.  Amazon provides the 'ec2-utils' package for their first
-party linux ("Amazon Linux"), which configures udev to create symlinks
-from the provided name to the nvme device name. This name is
-communicated through nvme "Identify Controller" response, which can be
-inspected with:
+Seems that ```loginctl lock-session``` wants ```$XDG_SESSION_ID``` (https://github.com/systemd/systemd/issues/6032) but ```xautolock``` process does not have it.
 
-  nvme id-ctrl --raw-binary /dev/nvme0n1 | cut -c3073-3104 | hexdump -C
+Adding ```$XDG_SESSION_ID``` here may be a fix for this.
+https://github.com/NixOS/nixpkgs/blob/c6a082b8a72d505a3bbff45f095cff9edc50e1b7/nixos/modules/services/x11/display-managers/default.nix#L79
 
-On Amazon Linux, where the device is attached as "/dev/xvda", this
-creates:
+Here is what home-manager does: https://github.com/rycee/home-manager/blob/eb1b86a5ec7baf1a1ce2c277d568a8751c24a7ee/modules/xsession.nix#L80
 
-- /dev/xvda  -> nvme0n1
-- /dev/xvda1 -> nvme0n1p1
+Maybe adding some kind of ```importedVariables``` option is even better.
 
-On NixOS where the device is attach as "/dev/sda1", this creates:
+My xserver config:
+```nix
+{ config, pkgs, ... }:
 
-- /dev/sda1  -> nvme0n1
-- /dev/sda11 -> nvme0n1p1
+{
+  services.xserver = {
+    enable = true;
+    autorun = true;
 
-This is odd, but not inherently a problem.
+    displayManager = {
+      slim = {
+        enable = true;
+        theme = pkgs.fetchurl {
+          url = "https://maxwell.ydns.eu/git/rnhmjoj/nix-slim/archive/0.3.0.tar.gz";
+          sha256 = "1m0l1bmagxq4i8db51ldgxwpyhrqh9fnm4szqcz871r8q3fqgl3k";
+        };
+      };
+    };
 
-NixOS unconditionally configures grub to install to `/dev/xvda`, which
-fails on an instance using nvme storage. With the root device name set
-to xvda, both blkfront and nvme drives are accessible as /dev/xvda,
-either directly or by symlink.
+    xautolock = {
+      enable = true;
+      locker = ''${pkgs.systemd}/bin/loginctl lock-session ''${XDG_SESSION_ID}'';
+      time = 1;
+    };
+
+    windowManager.dwm.enable = true;
+
+    desktopManager = {
+      default = "none";
+      xterm.enable = false;
+    };
+  };
+  environment.systemPackages = with pkgs; [
+    xss-lock
+  ];
+}
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use config from above
+1. Login to your account
+1. Start xss-lock: ```xss-lock -- slimlock &```
+1. Run ```loginctl lock-session``` to make sure xss-lock is working
+1. Login to your account again
+1. Wait one minute and check logs: ```journalctl  --user -u xautolock```
+
+**Expected behavior**
+slimlock starts with correct theme
+
+**Metadata**
+```
+% nix run nixpkgs.nix-info -c nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.2.9, NixOS, 19.09pre190139.54c76638733 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09pre190139.54c76638733, home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- services.xserver.xautolock.locker
+# a list of nixos modules affected by the problem
+module:
+- services.xserver.displayManager
+- services.xserver.xautolock
+```
+
 ---
- nixos/maintainers/scripts/ec2/create-amis.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-index f08e500e079a..5dc1c5aaed57 100755
---- a/nixos/maintainers/scripts/ec2/create-amis.sh
-+++ b/nixos/maintainers/scripts/ec2/create-amis.sh
-@@ -211,11 +211,11 @@ upload_image() {
-         log "Registering snapshot $snapshot_id as AMI"
- 
-         local block_device_mappings=(
--            "DeviceName=/dev/sda1,Ebs={SnapshotId=$snapshot_id,VolumeSize=$image_logical_gigabytes,DeleteOnTermination=true,VolumeType=gp2}"
-+            "DeviceName=/dev/xvda,Ebs={SnapshotId=$snapshot_id,VolumeSize=$image_logical_gigabytes,DeleteOnTermination=true,VolumeType=gp2}"
-         )
- 
-         local extra_flags=(
--            --root-device-name /dev/sda1
-+            --root-device-name /dev/xvda
-             --sriov-net-support simple
-             --ena-support
-             --virtualization-type hvm
+GitHub: https://github.com/NixOS/nixpkgs/issues/67350
