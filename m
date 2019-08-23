@@ -1,17 +1,23 @@
-From: "rummik" <rummik@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/zsh: do not set ZSH prompt to the 'walters' style
-Date: Fri, 23 Aug 2019 11:32:48 +0000
-Message-ID: <38535.c524281818@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2019 15:58:19 +0000
+Message-ID: <38535.c524369071@nixpkgs.nixlore.dev>
 In-Reply-To: <38535@nixpkgs.nixlore.dev>
 References: <38535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#issuecomment-524281818
-X-GitHub-Login: rummik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#issuecomment-524369071
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij #66992 doesn't resolve this, as the `walters` theme exhibits unexpected behavior compared to the typical ZSH defaults because it modifies values other than `PS1`.  Regardless of how usable the ZSH default theme is, I would argue that any theme being used as a default should not require a user override `RPS1`, or any other values, in order to restore expected behavior when setting a theme 
+> as the `walters` theme exhibits unexpected behavior compared to the typical ZSH defaults because it modifies values other than `PS1`
 
-Edit: Additionally, I'd also argue that if NixOS is specifying a theme for ZSH, it should either set it for other shells as well, or not set one at all, in order to maintain consistency in this behavior
+By that logic we should not set `HISTSIZE` and `SAVEHIST` either, nor should we do any `setopt`s, since for configs that don't explicitly override all of those (nor disable `global_rcs`) could also give "an unexpected behavior".
+
+> because it modifies values other than `PS1`
+
+Arguably, if for a prompt "X" a sequence of zsh commands `prompt Y ; prompt X` gives different results for different "Y"s then prompt "X" should be considered buggy.
+
+In any case, that and, thus, your particular problem can also be trivially solved by doing `prompt off && prompt X` for your particular `X` in your `~/.zshrc` as `prompt off` resets _all_ prompt variables.
