@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: patch missing udev option
-Date: Mon, 19 Aug 2019 13:15:16 +0000
-Message-ID: <49367.c522569283@nixpkgs.nixlore.dev>
-In-Reply-To: <49367@nixpkgs.nixlore.dev>
-References: <49367@nixpkgs.nixlore.dev>
+Subject: Re: systemd timers can result in changed services not being restarted reliably
+Date: Fri, 23 Aug 2019 08:13:27 +0000
+Message-ID: <49415.c524219534@nixpkgs.nixlore.dev>
+In-Reply-To: <49415@nixpkgs.nixlore.dev>
+References: <49415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49367#issuecomment-522569283
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49415#issuecomment-524219534
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see #66916
+@nh2 so this was an issue with timers or a problem on consul module?
