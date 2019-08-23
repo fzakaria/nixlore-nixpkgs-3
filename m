@@ -1,19 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud-client: clean up
-Date: Fri, 23 Aug 2019 21:13:31 +0000
-Message-ID: <67367.r279225705@nixpkgs.nixlore.dev>
-In-Reply-To: <67367@nixpkgs.nixlore.dev>
-References: <67367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dbus: don't make datadir /etc, set runstatedir to /run
+Date: Fri, 23 Aug 2019 21:18:04 +0000
+Message-ID: <67363.rc317305123@nixpkgs.nixlore.dev>
+In-Reply-To: <67363.rc317266145@nixpkgs.nixlore.dev>
+References: <67363@nixpkgs.nixlore.dev> <67363.rc317266145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67367#pullrequestreview-279225705
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363#discussion_r317305123
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+> @@ -1,92 +1,115 @@
+> [...]
+> -                  && libSM != null;
+> +  && libICE != null
+> +  && libSM != null
+> +;
+>  
+>  let
+> +
+> +dbus = stdenv.mkDerivation rec {
 
-Executes on my machine. I'm not a nextcloud user so we should await feedback from @Ma27.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+It seems to work even with the dbus passed by the `callPackage` so maybe we can get rid of self after all.
