@@ -1,74 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloud-client: format expression
-Date: Fri, 23 Aug 2019 20:28:11 +0000
-Message-ID: <67367.patch.80fbcf2d3328@nixpkgs.nixlore.dev>
-In-Reply-To: <67367@nixpkgs.nixlore.dev>
-References: <67367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine{,-mono,-unstable,-staging}: update
+Date: Fri, 23 Aug 2019 20:28:20 +0000
+Message-ID: <67368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67367/commits/80fbcf2d33285bbd667e3be8888bfd4e161a045b
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67368
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/nextcloud-client/default.nix   | 37 ++++++++++++++++---
- 1 file changed, 32 insertions(+), 5 deletions(-)
+wine: 4.0.1 -> 4.0.2
+wine-mono: 4.9.0 -> 4.9.2
+wine-unstable: 4.12.1 -> 4.14
+wine-staging: 4.12.1 -> 4.14
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index ed8ff193641b..6f7f47bdcfa0 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -1,6 +1,19 @@
--{ lib, mkDerivation, fetchFromGitHub, cmake, pkgconfig, qtbase, qtwebkit, qtkeychain, qttools, sqlite
--, inotify-tools, openssl, pcre, qtwebengine, libsecret
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, cmake
-+, inotify-tools
- , libcloudproviders
-+, libsecret
-+, openssl
-+, pcre
-+, pkgconfig
-+, qtbase
-+, qtkeychain
-+, qttools
-+, qtwebengine
-+, qtwebkit
-+, sqlite
- }:
- 
- mkDerivation rec {
-@@ -18,12 +31,26 @@ mkDerivation rec {
-     ./0001-Explicitly-copy-dbus-files-into-the-store-dir.patch
-   ];
- 
--  nativeBuildInputs = [ pkgconfig cmake ];
-+  nativeBuildInputs = [
-+    pkgconfig
-+    cmake
-+  ];
- 
--  buildInputs = [ qtbase qtwebkit qtkeychain qttools qtwebengine sqlite openssl pcre inotify-tools libcloudproviders ];
-+  buildInputs = [
-+    inotify-tools
-+    libcloudproviders
-+    openssl
-+    pcre
-+    qtbase
-+    qtkeychain
-+    qttools
-+    qtwebengine
-+    qtwebkit
-+    sqlite
-+  ];
- 
-   qtWrapperArgs = [
--    ''--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}''
-+    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
-   ];
- 
-   cmakeFlags = [
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67368
+base-commit: eaf95bef867353fca9380aed4ba9e6b0b69b3f88
