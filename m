@@ -1,18 +1,39 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg-full: 4.1.4 -> 4.2
-Date: Fri, 23 Aug 2019 13:33:50 +0000
-Message-ID: <67205.c524317107@nixpkgs.nixlore.dev>
-In-Reply-To: <67205@nixpkgs.nixlore.dev>
-References: <67205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamviewer: fix issue #61712
+Date: Fri, 23 Aug 2019 13:35:49 +0000
+Message-ID: <67343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67205#issuecomment-524317107
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67343
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, it builds on all three platforms now :)
-(The fix for AArch64 isn't that great tbh, but it'll work for now and its definitely better than a broken package IMO)
+###### Motivation for this change
 
-I'll merge it as my manual tests where fine so far (tested all three binaries, playing videos, transcoding videos, etc.).
+As specified in #61712.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested connecting to and from this teamviewer (xfce). Everything now works fine.
+
+###### Notify maintainers
+
+cc @jagajaga @dasuxullebt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67343
+base-commit: 3ac9fd3046be257208dacaf236084ad9b6a0f4b6
