@@ -1,48 +1,30 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] make-dbus-conf: use share/xml/dbus-1
-Date: Fri, 23 Aug 2019 18:39:01 +0000
-Message-ID: <67363.patch.9ff1601dc734@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] make-session-conf: add share/dbus-1/session.d
+Date: Fri, 23 Aug 2019 18:39:02 +0000
+Message-ID: <67363.patch.4e581c7b5215@nixpkgs.nixlore.dev>
 In-Reply-To: <67363@nixpkgs.nixlore.dev>
 References: <67363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363/commits/9ff1601dc734a9a01aec79802d548cb4195d2304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363/commits/4e581c7b5215ba0b6d916205068069e4641cffc5
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dbus/default.nix        | 5 -----
- pkgs/development/libraries/dbus/make-dbus-conf.nix | 2 +-
- 2 files changed, 1 insertion(+), 6 deletions(-)
+ pkgs/development/libraries/dbus/make-session-conf.xsl | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-index c962f50d3b89..616ad869d57c 100644
---- a/pkgs/development/libraries/dbus/default.nix
-+++ b/pkgs/development/libraries/dbus/default.nix
-@@ -85,11 +85,6 @@ stdenv.mkDerivation rec {
-     "datadir=${placeholder ''out''}/share"
-   ];
- 
--  postInstall = ''
--    mkdir -p "$out/share/xml/dbus"
--    cp doc/*.dtd "$out/share/xml/dbus"
--  '';
--
-   # it's executed from $lib by absolute path
-   postFixup = ''
-     moveToOutput bin/dbus-launch "$lib"
-diff --git a/pkgs/development/libraries/dbus/make-dbus-conf.nix b/pkgs/development/libraries/dbus/make-dbus-conf.nix
-index 5d441c5d1331..e714b96b7e9f 100644
---- a/pkgs/development/libraries/dbus/make-dbus-conf.nix
-+++ b/pkgs/development/libraries/dbus/make-dbus-conf.nix
-@@ -22,7 +22,7 @@ runCommand "dbus-1"
-       <catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-         <rewriteSystem
-           systemIdStartString="http://www.freedesktop.org/standards/dbus/1.0/"
--          rewritePrefix="file://${dbus}/share/xml/dbus/"/>
-+          rewritePrefix="file://${dbus}/share/xml/dbus-1/"/>
-       </catalog>
-     '';
-     nativeBuildInputs = [ libxslt.bin ];
+diff --git a/pkgs/development/libraries/dbus/make-session-conf.xsl b/pkgs/development/libraries/dbus/make-session-conf.xsl
+index 9544aa13db56..6a19ee14a22c 100644
+--- a/pkgs/development/libraries/dbus/make-session-conf.xsl
++++ b/pkgs/development/libraries/dbus/make-session-conf.xsl
+@@ -24,6 +24,7 @@
+       <xsl:for-each select="str:tokenize($serviceDirectories)">
+         <servicedir><xsl:value-of select="." />/share/dbus-1/services</servicedir>
+         <includedir><xsl:value-of select="." />/etc/dbus-1/session.d</includedir>
++        <includedir><xsl:value-of select="." />/share/dbus-1/session.d</includedir>
+       </xsl:for-each>
+     </busconfig>
+   </xsl:template>
