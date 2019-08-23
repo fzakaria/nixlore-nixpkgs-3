@@ -1,38 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vte: ensure bash vte snippet appears first
-Date: Fri, 23 Aug 2019 14:13:31 +0000
-Message-ID: <67351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vte: ensure bash vte snippet appears first
+Date: Fri, 23 Aug 2019 14:13:32 +0000
+Message-ID: <67351.patch.9d5f1eb5815c@nixpkgs.nixlore.dev>
+In-Reply-To: <67351@nixpkgs.nixlore.dev>
+References: <67351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67351/commits/9d5f1eb5815c3294a272ad7600a2787b4200b49d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #67312
-
-###### Motivation for this change
-See #67312
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67351
-base-commit: 79c2ed6b603550501bc684aa768616a5bf3341a2
+ nixos/modules/config/vte.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/vte.nix b/nixos/modules/config/vte.nix
+index 9024ceddaee8..d4a8c926fef2 100644
+--- a/nixos/modules/config/vte.nix
++++ b/nixos/modules/config/vte.nix
+@@ -42,7 +42,7 @@ in
+ 
+   config = mkMerge [
+     (mkIf config.programs.bash.vteIntegration {
+-      programs.bash.interactiveShellInit = vteInitSnippet;
++      programs.bash.interactiveShellInit = mkBefore vteInitSnippet;
+     })
+ 
+     (mkIf config.programs.zsh.vteIntegration {
