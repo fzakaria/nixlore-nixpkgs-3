@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sndio init and add support
-Date: Wed, 21 Aug 2019 14:49:53 +0000
-Message-ID: <59652.closed.1566398993@nixpkgs.nixlore.dev>
-In-Reply-To: <59652@nixpkgs.nixlore.dev>
-References: <59652@nixpkgs.nixlore.dev>
+Subject: Re: openblas: trouble with DYANAMIC_ARCH feature and bug in AVX512 code
+Date: Fri, 23 Aug 2019 11:22:18 +0000
+Message-ID: <59708.c524278721@nixpkgs.nixlore.dev>
+In-Reply-To: <59708@nixpkgs.nixlore.dev>
+References: <59708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59652
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59708#issuecomment-524278721
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+openblas is built with the `NO_AVX512` option, which by passes the problem.
