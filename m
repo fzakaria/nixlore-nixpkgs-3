@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 2.0.0 -> 2.0.1
-Date: Fri, 23 Aug 2019 09:19:03 +0000
-Message-ID: <67330.merged.1566551943@nixpkgs.nixlore.dev>
-In-Reply-To: <67330@nixpkgs.nixlore.dev>
-References: <67330@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Package_=E2=80=98leksah-server-0.16.3.0=E2=80=99_is_marked_?= =?utf-8?q?as_broken?=
+Date: Fri, 23 Aug 2019 09:21:50 +0000
+Message-ID: <67304.c524242354@nixpkgs.nixlore.dev>
+In-Reply-To: <67304@nixpkgs.nixlore.dev>
+References: <67304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67330
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67304#issuecomment-524242354
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19094ee62ae21d5afac5978929616eae034aa813.
+This should have a `haskell` label.
