@@ -1,38 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using PROMP_COMMAND in programs.bash.promptInit stopped working in vte terminals
-Date: Fri, 23 Aug 2019 04:18:56 +0000
-Message-ID: <67312.c524166407@nixpkgs.nixlore.dev>
-In-Reply-To: <67312@nixpkgs.nixlore.dev>
-References: <67312@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/9]_gnome-photos:_3.32.0_=E2=86=92_3.32.1?=
+Date: Fri, 23 Aug 2019 04:19:43 +0000
+Message-ID: <67318.c524166524@nixpkgs.nixlore.dev>
+In-Reply-To: <67318@nixpkgs.nixlore.dev>
+References: <67318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67312#issuecomment-524166407
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67318#issuecomment-524166524
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh this is unexpected because profile.d scripts are sourced before the bashrc file and PROMPT_COMMAND setting.
-
-I'm not sure what to do to make this run earlier but still only for interactive.
-
-Edit: I think this will make it happen first
-```diff
-diff --git a/nixos/modules/config/vte.nix b/nixos/modules/config/vte.nix
-index 9024ceddaee..d4a8c926fef 100644
---- a/nixos/modules/config/vte.nix
-+++ b/nixos/modules/config/vte.nix
-@@ -42,7 +42,7 @@ in
- 
-   config = mkMerge [
-     (mkIf config.programs.bash.vteIntegration {
--      programs.bash.interactiveShellInit = vteInitSnippet;
-+      programs.bash.interactiveShellInit = mkBefore vteInitSnippet;
-     })
- 
-     (mkIf config.programs.zsh.vteIntegration {
-
-```
-
-@romildo Can you check if that works for you?
-Also, you should update your config to include `$(__vte_osc7)` in your prompt.
+I think it is quite rare (< 10 projects relying on it). Some packages were even removing it as it has not been maintained until recently.
