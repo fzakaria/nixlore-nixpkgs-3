@@ -1,24 +1,17 @@
-From: "mamueller" <mamueller@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: no parallel version of netcdf4_py
-Date: Fri, 23 Aug 2019 11:36:25 +0000
-Message-ID: <67337@nixpkgs.nixlore.dev>
+Subject: Re: Package request sdrangel
+Date: Fri, 23 Aug 2019 11:56:07 +0000
+Message-ID: <67208.c524287727@nixpkgs.nixlore.dev>
+In-Reply-To: <67208@nixpkgs.nixlore.dev>
+References: <67208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67337
-X-GitHub-Login: mamueller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67208#issuecomment-524287727
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could not build a version with parallel IO.
-So I generalized the package and will create a pull request referencing this issue.
-This will be my first contribution. 
-I am very much impressed by nix. Thanks for all this amazing work!
-I am a little intimidated by the contribution requirements but 
-since  I needed the functionality very much I judged that it might be useful to others 
-rather sooner than later and hope that my possible blunders ore oversights are not too aggravating.
-I tested my implementation for my own purposes but did not write a proper nix-testsuite.
-Thanks for your time.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/67337
+@markuskowa gonna do it tonight or tommorow
+will be my first nixpkgs PR, do i add myself to the maintainers list ?
+Also i don't think it will work with hackrf and rtl sdr, not sure but i don't have those so couldn't test it, the derivation might have to be modified to add support to others than limesdr
