@@ -1,27 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel : init at 4.11.7
-Date: Fri, 23 Aug 2019 20:27:45 +0000
-Message-ID: <67357.rc317290629@nixpkgs.nixlore.dev>
-In-Reply-To: <67357.patch.a98de94a13bd@nixpkgs.nixlore.dev>
-References: <67357@nixpkgs.nixlore.dev> <67357.patch.a98de94a13bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nextcloud-client: clean up
+Date: Fri, 23 Aug 2019 20:28:09 +0000
+Message-ID: <67367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67357#discussion_r317290629
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67367
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +assert pulseaudioSupport -> libpulseaudio != null;
-> +
-> +let
-> +  qtlibs = [
-> +    qtbase qtwebsockets qtmultimedia wrapQtAppsHook
-> +  ];
-> +  fftwlibs = [
-> +    fftw fftwFloat fftwLongDouble fftwSinglePrec
+Continuation of https://github.com/NixOS/nixpkgs/pull/67306
 
-You should only need one of them (`fftwFloat` would be my guess).
+* Switched to non-deprecated dbus config path.
+* Removed CMake flags for finding dependencies, the project can find them on its own.
+* Properly fixed the RPATH issue from https://github.com/NixOS/nixpkgs/pull/15406 – ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}.
+* Dropped changing Icon name in the desktop file as it was fixed upstream.
+* Switched to fetchFromGitHub, as the submodules are only for Win, Mac & crash reporting.
+* Dropped enableParallelBuilding = true, as it is on by default with CMake.
+* Formatted the expression.
+
+cc @Ma27 @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67367
+base-commit: 0552f4dc737123f5f458c64eccee0e11cfeb9b99
