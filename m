@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solc: 0.5.10 -> 0.5.11
-Date: Fri, 23 Aug 2019 19:13:41 +0000
-Message-ID: <67360.c524430766@nixpkgs.nixlore.dev>
-In-Reply-To: <67360@nixpkgs.nixlore.dev>
-References: <67360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: Fix tramp support
+Date: Fri, 23 Aug 2019 19:14:47 +0000
+Message-ID: <67225.merged.1566587687@nixpkgs.nixlore.dev>
+In-Reply-To: <67225@nixpkgs.nixlore.dev>
+References: <67225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67360#issuecomment-524430766
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67225
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-review` checks out on macos 10.13, binaries appear to work.
+Merged into master as 13297036160b54693048f2e62387671f5fa9f047.
