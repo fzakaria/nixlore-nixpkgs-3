@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrot: 0.8-18 -> 1.2
-Date: Fri, 23 Aug 2019 15:00:09 +0000
-Message-ID: <67354.c524348438@nixpkgs.nixlore.dev>
-In-Reply-To: <67354@nixpkgs.nixlore.dev>
-References: <67354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 2.5.2 -> 2.5.3
+Date: Fri, 23 Aug 2019 15:04:27 +0000
+Message-ID: <67306.r279056975@nixpkgs.nixlore.dev>
+In-Reply-To: <67306@nixpkgs.nixlore.dev>
+References: <67306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67354#issuecomment-524348438
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67306#pullrequestreview-279056975
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin thanks!
+Approved.
+
+Works for me, verified it's wrapped.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
