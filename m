@@ -1,43 +1,86 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ec2-utils: init at 0.5.1, include in amazon-image profile
-Date: Fri, 23 Aug 2019 14:04:38 +0000
-Message-ID: <67347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ec2-utils: init at 0.5.1
+Date: Fri, 23 Aug 2019 14:04:39 +0000
+Message-ID: <67347.patch.a5ca97028ff9@nixpkgs.nixlore.dev>
+In-Reply-To: <67347@nixpkgs.nixlore.dev>
+References: <67347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67347/commits/a5ca97028ff9af0249b59b3a2f217ce0dd81844a
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Friendly device names on ec2 instances. This is the most "upstream" version I could find.
-
-Note to reviewer: this package includes a handful of udev rules:
-```
-result/etc/udev/rules.d
-├── 51-ec2-hvm-devices.rules
-├── 52-ec2-vcpu.rules
-├── 60-cdrom_id.rules
-└── 70-ec2-nvme-devices.rules
-```
-I primarily want `70-ec2-nvme-devices.rules`, but haven't thought carefully about the consequences of including the rest.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67347
-base-commit: 3a64303a20a61847da217c8b2725e277a975c669
+ .../virtualization/ec2-utils/default.nix      | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/tools/virtualization/ec2-utils/default.nix
+
+diff --git a/pkgs/tools/virtualization/ec2-utils/default.nix b/pkgs/tools/virtualization/ec2-utils/default.nix
+new file mode 100644
+index 000000000000..ea088b486fc6
+--- /dev/null
++++ b/pkgs/tools/virtualization/ec2-utils/default.nix
+@@ -0,0 +1,47 @@
++{ stdenv, lib, rpmextract, fetchurl, python2, tree }:
++
++stdenv.mkDerivation {
++  name = "ec2-utils";
++  version = "0.5.1";
++
++  # The url can be determined by booting an "Amazon Linux 2" and running:
++  # > yumdownloader --urls ec2-utils
++  src = fetchurl {
++    url = "http://amazonlinux.ap-northeast-1.amazonaws.com/blobstore/a3b4d2c35c2300518fe10381a05b3bd7936ff5cdd3d351143a11bf84073d9e00/ec2-utils-0.5-1.amzn2.0.1.noarch.rpm";
++    sha256 = "004y7l3q9gqi78a53lykrpsnz4yp7dds1083w67m2013bk1x5d53";
++  };
++
++  nativeBuildInputs = [ rpmextract ];
++
++  buildInputs = [ python2 ];
++
++  unpackPhase = ''
++    mkdir source
++    cd source
++    rpmextract "$src"
++  '';
++
++  installPhase = ''
++    mkdir $out
++
++    mv --target-directory $out \
++      etc sbin usr/bin usr/lib
++  '';
++
++  postFixup = ''
++    for i in $out/etc/udev/rules.d/*.rules; do
++      substituteInPlace "$i" \
++        --replace '/sbin' "$out/bin"
++    done
++
++    substituteInPlace "$out/etc/udev/rules.d/70-ec2-nvme-devices.rules" \
++      --replace 'ec2nvme-nsid' "$out/lib/udev/ec2nvme-nsid"
++  '';
++
++  meta = {
++    description = "A set of tools for running in EC2";
++    homepage = https://aws.amazon.com/amazon-linux-ami/;
++    license = lib.licenses.apsl20;
++    maintainers = with lib.maintainers; [ thefloweringash ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c4498ce8b134..f84d2e09234c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -689,6 +689,8 @@ in
+ 
+   ec2_ami_tools = callPackage ../tools/virtualization/ec2-ami-tools { };
+ 
++  ec2-utils = callPackage ../tools/virtualization/ec2-utils { };
++
+   altermime = callPackage ../tools/networking/altermime {};
+ 
+   alttab = callPackage ../tools/X11/alttab { };
