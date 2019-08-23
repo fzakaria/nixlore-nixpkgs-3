@@ -1,25 +1,24 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tests for Haskell package fail with linker errors
-Date: Fri, 23 Aug 2019 09:34:24 +0000
-Message-ID: <67032.c524246696@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2019 09:40:28 +0000
+Message-ID: <67032.c524248700@nixpkgs.nixlore.dev>
 In-Reply-To: <67032@nixpkgs.nixlore.dev>
 References: <67032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67032#issuecomment-524246696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67032#issuecomment-524248700
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I played around with this a tad more and I was able to get it to successfully build.
+Although like I was saying above, you should always have access to the GCC libraries, so you don't need to explicitly ask for `quadmath`, as long as `-lquadmath` has been passed, since the GCC libraries should always be available:
 
-Here's the derivation for `lapack`:
 ```nix
 { mkDerivation, base, blas-ffi, blaze-html, boxes, ChasingBottoms
 , comfort-array, data-ref, deepseq, fixed-length, gfortran
 , guarded-allocation, hyper, lapack-ffi, lazyio, monoid-transformer
-, netlib-ffi, non-empty, openblasCompat, quadmath, QuickCheck
+, netlib-ffi, non-empty, openblasCompat, QuickCheck
 , quickcheck-transformer, random, semigroups, stdenv, text, tfp
 , transformers, unique-logic-tf, utility-ht, fetchdarcs
 }:
@@ -39,49 +38,14 @@ mkDerivation {
   ];
   buildFlags = [
     "--ghc-options=-lgfortran"
+    "--ghc-options=-lquadmath"
   ];
   librarySystemDepends = [ gfortran.cc.lib ];
-  testSystemDepends = [ gfortran openblasCompat quadmath ];
+  testSystemDepends = [ gfortran openblasCompat ];
   homepage = "http://hub.darcs.net/thielema/lapack/";
   description = "Numerical Linear Algebra using LAPACK";
   license = stdenv.lib.licenses.bsd3;
 }
 ```
-You might be able to simplify this as you did above by making changes to the cabal file.
 
-And then the `release.nix`:
-```nix
-let
-
-  overlay = self: super: {
-    haskellPackages = super.haskellPackages.override {
-      overrides = hself: hsuper: {
-        my-blas-ffi = hself.callPackage ../blas-ffi/default.nix {
-        };
-        my-lapack   = hself.callPackage ./default.nix {
-          blas-ffi = hself.my-blas-ffi;
-          quadmath = self.gcc.cc;
-        };
-      };
-    };
-  };
-
-  nixpkgs = import <nixpkgs> {
-    overlays = [ overlay ];
-  };
-in
-
-nixpkgs.haskellPackages.my-lapack
-```
-Building it:
-```console
-$ nix-build release.nix
-these derivations will be built:
-  /nix/store/rpvvfy3ln21gwy1dgzqrk2jz2l2flnqd-lapack-0.3.1.drv
-building '/nix/store/rpvvfy3ln21gwy1dgzqrk2jz2l2flnqd-lapack-0.3.1.drv'...
-setupCompilerEnvironmentPhase
-Build with /nix/store/44zyylbbhabj2d62f7lbb6wmjlllcv10-ghc-8.6.5.
-unpacking sources
-...
-/nix/store/qjsmq1bymypxrarc7abkxsq60gvgrwzw-lapack-0.3.1
-```
+Again, you might be able to change the .cabal file so that this works without needing to mess with nix code at all.
