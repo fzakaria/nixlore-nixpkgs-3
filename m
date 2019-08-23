@@ -1,15 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.8.6 -> unstable-2019-07-31
-Date: Fri, 23 Aug 2019 13:05:40 +0000
-Message-ID: <66697.c524307889@nixpkgs.nixlore.dev>
-In-Reply-To: <66697@nixpkgs.nixlore.dev>
-References: <66697@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for Raspberry Pi 3B+ and the latest kernel
+Date: Fri, 23 Aug 2019 13:41:31 +0000
+Message-ID: <66960.c524319790@nixpkgs.nixlore.dev>
+In-Reply-To: <66960@nixpkgs.nixlore.dev>
+References: <66960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66697#issuecomment-524307889
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66960#issuecomment-524319790
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @worldofpeace. No need to merge this, IMO, but I did update it so it will be around for then next gopass release.
+> With the `linuxPackages_latest` my doesn't boot and get stack at `Starting the linux kernel...`. Let me know I can help you with debugging.
+
+"my" what? :) If this is not for the 3B+ (or 3A+ I assume would fail, too), it's likely to be another issue.
+
+Under ideal conditions, you would have a serial log output from u-boot up to when it fails.
