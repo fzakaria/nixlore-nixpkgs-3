@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dbus: don't make datadir /etc, set runstatedir to /run
-Date: Fri, 23 Aug 2019 19:40:10 +0000
-Message-ID: <67363.rc317276126@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2019 19:43:06 +0000
+Message-ID: <67363.rc317277005@nixpkgs.nixlore.dev>
 In-Reply-To: <67363.rc317266469@nixpkgs.nixlore.dev>
 References: <67363@nixpkgs.nixlore.dev> <67363.rc317266469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363#discussion_r317276126
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363#discussion_r317277005
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -    src = fetchurl {
 
-You can disable whitespace diffing: https://github.com/NixOS/nixpkgs/pull/67363/files?w=1
+I actually separated the actual changes into the first commits so it could be easy to read.
