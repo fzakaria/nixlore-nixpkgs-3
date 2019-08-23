@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] boot.kernelPackages: check for conflicts
-Date: Fri, 23 Aug 2019 06:18:35 +0000
-Message-ID: <58207.rc316987292@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2019 06:23:58 +0000
+Message-ID: <58207.rc316988417@nixpkgs.nixlore.dev>
 In-Reply-To: <58207.rc268458132@nixpkgs.nixlore.dev>
 References: <58207@nixpkgs.nixlore.dev> <58207.rc268458132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58207#discussion_r316987292
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58207#discussion_r316988417
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,19 +19,5 @@ Content-Transfer-Encoding: 8bit
 >        default = pkgs.linuxPackages;
 > +      type = types.unspecified // { merge = mergeEqualOption; };
 
-@joachifm @teto  really added this patch?
-```
-diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
-index 626d8b1d2bd..2b00a015e3d 100644
---- a/nixos/modules/profiles/hardened.nix
-+++ b/nixos/modules/profiles/hardened.nix
-@@ -10,7 +10,7 @@ with lib;
-     maintainers = [ maintainers.joachifm ];
-   };
-
--  boot.kernelPackages = mkDefault pkgs.linuxPackages_hardened;
-+  boot.kernelPackages = mkOverride 1500 pkgs.linuxPackages_hardened;
-
-   nix.allowedUsers = mkDefault [ "@users" ];
-```
-With this patch, the nixops correct works.
+I didn't have any issue importing the hardened profile (nixos-usntable) on nixops (master).
+Maybe if you provide a way a minimal example to reproduce it, I could look into it.
