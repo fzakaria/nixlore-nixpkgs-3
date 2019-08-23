@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 12.1.0 -> 12.2.0
-Date: Fri, 23 Aug 2019 11:29:54 +0000
-Message-ID: <67294.c524281017@nixpkgs.nixlore.dev>
-In-Reply-To: <67294@nixpkgs.nixlore.dev>
-References: <67294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dolphin-emu fixes and updates
+Date: Fri, 23 Aug 2019 11:31:34 +0000
+Message-ID: <67235.c524281511@nixpkgs.nixlore.dev>
+In-Reply-To: <67235@nixpkgs.nixlore.dev>
+References: <67235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67294#issuecomment-524281017
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67235#issuecomment-524281511
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut Yes the change log is huge. But if you look closer you will notice that a lot of things are documentation.
+Thank you very much @ashkitten :heart:
