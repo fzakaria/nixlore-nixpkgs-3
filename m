@@ -1,17 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpid: fix escaping in handlers doc example
-Date: Thu, 22 Aug 2019 21:35:51 +0000
-Message-ID: <66484.c524087060@nixpkgs.nixlore.dev>
-In-Reply-To: <66484@nixpkgs.nixlore.dev>
-References: <66484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ejabberd: 19.05 -> 19.08
+Date: Fri, 23 Aug 2019 11:27:42 +0000
+Message-ID: <66215.c524280420@nixpkgs.nixlore.dev>
+In-Reply-To: <66215@nixpkgs.nixlore.dev>
+References: <66215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66484#issuecomment-524087060
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66215#issuecomment-524280420
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not find a way, but I guess it will be related to https://github.com/NixOS/nixos-homepage/.
-
-Maybe @samueldr knows?
+tested with nix-review. everything looked good.
