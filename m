@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.10.1 -> 0.12.0
-Date: Fri, 23 Aug 2019 01:10:36 +0000
-Message-ID: <66947.merged.1566522636@nixpkgs.nixlore.dev>
-In-Reply-To: <66947@nixpkgs.nixlore.dev>
-References: <66947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grpc: 1.22.0 -> 1.23.0
+Date: Fri, 23 Aug 2019 01:44:07 +0000
+Message-ID: <66896.c524139904@nixpkgs.nixlore.dev>
+In-Reply-To: <66896@nixpkgs.nixlore.dev>
+References: <66896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66947
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66896#issuecomment-524139904
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ffe9b81e0c875633ea210de765d63a5d71326de.
+@GrahamcOfBorg build pythonPackages.grpcio pythonPackages.grpcio-tools
