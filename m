@@ -1,30 +1,17 @@
-From: "Taito Horiuchi" <taito.horiuchi@relexsolutions.com>
+From: "mamueller" <mamueller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.robotframework-databaselibrary: add meta.maintainers: talkara
-Date: Fri, 23 Aug 2019 12:38:10 +0000
-Message-ID: <67339.patch.dc95f379f56f@nixpkgs.nixlore.dev>
-In-Reply-To: <67339@nixpkgs.nixlore.dev>
-References: <67339@nixpkgs.nixlore.dev>
+Subject: netcdffortran-mpi
+Date: Fri, 23 Aug 2019 12:42:25 +0000
+Message-ID: <67340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67339/commits/dc95f379f56f966159995b37cd868131ad6dd4b9
-X-GitHub-Login: talkara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67340
+X-GitHub-Login: mamueller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/robotframework-databaselibrary/default.nix    | 1 +
- 1 file changed, 1 insertion(+)
+I needed a version of netcdffortran that was capable of parallel IO.
+After a day of writing my own nix-expressions I found out that I only have to call the original function with netcdf-mpi and hdf5-mpi. So I suggest a small change in top-level/all-packages.nix which I put in a pull request.
 
-diff --git a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-index ad8c38756663..6af58312523e 100644
---- a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-+++ b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-@@ -22,6 +22,7 @@ buildPythonPackage rec {
-     description = "Database Library contains utilities meant for Robot Framework";
-     homepage = https://github.com/franz-see/Robotframework-Database-Library;
-     license = licenses.asl20;
-+    maintainers = with maintainers; [ talkara ];
-   };
- 
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67340
