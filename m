@@ -1,31 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dune: add marsam as maintainer
-Date: Fri, 23 Aug 2019 00:14:24 +0000
-Message-ID: <67313.patch.b8143753cec9@nixpkgs.nixlore.dev>
-In-Reply-To: <67313@nixpkgs.nixlore.dev>
-References: <67313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkcert: 1.3.0 -> 1.4.0
+Date: Fri, 23 Aug 2019 00:22:38 +0000
+Message-ID: <67314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67313/commits/b8143753cec9305ca8c722791e9ad41c03b3ecbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67314
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/dune/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/ocaml/dune/default.nix b/pkgs/development/tools/ocaml/dune/default.nix
-index dd933a701f10..e6f9da869a7c 100644
---- a/pkgs/development/tools/ocaml/dune/default.nix
-+++ b/pkgs/development/tools/ocaml/dune/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://dune.build/";
-     description = "A composable build system";
--    maintainers = [ stdenv.lib.maintainers.vbgl ];
-+    maintainers = [ stdenv.lib.maintainers.vbgl stdenv.lib.maintainers.marsam ];
-     license = stdenv.lib.licenses.mit;
-     inherit (ocaml.meta) platforms;
-   };
+###### Motivation for this change
+Changelog: https://github.com/FiloSottile/mkcert/releases/tag/v1.4.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67314
+base-commit: 91b46353a59e94a7573884427cb818eef00ca5a1
