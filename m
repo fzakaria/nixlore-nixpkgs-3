@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_gnome-photos:_3.32.0_=E2=86=92_3.32.1?=
-Date: Fri, 23 Aug 2019 17:49:43 +0000
-Message-ID: <67318.merged.1566582583@nixpkgs.nixlore.dev>
-In-Reply-To: <67318@nixpkgs.nixlore.dev>
-References: <67318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 8.1.1547 -> 8.1.1866
+Date: Fri, 23 Aug 2019 17:51:16 +0000
+Message-ID: <67157.c524404856@nixpkgs.nixlore.dev>
+In-Reply-To: <67157@nixpkgs.nixlore.dev>
+References: <67157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67318
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67157#issuecomment-524404856
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8d3aebdce8a2ffb0134fac33e2e9da18aebeb06.
+@wkral these packages just failed as a dependency, trying to figure out they are just broken in the tree or because of this update.
