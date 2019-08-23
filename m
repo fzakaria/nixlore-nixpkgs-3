@@ -1,46 +1,87 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tests for Haskell package fail with linker errors
-Date: Fri, 23 Aug 2019 09:17:13 +0000
-Message-ID: <67032.c524240718@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2019 09:34:24 +0000
+Message-ID: <67032.c524246696@nixpkgs.nixlore.dev>
 In-Reply-To: <67032@nixpkgs.nixlore.dev>
 References: <67032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67032#issuecomment-524240718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67032#issuecomment-524246696
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@idontgetoutmuch
+I played around with this a tad more and I was able to get it to successfully build.
 
-It looks like `libquadmath` is distributed along with `gcc`:
-```console
-$ find /nix/store -name "libquadmath*"
-/nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib/lib/libquadmath.so.0
-/nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib/lib/libquadmath.la
-/nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib/lib/libquadmath.so
-/nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib/lib/libquadmath.so.0.0.0
-/nix/store/d4n93jn9fdq8fkmkm1q8f32lfagvibjk-gcc-7.4.0/lib/libquadmath.a
-...
-```
-You can get access to this `libquadmath.a` file by using an expression like `gcc.cc`:
-```console
-$ nix repl
-> nixpkgs = import <nixpkgs> {}
-> :b nixpkgs.gcc.cc
-this derivation produced the following outputs:
-  info -> /nix/store/rm8ln66zgp9zana6g1ckj7vwlmmj023k-gcc-7.4.0-info
-  lib -> /nix/store/hlnxw4k6931bachvg5sv0cyaissimswb-gcc-7.4.0-lib
-  man -> /nix/store/7s666ag87vpcjjlc85pqbj7iybc2q31r-gcc-7.4.0-man
-  out -> /nix/store/d4n93jn9fdq8fkmkm1q8f32lfagvibjk-gcc-7.4.0
-```
-So you might be able to override the `lapack` derivation you pasted above and set `quadmath = gcc.cc` (or maybe `gcc.cc.lib`):
+Here's the derivation for `lapack`:
 ```nix
-...
-  lapack = hself.callPackage ./lapack.nix {
-    quadmath = gcc.cc;
-  };
-...
+{ mkDerivation, base, blas-ffi, blaze-html, boxes, ChasingBottoms
+, comfort-array, data-ref, deepseq, fixed-length, gfortran
+, guarded-allocation, hyper, lapack-ffi, lazyio, monoid-transformer
+, netlib-ffi, non-empty, openblasCompat, quadmath, QuickCheck
+, quickcheck-transformer, random, semigroups, stdenv, text, tfp
+, transformers, unique-logic-tf, utility-ht, fetchdarcs
+}:
+mkDerivation {
+  pname = "lapack";
+  version = "0.3.1";
+  src = fetchdarcs{ url = http://hub.darcs.net/thielema/lapack/; sha256 = "0i24b1mis2czcyklkw08zb1kk72dp7bkicynql8icf19dzwz0mq1"; };
+  libraryHaskellDepends = [
+    base blas-ffi blaze-html boxes comfort-array deepseq fixed-length
+    guarded-allocation hyper lapack-ffi lazyio netlib-ffi non-empty
+    semigroups text tfp transformers utility-ht
+  ];
+  testHaskellDepends = [
+    base ChasingBottoms comfort-array data-ref monoid-transformer
+    netlib-ffi non-empty QuickCheck quickcheck-transformer random
+    semigroups tfp transformers unique-logic-tf utility-ht
+  ];
+  buildFlags = [
+    "--ghc-options=-lgfortran"
+  ];
+  librarySystemDepends = [ gfortran.cc.lib ];
+  testSystemDepends = [ gfortran openblasCompat quadmath ];
+  homepage = "http://hub.darcs.net/thielema/lapack/";
+  description = "Numerical Linear Algebra using LAPACK";
+  license = stdenv.lib.licenses.bsd3;
+}
 ```
-However, there are not many other places in nixpkgs that are referring to `gcc.cc`, so I don't know if the above is correct.  I had thought that these types of libraries would be available as long as you are using `ld` provided by `gcc` (which I think you should be), and you set something like `-lquadmath` on the command line.
+You might be able to simplify this as you did above by making changes to the cabal file.
+
+And then the `release.nix`:
+```nix
+let
+
+  overlay = self: super: {
+    haskellPackages = super.haskellPackages.override {
+      overrides = hself: hsuper: {
+        my-blas-ffi = hself.callPackage ../blas-ffi/default.nix {
+        };
+        my-lapack   = hself.callPackage ./default.nix {
+          blas-ffi = hself.my-blas-ffi;
+          quadmath = self.gcc.cc;
+        };
+      };
+    };
+  };
+
+  nixpkgs = import <nixpkgs> {
+    overlays = [ overlay ];
+  };
+in
+
+nixpkgs.haskellPackages.my-lapack
+```
+Building it:
+```console
+$ nix-build release.nix
+these derivations will be built:
+  /nix/store/rpvvfy3ln21gwy1dgzqrk2jz2l2flnqd-lapack-0.3.1.drv
+building '/nix/store/rpvvfy3ln21gwy1dgzqrk2jz2l2flnqd-lapack-0.3.1.drv'...
+setupCompilerEnvironmentPhase
+Build with /nix/store/44zyylbbhabj2d62f7lbb6wmjlllcv10-ghc-8.6.5.
+unpacking sources
+...
+/nix/store/qjsmq1bymypxrarc7abkxsq60gvgrwzw-lapack-0.3.1
+```
