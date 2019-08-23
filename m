@@ -1,15 +1,15 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 8.1.1547 -> 8.1.1866
-Date: Fri, 23 Aug 2019 16:47:21 +0000
-Message-ID: <67157.c524384964@nixpkgs.nixlore.dev>
-In-Reply-To: <67157@nixpkgs.nixlore.dev>
-References: <67157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: 5.2-rc7 -> 5.3-rc8
+Date: Fri, 23 Aug 2019 16:53:28 +0000
+Message-ID: <67111.c524386918@nixpkgs.nixlore.dev>
+In-Reply-To: <67111@nixpkgs.nixlore.dev>
+References: <67111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67157#issuecomment-524384964
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67111#issuecomment-524386918
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut Just for my own education, what do those packages have to do with a vim upgrade? Just a bit confused is are they dependent on vim?
+The test passes, I can't boot into it because my root drive is ZFS and ZOL does not yet support 5.3, so the module won't build.
