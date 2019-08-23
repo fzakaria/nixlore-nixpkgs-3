@@ -1,28 +1,23 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dbus: don't make datadir /etc, set runstatedir to /run
-Date: Fri, 23 Aug 2019 19:44:22 +0000
-Message-ID: <67363.rc317277355@nixpkgs.nixlore.dev>
-In-Reply-To: <67363.rc317266145@nixpkgs.nixlore.dev>
-References: <67363@nixpkgs.nixlore.dev> <67363.rc317266145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk-icedtea-web: rename from icedtea_web
+Date: Fri, 23 Aug 2019 19:48:19 +0000
+Message-ID: <67214.rc317278606@nixpkgs.nixlore.dev>
+In-Reply-To: <67214.rc316462267@nixpkgs.nixlore.dev>
+References: <67214@nixpkgs.nixlore.dev> <67214.rc316462267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363#discussion_r317277355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67214#discussion_r317278606
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-> @@ -1,92 +1,115 @@
-> [...]
-> -                  && libSM != null;
-> +  && libICE != null
-> +  && libSM != null
-> +;
+> diff --git a/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix b/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix
+> @@ -1,14 +1,14 @@
+>  { stdenv, fetchFromGitHub, cargo, rustc, autoreconfHook, jdk, glib, xulrunner, zip, pkgconfig, npapi_sdk, bash, bc }:
 >  
->  let
-> +
-> +dbus = stdenv.mkDerivation rec {
+>  stdenv.mkDerivation rec {
+> -  name = "icedtea-web-${version}";
+> +  name = "adoptopenjdk-icedtea-web";
 
-We want to reference `dbus` in `passthru` and this is the way to do that.
-I just changed it from `self` and didn't indent it because it's not that easy to read when it's just let into it's self.
+see https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv.xml#L34
