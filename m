@@ -1,19 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at-spi2-core: wrap at-spi-bus-launcher
-Date: Fri, 23 Aug 2019 04:17:56 +0000
-Message-ID: <67320.c524166259@nixpkgs.nixlore.dev>
-In-Reply-To: <67320@nixpkgs.nixlore.dev>
-References: <67320@nixpkgs.nixlore.dev>
+Subject: Re: Using PROMP_COMMAND in programs.bash.promptInit stopped working in vte terminals
+Date: Fri, 23 Aug 2019 04:18:56 +0000
+Message-ID: <67312.c524166407@nixpkgs.nixlore.dev>
+In-Reply-To: <67312@nixpkgs.nixlore.dev>
+References: <67312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67320#issuecomment-524166259
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67312#issuecomment-524166407
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this might cause a regression on non-`gnome-session` systems if I read the code correctly in this late hour.
+Ahh this is unexpected because profile.d scripts are sourced before the bashrc file and PROMPT_COMMAND setting.
 
-Previously, [`/etc/xdg/autostart/at-spi-dbus-bus.desktop`](https://gitlab.gnome.org/GNOME/at-spi2-core/blob/00bb7be3d6d33cac059597f48526397cf46e448b/bus/at-spi-dbus-bus.desktop.in) would launch `at-spi-bus-launcher` with `--launch-immediately` flag. The launcher would then, in the absence of `gsettings-desktop-schemas` [decide to enable the accessibility](https://gitlab.gnome.org/GNOME/at-spi2-core/blob/00bb7be3d6d33cac059597f48526397cf46e448b/bus/at-spi-bus-launcher.c#L839-844) since it was told to launch immediately.
+I'm not sure what to do to make this run earlier but still only for interactive.
 
-After this, we will always rely on the setting value (unless the launcher is run manually with `--a11y=1`).
+Edit: I think this will make it happen first
+```diff
+diff --git a/nixos/modules/config/vte.nix b/nixos/modules/config/vte.nix
+index 9024ceddaee..d4a8c926fef 100644
+--- a/nixos/modules/config/vte.nix
++++ b/nixos/modules/config/vte.nix
+@@ -42,7 +42,7 @@ in
+ 
+   config = mkMerge [
+     (mkIf config.programs.bash.vteIntegration {
+-      programs.bash.interactiveShellInit = vteInitSnippet;
++      programs.bash.interactiveShellInit = mkBefore vteInitSnippet;
+     })
+ 
+     (mkIf config.programs.zsh.vteIntegration {
+
+```
+
+@romildo Can you check if that works for you?
+Also, you should update your config to include `$(__vte_osc7)` in your prompt.
