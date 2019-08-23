@@ -1,15 +1,37 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 8.1.1547 -> 8.1.1866
-Date: Fri, 23 Aug 2019 17:51:16 +0000
-Message-ID: <67157.c524404856@nixpkgs.nixlore.dev>
-In-Reply-To: <67157@nixpkgs.nixlore.dev>
-References: <67157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.ppx_tools_versioned: 5.1 -> 5.2.3
+Date: Fri, 23 Aug 2019 17:56:22 +0000
+Message-ID: <67361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67157#issuecomment-524404856
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67361
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkral these packages just failed as a dependency, trying to figure out they are just broken in the tree or because of this update.
+###### Motivation for this change
+
+Compatibility with OCaml 4.08.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67361
+base-commit: a8d3aebdce8a2ffb0134fac33e2e9da18aebeb06
