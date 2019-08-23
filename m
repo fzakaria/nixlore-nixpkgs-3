@@ -1,25 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Change ISO image defaults
-Date: Fri, 23 Aug 2019 00:09:10 +0000
-Message-ID: <67305.rc316932701@nixpkgs.nixlore.dev>
-In-Reply-To: <67305.patch.04bd834d691a@nixpkgs.nixlore.dev>
-References: <67305@nixpkgs.nixlore.dev> <67305.patch.04bd834d691a@nixpkgs.nixlore.dev>
+Subject: Using PROMP_COMMAND in programs.bash.promptInit stopped working in vte terminals
+Date: Fri, 23 Aug 2019 00:14:04 +0000
+Message-ID: <67312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67305#discussion_r316932701
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67312
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
-> @@ -13,9 +13,7 @@ with lib;
->        enable = true;
->        enableQt4Support = false;
->      };
-> -
-> -    # Enable touchpad support for many laptops.
-> -    synaptics.enable = true;
-> +    libinput.enable = true;
+After the changes in https://github.com/NixOS/nixpkgs/pull/66990 my bash prompt stopped working. It is set in `configuration.nix` with `programs.bash.promptInit`. It sets the environment variable `PROMPT_COMMAND`.
 
-There's an issue here. The plasma5 module doesn't enable `libinput` so it will be inconsistent for users who install NixOS and use Plasma5.
+It happens that `${pkgs.vte}/etc/profile.d/vte.sh`, now automatically run for vte terminals, also sets `PROMPT_COMMAND`,  but does not preserve any previous value it may have. As a consequence the setting done in `programs.bash.promptInit` is discarded by `${pkgs.vte}/etc/profile.d/vte.sh`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67312
