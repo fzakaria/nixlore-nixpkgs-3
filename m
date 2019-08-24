@@ -1,53 +1,37 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/shell: hardcode coreutils stat
-Date: Sat, 24 Aug 2019 02:18:33 +0000
-Message-ID: <67372.patch.1ff5606a30f9@nixpkgs.nixlore.dev>
-In-Reply-To: <67372@nixpkgs.nixlore.dev>
-References: <67372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bcachefs/update-6
+Date: Sat, 24 Aug 2019 02:41:53 +0000
+Message-ID: <67373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67372/commits/1ff5606a30f9f1a4fa741a026f6b7322708c8027
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67373
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not all stat implementations support the -c (--printf) argument.
-Specifically, busybox stat does not work with it. To avoid conflicts,
-just use the absolute path to coreutils.
+College starting soon but I'll try to keep the regular updates.
 
-Fixes #67247
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- nixos/modules/programs/shell.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/programs/shell.nix b/nixos/modules/programs/shell.nix
-index b7f7b91b5fbe..47f3e38893c3 100644
---- a/nixos/modules/programs/shell.nix
-+++ b/nixos/modules/programs/shell.nix
-@@ -1,6 +1,6 @@
- # This module defines a standard configuration for NixOS shells.
- 
--{ config, lib, ... }:
-+{ config, lib, pkgs, ... }:
- 
- with lib;
- 
-@@ -12,7 +12,7 @@ with lib;
-       ''
-         # Set up the per-user profile.
-         mkdir -m 0755 -p "$NIX_USER_PROFILE_DIR"
--        if [ "$(stat -c '%u' "$NIX_USER_PROFILE_DIR")" != "$(id -u)" ]; then
-+        if [ "$(${pkgs.coreutils}/bin/stat -c '%u' "$NIX_USER_PROFILE_DIR")" != "$(id -u)" ]; then
-             echo "WARNING: the per-user profile dir $NIX_USER_PROFILE_DIR should belong to user id $(id -u)" >&2
-         fi
- 
-@@ -34,7 +34,7 @@ with lib;
-           # Create the per-user garbage collector roots directory.
-           NIX_USER_GCROOTS_DIR="/nix/var/nix/gcroots/per-user/$USER"
-           mkdir -m 0755 -p "$NIX_USER_GCROOTS_DIR"
--          if [ "$(stat -c '%u' "$NIX_USER_GCROOTS_DIR")" != "$(id -u)" ]; then
-+          if [ "$(${pkgs.coreutils}/bin/stat -c '%u' "$NIX_USER_GCROOTS_DIR")" != "$(id -u)" ]; then
-               echo "WARNING: the per-user gcroots dir $NIX_USER_GCROOTS_DIR should belong to user id $(id -u)" >&2
-           fi
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/67373
+base-commit: aff3036a6f92100bbcea0004316ade4dfae06cf4
