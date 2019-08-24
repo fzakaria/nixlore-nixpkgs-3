@@ -1,15 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Add note about possible cause of rebase onto master failing
-Date: Wed, 07 Aug 2019 21:14:34 +0000
-Message-ID: <27292.c519271696@nixpkgs.nixlore.dev>
-In-Reply-To: <27292@nixpkgs.nixlore.dev>
-References: <27292@nixpkgs.nixlore.dev>
+Subject: Re: Consider changing `nixpkgs-overlays` to a list of paths
+Date: Sat, 24 Aug 2019 23:50:51 +0000
+Message-ID: <27065.c524588858@nixpkgs.nixlore.dev>
+In-Reply-To: <27065@nixpkgs.nixlore.dev>
+References: <27065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27292#issuecomment-519271696
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27065#issuecomment-524588858
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this pull request, please?
+Guys you can fetchGit import
+![image](https://user-images.githubusercontent.com/11599075/63643848-abdbf500-c6da-11e9-941a-05697ae25d67.png)
+this is my .config/nixpkgs/overlay.nix
+and i just have `nixpkgs.overlays = import thatfile;`
+Edit: just noticed, sorry for the necrobump
