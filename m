@@ -1,15 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megasync: use qt5's mkDerivation
-Date: Sat, 24 Aug 2019 22:24:32 +0000
-Message-ID: <67406.merged.1566685472@nixpkgs.nixlore.dev>
-In-Reply-To: <67406@nixpkgs.nixlore.dev>
-References: <67406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gnome3: fix default background setting
+Date: Sat, 24 Aug 2019 22:33:20 +0000
+Message-ID: <67407.r279313059@nixpkgs.nixlore.dev>
+In-Reply-To: <67407@nixpkgs.nixlore.dev>
+References: <67407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67407#pullrequestreview-279313059
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f395d6faea137450cc427356154bf261534aa33.
+Approved.
+
+LGTM, don't see that warning for grilo anymore.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
