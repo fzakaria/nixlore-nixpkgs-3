@@ -1,34 +1,37 @@
-From: "bcardiff" <bcardiff@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] crystal: init at 0.29.0
-Date: Fri, 23 Aug 2019 22:17:33 +0000
-Message-ID: <63725.rc317318818@nixpkgs.nixlore.dev>
-In-Reply-To: <63725.patch.f21aa0995b21@nixpkgs.nixlore.dev>
-References: <63725@nixpkgs.nixlore.dev> <63725.patch.f21aa0995b21@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2019 06:40:03 +0000
+Message-ID: <63725.c524525893@nixpkgs.nixlore.dev>
+In-Reply-To: <63725@nixpkgs.nixlore.dev>
+References: <63725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63725#discussion_r317318818
-X-GitHub-Login: bcardiff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63725#issuecomment-524525893
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-> @@ -1,11 +1,11 @@
-> [...]
->  , boehmgc, libatomic_ops, pcre, libevent, libiconv, llvm, clang, which, zlib }:
->  
->  # We need multiple binaries as a given binary isn't always able to build
-> -# (even slightly) older or newer version.
-> +# (even slightly) older or newer versions.
->  # - 0.26.1 can build 0.25.x and 0.26.x but not 0.27.x
-> -# - 0.27.2 can build 0.27.x but not 0.25.x and 0.26.x
-> +# - 0.27.2 can build 0.27.x but not 0.25.x, 0.26.x and 0.29.x
+Answering out of order, as that makes things a little easier to follow (for me at least).
 
-I'm intrigued by how crystal is starting to become maintained in nixpkgs.
+>   But from what I "understand" from the formula after a first version of the
+>   compiler got into nix the new ones are built after it. Having a new
+>   lineage. Am I right?
 
-Is there are stable change to be done once a new version is released?
+No - the previous versions of "our" compiler are not used for building crystal - we use the binary distribution. If the latest binary we have is not able to, we will simply bump the binary to the latest and then use that.
 
-Usually the last `0.m.p` version should be used to build any `0.(m+1).q` version. That is how Crystal releases works. That is the rule that should be followed since the compiler is bootstrapped. Although in the past there were some hiccups with this rule.
+>   That is how Crystal releases works. That is the rule that should
+>   be followed since the compiler is bootstrapped.
 
-In brew, when `0.m.p` is released we built that tag using the GitHub binary release of the latest `0.m-1.q` version.
-But from what I "understand" from the formula after a first version of the compiler got into nix the new ones are built after it. Having a new lineage. Am I right?
+Is it an issue that we don't do it that way?
+
+>   Is there are stable change to be done once a new version is released?
+
+It's always a balancing act between the number of packages we are interested in carrying and what the needs of the users are.
+
+Basically, how I do it is this way:
+
+- when stable is branched off from unstable (near a release of NixOS), this is the version that will stay for the lifetime of stable (6 months until the next stable).
+- in unstable we have at minimum the latest version plus whatever version was in the last stable.
+
+We don't backport new crystal versions to stable. Although it's trivial to do, backports are reserved for security fixes.
