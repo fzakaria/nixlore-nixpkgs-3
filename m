@@ -1,73 +1,66 @@
-From: "Nikita Uvarov" <uv.nikita@gmail.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] nixos/containers: fix imperative containers
-Date: Sat, 24 Aug 2019 05:24:10 +0000
-Message-ID: <67375.patch.578d712af46c@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] tw-rs: remove
+Date: Sat, 24 Aug 2019 05:24:11 +0000
+Message-ID: <67375.patch.f651422a25bc@nixpkgs.nixlore.dev>
 In-Reply-To: <67375@nixpkgs.nixlore.dev>
 References: <67375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375/commits/578d712af46c7569f6c7c02a0a7a1ca51a6b6d89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375/commits/f651422a25bc8d130baa26c68c7ed8fe074e2b5d
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #67174.
+Dead project, broken with openssl 1.1
 ---
- nixos/modules/virtualisation/containers.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/misc/tw-rs/default.nix     | 26 --------------------------
+ pkgs/top-level/all-packages.nix |  2 --
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 pkgs/misc/tw-rs/default.nix
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index e1a91f7704e7..b65374c92577 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -70,7 +70,7 @@ let
-   startScript = cfg:
-     ''
-       mkdir -p -m 0755 "$root/etc" "$root/var/lib"
--      mkdir -p -m 0700 "$root/var/lib/private" "$root/root"
-+      mkdir -p -m 0700 "$root/var/lib/private" "$root/root" /run/containers
-       if ! [ -e "$root/etc/os-release" ]; then
-         touch "$root/etc/os-release"
-       fi
-@@ -248,7 +248,7 @@ let
+diff --git a/pkgs/misc/tw-rs/default.nix b/pkgs/misc/tw-rs/default.nix
+deleted file mode 100644
+index 50fa1a9ef0ee..000000000000
+--- a/pkgs/misc/tw-rs/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, perl, zlib, openssl, curl }:
+-
+-rustPlatform.buildRustPackage rec {
+-  name = "tw-rs-${version}";
+-  version = "0.1.26";
+-
+-  src = fetchFromGitHub {
+-    owner = "vmchale";
+-    repo = "tw-rs";
+-    rev = "${version}";
+-    sha256 = "1s1gk2wcs3792gdzrngksczz3gma5kv02ni2jqrhib8l6z8mg9ia";
+-    };
+-
+-  buildInputs = [ perl zlib openssl ]
+-    ++ stdenv.lib.optional stdenv.isDarwin curl;
+-
+-  cargoSha256 = "00v0b2vjal1dar4kwqk246k44mjyi1zp18hyj15dsww2972bm3b7";
+-
+-  meta = with stdenv.lib; {
+-    description = "Twitter command-line interface written in rust";
+-    homepage = https://github.com/vmchale/tw-rs;
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ vmchale ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b2aad119da9..f22a4f424525 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24692,8 +24692,6 @@ in
  
-     Type = "notify";
+   fpm2 = callPackage ../tools/security/fpm2 { };
  
--    RuntimeDirectory = [ "containers" ] ++ lib.optional cfg.ephemeral "containers/%i";
-+    RuntimeDirectory = lib.optional cfg.ephemeral "containers/%i";
+-  tw-rs = callPackage ../misc/tw-rs { };
+-
+   simplenote = callPackage ../applications/misc/simplenote { };
  
-     # Note that on reboot, systemd-nspawn returns 133, so this
-     # unit will be restarted. On poweroff, it returns 0, so the
-@@ -683,8 +683,15 @@ in
-     unit = {
-       description = "Container '%i'";
- 
-+      unitConfig.RequiresMountsFor = "/var/lib/containers/%i";
-+
-       path = [ pkgs.iproute ];
- 
-+      environment = {
-+        root = "/var/lib/containers/%i";
-+        INSTANCE = "%i";
-+      };
-+
-       preStart = preStartScript dummyConfig;
- 
-       script = startScript dummyConfig;
-@@ -722,14 +729,13 @@ in
-             }
-           else {});
-         in
--          unit // {
-+          recursiveUpdate unit {
-             preStart = preStartScript containerConfig;
-             script = startScript containerConfig;
-             postStart = postStartScript containerConfig;
-             serviceConfig = serviceDirectives containerConfig;
-             unitConfig.RequiresMountsFor = lib.optional (!containerConfig.ephemeral) "/var/lib/containers/%i";
-             environment.root = if containerConfig.ephemeral then "/run/containers/%i" else "/var/lib/containers/%i";
--            environment.INSTANCE = "%i";
-           } // (
-           if containerConfig.autoStart then
-             {
+   hy = callPackage ../development/interpreters/hy {};
