@@ -1,15 +1,21 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel : init at 4.11.7
-Date: Sat, 24 Aug 2019 18:34:11 +0000
-Message-ID: <67357.r279282628@nixpkgs.nixlore.dev>
-In-Reply-To: <67357@nixpkgs.nixlore.dev>
-References: <67357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cm256cc: init at 1.0.5
+Date: Sat, 24 Aug 2019 18:39:20 +0000
+Message-ID: <67403.rc317371081@nixpkgs.nixlore.dev>
+In-Reply-To: <67403.patch.5cc3c3a399cb@nixpkgs.nixlore.dev>
+References: <67403@nixpkgs.nixlore.dev> <67403.patch.5cc3c3a399cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67357#pullrequestreview-279282628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67403#discussion_r317371081
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/cm256cc/default.nix b/pkgs/development/libraries/cm256cc/default.nix
+> @@ -0,0 +1,21 @@
+> +{stdenv, fetchFromGitHub, cmake, boost}:
+
+```suggestion
+{ stdenv, fetchFromGitHub, cmake, boost } :
+```
