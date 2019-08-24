@@ -1,17 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripasso-cursive: init unstable at 2019-08-27
-Date: Sat, 24 Aug 2019 17:30:41 +0000
-Message-ID: <67402.r279304860@nixpkgs.nixlore.dev>
-In-Reply-To: <67402@nixpkgs.nixlore.dev>
-References: <67402@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud update: General error: 1 no such table: oc_appconfig
+Date: Sat, 24 Aug 2019 17:31:12 +0000
+Message-ID: <67323.c524567850@nixpkgs.nixlore.dev>
+In-Reply-To: <67323@nixpkgs.nixlore.dev>
+References: <67323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67402#pullrequestreview-279304860
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67323#issuecomment-524567850
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ok, I just had a closer look at the isntaller's code and the NixOS module, to track down the actual issue I have the following questions:
 
-Some small changes noted inline
+* Which tables exist in your Nextcloud database? (`oc_appconfig` isn't something new, so I doubt that this is due to a broken migration currently)
+* Which tableprefix is set? (if left empty or not declared, `oc_` is used by Nextcloud)
+* Is it possible to give some more information about the stuff in `/var/lib/nextcloud/config/{,override.}config.php`? (Without secrets etc. of course)
