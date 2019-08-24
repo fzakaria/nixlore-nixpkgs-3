@@ -1,15 +1,24 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] netcdf4:init at 1.5.1.2
-Date: Sat, 24 Aug 2019 21:40:39 +0000
-Message-ID: <67338.c524582783@nixpkgs.nixlore.dev>
-In-Reply-To: <67338@nixpkgs.nixlore.dev>
-References: <67338@nixpkgs.nixlore.dev>
+Subject: angr
+Date: Sat, 24 Aug 2019 21:40:40 +0000
+Message-ID: <67413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#issuecomment-524582783
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67413
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And by the way, thanks for your first PR to `nixpkgs` and welcome in the community !
+**Project description**
+angr is a python framework for analyzing binaries. It combines both static and dynamic symbolic ("concolic") analysis, making it applicable to a variety of tasks.
+
+**Metadata**
+
+* homepage URL: https://angr.io/
+* source URL: https://github.com/angr
+* license: bsd2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67413
