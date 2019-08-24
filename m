@@ -1,111 +1,82 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] gthree: unstable-2019-10-21
-Date: Sat, 24 Aug 2019 05:24:47 +0000
-Message-ID: <67375.patch.144ac2bd16d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] gnome-hexgl: init at unstable-2019-08-21
+Date: Sat, 24 Aug 2019 05:24:48 +0000
+Message-ID: <67375.patch.80354ee31404@nixpkgs.nixlore.dev>
 In-Reply-To: <67375@nixpkgs.nixlore.dev>
 References: <67375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375/commits/144ac2bd16d8c4dc829b6a971679d952bf415d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375/commits/80354ee31404243bafc7a17b9c1bf6b46ea7ec08
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gthree/default.nix | 72 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/libraries/gthree/default.nix
+ pkgs/games/gnome-hexgl/default.nix | 43 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/games/gnome-hexgl/default.nix
 
-diff --git a/pkgs/development/libraries/gthree/default.nix b/pkgs/development/libraries/gthree/default.nix
+diff --git a/pkgs/games/gnome-hexgl/default.nix b/pkgs/games/gnome-hexgl/default.nix
 new file mode 100644
-index 000000000000..6588b8ab4407
+index 000000000000..7a720239182d
 --- /dev/null
-+++ b/pkgs/development/libraries/gthree/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/games/gnome-hexgl/default.nix
+@@ -0,0 +1,43 @@
 +{ stdenv
 +, fetchFromGitHub
-+, fetchpatch
 +, ninja
 +, meson
 +, pkgconfig
-+, gobject-introspection
-+, gtk-doc
-+, docbook_xsl
-+, docbook_xml_dtd_43
-+, glib
-+, gtk3
-+, graphene
++, gthree
++, gsound
 +, epoxy
-+, json-glib
++, gtk3
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "gthree";
++  pname = "gnome-hexgl";
 +  version = "unstable-2019-08-21";
-+
-+  outputs = [ "out" "dev" "devdoc" ];
 +
 +  src = fetchFromGitHub {
 +    owner = "alexlarsson";
-+    repo = "gthree";
-+    rev = "dac46b0f35e29319c004c7e17b5f345ef4c04cb8";
-+    sha256 = "16ixis2g04000zffm44s7ir64vn3byz9a793g2s76aasqybl86i2";
++    repo = "gnome-hexgl";
++    rev = "c6edde1250b830c7c8ee738905cb39abef67d4a6";
++    sha256 = "17j236damqij8n4a37psvkfxbbc18yw03s3hs0qxgfhl4671wf6z";
 +  };
-+
-+  patches = [
-+    # correctly declare json-glib in .pc file
-+    # https://github.com/alexlarsson/gthree/pull/61
-+    (fetchpatch {
-+      url = https://github.com/alexlarsson/gthree/commit/784b1f20e0b6eb15f113a51f74c2cba871249861.patch;
-+      sha256 = "07vxafaxris5a98w751aw04nlw0l45np1lba08xd16wdzmkadz0x";
-+    })
-+  ];
 +
 +  nativeBuildInputs = [
 +    ninja
 +    meson
 +    pkgconfig
-+    gtk-doc
-+    docbook_xsl
-+    docbook_xml_dtd_43
-+    gobject-introspection
 +  ];
 +
 +  buildInputs = [
++    gthree
++    gsound
 +    epoxy
-+  ];
-+
-+  propagatedBuildInputs = [
-+    glib
 +    gtk3
-+    graphene
-+    json-glib
-+  ];
-+
-+  mesonFlags = [
-+    "-Dgtk_doc=${if stdenv.isDarwin then "false" else "true"}"
 +  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "GObject/GTK port of three.js";
-+    homepage = https://github.com/alexlarsson/gthree;
++    description = "Gthree port of HexGL";
++    homepage = https://github.com/alexlarsson/gnome-hexgl;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jtojnar ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bee89911fa55..9edc83ea9080 100644
+index 9edc83ea9080..ad3db7aa99a7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1690,6 +1690,8 @@ in
+@@ -9485,6 +9485,8 @@ in
  
-   gsctl = callPackage ../applications/misc/gsctl { };
+   gnome-desktop-testing = callPackage ../development/tools/gnome-desktop-testing {};
  
-+  gthree = callPackage ../development/libraries/gthree { };
++  gnome-hexgl = callPackage ../games/gnome-hexgl {};
 +
-   gti = callPackage ../tools/misc/gti { };
+   gnome-usage = callPackage ../applications/misc/gnome-usage {};
  
-   hdate = callPackage ../applications/misc/hdate { };
+   gnome-latex = callPackage ../applications/editors/gnome-latex/default.nix { };
