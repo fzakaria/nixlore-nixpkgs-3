@@ -1,15 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mongodb: 3.4.10 -> 4.0.12
-Date: Tue, 20 Aug 2019 23:00:11 +0000
-Message-ID: <40082.c523227502@nixpkgs.nixlore.dev>
-In-Reply-To: <40082@nixpkgs.nixlore.dev>
-References: <40082@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2019 08:26:56 +0000
+Message-ID: <40082.rc317350199@nixpkgs.nixlore.dev>
+In-Reply-To: <40082.rc313978569@nixpkgs.nixlore.dev>
+References: <40082@nixpkgs.nixlore.dev> <40082.rc313978569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082#issuecomment-523227502
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082#discussion_r317350199
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my perspective we're almost out of time on this. The freeze is coming and this is *very* important to merge. Thank you **so** much @jarjee for your work on this! I'm planning on merging this in about a weeks time. Hopefully everything at that point will be acceptable to all parties involved. @offlinehacker if the tests are modified to your specification will you be satisfied?
+> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+> @@ -97,9 +105,10 @@ in stdenv.mkDerivation rec {
+>    meta = {
+>      description = "A scalable, high-performance, open source NoSQL database";
+>      homepage = http://www.mongodb.org;
+> -    license = licenses.agpl3;
+> +    license = licenses.sspl;
+
+In that case, I’d be inclined to either not offer patch versions after that date, or to at least continue to offer the last free version.
