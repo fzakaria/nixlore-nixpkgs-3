@@ -1,19 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
-Date: Sat, 24 Aug 2019 08:18:54 +0000
-Message-ID: <66540.c524531414@nixpkgs.nixlore.dev>
-In-Reply-To: <66540@nixpkgs.nixlore.dev>
-References: <66540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] glibc: 2.27 -> 2.30 WIP
+Date: Sat, 24 Aug 2019 08:49:57 +0000
+Message-ID: <66528.c524533469@nixpkgs.nixlore.dev>
+In-Reply-To: <66528@nixpkgs.nixlore.dev>
+References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#issuecomment-524531414
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528#issuecomment-524533469
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This definitely looks better. However, I'm not sold on the premise that the warning is completely safe. Can you provide some more evidence of this?
+Spent few hours debugging `libunistring` tests, for now no luck, seems like failures are related to gnulib version used in this lib. I've disabled tests for now.
 
-Furthermore I'm not sure I like making the old libevent version local to this drv. We might want to keep it in top-level, alongside the newer one. It is still maintained as far as I know.
-
-I'll try and invite some more people to weigh in as well, I don't feel completely comfortable making these calls on my own. :)
+Did rebase, also added latest work from #66748.
