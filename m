@@ -1,15 +1,15 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netdata temperature plugin broken
-Date: Wed, 21 Aug 2019 23:31:11 +0000
-Message-ID: <59287.closed.1566430271@nixpkgs.nixlore.dev>
-In-Reply-To: <59287@nixpkgs.nixlore.dev>
-References: <59287@nixpkgs.nixlore.dev>
+Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
+Date: Sat, 24 Aug 2019 19:04:47 +0000
+Message-ID: <59364.c524573701@nixpkgs.nixlore.dev>
+In-Reply-To: <59364@nixpkgs.nixlore.dev>
+References: <59364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59287
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-524573701
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@onixie master address needs to be a hostname, not an IP
