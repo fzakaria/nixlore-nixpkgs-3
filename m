@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compton: 7 -> 7.2
-Date: Sat, 24 Aug 2019 08:41:40 +0000
-Message-ID: <66704.merged.1566636100@nixpkgs.nixlore.dev>
-In-Reply-To: <66704@nixpkgs.nixlore.dev>
-References: <66704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antlr4: 4.7.1 -> 4.7.2
+Date: Sat, 24 Aug 2019 10:07:27 +0000
+Message-ID: <66643.c524538443@nixpkgs.nixlore.dev>
+In-Reply-To: <66643@nixpkgs.nixlore.dev>
+References: <66643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66643#issuecomment-524538443
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fce7cfc2a5581014eddad1a82315a3772c4d66bf.
+@GrahamcOfBorg build antlr4 mysqlWorkbench python27Packages.antlr4-python2-runtime python27Packages.azure-cli-core python37Packages.antlr4-python3-runtime python37Packages.azure-cli-core
