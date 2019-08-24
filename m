@@ -1,37 +1,35 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ripasso-cursive: init unstable at 2019-08-27
-Date: Sat, 24 Aug 2019 16:14:36 +0000
-Message-ID: <67402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sgo
+Date: Sat, 24 Aug 2019 16:14:37 +0000
+Message-ID: <67402.patch.441f10cdaf89@nixpkgs.nixlore.dev>
+In-Reply-To: <67402@nixpkgs.nixlore.dev>
+References: <67402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67402/commits/441f10cdaf89eaac92d1b991185e324e4dd6eb1e
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Ripasso is a simple password manager written in Rust, compatible with password-store repos.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @adisbladis
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67402
-base-commit: 07054b42d8c49c2f4fcd71f666837ae2350f235d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 64836b746e04..17e39e2dc4cc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5656,6 +5656,12 @@
+     githubId = 918365;
+     name = "Stefan Frijters";
+   };
++  sgo = {
++    email = "stig@stig.io";
++    github = "stigtsp";
++    githubId = 75371;
++    name = "Stig Palmquist";
++  };
+   sgraf = {
+     email = "sgraf1337@gmail.com";
+     github = "sgraf812";
