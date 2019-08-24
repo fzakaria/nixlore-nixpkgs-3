@@ -1,36 +1,49 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Vika" <kisik21@fireburn.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Merge openssl 1.1 into staging
-Date: Sat, 24 Aug 2019 05:23:50 +0000
-Message-ID: <67375@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] freetalk: fixed cross-compilation
+Date: Sat, 24 Aug 2019 05:23:51 +0000
+Message-ID: <67375.patch.bed7172639b9@nixpkgs.nixlore.dev>
+In-Reply-To: <67375@nixpkgs.nixlore.dev>
+References: <67375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375/commits/bed7172639b93005265a9d064ceaa51e4307ac4f
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-openssl 1.1 has been merged into master since it had its own hydra jobset. That means we need to merge it into staging. I'm making this PR so @GrahamcOfBorg can evaluate it, to check if I haven't made any silly mistakes while fixing merge conflicts (lots of them because of the pname change).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Some build-time and run-time dependencies were mixed. I put them in a right place!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67375
-base-commit: 2e1f99061eca2733eef2eedc0a6d22b13d24b592
+ .../instant-messengers/freetalk/default.nix           | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/freetalk/default.nix b/pkgs/applications/networking/instant-messengers/freetalk/default.nix
+index 2c27853c9442..ea793e3c0aac 100644
+--- a/pkgs/applications/networking/instant-messengers/freetalk/default.nix
++++ b/pkgs/applications/networking/instant-messengers/freetalk/default.nix
+@@ -1,9 +1,7 @@
+ { stdenv, fetchFromGitHub
+ , guile, pkgconfig, glib, loudmouth, gmp, libidn, readline, libtool
+ , libunwind, ncurses, curl, jansson, texinfo
+-, automake, autoconf
+-}:
+-
++, automake, autoconf }:
+ stdenv.mkDerivation rec {
+   name = "freetalk-${version}";
+   version = "4.1";
+@@ -19,11 +17,10 @@ stdenv.mkDerivation rec {
+     ./autogen.sh
+   '';
+ 
+- nativeBuildInputs = [ pkgconfig ];
+- buildInputs = [
++  nativeBuildInputs = [ pkgconfig texinfo autoconf automake ];
++  buildInputs = [
+     guile glib loudmouth gmp libidn readline libtool
+-    libunwind ncurses curl jansson texinfo
+-    autoconf automake
++    libunwind ncurses curl jansson
+   ];
+ 
+   meta = with stdenv.lib; {
