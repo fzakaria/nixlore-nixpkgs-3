@@ -1,21 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/ofono: various improvements
-Date: Sat, 24 Aug 2019 19:34:41 +0000
-Message-ID: <67358.r279308553@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2019 19:37:43 +0000
+Message-ID: <67358.merged.1566675463@nixpkgs.nixlore.dev>
 In-Reply-To: <67358@nixpkgs.nixlore.dev>
 References: <67358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67358#pullrequestreview-279308553
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67358
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Everything LGTM, I'm assuming the patch in ofono will be maintained downstream.
-
-Currently can't test the integration.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Merged into master as edcecfee0032110738005e486ff40325e5b08e9e.
