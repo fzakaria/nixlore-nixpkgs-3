@@ -1,15 +1,17 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.36.0 -> 1.37.0
-Date: Fri, 23 Aug 2019 22:47:21 +0000
-Message-ID: <66714.c524484884@nixpkgs.nixlore.dev>
-In-Reply-To: <66714@nixpkgs.nixlore.dev>
-References: <66714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] selinux: 2.7 -> 2.9
+Date: Sat, 24 Aug 2019 03:52:57 +0000
+Message-ID: <66748.c524516329@nixpkgs.nixlore.dev>
+In-Reply-To: <66748@nixpkgs.nixlore.dev>
+References: <66748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66714#issuecomment-524484884
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748#issuecomment-524516329
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why was this closed?
+@lblasc I hope this gets merged soon. Unfortunately I'm not familiar enough to know all the implications and merge this. From a quick glance it looks fine. Thanks for your work on this.
+
+@veprbl are you familiar enough to sign off and merge this?
