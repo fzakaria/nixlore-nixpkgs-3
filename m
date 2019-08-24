@@ -1,27 +1,27 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel : init at 4.11.7
-Date: Sat, 24 Aug 2019 18:40:01 +0000
-Message-ID: <67357.rc317371090@nixpkgs.nixlore.dev>
-In-Reply-To: <67357.rc317351470@nixpkgs.nixlore.dev>
-References: <67357@nixpkgs.nixlore.dev> <67357.rc317351470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cm256cc: init at 1.0.5
+Date: Sat, 24 Aug 2019 18:40:34 +0000
+Message-ID: <67403.rc317371107@nixpkgs.nixlore.dev>
+In-Reply-To: <67403.patch.5cc3c3a399cb@nixpkgs.nixlore.dev>
+References: <67403@nixpkgs.nixlore.dev> <67403.patch.5cc3c3a399cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67357#discussion_r317371090
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67403#discussion_r317371107
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    sha256 = "05vijflnydl10l0h7ib6pwi06fmg6k740vcbkm0g5293s2z85j14";
-> +    fetchSubmodules = false;
-> +  };
-> +  nativeBuildInputs = [ cmake pkgconfig ];
-> +  buildInputs = [
-> +    glew opencv3 libusb boost libopus limesuite libav libiio libpulseaudio
-> +    qtbase qtwebsockets qtmultimedia wrapQtAppsHook
-> +    fftw fftwFloat
+> diff --git a/pkgs/development/libraries/cm256cc/default.nix b/pkgs/development/libraries/cm256cc/default.nix
+> @@ -0,0 +1,21 @@
+> +{stdenv, fetchFromGitHub, cmake, boost}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "cm256cc";
+> +  version = "1.0.5";
 
-Huh i actually don't, fixed
+```suggestion
+  version = "1.0.5";
+  
+  src = fetchFromGitHub {
+```
