@@ -1,17 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] netcdf4:init at 1.5.1.2
-Date: Sat, 24 Aug 2019 21:31:32 +0000
-Message-ID: <67338.c524582320@nixpkgs.nixlore.dev>
-In-Reply-To: <67338@nixpkgs.nixlore.dev>
-References: <67338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cm256cc: init at 1.0.5
+Date: Sat, 24 Aug 2019 21:31:58 +0000
+Message-ID: <67403.merged.1566682318@nixpkgs.nixlore.dev>
+In-Reply-To: <67403@nixpkgs.nixlore.dev>
+References: <67403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#issuecomment-524582320
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67403
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me (overall), I'll give it a try when possible (it might take time).
-
-Did you try to see if the tests can be re-enabled?
+Merged into master as 12bf3d2eef7e918f88acd06a2ebe40f7d30419d6.
