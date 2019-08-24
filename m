@@ -1,10 +1,12 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nmap: update clang specific patch
-Date: Sat, 24 Aug 2019 05:04:12 +0000
-Message-ID: <67374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nmap: update clang specific patch
+Date: Sat, 24 Aug 2019 05:04:13 +0000
+Message-ID: <67374.patch.de1e3c9aee11@nixpkgs.nixlore.dev>
+In-Reply-To: <67374@nixpkgs.nixlore.dev>
+References: <67374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67374/commits/de1e3c9aee11f35fc35f813add4a6d52e2d1df2b
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +16,25 @@ The upstream PR had two parts: adding a missing include and resolving
 an ambiguous reference. The upstream project fixed the first but not
 the second. We still need the second part, so extract it by filtering
 the patch.
-
-###### Motivation for this change
-
-Fixes #67223
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @thoughtpolice @fpletz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67374
-base-commit: 4aa6cc3de1a50cb0d1f960e74f2a1f2a47e9cdf2
+ pkgs/tools/security/nmap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
+index bf9c7a4fc461..1b66dab35c8f 100644
+--- a/pkgs/tools/security/nmap/default.nix
++++ b/pkgs/tools/security/nmap/default.nix
+@@ -31,11 +31,11 @@ in stdenv.mkDerivation rec {
+     ++ optionals stdenv.cc.isClang [(
+       # Fixes a compile error due an ambiguous reference to bind(2) in
+       # nping/EchoServer.cc, which is otherwise resolved to std::bind.
+-      # Also fixes a missing include.
+       # https://github.com/nmap/nmap/pull/1363
+       fetchpatch {
+         url = "https://github.com/nmap/nmap/commit/5bbe66f1bd8cbd3718f5805139e2e8139e6849bb.diff";
+-        sha256 = "088r8ylpc9hachsxs4r17cqfa1ncyspbjvkc573lill7rk1r9m0s";
++        includes = [ "nping/EchoServer.cc" ];
++        sha256 = "0xcph9mycy57yryjg253frxyz87c4135rrbndlqw1400c8jxq70c";
+       }
+     )];
+ 
