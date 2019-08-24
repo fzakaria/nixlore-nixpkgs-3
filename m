@@ -1,18 +1,15 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-build -A ignore overlays
-Date: Sat, 24 Aug 2019 15:46:56 +0000
-Message-ID: <67397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssb-patchwork: 3.14.1 -> 3.16.2
+Date: Sat, 24 Aug 2019 15:47:31 +0000
+Message-ID: <67388.c524560826@nixpkgs.nixlore.dev>
+In-Reply-To: <67388@nixpkgs.nixlore.dev>
+References: <67388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67397
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67388#issuecomment-524560826
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so i have an overlay for sdrangel, and when doing nix-build -A sdrangel, it builds my overlay instead of the derivation i'm making in a nixpkgs fork
-
-It is annoying since i have to comment out my sdrangel overlay for testing in the meanwhile
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/67397
+Make sense.
