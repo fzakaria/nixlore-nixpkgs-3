@@ -1,27 +1,15 @@
 From: "ktor" <ktor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bcompare: init at 4.2.10.23938
-Date: Fri, 23 Aug 2019 15:47:09 +0000
-Message-ID: <62708.rc317193421@nixpkgs.nixlore.dev>
-In-Reply-To: <62708.rc308089698@nixpkgs.nixlore.dev>
-References: <62708@nixpkgs.nixlore.dev> <62708.rc308089698@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2019 10:22:07 +0000
+Message-ID: <62708.c524539263@nixpkgs.nixlore.dev>
+In-Reply-To: <62708@nixpkgs.nixlore.dev>
+References: <62708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708#discussion_r317193421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62708#issuecomment-524539263
 X-GitHub-Login: ktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    gdk_pixbuf
-> +    qt4
-> +    bzip2
-> +  ];
-> +
-> +  dontBuild = true;
-> +  dontConfigure = true;
-> +  dontPatchElf = true;
-
-done, thx!
+@worldofpeace all done, thx!
