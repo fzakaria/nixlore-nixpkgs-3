@@ -1,21 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dynomite: init at 0.6.15
-Date: Sat, 24 Aug 2019 10:19:33 +0000
-Message-ID: <67243.rc317353031@nixpkgs.nixlore.dev>
-In-Reply-To: <67243.patch.3ae55a270016@nixpkgs.nixlore.dev>
-References: <67243@nixpkgs.nixlore.dev> <67243.patch.3ae55a270016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add support for `js-unknown-ghcjs` -- for 19.03
+Date: Sat, 24 Aug 2019 10:20:08 +0000
+Message-ID: <67359.c524539157@nixpkgs.nixlore.dev>
+In-Reply-To: <67359@nixpkgs.nixlore.dev>
+References: <67359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67243#discussion_r317353031
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67359#issuecomment-524539157
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/dynomite.nix b/nixos/modules/services/cluster/dynomite.nix
-> @@ -0,0 +1,60 @@
-> +{ config, pkgs, lib, ... }: with lib; let
-> +  cfg = config.services.dynomite;
-> +  configFile = pkgs.writeText "dynomite.yaml" "${cfg.config}";
-
-You might be interested in https://github.com/NixOS/rfcs/pull/42.
+After some additional lengthy discussion with @luite, we'll try to use `asmjs-unknown-emscripten` and see if we can make that work.
