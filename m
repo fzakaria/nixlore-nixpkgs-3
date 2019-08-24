@@ -1,39 +1,20 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_testing_bcachefs: 5.1.2019.07.13 -> 5.1.2019.08.21
-Date: Sat, 24 Aug 2019 02:41:55 +0000
-Message-ID: <67373.patch.c8bd9ea77d25@nixpkgs.nixlore.dev>
-In-Reply-To: <67373@nixpkgs.nixlore.dev>
-References: <67373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-manager: 2.1.1 -> 3.1.0
+Date: Sat, 24 Aug 2019 03:16:56 +0000
+Message-ID: <67276.c524513166@nixpkgs.nixlore.dev>
+In-Reply-To: <67276@nixpkgs.nixlore.dev>
+References: <67276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67373/commits/c8bd9ea77d25cb16d396d32b5f8b150e61a4df3e
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67276#issuecomment-524513166
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Fails on `darwin` with.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 76a0ae2fcf1f..4516af19a4e7 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, fetchgit, fetchpatch, perl, buildLinux, ... } @ args:
- 
- buildLinux (args // rec {
--  version = "5.1.2019.07.13";
-+  version = "5.1.2019.08.21";
-   modDirVersion = "5.1.0";
- 
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs.git";
--    rev = "22776fe9902b0b06d6aa18cd4c7f0c5ad35a95fa";
--    sha256 = "0ly4vxawj8skh55c541zll3b8g6igiaq7aj33fklfjh0icmgzs60";
-+    rev = "ece184f718c2b678738bc2c42906e90eeb8ba7dc";
-+    sha256 = "08cbisgcww8fklpxwqkm2c8ddz0mm7v11ycp7ch0kalwdv2f81lr";
-   };
- 
-   extraConfig = "BCACHEFS_FS m";
+Those files don't exist in `yubikey-manager`, but they do in `pyscard` -- is that where you're seeing the failure?
+
+1) I should send the update to 1.9.9 (242f916d2ee638b606640974c7eb95cfb6536177 and follow-up 844420ec4c10c1504df35ffb1492fa1894714757), maybe that helps?
+2) pyscard patches the path to pcsclite's ".so" library-- does Darwin work without a similar substitution? Just curious :).
