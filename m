@@ -1,12 +1,12 @@
 From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdrangel : init at 4.11.7
-Date: Sat, 24 Aug 2019 15:07:18 +0000
-Message-ID: <67357.rc317364593@nixpkgs.nixlore.dev>
-In-Reply-To: <67357.rc317362684@nixpkgs.nixlore.dev>
-References: <67357@nixpkgs.nixlore.dev> <67357.rc317362684@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2019 15:14:52 +0000
+Message-ID: <67357.rc317364758@nixpkgs.nixlore.dev>
+In-Reply-To: <67357.rc317362330@nixpkgs.nixlore.dev>
+References: <67357@nixpkgs.nixlore.dev> <67357.rc317362330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67357#discussion_r317364593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67357#discussion_r317364758
 X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
 > @@ -0,0 +1,81 @@
 > [...]
-> +    src = fetchFromGitHub {
-> +      owner = "f4exb";
-> +      repo = "serialdv";
-> +      rev = "d5830fae715f4acffa2acec33539c3a11c17a1c9";
-> +      sha256 = "0swalyp8cbs7if6gxbcl7wf83ml8ch3k7ww4hws89rzpjvf070fr";
-> +    };
-> +    nativeBuildInputs = [ cmake ];
-> +  };
+> +  LD_LIBRARY_PATH = "${ocl-icd}/lib";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Software defined radio (SDR) software";
+> +    longDescription = ''
+> +        SDRangel is an Open Source Qt5 / OpenGL 3.0+ SDR and signal analyzer frontend to various hardware.
+> +    '';
+> +    homepage = https://github.com/f4exb/sdrangel;
 
-Also that's kinda annoying because i'm not in the maintainers list yet ^
+Oh ok then, can i make a PR where i just add myself as maintainer ?
