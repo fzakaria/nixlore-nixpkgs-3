@@ -1,10 +1,12 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.gnome-control-center: build with optimization
-Date: Sat, 24 Aug 2019 22:49:23 +0000
-Message-ID: <67415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.gnome-control-center: build with optimization
+Date: Sat, 24 Aug 2019 22:49:24 +0000
+Message-ID: <67415.patch.66d79312fd97@nixpkgs.nixlore.dev>
+In-Reply-To: <67415@nixpkgs.nixlore.dev>
+References: <67415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67415/commits/66d79312fd97c2ac0b250b5a4aacf1bb67b4ab80
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,23 @@ Content-Transfer-Encoding: 8bit
 See https://gitlab.gnome.org/GNOME/gnome-control-center/blob/3.32.2/meson.build#L69
 
 Must be done manually with plain buildtype.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67415
-base-commit: e075227b00d0b8ebe368754b660a0e4bf63e4c50
+ pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+index e947f8625c61..d01932ede5d1 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+@@ -56,6 +56,11 @@ stdenv.mkDerivation rec {
+     "-Dgnome_session_libexecdir=${gnome-session}/libexec"
+   ];
+ 
++  # Build with optimization
++  # Must be done manually for plain buildtype
++  # https://gitlab.gnome.org/GNOME/gnome-control-center/blob/3.32.2/meson.build#L67
++  NIX_CFLAGS_COMPILE = "-Wp,-D_FORTIFY_SOURCE=2";
++
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix XDG_DATA_DIRS : "${sound-theme-freedesktop}/share"
