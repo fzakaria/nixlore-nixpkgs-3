@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow changing xdg-user-dirs with environment.etc
-Date: Sat, 24 Aug 2019 17:22:46 +0000
-Message-ID: <67389.merged.1566667366@nixpkgs.nixlore.dev>
-In-Reply-To: <67389@nixpkgs.nixlore.dev>
-References: <67389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ripasso-cursive: init unstable at 2019-08-27
+Date: Sat, 24 Aug 2019 17:24:25 +0000
+Message-ID: <67402.rc317369021@nixpkgs.nixlore.dev>
+In-Reply-To: <67402.patch.2d36aa63fdf5@nixpkgs.nixlore.dev>
+References: <67402@nixpkgs.nixlore.dev> <67402.patch.2d36aa63fdf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67389
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67402#discussion_r317369021
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d90aa7dc626367053d80388e47fe48c5bc06b887.
+> diff --git a/pkgs/tools/security/ripasso/cursive.nix b/pkgs/tools/security/ripasso/cursive.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, lib, rustPlatform, fetchFromGitHub, pkgconfig, ncurses, python3, openssl, libgpgerror, gpgme, xorg }:
+> +
+> +with rustPlatform;
+> +buildRustPackage rec {
+> +
+> +  version = "b64b1d9b697b2246b96db24a9d9ae571eab839aa";
+
+Version should not be a commit id it should be something along the lines `unstable-<commit-date>`
