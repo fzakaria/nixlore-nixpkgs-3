@@ -1,89 +1,101 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] teamviewer: 14.4.2269 -> 14.5.1691
-Date: Sat, 24 Aug 2019 05:25:19 +0000
-Message-ID: <67375.patch.1fc1fe7e6ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] cbor-diag: 0.5.2 -> 0.5.6
+Date: Sat, 24 Aug 2019 05:25:20 +0000
+Message-ID: <67375.patch.694169547048@nixpkgs.nixlore.dev>
 In-Reply-To: <67375@nixpkgs.nixlore.dev>
 References: <67375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375/commits/1fc1fe7e6ad86b616c16ce09b4ba7c0c6b34905a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375/commits/694169547048c9ccda004072cf9c65faeff75a40
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.teamviewer.com/t5/Change-Logs/Linux-v14-5-1691-Full-Change-Log/m-p/69997
-
-Also ensured that QT is wrapped properly to avoid startup issues with
-different system-wide QT versions.
 ---
- .../networking/remote/teamviewer/default.nix  | 21 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 14 insertions(+), 9 deletions(-)
+ pkgs/development/tools/cbor-diag/Gemfile.lock |  8 ++++--
+ pkgs/development/tools/cbor-diag/gemset.nix   | 28 +++++++++++++++----
+ 2 files changed, 28 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index 949c85bf9427..832a6c5e088e 100644
---- a/pkgs/applications/networking/remote/teamviewer/default.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -1,13 +1,16 @@
--{ stdenv, fetchurl, autoPatchelfHook, makeWrapper, xdg_utils, dbus, qtbase, qtwebkit, qtx11extras, qtquickcontrols, glibc, libXrandr, libX11 }:
-+{ mkDerivation, lib, fetchurl, autoPatchelfHook, makeWrapper, xdg_utils, dbus
-+, qtbase, qtwebkit, qtx11extras, qtquickcontrols, glibc, libXrandr, libX11
-+, wrapQtAppsHook
-+}:
+diff --git a/pkgs/development/tools/cbor-diag/Gemfile.lock b/pkgs/development/tools/cbor-diag/Gemfile.lock
+index 0d129765aa4a..9f9a160c587f 100644
+--- a/pkgs/development/tools/cbor-diag/Gemfile.lock
++++ b/pkgs/development/tools/cbor-diag/Gemfile.lock
+@@ -1,10 +1,12 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    cbor-diag (0.5.2)
++    cbor-diag (0.5.6)
+       json
++      neatjson
+       treetop (~> 1)
+-    json (2.1.0)
++    json (2.2.0)
++    neatjson (0.9)
+     polyglot (0.3.5)
+     treetop (1.6.10)
+       polyglot (~> 0.3)
+@@ -16,4 +18,4 @@ DEPENDENCIES
+   cbor-diag
  
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   name = "teamviewer-${version}";
--  version = "14.4.2669";
-+  version = "14.5.1691";
- 
-   src = fetchurl {
-     url = "https://dl.tvcdn.de/download/linux/version_14x/teamviewer_${version}_amd64.deb";
--    sha256 = "0vk782xpp8plbaz8cfggp0jrw7n8d5p9lv605pzmgxyq5h8z72za";
-+    sha256 = "1dzvjyvcqcah6z1dvw4zvmbdn8iks9j2909slbkksavn1rp3akxc";
+ BUNDLED WITH
+-   1.14.6
++   1.17.2
+diff --git a/pkgs/development/tools/cbor-diag/gemset.nix b/pkgs/development/tools/cbor-diag/gemset.nix
+index 2de0e9a647a7..49de5b06f543 100644
+--- a/pkgs/development/tools/cbor-diag/gemset.nix
++++ b/pkgs/development/tools/cbor-diag/gemset.nix
+@@ -1,22 +1,38 @@
+ {
+   cbor-diag = {
+-    dependencies = ["json" "treetop"];
++    dependencies = ["json" "neatjson" "treetop"];
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1g4pxf1ag4pyb351m06l08ig1smnf8w27ynqfxkgmwak5mh1z7w1";
++      sha256 = "0pd0k4malg1l7w3ck5glh9w0hrsvknk8rp32vrir74yww1g6yplv";
+       type = "gem";
+     };
+-    version = "0.5.2";
++    version = "0.5.6";
    };
- 
-   unpackPhase = ''
-@@ -15,7 +18,7 @@ stdenv.mkDerivation rec {
-     tar xf data.tar.*
-   '';
- 
--  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
-+  nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
-   buildInputs = [ dbus qtbase qtwebkit qtx11extras libX11 ];
-   propagatedBuildInputs = [ qtquickcontrols ];
- 
-@@ -41,13 +44,15 @@ stdenv.mkDerivation rec {
-       --replace '/lib64/ld-linux-x86-64.so.2' '${glibc.out}/lib/ld-linux-x86-64.so.2'
-     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
-       --replace '/var/run/' '/run/'
--    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
--    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
-+    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
-+    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
-+
-+    wrapQtApp $out/bin/teamviewer
-   '';
- 
-   dontStrip = true;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = http://www.teamviewer.com;
-     license = licenses.unfree;
-     description = "Desktop sharing application, providing remote support and online meetings";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d270d8e2d0a..9812ae5b73ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6342,7 +6342,7 @@ in
- 
-   ted = callPackage ../tools/typesetting/ted { };
- 
--  teamviewer = libsForQt56.callPackage ../applications/networking/remote/teamviewer { };
-+  teamviewer = libsForQt5.callPackage ../applications/networking/remote/teamviewer { };
- 
-   teleconsole = callPackage ../tools/misc/teleconsole { };
- 
+   json = {
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "01v6jjpvh3gnq6sgllpfqahlgxzj50ailwhj9b3cd20hi2dx0vxp";
++      sha256 = "0sx97bm9by389rbzv8r1f43h06xcz8vwi3h5jv074gvparql7lcx";
+       type = "gem";
+     };
+-    version = "2.1.0";
++    version = "2.2.0";
++  };
++  neatjson = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0fa2v7b6433j0iqh5iq9r71v7a5xabgjvqwsbl21vcsac7vf3ncw";
++      type = "gem";
++    };
++    version = "0.9";
+   };
+   polyglot = {
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+       sha256 = "1bqnxwyip623d8pr29rg6m8r0hdg08fpr2yb74f46rn1wgsnxmjr";
+@@ -26,6 +42,8 @@
+   };
+   treetop = {
+     dependencies = ["polyglot"];
++    groups = ["default"];
++    platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+       sha256 = "0g31pijhnv7z960sd09lckmw9h8rs3wmc8g4ihmppszxqm99zpv7";
