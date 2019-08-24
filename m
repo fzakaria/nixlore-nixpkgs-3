@@ -1,15 +1,17 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please increment Jupyterlab
-Date: Sat, 24 Aug 2019 03:20:40 +0000
-Message-ID: <65586.c524513519@nixpkgs.nixlore.dev>
-In-Reply-To: <65586@nixpkgs.nixlore.dev>
-References: <65586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/phpfpm: module cleanup
+Date: Sat, 24 Aug 2019 12:21:18 +0000
+Message-ID: <65706.c524546005@nixpkgs.nixlore.dev>
+In-Reply-To: <65706@nixpkgs.nixlore.dev>
+References: <65706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65586#issuecomment-524513519
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65706#issuecomment-524546005
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be really great if someone would upgrade JupyterLab. I've been trying to get a working JupyterLab 1.0.4 for about a month now, and it's driving me crazy.
+@etu Everything should be good to go now. The manual builds again with ` nix-build nixos/release.nix -A manual --arg supportedSystems '[ "x86_64-linux" ]'`. Thanks for taking the time out to review!
+
+Merging now so we have some time before freeze to catch anything that might come up as a result of this.
