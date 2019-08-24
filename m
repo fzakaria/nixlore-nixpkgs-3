@@ -1,22 +1,17 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ckb-next : The "*" script could not be loaded. please check your animation directory
-Date: Sat, 24 Aug 2019 00:29:48 +0000
-Message-ID: <67371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: fix issue #61712
+Date: Sat, 24 Aug 2019 00:59:47 +0000
+Message-ID: <67343.c524502488@nixpkgs.nixlore.dev>
+In-Reply-To: <67343@nixpkgs.nixlore.dev>
+References: <67343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67371
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67343#issuecomment-524502488
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Animation don't work anymore, and i get this error message
-![image](https://user-images.githubusercontent.com/11599075/63630008-cfd60280-c616-11e9-86e5-c088120d0854.png)
+> This would be a must for upcoming nixos release 19.09 and for current 19.03 if still possible.
 
-Also it needs to be patched so it works with Qt stdenv.mkDerivation -> mkDerivation
-and add wrapQtAppsHook
-
-Lastly it would be nice for the package to be updated to 0.4.0 from 0.3.2
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/67371
+I'm pretty sure that it'll land in 19.09 as branch-off for that release is at 7th september. Not sure if we'll backport this to 19.03 as well, I'll have a detailed look at this pakcage tomorrow.
