@@ -1,39 +1,45 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "Jos van Bakel" <jos@codeaddict.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.moderngl: 5.5.0 -> 5.5.3
-Date: Sat, 24 Aug 2019 16:02:14 +0000
-Message-ID: <67401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.moderngl: 5.5.0 -> 5.5.3
+Date: Sat, 24 Aug 2019 16:02:15 +0000
+Message-ID: <67401.patch.e3e3af2c1ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <67401@nixpkgs.nixlore.dev>
+References: <67401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67401/commits/e3e3af2c1ec5ed3639cd9fb5dcd4b9d243b5cf65
 X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update of package is available.
-
-Tested with [examples of ModernGL](https://github.com/moderngl/moderngl/tree/master/examples) together with #67399
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67401
-base-commit: d9cf3ee80f73bf54cc1c227c7eb9383dffd1ba08
+ pkgs/development/python-modules/moderngl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/moderngl/default.nix b/pkgs/development/python-modules/moderngl/default.nix
+index 8040b80f88b8..a45a24b7a2a9 100644
+--- a/pkgs/development/python-modules/moderngl/default.nix
++++ b/pkgs/development/python-modules/moderngl/default.nix
+@@ -8,11 +8,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "moderngl";
+-  version = "5.5.0";
++  version = "5.5.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0x8xblc3zybp7jw9cscpm4r5pmmilj9l4yi1rkxyf0y80kchlxq4";
++    sha256 = "1k2yf2yglzx65gcv2bqql6w6lmgyp3f1jz4ddq9vylf09a8j7fga";
+   };
+ 
+   disabled = !isPy3k;
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
+   meta = with lib; {
+-    homepage = https://github.com/cprogrammer1994/ModernGL;
++    homepage = https://github.com/moderngl/moderngl;
+     description = "High performance rendering for Python 3";
+     license = licenses.mit;
+     platforms = platforms.linux; # should be mesaPlatforms, darwin build breaks.
