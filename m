@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome3: fix default background setting
-Date: Sat, 24 Aug 2019 19:58:58 +0000
-Message-ID: <67407.c524576615@nixpkgs.nixlore.dev>
-In-Reply-To: <67407@nixpkgs.nixlore.dev>
-References: <67407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnupg: Add gpg to systemPackages
+Date: Sat, 24 Aug 2019 20:08:56 +0000
+Message-ID: <67409.c524577156@nixpkgs.nixlore.dev>
+In-Reply-To: <67409@nixpkgs.nixlore.dev>
+References: <67409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67407#issuecomment-524576615
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67409#issuecomment-524577156
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, apparently grilo miners are used for finding some backgrounds. I will take a look.
+This makes sense, thank you.
