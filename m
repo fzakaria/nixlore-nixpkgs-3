@@ -1,49 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] ocamlPackages.cohttp: 2.0.0 -> 2.1.3
-Date: Sat, 24 Aug 2019 05:24:37 +0000
-Message-ID: <67375.patch.e1d3ea68361d@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] nixos/pantheon: enable vte integration
+Date: Sat, 24 Aug 2019 05:24:38 +0000
+Message-ID: <67375.patch.034eb3b3cd30@nixpkgs.nixlore.dev>
 In-Reply-To: <67375@nixpkgs.nixlore.dev>
 References: <67375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375/commits/e1d3ea68361df734eff4ad00f75559b728b028ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67375/commits/034eb3b3cd3020cc3e0d8b02097f2cad46d62f7d
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Default terminal is elementary-terminal which uses vte.
 ---
- pkgs/development/ocaml-modules/cohttp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/x11/desktop-managers/pantheon.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
-index 3d293b1a1ac4..22a4e6371a9c 100644
---- a/pkgs/development/ocaml-modules/cohttp/default.nix
-+++ b/pkgs/development/ocaml-modules/cohttp/default.nix
-@@ -1,22 +1,22 @@
- { lib, fetchFromGitHub, buildDunePackage
- , ppx_fields_conv, ppx_sexp_conv
--, base64, fieldslib, jsonm, re, stringext, uri
-+, base64, fieldslib, jsonm, re, stringext, uri-sexp
- }:
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index 75633681e7b6..ae23015d2005 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -146,6 +146,10 @@ in
+     programs.evince.enable = mkDefault true;
+     programs.file-roller.enable = mkDefault true;
  
- buildDunePackage rec {
-   pname = "cohttp";
--	version = "2.0.0";
-+	version = "2.1.3";
- 
- 	src = fetchFromGitHub {
- 		owner = "mirage";
- 		repo = "ocaml-cohttp";
- 		rev = "v${version}";
--		sha256 = "0nz9y7l5s9a2rq5sb1m5705h99wvf4dk3fhcgragwhy5nwwzcya8";
-+		sha256 = "16k4ldmz6ljryhr139adlma130frb5wh13qswkrwc5gxx6d2wh8d";
- 	};
- 
- 	buildInputs = [ jsonm ppx_fields_conv ppx_sexp_conv ];
- 
--	propagatedBuildInputs = [ base64 fieldslib re stringext uri ];
-+	propagatedBuildInputs = [ base64 fieldslib re stringext uri-sexp ];
- 
- 	meta = {
- 		description = "HTTP(S) library for Lwt, Async and Mirage";
++    # Shell integration for VTE terminals
++    programs.bash.vteIntegration = mkDefault true;
++    programs.zsh.vteIntegration = mkDefault true;
++
+     # Harmonize Qt5 applications under Pantheon
+     qt5.enable = true;
+     qt5.platformTheme = "gnome";
