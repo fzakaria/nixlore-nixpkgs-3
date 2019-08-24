@@ -1,23 +1,21 @@
-From: "xantoz" <xantoz@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_4: Enable support for AV1 decoding via dav1d by default
-Date: Sat, 24 Aug 2019 16:12:06 +0000
-Message-ID: <66527.c524562499@nixpkgs.nixlore.dev>
-In-Reply-To: <66527@nixpkgs.nixlore.dev>
-References: <66527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] seadrive-gui: init at 1.0.7, seadrive-daemon: init at 1.0.7
+Date: Sat, 24 Aug 2019 18:59:41 +0000
+Message-ID: <66540.c524573406@nixpkgs.nixlore.dev>
+In-Reply-To: <66540@nixpkgs.nixlore.dev>
+References: <66540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66527#issuecomment-524562499
-X-GitHub-Login: xantoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66540#issuecomment-524573406
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stable version of libaom is unusable grade outdated. On my personal system I build it from a git snapshot (rev 32185d165e0a238a32b20c5bbd59e360bd46d067 currently. Could probably go a bit newer). At least for my mpv closure.
+@srhb I think I tracked down what is happening with the "no version information available" warning. To begin, this warning is somewhat deceptively named. The warning actually means that an [internal version identifier](https://www.openssl.org/docs/man1.0.2/man3/OPENSSL_VERSION_NUMBER.html), provided through an `SSLeay()` function, does not match what is expected. This warning is [known to occur](https://github.com/openssl/openssl/issues/1631) when you run a binary with an OpenSSL library that it was not built with, because the version identifier includes information such as the [build platform and even when the library was built](https://www.openssl.org/docs/man1.0.2/man3/OPENSSL_VERSION_NUMBER.html). All the warning really tells us is that we are not using the exact copy of OpenSSL that the binary was built with, which is what we want.
 
-See: https://github.com/xantoz/nixconfig/blob/80d35cbac842e1a47ffdf72b1cca648655a6629c/overlays/local/pkgs/default.nix#L65 
+Even if the version does match exactly and the built on date and platform is not an issue, we may still get this warning because RHEL (and consequently, CentOS) change the behavior of `SSLeay()` in their OpenSSL libraries, because they believe that ["Some applications perform incorrect (too sensitive) version check and the only way to avoid it is to mask the actual run-time version of OpenSSL built against an old OpenSSL release."](https://bugzilla.redhat.com/show_bug).
 
-Unfortunately libaom API seems to be quite unstable, and bumping it globally might break other users of libaom (that expect 1.0.0) than ffpmeg.
+Also, I have personally been running this build of SeaDrive without error, and with heavy usage, for the past few days :)
 
-My proposal would be that we either build ffmpeg_4 with a known good git revision of libaom, or simply don't support libaom in ffmpeg_4 for the time being (so no encoding, unfortunately), and focus on libdav1d which is both more stable API-wise and faster at decoding. The latter has the benefit of making dav1d the default decoder for AV1 in e.g. mpv (last time I checked it would default to the slower libaom unless you run ```mpv --vd=libdav1d```)
-
-*Edit: Misc clarifications. Change the link into my nixconfig, as it was pointing to a revision of it with not quite working libaom*
+As for `libevent_2_0`, making it a top level package was my first thought as well, so I have no problem with that if it is what people think is best.
