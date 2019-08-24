@@ -1,15 +1,22 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchwork: 3.14.1 -> 3.16.2
-Date: Sat, 24 Aug 2019 15:47:31 +0000
-Message-ID: <67388.c524560826@nixpkgs.nixlore.dev>
-In-Reply-To: <67388@nixpkgs.nixlore.dev>
-References: <67388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow changing xdg-user-dirs with environment.etc
+Date: Sat, 24 Aug 2019 15:51:01 +0000
+Message-ID: <67389.rc317365878@nixpkgs.nixlore.dev>
+In-Reply-To: <67389.patch.48426833c861@nixpkgs.nixlore.dev>
+References: <67389@nixpkgs.nixlore.dev> <67389.patch.48426833c861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67388#issuecomment-524560826
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67389#discussion_r317365878
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sense.
+> diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+> @@ -21,6 +21,7 @@ in
+>          PAGER = mkDefault "less -R";
+>          EDITOR = mkDefault "nano";
+>          XCURSOR_PATH = [ "$HOME/.icons" ];
+> +        XDG_CONFIG_DIRS = [ "/etc/xdg" ]; # needs to be before profile-relative paths to allow changes through environment.etc
+
+Perhaps explain the why as in the directories are ordered by priority.
