@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdazzle: 3.32.2 -> 3.32.3
-Date: Sat, 24 Aug 2019 14:23:22 +0000
-Message-ID: <65956.c524554047@nixpkgs.nixlore.dev>
-In-Reply-To: <65956@nixpkgs.nixlore.dev>
-References: <65956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: 1.25.0 -> 1.25.1
+Date: Sat, 24 Aug 2019 14:23:39 +0000
+Message-ID: <65886.c524554067@nixpkgs.nixlore.dev>
+In-Reply-To: <65886@nixpkgs.nixlore.dev>
+References: <65886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65956#issuecomment-524554047
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65886#issuecomment-524554067
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hah, completely forgot about this.
-
-Here is the changelog:
-
-https://gitlab.gnome.org/GNOME/libdazzle/blob/3.32.3/NEWS#L1-7
+@GrahamcOfBorg build cups-filters
