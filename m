@@ -1,15 +1,26 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 8.1.1547 -> 8.1.1866
-Date: Sat, 24 Aug 2019 13:59:49 +0000
-Message-ID: <67157.merged.1566655189@nixpkgs.nixlore.dev>
-In-Reply-To: <67157@nixpkgs.nixlore.dev>
-References: <67157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] stig: init at 0.10.1a0
+Date: Sat, 24 Aug 2019 14:06:25 +0000
+Message-ID: <67233.rc317358737@nixpkgs.nixlore.dev>
+In-Reply-To: <67233.rc317353833@nixpkgs.nixlore.dev>
+References: <67233@nixpkgs.nixlore.dev> <67233.rc317353833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67157
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67233#discussion_r317358737
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 783a689dedd4d77f2812571d6441eb72873197dc.
+> diff --git a/pkgs/applications/networking/p2p/stig/default.nix b/pkgs/applications/networking/p2p/stig/default.nix
+> @@ -0,0 +1,49 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, python
+> +}:
+> +
+> +with python.pkgs; buildPythonApplication rec {
+> +  pname = "stig";
+> +  version = "0.10.1a";
+
+:+1:.
