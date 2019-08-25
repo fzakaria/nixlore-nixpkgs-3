@@ -1,35 +1,30 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rainloop-standard: Update as well
-Date: Sun, 25 Aug 2019 11:31:48 +0000
-Message-ID: <67436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rainloop-standard: Update as well
+Date: Sun, 25 Aug 2019 11:31:49 +0000
+Message-ID: <67436.patch.9c167efffd99@nixpkgs.nixlore.dev>
+In-Reply-To: <67436@nixpkgs.nixlore.dev>
+References: <67436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67436/commits/9c167efffd99c903fa7511edc9b18c1fac58e96b
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67436
-base-commit: f188bad6eaf26ebee19d02df03b1c6ae56c4d7f6
+ pkgs/servers/rainloop/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/rainloop/default.nix b/pkgs/servers/rainloop/default.nix
+index 807147342143..b037524f67f2 100644
+--- a/pkgs/servers/rainloop/default.nix
++++ b/pkgs/servers/rainloop/default.nix
+@@ -39,6 +39,6 @@
+     };
+     rainloop-standard = common {
+       edition = "";
+-      sha256 = "1fbnpk7l2fbmzn31vx36caqg9xm40g4hh4mv3s8d70slxwhlscw0";
++      sha256 = "e3ec8209cb3b9f092938a89094e645ef27659763432bedbe7fad4fa650554222";
+     };
+   }
