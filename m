@@ -1,31 +1,27 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "ldelelis" <ldelelis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] exiv2: enable tests
-Date: Sun, 25 Aug 2019 16:50:27 +0000
-Message-ID: <67453.patch.336eb202f633@nixpkgs.nixlore.dev>
-In-Reply-To: <67453@nixpkgs.nixlore.dev>
-References: <67453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pyfcm: init at 1.4.7
+Date: Sun, 25 Aug 2019 16:53:07 +0000
+Message-ID: <67321.rc317406508@nixpkgs.nixlore.dev>
+In-Reply-To: <67321.rc316999108@nixpkgs.nixlore.dev>
+References: <67321@nixpkgs.nixlore.dev> <67321.rc316999108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67453/commits/336eb202f633dfb9cb46a8b8a6d95a4ea343b3d3
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67321#discussion_r317406508
+X-GitHub-Login: ldelelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/exiv2/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyfcm/default.nix b/pkgs/development/python-modules/pyfcm/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "cce6c999d8ffe39a44c42329f40c73306586102c6379fc726ea217070b72b967";
+> +  };
+> +
+> +  propagatedBuildInputs = [ requests-toolbelt ];
+> +
+> +  # Pypi does not provide test files
+> +  doCheck = false;
 
-diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-index f0e685d3daf0..85889cf8af1c 100644
---- a/pkgs/development/libraries/exiv2/default.nix
-+++ b/pkgs/development/libraries/exiv2/default.nix
-@@ -53,8 +53,6 @@ stdenv.mkDerivation rec {
-     "doc"
-   ];
- 
--  doCheck = stdenv.isLinux;
--
-   # Test setup found by inspecting ${src}/.travis/run.sh; problems without cmake.
-   checkTarget = "tests";
- 
+@jonringer Testing implies communication with an external API (Google's FCM), using a valid API key. Is this basis to disable testing altogether or should I look for a way to disable those tests?
