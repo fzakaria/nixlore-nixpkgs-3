@@ -1,18 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KeePassXC a year out of date
-Date: Sun, 25 Aug 2019 08:48:45 +0000
-Message-ID: <67430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix firefox 60
+Date: Sun, 25 Aug 2019 09:10:58 +0000
+Message-ID: <67426.c524614044@nixpkgs.nixlore.dev>
+In-Reply-To: <67426@nixpkgs.nixlore.dev>
+References: <67426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67430
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67426#issuecomment-524614044
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-The version of KeePassXC in nixpkgs is 2.3.4, released 2018-08-24. The last release is 2.4.3. There are many usability improvements in the 2.4 series.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/67430
+Now I verified `firefoxPackages.tor-browser` build as well.
