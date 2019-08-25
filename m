@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Just strip everything by default, fully tested version :-)
-Date: Tue, 13 Aug 2019 10:25:56 +0000
-Message-ID: <15339.closed.1565691956@nixpkgs.nixlore.dev>
-In-Reply-To: <15339@nixpkgs.nixlore.dev>
-References: <15339@nixpkgs.nixlore.dev>
+Subject: Re: quvi doesn't work
+Date: Sun, 25 Aug 2019 18:31:20 +0000
+Message-ID: <15554.c524653295@nixpkgs.nixlore.dev>
+In-Reply-To: <15554@nixpkgs.nixlore.dev>
+References: <15554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15554#issuecomment-524653295
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are there any updates on this issue, please?
