@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapping environment variables in GNOME 3 applications
-Date: Fri, 23 Aug 2019 22:49:41 +0000
-Message-ID: <14120.closed.1566600581@nixpkgs.nixlore.dev>
-In-Reply-To: <14120@nixpkgs.nixlore.dev>
-References: <14120@nixpkgs.nixlore.dev>
+Subject: Re: fetchcargo is non-deterministic
+Date: Sun, 25 Aug 2019 18:31:08 +0000
+Message-ID: <14125.c524653270@nixpkgs.nixlore.dev>
+In-Reply-To: <14125@nixpkgs.nixlore.dev>
+References: <14125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14120
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14125#issuecomment-524653270
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Are there any updates on this issue, please?
