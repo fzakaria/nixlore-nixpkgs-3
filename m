@@ -1,17 +1,15 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins: Copy plugins as .jpi instead of .hpi
-Date: Sat, 24 Aug 2019 22:46:32 +0000
-Message-ID: <66124.c524586057@nixpkgs.nixlore.dev>
-In-Reply-To: <66124@nixpkgs.nixlore.dev>
-References: <66124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspell-dicts: add support for Australian dictionary
+Date: Sun, 25 Aug 2019 00:37:51 +0000
+Message-ID: <66462.merged.1566693471@nixpkgs.nixlore.dev>
+In-Reply-To: <66462@nixpkgs.nixlore.dev>
+References: <66462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66124#issuecomment-524586057
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66462
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record: the reason this is safe is because jenkins normalizes plugins to `.jpi` anyways. `.hpi` is deprecated and only supported for hudson compatibility. 
-
-I've tested this on my jenkins instance without issue.
+Merged into master as 004e9b5b4186dad1c675415a4e166621874edb5b.
