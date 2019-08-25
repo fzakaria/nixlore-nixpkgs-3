@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: prepatch path to cp in 3.2.1
-Date: Sun, 25 Aug 2019 19:25:16 +0000
-Message-ID: <67457.c524656838@nixpkgs.nixlore.dev>
-In-Reply-To: <67457@nixpkgs.nixlore.dev>
-References: <67457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weston: 6.0.1 -> 7.0.0
+Date: Sun, 25 Aug 2019 19:28:16 +0000
+Message-ID: <67390.c524657011@nixpkgs.nixlore.dev>
+In-Reply-To: <67390@nixpkgs.nixlore.dev>
+References: <67390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67457#issuecomment-524656838
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67390#issuecomment-524657011
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build singularity
+@mmahut thanks! :) I tested Sway in addition to Weston and it should hopefully be (mostly) fine.
