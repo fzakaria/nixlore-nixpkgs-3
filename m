@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcacard: 2.6.1 -> 2.7.0
-Date: Sat, 24 Aug 2019 14:27:45 +0000
-Message-ID: <65952.merged.1566656865@nixpkgs.nixlore.dev>
-In-Reply-To: <65952@nixpkgs.nixlore.dev>
-References: <65952@nixpkgs.nixlore.dev>
+Subject: Re: Jupyterlab 1.0.4 fails to build, citing missing `tornado` version which exists
+Date: Sun, 25 Aug 2019 01:35:11 +0000
+Message-ID: <65625.c524592889@nixpkgs.nixlore.dev>
+In-Reply-To: <65625@nixpkgs.nixlore.dev>
+References: <65625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65952
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65625#issuecomment-524592889
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93e40b2ab8d3038e7b7cedc7d11dd6921de7e4f0.
+Looks similar to the problem here: https://github.com/NixOS/nixpkgs/pull/65824#issuecomment-517885153 which is probably why the nixpkgs jupyterlab is stuck at a pre-1.0 version.
