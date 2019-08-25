@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network interfaces: Reduce the start rate limit interval from 10 to 3 seconds
-Date: Mon, 19 Aug 2019 11:37:52 +0000
-Message-ID: <20222.closed.1566214672@nixpkgs.nixlore.dev>
-In-Reply-To: <20222@nixpkgs.nixlore.dev>
-References: <20222@nixpkgs.nixlore.dev>
+Subject: Re: newgrp in nix-shell gives "setgid: Operation not permitted"
+Date: Sun, 25 Aug 2019 18:31:06 +0000
+Message-ID: <20262.c524653265@nixpkgs.nixlore.dev>
+In-Reply-To: <20262@nixpkgs.nixlore.dev>
+References: <20262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20262#issuecomment-524653265
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are there any updates on this issue, please?
