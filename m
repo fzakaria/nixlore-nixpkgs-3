@@ -1,17 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 3.3.0 -> 3.4.0
-Date: Sat, 24 Aug 2019 07:54:54 +0000
-Message-ID: <64051.r279280316@nixpkgs.nixlore.dev>
-In-Reply-To: <64051@nixpkgs.nixlore.dev>
-References: <64051@nixpkgs.nixlore.dev>
+Subject: Re: Add luna
+Date: Sun, 25 Aug 2019 17:18:04 +0000
+Message-ID: <63895.c524647120@nixpkgs.nixlore.dev>
+In-Reply-To: <63895@nixpkgs.nixlore.dev>
+References: <63895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64051#pullrequestreview-279280316
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63895#issuecomment-524647120
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+There is some effort by @mulderr and me:
 
-This breaks xtmpl
+https://github.com/turion/luna-platform
+https://github.com/mulderr/luna-platform
+
+But this is far from complete and help is direly needed.
