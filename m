@@ -1,15 +1,22 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] mpd: 0.20.13 -> 0.21.16
-Date: Sun, 25 Aug 2019 07:42:59 +0000
-Message-ID: <57608.c524608850@nixpkgs.nixlore.dev>
-In-Reply-To: <57608@nixpkgs.nixlore.dev>
-References: <57608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepass-keepassotpkeyprov: init at 2.6
+Date: Sun, 25 Aug 2019 10:17:12 +0000
+Message-ID: <57786.rc317391338@nixpkgs.nixlore.dev>
+In-Reply-To: <57786.patch.edc0b28d28d6@nixpkgs.nixlore.dev>
+References: <57786@nixpkgs.nixlore.dev> <57786.patch.edc0b28d28d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57608#issuecomment-524608850
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57786#discussion_r317391338
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the heads up. I'll try to fix the issue and update to the latest patch level later today.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1447,6 +1447,11 @@
+>      github = "endgame";
+>      name = "Jack Kelly";
+>    };
+> +  ente = {
+
+I'd prefer if it was the same as your GitHub username. Then we wouldn't have to do the mapping, to look up your account.
