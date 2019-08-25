@@ -1,37 +1,36 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "ldelelis" <ldelelis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sqlalchemy-utils: 0.34.0 -> 0.34.2
-Date: Sun, 25 Aug 2019 01:12:20 +0000
-Message-ID: <67420.patch.8ecc58f356cf@nixpkgs.nixlore.dev>
-In-Reply-To: <67420@nixpkgs.nixlore.dev>
-References: <67420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python-language-server: 0.27.0 -> 0.28.1
+Date: Sun, 25 Aug 2019 01:39:04 +0000
+Message-ID: <67421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67420/commits/8ecc58f356cfe477d3321505f8222bdcce9de271
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67421
+X-GitHub-Login: ldelelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlalchemy-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Current upstream version reports certain errors incorrectly (as seen on [this issue](https://github.com/palantir/python-language-server/issues/342))
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-utils/default.nix b/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-index 1212b6c94b0c..ef30b6917a3b 100644
---- a/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "sqlalchemy-utils";
--  version = "0.34.0";
-+  version = "0.34.2";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "SQLAlchemy-Utils";
--    sha256 = "0rlixs084isgxsvvpz96njqzikvg8x021sgjp4yj71jpd8blvg8f";
-+    sha256 = "126c9p8rnnb043w57ah7idqfryczbz4vi9lzsz2cgiaig6fv52b6";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67421
+base-commit: 004e9b5b4186dad1c675415a4e166621874edb5b
