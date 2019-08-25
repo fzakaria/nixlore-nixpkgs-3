@@ -1,73 +1,37 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/jormungandr: adding genesis tests
-Date: Sun, 25 Aug 2019 16:09:32 +0000
-Message-ID: <67449.patch.1a6d3f5bc25a@nixpkgs.nixlore.dev>
-In-Reply-To: <67449@nixpkgs.nixlore.dev>
-References: <67449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab-runner: add missing HOME to environment
+Date: Sun, 25 Aug 2019 16:12:49 +0000
+Message-ID: <67450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67449/commits/1a6d3f5bc25a1cd8879f25d1086aa63eb810d4ff
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67450
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/jormungandr.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
 
-diff --git a/nixos/tests/jormungandr.nix b/nixos/tests/jormungandr.nix
-index ab4edf0506aa..2abafc53ce51 100644
---- a/nixos/tests/jormungandr.nix
-+++ b/nixos/tests/jormungandr.nix
-@@ -5,9 +5,17 @@ import ./make-test.nix ({ pkgs, ... }: {
-   };
- 
-   nodes = {
-+    # Testing the Byzantine Fault Tolerant protocol
-     bft = { ... }: {
-       environment.systemPackages = [ pkgs.jormungandr ];
-+      services.jormungandr.enable = true;
-+      services.jormungandr.genesisBlockFile = "/var/lib/jormungandr/block-0.bin";
-+      services.jormungandr.secretFile = "/etc/secrets/jormungandr.yaml";
-+    };
- 
-+    # Testing the Ouroboros Genesis Praos protocol
-+    genesis = { ... }: {
-+      environment.systemPackages = [ pkgs.jormungandr ];
-       services.jormungandr.enable = true;
-       services.jormungandr.genesisBlockFile = "/var/lib/jormungandr/block-0.bin";
-       services.jormungandr.secretFile = "/etc/secrets/jormungandr.yaml";
-@@ -17,6 +25,7 @@ import ./make-test.nix ({ pkgs, ... }: {
-   testScript = ''
-     startAll;
- 
-+    ## Testing BFT
-     # Let's wait for the StateDirectory
-     $bft->waitForFile("/var/lib/jormungandr/");
- 
-@@ -45,5 +54,24 @@ import ./make-test.nix ({ pkgs, ... }: {
- 
-     # Now we can test if we are able to reach the REST API
-     $bft->waitUntilSucceeds("curl -L http://localhost:8607/api/v0/node/stats | grep uptime");
-+
-+    ## Testing Genesis
-+    # Let's wait for the StateDirectory
-+    $genesis->waitForFile("/var/lib/jormungandr/");
-+
-+    # Bootstraping the configuration
-+    $genesis->succeed("jormungandr-bootstrap -g -p 8607 -s 1");
-+
-+    # Moving generated files in place
-+    $genesis->succeed("mkdir -p /etc/secrets");
-+    $genesis->succeed("mv pool-secret1.yaml /etc/secrets/jormungandr.yaml");
-+    $genesis->succeed("mv block-0.bin /var/lib/jormungandr/");
-+
-+    # We should have everything to start the service now
-+    $genesis->succeed("systemctl restart jormungandr");
-+    $genesis->waitForUnit("jormungandr.service");
-+
-+    # Now we can create and delegate an account
-+    $genesis->succeed("./create-account-and-delegate.sh | tee -a /tmp/delegate.log");
-   '';
- })
+###### Motivation for this change
+
+Gitlab runner fails to start if HOME is not set.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @max-wittig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67450
+base-commit: 4c65809f1b3df3b31f21290e26b1134a700b2474
