@@ -1,36 +1,38 @@
-From: "ldelelis" <ldelelis@users.noreply.github.com>
+From: "Lucio Delelis" <ldelelis@est.frba.utn.edu.ar>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.python-language-server: 0.27.0 -> 0.28.1
-Date: Sun, 25 Aug 2019 01:39:04 +0000
-Message-ID: <67421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.python-language-server: 0.27.0 -> 0.28.1
+Date: Sun, 25 Aug 2019 01:39:05 +0000
+Message-ID: <67421.patch.ab73c723b3f4@nixpkgs.nixlore.dev>
+In-Reply-To: <67421@nixpkgs.nixlore.dev>
+References: <67421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67421/commits/ab73c723b3f4dc7a3f089163d473138e4427d450
 X-GitHub-Login: ldelelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Current upstream version reports certain errors incorrectly (as seen on [this issue](https://github.com/palantir/python-language-server/issues/342))
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67421
-base-commit: 004e9b5b4186dad1c675415a4e166621874edb5b
+ .../python-modules/python-language-server/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
+index 084432061d1e..6b25ba93ef9b 100644
+--- a/pkgs/development/python-modules/python-language-server/default.nix
++++ b/pkgs/development/python-modules/python-language-server/default.nix
+@@ -21,13 +21,13 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "python-language-server";
+-  version = "0.27.0";
++  version = "0.28.1";
+ 
+   src = fetchFromGitHub {
+     owner = "palantir";
+     repo = "python-language-server";
+     rev = version;
+-    sha256 = "158wxj2w880jrab7mi4fb3xqnjhmfixqacxjp7whf7jy3zxqrq38";
++    sha256 = "0xa0zw7hlfqqa305ic4csgfmlbxhklb5xzx72mfkcz8gcc0f5qwd";
+   };
+ 
+   # The tests require all the providers, disable otherwise.
