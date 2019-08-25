@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquidprompt: init at 2018-05-21
-Date: Sun, 25 Aug 2019 21:20:20 +0000
-Message-ID: <66429.c524664671@nixpkgs.nixlore.dev>
-In-Reply-To: <66429@nixpkgs.nixlore.dev>
-References: <66429@nixpkgs.nixlore.dev>
+Subject: Re: rustc: hydra build failed
+Date: Sun, 25 Aug 2019 23:11:04 +0000
+Message-ID: <66120.c524672178@nixpkgs.nixlore.dev>
+In-Reply-To: <66120@nixpkgs.nixlore.dev>
+References: <66120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66429#issuecomment-524664671
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66120#issuecomment-524672178
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build liquidprompt
+Closing, as things appear fine now.
