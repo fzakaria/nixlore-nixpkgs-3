@@ -1,15 +1,33 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KeePassXC a year out of date
-Date: Sun, 25 Aug 2019 17:02:28 +0000
-Message-ID: <67430.c524645986@nixpkgs.nixlore.dev>
-In-Reply-To: <67430@nixpkgs.nixlore.dev>
-References: <67430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wavpack: CVE-2018-7253 and CVE-2018-7254
+Date: Sun, 25 Aug 2019 17:04:13 +0000
+Message-ID: <67454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67430#issuecomment-524645986
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67454
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's already in ~~unstable~~ master: https://github.com/NixOS/nixpkgs/pull/66572
+###### Motivation for this change
+
+Fixes #67201
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67454
+base-commit: cceab5257fc3bca0113b042d7913a408bd5514ac
