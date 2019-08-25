@@ -1,18 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_babl:_0.1.66_=E2=86=92_0.1.72?=
-Date: Sun, 25 Aug 2019 13:46:21 +0000
-Message-ID: <67416.c524631723@nixpkgs.nixlore.dev>
-In-Reply-To: <67416@nixpkgs.nixlore.dev>
-References: <67416@nixpkgs.nixlore.dev>
+Subject: Re: nix-build -A ignore overlays
+Date: Sun, 25 Aug 2019 13:57:47 +0000
+Message-ID: <67397.c524632548@nixpkgs.nixlore.dev>
+In-Reply-To: <67397@nixpkgs.nixlore.dev>
+References: <67397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67416#issuecomment-524631723
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67397#issuecomment-524632548
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully build depending packages:
+> `nix-build -I nixpkgs-overlays= -A sdrangel` could help here
 
-- gimp
-- gnome-photos
+An empty line don't work, setting it to a random dir does but it is not the most elegant fix ^
