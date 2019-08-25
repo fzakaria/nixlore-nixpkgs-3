@@ -1,17 +1,17 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bees: Try all findmnt modes in service wrapper
-Date: Sun, 25 Aug 2019 04:03:59 +0000
-Message-ID: <67411.c524598659@nixpkgs.nixlore.dev>
-In-Reply-To: <67411@nixpkgs.nixlore.dev>
-References: <67411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssb-patchwork: 3.14.1 -> 3.16.2
+Date: Sun, 25 Aug 2019 04:27:14 +0000
+Message-ID: <67388.r279318863@nixpkgs.nixlore.dev>
+In-Reply-To: <67388@nixpkgs.nixlore.dev>
+References: <67388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67411#issuecomment-524598659
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67388#pullrequestreview-279318863
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't believe the packageOverrides worked, the store hash for bees-service-0.6.1 shown by systemctl remains the same with or without that entry.
+Approved.
 
-And the behaviour of `sudo nix run nixpkgs.bees ... LABEL=bulk` has not changed.
+Reviewed-by: thedavidmeister <thedavidmeister@users.noreply.github.com>
