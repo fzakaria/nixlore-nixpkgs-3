@@ -1,15 +1,35 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix firefox 60
-Date: Sun, 25 Aug 2019 18:17:27 +0000
-Message-ID: <67426.c524652256@nixpkgs.nixlore.dev>
-In-Reply-To: <67426@nixpkgs.nixlore.dev>
-References: <67426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] singularity: prepatch path to cp in 3.2.1
+Date: Sun, 25 Aug 2019 18:35:42 +0000
+Message-ID: <67457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67426#issuecomment-524652256
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67457
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we arrange for that to be the default when building rust in nixpkgs? Failing builds due to warnings seems liable to be a source of constant churn otherwise, for the same reasons why `-Werror` should never be passed to a C/C++ compiler for distribution builds.
+###### Motivation for this change
+
+###### Things done
+
+- [ x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67457
+base-commit: 18dfe1a3f5114872e00a019e2a339286ed649f82
