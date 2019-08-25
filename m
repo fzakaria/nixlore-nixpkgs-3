@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/doc: Source links are broken, pointing at "release-19.09"
-Date: Sun, 25 Aug 2019 22:44:52 +0000
-Message-ID: <66917.c524670599@nixpkgs.nixlore.dev>
-In-Reply-To: <66917@nixpkgs.nixlore.dev>
-References: <66917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weechat-autojoin: init at 0.3.1; weechat-text-item: init at 0.9
+Date: Sun, 25 Aug 2019 23:31:11 +0000
+Message-ID: <66786.c524673470@nixpkgs.nixlore.dev>
+In-Reply-To: <66786@nixpkgs.nixlore.dev>
+References: <66786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66917#issuecomment-524670599
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66786#issuecomment-524673470
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah we don't really differentiate between released and unreleased. Those links just come from the revision field:
+@jtojnar I created a mk-weechat-script.nix file that contains a function with all of the common code. If this seems like a good approach then I will add some documentation of how the function can be used.
 
-https://github.com/NixOS/nixpkgs/blob/86f31274eb5e26cdb9f062ac7cbf06514ead1491/doc/doc-support/lib-function-locations.nix#L60
+The way I’m injecting `stdenv` and `fetchFromGitHub` into the function feels extremely awkward right now. I’d appreciate any advice on how to make that more natural.
