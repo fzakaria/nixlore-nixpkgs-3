@@ -1,21 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv + youtube-dl: Failed to initialize a decoder for codec 'av1'
-Date: Wed, 21 Aug 2019 16:19:02 +0000
-Message-ID: <54990.c523533067@nixpkgs.nixlore.dev>
-In-Reply-To: <54990@nixpkgs.nixlore.dev>
-References: <54990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: social-auth-app-django: init at 3.1.0
+Date: Sun, 25 Aug 2019 18:28:53 +0000
+Message-ID: <55027.c524653092@nixpkgs.nixlore.dev>
+In-Reply-To: <55027@nixpkgs.nixlore.dev>
+References: <55027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54990#issuecomment-523533067
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55027#issuecomment-524653092
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess it would be sensible to update that package as well in #66527 .
->
-> Depending on how broken libaom actually is it would be also sensible to comment the relevant section in ffmpeg-full as at least mpv tries to use libaom first (-> mpv has to be run with --vd=libdav1d)
-
-Totally forgot about this comment :o
-I've just created a PR for `ffmpeg-full` as well since no one else did it yet: https://github.com/NixOS/nixpkgs/pull/67205
-I've included a patch to prefer libdav1d over libaom for decoding as I also had problems with libaom.
+Are there any updates on this pull request, please?
