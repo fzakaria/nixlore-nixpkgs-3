@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virt-viewer: remove unused packages
-Date: Sun, 25 Aug 2019 16:30:57 +0000
-Message-ID: <67177.c524643734@nixpkgs.nixlore.dev>
-In-Reply-To: <67177@nixpkgs.nixlore.dev>
-References: <67177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 4.3 -> 4.4
+Date: Sun, 25 Aug 2019 16:34:39 +0000
+Message-ID: <67443.merged.1566750879@nixpkgs.nixlore.dev>
+In-Reply-To: <67443@nixpkgs.nixlore.dev>
+References: <67443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67177#issuecomment-524643734
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67443
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build virt-viewer
+Merged into master as 106ed36a61d8da044aadead404f53f5ff9699870.
