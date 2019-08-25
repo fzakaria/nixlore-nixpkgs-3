@@ -1,17 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: cctools runtime dependency on darwin
-Date: Sun, 25 Aug 2019 02:43:37 +0000
-Message-ID: <66724.c524595536@nixpkgs.nixlore.dev>
-In-Reply-To: <66724@nixpkgs.nixlore.dev>
-References: <66724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocurl: 0.8.1 -> 0.8.2
+Date: Sun, 25 Aug 2019 06:03:01 +0000
+Message-ID: <67010.c524603299@nixpkgs.nixlore.dev>
+In-Reply-To: <67010@nixpkgs.nixlore.dev>
+References: <67010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66724#issuecomment-524595536
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67010#issuecomment-524603299
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel bazel.tests
-
-cc @Profpatsch @guibou
+Please mark “ocurl” as broken with OCaml < 4.02 (if you intended to break it).
