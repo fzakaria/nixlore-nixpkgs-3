@@ -1,92 +1,54 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages: Switch to lib.makeScope for overrideScope support
-Date: Sun, 25 Aug 2019 03:19:46 +0000
-Message-ID: <67423.patch.c5f727823dd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.json5: init at 0.8.5
+Date: Sun, 25 Aug 2019 03:19:47 +0000
+Message-ID: <67423.patch.6e790ef0e22d@nixpkgs.nixlore.dev>
 In-Reply-To: <67423@nixpkgs.nixlore.dev>
 References: <67423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67423/commits/c5f727823dd59b77c27f80de848c2be8a1bd9a20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67423/commits/6e790ef0e22d9a87a399f10212613ea6b2682519
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change allows previously ~final package sets to be overridden with
-overlays , e.g. you can do `pkgs.python.pkgs.overrideScope' (self: super: { ... })`
-whereas previously only `pkgs.python.override { packageOverrides =
-(self: super: { ... })` was possible.
-
-This therefore also allows packages definitions to transitively override
-dependencies. So e.g. if jupyterlab_server requires jsonschema >= 3, but
-the rest of the packages should still use jsonschema == 2, you can
-define it as such:
-
-  jupyterlab_server = (self.overrideScope' (self: super: {
-    jsonschema = self.jsonschema3;
-  })).callPackage ../development/python-modules/jupyterlab_server { };
-
-This applies the overlay to the whole dependency closure, whereas
-
-  jupyterlab_server = callPackage ../development/python-modules/jupyterlab_server {
-    jsonschema = self.jsonschema3;
-  };
-
-would only make it apply to jupyterlab_server itself, but not its
-dependencies, resulting in build-time errors. To get the desired effect without
-this change, this would be needed for this specific case:
-
-  jupyterlab_server = callPackage ../development/python-modules/jupyterlab_server {
-    jsonschema = self.jsonschema3;
-    notebook = self.notebook.override {
-      nbformat = self.nbformat.override {
-        jsonschema = self.jsonschema3;
-      };
-      nbconvert = self.nbconvert.override {
-        nbformat = self.nbformat.override {
-          jsonschema = self.jsonschema3;
-        };
-      };
-    };
-  };
 ---
- pkgs/top-level/python-packages.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/json5/default.nix | 15 +++++++++++++++
+ pkgs/top-level/python-packages.nix                |  2 ++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/python-modules/json5/default.nix
 
+diff --git a/pkgs/development/python-modules/json5/default.nix b/pkgs/development/python-modules/json5/default.nix
+new file mode 100644
+index 000000000000..3296e622f31f
+--- /dev/null
++++ b/pkgs/development/python-modules/json5/default.nix
+@@ -0,0 +1,15 @@
++{ buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "json5";
++  version = "0.8.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1c3k5blbhq7g2lnbap26a846ag5x19ivisd3wfzz6bzdl46hyjqj";
++  };
++
++  # Necessary json5 test files aren't included in the download
++  doCheck = false;
++}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c61bab85fa77..d20673cebbac 100644
+index d20673cebbac..c5ff3b32f3a0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14,13 +14,12 @@
+@@ -2453,6 +2453,8 @@ in {
  
- with pkgs.lib;
+   jsmin = callPackage ../development/python-modules/jsmin { };
  
--let
--  packages = ( self:
-+(makeScope pkgs.newScope ( self:
++  json5 = callPackage ../development/python-modules/json5 { };
++
+   jsonmerge = callPackage ../development/python-modules/jsonmerge { };
  
- let
-   inherit (python.passthru) isPy27 isPy33 isPy34 isPy35 isPy36 isPy37 isPy38 isPy3k isPyPy pythonAtLeast pythonOlder;
- 
--  callPackage = pkgs.newScope self;
-+  callPackage = self.callPackage;
- 
-   namePrefix = python.libPrefix + "-";
- 
-@@ -105,7 +104,7 @@ in {
- 
-   inherit (python.passthru) isPy27 isPy33 isPy34 isPy35 isPy36 isPy37 isPy3k isPyPy pythonAtLeast pythonOlder;
-   inherit python bootstrapped-pip buildPythonPackage buildPythonApplication;
--  inherit fetchPypi callPackage;
-+  inherit fetchPypi;
-   inherit hasPythonModule requiredPythonModules makePythonPath disabledIf;
-   inherit toPythonModule toPythonApplication;
-   inherit buildSetupcfg;
-@@ -6194,6 +6193,4 @@ in {
-   runway-python = callPackage ../development/python-modules/runway-python { };
- 
-   pyprof2calltree = callPackage ../development/python-modules/pyprof2calltree { };
--});
--
--in fix' (extends overrides packages)
-+})).overrideScope' overrides
+   jsonpatch = callPackage ../development/python-modules/jsonpatch { };
