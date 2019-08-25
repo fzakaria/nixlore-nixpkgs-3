@@ -1,36 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocurl: disable for ocaml<4.02
-Date: Sun, 25 Aug 2019 08:46:36 +0000
-Message-ID: <67429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocurl: disable for ocaml<4.02
+Date: Sun, 25 Aug 2019 08:46:37 +0000
+Message-ID: <67429.patch.02388c07bd42@nixpkgs.nixlore.dev>
+In-Reply-To: <67429@nixpkgs.nixlore.dev>
+References: <67429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67429/commits/02388c07bd424f269416eaa249027eee58e41fde
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ocurl 0.8.2 uses `[@@ocaml.deprecated]`, and is not available in Ocaml < 4.02
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vbgl
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67429
-base-commit: f188bad6eaf26ebee19d02df03b1c6ae56c4d7f6
+ pkgs/development/ocaml-modules/ocurl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
+index 0b90cd4b6aad..8c8d45192494 100644
+--- a/pkgs/development/ocaml-modules/ocurl/default.nix
++++ b/pkgs/development/ocaml-modules/ocurl/default.nix
+@@ -1,5 +1,9 @@
+ { stdenv, pkgconfig, ocaml, findlib, fetchurl, curl, ncurses }:
+ 
++if stdenv.lib.versionOlder ocaml.version "4.02"
++then throw "ocurl is not available for OCaml ${ocaml.version}"
++else
++
+ stdenv.mkDerivation rec {
+   name = "ocurl-0.8.2";
+   src = fetchurl {
