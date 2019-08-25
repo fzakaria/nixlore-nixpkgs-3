@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lispPackages: update to Quicklisp release 2019-07-11
-Date: Sun, 25 Aug 2019 20:05:01 +0000
-Message-ID: <67459.merged.1566763501@nixpkgs.nixlore.dev>
-In-Reply-To: <67459@nixpkgs.nixlore.dev>
-References: <67459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib: introduce binPath
+Date: Sun, 25 Aug 2019 20:07:02 +0000
+Message-ID: <67392.c524659671@nixpkgs.nixlore.dev>
+In-Reply-To: <67392@nixpkgs.nixlore.dev>
+References: <67392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67459
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67392#issuecomment-524659671
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36c6252174a00a8fcf3f78205cb0b6a384d50b98.
+I was actually thinking about this recently in relation to NixOS modules :)
+
+One concern I had is that a user might override a package with a new `pname`, and calls to the package would then fail. I don't see a way to solve this without adding the attribute to `meta` from `mkDerivation`, which would be a bit annoying.
+
+However, I'm not sure to what extent anyone actually cares about being able to override the `pname`.
