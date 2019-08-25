@@ -1,21 +1,34 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add support for `js-unknown-ghcjs` -- for 19.03
-Date: Sun, 25 Aug 2019 05:22:42 +0000
-Message-ID: <67359.c524601551@nixpkgs.nixlore.dev>
-In-Reply-To: <67359@nixpkgs.nixlore.dev>
-References: <67359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightspark: init at 0.8.1
+Date: Sun, 25 Aug 2019 05:45:04 +0000
+Message-ID: <67425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67359#issuecomment-524601551
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67425
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, morally I think `js-unknown-ghcjs` is the most correct. @luite is experimenting with the emscripten toolchain for c parts in libraries. Now we could reach for `js-ghcjs-emscripten` I believe. @luite made the argument that `js` is not a wildly accepted architecture in autotools and `asmjs` is.
+###### Motivation for this change
+Lightspark is an open source Flash Player implementation.
 
-When choosing between `wasm32/wasm` and `asmjs`, i believe we are closer to `asmjs` in spirit than to `wasm` :-/
+I put this in misc because Gnash is also in misc. If there is a better place please advise.
 
-I’ll have to experiment a bit more with more complex libraries today to get a better understanding of the benefits of each triple.
+###### Things done
 
-I welcome any ideas!
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67425
+base-commit: 1a4903aa05687405878834929ab8090d2b6b23f4
