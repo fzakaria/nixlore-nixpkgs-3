@@ -1,73 +1,73 @@
 From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/36] environment.etc change type: pulseaudio.nix
-Date: Sun, 25 Aug 2019 18:41:03 +0000
-Message-ID: <67458.patch.81cf16fc1a5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/36] environment.etc change type: ldap.nix
+Date: Sun, 25 Aug 2019 18:41:04 +0000
+Message-ID: <67458.patch.7fbb47e0ec9d@nixpkgs.nixlore.dev>
 In-Reply-To: <67458@nixpkgs.nixlore.dev>
 References: <67458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67458/commits/81cf16fc1a5ac6d7e255cb0e80cc19f89342ba41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67458/commits/7fbb47e0ec9d1db4797e684827f77506b1e5ccb6
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/pulseaudio.nix | 30 +++++++++--------------------
- 1 file changed, 9 insertions(+), 21 deletions(-)
+ nixos/modules/config/ldap.nix | 37 +++++++++++++++--------------------
+ 1 file changed, 16 insertions(+), 21 deletions(-)
 
-diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-index 5c3e39302583..bacee76d4d13 100644
---- a/nixos/modules/config/pulseaudio.nix
-+++ b/nixos/modules/config/pulseaudio.nix
-@@ -215,10 +215,7 @@ in {
+diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
+index e008497a2a6e..6db04672cca2 100644
+--- a/nixos/modules/config/ldap.nix
++++ b/nixos/modules/config/ldap.nix
+@@ -7,26 +7,6 @@ let
  
-   config = mkMerge [
-     {
--      environment.etc = singleton {
--        target = "pulse/client.conf";
--        source = clientConf;
--      };
-+      environment.etc."pulse/client.conf".source = clientConf;
+   cfg = config.users.ldap;
  
-       hardware.pulseaudio.configFile = mkDefault "${getBin overriddenPackage}/etc/pulse/default.pa";
-     }
-@@ -228,19 +225,12 @@ in {
- 
-       sound.enable = true;
- 
--      environment.etc = [
--        { target = "asound.conf";
--          source = alsaConf; }
+-  # Careful: OpenLDAP seems to be very picky about the indentation of
+-  # this file.  Directives HAVE to start in the first column!
+-  ldapConfig = {
+-    target = "ldap.conf";
+-    source = writeText "ldap.conf" ''
+-      uri ${config.users.ldap.server}
+-      base ${config.users.ldap.base}
+-      timelimit ${toString config.users.ldap.timeLimit}
+-      bind_timelimit ${toString config.users.ldap.bind.timeLimit}
+-      bind_policy ${config.users.ldap.bind.policy}
+-      ${optionalString config.users.ldap.useTLS ''
+-        ssl start_tls
+-      ''}
+-      ${optionalString (config.users.ldap.bind.distinguishedName != "") ''
+-        binddn ${config.users.ldap.bind.distinguishedName}
+-      ''}
+-      ${optionalString (cfg.extraConfig != "") cfg.extraConfig }
+-    '';
+-  };
 -
--        { target = "pulse/daemon.conf";
--          source = writeText "daemon.conf" (lib.generators.toKeyValue {} cfg.daemon.config); }
--
--        { target = "openal/alsoft.conf";
--          source = writeText "alsoft.conf" "drivers=pulse"; }
--
--        { target = "libao.conf";
--          source = writeText "libao.conf" "default_driver=pulse"; }
--      ];
-+      environment.etc = {
-+        "asound.conf".source = alsaConf;
-+        "pulse/daemon.conf".text = lib.generators.toKeyValue {} cfg.daemon.config;
-+        "openal/alsoft.conf".text = "drivers=pulse";
-+        "libao.conf".text = "default_driver=pulse";
-+      };
+   nslcdConfig = writeText "nslcd.conf" ''
+     uid nslcd
+     gid nslcd
+@@ -224,7 +204,22 @@ in
  
-       # Disable flat volumes to enable relative ones
-       hardware.pulseaudio.daemon.config.flat-volumes = mkDefault "no";
-@@ -275,10 +265,8 @@ in {
-     })
+   config = mkIf cfg.enable {
  
-     (mkIf nonSystemWide {
--      environment.etc = singleton {
--        target = "pulse/default.pa";
--        source = myConfigFile;
--      };
-+      environment.etc."pulse/default.pa".source = myConfigFile;
-+
-       systemd.user = {
-         services.pulseaudio = {
-           restartIfChanged = true;
+-    environment.etc = optional (!cfg.daemon.enable) ldapConfig;
++    # Careful: OpenLDAP seems to be very picky about the indentation of
++    # this file.  Directives HAVE to start in the first column!
++    environment.etc."ldap.conf".text = mkIf (!cfg.daemon.enable) ''
++      uri ${config.users.ldap.server}
++      base ${config.users.ldap.base}
++      timelimit ${toString config.users.ldap.timeLimit}
++      bind_timelimit ${toString config.users.ldap.bind.timeLimit}
++      bind_policy ${config.users.ldap.bind.policy}
++      ${optionalString config.users.ldap.useTLS ''
++        ssl start_tls
++      ''}
++      ${optionalString (config.users.ldap.bind.distinguishedName != "") ''
++        binddn ${config.users.ldap.bind.distinguishedName}
++      ''}
++      ${optionalString (cfg.extraConfig != "") cfg.extraConfig }
++    '';
+ 
+     system.activationScripts = mkIf (!cfg.daemon.enable) {
+       ldap = stringAfter [ "etc" "groups" "users" ] ''
