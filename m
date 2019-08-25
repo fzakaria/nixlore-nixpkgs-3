@@ -1,27 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wev: init at 2019-08-11
-Date: Sun, 25 Aug 2019 21:00:50 +0000
-Message-ID: <67460.rc317414587@nixpkgs.nixlore.dev>
-In-Reply-To: <67460.patch.aec95ecf0df9@nixpkgs.nixlore.dev>
-References: <67460@nixpkgs.nixlore.dev> <67460.patch.aec95ecf0df9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] (compilers): add version and pname
+Date: Sun, 25 Aug 2019 21:04:23 +0000
+Message-ID: <67284.c524663502@nixpkgs.nixlore.dev>
+In-Reply-To: <67284@nixpkgs.nixlore.dev>
+References: <67284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67460#discussion_r317414587
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67284#issuecomment-524663502
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/wev/default.nix b/pkgs/tools/misc/wev/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +, wayland, wayland-protocols, libxkbcommon
-> +}:
-> +
-> +let
-> +  version = "2019-08-11";
-> +  commit = "47d17393473be152cf601272faf5704fff1c3f92";
-> +in stdenv.mkDerivation {
-> +  pname = "wev-unstable";
+Thanks. `pname` now added to gcc.
 
-Please mark the ``pname`` as ``wev`` and include the ``unstable`` in the version please.
+Note that the `cc-wrapper` doesn't forward the `pname`; I'm not sure if it's worth the hassle.
