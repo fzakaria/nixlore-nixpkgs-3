@@ -1,72 +1,46 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.aiosmtpd: init at 1.2
-Date: Sun, 25 Aug 2019 20:21:23 +0000
-Message-ID: <67461.patch.acec2edf57e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.aiodmtpd: 1.2 -> 1.2.1
+Date: Sun, 25 Aug 2019 20:21:24 +0000
+Message-ID: <67461.patch.4acf08b2407d@nixpkgs.nixlore.dev>
 In-Reply-To: <67461@nixpkgs.nixlore.dev>
 References: <67461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67461/commits/acec2edf57e9bc91a2230fd5dcc3080c65bf4786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67461/commits/4acf08b2407d40787e5676307289f3297f7a8fab
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b45ecd0f70724145c9f3e2c2287ef693166ef54b)
+(cherry picked from commit 7f7d8b14476af56d66512fb7a77e2060ed865f36)
 ---
- .../python-modules/aiosmtpd/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiosmtpd/default.nix
+ .../development/python-modules/aiosmtpd/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiosmtpd/default.nix b/pkgs/development/python-modules/aiosmtpd/default.nix
-new file mode 100644
-index 000000000000..9e053c718c86
---- /dev/null
+index 9e053c718c86..77d7cf653d19 100644
+--- a/pkgs/development/python-modules/aiosmtpd/default.nix
 +++ b/pkgs/development/python-modules/aiosmtpd/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, isPy3k, fetchPypi, buildPythonPackage
-+, atpublic }:
-+
-+buildPythonPackage rec {
-+  pname = "aiosmtpd";
-+  version = "1.2";
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1xdfk741pjmz1cm8dsi4n5vq4517i175rm94696m3f7kcgk7xsmp";
-+  };
-+
-+  propagatedBuildInputs = [
-+    atpublic
-+  ];
-+
-+  # Tests need network access
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = https://aiosmtpd.readthedocs.io/en/latest/;
-+    description = "Asyncio based SMTP server";
-+    longDescription = ''
-+      This is a server for SMTP and related protocols, similar in utility to the
-+      standard library's smtpd.py module, but rewritten to be based on asyncio for
-+      Python 3.
-+    '';
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ eadwu ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 40f971b97906..d9cbb371a962 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -912,6 +912,8 @@ in {
+@@ -1,14 +1,17 @@
+-{ lib, isPy3k, fetchPypi, buildPythonPackage
++{ lib, isPy3k, fetchFromGitHub, buildPythonPackage
+ , atpublic }:
  
-   aiorpcx = callPackage ../development/python-modules/aiorpcx { };
+ buildPythonPackage rec {
+   pname = "aiosmtpd";
+-  version = "1.2";
++  version = "1.2.1";
+   disabled = !isPy3k;
  
-+  aiosmtpd = callPackage ../development/python-modules/aiosmtpd { };
-+
-   ajpy = callPackage ../development/python-modules/ajpy { };
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1xdfk741pjmz1cm8dsi4n5vq4517i175rm94696m3f7kcgk7xsmp";
++  # Release not published to Pypi
++  src = fetchFromGitHub {
++    owner = "aio-libs";
++    repo = pname;
++    rev = version;
++    sha256 = "14c30dm6jzxiblnsah53fdv68vqhxwvb9x0aq9bc4vcdas747vr7";
+   };
  
-   alabaster = callPackage ../development/python-modules/alabaster {};
+   propagatedBuildInputs = [
