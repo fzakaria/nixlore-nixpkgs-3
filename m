@@ -1,36 +1,15 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python2: CVE-2018-20852
-Date: Sun, 25 Aug 2019 17:17:47 +0000
-Message-ID: <67455.patch.302cac35f586@nixpkgs.nixlore.dev>
-In-Reply-To: <67455@nixpkgs.nixlore.dev>
-References: <67455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/memcached: Remove PrivateUsers
+Date: Sun, 25 Aug 2019 17:18:27 +0000
+Message-ID: <67444.merged.1566753507@nixpkgs.nixlore.dev>
+In-Reply-To: <67444@nixpkgs.nixlore.dev>
+References: <67444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67455/commits/302cac35f586d0cc4813ae0cf5d124f1375deecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67444
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #67200
----
- .../development/interpreters/python/cpython/2.7/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index de980f1ca687..4e323898afbf 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -79,6 +79,12 @@ let
-         sha256 = "0l9rw6r5r90iybdkp3hhl2pf0h0s1izc68h5d3ywrm92pq32wz57";
-       })
- 
-+      (fetchpatch {
-+        url = "https://github.com/python/cpython/commit/979daae300916adb399ab5b51410b6ebd0888f13.patch";
-+        name = "CVE-2018-20852.patch";
-+        sha256 = "0p838ycssd6abxzby69rhngjqqm59cmlp07910mpjx7lmsz049pb";
-+      })
-+
-       # Fix race-condition during pyc creation. Has a slight backwards
-       # incompatible effect: pyc symlinks will now be overridden
-       # (https://bugs.python.org/issue17222). Included in python >= 3.4,
+Merged into master as 4ca0df153908f66cfa2edcdc2541aa367fb058a9.
