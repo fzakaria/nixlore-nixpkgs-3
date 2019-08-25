@@ -1,33 +1,39 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: add verifyCargoDeps option
-Date: Sun, 25 Aug 2019 13:36:37 +0000
-Message-ID: <67387.c524631055@nixpkgs.nixlore.dev>
-In-Reply-To: <67387@nixpkgs.nixlore.dev>
-References: <67387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 4.3 -> 4.4
+Date: Sun, 25 Aug 2019 13:40:31 +0000
+Message-ID: <67443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67387#issuecomment-524631055
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67443
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it works quite nicely. Here is how it looks like when the cargoSha256 is out of date:
 
-```
-ERROR: cargoSha256 is out of date.
+###### Motivation for this change
 
-Cargo.lock is not the same in /nix/store/918210cgpvkhkzx5kjgysb4095dhnqlw-mdsh-0.1.4-vendor.
+See https://lists.gnu.org/archive/html/info-gnu/2019-08/msg00006.html
+for release information.
 
-To fix the issue:
-1. Use "1111111111111111111111111111111111111111111111111111" as the cargoSha256 value
-2. Build the derivation and wait it to fail with a hash mismatch
-3. Copy the 'got: sha256:' value back into the cargoSha256 field
+###### Things done
 
-builder for '/nix/store/vg7azjks6q3c4nk94y1br8my2h2845gd-mdsh-0.1.4.drv' failed with exit code 1
-error: build of '/nix/store/vg7azjks6q3c4nk94y1br8my2h2845gd-mdsh-0.1.4.drv' failed
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I am almost tempted to migrate all the packages to use this feature.
+###### Notify maintainers
 
-Having to update the cargoSha256 a bit more frequently is probably preferable than having them out of sync because the package maintainer forgot to update it.
+cc @joachifm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67443
+base-commit: 26e64d31860fd0ba5de103fbd6931bee9f377651
