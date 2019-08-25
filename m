@@ -1,34 +1,48 @@
 From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/36] environment.etc change type: enlightenment.nix
-Date: Sun, 25 Aug 2019 18:40:39 +0000
-Message-ID: <67458.patch.2332008eceff@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/36] environment.etc change type: libinput.nix
+Date: Sun, 25 Aug 2019 18:40:40 +0000
+Message-ID: <67458.patch.6438a756c3f5@nixpkgs.nixlore.dev>
 In-Reply-To: <67458@nixpkgs.nixlore.dev>
 References: <67458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67458/commits/2332008eceff0ab343fe18a2e49edad03110236d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67458/commits/6438a756c3f5d567cbe0ef283d1df8f51c260369
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/x11/desktop-managers/enlightenment.nix  | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ nixos/modules/services/x11/hardware/libinput.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/enlightenment.nix b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-index 527e4b18045b..66d0ce8acea0 100644
---- a/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-+++ b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-@@ -68,10 +68,7 @@ in
+diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
+index a0a5e2656852..2a7d6ba823f4 100644
+--- a/nixos/modules/services/x11/hardware/libinput.nix
++++ b/nixos/modules/services/x11/hardware/libinput.nix
+@@ -2,8 +2,9 @@
  
-     security.wrappers = (import "${e.enlightenment}/e-wrappers.nix").security.wrappers;
+ with lib;
  
--    environment.etc = singleton
--      { source = xcfg.xkbDir;
--        target = "X11/xkb";
--      };
-+    environment.etc."X11/xkb".source = xcfg.xkbDir;
+-let cfg = config.services.xserver.libinput;
+-    xorgBool = v: if v then "on" else "off";
++let
++  cfg = config.services.xserver.libinput;
++  xorgBool = v: if v then "on" else "off";
+ in {
  
-     fonts.fonts = [ pkgs.dejavu_fonts pkgs.ubuntu_font_family ];
+   options = {
+@@ -198,12 +199,7 @@ in {
+ 
+     environment.systemPackages = [ pkgs.xorg.xf86inputlibinput ];
+ 
+-    environment.etc = [
+-      (let cfgPath = "X11/xorg.conf.d/40-libinput.conf"; in {
+-        source = pkgs.xorg.xf86inputlibinput.out + "/share/" + cfgPath;
+-        target = cfgPath;
+-      })
+-    ];
++    environment.etc."X11/xorg.conf.d/40-libinput.conf".source = pkgs.xorg.xf86inputlibinput.out + "/share/X11/xorg.conf.d/40-libinput.conf";
+ 
+     services.udev.packages = [ pkgs.libinput.out ];
  
