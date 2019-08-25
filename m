@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vale: 1.4.3 -> 1.5.0
-Date: Sun, 25 Aug 2019 09:48:41 +0000
-Message-ID: <64489.closed.1566726521@nixpkgs.nixlore.dev>
-In-Reply-To: <64489@nixpkgs.nixlore.dev>
-References: <64489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow NetworkManager and wireless together
+Date: Sun, 25 Aug 2019 10:13:09 +0000
+Message-ID: <64364.c524617741@nixpkgs.nixlore.dev>
+In-Reply-To: <64364@nixpkgs.nixlore.dev>
+References: <64364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64489
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64364#issuecomment-524617741
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased on top of master.
+Any thoughts anyone? I've been using this successfully for months :)
