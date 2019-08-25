@@ -1,15 +1,15 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] sage: Add darwin support
-Date: Sun, 25 Aug 2019 18:38:04 +0000
-Message-ID: <45364.c524653755@nixpkgs.nixlore.dev>
-In-Reply-To: <45364@nixpkgs.nixlore.dev>
-References: <45364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spdlib: init at 3.3.0
+Date: Sun, 25 Aug 2019 19:24:41 +0000
+Message-ID: <45446.c524656807@nixpkgs.nixlore.dev>
+In-Reply-To: <45446@nixpkgs.nixlore.dev>
+References: <45446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45364#issuecomment-524653755
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45446#issuecomment-524656807
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, this fell off my radar. I may be able to take another crack at it in a few weeks, but I started this because I needed to use sage, and I don't anymore.
+Nope. It should be easy to finish if you need it.
