@@ -1,37 +1,30 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/unifi: restarting on failure
-Date: Sun, 25 Aug 2019 18:08:54 +0000
-Message-ID: <67456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/unifi: restarting on failure
+Date: Sun, 25 Aug 2019 18:08:55 +0000
+Message-ID: <67456.patch.3228d62f38ce@nixpkgs.nixlore.dev>
+In-Reply-To: <67456@nixpkgs.nixlore.dev>
+References: <67456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67456/commits/3228d62f38ceeb314ff2d22f09562c12fc67fff7
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #67451
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @erictapen @globin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67456
-base-commit: 18dfe1a3f5114872e00a019e2a339286ed649f82
+ nixos/modules/services/networking/unifi.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 6239c88b7e41..c922ba15960f 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -176,6 +176,7 @@ in
+         Type = "simple";
+         ExecStart = "${(removeSuffix "\n" cmd)} start";
+         ExecStop = "${(removeSuffix "\n" cmd)} stop";
++        Restart = "on-failure";
+         User = "unifi";
+         UMask = "0077";
+         WorkingDirectory = "${stateDir}";
