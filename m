@@ -1,22 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nathyong" <nathyong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome3: split up
-Date: Sun, 25 Aug 2019 23:53:38 +0000
-Message-ID: <67466.rc317420475@nixpkgs.nixlore.dev>
-In-Reply-To: <67466.rc317418918@nixpkgs.nixlore.dev>
-References: <67466@nixpkgs.nixlore.dev> <67466.rc317418918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vcv-rack: 1.1.3 -> 1.1.4
+Date: Sun, 25 Aug 2019 23:56:49 +0000
+Message-ID: <67469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67466#discussion_r317420475
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67469
+X-GitHub-Login: nathyong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-> @@ -21,36 +21,6 @@ lib.makeScope pkgs.newScope (self: with self; {
->  
->    maintainers = with pkgs.lib.maintainers; [ lethalman jtojnar hedning worldofpeace ];
->  
-> -  corePackages = with gnome3; [
+###### Motivation for this change
 
-Do not see any downsides.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @moredread
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67469
+base-commit: 64f6a951eb9e557e12196e58feee82e0cd09cc41
