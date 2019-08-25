@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
-Date: Thu, 22 Aug 2019 12:33:32 +0000
-Message-ID: <56227.c523885801@nixpkgs.nixlore.dev>
-In-Reply-To: <56227@nixpkgs.nixlore.dev>
-References: <56227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcptrace: init at 6.6.7
+Date: Sun, 25 Aug 2019 11:44:09 +0000
+Message-ID: <56160.c524623444@nixpkgs.nixlore.dev>
+In-Reply-To: <56160@nixpkgs.nixlore.dev>
+References: <56160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-523885801
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56160#issuecomment-524623444
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/overlay-is-class/3790/3
+Please feel free to reopen this request if you are interested in continuing.
