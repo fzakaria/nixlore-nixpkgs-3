@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build armv6l-unknown-linux-gnueabihf-ghc (or -perl) on macOS with release-19.03
-Date: Sun, 25 Aug 2019 19:55:01 +0000
-Message-ID: <67433.c524658813@nixpkgs.nixlore.dev>
-In-Reply-To: <67433@nixpkgs.nixlore.dev>
-References: <67433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib: introduce binPath
+Date: Sun, 25 Aug 2019 19:59:18 +0000
+Message-ID: <67392.c524659145@nixpkgs.nixlore.dev>
+In-Reply-To: <67392@nixpkgs.nixlore.dev>
+References: <67392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67433#issuecomment-524658813
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67392#issuecomment-524659145
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry picked in 3924b344254350e4bee875a3353c1093e325743f
+`binPath` sounds like it would be `bin/`...  That could be confusing for someone seeing it for the first time. Maybe`mainBin` so it does what it says?
