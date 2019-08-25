@@ -1,17 +1,23 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] (compilers): add version and pname
-Date: Sun, 25 Aug 2019 21:04:23 +0000
-Message-ID: <67284.c524663502@nixpkgs.nixlore.dev>
-In-Reply-To: <67284@nixpkgs.nixlore.dev>
-References: <67284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: Switch to lib.makeScope for `overrideScope` support
+Date: Sun, 25 Aug 2019 21:14:47 +0000
+Message-ID: <67422.c524664209@nixpkgs.nixlore.dev>
+In-Reply-To: <67422@nixpkgs.nixlore.dev>
+References: <67422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67284#issuecomment-524663502
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67422#issuecomment-524664209
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. `pname` now added to gcc.
-
-Note that the `cc-wrapper` doesn't forward the `pname`; I'm not sure if it's worth the hassle.
+@jonringer Yeah I think that would create such a conflicting env because of how `buildInputs` treats python packages, but if you do this it should work:
+```nix
+{
+  buildInputs = [
+    jupyterlab_server
+    (python3.withPackages (p: [ p.jsonschema ]))
+  ];
+}
+```
