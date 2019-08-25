@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser on ubuntu core dump
-Date: Sun, 25 Aug 2019 13:09:40 +0000
-Message-ID: <66755.c524629201@nixpkgs.nixlore.dev>
-In-Reply-To: <66755@nixpkgs.nixlore.dev>
-References: <66755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: use wrapQtAppsHook to fix execution
+Date: Sun, 25 Aug 2019 15:44:12 +0000
+Message-ID: <66796.c524640138@nixpkgs.nixlore.dev>
+In-Reply-To: <66796@nixpkgs.nixlore.dev>
+References: <66796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66755#issuecomment-524629201
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796#issuecomment-524640138
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should try running the KDE Falkon browser (it uses QtWebEngine) to see if the problem is in QtWebEngine or is specific to qutebrowser.
+Can we merge this now? I have no opinion on the meta discussion, but for now it would be nice to have anki working on unstable again.
