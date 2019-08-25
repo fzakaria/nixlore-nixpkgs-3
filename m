@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel : init at 4.11.7
-Date: Sun, 25 Aug 2019 11:51:30 +0000
-Message-ID: <67357.rc317394653@nixpkgs.nixlore.dev>
-In-Reply-To: <67357.patch.a98de94a13bd@nixpkgs.nixlore.dev>
-References: <67357@nixpkgs.nixlore.dev> <67357.patch.a98de94a13bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: add verifyCargoDeps option
+Date: Sun, 25 Aug 2019 11:55:28 +0000
+Message-ID: <67387.c524624111@nixpkgs.nixlore.dev>
+In-Reply-To: <67387@nixpkgs.nixlore.dev>
+References: <67387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67357#discussion_r317394653
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67387#issuecomment-524624111
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +ocl-icd,
-> +opencv3,
-> +pkgconfig,
-> +qtbase,
-> +qtmultimedia,
-> +qtwebsockets,
-> +serialdv,
-> +stdenv,
-
-The comma in the end is too much (I am surprised it evaluates properly). Since `stdenv` is not used, please replace it with `lib` (and also further down then at the `meta = with lib;`)
+Upstream seems to want to [change the Cargo.lock format](https://github.com/rust-lang/rust/pull/63579), so there could be spurious hash invalidations.
