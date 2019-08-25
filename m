@@ -1,37 +1,65 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: =?utf-8?q?Michal_Min=C3=A1=C5=99?= <mic.liamg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megasync: 4.1.1.0 -> 4.2.3.0
-Date: Sun, 25 Aug 2019 15:13:40 +0000
-Message-ID: <67446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megasync: 4.1.1.0 -> 4.2.3.0
+Date: Sun, 25 Aug 2019 15:13:41 +0000
+Message-ID: <67446.patch.401c5d606986@nixpkgs.nixlore.dev>
+In-Reply-To: <67446@nixpkgs.nixlore.dev>
+References: <67446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67446/commits/401c5d606986ac8edc09553ca5ade8d290e136b0
 X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Cleaned up Qt imports.
-Updated package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @markuskowa, @worldofpeace
-
+Signed-off-by: Michal Minář <mic.liamg@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67446
-base-commit: b7f8ebffbe1f97ac3431e618fe0ff60f6cc7b041
+ pkgs/applications/misc/megasync/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
+index 7e66b7bf0bb2..bcfd1adb4b44 100644
+--- a/pkgs/applications/misc/megasync/default.nix
++++ b/pkgs/applications/misc/megasync/default.nix
+@@ -17,9 +17,7 @@
+ , lsb-release
+ , mkDerivation
+ , pkgconfig
+-, qmake
+ , qtbase
+-, qtsvg
+ , qttools
+ , sqlite
+ , swig
+@@ -29,13 +27,13 @@
+ 
+ mkDerivation rec {
+   name = "megasync-${version}";
+-  version = "4.1.1.0";
++  version = "4.2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "meganz";
+     repo = "MEGAsync";
+     rev = "v${version}_Linux";
+-    sha256 = "0lc228q3s9xp78dxjn22g6anqlsy1hi7a6yfs4q3l6gyfc3qcxl2";
++    sha256 = "0l4yfrxjb62vc9dnlzy8rjqi68ga1bys5x5rfzs40daw13yf1adv";
+     fetchSubmodules = true;
+   };
+ 
+@@ -45,7 +43,6 @@ mkDerivation rec {
+     doxygen
+     lsb-release
+     pkgconfig
+-    qmake
+     qttools
+     swig
+   ];
+@@ -62,7 +59,6 @@ mkDerivation rec {
+     libuv
+     libzen
+     qtbase
+-    qtsvg
+     sqlite
+     unzip
+     wget
