@@ -1,85 +1,29 @@
-From: "Alex Rice" <alexrice999@hotmail.co.uk>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/36] environment.etc change type: pam_mount.nix
-Date: Sun, 25 Aug 2019 18:41:00 +0000
-Message-ID: <67458.patch.b355e9bb4d48@nixpkgs.nixlore.dev>
-In-Reply-To: <67458@nixpkgs.nixlore.dev>
-References: <67458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: prepatch path to cp in 3.2.1
+Date: Sun, 25 Aug 2019 18:41:01 +0000
+Message-ID: <67457.c524653949@nixpkgs.nixlore.dev>
+In-Reply-To: <67457@nixpkgs.nixlore.dev>
+References: <67457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67458/commits/b355e9bb4d4836755b5f0d20f16c25bdb370433f
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67457#issuecomment-524653949
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/pam_mount.nix | 53 +++++++++++++---------------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+This is similar to this earlier PR:
 
-diff --git a/nixos/modules/security/pam_mount.nix b/nixos/modules/security/pam_mount.nix
-index 8b131c54a2a5..fafb17f43edb 100644
---- a/nixos/modules/security/pam_mount.nix
-+++ b/nixos/modules/security/pam_mount.nix
-@@ -36,37 +36,34 @@ in
-   config = mkIf (cfg.enable || anyPamMount) {
- 
-     environment.systemPackages = [ pkgs.pam_mount ];
--    environment.etc = [{
--      target = "security/pam_mount.conf.xml";
--      source =
--        let
--          extraUserVolumes = filterAttrs (n: u: u.cryptHomeLuks != null) config.users.users;
--          userVolumeEntry = user: "<volume user=\"${user.name}\" path=\"${user.cryptHomeLuks}\" mountpoint=\"${user.home}\" />\n";
--        in
--         pkgs.writeText "pam_mount.conf.xml" ''
--          <?xml version="1.0" encoding="utf-8" ?>
--          <!DOCTYPE pam_mount SYSTEM "pam_mount.conf.xml.dtd">
--          <!-- auto generated from Nixos: modules/config/users-groups.nix -->
--          <pam_mount>
--          <debug enable="0" />
-+    environment.etc."security/pam_mount.conf.xml".source =
-+      let
-+        extraUserVolumes = filterAttrs (n: u: u.cryptHomeLuks != null) config.users.users;
-+        userVolumeEntry = user: "<volume user=\"${user.name}\" path=\"${user.cryptHomeLuks}\" mountpoint=\"${user.home}\" />\n";
-+      in
-+      pkgs.writeText "pam_mount.conf.xml" ''
-+        <?xml version="1.0" encoding="utf-8" ?>
-+        <!DOCTYPE pam_mount SYSTEM "pam_mount.conf.xml.dtd">
-+        <!-- auto generated from Nixos: modules/config/users-groups.nix -->
-+        <pam_mount>
-+        <debug enable="0" />
- 
--          ${concatStrings (map userVolumeEntry (attrValues extraUserVolumes))}
--          ${concatStringsSep "\n" cfg.extraVolumes}
-+        ${concatStrings (map userVolumeEntry (attrValues extraUserVolumes))}
-+        ${concatStringsSep "\n" cfg.extraVolumes}
- 
--          <!-- if activated, requires ofl from hxtools to be present -->
--          <logout wait="0" hup="no" term="no" kill="no" />
--          <!-- set PATH variable for pam_mount module -->
--          <path>${pkgs.utillinux}/bin</path>
--          <!-- create mount point if not present -->
--          <mkmountpoint enable="1" remove="true" />
-+        <!-- if activated, requires ofl from hxtools to be present -->
-+        <logout wait="0" hup="no" term="no" kill="no" />
-+        <!-- set PATH variable for pam_mount module -->
-+        <path>${pkgs.utillinux}/bin</path>
-+        <!-- create mount point if not present -->
-+        <mkmountpoint enable="1" remove="true" />
- 
--          <!-- specify the binaries to be called -->
--          <cryptmount>${pkgs.pam_mount}/bin/mount.crypt %(VOLUME) %(MNTPT)</cryptmount>
--          <cryptumount>${pkgs.pam_mount}/bin/umount.crypt %(MNTPT)</cryptumount>
--          <pmvarrun>${pkgs.pam_mount}/bin/pmvarrun -u %(USER) -o %(OPERATION)</pmvarrun>
--          </pam_mount>
--          '';
--    }];
-+        <!-- specify the binaries to be called -->
-+        <cryptmount>${pkgs.pam_mount}/bin/mount.crypt %(VOLUME) %(MNTPT)</cryptmount>
-+        <cryptumount>${pkgs.pam_mount}/bin/umount.crypt %(MNTPT)</cryptumount>
-+        <pmvarrun>${pkgs.pam_mount}/bin/pmvarrun -u %(USER) -o %(OPERATION)</pmvarrun>
-+        </pam_mount>
-+      '';
- 
-   };
- }
+https://github.com/NixOS/nixpkgs/commit/f08b99c42f02a99ac3fa580d4bd38781bcf7b309#diff-b8f792b209cd32eaaa44079ddebf215d
+
+The only change is that the path to the `copy.go` file has changed.
+
+We need this patch in order to use the `%files` section, as documented here:
+
+* https://sylabs.io/guides/3.0/user-guide/build_a_container.html?highlight=files#section
+
+I also had problems with this non-existing path when starting singularity:
+
+* /var/singularity/mnt/session
+
+I had to create it manually, should this have been created in the `singularity.nix` file somehow?
