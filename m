@@ -1,37 +1,35 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab-runner: add missing HOME to environment
-Date: Sun, 25 Aug 2019 16:12:49 +0000
-Message-ID: <67450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab-runner: add missing HOME to environment
+Date: Sun, 25 Aug 2019 16:12:50 +0000
+Message-ID: <67450.patch.83b4e034a0f9@nixpkgs.nixlore.dev>
+In-Reply-To: <67450@nixpkgs.nixlore.dev>
+References: <67450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67450/commits/83b4e034a0f92ec8519b7308448215698fdd4666
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Gitlab runner fails to start if HOME is not set.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @max-wittig
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67450
-base-commit: 4c65809f1b3df3b31f21290e26b1134a700b2474
+ .../services/continuous-integration/gitlab-runner.nix        | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+index 3ceaa6f5ff3e..3d307b1abcf8 100644
+--- a/nixos/modules/services/continuous-integration/gitlab-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+@@ -111,7 +111,10 @@ in
+   config = mkIf cfg.enable {
+     systemd.services.gitlab-runner = {
+       path = cfg.packages;
+-      environment = config.networking.proxy.envVars;
++      environment = config.networking.proxy.envVars // {
++        # Gitlab runner will not start if the HOME variable is not set
++        HOME = cfg.workDir;
++      };
+       description = "Gitlab Runner";
+       after = [ "network.target" ]
+         ++ optional hasDocker "docker.service";
