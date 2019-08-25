@@ -1,33 +1,71 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] exiv2: 0.27.1 -> 0.27.2
-Date: Sun, 25 Aug 2019 16:50:25 +0000
-Message-ID: <67453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] exiv2: 0.27.1 -> 0.27.2
+Date: Sun, 25 Aug 2019 16:50:26 +0000
+Message-ID: <67453.patch.04de5d7c3c13@nixpkgs.nixlore.dev>
+In-Reply-To: <67453@nixpkgs.nixlore.dev>
+References: <67453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67453/commits/04de5d7c3c13956252ebb6942f94abbd972883c0
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #67194
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67453
-base-commit: 48191315aa2e34643203dbfc5ae8bd84c1cafe54
+ pkgs/development/libraries/exiv2/default.nix     | 11 +++--------
+ pkgs/development/libraries/exiv2/fix-cmake.patch | 16 ----------------
+ 2 files changed, 3 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/development/libraries/exiv2/fix-cmake.patch
+
+diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+index 9b05165e1b2b..f0e685d3daf0 100644
+--- a/pkgs/development/libraries/exiv2/default.nix
++++ b/pkgs/development/libraries/exiv2/default.nix
+@@ -14,20 +14,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "exiv2";
+-  version = "0.27.1";
++  version = "0.27.2";
+ 
+   src = fetchFromGitHub rec {
+     owner = "exiv2";
+     repo  = "exiv2";
+-    rev = version;
+-    sha256 = "0b5m921070fkyif0zlyb49gly3p6xd0hv1jyym4j25hx12gzbx0c";
++    rev = "v${version}";
++    sha256 = "0n8il52yzbmvbkryrl8waz7hd9a2fdkw8zsrmhyh63jlvmmc31gf";
+   };
+ 
+-  patches = [
+-    # https://github.com/Exiv2/exiv2/commit/aae88060ca85a483cd7fe791ba116c04d96c0bf9#comments
+-    ./fix-cmake.patch
+-  ];
+-
+   cmakeFlags = [
+     "-DEXIV2_BUILD_PO=ON"
+     "-DEXIV2_BUILD_DOC=ON"
+diff --git a/pkgs/development/libraries/exiv2/fix-cmake.patch b/pkgs/development/libraries/exiv2/fix-cmake.patch
+deleted file mode 100644
+index 1e19aed8b904..000000000000
+--- a/pkgs/development/libraries/exiv2/fix-cmake.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+-index 34087004..41b3a068 100644
+---- a/src/CMakeLists.txt
+-+++ b/src/CMakeLists.txt
+-@@ -239,9 +239,9 @@ install(FILES
+-     ${CMAKE_BINARY_DIR}/exiv2lib_export.h
+-     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/exiv2)
+- 
+--install(EXPORT exiv2Config DESTINATION "${CMAKE_INSTALL_LIBDIR}/exiv2/cmake")
+-+install(EXPORT exiv2Config DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/exiv2")
+- 
+--install(FILES ${CMAKE_CURRENT_BINARY_DIR}/exiv2ConfigVersion.cmake DESTINATION "${CMAKE_INSTALL_LIBDIR}/exiv2/cmake")
+-+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/exiv2ConfigVersion.cmake DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/exiv2")
+- 
+- # ******************************************************************************
+- # exiv2 application
