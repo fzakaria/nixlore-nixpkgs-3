@@ -1,32 +1,36 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "valebes" <valebes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gnome3: add throw's for old lists
-Date: Sun, 25 Aug 2019 22:59:21 +0000
-Message-ID: <67466.patch.bf7bdcd1c646@nixpkgs.nixlore.dev>
-In-Reply-To: <67466@nixpkgs.nixlore.dev>
-References: <67466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rsClock: init at 0.1.0
+Date: Sun, 25 Aug 2019 23:00:33 +0000
+Message-ID: <67467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67466/commits/bf7bdcd1c64682d7fe8bc01a766f75759264970a
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67467
+X-GitHub-Login: valebes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
+A simple tty clock written in Rust.
+https://github.com/valebes/rsClock
+###### Things done
 
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index 95df8b333927..1f16ff9d0b52 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -355,4 +355,9 @@ lib.makeScope pkgs.newScope (self: with self; {
-   rest = librest;
- 
-   pidgin-im-gnome-shell-extension = pkgs.gnomeExtensions.pidgin-im-integration; # added 2019-08-01
-+
-+  # added 2019-08-25
-+  corePackages = throw "deprecated 2019-08-25: please use `services.gnome3.core-shell.enable`";
-+  optionalPackages = throw "deprecated 2019-08-25: please use `services.gnome3.core-utilities.enable`";
-+  gamesPackages = throw "deprecated 2019-08-25: please use `services.gnome3.games.enable`";
- })
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67467
+base-commit: 9760593a5206ad1773498c954d57ae5380ff6810
