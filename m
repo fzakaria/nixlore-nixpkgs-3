@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update mailman to version 3.2.2
-Date: Sun, 25 Aug 2019 19:48:22 +0000
-Message-ID: <67366.c524658371@nixpkgs.nixlore.dev>
-In-Reply-To: <67366@nixpkgs.nixlore.dev>
-References: <67366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lispPackages: update to Quicklisp release 2019-07-11
+Date: Sun, 25 Aug 2019 19:48:39 +0000
+Message-ID: <67459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67366#issuecomment-524658371
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67459
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.mailman
+Will self-merge once ofBorg passes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67459
+base-commit: 741163efdb1772ed9018231cdf3b12cc5da63112
