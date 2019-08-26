@@ -1,42 +1,55 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] allegro: 5.2.4.0 -> 5.2.5.0
-Date: Mon, 26 Aug 2019 07:55:38 +0000
-Message-ID: <67483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] allegro: 5.2.4.0 -> 5.2.5.0
+Date: Mon, 26 Aug 2019 07:55:39 +0000
+Message-ID: <67483.patch.792c8e8756ca@nixpkgs.nixlore.dev>
+In-Reply-To: <67483@nixpkgs.nixlore.dev>
+References: <67483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67483/commits/792c8e8756ca4df76aa1ee0ddd360c8636b6487c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixing @r-rytanm updates
-
-ran dwarf-fortress, and it works.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[16 built, 25 copied (515.9 MiB), 360.0 MiB DL]
-2 package were build:
-allegro5 dwarf-fortress-packages.dwarf-fortress-full
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67483
-base-commit: 2b0098a704c248345f86035a3a234666ebad79e6
+ pkgs/development/libraries/allegro/5.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/allegro/5.nix b/pkgs/development/libraries/allegro/5.nix
+index 9f8ca69a70f1..b267c62d6c70 100644
+--- a/pkgs/development/libraries/allegro/5.nix
++++ b/pkgs/development/libraries/allegro/5.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "allegro-${version}";
+-  version = "5.2.4.0";
++  pname = "allegro";
++  version = "5.2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "liballeg";
+     repo = "allegro5";
+     rev = version;
+-    sha256 = "01y3hirn5b08f188nnhb2cbqj4vzysr7l2qpz2208srv8arzmj2d";
++    sha256 = "1jrnizpwznyxz2c7zb75lfy7l51ww5jlqfaahcrycfj1xay9mpqp";
+   };
+ 
+   buildInputs = [
+@@ -28,14 +28,6 @@ stdenv.mkDerivation rec {
+     libpulseaudio libpthreadstubs
+   ];
+ 
+-  patches = [
+-   # fix compilation with mesa 18.2.5
+-   (fetchpatch {
+-     url = "https://github.com/liballeg/allegro5/commit/a40d30e21802ecf5c9382cf34af9b01bd3781e47.patch";
+-     sha256 = "1f1xlj5y2vr6wzmcz04s8kxn8cfdwrg9kjlnvpz9dix1z3qjnd4m";
+-   })
+-  ];
+-
+   postPatch = ''
+     sed -e 's@/XInput2.h@/XI2.h@g' -i CMakeLists.txt "src/"*.c
+   '';
