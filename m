@@ -1,17 +1,34 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib: introduce binPath
-Date: Mon, 26 Aug 2019 14:41:03 +0000
-Message-ID: <67392.c524887708@nixpkgs.nixlore.dev>
-In-Reply-To: <67392@nixpkgs.nixlore.dev>
-References: <67392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] 3proxy: init at 0.8.13
+Date: Mon, 26 Aug 2019 14:48:03 +0000
+Message-ID: <67507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67392#issuecomment-524887708
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67507
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- I think the name could be more descriptive like `lib.getDefaultExecutable` or maybe just `lib.getExecutable`
+###### Motivation for this change
+New package
 
-- This function is going to fail a lot of times due to the missing file, it's seems like a slippery slope. It would be better to build another derivation that asserts the path really exists and is executable. A bit more development work with less overhead is to extend stdenv to assert drv.defaultExecutable exists at build time, so then only those packages that define that attribute can use the shortcut.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67507
+base-commit: 556a169f14f4970927b8c18a997dbf323ed9a865
