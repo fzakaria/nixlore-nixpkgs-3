@@ -1,15 +1,23 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeoffice: init at 966
-Date: Mon, 26 Aug 2019 13:37:11 +0000
-Message-ID: <67105.c524863563@nixpkgs.nixlore.dev>
-In-Reply-To: <67105@nixpkgs.nixlore.dev>
-References: <67105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib: introduce binPath
+Date: Mon, 26 Aug 2019 13:37:50 +0000
+Message-ID: <67392.rc317606576@nixpkgs.nixlore.dev>
+In-Reply-To: <67392.patch.e4c68d9a609f@nixpkgs.nixlore.dev>
+References: <67392@nixpkgs.nixlore.dev> <67392.patch.e4c68d9a609f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67105#issuecomment-524863563
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67392#discussion_r317606576
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I hope I have addressed all your comments. Would be nice to have this in 19.09.
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -63,6 +63,9 @@ rec {
+>          # Pointless to do this on a remote machine.
+>          preferLocalBuild = true;
+>          allowSubstitutes = false;
+> +        meta = {
+> +          binPath = destination;
+
+maybe only for `executable`s?
