@@ -1,33 +1,47 @@
-From: "Alkeryn" <plbraundev@gmail.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckb-next: fix #67371
-Date: Mon, 26 Aug 2019 12:22:28 +0000
-Message-ID: <67495.patch.43ab91e6c405@nixpkgs.nixlore.dev>
-In-Reply-To: <67495@nixpkgs.nixlore.dev>
-References: <67495@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.uvloop: build failure
+Date: Mon, 26 Aug 2019 12:22:44 +0000
+Message-ID: <67492.c524838823@nixpkgs.nixlore.dev>
+In-Reply-To: <67492@nixpkgs.nixlore.dev>
+References: <67492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67495/commits/43ab91e6c405fc70b04b3ba3f88711aa6a382c82
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67492#issuecomment-524838823
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ckb-next/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Any idea what could have changed @costrouc ?
 
-diff --git a/pkgs/tools/misc/ckb-next/default.nix b/pkgs/tools/misc/ckb-next/default.nix
-index b02446cd3e1b..e913d5176839 100644
---- a/pkgs/tools/misc/ckb-next/default.nix
-+++ b/pkgs/tools/misc/ckb-next/default.nix
-@@ -23,6 +23,10 @@ mkDerivation rec {
-     cmake
-   ];
- 
-+  cmakeFlags = [
-+    "-DINSTALL_DIR_ANIMATIONS=libexec"
-+  ];
-+
-   patches = [
-     ./install-dirs.patch
-     ./systemd-service.patch
+Some more traceback:
+```
+======================================================================
+ERROR: test_flush_before_shutdown (test_tcp.Test_UV_TCPSSL)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/build/uvloop-0.12.2/tests/test_tcp.py", line 2568, in test_flush_before_shutdown
+    self.loop.run_until_complete(client(srv.addr))
+  File "uvloop/loop.pyx", line 1451, in uvloop.loop.Loop.run_until_complete
+    return future.result()
+  File "/build/uvloop-0.12.2/tests/test_tcp.py", line 2552, in client
+    data = await reader.readexactly(4)
+  File "/nix/store/yglc8kgzmdaskyngv90y1mw96fl00pjy-python3-3.7.4/lib/python3.7/asyncio/streams.py", line 677, in readexactly
+    raise IncompleteReadError(incomplete, n)
+asyncio.streams.IncompleteReadError: 0 bytes read on a total of 4 expected bytes
+
+======================================================================
+ERROR: test_renegotiation (test_tcp.Test_UV_TCPSSL)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/build/uvloop-0.12.2/tests/test_tcp.py", line 2234, in test_renegotiation
+    run(client)
+  File "/build/uvloop-0.12.2/tests/test_tcp.py", line 2229, in run
+    asyncio.gather(*tasks, loop=self.loop))
+  File "uvloop/loop.pyx", line 1449, in uvloop.loop.Loop.run_until_complete
+    raise RuntimeError('Event loop stopped before Future completed.')
+RuntimeError: Event loop stopped before Future completed.
+
+----------------------------------------------------------------------
+Ran 477 tests in 85.679s
+```
