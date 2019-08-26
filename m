@@ -1,59 +1,46 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/gnome3: additions to core-shell
-Date: Mon, 26 Aug 2019 19:00:50 +0000
-Message-ID: <67522.patch.7820be7a8fa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] rl-1909: note gnome3 profile style options
+Date: Mon, 26 Aug 2019 19:00:51 +0000
+Message-ID: <67522.patch.acced1a38138@nixpkgs.nixlore.dev>
 In-Reply-To: <67522@nixpkgs.nixlore.dev>
 References: <67522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522/commits/7820be7a8fa6ae65c445799087c3ac2923254bea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522/commits/acced1a38138a6c1e2f81b1ea4a3e404c2d68cdd
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds:
-
-- gnome-color-manager
-- services.avahi
-  It appears that GeoClue requires its daemon and IIRC has
-  been default enabled in other distros for a while.
-- orca
-  It's the default screen-reader.
 ---
- nixos/modules/services/x11/desktop-managers/gnome3.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/doc/manual/release-notes/rl-1909.xml | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index dc3610683ad7..6f344f4121ba 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -238,6 +238,8 @@ in
-       services.dbus.packages =
-         optional config.services.printing.enable pkgs.system-config-printer;
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 560b31985176..e04d5842d6d9 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -57,6 +57,23 @@
+       and <option>services.xserver.desktopManager.xfce4-14</option> simultaneously or to downgrade from Xfce 4.14 after upgrading.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      The GNOME 3 desktop manager module sports an interface to enable/disable core services, applications, and optional GNOME packages
++      like games.
++      <itemizedlist>
++      <para>This can be achieved with the following options which the desktop manager default enables, excluding <literal>games</literal>.</para>
++      <listitem><para><link linkend="opt-services.gnome3.core-os-services.enable"><literal>services.gnome3.core-os-services.enable</literal></link></para></listitem>
++      <listitem><para><link linkend="opt-services.gnome3.core-shell.enable"><literal>services.gnome3.core-shell.enable</literal></link></para></listitem>
++      <listitem><para><link linkend="opt-services.gnome3.core-utilities.enable"><literal>services.gnome3.core-utilities.enable</literal></link></para></listitem>
++      <listitem><para><link linkend="opt-services.gnome3.games.enable"><literal>services.gnome3.games.enable</literal></link></para></listitem>
++      </itemizedlist>
++      With these options we hope to give users finer grained control over their systems. Prior to this change you'd either have to manually
++      disable options or use <option>environment.gnome3.excludePackages</option> which only excluded the optional applications.
++      <option>environment.gnome3.excludePackages</option> is now unguarded, it can exclude any package installed with <option>environment.systemPackages</option>
++      in the GNOME 3 module.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
  
-+      services.avahi.enable = mkDefault true;
-+
-       services.geoclue2.enable = mkDefault true;
-       services.geoclue2.enableDemoAgent = false; # GNOME has its own geoclue agent
- 
-@@ -261,16 +263,19 @@ in
-         source-sans-pro
-       ];
- 
-+      # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/gnome-3-32/elements/core/meta-gnome-core-shell.bst
-       environment.systemPackages = with pkgs.gnome3; [
-         adwaita-icon-theme
-         gnome-backgrounds
-         gnome-bluetooth
-+        gnome-color-manager
-         gnome-control-center
-         gnome-getting-started-docs
-         gnome-shell
-         gnome-shell-extensions
-         gnome-themes-extra
-         gnome-user-docs
-+        pkgs.orca
-         pkgs.glib # for gsettings
-         pkgs.gnome-menus
-         pkgs.gtk3.out # for gtk-launch
