@@ -1,26 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: Add system.copySystemConfiguration = true
-Date: Mon, 26 Aug 2019 06:49:55 +0000
-Message-ID: <67475.rc317471334@nixpkgs.nixlore.dev>
-In-Reply-To: <67475.patch.28b5baf127b6@nixpkgs.nixlore.dev>
-References: <67475@nixpkgs.nixlore.dev> <67475.patch.28b5baf127b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove duplicate definition
+Date: Mon, 26 Aug 2019 06:58:15 +0000
+Message-ID: <67479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67475#discussion_r317471334
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67479
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -157,6 +157,12 @@ in
->          #   extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
->          # };
->  
-> +        # With this option enabled, if you accidentally remove this file you can
-> +        # still recover it from
-> +        # - /run/current-system/configuration.nix (last one)
-> +        # - /nix/var/nix/profiles/system-*/configuration.nix (old versions)
-> +        system.copySystemConfiguration = true;
+Sorry guys - I broke master.
 
-Should this be false by default?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67479
+base-commit: f729a79eae856c184b276da72f56210906f24ff5
