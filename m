@@ -1,15 +1,15 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib: introduce binPath
-Date: Mon, 26 Aug 2019 20:59:25 +0000
-Message-ID: <67392.c525030236@nixpkgs.nixlore.dev>
-In-Reply-To: <67392@nixpkgs.nixlore.dev>
-References: <67392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: prepatch path to cp in 3.2.1
+Date: Mon, 26 Aug 2019 20:59:35 +0000
+Message-ID: <67457.merged.1566853175@nixpkgs.nixlore.dev>
+In-Reply-To: <67457@nixpkgs.nixlore.dev>
+References: <67457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67392#issuecomment-525030236
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67457
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This could potentially benefit NixOS modules, see https://github.com/NixOS/rfcs/pull/42#issuecomment-524823582
+Merged into master as a69ce8364987b1d204e4fcf83d0e97d31f4201c6.
