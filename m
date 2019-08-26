@@ -1,22 +1,37 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Harmonize Gnome3 Defaults
-Date: Mon, 26 Aug 2019 19:09:46 +0000
-Message-ID: <67522.rc317753448@nixpkgs.nixlore.dev>
-In-Reply-To: <67522.patch.7820be7a8fa6@nixpkgs.nixlore.dev>
-References: <67522@nixpkgs.nixlore.dev> <67522.patch.7820be7a8fa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.lablgtk: 2.18.6 -> 2.18.8
+Date: Mon, 26 Aug 2019 19:10:25 +0000
+Message-ID: <67523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522#discussion_r317753448
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67523
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -238,6 +238,8 @@ in
->        services.dbus.packages =
->          optional config.services.printing.enable pkgs.system-config-printer;
->  
-> +      services.avahi.enable = true;
+###### Motivation for this change
 
-This might be better as a mkDefault. As long as gnome3 still works without avahi, I would avoid forcing users to use.
+Ensures compatibility with OCaml 4.08.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @maggesi @roconnor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67523
+base-commit: a9b4e7592faad4852236245d333ea72c2cb282b8
