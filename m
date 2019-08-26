@@ -1,45 +1,36 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] arping: 2.19 -> 2.20
-Date: Mon, 26 Aug 2019 08:23:00 +0000
-Message-ID: <67484.patch.01902aec9380@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] yubikey-manager-qt: 1.1.2 -> 1.1.3
+Date: Mon, 26 Aug 2019 08:23:01 +0000
+Message-ID: <67484.patch.ffdca5c48a57@nixpkgs.nixlore.dev>
 In-Reply-To: <67484@nixpkgs.nixlore.dev>
 References: <67484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/01902aec9380638fd9db74a530b0c046ac9d31d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/ffdca5c48a57b63f9caf5da453825ffb9687a7ea
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ThomasHabets/arping/releases/tag/arping-2.20
 ---
- pkgs/tools/networking/arping/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/misc/yubikey-manager-qt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/arping/default.nix b/pkgs/tools/networking/arping/default.nix
-index 4358d22142d9..5d1ebc748003 100644
---- a/pkgs/tools/networking/arping/default.nix
-+++ b/pkgs/tools/networking/arping/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, fetchFromGitHub, autoreconfHook, libnet, libpcap }:
+diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+index 44b2f3451c1d..810c2f49a5ec 100644
+--- a/pkgs/tools/misc/yubikey-manager-qt/default.nix
++++ b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+@@ -20,11 +20,11 @@ let inherit (stdenv) lib; in
  
  stdenv.mkDerivation rec {
--  version = "2.19";
--  name = "arping-${version}";
-+  version = "2.20";
-+  pname = "arping";
+   pname = "yubikey-manager-qt";
+-  version = "1.1.2";
++  version = "1.1.3";
  
-   buildInputs = [ libnet libpcap ];
- 
-   src = fetchFromGitHub {
-     owner = "ThomasHabets";
--    repo = "arping";
--    rev = "arping-${version}";
--    sha256 = "10gpil6ic17x8v628vhz9s98rnw1k8ci2xs56i52pr103irirczw";
-+    repo = pname;
-+    rev = "${pname}-${version}";
-+    sha256 = "0gmyip552k6mq7013cvy5yc4akn2rz28s3g4x4vdq35vnxf66cyk";
+   src = fetchurl {
+     url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
+-    sha256 = "01ax8zjrahs2sjbgsys2ahh57sdcap0ij3y1r1bbvsgzr7xxm2q8";
++    sha256 = "087ms9i0n3rm8a0hvc4a2dk3rffbm6rmgz0m8gbjk6g37iml6nb7";
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
+   nativeBuildInputs = [ wrapQtAppsHook python3.pkgs.wrapPython qmake ];
