@@ -1,44 +1,41 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-generate-config: Add system.copySystemConfiguration = true
-Date: Mon, 26 Aug 2019 03:45:37 +0000
-Message-ID: <67475.patch.28b5baf127b6@nixpkgs.nixlore.dev>
-In-Reply-To: <67475@nixpkgs.nixlore.dev>
-References: <67475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/update-users-groups.pl: chomp hashedPassword
+Date: Mon, 26 Aug 2019 03:45:41 +0000
+Message-ID: <67476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67475/commits/28b5baf127b6d79ff53f73e5e02652046df7ede8
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67476
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be useful for the many people who accidentally delete their
-configuration.nix file.
+We don’t want any trailing whitespace, otherwise we mess up the
+formating of the shadow file. Some things like readFile may have the
+trailing new line.
 
-The alternative of changing the default of this option to true won't
-work well because for some NixOS build, we can't assume for the
-configuration file to be at the standard location. E.g. in nixops,
-<nixos-config> will point to something completely different than what
-the nixops evaluation thinks, therefore leaking the nixops deploy users
-config into the deployment machines.
+Fixes #66745
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- nixos/modules/installer/tools/tools.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index 05add59117d1..bd2f8badc0ce 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -157,6 +157,12 @@ in
-         #   extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-         # };
- 
-+        # With this option enabled, if you accidentally remove this file you can
-+        # still recover it from
-+        # - /run/current-system/configuration.nix (last one)
-+        # - /nix/var/nix/profiles/system-*/configuration.nix (old versions)
-+        system.copySystemConfiguration = true;
-+
-         # This value determines the NixOS release with which your system is to be
-         # compatible, in order to avoid breaking some software such as database
-         # servers. You should change this only after NixOS release notes say you
+GitHub: https://github.com/NixOS/nixpkgs/pull/67476
+base-commit: 3f4144c30a6351dd79b177328ec4dea03e2ce45f
