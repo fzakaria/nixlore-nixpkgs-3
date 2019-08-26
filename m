@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "ldelelis" <ldelelis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiv2: enabling tests for real
-Date: Mon, 26 Aug 2019 14:00:29 +0000
-Message-ID: <67489.c524872171@nixpkgs.nixlore.dev>
-In-Reply-To: <67489@nixpkgs.nixlore.dev>
-References: <67489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.defx-nvim: init at 2019-08-19
+Date: Mon, 26 Aug 2019 14:02:56 +0000
+Message-ID: <67160.c524873067@nixpkgs.nixlore.dev>
+In-Reply-To: <67160@nixpkgs.nixlore.dev>
+References: <67160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67489#issuecomment-524872171
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67160#issuecomment-524873067
+X-GitHub-Login: ldelelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build exiv2
+@timokau 
+
+The github repo for Defx shows a 1.0 tagged release. However I'm not sure if that's what nixpkgs looks for when building derivations for vim plugins.
