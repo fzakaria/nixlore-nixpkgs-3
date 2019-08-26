@@ -1,98 +1,107 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] mint: Use buildCrystalPackage
-Date: Mon, 26 Aug 2019 16:37:03 +0000
-Message-ID: <67510.patch.2f92cd6960f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] docs: Add Crystal language framework section
+Date: Mon, 26 Aug 2019 16:37:04 +0000
+Message-ID: <67510.patch.1d0749139d2e@nixpkgs.nixlore.dev>
 In-Reply-To: <67510@nixpkgs.nixlore.dev>
 References: <67510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67510/commits/2f92cd6960f26f1f45e862cf4fea277305a07a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67510/commits/1d0749139d2edc1ce20ae71e5258cf1f802fba48
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mint/default.nix | 59 ++++-----------------
- 1 file changed, 11 insertions(+), 48 deletions(-)
+ doc/languages-frameworks/crystal.section.md | 71 +++++++++++++++++++++
+ doc/languages-frameworks/index.xml          |  1 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 doc/languages-frameworks/crystal.section.md
 
-diff --git a/pkgs/development/compilers/mint/default.nix b/pkgs/development/compilers/mint/default.nix
-index 95b30da5b75e..5f72bd3649b1 100644
---- a/pkgs/development/compilers/mint/default.nix
-+++ b/pkgs/development/compilers/mint/default.nix
-@@ -1,40 +1,7 @@
--# Updating the dependencies for this package:
--#
--#   wget https://raw.githubusercontent.com/mint-lang/mint/0.3.1/shard.lock
--#   nix-shell -p crystal libyaml --run 'crystal run crystal2nix.cr'
--#
--{stdenv, lib, fetchFromGitHub, crystal, zlib, openssl_1_0_2, duktape, which, libyaml }:
--let
--  crystalPackages = lib.mapAttrs (name: src:
--    stdenv.mkDerivation {
--      name = lib.replaceStrings ["/"] ["-"] name;
--      src = fetchFromGitHub src;
--      phases = "installPhase";
--      installPhase = ''cp -r $src $out'';
--      passthru = { libName = name; };
--    }
--  ) (import ./shards.nix);
--
--  crystalLib = stdenv.mkDerivation {
--    name = "crystal-lib";
--    src = lib.attrValues crystalPackages;
--    libNames = lib.mapAttrsToList (k: v: [k v]) crystalPackages;
--    phases = "buildPhase";
--    buildPhase = ''
--      mkdir -p $out
--      linkup () {
--        while [ "$#" -gt 0 ]; do
--          ln -s $2 $out/$1
--          shift; shift
--        done
--      }
--      linkup $libNames
--    '';
--  };
--in
--stdenv.mkDerivation rec {
-+{ lib, fetchFromGitHub, crystal, zlib, openssl_1_0_2, duktape, which, libyaml }:
+diff --git a/doc/languages-frameworks/crystal.section.md b/doc/languages-frameworks/crystal.section.md
+new file mode 100644
+index 000000000000..07bfc65a553f
+--- /dev/null
++++ b/doc/languages-frameworks/crystal.section.md
+@@ -0,0 +1,71 @@
++# Crystal
++
++## Building a Crystal package
++
++This section uses [Mint](https://github.com/mint-lang/mint) as an example for how to build a Crystal package.
++
++If the Crystal project has any dependencies, the first step is to get a `shards.nix` file encoding those. Get a copy of the project and go to its root directory such that its `shard.lock` file is in the current directory, then run `crystal2nix` in it
++```bash
++$ git clone https://github.com/mint-lang/mint
++$ cd mint
++$ git checkout 0.5.0
++$ nix-shell -p crystal2nix --run crystal2nix
++```
++
++This should have generated a `shards.nix` file.
++
++Next create a Nix file for your derivation and use `pkgs.crystal.buildCrystalPackage` as follows:
++```nix
++with import <nixpkgs> {};
 +crystal.buildCrystalPackage rec {
-   version = "0.5.0";
--  name = "mint-${version}";
 +  pname = "mint";
-   src = fetchFromGitHub {
-     owner = "mint-lang";
-     repo = "mint";
-@@ -42,23 +9,19 @@ stdenv.mkDerivation rec {
-     sha256 = "0vxbx38c390rd2ysvbwgh89v2232sh5rbsp3nk9wzb70jybpslvl";
-   };
- 
--  nativeBuildInputs = [ which crystal zlib openssl_1_0_2 duktape libyaml ];
--
--  buildPhase = ''
--    mkdir -p $out/bin tmp
--    cd tmp
--    ln -s ${crystalLib} lib
--    cp -r $src/* .
--    crystal build src/mint.cr -o $out/bin/mint --verbose --progress --release --no-debug
--  '';
-+  buildInputs = [ openssl_1_0_2 ];
- 
--  installPhase = ''true'';
-+  # Update with
-+  #   nix-shell -p crystal2nix --run crystal2nix
-+  # with mint's shard.lock file in the current directory
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "mint-lang";
++    repo = "mint";
++    rev = version;
++    sha256 = "0vxbx38c390rd2ysvbwgh89v2232sh5rbsp3nk9wzb70jybpslvl";
++  };
++
++  # Insert the path to your shards.nix file here
++  shardsFile = ./shards.nix;
++
++  ...
++}
++```
++
++This won't build anything yet, because we haven't told it what files build. We can specify a mapping from binary names to source files with the `crystalBinaries` attribute. The project's compilation instructions should show this. For Mint, the binary is called "mint", which is compiled from the source file `src/mint.cr`, so we'll specify this as follows:
++
++```nix
++  crystalBinaries.mint.src = "src/mint.cr";
++
++  # ...
++```
++
++Additionally you can override the default `crystal build` options (which are currently `--release --progress --no-debug --verbose`) with
++
++```nix
++  crystalBinaries.mint.options = [ "--release" "--verbose" ];
++```
++
++Depending on the project, you might need additional steps to get it to compile successfully. In Mint's case, we need to link against openssl, so in the end the Nix file looks as follows:
++
++```nix
++with import <nixpkgs> {};
++crystal.buildCrystalPackage rec {
++  version = "0.5.0";
++  pname = "mint";
++  src = fetchFromGitHub {
++    owner = "mint-lang";
++    repo = "mint";
++    rev = version;
++    sha256 = "0vxbx38c390rd2ysvbwgh89v2232sh5rbsp3nk9wzb70jybpslvl";
++  };
++
 +  shardsFile = ./shards.nix;
 +  crystalBinaries.mint.src = "src/mint.cr";
- 
-   meta = {
-     description = "A refreshing language for the front-end web";
-     homepage = https://mint-lang.com/;
--    license = stdenv.lib.licenses.bsd3;
--    maintainers = with stdenv.lib.maintainers; [ manveru ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ manveru ];
-     platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
-   };
- }
++
++  buildInputs = [ openssl_1_0_2 ];
++}
++```
+diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
+index 4564df98fe99..cd4e95cfae69 100644
+--- a/doc/languages-frameworks/index.xml
++++ b/doc/languages-frameworks/index.xml
+@@ -32,4 +32,5 @@
+  <xi:include href="titanium.section.xml" />
+  <xi:include href="vim.section.xml" />
+  <xi:include href="emscripten.section.xml" />
++ <xi:include href="crystal.section.xml" />
+ </chapter>
