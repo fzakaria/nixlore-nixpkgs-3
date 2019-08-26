@@ -1,34 +1,41 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: enable loadable sqlite extensions
-Date: Mon, 26 Aug 2019 02:25:49 +0000
-Message-ID: <67472.patch.70f21744e18b@nixpkgs.nixlore.dev>
-In-Reply-To: <67472@nixpkgs.nixlore.dev>
-References: <67472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pantheon: fix launching nm-applet components
+Date: Mon, 26 Aug 2019 02:27:02 +0000
+Message-ID: <67473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67472/commits/70f21744e18bfa890d2e1a7ab58c31884d6a8dd9
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67473
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our sqlite supports it, so might as well make use of it.
+For some reason nm-applet has to be running for an authentication
+dialog to be spawned by wingpanel-indicator-network.
 
-Fixes #66526
+This also fixes storing NetworkManager secrets in the keyring, but this
+is still broken because we lack the proper PAM configuration.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 60d067c1bf2c..1de1c401c37c 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -142,6 +142,8 @@ in with passthru; stdenv.mkDerivation {
-     "--without-ensurepip"
-     "--with-system-expat"
-     "--with-system-ffi"
-+  ] ++ optionals (sqlite != null && isPy3k) [
-+    "--enable-loadable-sqlite-extensions"
-   ] ++ optionals (openssl != null) [
-     "--with-openssl=${openssl.dev}"
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+GitHub: https://github.com/NixOS/nixpkgs/pull/67473
+base-commit: 3f4144c30a6351dd79b177328ec4dea03e2ce45f
