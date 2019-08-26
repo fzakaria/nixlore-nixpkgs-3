@@ -1,17 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
-Date: Mon, 26 Aug 2019 17:41:25 +0000
-Message-ID: <65026.c524955717@nixpkgs.nixlore.dev>
+Date: Mon, 26 Aug 2019 17:53:54 +0000
+Message-ID: <65026.c524960277@nixpkgs.nixlore.dev>
 In-Reply-To: <65026@nixpkgs.nixlore.dev>
 References: <65026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#issuecomment-524955717
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#issuecomment-524960277
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple I am happy to package this simply as an application. Does this work with you @FRidh?
-
-I am sure this question will come up once it is packaged as an application. How would one include additional packages with airflow then?
+@costrouc if it's very unlikely that another package will ever need to import this (E.g. it's an application), then I would package it as just an application, and may move it out of python modules (to discourage trying to import it). But I would still wait for @FRidh to input, as he probably has better insights into the correct actions.
