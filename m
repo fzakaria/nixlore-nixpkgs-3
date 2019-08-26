@@ -1,27 +1,42 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome3: split up
-Date: Mon, 26 Aug 2019 00:28:59 +0000
-Message-ID: <67466.rc317422112@nixpkgs.nixlore.dev>
-In-Reply-To: <67466.rc317419878@nixpkgs.nixlore.dev>
-References: <67466@nixpkgs.nixlore.dev> <67466.rc317419878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpython: skip macOS system frameworks
+Date: Mon, 26 Aug 2019 00:37:40 +0000
+Message-ID: <67470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67466#discussion_r317422112
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67470
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -186,73 +148,170 @@ in {
-> [...]
-> +      services.gnome3.rygel.enable = mkDefault true;
-> +      services.gnome3.sushi.enable = mkDefault true;
-> +      services.gvfs.enable = true;
-> +      services.telepathy.enable = mkDefault true;
-> +      systemd.packages = [ pkgs.gnome3.vino ];
-> +      services.dbus.packages =
-> +        optional config.services.printing.enable pkgs.system-config-printer ++
-> +        optional flashbackEnabled pkgs.gnome3.gnome-screensaver;
+We don’t want cpython picking up /Library/Frameworks and
+/System/Library/Frameworks which contains Tcl.framework. Instead it
+should use the one provided by Nix. this would not be an issue if
+sandboxing was enabled, but unfortunately that has its own issues.
 
-Hopefully this makes #54415 convenient for the future.
+Fixes #66647
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67470
+base-commit: 3f4144c30a6351dd79b177328ec4dea03e2ce45f
