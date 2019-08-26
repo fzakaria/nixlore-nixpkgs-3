@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xxdiff: drop the old qt4 version in favour of qt5
-Date: Mon, 26 Aug 2019 15:14:23 +0000
-Message-ID: <67498.c524900993@nixpkgs.nixlore.dev>
-In-Reply-To: <67498@nixpkgs.nixlore.dev>
-References: <67498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exiv2: enabling tests for real
+Date: Mon, 26 Aug 2019 15:16:42 +0000
+Message-ID: <67489.c524901911@nixpkgs.nixlore.dev>
+In-Reply-To: <67489@nixpkgs.nixlore.dev>
+References: <67489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67498#issuecomment-524900993
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67489#issuecomment-524901911
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build xxdiff
+@GrahamcOfBorg build exiv2
