@@ -1,64 +1,89 @@
-From: "edef" <edef@edef.eu>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] wishbone-tool: init at 0.2.8
-Date: Mon, 26 Aug 2019 08:22:26 +0000
-Message-ID: <67484.patch.e9ccd6fa3d89@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] teamviewer: 14.4.2269 -> 14.5.1691
+Date: Mon, 26 Aug 2019 08:22:27 +0000
+Message-ID: <67484.patch.1fc1fe7e6ad8@nixpkgs.nixlore.dev>
 In-Reply-To: <67484@nixpkgs.nixlore.dev>
 References: <67484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/e9ccd6fa3d89c87ecb51970176a962f86db88922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/1fc1fe7e6ad86b616c16ce09b4ba7c0c6b34905a
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/wishbone-tool/default.nix      | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/tools/misc/wishbone-tool/default.nix
+https://community.teamviewer.com/t5/Change-Logs/Linux-v14-5-1691-Full-Change-Log/m-p/69997
 
-diff --git a/pkgs/development/tools/misc/wishbone-tool/default.nix b/pkgs/development/tools/misc/wishbone-tool/default.nix
-new file mode 100644
-index 000000000000..6b2c944f7016
---- /dev/null
-+++ b/pkgs/development/tools/misc/wishbone-tool/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchFromGitHub, rustPlatform, libusb }:
-+let
-+  version = "0.2.8";
-+  src = fetchFromGitHub {
-+    owner = "xobs";
-+    repo = "wishbone-utils";
-+    rev = "v${version}";
-+    sha256 = "0v6s5yl0y6bd2snf12x6c77rwvqkg6ybi1sm4wr7qdgbwq563nxp";
-+  };
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "wishbone-tool";
-+  inherit version;
-+  src = "${src}/wishbone-tool";
-+  cargoSha256 = "0pj8kf6s1c666p4kc6q1hlvaqm0lm9aqnsx5r034g1y8sxnnyri2";
-+  buildInputs = [ libusb ];
-+
-+  meta = with lib; {
-+    description = "Manipulate a Wishbone device over some sort of bridge";
-+    homepage = "https://github.com/xobs/wishbone-utils#wishbone-tool";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ edef ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d270d8e2d0a..908725babef1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24446,6 +24446,8 @@ in
-     inherit (gnome3) zenity;
+Also ensured that QT is wrapped properly to avoid startup issues with
+different system-wide QT versions.
+---
+ .../networking/remote/teamviewer/default.nix  | 21 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 949c85bf9427..832a6c5e088e 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -1,13 +1,16 @@
+-{ stdenv, fetchurl, autoPatchelfHook, makeWrapper, xdg_utils, dbus, qtbase, qtwebkit, qtx11extras, qtquickcontrols, glibc, libXrandr, libX11 }:
++{ mkDerivation, lib, fetchurl, autoPatchelfHook, makeWrapper, xdg_utils, dbus
++, qtbase, qtwebkit, qtx11extras, qtquickcontrols, glibc, libXrandr, libX11
++, wrapQtAppsHook
++}:
+ 
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   name = "teamviewer-${version}";
+-  version = "14.4.2669";
++  version = "14.5.1691";
+ 
+   src = fetchurl {
+     url = "https://dl.tvcdn.de/download/linux/version_14x/teamviewer_${version}_amd64.deb";
+-    sha256 = "0vk782xpp8plbaz8cfggp0jrw7n8d5p9lv605pzmgxyq5h8z72za";
++    sha256 = "1dzvjyvcqcah6z1dvw4zvmbdn8iks9j2909slbkksavn1rp3akxc";
    };
  
-+  wishbone-tool = callPackage ../development/tools/misc/wishbone-tool { };
-+
-   with-shell = callPackage ../applications/misc/with-shell { };
+   unpackPhase = ''
+@@ -15,7 +18,7 @@ stdenv.mkDerivation rec {
+     tar xf data.tar.*
+   '';
  
-   wmutils-core = callPackage ../tools/X11/wmutils-core { };
+-  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
++  nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
+   buildInputs = [ dbus qtbase qtwebkit qtx11extras libX11 ];
+   propagatedBuildInputs = [ qtquickcontrols ];
+ 
+@@ -41,13 +44,15 @@ stdenv.mkDerivation rec {
+       --replace '/lib64/ld-linux-x86-64.so.2' '${glibc.out}/lib/ld-linux-x86-64.so.2'
+     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
+       --replace '/var/run/' '/run/'
+-    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
+-    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
++
++    wrapQtApp $out/bin/teamviewer
+   '';
+ 
+   dontStrip = true;
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     homepage = http://www.teamviewer.com;
+     license = licenses.unfree;
+     description = "Desktop sharing application, providing remote support and online meetings";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3d270d8e2d0a..9812ae5b73ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6342,7 +6342,7 @@ in
+ 
+   ted = callPackage ../tools/typesetting/ted { };
+ 
+-  teamviewer = libsForQt56.callPackage ../applications/networking/remote/teamviewer { };
++  teamviewer = libsForQt5.callPackage ../applications/networking/remote/teamviewer { };
+ 
+   teleconsole = callPackage ../tools/misc/teleconsole { };
+ 
