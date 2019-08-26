@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fsharp41: 4.1.7 -> 4.1.34; mono = mono6
-Date: Mon, 26 Aug 2019 18:53:30 +0000
-Message-ID: <66299.merged.1566845610@nixpkgs.nixlore.dev>
-In-Reply-To: <66299@nixpkgs.nixlore.dev>
-References: <66299@nixpkgs.nixlore.dev>
+Subject: Re: Spotify segfaults on launch
+Date: Mon, 26 Aug 2019 23:16:30 +0000
+Message-ID: <66408.c525069263@nixpkgs.nixlore.dev>
+In-Reply-To: <66408@nixpkgs.nixlore.dev>
+References: <66408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66299
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66408#issuecomment-525069263
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9b4e7592faad4852236245d333ea72c2cb282b8.
+I encountered the bug again but this time tracked it down to the source - deleting the config folder and relaunching made it work! I thought just clearing cache would work but didn't think to try the config as well.
