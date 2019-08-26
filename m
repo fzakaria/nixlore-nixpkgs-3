@@ -1,69 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] solarus{,-quest-editor}: use qt's mkDerivation, fix
-Date: Mon, 26 Aug 2019 08:22:56 +0000
-Message-ID: <67484.patch.a986f7d46c60@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] tor: 0.4.0.5 -> 0.4.1.5
+Date: Mon, 26 Aug 2019 08:22:57 +0000
+Message-ID: <67484.patch.65f5e4512c97@nixpkgs.nixlore.dev>
 In-Reply-To: <67484@nixpkgs.nixlore.dev>
 References: <67484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/a986f7d46c605d248b6bcc20978a149442325120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/65f5e4512c97e361b576448d6cf8f2d0f92e0637
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://blog.torproject.org/new-release-tor-0415
 ---
- pkgs/development/tools/solarus-quest-editor/default.nix | 6 +++---
- pkgs/games/solarus/default.nix                          | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/security/tor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/solarus-quest-editor/default.nix b/pkgs/development/tools/solarus-quest-editor/default.nix
-index 33c5d94a31c8..e0a078415eb5 100644
---- a/pkgs/development/tools/solarus-quest-editor/default.nix
-+++ b/pkgs/development/tools/solarus-quest-editor/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, fetchFromGitLab, cmake, luajit,
-+{ lib, mkDerivation, fetchFromGitLab, cmake, luajit,
-   SDL2, SDL2_image, SDL2_ttf, physfs,
-   openal, libmodplug, libvorbis, solarus,
-   qtbase, qttools, glm }:
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index b3b71a16eb88..249ff435c5fc 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -15,11 +15,11 @@
  
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "solarus-quest-editor";
-   version = "1.6.2";
+ stdenv.mkDerivation rec {
+   pname = "tor";
+-  version = "0.4.0.5";
++  version = "0.4.1.5";
  
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     openal libmodplug libvorbis
-     solarus qtbase qttools glm ];
+   src = fetchurl {
+     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
+-    sha256 = "0vk9j3ybz5dwwbmqrdj1bjcsxy76pc8frmfvflkdzwfkvkqcp8mm";
++    sha256 = "0984jb6hdcc10f7aq8xzl7l4jf93skp45wkv2v63z4zv0nvf0r58";
+   };
  
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "The editor for the Zelda-like ARPG game engine, Solarus";
-     longDescription = ''
-       Solarus is a game engine for Zelda-like ARPG games written in lua.
-diff --git a/pkgs/games/solarus/default.nix b/pkgs/games/solarus/default.nix
-index a2d0975ab084..68d0f642aefc 100644
---- a/pkgs/games/solarus/default.nix
-+++ b/pkgs/games/solarus/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, fetchFromGitLab, cmake, luajit,
-+{ lib, mkDerivation, fetchFromGitLab, cmake, luajit,
-   SDL2, SDL2_image, SDL2_ttf, physfs,
-   openal, libmodplug, libvorbis,
-   qtbase, qttools }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "solarus";
-   version = "1.6.2";
- 
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A Zelda-like ARPG game engine";
-     longDescription = ''
-       Solarus is a game engine for Zelda-like ARPG games written in lua.
+   outputs = [ "out" "geoip" ];
