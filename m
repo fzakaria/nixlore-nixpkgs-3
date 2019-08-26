@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] riot-desktop: use yarn2nix-moretea
-Date: Mon, 26 Aug 2019 22:00:10 +0000
-Message-ID: <67534.rc317817267@nixpkgs.nixlore.dev>
-In-Reply-To: <67534.rc317816648@nixpkgs.nixlore.dev>
-References: <67534@nixpkgs.nixlore.dev> <67534.rc317816648@nixpkgs.nixlore.dev>
+Date: Mon, 26 Aug 2019 22:11:32 +0000
+Message-ID: <67534.r279865516@nixpkgs.nixlore.dev>
+In-Reply-To: <67534@nixpkgs.nixlore.dev>
+References: <67534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67534#discussion_r317817267
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67534#pullrequestreview-279865516
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-> @@ -1,9 +1,8 @@
-> [...]
-> 
-> -# Note for maintainers:
-> -# Versions of `riot-web` and `riot-desktop` should be kept in sync.
-> -
-> -with (import ./yarn2nix.nix { inherit pkgs; });
-> +# Notes for maintainers:
-> +# * versions of `riot-web` and `riot-desktop` should be kept in sync.
-> +# * the Yarn dependency expression must be updated with `./update-riot-desktop.sh <git release tag>`
+Approved.
 
-Sure
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
