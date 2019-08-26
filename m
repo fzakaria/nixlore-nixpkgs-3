@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Deprecate types.loaOf
-Date: Mon, 26 Aug 2019 10:55:23 +0000
-Message-ID: <63103.c524815612@nixpkgs.nixlore.dev>
+Date: Mon, 26 Aug 2019 11:58:18 +0000
+Message-ID: <63103.c524832002@nixpkgs.nixlore.dev>
 In-Reply-To: <63103@nixpkgs.nixlore.dev>
 References: <63103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103#issuecomment-524815612
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103#issuecomment-524832002
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had a little look at the changes, I wonder if while doing this it is worth changing things from `x.source = pkgs.writetext y z` to `x.text = z`
+@alexarice: good idea
