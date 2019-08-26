@@ -1,32 +1,37 @@
 From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] exiv2: enabling tests for real
-Date: Mon, 26 Aug 2019 10:03:30 +0000
-Message-ID: <67489.patch.9b4e5a9325c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] exiv2: adding DYLD_LIBRARY_PATH= for darwin tests
+Date: Mon, 26 Aug 2019 10:03:31 +0000
+Message-ID: <67489.patch.4ee4bb987294@nixpkgs.nixlore.dev>
 In-Reply-To: <67489@nixpkgs.nixlore.dev>
 References: <67489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67489/commits/9b4e5a9325c1887cbd1fff5f50e59a5b3b2abc68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67489/commits/4ee4bb98729412b4741e1f5309ec76ff6878a3cc
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #67453
 ---
- pkgs/development/libraries/exiv2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/exiv2/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-index 85889cf8af1c..2dc435fe2574 100644
+index 2dc435fe2574..ec6f07f0953a 100644
 --- a/pkgs/development/libraries/exiv2/default.nix
 +++ b/pkgs/development/libraries/exiv2/default.nix
-@@ -53,6 +53,8 @@ stdenv.mkDerivation rec {
-     "doc"
-   ];
- 
-+  doCheck = true;
+@@ -67,6 +67,14 @@ stdenv.mkDerivation rec {
+     ${stdenv.lib.optionalString stdenv.isAarch64 ''
+       rm -f ../tests/bugfixes/github/test_CVE_2018_12265.py
+     ''}
 +
-   # Test setup found by inspecting ${src}/.travis/run.sh; problems without cmake.
-   checkTarget = "tests";
++    ${stdenv.lib.optionalString stdenv.isDarwin ''
++      export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:`pwd`/lib
++      # Removing tests depending on charset conversion
++      substituteInPlace ../test/Makefile --replace "conversions.sh" ""
++      rm -f ../tests/bugfixes/redmine/test_issue_460.py
++      rm -f ../tests/bugfixes/redmine/test_issue_662.py
++     ''}
+   '';
  
+   postCheck = ''
