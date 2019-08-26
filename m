@@ -1,60 +1,51 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.uvloop: build failure
-Date: Mon, 26 Aug 2019 11:20:59 +0000
-Message-ID: <67492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] make-disk-image.nix: Handle cptofs error explicitly
+Date: Mon, 26 Aug 2019 11:26:33 +0000
+Message-ID: <67493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67492
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67493
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I just updated to the latest master commit and now uvloop fails to build:
-```
-$ nix-build '<nixpkgs>' --no-build-output -A python3Packages.uvloop
-these derivations will be built:
-  /nix/store/rqpsvzbwhi7bxp85xlc7rfj0vimvgk9p-python3.7-uvloop-0.12.2.drv
-building '/nix/store/rqpsvzbwhi7bxp85xlc7rfj0vimvgk9p-python3.7-uvloop-0.12.2.drv'...
-builder for '/nix/store/rqpsvzbwhi7bxp85xlc7rfj0vimvgk9p-python3.7-uvloop-0.12.2.drv' failed with exit code 1; last 10 log lines:
-    File "uvloop/loop.pyx", line 1449, in uvloop.loop.Loop.run_until_complete
-      raise RuntimeError('Event loop stopped before Future completed.')
-  RuntimeError: Event loop stopped before Future completed.
-  
-  ----------------------------------------------------------------------
-  Ran 477 tests in 124.617s
-  
-  FAILED (errors=2, skipped=26)
-  Test failed: <unittest.runner.TextTestResult run=477 errors=2 failures=0>
-  error: Test failed: <unittest.runner.TextTestResult run=477 errors=2 failures=0>
-error: build of '/nix/store/rqpsvzbwhi7bxp85xlc7rfj0vimvgk9p-python3.7-uvloop-0.12.2.drv' failed
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `$ nix-build '<nixpkgs>' --no-build-output -A python3Packages.uvloop`
+Because the copy process inside the VM does not reliably
+give a "No space" error message leaving the user wondering what
+went wrong:
 
-**Expected behavior**
-The build should be working.
+unable to create directory /mnt/0000fe01///nix/store/yknzxx7w2ck9p30k81gpi5yfjlrq41lr-libsecret-0.18.7/share/locale/ro: Success
+[    5.462365] reboot: Restarting system
+error processing entry /build/root/nix/store/yknzxx7w2ck9p30k81gpi5yfjlrq41lr-libsecret-0.18.7/share/locale/ro, aborting
+error processing entry /build/root/nix/store/yknzxx7w2ck9p30k81gpi5yfjlrq41lr-libsecret-0.18.7/share/locale, aborting
+error processing entry /build/root/nix/store/yknzxx7w2ck9p30k81gpi5yfjlrq41lr-libsecret-0.18.7/share, aborting
+error processing entry /build/root/nix/store/yknzxx7w2ck9p30k81gpi5yfjlrq41lr-libsecret-0.18.7, aborting
+error processing entry /build/root/nix/store, aborting
+error processing entry /build/root/nix, aborting
+builder for '/nix/store/fsdvqxq92iai7f3w8wcsncgfwag7cj2l-libvirtd-ssh-image.drv' failed with exit code 228
 
-**Additional context**
-Just noticed this when I tried to build `python3Packages.sanic` from master which was working last time I updated.
+###### Motivation for this change
+Improved error messages
 
-**Metadata**
-```
-$ nix run nixpkgs.nix-info -c nix-info -m                                                                                 (3m28s)[100]
- - system: `"x86_64-linux"`
- - host os: `Linux 5.2.9, NixOS, 19.09.git.d42ae527190 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-18.09.2574.a7e559a5504"`
- - nixpkgs: `/home/terje.larsen/src/github.com/terlar/nix-config/nixpkgs`
-```
-Maintainer information:
-```yaml
-module: python3Packages.sanic
-```
+###### Things done
+nix-build https://gist.github.com/clefru/7a44edd81f00ae7d03358ae2c96ebb02
+fails for me with the error message above.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+cc-ing most recent committers @edolstra @dezgeg
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67492
+GitHub: https://github.com/NixOS/nixpkgs/pull/67493
+base-commit: c6c7850321f124aab1708f55976fd96c13c3f8c9
