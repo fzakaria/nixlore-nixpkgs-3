@@ -1,15 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "valebes" <valebes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiv2: enabling tests for real
-Date: Mon, 26 Aug 2019 15:16:42 +0000
-Message-ID: <67489.c524901911@nixpkgs.nixlore.dev>
-In-Reply-To: <67489@nixpkgs.nixlore.dev>
-References: <67489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsClock: init at 0.1.0
+Date: Mon, 26 Aug 2019 15:21:43 +0000
+Message-ID: <67467.rc317655420@nixpkgs.nixlore.dev>
+In-Reply-To: <67467.rc317585316@nixpkgs.nixlore.dev>
+References: <67467@nixpkgs.nixlore.dev> <67467.rc317585316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67489#issuecomment-524901911
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67467#discussion_r317655420
+X-GitHub-Login: valebes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build exiv2
+> diff --git a/pkgs/applications/misc/rsclock/default.nix b/pkgs/applications/misc/rsclock/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "valebes";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1fpidswkgpf9yr4vxqn38livz6r3z5i0lhg7ngj9f1ki4yqxn9zh";
+> +  };
+> +
+> +  doCheck = false;
+
+No problem! :-)
