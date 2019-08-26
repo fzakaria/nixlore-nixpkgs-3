@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_babl:_0.1.66_=E2=86=92_0.1.72?=
-Date: Mon, 26 Aug 2019 12:57:59 +0000
-Message-ID: <67416.merged.1566824279@nixpkgs.nixlore.dev>
-In-Reply-To: <67416@nixpkgs.nixlore.dev>
-References: <67416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] WIP: update mailman to version 3.2.2
+Date: Mon, 26 Aug 2019 13:05:11 +0000
+Message-ID: <67461.c524852421@nixpkgs.nixlore.dev>
+In-Reply-To: <67461@nixpkgs.nixlore.dev>
+References: <67461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67416
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67461#issuecomment-524852421
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02bc9e463c87300af571923f099d90d02ed03b41.
+You might want to have a look at a very hacky version of a mailman 3 module:
+https://github.com/mayflower/nixexprs/blob/master/modules/mailman3.nix
