@@ -1,68 +1,24 @@
-From: "geistesk" <github.jyf300hj@0x21.biz>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/go-shadowsocks2: init
-Date: Mon, 26 Aug 2019 17:59:30 +0000
-Message-ID: <67516.patch.7f9767954bf7@nixpkgs.nixlore.dev>
-In-Reply-To: <67516@nixpkgs.nixlore.dev>
-References: <67516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-desktop: use yarn2nix-moretea
+Date: Mon, 26 Aug 2019 18:00:35 +0000
+Message-ID: <67514.rc317723835@nixpkgs.nixlore.dev>
+In-Reply-To: <67514.patch.b840c964b8dd@nixpkgs.nixlore.dev>
+References: <67514@nixpkgs.nixlore.dev> <67514.patch.b840c964b8dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67516/commits/7f9767954bf77d537f6bd6102c419d716b41be45
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67514#discussion_r317723835
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../services/networking/go-shadowsocks2.nix   | 30 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 nixos/modules/services/networking/go-shadowsocks2.nix
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1922,7 +1922,9 @@ in
+>  
+>    ring-daemon = callPackage ../applications/networking/instant-messengers/ring-daemon { };
+>  
+> -  riot-desktop = callPackage ../applications/networking/instant-messengers/riot/riot-desktop.nix { };
+> +  riot-desktop = callPackage ../applications/networking/instant-messengers/riot/riot-desktop.nix {
+> +    yarn2nix = yarn2nix-moretea;
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 40f4d4ad4d06..cf77bf1464ce 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -595,6 +595,7 @@
-   ./services/networking/gdomap.nix
-   ./services/networking/git-daemon.nix
-   ./services/networking/gnunet.nix
-+  ./services/networking/go-shadowsocks2.nix
-   ./services/networking/gogoclient.nix
-   ./services/networking/gvpe.nix
-   ./services/networking/hans.nix
-diff --git a/nixos/modules/services/networking/go-shadowsocks2.nix b/nixos/modules/services/networking/go-shadowsocks2.nix
-new file mode 100644
-index 000000000000..afbd7ea27c65
---- /dev/null
-+++ b/nixos/modules/services/networking/go-shadowsocks2.nix
-@@ -0,0 +1,30 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+let
-+  cfg = config.services.go-shadowsocks2.server;
-+in {
-+  options.services.go-shadowsocks2.server = {
-+    enable = mkEnableOption "go-shadowsocks2 server";
-+
-+    listenAddress = mkOption {
-+      type = types.str;
-+      description = "Server listen address or URL";
-+      example = "ss://AEAD_CHACHA20_POLY1305:your-password@:8488";
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.go-shadowsocks2-server = {
-+      description = "go-shadowsocks2 server";
-+
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      serviceConfig = {
-+        ExecStart = "${pkgs.go-shadowsocks2}/bin/go-shadowsocks2 -s '${cfg.listenAddress}'";
-+        DynamicUser = true;
-+      };
-+    };
-+  };
-+}
+Please use `yarn2nix-moretea` directly.
