@@ -1,36 +1,50 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] yubikey-manager-qt: 1.1.2 -> 1.1.3
-Date: Mon, 26 Aug 2019 08:23:01 +0000
-Message-ID: <67484.patch.ffdca5c48a57@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] vale: 1.4.3 -> 1.7.1, buildGoModule
+Date: Mon, 26 Aug 2019 08:23:02 +0000
+Message-ID: <67484.patch.699a3aef6c7a@nixpkgs.nixlore.dev>
 In-Reply-To: <67484@nixpkgs.nixlore.dev>
 References: <67484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/ffdca5c48a57b63f9caf5da453825ffb9687a7ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/699a3aef6c7aa0d8c7868a975d0d59684b73ae1e
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yubikey-manager-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/vale/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
-index 44b2f3451c1d..810c2f49a5ec 100644
---- a/pkgs/tools/misc/yubikey-manager-qt/default.nix
-+++ b/pkgs/tools/misc/yubikey-manager-qt/default.nix
-@@ -20,11 +20,11 @@ let inherit (stdenv) lib; in
+diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
+index 3e436b80be8a..b73015dd19f3 100644
+--- a/pkgs/tools/text/vale/default.nix
++++ b/pkgs/tools/text/vale/default.nix
+@@ -1,10 +1,8 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
  
- stdenv.mkDerivation rec {
-   pname = "yubikey-manager-qt";
--  version = "1.1.2";
-+  version = "1.1.3";
+-buildGoPackage rec {
+-  name = "vale-${version}";
+-  version = "1.4.3";
+-
+-  goPackagePath = "github.com/errata-ai/vale";
++buildGoModule rec {
++  pname = "vale";
++  version = "1.7.1";
  
-   src = fetchurl {
-     url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
--    sha256 = "01ax8zjrahs2sjbgsys2ahh57sdcap0ij3y1r1bbvsgzr7xxm2q8";
-+    sha256 = "087ms9i0n3rm8a0hvc4a2dk3rffbm6rmgz0m8gbjk6g37iml6nb7";
+   subPackages = [ "." ];
+ 
+@@ -12,9 +10,11 @@ buildGoPackage rec {
+     owner  = "errata-ai";
+     repo   = "vale";
+     rev    = "v${version}";
+-    sha256 = "1dgh2frf577048cacwnrl0xx5hha055z42sqq38lf07ybwyxdxms";
++    sha256 = "1qi3brjppiymk6as0xic2n3bhq8g8qw1z8d9a24w60x9gp52yq5m";
    };
  
-   nativeBuildInputs = [ wrapQtAppsHook python3.pkgs.wrapPython qmake ];
++  modSha256 = "0av728w22rrlw2030d09q5dz9ks58p3n4g1hx4xcs0gi33sdsdb8";
++
+   meta = with stdenv.lib; {
+     homepage = https://errata-ai.github.io/vale/;
+     description = "A syntax-aware linter for prose built with speed and extensibility in mind";
