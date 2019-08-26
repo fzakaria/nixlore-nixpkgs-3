@@ -1,67 +1,54 @@
-From: "Matt Smith" <matt@offtopica.uk>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] kubeless: init at 1.0.4
-Date: Mon, 26 Aug 2019 08:22:21 +0000
-Message-ID: <67484.patch.46750099c196@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] docker-machine-kvm2: update for changes to minikube
+Date: Mon, 26 Aug 2019 08:22:22 +0000
+Message-ID: <67484.patch.9232a335ef19@nixpkgs.nixlore.dev>
 In-Reply-To: <67484@nixpkgs.nixlore.dev>
 References: <67484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/46750099c196ec1eccc17b0aeb84486cb66b04c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/9232a335ef19af4926739335c0617c0f64d751f7
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubeless/default.nix   | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/kubeless/default.nix
+In "minikube: 1.0.1 -> 1.2.0" [1], the package changed from
+buildGoPackage to buildGoModule. This package, docker-machine-kvm2, is
+built from the same sources and must follow the same packaging.
 
-diff --git a/pkgs/applications/networking/cluster/kubeless/default.nix b/pkgs/applications/networking/cluster/kubeless/default.nix
-new file mode 100644
-index 000000000000..a69dc8890a7b
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/kubeless/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, buildGoModule, fetchFromGitHub }:
-+
+[1] a12efe947f90ec816d5a9b5a03922a8eefd476bd
+---
+ .../networking/cluster/docker-machine/kvm2.nix            | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/docker-machine/kvm2.nix b/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
+index d8fa1a04507a..b8b9fa035d18 100644
+--- a/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
++++ b/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, buildGoPackage, libvirt, pkgconfig, minikube }:
++{ stdenv, buildGoModule, libvirt, pkgconfig, minikube }:
+ 
+-buildGoPackage rec {
 +buildGoModule rec {
-+  pname = "kubeless";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "kubeless";
-+    repo = "kubeless";
-+    rev = "v${version}";
-+    sha256 = "1f5w6kn9rsaxx9nf6kzyjkzm3s9ycy1c8h78hb61v4x915xd3040";
-+  };
-+  modSha256 = "1pw4pwb8z2kq474jjipjdivlrin5zvw8d2if4317b0w0wyp6isgd";
-+
-+  subPackages = [ "cmd/kubeless" ];
-+
-+  buildFlagsArray = ''
-+    -ldflags=-X github.com/kubeless/kubeless/pkg/version.Version=${version}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://kubeless.io";
-+    description = "The Kubernetes Native Serverless Framework";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ "00-matt" ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3ea05b72d68..d4420b580289 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19141,6 +19141,8 @@ in
+   pname = "docker-machine-kvm2";
+   name = "${pname}-${version}";
+   version = minikube.version;
+@@ -10,6 +10,8 @@ buildGoPackage rec {
  
-   kubectl = callPackage ../applications/networking/cluster/kubectl { };
+   src = minikube.src;
  
-+  kubeless = callPackage ../applications/networking/cluster/kubeless { };
++  modSha256 = minikube.go-modules.outputHash;
 +
-   k9s = callPackage ../applications/networking/cluster/k9s { };
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ libvirt ];
  
-   fluxctl = callPackage ../applications/networking/cluster/fluxctl { };
+@@ -18,7 +20,7 @@ buildGoPackage rec {
+   '';
+ 
+   postInstall = ''
+-    mv $bin/bin/kvm $bin/bin/docker-machine-driver-kvm2
++    mv $out/bin/kvm $out/bin/docker-machine-driver-kvm2
+   '';
+ 
+   meta = with stdenv.lib; {
