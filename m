@@ -1,37 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] poco, cctz: enable for darwin
-Date: Mon, 26 Aug 2019 13:29:24 +0000
-Message-ID: <67503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] poco: enable for darwin
+Date: Mon, 26 Aug 2019 13:29:25 +0000
+Message-ID: <67503.patch.bc266953348d@nixpkgs.nixlore.dev>
+In-Reply-To: <67503@nixpkgs.nixlore.dev>
+References: <67503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67503/commits/bc266953348d114ac05b861cd6d3a6dd6f406216
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-These were originally part of #62843, but that looks like it's on hold while `clickhouse` fix their darwin build upstream.
-
-Tested on macos 10.13
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67503
-base-commit: 02bc9e463c87300af571923f099d90d02ed03b41
+ pkgs/development/libraries/poco/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/poco/default.nix b/pkgs/development/libraries/poco/default.nix
+index 68ddf5c91d17..e766657c19a4 100644
+--- a/pkgs/development/libraries/poco/default.nix
++++ b/pkgs/development/libraries/poco/default.nix
+@@ -28,6 +28,5 @@ stdenv.mkDerivation rec {
+     description = "Cross-platform C++ libraries with a network/internet focus";
+     license = licenses.boost;
+     maintainers = with maintainers; [ orivej ];
+-    platforms = platforms.linux;
+   };
+ }
