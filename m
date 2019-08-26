@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofumpt: Init at 2019-07-29
-Date: Mon, 26 Aug 2019 00:29:22 +0000
-Message-ID: <66892.merged.1566779362@nixpkgs.nixlore.dev>
-In-Reply-To: <66892@nixpkgs.nixlore.dev>
-References: <66892@nixpkgs.nixlore.dev>
+Subject: Re: Emacs irony doesn't build
+Date: Mon, 26 Aug 2019 00:43:41 +0000
+Message-ID: <66556.c524678996@nixpkgs.nixlore.dev>
+In-Reply-To: <66556@nixpkgs.nixlore.dev>
+References: <66556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66892
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66556#issuecomment-524678996
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f4144c30a6351dd79b177328ec4dea03e2ce45f.
+It looks like irony-pkg.el is missing from that .tar file, which is causing the error. But it does show up when I extract it with gnutar!
