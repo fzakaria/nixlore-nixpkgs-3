@@ -1,27 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] theme-obsidian2: 2.8 -> 2.9
-Date: Mon, 26 Aug 2019 13:36:26 +0000
-Message-ID: <67501.rc317605991@nixpkgs.nixlore.dev>
-In-Reply-To: <67501.rc317599310@nixpkgs.nixlore.dev>
-References: <67501@nixpkgs.nixlore.dev> <67501.rc317599310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeoffice: init at 966
+Date: Mon, 26 Aug 2019 13:37:11 +0000
+Message-ID: <67105.c524863563@nixpkgs.nixlore.dev>
+In-Reply-To: <67105@nixpkgs.nixlore.dev>
+References: <67105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67501#discussion_r317605991
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67105#issuecomment-524863563
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/obsidian2/default.nix b/pkgs/data/themes/obsidian2/default.nix
-> @@ -2,21 +2,17 @@
-> [...]
->  
->    propagatedUserEnvPkgs = [ gtk-engine-murrine ];
->  
-> -  postPatch = ''
-> -    sed -i -e 's|Obsidian-2-Local|Obsidian-2|' Obsidian-2/index.theme
-> -  '';
-> -
->    installPhase = ''
-
-Done.
+@jtojnar I hope I have addressed all your comments. Would be nice to have this in 19.09.
