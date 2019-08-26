@@ -1,27 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fetchurl/fetchzip fails based on file extension?
-Date: Mon, 26 Aug 2019 18:09:29 +0000
-Message-ID: <60157.c524966541@nixpkgs.nixlore.dev>
+Date: Mon, 26 Aug 2019 20:11:19 +0000
+Message-ID: <60157.c525012660@nixpkgs.nixlore.dev>
 In-Reply-To: <60157@nixpkgs.nixlore.dev>
 References: <60157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60157#issuecomment-524966541
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60157#issuecomment-525012660
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-or just:
-```diff
-with import <nixpkgs> {};
-stdenv.mkDerivation {
-   name = "test";
-   src = fetchzip {
-      name = "cs2d.zip";
--      url = "http://www.unrealsoftware.de/get.php?get=cs2d_1008_win.zip&p=1&cid=1266";
-+      url = "http://www.unrealsoftware.de/get.php?p=1&cid=1266&get=cs2d_1008_win.zip";
-      sha256 = "1g66635m8zfsxdmg95c1xz72s6pam9w1myrjwk4dnw697dhpir1p";
-      };
-}
-```
+@Mic92 Thanks, I hate it.
+(no really, thanks though... *facepalm*)
