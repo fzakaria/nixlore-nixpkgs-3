@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.36.0 -> 1.37.0
-Date: Mon, 26 Aug 2019 10:04:40 +0000
-Message-ID: <66714.c524802336@nixpkgs.nixlore.dev>
-In-Reply-To: <66714@nixpkgs.nixlore.dev>
-References: <66714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: use wrapQtAppsHook to fix execution
+Date: Mon, 26 Aug 2019 10:10:57 +0000
+Message-ID: <66796.c524804198@nixpkgs.nixlore.dev>
+In-Reply-To: <66796@nixpkgs.nixlore.dev>
+References: <66796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66714#issuecomment-524802336
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66796#issuecomment-524804198
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think Eelco meant: Closing for: https://github.com/NixOS/nixpkgs/pull/66686.
+Given that it has been a few days without new discussion and this PR is a definite improvement for now, I'll merge. Thanks @oxij for taking care of this!
