@@ -1,37 +1,27 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpython: skip macOS system frameworks
-Date: Mon, 26 Aug 2019 00:37:41 +0000
-Message-ID: <67470.patch.48d0e9401ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <67470@nixpkgs.nixlore.dev>
-References: <67470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gnome3: split up
+Date: Mon, 26 Aug 2019 00:45:06 +0000
+Message-ID: <67466.rc317422965@nixpkgs.nixlore.dev>
+In-Reply-To: <67466.rc317418998@nixpkgs.nixlore.dev>
+References: <67466@nixpkgs.nixlore.dev> <67466.rc317418998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67470/commits/48d0e9401ee55df3c6a4291df8c6297943de2327
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67466#discussion_r317422965
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don’t want cpython picking up /Library/Frameworks and
-/System/Library/Frameworks which contains Tcl.framework. Instead it
-should use the one provided by Nix. this would not be an issue if
-sandboxing was enabled, but unfortunately that has its own issues.
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -186,73 +148,170 @@ in {
+> [...]
+> +
+> +      environment.variables.GNOME_SESSION_DEBUG = optionalString cfg.debug "1";
+> +
+> +      # Override default mimeapps
+> +      environment.variables.XDG_DATA_DIRS = [ "${mimeAppsList}/share" ];
+> +
+> +      # Override GSettings schemas
+> +      environment.variables.NIX_GSETTINGS_OVERRIDES_DIR = "${nixos-gsettings-desktop-schemas}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
 
-Fixes #66647
----
- pkgs/development/interpreters/python/cpython/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 7561fdad7852..60d067c1bf2c 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -83,6 +83,8 @@ in with passthru; stdenv.mkDerivation {
-   prePatch = optionalString stdenv.isDarwin ''
-     substituteInPlace configure --replace '`/usr/bin/arch`' '"i386"'
-     substituteInPlace configure --replace '-Wl,-stack_size,1000000' ' '
-+  '' + optionalString (stdenv.isDarwin && x11Support) ''
-+    substituteInPlace setup.py --replace /Library/Frameworks /no-such-path
-   '';
- 
-   patches = [
+Ah, the function in glib is good. Will add that outside this pr.
