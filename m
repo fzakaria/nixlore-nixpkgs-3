@@ -1,8 +1,8 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nix-build -A ignore overlays
-Date: Mon, 26 Aug 2019 14:26:08 +0000
-Message-ID: <67397.closed.1566829568@nixpkgs.nixlore.dev>
+Date: Mon, 26 Aug 2019 14:26:20 +0000
+Message-ID: <67397.reopened.1566829580@nixpkgs.nixlore.dev>
 In-Reply-To: <67397@nixpkgs.nixlore.dev>
 References: <67397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
