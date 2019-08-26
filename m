@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zoneminder: add perlPackages.DeviceSerialPort for zmtrigger.pl
-Date: Mon, 26 Aug 2019 06:47:33 +0000
-Message-ID: <62974.merged.1566802053@nixpkgs.nixlore.dev>
-In-Reply-To: <62974@nixpkgs.nixlore.dev>
-References: <62974@nixpkgs.nixlore.dev>
+Subject: Re: Pinning nixpkgs in configuration.nix?
+Date: Mon, 26 Aug 2019 13:33:20 +0000
+Message-ID: <62832.c524862158@nixpkgs.nixlore.dev>
+In-Reply-To: <62832@nixpkgs.nixlore.dev>
+References: <62832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62974
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-524862158
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f729a79eae856c184b276da72f56210906f24ff5.
+It is now possible after this is implemented: https://github.com/nix-community/nixos-generators/issues/31
+
+Using `-I nixpkgs=URL`
+
+For example i build an ISO image using an unmerged PR (branch on my fork):
+
+`nixos-generate -I nixpkgs=https://api.github.com/repos/davidak/nixpkgs/tarball/backport_nixos-containers-TimeoutStartSec -c /home/davidak/code/nixos-config-greenbone/machines/targets-image/configuration.nix -f iso
+`
