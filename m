@@ -1,36 +1,46 @@
-From: "valebes" <valebes@users.noreply.github.com>
+From: "Valerio Besozzi" <valebes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sway: 1.1.1 -> 1.2-rc2
-Date: Mon, 26 Aug 2019 17:33:17 +0000
-Message-ID: <67515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sway: 1.1.1 -> 1.2-rc2
+Date: Mon, 26 Aug 2019 17:33:18 +0000
+Message-ID: <67515.patch.3797f804ad42@nixpkgs.nixlore.dev>
+In-Reply-To: <67515@nixpkgs.nixlore.dev>
+References: <67515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67515/commits/3797f804ad427799b648387884e3606558a23b01
 X-GitHub-Login: valebes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update 1.1.1 -> 1.2-rc2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67515
-base-commit: bfcab9807440410715c0167b408b22faf39b8f9b
+ pkgs/applications/window-managers/sway/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index 12427b912654..5d014699dc1c 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sway";
+-  version = "1.1.1";
++  version = "1.2-rc2";
+ 
+   src = fetchFromGitHub {
+     owner = "swaywm";
+     repo = "sway";
+     rev = version;
+-    sha256 = "0yhn9zdg9mzfhn97c440lk3pw6122nrhx0is5sqmvgr6p814f776";
++    sha256 = "0s1wh1ssigq327mh77n41lska65pslvlazgcy286awd81wgilw06";
+   };
+ 
+   patches = [
+@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
+     homepage    = https://swaywm.org;
+     license     = licenses.mit;
+     platforms   = platforms.linux;
+-    maintainers = with maintainers; [ primeos synthetica ];
++    maintainers = with maintainers; [ primeos synthetica valebes ];
+   };
+ }
