@@ -1,15 +1,15 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxwidgets 3.1.0 -> 3.1.2
-Date: Mon, 26 Aug 2019 11:37:05 +0000
-Message-ID: <60331.c524826354@nixpkgs.nixlore.dev>
-In-Reply-To: <60331@nixpkgs.nixlore.dev>
-References: <60331@nixpkgs.nixlore.dev>
+Subject: Re: fetchurl/fetchzip fails based on file extension?
+Date: Mon, 26 Aug 2019 18:02:43 +0000
+Message-ID: <60157.c524963991@nixpkgs.nixlore.dev>
+In-Reply-To: <60157@nixpkgs.nixlore.dev>
+References: <60157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60331#issuecomment-524826354
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60157#issuecomment-524963991
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved by #63423
+@Mic92 Still broken also broken in stable :(
