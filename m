@@ -1,32 +1,37 @@
-From: "Michael Fellinger" <github@manveru.dev>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix description
-Date: Mon, 26 Aug 2019 20:54:10 +0000
-Message-ID: <67533.patch.0cad45b8511b@nixpkgs.nixlore.dev>
-In-Reply-To: <67533@nixpkgs.nixlore.dev>
-References: <67533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-desktop: use yarn2nix-moretea
+Date: Mon, 26 Aug 2019 20:54:40 +0000
+Message-ID: <67534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67533/commits/0cad45b8511be826a94d06583e2c5f73a8f9b210
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67534
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/wayback_machine_downloader/default.nix          | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Now that we have yarn2nix-moretea in the tree, we can use that instead of the vendored version that was introduced when yarn2nix was removed previously. Also add an update script.
 
-diff --git a/pkgs/applications/networking/wayback_machine_downloader/default.nix b/pkgs/applications/networking/wayback_machine_downloader/default.nix
-index 6a166203e873..49471ebf7e39 100644
---- a/pkgs/applications/networking/wayback_machine_downloader/default.nix
-+++ b/pkgs/applications/networking/wayback_machine_downloader/default.nix
-@@ -7,8 +7,7 @@ bundlerApp {
-   passthru.updateScript = bundlerUpdateScript "wayback_machine_downloader";
- 
-   meta = with lib; {
--    description =
--      "Download an entire website from the Internet Archive Wayback Machine.";
-+    description = "Download websites from the Internet Archive Wayback Machine";
-     homepage = "https://github.com/hartator/wayback-machine-downloader";
-     license = licenses.mit;
-     maintainers = [ maintainers.manveru ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67534
+base-commit: 855102edb92c43e867a740b8455b122ac5b6e0d6
