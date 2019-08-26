@@ -1,20 +1,24 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "bcardiff" <bcardiff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add luna
-Date: Sun, 25 Aug 2019 17:18:04 +0000
-Message-ID: <63895.c524647120@nixpkgs.nixlore.dev>
-In-Reply-To: <63895@nixpkgs.nixlore.dev>
-References: <63895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: init at 0.29.0
+Date: Mon, 26 Aug 2019 12:51:44 +0000
+Message-ID: <63725.c524847984@nixpkgs.nixlore.dev>
+In-Reply-To: <63725@nixpkgs.nixlore.dev>
+References: <63725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63895#issuecomment-524647120
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63725#issuecomment-524847984
+X-GitHub-Login: bcardiff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some effort by @mulderr and me:
+Thanks for the clarifications and porting crystal to nixpkgs.
 
-https://github.com/turion/luna-platform
-https://github.com/mulderr/luna-platform
+> >   That is how Crystal releases works. That is the rule that should
+> >   be followed since the compiler is bootstrapped.
+>
+> Is it an issue that we don't do it that way?
 
-But this is far from complete and help is direly needed.
+It's not necessarily an issue. From the comments, it sounded to me like there was some research on which compiler should be used. It seems like a trial an error procedure is made to check if a bump is needed.
+
+As long as the compiler specs passes and the std passes with the new compiler then the behavior should be good enough. Ideally, the progress of the compiler should be guaranteed (ie: the new compiler can build itself again).
