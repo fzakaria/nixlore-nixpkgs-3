@@ -1,15 +1,24 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] rustc: 1.36.0 -> 1.37.0
-Date: Mon, 26 Aug 2019 10:18:59 +0000
-Message-ID: <67484.closed.1566814739@nixpkgs.nixlore.dev>
-In-Reply-To: <67484@nixpkgs.nixlore.dev>
-References: <67484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glib: add getSchemaPath, makeSchemaPath
+Date: Mon, 26 Aug 2019 10:41:59 +0000
+Message-ID: <67488.rc317548558@nixpkgs.nixlore.dev>
+In-Reply-To: <67488.patch.ed2aa6313f6d@nixpkgs.nixlore.dev>
+References: <67488@nixpkgs.nixlore.dev> <67488.patch.ed2aa6313f6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67488#discussion_r317548558
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+> @@ -176,6 +176,8 @@ stdenv.mkDerivation rec {
+>  
+>    passthru = {
+>      gioModuleDir = "lib/gio/modules";
+> +    getSchemaPath = pkg: "${pkg}/share/gsettings-schemas/${pkg.name}/glib-2.0/schemas";
+
+```suggestion
+    getSchemaPath = pkg: makeSchemaPath pkg pkg.name;
+```
