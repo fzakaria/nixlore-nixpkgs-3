@@ -2,14 +2,14 @@ From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] riot-desktop: use yarn2nix-moretea
 Date: Mon, 26 Aug 2019 21:36:55 +0000
-Message-ID: <67528.c525043067@nixpkgs.nixlore.dev>
+Message-ID: <67528.closed.1566855415@nixpkgs.nixlore.dev>
 In-Reply-To: <67528@nixpkgs.nixlore.dev>
 References: <67528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67528#issuecomment-525043067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67528
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favour of #67534.
+Closed without merging.
