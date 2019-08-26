@@ -1,15 +1,15 @@
-From: "juselius" <juselius@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add tokenTtl option to kubernetes-dashboard.
-Date: Mon, 26 Aug 2019 07:34:28 +0000
-Message-ID: <55835.c524752147@nixpkgs.nixlore.dev>
-In-Reply-To: <55835@nixpkgs.nixlore.dev>
-References: <55835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qscintilla: 2.9.4 -> 2.11.2 and sqlitebrowser: 3.11.2
+Date: Mon, 26 Aug 2019 11:12:28 +0000
+Message-ID: <56034.c524820013@nixpkgs.nixlore.dev>
+In-Reply-To: <56034@nixpkgs.nixlore.dev>
+References: <56034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55835#issuecomment-524752147
-X-GitHub-Login: juselius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56034#issuecomment-524820013
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut  I'll update the patch later this week, and try to get it accepted.
+I'll run nix-review on this when I get to a slightly less anemic machine...
