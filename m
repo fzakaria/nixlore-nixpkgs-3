@@ -1,38 +1,39 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3.pkgs.cx_oracle: 7.1.3 -> 7.2.2
-Date: Mon, 26 Aug 2019 08:22:18 +0000
-Message-ID: <67484.patch.42f9df18add2@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] oracle-instantclient: use copy instead of install for libraries
+Date: Mon, 26 Aug 2019 08:22:19 +0000
+Message-ID: <67484.patch.ab6ada01f70f@nixpkgs.nixlore.dev>
 In-Reply-To: <67484@nixpkgs.nixlore.dev>
 References: <67484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/42f9df18add26a5cbcee5362e1f8d97d781d7f3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/ab6ada01f70f4920db10490cedc96faacb42946d
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cx_oracle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+libclntsh.so* and libocci.so* are symlinks to the latest version.
 
-diff --git a/pkgs/development/python-modules/cx_oracle/default.nix b/pkgs/development/python-modules/cx_oracle/default.nix
-index 5708bf12d6bc..77814ec1191c 100644
---- a/pkgs/development/python-modules/cx_oracle/default.nix
-+++ b/pkgs/development/python-modules/cx_oracle/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "cx_Oracle";
--  version = "7.1.3";
-+  version = "7.2.2";
- 
-   buildInputs = [ odpic ];
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4f26b7418e2796112f8b36338a2f9a7c07dd08df53d857e3478bb53f61dd52e4";
-+    sha256 = "1kp6fgyln0jkdbjm20h6rhybsmvqjj847frhsndyfvkf38m32ss0";
-   };
- 
-   preConfigure = ''
+By using `install`, these are all dereferenced and duplicated.
+
+Let's avoid that, and shrink the lib output from 621M to 226M.
+---
+ pkgs/development/libraries/oracle-instantclient/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
+index 0d86aef07726..06b9e360d1a3 100644
+--- a/pkgs/development/libraries/oracle-instantclient/default.nix
++++ b/pkgs/development/libraries/oracle-instantclient/default.nix
+@@ -103,7 +103,10 @@ in stdenv.mkDerivation {
+   installPhase = ''
+     mkdir -p "$out/"{bin,include,lib,"share/java","share/${pname}-${version}/demo/"} $lib/lib
+     install -Dm755 {adrci,genezi,uidrvci,sqlplus} $out/bin
+-    install -Dm644 *${extLib}* $lib/lib
++
++    # cp to preserve symlinks
++    cp -P *${extLib}* $lib/lib
++
+     install -Dm644 *.jar $out/share/java
+     install -Dm644 sdk/include/* $out/include
+     install -Dm644 sdk/demo/* $out/share/${pname}-${version}/demo
