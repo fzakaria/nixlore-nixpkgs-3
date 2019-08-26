@@ -1,22 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiv2: 0.27.1 -> 0.27.2
-Date: Mon, 26 Aug 2019 09:32:40 +0000
-Message-ID: <67453.rc317526833@nixpkgs.nixlore.dev>
-In-Reply-To: <67453.patch.336eb202f633@nixpkgs.nixlore.dev>
-References: <67453@nixpkgs.nixlore.dev> <67453.patch.336eb202f633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gnome3: split up
+Date: Mon, 26 Aug 2019 09:34:01 +0000
+Message-ID: <67466.rc317527318@nixpkgs.nixlore.dev>
+In-Reply-To: <67466.rc317476652@nixpkgs.nixlore.dev>
+References: <67466@nixpkgs.nixlore.dev> <67466.rc317476652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67453#discussion_r317526833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67466#discussion_r317527318
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-> @@ -58,8 +53,6 @@ stdenv.mkDerivation rec {
->      "doc"
->    ];
->  
-> -  doCheck = stdenv.isLinux;
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -121,138 +132,194 @@ in {
+> [...]
+> +      systemd.packages = [ pkgs.gnome3.vino ];
+> +      services.dbus.packages =
+> +        optional config.services.printing.enable pkgs.system-config-printer;
+> +
+> +      services.geoclue2.enable = mkDefault true;
+> +      services.geoclue2.enableDemoAgent = false; # GNOME has its own geoclue agent
+> +
+> +      services.geoclue2.appConfig."gnome-datetime-panel" = {
 
-`doCheck` is default false so this disabled them.
+Right, I always forget the array of things they have in there.
