@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Harmonize Gnome3 Defaults
-Date: Mon, 26 Aug 2019 19:37:13 +0000
-Message-ID: <67522.rc317763743@nixpkgs.nixlore.dev>
-In-Reply-To: <67522.patch.7820be7a8fa6@nixpkgs.nixlore.dev>
-References: <67522@nixpkgs.nixlore.dev> <67522.patch.7820be7a8fa6@nixpkgs.nixlore.dev>
+Date: Mon, 26 Aug 2019 19:41:20 +0000
+Message-ID: <67522.rc317765221@nixpkgs.nixlore.dev>
+In-Reply-To: <67522.rc317763743@nixpkgs.nixlore.dev>
+References: <67522@nixpkgs.nixlore.dev> <67522.rc317763743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522#discussion_r317763743
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522#discussion_r317765221
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >        environment.systemPackages = (with pkgs.gnome3; removePackagesByName [
 > -        baobab eog epiphany evince gucharmap nautilus totem yelp gnome-calculator
 
-Can we make this one per line so the diff is easier analyze?
+Sure, though it's like this already because it adds many lines to an already long file.
