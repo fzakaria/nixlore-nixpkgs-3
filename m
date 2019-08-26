@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin bug on Hydra
-Date: Mon, 26 Aug 2019 04:17:40 +0000
-Message-ID: <66811.c524709077@nixpkgs.nixlore.dev>
-In-Reply-To: <66811@nixpkgs.nixlore.dev>
-References: <66811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owl-lisp: 0.1.16 -> 0.1.19
+Date: Mon, 26 Aug 2019 06:34:52 +0000
+Message-ID: <67028.merged.1566801292@nixpkgs.nixlore.dev>
+In-Reply-To: <67028@nixpkgs.nixlore.dev>
+References: <67028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66811#issuecomment-524709077
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67028
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be an OOM error? We can try setting enableParallelBuilding = false for it to see if it goes away. For reference, this looks very similar to this bug report:
-
-https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=200342
+Merged into master as 3de05cd8b5a0795813dc14d727ae3ecc2f272525.
