@@ -1,48 +1,37 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] crystal: Fix runtime by switching to openssl_1_0_2
-Date: Mon, 26 Aug 2019 16:37:05 +0000
-Message-ID: <67510.patch.7f6a9eef2602@nixpkgs.nixlore.dev>
-In-Reply-To: <67510@nixpkgs.nixlore.dev>
-References: <67510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: add surfaceless egl platform -- for 19.03
+Date: Mon, 26 Aug 2019 16:40:01 +0000
+Message-ID: <67511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67510/commits/7f6a9eef2602a9ddb369ec3318ee99e98054989b
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67511
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes `crystal play` work
----
- pkgs/development/compilers/crystal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport of #66542.
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index c7a74880e448..2bc3d396da64 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, fetchurl, makeWrapper
--, coreutils, git, gmp, nettools, openssl, readline, tzdata, libxml2, libyaml
-+, coreutils, git, gmp, nettools, openssl_1_0_2, readline, tzdata, libxml2, libyaml
- , boehmgc, libatomic_ops, pcre, libevent, libiconv, llvm, clang, which, zlib
- , callPackage }:
- 
-@@ -20,7 +20,7 @@ let
- 
-   arch = archs."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
- 
--  checkInputs = [ git gmp openssl readline libxml2 libyaml ];
-+  checkInputs = [ git gmp openssl_1_0_2 readline libxml2 libyaml ];
- 
-   genericBinary = { version, sha256s, rel ? 1 }:
-   stdenv.mkDerivation rec {
-@@ -73,7 +73,7 @@ let
- 
-     buildInputs = [
-       boehmgc libatomic_ops pcre libevent libyaml
--      llvm zlib openssl
-+      llvm zlib openssl_1_0_2
-     ] ++ stdenv.lib.optionals stdenv.isDarwin [
-       libiconv
-     ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67511
+base-commit: e67da9e4cabadb05c3c39de7a8e3aec384784052
