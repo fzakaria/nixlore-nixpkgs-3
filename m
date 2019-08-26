@@ -1,27 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pdns-recursor: implement a `settings` option
-Date: Mon, 26 Aug 2019 18:18:44 +0000
-Message-ID: <67251.rc317731844@nixpkgs.nixlore.dev>
-In-Reply-To: <67251.rc317611742@nixpkgs.nixlore.dev>
-References: <67251@nixpkgs.nixlore.dev> <67251.rc317611742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.elpy: 1.28.0 -> 1.29.1 add tests
+Date: Mon, 26 Aug 2019 18:21:12 +0000
+Message-ID: <67518.c524970866@nixpkgs.nixlore.dev>
+In-Reply-To: <67518@nixpkgs.nixlore.dev>
+References: <67518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67251#discussion_r317731844
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67518#issuecomment-524970866
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pdns-recursor.nix b/nixos/modules/services/networking/pdns-recursor.nix
-> @@ -117,17 +119,53 @@ in {
-> [...]
-> +        <link xlink:href="https://doc.powerdns.com/recursor/lua-config/index.html"/>.
->        '';
->      };
->    };
-> 
->    config = mkIf cfg.enable {
-> 
-> +    services.pdns-recursor.settings = mkDefaultAttrs {
+nix-review passes
 
-Hm, I just worry that customizations done to `luaConfig` by other modules like https://github.com/NixOS/nixpkgs/pull/58204 get cleared too easily. But this might be alright
+Result of `nix-review pr 67518` [1](https://github.com/Mic92/nix-review)
+
+  2 package were build:
+- python27Packages.elpy
+  - python37Packages.elpy
