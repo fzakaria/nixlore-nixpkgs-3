@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnschain: disable DNSSEC for namecoin TLDs
-Date: Sat, 24 Aug 2019 08:24:01 +0000
-Message-ID: <58204.rc317350127@nixpkgs.nixlore.dev>
-In-Reply-To: <58204.rc312756850@nixpkgs.nixlore.dev>
-References: <58204@nixpkgs.nixlore.dev> <58204.rc312756850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Add background option to dhcpcd
+Date: Mon, 26 Aug 2019 01:41:25 +0000
+Message-ID: <58526.c524685533@nixpkgs.nixlore.dev>
+In-Reply-To: <58526@nixpkgs.nixlore.dev>
+References: <58526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58204#discussion_r317350127
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#issuecomment-524685533
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnschain.nix b/nixos/modules/services/networking/dnschain.nix
-> @@ -136,10 +136,18 @@ in
-> [...]
-> -      };
-> +    services.pdns-recursor = mkIf cfgs.pdns-recursor.resolveDNSChainQueries {
-> +      forwardZones =
-> +        { bit = "127.0.0.1:${toString cfg.dns.port}";
-> +          dns = "127.0.0.1:${toString cfg.dns.port}";
-> +        };
-> +      extraConfig =''
-> +        lua-config-file=${pkgs.writeText "lua.conf" ''
-
-I'm not sure if you got the notification because of another github outage: I have made a PR implementing the `settings` options: #67251.
+FTR, been using this for a while. There may be other issues around this but startups are much better on certain machines.
