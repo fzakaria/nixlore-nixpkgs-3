@@ -1,57 +1,47 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] gtk-vnc: fixups
-Date: Mon, 26 Aug 2019 08:23:38 +0000
-Message-ID: <67484.patch.4f4d2295fbf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] skypeforlinux: adding libuuid and at-spi2-core
+Date: Mon, 26 Aug 2019 08:23:39 +0000
+Message-ID: <67484.patch.1c1b809c1e53@nixpkgs.nixlore.dev>
 In-Reply-To: <67484@nixpkgs.nixlore.dev>
 References: <67484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/4f4d2295fbf8d096c1b4f4bf3fed023829fa2d07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/1c1b809c1e53c131c6395c2ccf6c6c4ec8bcdfe5
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/gtk-vnc/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/skypeforlinux/default.nix   | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/gtk-vnc/default.nix b/pkgs/tools/admin/gtk-vnc/default.nix
-index 2201020c159e..37a27127bab0 100644
---- a/pkgs/tools/admin/gtk-vnc/default.nix
-+++ b/pkgs/tools/admin/gtk-vnc/default.nix
-@@ -16,6 +16,8 @@
- , gettext
- , perl
- , gnome3
-+, gdk-pixbuf
-+, zlib
- }:
+diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+index f0298abc6634..96eef843d5b9 100644
+--- a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, dpkg
+ , alsaLib, atk, cairo, cups, curl, dbus, expat, fontconfig, freetype, gdk-pixbuf, glib, glibc, gnome2, gnome3
+ , gtk3, libnotify, libpulseaudio, libsecret, libv4l, nspr, nss, pango, systemd, wrapGAppsHook, xorg
+-, at-spi2-atk }:
++, at-spi2-atk, libuuid, at-spi2-core }:
  
- stdenv.mkDerivation rec {
-@@ -30,6 +32,7 @@ stdenv.mkDerivation rec {
-   };
+ let
  
-   patches = [
-+    # Fix undeclared gio-unix-2.0 in example program.
-     (fetchpatch {
-       url = "https://gitlab.gnome.org/GNOME/gtk-vnc/commit/8588bc1c8321152ddc5086ca9b2c03a7f511e0d0.patch";
-       sha256 = "0i1iapsbngl1mhnz22dd73mnzk68qc4n51pqdhnm18zqc8pawvh4";
-@@ -49,6 +52,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     gnutls
+@@ -13,6 +13,7 @@ let
+     alsaLib
+     atk
+     at-spi2-atk
++    at-spi2-core
      cairo
-+    gdk-pixbuf
-+    zlib
+     cups
+     curl
+@@ -23,6 +24,7 @@ let
      glib
-     libgcrypt
-     cyrus_sasl
-@@ -58,7 +63,7 @@ stdenv.mkDerivation rec {
+     glibc
+     libsecret
++    libuuid
  
-   passthru = {
-     updateScript = gnome3.updateScript {
--      packageName = "gtk-vnc";
-+      packageName = pname;
-       versionPolicy = "none";
-     };
-   };
+     gnome2.GConf
+     gdk-pixbuf
