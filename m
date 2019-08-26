@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome3: split up
-Date: Mon, 26 Aug 2019 00:21:56 +0000
-Message-ID: <67466.rc317421763@nixpkgs.nixlore.dev>
-In-Reply-To: <67466.rc317420203@nixpkgs.nixlore.dev>
-References: <67466@nixpkgs.nixlore.dev> <67466.rc317420203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: restarting on failure
+Date: Mon, 26 Aug 2019 00:21:57 +0000
+Message-ID: <67456.r279361424@nixpkgs.nixlore.dev>
+In-Reply-To: <67456@nixpkgs.nixlore.dev>
+References: <67456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67466#discussion_r317421763
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67456#pullrequestreview-279361424
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -186,73 +148,170 @@ in {
-> [...]
-> +        gnome-shell
-> +        gnome-shell-extensions
-> +        gnome-themes-extra
-> +        gnome-user-docs
-> +        pkgs.desktop-file-utils
-> +        pkgs.glib # for gsettings
-> +        pkgs.gnome-menus
-> +        pkgs.gtk3.out # for gtk-update-icon-cache
+Approved.
 
-Someone could want `gtk-launch`.
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
