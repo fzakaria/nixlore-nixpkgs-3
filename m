@@ -1,27 +1,17 @@
-From: "valebes" <valebes@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsClock: init at 0.1.0
-Date: Mon, 26 Aug 2019 15:21:43 +0000
-Message-ID: <67467.rc317655420@nixpkgs.nixlore.dev>
-In-Reply-To: <67467.rc317585316@nixpkgs.nixlore.dev>
-References: <67467@nixpkgs.nixlore.dev> <67467.rc317585316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pivx wallet pivx: 3.2.0 -> 3.4.0
+Date: Mon, 26 Aug 2019 15:22:21 +0000
+Message-ID: <67412.c524904264@nixpkgs.nixlore.dev>
+In-Reply-To: <67412@nixpkgs.nixlore.dev>
+References: <67412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67467#discussion_r317655420
-X-GitHub-Login: valebes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67412#issuecomment-524904264
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rsclock/default.nix b/pkgs/applications/misc/rsclock/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "valebes";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1fpidswkgpf9yr4vxqn38livz6r3z5i0lhg7ngj9f1ki4yqxn9zh";
-> +  };
-> +
-> +  doCheck = false;
+Interesting. I was able to build and run the application from this patched derivation. I will look into this soon.
 
-No problem! :-)
+EDIT 1: I haven't rebased to upstream before submitting this PR, and indeed I'm running with openssl 1.0.2.
