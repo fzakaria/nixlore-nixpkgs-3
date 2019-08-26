@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC too big for Hydra (aarch64 ATM)
-Date: Mon, 26 Aug 2019 06:27:41 +0000
-Message-ID: <66277.c524733446@nixpkgs.nixlore.dev>
-In-Reply-To: <66277@nixpkgs.nixlore.dev>
-References: <66277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grc: leave /etc/grc.conf alone so we can override it
+Date: Mon, 26 Aug 2019 06:35:49 +0000
+Message-ID: <66248.merged.1566801349@nixpkgs.nixlore.dev>
+In-Reply-To: <66248@nixpkgs.nixlore.dev>
+References: <66248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66277#issuecomment-524733446
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66248
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While it's sad, I'm not sure I can do much about it, lacking ghc knowledge. Maybe Someone™ can do more, but there hasn't been much response to @grahamc's ghc issue yet (and I think that would be the best place, unless we opt to increase the maximum?).
+Merged into master as de20ba7ede3b4276dac98f45dbc298f0c2c106f2.
