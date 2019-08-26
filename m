@@ -1,15 +1,23 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "winpat" <winpat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-build -A ignore overlays
-Date: Mon, 26 Aug 2019 14:26:20 +0000
-Message-ID: <67397.reopened.1566829580@nixpkgs.nixlore.dev>
-In-Reply-To: <67397@nixpkgs.nixlore.dev>
-References: <67397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib: introduce binPath
+Date: Mon, 26 Aug 2019 14:27:11 +0000
+Message-ID: <67392.rc317629622@nixpkgs.nixlore.dev>
+In-Reply-To: <67392.rc317606576@nixpkgs.nixlore.dev>
+References: <67392@nixpkgs.nixlore.dev> <67392.rc317606576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67397
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67392#discussion_r317629622
+X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -63,6 +63,9 @@ rec {
+>          # Pointless to do this on a remote machine.
+>          preferLocalBuild = true;
+>          allowSubstitutes = false;
+> +        meta = {
+> +          binPath = destination;
+
+@zimbatm What @danbst said.
