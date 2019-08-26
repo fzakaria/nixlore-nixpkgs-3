@@ -1,107 +1,48 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] docs: Add Crystal language framework section
-Date: Mon, 26 Aug 2019 16:37:04 +0000
-Message-ID: <67510.patch.1d0749139d2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] crystal: Fix runtime by switching to openssl_1_0_2
+Date: Mon, 26 Aug 2019 16:37:05 +0000
+Message-ID: <67510.patch.7f6a9eef2602@nixpkgs.nixlore.dev>
 In-Reply-To: <67510@nixpkgs.nixlore.dev>
 References: <67510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67510/commits/1d0749139d2edc1ce20ae71e5258cf1f802fba48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67510/commits/7f6a9eef2602a9ddb369ec3318ee99e98054989b
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This makes `crystal play` work
 ---
- doc/languages-frameworks/crystal.section.md | 71 +++++++++++++++++++++
- doc/languages-frameworks/index.xml          |  1 +
- 2 files changed, 72 insertions(+)
- create mode 100644 doc/languages-frameworks/crystal.section.md
+ pkgs/development/compilers/crystal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/doc/languages-frameworks/crystal.section.md b/doc/languages-frameworks/crystal.section.md
-new file mode 100644
-index 000000000000..07bfc65a553f
---- /dev/null
-+++ b/doc/languages-frameworks/crystal.section.md
-@@ -0,0 +1,71 @@
-+# Crystal
-+
-+## Building a Crystal package
-+
-+This section uses [Mint](https://github.com/mint-lang/mint) as an example for how to build a Crystal package.
-+
-+If the Crystal project has any dependencies, the first step is to get a `shards.nix` file encoding those. Get a copy of the project and go to its root directory such that its `shard.lock` file is in the current directory, then run `crystal2nix` in it
-+```bash
-+$ git clone https://github.com/mint-lang/mint
-+$ cd mint
-+$ git checkout 0.5.0
-+$ nix-shell -p crystal2nix --run crystal2nix
-+```
-+
-+This should have generated a `shards.nix` file.
-+
-+Next create a Nix file for your derivation and use `pkgs.crystal.buildCrystalPackage` as follows:
-+```nix
-+with import <nixpkgs> {};
-+crystal.buildCrystalPackage rec {
-+  pname = "mint";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mint-lang";
-+    repo = "mint";
-+    rev = version;
-+    sha256 = "0vxbx38c390rd2ysvbwgh89v2232sh5rbsp3nk9wzb70jybpslvl";
-+  };
-+
-+  # Insert the path to your shards.nix file here
-+  shardsFile = ./shards.nix;
-+
-+  ...
-+}
-+```
-+
-+This won't build anything yet, because we haven't told it what files build. We can specify a mapping from binary names to source files with the `crystalBinaries` attribute. The project's compilation instructions should show this. For Mint, the binary is called "mint", which is compiled from the source file `src/mint.cr`, so we'll specify this as follows:
-+
-+```nix
-+  crystalBinaries.mint.src = "src/mint.cr";
-+
-+  # ...
-+```
-+
-+Additionally you can override the default `crystal build` options (which are currently `--release --progress --no-debug --verbose`) with
-+
-+```nix
-+  crystalBinaries.mint.options = [ "--release" "--verbose" ];
-+```
-+
-+Depending on the project, you might need additional steps to get it to compile successfully. In Mint's case, we need to link against openssl, so in the end the Nix file looks as follows:
-+
-+```nix
-+with import <nixpkgs> {};
-+crystal.buildCrystalPackage rec {
-+  version = "0.5.0";
-+  pname = "mint";
-+  src = fetchFromGitHub {
-+    owner = "mint-lang";
-+    repo = "mint";
-+    rev = version;
-+    sha256 = "0vxbx38c390rd2ysvbwgh89v2232sh5rbsp3nk9wzb70jybpslvl";
-+  };
-+
-+  shardsFile = ./shards.nix;
-+  crystalBinaries.mint.src = "src/mint.cr";
-+
-+  buildInputs = [ openssl_1_0_2 ];
-+}
-+```
-diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
-index 4564df98fe99..cd4e95cfae69 100644
---- a/doc/languages-frameworks/index.xml
-+++ b/doc/languages-frameworks/index.xml
-@@ -32,4 +32,5 @@
-  <xi:include href="titanium.section.xml" />
-  <xi:include href="vim.section.xml" />
-  <xi:include href="emscripten.section.xml" />
-+ <xi:include href="crystal.section.xml" />
- </chapter>
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index c7a74880e448..2bc3d396da64 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, fetchurl, makeWrapper
+-, coreutils, git, gmp, nettools, openssl, readline, tzdata, libxml2, libyaml
++, coreutils, git, gmp, nettools, openssl_1_0_2, readline, tzdata, libxml2, libyaml
+ , boehmgc, libatomic_ops, pcre, libevent, libiconv, llvm, clang, which, zlib
+ , callPackage }:
+ 
+@@ -20,7 +20,7 @@ let
+ 
+   arch = archs."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
+ 
+-  checkInputs = [ git gmp openssl readline libxml2 libyaml ];
++  checkInputs = [ git gmp openssl_1_0_2 readline libxml2 libyaml ];
+ 
+   genericBinary = { version, sha256s, rel ? 1 }:
+   stdenv.mkDerivation rec {
+@@ -73,7 +73,7 @@ let
+ 
+     buildInputs = [
+       boehmgc libatomic_ops pcre libevent libyaml
+-      llvm zlib openssl
++      llvm zlib openssl_1_0_2
+     ] ++ stdenv.lib.optionals stdenv.isDarwin [
+       libiconv
+     ];
