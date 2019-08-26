@@ -1,21 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.browser-cookie3: 0.6.4 -> 0.7.6
-Date: Mon, 26 Aug 2019 19:43:44 +0000
-Message-ID: <67508.r279795949@nixpkgs.nixlore.dev>
-In-Reply-To: <67508@nixpkgs.nixlore.dev>
-References: <67508@nixpkgs.nixlore.dev>
+Subject: Re: ckb-next : The "*" script could not be loaded. please check your animation directory
+Date: Mon, 26 Aug 2019 19:44:57 +0000
+Message-ID: <67371.c525002866@nixpkgs.nixlore.dev>
+In-Reply-To: <67371@nixpkgs.nixlore.dev>
+References: <67371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67508#pullrequestreview-279795949
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67371#issuecomment-525002866
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hmm, yeah there are definitely problems with ckb-next on master - I haven't noticed them since I run the release channel of nixpkgs on all my machines (and also because the machine with all my Corsair equipment has been unplugged for months...).
 
-`nix-review` passes on NixOS
-diff LGTM
-leaf package
+I'm seeing this when I try to start `ckb-next`:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Aborted
+```
+
+Is this what your point about Qt is referring to, or something else?
+
+There's already a PR for updating to 0.4.0 (#60262), it just needs some TLC from the nixpkgs maintainers.
