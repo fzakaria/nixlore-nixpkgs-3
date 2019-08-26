@@ -1,57 +1,66 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnurl: 7.64.0 -> 7.65.0
-Date: Mon, 26 Aug 2019 18:34:55 +0000
-Message-ID: <67520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnurl: 7.64.0 -> 7.65.0
+Date: Mon, 26 Aug 2019 18:34:56 +0000
+Message-ID: <67520.patch.47c398f63294@nixpkgs.nixlore.dev>
+In-Reply-To: <67520@nixpkgs.nixlore.dev>
+References: <67520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67520/commits/47c398f632949487026a2cc1d1e2309f0b71a711
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixing @r-ryantm failed updates
-
-insight into disabling a bunch of protocols located here: https://gnunet.org/en/gnurl.html
-
-bumped gnunet as well:
-- no longer supports nss
-- did a little expression clean-up
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @falsifian @vrthra
-
-still features ssl, (just only gnutls, by design):
-```
-$ ./result/bin/gnurl --version
-curl 7.65.3 (x86_64-pc-linux-gnu) libcurl/7.65.3 GnuTLS/3.6.9 zlib/1.2.11 libidn2/2.2.0
-Release-Date: 2019-08-15
-Protocols: http https
-Features: AsynchDNS HTTPS-proxy IDN IPv6 Largefile libz NTLM SSL TLS-SRP UnixSockets
-```
-```
-[4 built, 177 copied (713.0 MiB), 167.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67520
-2 package were build:
-gnunet libgnurl
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67520
-base-commit: bfcab9807440410715c0167b408b22faf39b8f9b
+ .../libraries/libgnurl/default.nix            | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgnurl/default.nix b/pkgs/development/libraries/libgnurl/default.nix
+index e87f535a1f74..0bb3af37eee1 100644
+--- a/pkgs/development/libraries/libgnurl/default.nix
++++ b/pkgs/development/libraries/libgnurl/default.nix
+@@ -2,23 +2,38 @@
+   libidn2, libunistring, nghttp2 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "7.64.0";
+-
+-  name = "libgnurl-${version}";
++  pname = "libgnurl";
++  version = "7.65.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gnunet/gnurl-${version}.tar.gz";
+-    sha256 = "0pvmbi32lixcpk10prplmwrmi4wzp3bc1aiyhr552kx0wqdqmdk8";
++    sha256 = "19l7jw3x83qk7yay5968pc39vzvxl55mhn1nmjh51miyda405qa9";
+   };
+ 
+   nativeBuildInputs = [ libtool groff perl pkgconfig python2 ];
+-    
++
+   buildInputs = [ gnutls zlib libidn2 libunistring nghttp2 ];
+ 
+   configureFlags = [
+     "--disable-ntlm-wb"
+     "--without-ca-bundle"
+     "--with-ca-fallback"
++    # below options will cause errors if enabled
++    "--disable-ftp"
++    "--disable-tftp"
++    "--disable-file"
++    "--disable-ldap"
++    "--disable-dict"
++    "--disable-rtsp"
++    "--disable-telnet"
++    "--disable-pop3"
++    "--disable-imap"
++    "--disable-smb"
++    "--disable-smtp"
++    "--disable-gopher"
++    "--without-ssl" # disables only openssl, not ssl in general
++    "--without-libpsl"
++    "--without-librtmp"
+   ];
+ 
+   meta = with stdenv.lib; {
