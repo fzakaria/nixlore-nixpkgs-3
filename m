@@ -1,35 +1,25 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/update-users-groups.pl: chomp hashedPassword
-Date: Mon, 26 Aug 2019 03:45:42 +0000
-Message-ID: <67476.patch.fc565c1b9d59@nixpkgs.nixlore.dev>
-In-Reply-To: <67476@nixpkgs.nixlore.dev>
-References: <67476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
+Date: Mon, 26 Aug 2019 05:02:45 +0000
+Message-ID: <67187.c524716443@nixpkgs.nixlore.dev>
+In-Reply-To: <67187@nixpkgs.nixlore.dev>
+References: <67187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67476/commits/fc565c1b9d59a4a1b96d8ead859d3ea6f03a7d0e
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-524716443
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don’t want any trailing whitespace, otherwise we mess up the
-formating of the shadow file. Some things like readFile may have the
-trailing new line.
+Hi @tdenniston , After using the patch now we are reaching a point where tiledb library is building. But the build error for tiledb_unit is same as before. please see the attached file 
+[tiledb_unit-error_1.6.2_patch.txt](https://github.com/NixOS/nixpkgs/files/3539460/tiledb_unit-error_1.6.2_patch.txt)
 
-Fixes #66745
----
- nixos/modules/config/update-users-groups.pl | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
-index ef5e6346f02e..59cea51c611b 100644
---- a/nixos/modules/config/update-users-groups.pl
-+++ b/nixos/modules/config/update-users-groups.pl
-@@ -267,6 +267,7 @@ foreach my $line (-f "/etc/shadow" ? read_file("/etc/shadow") : ()) {
-     next if !defined $u;
-     $hashedPassword = "!" if !$spec->{mutableUsers};
-     $hashedPassword = $u->{hashedPassword} if defined $u->{hashedPassword} && !$spec->{mutableUsers}; # FIXME
-+    chomp $hashedPassword;
-     push @shadowNew, join(":", $name, $hashedPassword, @rest) . "\n";
-     $shadowSeen{$name} = 1;
- }
+```
+/build/TileDB-21279ea/test/src/unit-capi-consolidation.cc:2946:7: error: unused variable 'has_key' [-Werror=unused-variable]
+   int has_key;
+       ^~~~~~~
+cc1plus: all warnings being treated as errors
+make[7]: *** [test/CMakeFiles/tiledb_unit.dir/build.make:193: test/CMakeFiles/tiledb_unit.dir/src/unit-capi-consolidation.cc.o] Error 1
+```
+Thanks.
