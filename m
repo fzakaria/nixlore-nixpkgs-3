@@ -1,15 +1,15 @@
 From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] Merge pull request #67262 from dasJ/unbreak-evdi
-Date: Mon, 26 Aug 2019 08:23:12 +0000
-Message-ID: <67484.patch.416e46c5ee11@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] Merge pull request #66720 from 00-matt/pkg-kubeless
+Date: Mon, 26 Aug 2019 08:23:13 +0000
+Message-ID: <67484.patch.a6292c8aef64@nixpkgs.nixlore.dev>
 In-Reply-To: <67484@nixpkgs.nixlore.dev>
 References: <67484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/416e46c5ee117fadbe5c545b812d2eb2c7155a32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67484/commits/a6292c8aef64ef3739c962c1cf47b2d8153b4307
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 416e46c5ee117fadbe5c545b812d2eb2c7155a32 is a merge and has no patch of its own.]
+[nixlore: commit a6292c8aef64ef3739c962c1cf47b2d8153b4307 is a merge and has no patch of its own.]
