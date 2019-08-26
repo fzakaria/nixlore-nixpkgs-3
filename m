@@ -1,15 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allegro: 5.2.4.0 -> 5.2.5.0
-Date: Mon, 26 Aug 2019 10:55:23 +0000
-Message-ID: <67483.merged.1566816923@nixpkgs.nixlore.dev>
-In-Reply-To: <67483@nixpkgs.nixlore.dev>
-References: <67483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsClock: init at 0.1.0
+Date: Mon, 26 Aug 2019 10:58:02 +0000
+Message-ID: <67467.rc317553085@nixpkgs.nixlore.dev>
+In-Reply-To: <67467.patch.595b7d808d70@nixpkgs.nixlore.dev>
+References: <67467@nixpkgs.nixlore.dev> <67467.patch.595b7d808d70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67467#discussion_r317553085
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6c7850321f124aab1708f55976fd96c13c3f8c9.
+> diff --git a/pkgs/applications/misc/rsclock/default.nix b/pkgs/applications/misc/rsclock/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  doCheck = false;    
+> +  cargoSha256 = "1m0lm8xh1qp0cbx870xy2m0bv047mb00vcwzq7r5gxqx8n61qm4n";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A simple terminal clock written in Rust";
+> +    homepage = "https://github.com/valebes/rsClock";
+> +    license = stdenv.lib.licenses.mit;
+
+Redundant `stdenv.lib`.
