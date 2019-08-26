@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome3: split up
-Date: Mon, 26 Aug 2019 09:57:29 +0000
-Message-ID: <67466.c524800105@nixpkgs.nixlore.dev>
-In-Reply-To: <67466@nixpkgs.nixlore.dev>
-References: <67466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vde2: build with `--disable-python` by default
+Date: Mon, 26 Aug 2019 09:59:27 +0000
+Message-ID: <67452.c524800698@nixpkgs.nixlore.dev>
+In-Reply-To: <67452@nixpkgs.nixlore.dev>
+References: <67452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67466#issuecomment-524800105
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67452#issuecomment-524800698
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for a thorough review @jtojnar :1st_place_medal:
+@GrahamcOfBorg eval
