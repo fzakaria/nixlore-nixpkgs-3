@@ -1,17 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] WIP: update mailman to version 3.2.2
-Date: Tue, 27 Aug 2019 15:08:31 +0000
-Message-ID: <67461.c525345422@nixpkgs.nixlore.dev>
-In-Reply-To: <67461@nixpkgs.nixlore.dev>
-References: <67461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pivx wallet pivx: 3.2.0 -> 3.4.0
+Date: Tue, 27 Aug 2019 15:13:23 +0000
+Message-ID: <67412.c525347696@nixpkgs.nixlore.dev>
+In-Reply-To: <67412@nixpkgs.nixlore.dev>
+References: <67412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67461#issuecomment-525345422
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67412#issuecomment-525347696
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure I really understand why for release-19.03, especially when 19.09 isn't that far off (branch-off in 11 days).
+Thank you for the fast responses! Indeed, it depends on `openssl-1.0.x`, neither `openssl-1.1.x` nor any `libressl` will work. While there was some discussion about getting totally rid of `openssl` as a dependency, I wasn't able to quickly find proof of someone actually working on it, so `openssl-1.0.2` is going to stay a dep for some more time, most likely. 
+From that standpoint, I'm considering this PR ready for merge, as it won't become any better in the near future. Do you have any other feedback left?
 
-Yeah, that is a good point. I had not considered that 19.09 is not that far away, really. I guess I can simply develop that code on `master` now and run my mail server on the 19.09 test branch once it's created.
+PS: I ~guess~ hope that `pivx` mostly relies on openssl code for their consensus algorithm, and not for actual SSL tunneling. In that case using an outdated version might not be such a big problem?
