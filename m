@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/pdns-recursor: implement a `settings` option
-Date: Tue, 27 Aug 2019 12:17:39 +0000
-Message-ID: <67251.rc318046544@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2019 12:33:56 +0000
+Message-ID: <67251.rc318053432@nixpkgs.nixlore.dev>
 In-Reply-To: <67251.rc317611742@nixpkgs.nixlore.dev>
 References: <67251@nixpkgs.nixlore.dev> <67251.rc317611742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67251#discussion_r318046544
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67251#discussion_r318053432
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > 
 > +    services.pdns-recursor.settings = mkDefaultAttrs {
 
-You're right, but at the same time It won't be great to have users need an `mkForce` to change settings and raising the priority of only some options seems arbitrary. I also thought about a warning like "you are directly using `settings.lua-config` do you know of `luaConfig`?" but this is probably an even greater annoyance: it will comes up on every build.
-I'd like to keep it this way if it's ok for you.
+Alright sounds good
