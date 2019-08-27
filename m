@@ -1,12 +1,12 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] magnetico: init package and service
-Date: Tue, 27 Aug 2019 22:36:12 +0000
-Message-ID: <64738.rc318325343@nixpkgs.nixlore.dev>
-In-Reply-To: <64738.rc318259531@nixpkgs.nixlore.dev>
-References: <64738@nixpkgs.nixlore.dev> <64738.rc318259531@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2019 22:37:11 +0000
+Message-ID: <64738.rc318325593@nixpkgs.nixlore.dev>
+In-Reply-To: <64738.rc318260643@nixpkgs.nixlore.dev>
+References: <64738@nixpkgs.nixlore.dev> <64738.rc318260643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64738#discussion_r318325343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64738#discussion_r318325593
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/magnetico.nix b/nixos/modules/services/networking/magnetico.nix
 > @@ -0,0 +1,211 @@
 > [...]
-> +        Usernames must start with a lowercase ([a-z]) ASCII character, might
-> +        contain non-consecutive underscores except at the end, and consists of
-> +        small-case a-z characters and digits 0-9.  The
-> +        <literal>htpasswd</literal> tool from the <package>apacheHttpd
-> +        </package> package may be used to generate the hash: <literal>htpasswd
-> +        -bnBC 12 username password</literal>
 > +
-> +        Warning: the hashes will be stored world-readable in the nix store.
+> +    assertions =
+> +    [
+> +      {
+> +        assertion = cfg.web.credentialsFile != null -> cfg.credentials == { };
+> +        message = ''
+> +          The options services.magnetico.web.credentialsFile and
+> +          services.magnetico.web.credentials are mutually exclusives.
 
-Done
+Thanks, my logic processor must have been off when I wrote this.
