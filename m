@@ -1,15 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "drets" <drets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: enable cgroup accounting
-Date: Tue, 27 Aug 2019 10:13:58 +0000
-Message-ID: <66922.closed.1566900838@nixpkgs.nixlore.dev>
-In-Reply-To: <66922@nixpkgs.nixlore.dev>
-References: <66922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.jenkinsapi: fixing tests
+Date: Tue, 27 Aug 2019 11:02:22 +0000
+Message-ID: <66937.c525252149@nixpkgs.nixlore.dev>
+In-Reply-To: <66937@nixpkgs.nixlore.dev>
+References: <66937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66922
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66937#issuecomment-525252149
+X-GitHub-Login: drets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@mmahut I spent some time on it. Sorry, can't spend more, a lot of work at work.
+
+But now I am curious what the fix is. :) 
+
+BTW you can add `pykerberos` to `checkInputs` and then no need to remove any tests.
