@@ -1,27 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gimp3: init at 3.0.2
-Date: Tue, 27 Aug 2019 21:10:42 +0000
-Message-ID: <67576.rc318298548@nixpkgs.nixlore.dev>
-In-Reply-To: <67576.rc318242640@nixpkgs.nixlore.dev>
-References: <67576@nixpkgs.nixlore.dev> <67576.rc318242640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine update (4.12.1 -> 4.14, 4.0.1 -> 4.0.2)
+Date: Tue, 27 Aug 2019 21:15:39 +0000
+Message-ID: <67570.c525486278@nixpkgs.nixlore.dev>
+In-Reply-To: <67570@nixpkgs.nixlore.dev>
+References: <67570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#discussion_r318298548
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67570#issuecomment-525486278
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-> @@ -1,36 +1,157 @@
-> [...]
-> -  propagatedBuildInputs = [ gegl ]; # needed by gimp-2.0.pc
-> +  nativeBuildInputs = [
-> +    pkgconfig
-> +    meson
-> +    ninja
-> +    intltool
-> +    gettext
-> +    appstream-glib
+On Tue, Aug 27, 2019 at 12:05:55PM -0700, worldofpeace wrote:
+> Oh, just merged #67368. I'll consider this additional QA, thanks :+1:
+> 
 
-Hopefully fixed in https://github.com/NixOS/nixpkgs/pull/67584.
+Long built times always make it slow.
+From other side, unstable+staging is a periodic, can we auto-update
+them, when staging' github got a tag?
