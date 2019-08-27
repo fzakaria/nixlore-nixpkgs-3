@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-up: 1.4.2 -> 1.6.1
-Date: Tue, 27 Aug 2019 08:24:03 +0000
-Message-ID: <67517.c525196358@nixpkgs.nixlore.dev>
-In-Reply-To: <67517@nixpkgs.nixlore.dev>
-References: <67517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.elpy: 1.28.0 -> 1.29.1 add tests
+Date: Tue, 27 Aug 2019 08:24:33 +0000
+Message-ID: <67518.c525196548@nixpkgs.nixlore.dev>
+In-Reply-To: <67518@nixpkgs.nixlore.dev>
+References: <67518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67517#issuecomment-525196358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67518#issuecomment-525196548
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build git-up
+@GrahamcOfBorg build pythonPackages.elpy python3Packages.elpy
