@@ -1,63 +1,27 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/gnome-user-share: cleanup
-Date: Tue, 27 Aug 2019 07:16:25 +0000
-Message-ID: <67549.patch.8a24bc2e08b2@nixpkgs.nixlore.dev>
-In-Reply-To: <67549@nixpkgs.nixlore.dev>
-References: <67549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] 3proxy: init at 0.8.13
+Date: Tue, 27 Aug 2019 07:18:04 +0000
+Message-ID: <67507.rc317926904@nixpkgs.nixlore.dev>
+In-Reply-To: <67507.patch.b571728081aa@nixpkgs.nixlore.dev>
+References: <67507@nixpkgs.nixlore.dev> <67507.patch.b571728081aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67549/commits/8a24bc2e08b2433bbb94626725e377965e244e9a
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67507#discussion_r317926904
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* No sessionPath!
+> diff --git a/pkgs/applications/networking/3proxy/default.nix b/pkgs/applications/networking/3proxy/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "3proxy";
+> +  version = "0.8.13";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "z3APA3A";
+> +    repo = "3proxy";
+> +    rev = "${version}";
 
-* add to systemd.packages
-  This is for the gnome-user-share-webdav.service.
-
-* Update option description
----
- .../desktops/gnome3/gnome-user-share.nix      | 20 +++++++------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
-
-diff --git a/nixos/modules/services/desktops/gnome3/gnome-user-share.nix b/nixos/modules/services/desktops/gnome3/gnome-user-share.nix
-index 1f6ce2ae968e..f83962877700 100644
---- a/nixos/modules/services/desktops/gnome3/gnome-user-share.nix
-+++ b/nixos/modules/services/desktops/gnome3/gnome-user-share.nix
-@@ -12,14 +12,7 @@ with lib;
- 
-     services.gnome3.gnome-user-share = {
- 
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to enable GNOME User Share, a service that exports the
--          contents of the Public folder in your home directory on the local network.
--        '';
--      };
-+      enable = mkEnableOption "GNOME User Share, a user-level file sharing service for GNOME";
- 
-     };
- 
-@@ -30,12 +23,13 @@ with lib;
- 
-   config = mkIf config.services.gnome3.gnome-user-share.enable {
- 
--    environment.systemPackages = [ pkgs.gnome3.gnome-user-share ];
-+    environment.systemPackages = [
-+      pkgs.gnome3.gnome-user-share
-+    ];
- 
--    services.xserver.displayManager.sessionCommands = with pkgs.gnome3; ''
--      # Don't let gnome-control-center depend upon gnome-user-share
--      export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${gnome-user-share}/share/gsettings-schemas/${gnome-user-share.name}
--    '';
-+    systemd.packages = [
-+      pkgs.gnome3.gnome-user-share
-+    ];
- 
-   };
- 
+Tiny nitpick but could be `rev = version;` here
