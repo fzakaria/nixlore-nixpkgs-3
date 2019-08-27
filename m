@@ -1,37 +1,32 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] jetbrains.ruby-mine: 2019.2 -> 2019.2.1
-Date: Tue, 27 Aug 2019 01:04:55 +0000
-Message-ID: <67539.patch.34d44f33de2f@nixpkgs.nixlore.dev>
-In-Reply-To: <67539@nixpkgs.nixlore.dev>
-References: <67539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libargon2: fixed cross-compilation
+Date: Tue, 27 Aug 2019 01:07:30 +0000
+Message-ID: <67490.rc317856562@nixpkgs.nixlore.dev>
+In-Reply-To: <67490.patch.06073ae7df9f@nixpkgs.nixlore.dev>
+References: <67490@nixpkgs.nixlore.dev> <67490.patch.06073ae7df9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67539/commits/34d44f33de2fa7f6ed98c03dcfecc31ea97d4aa8
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67490#discussion_r317856562
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libargon2/default.nix b/pkgs/development/libraries/libargon2/default.nix
+> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "0p4ry9dn0mi9js0byijxdyiwx74p1nr8zj7wjpd1fjgqva4sk23i";
+>    };
+>  
+> +  # Fix cross-compilation
+> +  patchPhase = ''
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 34c030f39f2e..92355552fcec 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -367,12 +367,12 @@ in
- 
-   ruby-mine = buildRubyMine rec {
-     name = "ruby-mine-${version}";
--    version = "2019.2"; /* updated by script */
-+    version = "2019.2.1"; /* updated by script */
-     description = "The Most Intelligent Ruby and Rails IDE";
-     license = stdenv.lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/ruby/RubyMine-${version}.tar.gz";
--      sha256 = "1f4mdarmh7m9jq432d0s9jds9288g0zgpxnlpmx12i26vvq8kykd"; /* updated by script */
-+      sha256 = "0l0kwc1mih55px8j6bvp1g3pxrv0scd9vpydwvkaqmq5x0r1n3jf"; /* updated by script */
-     };
-     wmClass = "jetbrains-rubymine";
-     update-channel = "RubyMine RELEASE";
+Please add a note to remove the patch when your issue has been merged + released. Also, we prefer to not keep patches in our tree but instead reference them from upstream, like so:
+```
+  patches = [
+    # TODO: remove when https://github.com/P-H-C/phc-winner-argon2/pull/277 is merged + released
+    (fetchpatch {
+      url = "https://github.com/P-H-C/phc-winner-argon2/commit/cd1c1d8d204e4ec4557e358013567c097cb70562.patch";
+      sha256 = "169pyplxlbznxkacpssbj9aanh24bqfgff47ar8zgdqs31174xip";
+    })
+  ];
+```
