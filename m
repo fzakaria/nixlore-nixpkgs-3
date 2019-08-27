@@ -1,30 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Decouple GNOME Shell from gnome-session
-Date: Tue, 27 Aug 2019 06:51:15 +0000
-Message-ID: <67546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] update some coreboot-related packages
+Date: Tue, 27 Aug 2019 06:52:18 +0000
+Message-ID: <67547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67546
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67547
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, gnome-session depends on Shell:
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/7a4a8e008988b64059e7b8f1ee5e30c0102a36e4/pkgs/desktops/gnome-3/core/gnome-session/default.nix#L49
+###### Things done
 
-We do not want that as it introduces unnecessary dependencies into Flashback session. Also it will make things like [`gnome-shell-with-plugins`](https://github.com/NixOS/nixpkgs/issues/59344) or [optional runtime dependencies](https://github.com/NixOS/nixpkgs/pull/67522#issuecomment-525070633) much more convenient by dropping the need to rebuild.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-We would need to include the session in a similar way we already do with flashback
+###### Notify maintainers
 
-https://github.com/NixOS/nixpkgs/blob/7a4a8e008988b64059e7b8f1ee5e30c0102a36e4/nixos/modules/services/x11/desktop-managers/gnome3.nix#L168-L175
-
-instead of the hardcoded package
-
-https://github.com/NixOS/nixpkgs/blob/7a4a8e008988b64059e7b8f1ee5e30c0102a36e4/nixos/modules/services/x11/desktop-managers/gnome3.nix#L141
-
-We also need to be mindful of env var stripping.
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67546
+GitHub: https://github.com/NixOS/nixpkgs/pull/67547
+base-commit: 7a4a8e008988b64059e7b8f1ee5e30c0102a36e4
