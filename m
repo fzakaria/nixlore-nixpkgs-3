@@ -1,42 +1,124 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos/system-config-printer: init
-Date: Tue, 27 Aug 2019 20:08:10 +0000
-Message-ID: <67585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/system-config-printer: init
+Date: Tue, 27 Aug 2019 20:08:11 +0000
+Message-ID: <67585.patch.792444af8402@nixpkgs.nixlore.dev>
+In-Reply-To: <67585@nixpkgs.nixlore.dev>
+References: <67585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67585/commits/792444af8402cacb94d7ec4c58adba9e36ef8cb2
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I noticed that `system-config-printer` had a systemd service and udev rules that probably need to be added for appropriate function. ~I haven't switched gnome3 to use it yet because it would cause conflicts with other work.~(merged)
-
-~Currently haven't tested this with a printer.~
-I've tested printing in GNOME 3 and Pantheon.
-
-###### Release note
-![Screenshot from 2019-08-27 16 12 44](https://user-images.githubusercontent.com/28888242/63804619-94248c80-c8e5-11e9-87a4-aa38acf7f21d.png)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @matthewbauer (cups maintainer)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67585
-base-commit: 22c50545f2cb424eeedea541597b6dedf9b2f3e4
+ nixos/modules/module-list.nix                 |  2 +
+ .../programs/system-config-printer.nix        | 32 ++++++++++++++++
+ .../desktops/system-config-printer.nix        | 38 +++++++++++++++++++
+ 3 files changed, 72 insertions(+)
+ create mode 100644 nixos/modules/programs/system-config-printer.nix
+ create mode 100644 nixos/modules/services/desktops/system-config-printer.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fe28cf7fa492..c21973faa89f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -151,6 +151,7 @@
+   ./programs/sysdig.nix
+   ./programs/systemtap.nix
+   ./programs/sway.nix
++  ./programs/system-config-printer.nix
+   ./programs/thefuck.nix
+   ./programs/tmux.nix
+   ./programs/tsm-client.nix
+@@ -309,6 +310,7 @@
+   ./services/desktops/gnome3/tracker.nix
+   ./services/desktops/gnome3/tracker-miners.nix
+   ./services/desktops/profile-sync-daemon.nix
++  ./services/desktops/system-config-printer.nix
+   ./services/desktops/telepathy.nix
+   ./services/desktops/tumbler.nix
+   ./services/desktops/zeitgeist.nix
+diff --git a/nixos/modules/programs/system-config-printer.nix b/nixos/modules/programs/system-config-printer.nix
+new file mode 100644
+index 000000000000..34592dd7064b
+--- /dev/null
++++ b/nixos/modules/programs/system-config-printer.nix
+@@ -0,0 +1,32 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++{
++
++  ###### interface
++
++  options = {
++
++    programs.system-config-printer = {
++
++      enable = mkEnableOption "system-config-printer, a Graphical user interface for CUPS administration";
++
++    };
++
++  };
++
++
++  ###### implementation
++
++  config = mkIf config.programs.system-config-printer.enable {
++
++    environment.systemPackages = [
++      pkgs.system-config-printer
++    ];
++
++    services.system-config-printer.enable = true;
++
++  };
++
++}
+diff --git a/nixos/modules/services/desktops/system-config-printer.nix b/nixos/modules/services/desktops/system-config-printer.nix
+new file mode 100644
+index 000000000000..8a80be266b20
+--- /dev/null
++++ b/nixos/modules/services/desktops/system-config-printer.nix
+@@ -0,0 +1,38 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++{
++
++  ###### interface
++
++  options = {
++
++    services.system-config-printer = {
++
++      enable = mkEnableOption "system-config-printer, a service for CUPS administration used by printing interfaces";
++
++    };
++
++  };
++
++
++  ###### implementation
++
++  config = mkIf config.services.system-config-printer.enable {
++
++    services.dbus.packages = [
++      pkgs.system-config-printer
++    ];
++
++    systemd.packages = [
++      pkgs.system-config-printer
++    ];
++
++    services.udev.packages = [
++      pkgs.system-config-printer
++    ];
++
++  };
++
++}
