@@ -1,37 +1,59 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: use mailcap mime.types
-Date: Tue, 27 Aug 2019 13:11:54 +0000
-Message-ID: <67566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: use mailcap mime.types
+Date: Tue, 27 Aug 2019 13:11:55 +0000
+Message-ID: <67566.patch.71bc55884c6c@nixpkgs.nixlore.dev>
+In-Reply-To: <67566@nixpkgs.nixlore.dev>
+References: <67566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67566/commits/71bc55884c6cad6f354cf934149a64863849f824
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #61186
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+The mime type definitions included with nginx are very incomplete, so
+we use a list of mime types from the mailcap package, which is also
+used by most other Linux distributions by default.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67566
-base-commit: a35400ffa22b6496166525040c6131e210cde724
+ nixos/modules/services/web-servers/nginx/default.nix | 5 ++++-
+ pkgs/data/misc/mailcap/default.nix                   | 4 +++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index c1a51fbf8b42..f21f0e1f80ab 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -59,7 +59,10 @@ let
+ 
+     ${optionalString (cfg.httpConfig == "" && cfg.config == "") ''
+     http {
+-      include ${cfg.package}/conf/mime.types;
++      # The mime type definitions included with nginx are very incomplete, so
++      # we use a list of mime types from the mailcap package, which is also
++      # used by most other Linux distributions by default.
++      include ${pkgs.mailcap}/etc/nginx/mime.types;
+       include ${cfg.package}/conf/fastcgi.conf;
+       include ${cfg.package}/conf/uwsgi_params;
+ 
+diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
+index d27e1d2dfd2e..725d4ded0eba 100644
+--- a/pkgs/data/misc/mailcap/default.nix
++++ b/pkgs/data/misc/mailcap/default.nix
+@@ -7,13 +7,15 @@ in fetchzip {
+   name = "mailcap-${version}";
+ 
+   url = "https://releases.pagure.org/mailcap/mailcap-${version}.tar.xz";
+-  sha256 = "0m1rls4z85aby9fggwx2x70b4y6l0jjyiqdv30p8g91nv8hrq9fw";
++  sha256 = "08d0avz8971hkggd60dk9yyd14izz24yag3prpfafbvm670jlmqg";
+ 
+   postFetch = ''
+     tar -xavf $downloadedFile --strip-components=1
+     substituteInPlace mailcap --replace "/usr/bin/" ""
+     gzip mailcap.4
++    sh generate-nginx-mimetypes.sh < mime.types > nginx-mime.types
+ 
++    install -D -m0644 nginx-mime.types $out/etc/nginx/mime.types
+     install -D -m0644 -t $out/etc mailcap mime.types
+     install -D -m0644 -t $out/share/man/man4 mailcap.4.gz
+   '';
