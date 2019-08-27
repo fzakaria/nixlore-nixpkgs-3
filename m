@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eduroam SSL incompatibilities
-Date: Tue, 27 Aug 2019 13:52:44 +0000
-Message-ID: <67540.c525311385@nixpkgs.nixlore.dev>
-In-Reply-To: <67540@nixpkgs.nixlore.dev>
-References: <67540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: 5.2-rc7 -> 5.3-rc8
+Date: Tue, 27 Aug 2019 13:56:13 +0000
+Message-ID: <67111.c525313026@nixpkgs.nixlore.dev>
+In-Reply-To: <67111@nixpkgs.nixlore.dev>
+References: <67111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67540#issuecomment-525311385
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67111#issuecomment-525313026
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think so, since it eventually works for a period of time for whatever reason after I mess around with the network.
+I have not attempted to make ZOL work at all
