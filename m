@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "valebes" <valebes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ckb-next : The "*" script could not be loaded. please check your animation directory
-Date: Tue, 27 Aug 2019 08:00:57 +0000
-Message-ID: <67371.closed.1566892857@nixpkgs.nixlore.dev>
-In-Reply-To: <67371@nixpkgs.nixlore.dev>
-References: <67371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: 1.1.1 -> 1.2-rc2
+Date: Tue, 27 Aug 2019 08:02:11 +0000
+Message-ID: <67515.c525188392@nixpkgs.nixlore.dev>
+In-Reply-To: <67515@nixpkgs.nixlore.dev>
+References: <67515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67371
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67515#issuecomment-525188392
+X-GitHub-Login: valebes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sorry, I've seen now.
