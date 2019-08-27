@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Tue, 27 Aug 2019 19:56:39 +0000
-Message-ID: <60788.rc318268783@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2019 21:48:26 +0000
+Message-ID: <60788.rc318311760@nixpkgs.nixlore.dev>
 In-Reply-To: <60788.rc318263624@nixpkgs.nixlore.dev>
 References: <60788@nixpkgs.nixlore.dev> <60788.rc318263624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r318268783
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r318311760
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        cd ${pkgs.mastodon}
 > +        rake db:migrate
 
-Hmm... backups, backups, backups? I'm sure I've seen at least one or two systems do automatic upgrades to database schema. I'm certain `gitea` does. Should this be a documentation thing, or force manual intervention thing? Or another option...
+I think this is a question of state management, which is not really dealt with by Nix. The same problem exists for all stateful data on the system (it can not be rolled back unless the user has a backup). Maybe a note in the docs would be good to remind users of that.
