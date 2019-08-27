@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/orangefs: init at 2.9.7, add modules and test
-Date: Tue, 27 Aug 2019 22:59:55 +0000
-Message-ID: <67591.c525515526@nixpkgs.nixlore.dev>
-In-Reply-To: <67591@nixpkgs.nixlore.dev>
-References: <67591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: 2.23.0 -> 2.25.0
+Date: Tue, 27 Aug 2019 23:00:34 +0000
+Message-ID: <67592.merged.1566946834@nixpkgs.nixlore.dev>
+In-Reply-To: <67592@nixpkgs.nixlore.dev>
+References: <67592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#issuecomment-525515526
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67592
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test orangefs
+Merged into master as 3d321db0f25c6419357441398a64cdcbe9371244.
