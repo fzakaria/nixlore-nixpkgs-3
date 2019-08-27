@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moodle: init at 3.7.1
-Date: Tue, 27 Aug 2019 01:12:45 +0000
-Message-ID: <63634.merged.1566868365@nixpkgs.nixlore.dev>
-In-Reply-To: <63634@nixpkgs.nixlore.dev>
-References: <63634@nixpkgs.nixlore.dev>
+Subject: Re: Brave and Chromium unresponsive : possibly graphical issue
+Date: Tue, 27 Aug 2019 06:16:11 +0000
+Message-ID: <63968.c525155093@nixpkgs.nixlore.dev>
+In-Reply-To: <63968@nixpkgs.nixlore.dev>
+References: <63968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63634
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63968#issuecomment-525155093
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87fdc06a9750c0d54e61788ceb7ad83a23e2e84d.
+@alexameen can you try if running chromium with `LIBGL_DRI3_DISABLE=1 chromium` from a terminal solves the problem for you?
