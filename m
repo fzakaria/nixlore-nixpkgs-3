@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkgmap: init at 4289
-Date: Tue, 27 Aug 2019 16:05:01 +0000
-Message-ID: <67560.rc318166743@nixpkgs.nixlore.dev>
-In-Reply-To: <67560.rc318109454@nixpkgs.nixlore.dev>
-References: <67560@nixpkgs.nixlore.dev> <67560.rc318109454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: 3.9.2895 -> 3.10.2904, mac 3.9.2943 -> 3.10.3133
+Date: Tue, 27 Aug 2019 16:06:45 +0000
+Message-ID: <67557.merged.1566922005@nixpkgs.nixlore.dev>
+In-Reply-To: <67557@nixpkgs.nixlore.dev>
+References: <67557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67560#discussion_r318166743
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67557
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mkgmap/default.nix b/pkgs/applications/misc/mkgmap/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    cp -r lib/ $out/share/java/mkgmap/
-> +    makeWrapper ${jre}/bin/java $out/bin/mkgmap \
-> +      --add-flags "-jar $out/share/java/mkgmap/mkgmap.jar"
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Create maps for Garmin GPS devices from OpenStreetMap (OSM) data";
-> +    homepage = http://www.mkgmap.org.uk;
-
-Fixed
+Merged into master as b31d5fe3a9baf4c8d3b23a1c551283975f40324d.
