@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] WIP: update mailman to version 3.2.2
-Date: Tue, 27 Aug 2019 19:26:39 +0000
-Message-ID: <67461.rc318256179@nixpkgs.nixlore.dev>
-In-Reply-To: <67461.patch.17442edb4683@nixpkgs.nixlore.dev>
-References: <67461@nixpkgs.nixlore.dev> <67461.patch.17442edb4683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.elpy: 1.28.0 -> 1.29.1 add tests
+Date: Tue, 27 Aug 2019 19:29:23 +0000
+Message-ID: <67518.rc318257215@nixpkgs.nixlore.dev>
+In-Reply-To: <67518.rc317957530@nixpkgs.nixlore.dev>
+References: <67518@nixpkgs.nixlore.dev> <67518.rc317957530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67461#discussion_r318256179
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67518#discussion_r318257215
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -0,0 +1,120 @@
+> diff --git a/pkgs/development/python-modules/elpy/default.nix b/pkgs/development/python-modules/elpy/default.nix
+> @@ -1,32 +1,43 @@
 > [...]
-> +    services.postfix.config = {
-> +      # Mailman uses recipient delimiters, so we don't need special handling.
-> +      owner_request_special = "no";
-> +    };
-> +
-> +    systemd.services.mailman = {
-> +      description = "GNU Mailman Master Process";
-> +      after = [ "network.target" ];
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "0lx6bf6ajx6wmnns03gva5sh1mmmxahjaqrn735cgwn6j4ikyqfs";
+> +  src = fetchFromGitHub {
+> +    owner = "jorgenschaefer";
+> +    repo = "elpy";
+> +    rev = "1.29.1";
 
-Should probably be `network-online.target` instead
+great catch! fixed.
