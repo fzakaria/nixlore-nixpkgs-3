@@ -1,36 +1,37 @@
-From: "dawidsowa" <dawid_sowa@posteo.net>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.10.1 -> 1.10.2
-Date: Tue, 27 Aug 2019 14:45:50 +0000
-Message-ID: <67568.patch.41505960a7fd@nixpkgs.nixlore.dev>
-In-Reply-To: <67568@nixpkgs.nixlore.dev>
-References: <67568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] classicube: init at 1.0.7
+Date: Tue, 27 Aug 2019 14:51:40 +0000
+Message-ID: <67569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67568/commits/41505960a7fdb7259ed74b89542549f1e93693fc
-X-GitHub-Login: dawidsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67569
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Someone requested classicube, as I had free time, I've done this.
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 1ce9bfb1f67a..6b57c74c1234 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gallery_dl";
--  version = "1.10.1";
-+  version = "1.10.2";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "174d2q7w0kwa6xx9k3bl5gdwmk0gklvch963g7vl979wqsf7nskw";
-+    sha256 = "09q9l747vv6nrkscj08dv970qs6nm2azjcm015xf3bd5ab91l44r";
-   };
- 
-   doCheck = false;
+###### Things done
+
+Tested singleplayer and work well.
+Multiplayer untested.
+
+The game write file relative to it's binary, so I move it in ~/.ClassiCube before running it.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67569
+base-commit: f5375412c93c267102a45b54159cc61c26fbf3be
