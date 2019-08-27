@@ -1,35 +1,40 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "uHOOCCOOHu" <hooccooh1896@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] valgrind: fix shebang in outputs
-Date: Tue, 27 Aug 2019 07:00:36 +0000
-Message-ID: <67548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] valgrind: fix shebang in outputs
+Date: Tue, 27 Aug 2019 07:00:37 +0000
+Message-ID: <67548.patch.fee3ad59af56@nixpkgs.nixlore.dev>
+In-Reply-To: <67548@nixpkgs.nixlore.dev>
+References: <67548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67548/commits/fee3ad59af56bfce998eed611fe55833f6101aef
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67548
-base-commit: 6233291d951ff635a76f70f03df4cb870d2bd20c
+ pkgs/development/tools/analysis/valgrind/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index c362ae5734cb..443e61ccfdae 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "stackprotector" ];
+ 
+   # GDB is needed to provide a sane default for `--db-command'.
+-  buildInputs = [ gdb ]  ++ stdenv.lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
++  buildInputs = [ gdb perl ]  ++ stdenv.lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
+ 
+   enableParallelBuilding = true;
+   separateDebugInfo = stdenv.isLinux;
+@@ -64,6 +64,8 @@ stdenv.mkDerivation rec {
+         --replace 'obj:/usr/X11R6/lib' 'obj:*/lib' \
+         --replace 'obj:/usr/lib' 'obj:*/lib'
+     done
++
++    patchShebangs $out/bin/{callgrind_control,callgrind_annotate}
+   '';
+ 
+   meta = {
