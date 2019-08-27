@@ -1,24 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] update some coreboot-related packages
-Date: Tue, 27 Aug 2019 07:41:36 +0000
-Message-ID: <67547.c525181213@nixpkgs.nixlore.dev>
-In-Reply-To: <67547@nixpkgs.nixlore.dev>
-References: <67547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Harmonize Gnome3 Defaults
+Date: Tue, 27 Aug 2019 07:45:26 +0000
+Message-ID: <67522.rc317937304@nixpkgs.nixlore.dev>
+In-Reply-To: <67522.rc317932078@nixpkgs.nixlore.dev>
+References: <67522@nixpkgs.nixlore.dev> <67522.rc317932078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67547#issuecomment-525181213
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522#discussion_r317937304
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually the xen 4.10 packages failed to build even before the seabios update, so we should be ok
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -257,20 +259,27 @@ in
+>        fonts.fonts = with pkgs; [
+>          cantarell-fonts
+>          dejavu_fonts
+> +        noto-fonts-emoji
 
-FYI nix-review said this:
-```
-4 package failed to build:
-qemu_xen_4_10 qemu_xen_4_10-light xenPackages.xen_4_10-light xenPackages.xen_4_10-slim
-
-11 package were build:
-OVMF-CSM cbfstool cbmem ifdtool intelmetool nvramtool qemu_xen qemu_xen-light seabios xen-light xen-slim
-```
+After doing some research, it seems when Ubuntu made this change users had the same issue.
+If we can't resolve the issue `emojiFont` option would be acceptable, as I don't want to break existing configs introducing the conflict.
