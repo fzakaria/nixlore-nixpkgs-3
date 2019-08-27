@@ -1,27 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "valebes" <valebes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] 3proxy: init at 0.8.13
-Date: Tue, 27 Aug 2019 08:10:37 +0000
-Message-ID: <67507.rc317947313@nixpkgs.nixlore.dev>
-In-Reply-To: <67507.rc317941539@nixpkgs.nixlore.dev>
-References: <67507@nixpkgs.nixlore.dev> <67507.rc317941539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsClock: init at 0.1.0
+Date: Tue, 27 Aug 2019 08:11:32 +0000
+Message-ID: <67467.c525191624@nixpkgs.nixlore.dev>
+In-Reply-To: <67467@nixpkgs.nixlore.dev>
+References: <67467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67507#discussion_r317947313
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67467#issuecomment-525191624
+X-GitHub-Login: valebes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/3proxy/default.nix b/pkgs/applications/networking/3proxy/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    repo = "3proxy";
-> +    rev = version;
-> +    sha256 = "1k5rqldiyakhwhplazlhswkgy3psdkpxhn85605ncwaqx49qy8vk";
-> +  };
-> +
-> +  makeFlags = [
-> +    "INSTALL=${coreutils}/bin/install"
-> +    "DESTDIR=$(out)"
-
-Replaced with ```"prefix=$(out)"```, didn't work without.
+Holy cow, made a disaster.
