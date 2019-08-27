@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnschain: disable DNSSEC for namecoin TLDs
-Date: Tue, 27 Aug 2019 13:54:59 +0000
-Message-ID: <58204.merged.1566914099@nixpkgs.nixlore.dev>
-In-Reply-To: <58204@nixpkgs.nixlore.dev>
-References: <58204@nixpkgs.nixlore.dev>
+Subject: Re: building error with fish and bumblebee
+Date: Tue, 27 Aug 2019 20:28:25 +0000
+Message-ID: <58240.c525469548@nixpkgs.nixlore.dev>
+In-Reply-To: <58240@nixpkgs.nixlore.dev>
+References: <58240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58204
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58240#issuecomment-525469548
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 174e3a9a35d7f607d0e6ee432e6c620ba938976d.
+See #51097
