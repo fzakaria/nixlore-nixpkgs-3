@@ -1,16 +1,36 @@
-From: "valebes" <valebes@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsClock: init at 0.1.0
-Date: Tue, 27 Aug 2019 09:34:51 +0000
-Message-ID: <67467.c525222918@nixpkgs.nixlore.dev>
-In-Reply-To: <67467@nixpkgs.nixlore.dev>
-References: <67467@nixpkgs.nixlore.dev>
+Subject: nixos/tests/systemd.nix is broken
+Date: Tue, 27 Aug 2019 09:34:53 +0000
+Message-ID: <67555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67467#issuecomment-525222918
-X-GitHub-Login: valebes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67555
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hooray!
-Ready for merge.
+**Describe the bug**
+The nixos systemd test currently is broken.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-build nixos/tests/systemd.nix`
+
+**Additional context**
+```
+error: command `dumpe2fs /dev/vdb | grep -q "^Last mount time: *n/a"' unexpectedly succeeded at /nix/store/39fb7m572abixj1qi7ddzx5lp3k64lw2-nixos-test-driver/lib/perl5/site_perl/Mach
+ine.pm line 376, <__ANONIO__> line 194.                                                                                                                                               
+(12.12 seconds)  
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: systemd nixosTests.systemd
+# a list of nixos modules affected by the problem
+module: systemd
+```
+cc @aszlig (88530e02b6fa9b5429dc09972b599e7b0a3af569), @Mic92, @andir, @arianvp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67555
