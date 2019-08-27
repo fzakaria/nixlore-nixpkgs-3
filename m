@@ -1,36 +1,20 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyunbound: 1.9.0 -> 1.9.3
-Date: Tue, 27 Aug 2019 16:37:23 +0000
-Message-ID: <67575.patch.44b695a26e7a@nixpkgs.nixlore.dev>
-In-Reply-To: <67575@nixpkgs.nixlore.dev>
-References: <67575@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] gimp3: init at 3.0.2
+Date: Tue, 27 Aug 2019 17:00:02 +0000
+Message-ID: <67576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67575/commits/44b695a26e7a798902593fe16b51ec55dc42ff7d
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/unbound/python.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Trying to see if we need any changes on Darwin.
 
-diff --git a/pkgs/tools/networking/unbound/python.nix b/pkgs/tools/networking/unbound/python.nix
-index f6b5852a6752..fdd110e14b3c 100644
---- a/pkgs/tools/networking/unbound/python.nix
-+++ b/pkgs/tools/networking/unbound/python.nix
-@@ -4,11 +4,11 @@ let
-   inherit (pythonPackages) python;
- in stdenv.mkDerivation rec {
-   pname = "pyunbound";
--  version = "1.9.0";
-+  version = "1.9.3";
- 
-   src = fetchurl {
-     url = "http://unbound.net/downloads/unbound-${version}.tar.gz";
--    sha256 = "0bb0p8nbda77ghx20yfl7hqxm9x709223q35465v99i8v4ay27f1";
-+    sha256 = "1ykdy62sgzv33ggkmzwx2h0ifm7hyyxyfkb4zckv7gz4f28xsm8v";
-   };
- 
-   buildInputs = [ openssl expat libevent swig python ];
+
+closes https://github.com/NixOS/nixpkgs/pull/333800
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67576
+base-commit: 8852da7e72ef9f41684d83925c2f428b06587a29
