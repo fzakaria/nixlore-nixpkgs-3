@@ -1,15 +1,20 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libargon2: fixed cross-compilation
-Date: Tue, 27 Aug 2019 09:16:51 +0000
-Message-ID: <67490.c525216168@nixpkgs.nixlore.dev>
-In-Reply-To: <67490@nixpkgs.nixlore.dev>
-References: <67490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/desktop-managers/xterm: Disable by default
+Date: Tue, 27 Aug 2019 09:27:22 +0000
+Message-ID: <67355.c525220164@nixpkgs.nixlore.dev>
+In-Reply-To: <67355@nixpkgs.nixlore.dev>
+References: <67355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67490#issuecomment-525216168
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67355#issuecomment-525220164
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh... I'm so clumsy when it comes to rewriting my pull requests. I'm terribly sorry for overloading OfBorg
+> Is it that xterm in some cases is the value of services.xserver.desktopManager.default even when there's other sessions?
+
+That is one of the problems, yes.
+
+It's also completely unusable as a desktop-manager so having it enabled by default serves absolutely no purpose.
+If you want to use it for some debugging it's just a one-liner config change away to enable it.
