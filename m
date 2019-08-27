@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtmidi: add PulseAudio support
-Date: Tue, 27 Aug 2019 19:09:08 +0000
-Message-ID: <67553.r280412201@nixpkgs.nixlore.dev>
-In-Reply-To: <67553@nixpkgs.nixlore.dev>
-References: <67553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glib: add getSchemaPath, makeSchemaPath
+Date: Tue, 27 Aug 2019 19:15:50 +0000
+Message-ID: <67488.c525444254@nixpkgs.nixlore.dev>
+In-Reply-To: <67488@nixpkgs.nixlore.dev>
+References: <67488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67553#pullrequestreview-280412201
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67488#issuecomment-525444254
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Can you change platforms to `unix` and use `with stdenv.lib;`?
+I would say it does not but there is a merge conflict.
