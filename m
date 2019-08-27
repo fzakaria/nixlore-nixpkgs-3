@@ -1,21 +1,35 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Wine update (4.12.1 -> 4.14, 4.0.1 -> 4.0.2)
-Date: Tue, 27 Aug 2019 21:15:39 +0000
-Message-ID: <67570.c525486278@nixpkgs.nixlore.dev>
-In-Reply-To: <67570@nixpkgs.nixlore.dev>
-References: <67570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoom-us: 2.9.265650.0716 -> 3.0.285090.0826
+Date: Tue, 27 Aug 2019 21:16:24 +0000
+Message-ID: <67588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67570#issuecomment-525486278
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67588
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, Aug 27, 2019 at 12:05:55PM -0700, worldofpeace wrote:
-> Oh, just merged #67368. I'll consider this additional QA, thanks :+1:
-> 
+###### Motivation for this change
 
-Long built times always make it slow.
-From other side, unstable+staging is a periodic, can we auto-update
-them, when staging' github got a tag?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67588
+base-commit: d63d84d3500faa3546121c34d291a6f0aeb12650
