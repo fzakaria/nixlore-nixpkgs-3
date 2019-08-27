@@ -1,39 +1,89 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_qarte:_use_qt5=E2=80=99s_mkDerivation_and_an_other_?= =?utf-8?q?fix?=
-Date: Tue, 27 Aug 2019 06:29:31 +0000
-Message-ID: <67544@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_qarte:_use_qt5=E2=80=99s_mkDerivation?=
+Date: Tue, 27 Aug 2019 06:29:32 +0000
+Message-ID: <67544.patch.e063d084de47@nixpkgs.nixlore.dev>
+In-Reply-To: <67544@nixpkgs.nixlore.dev>
+References: <67544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67544/commits/e063d084de472cf0f7ab19d6785242970102a653
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-qarte fails to run (cc #65399).
-
-Regarding QtMultimedia for pyqt, I made it opt-in as it seems to increase a lot the closure size of pyqt5 (257·10⁶ before, 313·10⁶ after) and would otherwise impact a lot of packages that I’d rather not touch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @svanderburg (pyqt5)
-
+See #65399
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67544
-base-commit: 7a4a8e008988b64059e7b8f1ee5e30c0102a36e4
+ pkgs/applications/video/qarte/default.nix | 23 ++++++++++++++---------
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/video/qarte/default.nix b/pkgs/applications/video/qarte/default.nix
+index f0c3776a4336..bd70c84175ce 100644
+--- a/pkgs/applications/video/qarte/default.nix
++++ b/pkgs/applications/video/qarte/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchbzr, python3, rtmpdump, makeWrapper }:
++{ mkDerivation, lib, fetchbzr, python3, rtmpdump }:
+ 
+ let
+-  pythonEnv = python3.withPackages (ps: with ps; [ pyqt5 sip ]);
+-in stdenv.mkDerivation {
++  pythonEnv = python3.withPackages (ps: with ps; [ pyqt5 ]);
++in mkDerivation {
+   name = "qarte-4.6.0";
+   src = fetchbzr {
+     url = http://bazaar.launchpad.net/~vincent-vandevyvre/qarte/qarte-4;
+@@ -10,28 +10,33 @@ in stdenv.mkDerivation {
+     sha256 = "0v4zpj8w67ydvnmanxbl8pwvn0cfv70c0mlw36a1r4n0rvgxffcn";
+   };
+ 
+-  buildInputs = [ makeWrapper pythonEnv ];
++  buildInputs = [ pythonEnv ];
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     mv qarte $out/bin/
+     substituteInPlace $out/bin/qarte \
+       --replace '/usr/share' "$out/share"
+-    wrapProgram $out/bin/qarte \
+-      --prefix PATH : "${rtmpdump}/bin"
+ 
+     mkdir -p $out/share/man/man1/
+     mv qarte.1 $out/share/man/man1/
+ 
+     mkdir -p $out/share/qarte
+     mv * $out/share/qarte/
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    wrapQtApp $out/bin/qarte \
++      --prefix PATH : ${rtmpdump}/bin
+   '';
+ 
+   meta = {
+     homepage = https://launchpad.net/qarte;
+     description = "A recorder for Arte TV Guide and Arte Concert";
+-    license = stdenv.lib.licenses.gpl3;
+-    maintainers = with stdenv.lib.maintainers; [ vbgl ];
+-    platforms = stdenv.lib.platforms.linux;
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ vbgl ];
++    platforms = lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbe2e49bc8f7..64b03b42315b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5689,7 +5689,7 @@ in
+ 
+   openmodelica = callPackage ../applications/science/misc/openmodelica { };
+ 
+-  qarte = callPackage ../applications/video/qarte { };
++  qarte = libsForQt5.callPackage ../applications/video/qarte { };
+ 
+   qlcplus = libsForQt5.callPackage ../applications/misc/qlcplus { };
+ 
