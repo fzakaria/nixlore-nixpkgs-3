@@ -1,15 +1,41 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Harmonize Gnome3 Defaults
-Date: Tue, 27 Aug 2019 08:05:54 +0000
-Message-ID: <67522.c525189642@nixpkgs.nixlore.dev>
-In-Reply-To: <67522@nixpkgs.nixlore.dev>
-References: <67522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2: CVE-2018-20852 forwarding to master
+Date: Tue, 27 Aug 2019 08:06:59 +0000
+Message-ID: <67550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522#issuecomment-525189642
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67550
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-added `seahorse`, cleaned up its module and renamed it to programs https://github.com/NixOS/nixpkgs/pull/67522/commits/ba8a53eb9669d1db6233693ef81cae284e8d65ef
+###### Motivation for this change
+
+Fixes #67200
+
+(cherry picked from commit 302cac35f586d0cc4813ae0cf5d124f1375deecf)
+
+Merge into staging in #67455, hydra looks good  https://hydra.nixos.org/eval/1538851
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67550
+base-commit: 6b978f9b67d872a48b3ec8d3bf5301fc07bab5df
