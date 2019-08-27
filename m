@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_4: Enable support for AV1 decoding via dav1d by default
-Date: Mon, 26 Aug 2019 09:51:05 +0000
-Message-ID: <66527.merged.1566813065@nixpkgs.nixlore.dev>
-In-Reply-To: <66527@nixpkgs.nixlore.dev>
-References: <66527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.13.4 -> 1.14.1
+Date: Tue, 27 Aug 2019 23:20:02 +0000
+Message-ID: <66541.c525520082@nixpkgs.nixlore.dev>
+In-Reply-To: <66541@nixpkgs.nixlore.dev>
+References: <66541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66527
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66541#issuecomment-525520082
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f2023c7ef11e7d6f17ba1401c894831c42124844.
+1.14.1 seems to work well. And I've rebased on current staging.
