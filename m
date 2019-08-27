@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/desktop-managers/xterm: Disable by default
-Date: Tue, 27 Aug 2019 09:16:15 +0000
-Message-ID: <67355.c525215957@nixpkgs.nixlore.dev>
-In-Reply-To: <67355@nixpkgs.nixlore.dev>
-References: <67355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libargon2: fixed cross-compilation
+Date: Tue, 27 Aug 2019 09:16:51 +0000
+Message-ID: <67490.c525216168@nixpkgs.nixlore.dev>
+In-Reply-To: <67490@nixpkgs.nixlore.dev>
+References: <67490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67355#issuecomment-525215957
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67490#issuecomment-525216168
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it being the default is the core problem, but since xterm is a very user unfriendly desktop-manager, there should be imho no reason to even show this to the user in the default case.
+Ugh... I'm so clumsy when it comes to rewriting my pull requests. I'm terribly sorry for overloading OfBorg
