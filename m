@@ -1,12 +1,12 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] jetbrains.pycharm-professional: 2019.1.3 -> 2019.2.1
-Date: Tue, 27 Aug 2019 01:04:53 +0000
-Message-ID: <67539.patch.64e74365b70f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] jetbrains.rider: 2019.1.2 -> 2019.2.1
+Date: Tue, 27 Aug 2019 01:04:54 +0000
+Message-ID: <67539.patch.64a7035504df@nixpkgs.nixlore.dev>
 In-Reply-To: <67539@nixpkgs.nixlore.dev>
 References: <67539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67539/commits/64e74365b70f6869e494401e1b24c024fdb3047f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67539/commits/64a7035504df5eebb627df18a76ecde919e0448d
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 7188dec4bf50..db43c2ac2593 100644
+index db43c2ac2593..34c030f39f2e 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -341,12 +341,12 @@ in
+@@ -354,12 +354,12 @@ in
  
-   pycharm-professional = buildPycharm rec {
-     name = "pycharm-professional-${version}";
--    version = "2019.1.3"; /* updated by script */
+   rider = buildRider rec {
+     name = "rider-${version}";
+-    version = "2019.1.2"; /* updated by script */
 +    version = "2019.2.1"; /* updated by script */
-     description = "PyCharm Professional Edition";
+     description = "A cross-platform .NET IDE based on the IntelliJ platform and ReSharper";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/python/${name}.tar.gz";
--      sha256 = "0948jlpfz5d4k12mn2xrl8z5kc44a3986kl5znvzr5b8h65xw8l3"; /* updated by script */
-+      sha256 = "03i7qi0kcnx0irih468xaz7hzicaa5yh399r676drs22ak23qwrq"; /* updated by script */
+       url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}.tar.gz";
+-      sha256 = "0b0p18pcq4ml8nds4460a1ml8qjsq38kxwdrsh2ca5s194cbaapq"; /* updated by script */
++      sha256 = "1p0mlch7qvkvgxjscx6rl65v6h8g6fwk8rcb8s27qkcjm0d78ic8"; /* updated by script */
      };
-     wmClass = "jetbrains-pycharm";
-     update-channel = "PyCharm RELEASE";
+     wmClass = "jetbrains-rider";
+     update-channel = "Rider RELEASE";
