@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] magnetico: init package and service
-Date: Tue, 27 Aug 2019 23:00:08 +0000
-Message-ID: <64738.rc318331268@nixpkgs.nixlore.dev>
-In-Reply-To: <64738.rc318262216@nixpkgs.nixlore.dev>
-References: <64738@nixpkgs.nixlore.dev> <64738.rc318262216@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2019 23:05:09 +0000
+Message-ID: <64738.rc318332506@nixpkgs.nixlore.dev>
+In-Reply-To: <64738.patch.182830f542ef@nixpkgs.nixlore.dev>
+References: <64738@nixpkgs.nixlore.dev> <64738.patch.182830f542ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64738#discussion_r318331268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64738#discussion_r318332506
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/magnetico/default.nix b/pkgs/applications/networking/p2p/magnetico/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/nixos/modules/services/torrent/magnetico.nix b/nixos/modules/services/torrent/magnetico.nix
+> @@ -0,0 +1,215 @@
 > [...]
-> +  buildInputs = [ go-bindata ];
-> +  buildPhase = ''
-> +    make magneticow magneticod
-> +  '';
+> +  ###### implementation
 > +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    make test
+> +  config = mkIf cfg.enable {
+> +
+> +    users.users.magnetico = {
+> +      description = "Magnetico daemons user";
+> +      home        = dataDir;
+> +      createHome  = true;
 
-Oh this is a go package right, then it's not using the default stdenv phases. Yeah ignore what I said for the `make` parts, it doesn't apply here.
+Is there a reason you can't use systemd's StateDirectory?
