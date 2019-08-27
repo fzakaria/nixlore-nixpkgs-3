@@ -1,21 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pivx wallet pivx: 3.2.0 -> 3.4.0
-Date: Tue, 27 Aug 2019 15:29:54 +0000
-Message-ID: <67412.c525355195@nixpkgs.nixlore.dev>
-In-Reply-To: <67412@nixpkgs.nixlore.dev>
-References: <67412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libargon2: fixed cross-compilation
+Date: Tue, 27 Aug 2019 15:31:46 +0000
+Message-ID: <67490.rc318149637@nixpkgs.nixlore.dev>
+In-Reply-To: <67490.rc318124339@nixpkgs.nixlore.dev>
+References: <67490@nixpkgs.nixlore.dev> <67490.rc318124339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67412#issuecomment-525355195
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67490#discussion_r318149637
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut You had a typo, one `t` too much :)
+> diff --git a/pkgs/development/libraries/libargon2/default.nix b/pkgs/development/libraries/libargon2/default.nix
+> @@ -11,6 +11,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (fetchpatch {
+> +      url = "https://github.com/P-H-C/phc-winner-argon2/commit/cd1c1d8d204e4ec4557e358013567c097cb70562.patch";
+> +      sha256 = "169pyplxlbznxkacpssbj9aanh24bqfgff47ar8zgdqs31174xip";
+> +    })
+> +  ];
+> +
+> +  # Fix cross-compilation
+> +  makeFlags = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) ["AR=${stdenv.hostPlatform.config}-ar"];
 
-After doing a quick research, I have to oppose to @globin 's claim of 
-
-> [an] openssl version that has been EOL for years
-
-According to https://mta.openssl.org/pipermail/openssl-announce/2019-May/000151.html openssl-1.0.2 is still maintained, with having its most recent release just four months back in the past. To me this looks like a 'not so well though-through' basis to convince any pivx maintainer of this being an actual issue.
+Yeah
