@@ -1,37 +1,74 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ruby: 2.5.3 -> 2.6.3
-Date: Tue, 27 Aug 2019 12:27:10 +0000
-Message-ID: <67564.patch.250b00735391@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ruby: --disable-rubygems for baseruby
+Date: Tue, 27 Aug 2019 12:27:11 +0000
+Message-ID: <67564.patch.4784c94d9233@nixpkgs.nixlore.dev>
 In-Reply-To: <67564@nixpkgs.nixlore.dev>
 References: <67564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67564/commits/250b00735391ee0d672b6fc5cd890f8f789a1966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67564/commits/4784c94d9233c83b3dfbd30fd3034d0f91bce204
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this with nix-review a little while ago and everything built
-okay, but breakages are likely to occur at runtime anyway.
-
-Since I'm not going to go through every Ruby package one at a time, I
-think the best thing to do is bump this so we can get bug reports of
-breakages from people who actually use those packages.
+This works just fine, and means we don't run into an issue with RubyGems
+trying to install into a different Ruby's prefix when cross-compiling.
+See https://github.com/NixOS/nixpkgs/pull/51842#issuecomment-478392799.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/ruby/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bbe2e49bc8f7..48994d078b63 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8930,7 +8930,7 @@ in
-     ruby_2_5
-     ruby_2_6;
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 4e617ce67eb9..a549fcfb1507 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -29,11 +29,13 @@ let
+     baseruby = self.override {
+       useRailsExpress = false;
+       docSupport = false;
++      rubygemsSupport = false;
+     };
+     self = lib.makeOverridable (
+       { stdenv, buildPackages, lib
+       , fetchurl, fetchFromSavannah, fetchFromGitHub
+       , useRailsExpress ? true
++      , rubygemsSupport ? true
+       , zlib, zlibSupport ? true
+       , openssl, opensslSupport ? true
+       , gdbm, gdbmSupport ? true
+@@ -89,7 +91,7 @@ let
+             patchLevel = ver.patchLevel;
+           })."${ver.majMinTiny}";
  
--  ruby = ruby_2_5;
-+  ruby = ruby_2_6;
+-        postUnpack = ''
++        postUnpack = opString rubygemsSupport ''
+           cp -r ${rubygems} $sourceRoot/rubygems
+         '';
  
-   mruby = callPackage ../development/compilers/mruby { };
+@@ -135,12 +137,6 @@ let
+         installFlags = stdenv.lib.optionalString docSupport "install-doc";
+         # Bundler tries to create this directory
+         postInstall = ''
+-          # Update rubygems
+-          pushd rubygems
+-          chmod +w bundler/bundler.gemspec
+-          ${buildRuby} setup.rb --destdir $GEM_HOME
+-          popd
+-
+           # Remove unnecessary groff reference from runtime closure, since it's big
+           sed -i '/NROFF/d' $out/lib/ruby/*/*/rbconfig.rb
  
+@@ -161,6 +157,12 @@ let
+           EOF
+ 
+           rbConfig=$(find $out/lib/ruby -name rbconfig.rb)
++        '' + opString rubygemsSupport ''
++          # Update rubygems
++          pushd rubygems
++          chmod +w bundler/bundler.gemspec
++          ${buildRuby} setup.rb
++          popd
+         '' + opString docSupport ''
+           # Prevent the docs from being included in the closure
+           sed -i "s|\$(DESTDIR)$devdoc|\$(datarootdir)/\$(RI_BASE_NAME)|" $rbConfig
