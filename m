@@ -1,15 +1,15 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Handbrake build on Darwin by turning off GUI support
-Date: Mon, 26 Aug 2019 17:00:10 +0000
-Message-ID: <63643.c524940561@nixpkgs.nixlore.dev>
-In-Reply-To: <63643@nixpkgs.nixlore.dev>
-References: <63643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moodle: init at 3.7.1
+Date: Tue, 27 Aug 2019 01:12:33 +0000
+Message-ID: <63634.c525093437@nixpkgs.nixlore.dev>
+In-Reply-To: <63634@nixpkgs.nixlore.dev>
+References: <63634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63643#issuecomment-524940561
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63634#issuecomment-525093437
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is good to be merged, right? Would someone with write access mind doing that?
+Test takes a while but runs successfully on my machine.
