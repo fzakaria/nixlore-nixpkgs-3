@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] glib: add getSchemaPath, makeSchemaPath
-Date: Tue, 27 Aug 2019 18:16:32 +0000
-Message-ID: <67488.rc318226203@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2019 18:21:50 +0000
+Message-ID: <67488.rc318228637@nixpkgs.nixlore.dev>
 In-Reply-To: <67488.rc318034838@nixpkgs.nixlore.dev>
 References: <67488@nixpkgs.nixlore.dev> <67488.rc318034838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67488#discussion_r318226203
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67488#discussion_r318228637
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      --subst-var-by gschemasCompiled "${placeholder "out"}/share/gsettings-schemas/${pname}-${version}/glib-2.0/schemas"
 > +      --subst-var-by gschemasCompiled ${glib.makeSchemaPath "$out" "${pname}-${version}"}
 
-I can revert it back to placeholder. I do think it's a little strange to use it in the phases though.
+Ideally, this would be 0 rebuilds.
