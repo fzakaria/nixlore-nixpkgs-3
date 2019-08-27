@@ -1,71 +1,37 @@
-From: "Markus Schmidl" <markus.schmidl@mailbox.tu-dresden.de>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/luksroot: cleanup
-Date: Tue, 27 Aug 2019 19:34:49 +0000
-Message-ID: <67582.patch.c64e0c2e0b73@nixpkgs.nixlore.dev>
-In-Reply-To: <67582@nixpkgs.nixlore.dev>
-References: <67582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dino: 2019-02-06 -> 2019-08-27
+Date: Tue, 27 Aug 2019 19:36:29 +0000
+Message-ID: <67583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67582/commits/c64e0c2e0b7376be9bec38867aeda7fa6d110ce8
-X-GitHub-Login: marenz2569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67583
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/luksroot.nix | 40 +++++++++++---------------
- 1 file changed, 17 insertions(+), 23 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 945646e36c02..12ce9feb8d2f 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -756,31 +756,25 @@ in
-         copy_bin_and_libs ${pkgs.gnupg}/libexec/scdaemon
- 
-         ${concatMapStringsSep "\n" (x:
--          let
--            cryptkey = pkgs.runCommand "cryptkey.gpg"
--              { files = lib.singleton x.gpgCard.encryptedPass;
--                preferLocalBuild = true;
--              }
--              ''
--                cat $files > $out
-+          optionalString (x.gpgCard != null) (
-+            let
-+              gpg-keys = pkgs.runCommand "gpg-keys-${x.name}"
-+                { cryptkey = lib.singleton x.gpgCard.encryptedPass;
-+                  pubkey = x.gpgCard.publicKey;
-+                  preferLocalBuild = true;
-+                }
-+                ''
-+                  mkdir -p $out
-+                  cat $cryptkey > $out/cryptkey.gpg
-+                  cat $pubkey > $out/pubkey.asc
-               '';
--            pubkey = pkgs.runCommand "pubkey.asc" 
--              { files = x.gpgCard.publicKey;
--                preferLocalBuild = true;
--              }
-+            in
-               ''
--                cat $files > $out
--              '';
--          in
--          if x.gpgCard != null then
--            ''
--              mkdir -p $out/secrets/gpg-keys/${x.device}
--              cp -a ${cryptkey} $out/secrets/gpg-keys/${x.device}/cryptkey.gpg
--              cp -a ${pubkey} $out/secrets/gpg-keys/${x.device}/pubkey.asc
--            ''
--          else ""
--          ) (attrValues luks.devices)
--        }
-+                mkdir -p $out/secrets/gpg-keys/${x.device}
-+                cp -a ${gpg-keys}/* $out/secrets/gpg-keys/${x.device}
-+              ''
-+          )
-+        ) (attrValues luks.devices)}
-       ''}
-     '';
- 
+Bump version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67583
+base-commit: 35c1c170d7dc49bf3f878a2170be487c5d27c8b1
