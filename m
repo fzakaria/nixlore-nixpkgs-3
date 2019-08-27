@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pykde4: pin to openssl 1.0.2
-Date: Tue, 27 Aug 2019 16:20:11 +0000
-Message-ID: <67448.merged.1566922811@nixpkgs.nixlore.dev>
-In-Reply-To: <67448@nixpkgs.nixlore.dev>
-References: <67448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] update some coreboot-related packages
+Date: Tue, 27 Aug 2019 16:23:47 +0000
+Message-ID: <67547.r280318139@nixpkgs.nixlore.dev>
+In-Reply-To: <67547@nixpkgs.nixlore.dev>
+References: <67547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67448
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67547#pullrequestreview-280318139
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb3f8ea9e23f53ee2172c81df5d0aaab260bb3ac.
+Approved.
+
+updated intelmetool works for me
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
