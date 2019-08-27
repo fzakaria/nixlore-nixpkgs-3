@@ -1,26 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: 3.9.2895 -> 3.10.2904, mac 3.9.2943 -> 3.10.3133
-Date: Tue, 27 Aug 2019 18:33:30 +0000
-Message-ID: <67557.c525428433@nixpkgs.nixlore.dev>
-In-Reply-To: <67557@nixpkgs.nixlore.dev>
-References: <67557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aggregateModules: use stdenvNoCC instead of stdenv
+Date: Tue, 27 Aug 2019 18:52:02 +0000
+Message-ID: <67579.r280402638@nixpkgs.nixlore.dev>
+In-Reply-To: <67579@nixpkgs.nixlore.dev>
+References: <67579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67557#issuecomment-525428433
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67579#pullrequestreview-280402638
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toonn  The most simple way to do this is like
+Approved.
 
-```
- nix eval -f .  wire-desktop.src.urls --argstr "system" "x86_64-darwin"
-[ "https://github.com/wireapp/wire-desktop/releases/download/macos%2F3.10.3133/Wire.pkg" ]
+LGTM
 
- nix eval -f .  wire-desktop.src.urls --argstr "system" "x86_64-linux"
-[ "https://wire-app.wire.com/linux/debian/pool/main/Wire-3.10.2904_amd64.deb" ]
-```
-(be sure to change the versions in the expression.)
+That line (introduced in [1]) is probably not needed or can be replaced with something like "shopt -s nullglob" or some other bit from setup.sh of that time[2].
 
-and use `nix-prefetch-url` on the urls for the hashes.
+[1] https://github.com/NixOS/nixpkgs/commit/089eef511c7e865867d6abf7a22bc2df8cacbf99
+[2] https://github.com/NixOS/nixpkgs/blob/089eef511c7e865867d6abf7a22bc2df8cacbf99/pkgs/stdenv/generic/setup.sh
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
