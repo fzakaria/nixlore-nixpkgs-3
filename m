@@ -1,37 +1,37 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aggregateModules: use stdenvNoCC instead of stdenv
-Date: Tue, 27 Aug 2019 18:28:08 +0000
-Message-ID: <67579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aggregateModules: use stdenvNoCC instead of stdenv
+Date: Tue, 27 Aug 2019 18:28:09 +0000
+Message-ID: <67579.patch.59f71efbad7d@nixpkgs.nixlore.dev>
+In-Reply-To: <67579@nixpkgs.nixlore.dev>
+References: <67579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67579/commits/59f71efbad7dd59ea3356889dcb356bf9162633d
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I noticed that this was pulling in GCC while building one of my systems and wondered if that was really necessary.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67579
-base-commit: c09bc3e7e2f29b860bc554e04176953989a5b940
+ pkgs/os-specific/linux/kmod/aggregator.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kmod/aggregator.nix b/pkgs/os-specific/linux/kmod/aggregator.nix
+index afa8867dd07e..4da87a557cbe 100644
+--- a/pkgs/os-specific/linux/kmod/aggregator.nix
++++ b/pkgs/os-specific/linux/kmod/aggregator.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, kmod, modules, buildEnv, name ? "kernel-modules" }:
++{ stdenvNoCC, kmod, modules, buildEnv, name ? "kernel-modules" }:
+ 
+ buildEnv {
+   inherit name;
+@@ -7,7 +7,7 @@ buildEnv {
+ 
+   postBuild =
+     ''
+-      source ${stdenv}/setup
++      source ${stdenvNoCC}/setup
+ 
+       if ! test -d "$out/lib/modules"; then
+         echo "No modules found."
