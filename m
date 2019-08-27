@@ -1,39 +1,28 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enlightenment.efl: 1.22.2 -> 1.22.3
-Date: Tue, 27 Aug 2019 20:20:35 +0000
-Message-ID: <67586.patch.47314cd665c8@nixpkgs.nixlore.dev>
-In-Reply-To: <67586@nixpkgs.nixlore.dev>
-References: <67586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: clean up dependencies
+Date: Tue, 27 Aug 2019 20:21:59 +0000
+Message-ID: <67584.rc318279115@nixpkgs.nixlore.dev>
+In-Reply-To: <67584.patch.ca15e26d4d85@nixpkgs.nixlore.dev>
+References: <67584@nixpkgs.nixlore.dev> <67584.patch.ca15e26d4d85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67586/commits/47314cd665c8a4fb9bfb0ee77fa1db4d2c2ba4ed
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67584#discussion_r318279115
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/enlightenment/efl.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/libraries/appstream-glib/default.nix b/pkgs/development/libraries/appstream-glib/default.nix
+> @@ -12,25 +31,47 @@ stdenv.mkDerivation rec {
+> [...]
+> -  propagatedBuildInputs = [ gtk3 ];
+>  
+>    patches = [
+> -    (substituteAll {
+> -      src = ./paths.patch;
+> -      pngquant = "${pngquant}/bin/pngquant";
+> -    })
+> +    (
 
-diff --git a/pkgs/desktops/enlightenment/efl.nix b/pkgs/desktops/enlightenment/efl.nix
-index a7f5eaf63392..1876cce6c8a9 100644
---- a/pkgs/desktops/enlightenment/efl.nix
-+++ b/pkgs/desktops/enlightenment/efl.nix
-@@ -7,12 +7,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "efl-${version}";
--  version = "1.22.2";
-+  pname = "efl";
-+  version = "1.22.3";
- 
-   src = fetchurl {
--    url = "http://download.enlightenment.org/rel/libs/efl/${name}.tar.xz";
--    sha256 = "1l0wdgzxqm2y919277b1p9d37xzg808zwxxaw0nn44arh8gqk68n";
-+    url = "http://download.enlightenment.org/rel/libs/${pname}/${pname}-${version}.tar.xz";
-+    sha256 = "1j1i8cwq4ym9z34ikv35mdmv5q7q69hdp494mc6l03g9n6cl2yky";
-   };
- 
-   nativeBuildInputs = [ pkgconfig gtk3 ];
+I kinda dislike the the style nixpkgs-fmt uses for this. Before it looks more compact.
+No need to change it though if you disagree.
