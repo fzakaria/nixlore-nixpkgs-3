@@ -1,35 +1,53 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <suhr@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oil: 0.6.0 -> 0.7.pre3
-Date: Tue, 27 Aug 2019 11:17:08 +0000
-Message-ID: <67558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oil: 0.6.0 -> 0.7.pre3
+Date: Tue, 27 Aug 2019 11:17:09 +0000
+Message-ID: <67558.patch.2c23a35ff6a9@nixpkgs.nixlore.dev>
+In-Reply-To: <67558@nixpkgs.nixlore.dev>
+References: <67558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67558/commits/2c23a35ff6a9e57a6e828919d82ddbdea59eca07
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @lheckemann
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67558
-base-commit: 630e25ba5cd30adb9efb8b6a64a295af780e62b4
+ pkgs/shells/oil/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+index 48c8fd0815ec..9f1bf3ce6af1 100644
+--- a/pkgs/shells/oil/default.nix
++++ b/pkgs/shells/oil/default.nix
+@@ -1,13 +1,12 @@
+ { stdenv, lib, fetchurl }:
+-let
+-  version = "0.6.0";
+-in
+-stdenv.mkDerivation {
+-  name = "oil-${version}";
++
++stdenv.mkDerivation rec {
++  pname = "oil";
++  version = "0.7.pre3";
+ 
+   src = fetchurl {
+     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
+-    sha256 = "1dw4mgnlmaxlfygasfihgvbj32d3m9w6k5j7azb9d9lp35f3l7hl";
++    sha256 = "01zc36zaasaagr54rnh90k0j7pbnj0cc6a9pvz6gs6pk91i80lqg";
+   };
+ 
+   postPatch = ''
+@@ -22,10 +21,9 @@ stdenv.mkDerivation {
+   dontStrip = true;
+ 
+   meta = {
++    description = "A new unix shell";
+     homepage = https://www.oilshell.org/;
+ 
+-    description = "A new unix shell, still in its early stages";
+-
+     license = with lib.licenses; [
+       psfl # Includes a portion of the python interpreter and standard library
+       asl20 # Licence for Oil itself
