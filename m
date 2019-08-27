@@ -1,34 +1,37 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wineStable: 4.0.1 -> 4.0.2
-Date: Tue, 27 Aug 2019 15:14:27 +0000
-Message-ID: <67570.patch.6051326b90ff@nixpkgs.nixlore.dev>
-In-Reply-To: <67570@nixpkgs.nixlore.dev>
-References: <67570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.fire: 0.1.3 -> 0.2.1
+Date: Tue, 27 Aug 2019 15:18:06 +0000
+Message-ID: <67571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67570/commits/6051326b90ff16e5f617455dd52543518a31bca6
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67571
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index 725d02a80000..347a76ddf59b 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -13,9 +13,9 @@ let fetchurl = args@{url, sha256, ...}:
- in rec {
- 
-   stable = fetchurl rec {
--    version = "4.0.1";
-+    version = "4.0.2";
-     url = "https://dl.winehq.org/wine/source/4.0/wine-${version}.tar.xz";
--    sha256 = "0j29df0px6dzin4j0cbxgza4msvf9spmwranv25krq1g9kq959nk";
-+    sha256 = "0x5x9pvhryzhq1m7i8gx5wwwj341zz05zymadlhfw5w45xlm0h4r";
- 
-     ## see http://wiki.winehq.org/Gecko
-     gecko32 = fetchurl rec {
+Version bump.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67571
+base-commit: 300464ec67f3b00110675a563581de33af988ccc
