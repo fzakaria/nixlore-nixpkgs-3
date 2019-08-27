@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: split libclang
-Date: Sun, 25 Aug 2019 20:38:03 +0000
-Message-ID: <26298.c524661844@nixpkgs.nixlore.dev>
-In-Reply-To: <26298@nixpkgs.nixlore.dev>
-References: <26298@nixpkgs.nixlore.dev>
+Subject: Re: Unable to run arm-none-eabi-gdb-py executable
+Date: Tue, 27 Aug 2019 05:40:24 +0000
+Message-ID: <26545.c525146516@nixpkgs.nixlore.dev>
+In-Reply-To: <26545@nixpkgs.nixlore.dev>
+References: <26545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26298#issuecomment-524661844
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26545#issuecomment-525146516
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this has been done for recent llvm releases.
+It looks like it was fixed.
