@@ -1,25 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/system-config-printer: init
-Date: Tue, 27 Aug 2019 22:44:43 +0000
-Message-ID: <67585.c525511937@nixpkgs.nixlore.dev>
-In-Reply-To: <67585@nixpkgs.nixlore.dev>
-References: <67585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.10.1 -> 1.10.2
+Date: Tue, 27 Aug 2019 22:47:57 +0000
+Message-ID: <67568.merged.1566946077@nixpkgs.nixlore.dev>
+In-Reply-To: <67568@nixpkgs.nixlore.dev>
+References: <67568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67585#issuecomment-525511937
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67568
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer What do you think about adding this polkit rule for cups?
-```
-polkit.addRule(function(action, subject) { 
-    if (action.id == "org.opensuse.cupspkhelper.mechanism.all-edit" && 
-        subject.isInGroup("wheel")){ 
-        return polkit.Result.YES; 
-    } 
-});
-```
-
-Currently wheel users have to authenticate to add a printer (not to mention an old issue everyone dislikes). Not sure what others distros have done.
+Merged into master as f7a8641b4ec21459209169a87995954db4e8e2f6.
