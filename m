@@ -1,17 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update echoip, switch to buildGoModule
-Date: Tue, 27 Aug 2019 16:26:16 +0000
-Message-ID: <60386.r280317431@nixpkgs.nixlore.dev>
-In-Reply-To: <60386@nixpkgs.nixlore.dev>
-References: <60386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckb-next: 0.3.2 -> 0.4.2
+Date: Tue, 27 Aug 2019 21:55:12 +0000
+Message-ID: <60262.c525498601@nixpkgs.nixlore.dev>
+In-Reply-To: <60262@nixpkgs.nixlore.dev>
+References: <60262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60386#pullrequestreview-280317431
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60262#issuecomment-525498601
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aside from the nitpick, it looks good to me.
-
-Regarding the `index.html` location, I would put it in its own output knowing that it would break existing installations. If you feel that it would be too invasive, I would just leave it as-is in that case.
+Updated from 0.4.0 to 0.4.1 and fixed conflicts.
