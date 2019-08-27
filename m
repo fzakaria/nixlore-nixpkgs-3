@@ -1,15 +1,19 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mono: remove outdated workaround; pythonPackages.pythonnet: 2.3.0 -> 2.4.0
-Date: Tue, 27 Aug 2019 21:37:59 +0000
-Message-ID: <65875.c525493492@nixpkgs.nixlore.dev>
-In-Reply-To: <65875@nixpkgs.nixlore.dev>
-References: <65875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-containers: add TimeoutStartSec option
+Date: Tue, 27 Aug 2019 23:40:33 +0000
+Message-ID: <65661.r280526242@nixpkgs.nixlore.dev>
+In-Reply-To: <65661@nixpkgs.nixlore.dev>
+References: <65661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65875#issuecomment-525493492
-X-GitHub-Login: jirkadanek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65661#pullrequestreview-280526242
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mono6 part of the PR was merged as part of PR #66299 in commit a9b4e7592faad4852236245d333ea72c2cb282b8
+Approved.
+
+Ah sorry, can you fix the merge conflict? Looks good to me. Feel free to ping me again when done (or somebody else that is actively merging PR's)
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
