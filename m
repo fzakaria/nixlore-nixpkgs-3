@@ -1,29 +1,23 @@
 From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sasquatch: init
-Date: Tue, 27 Aug 2019 03:14:18 +0000
-Message-ID: <66600.rc317877655@nixpkgs.nixlore.dev>
-In-Reply-To: <66600.rc317423629@nixpkgs.nixlore.dev>
-References: <66600@nixpkgs.nixlore.dev> <66600.rc317423629@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2019 03:29:07 +0000
+Message-ID: <66600.c525121445@nixpkgs.nixlore.dev>
+In-Reply-To: <66600@nixpkgs.nixlore.dev>
+References: <66600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66600#discussion_r317877655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66600#issuecomment-525121445
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/sasquatch/default.nix b/pkgs/tools/filesystems/sasquatch/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ lzma lzo wget zlib ];
-> +
-> +  patches = [ patch ];
-> +  patchFlags = [ "-p0" ];
-> +
-> +  postPatch = ''
+Hi @aanderse; Thank you for your feedback!
 
-If I do, the patching phase fails (because it's one level too deep? [See paths in patchfile](https://github.com/devttys0/sasquatch/blob/master/patches/patch0.txt)...)
+No worries regarding the delays, I understand you are crumbling under the amount of PRs the repo receive :)
 
-The patching / building on `sasquatch`'s side looks [pretty hackish](https://github.com/devttys0/sasquatch/blob/master/build.sh#L33-L37)...
+I have mostly commented directly on your remarks.
+
+Regarding the version of `squashfs` it works with, it seems that the current version of `sasquatch` specifically targets 4.3...
+([See their build script](https://github.com/devttys0/sasquatch/blob/master/build.sh#L24), pulling a specific version from sourceforge).
+\*Maybe\* the patch would be working for now, but would that be worth adding to the current `squashfs` package as a variant, considering the risk of divergence in the future? (hope this is clear...)
