@@ -1,17 +1,20 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.efl: 1.22.2 -> 1.22.3
-Date: Wed, 28 Aug 2019 02:08:37 +0000
-Message-ID: <67586.r280557255@nixpkgs.nixlore.dev>
-In-Reply-To: <67586@nixpkgs.nixlore.dev>
-References: <67586@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.50.1_=E2=86=92_0.51.2?=
+Date: Wed, 28 Aug 2019 02:24:09 +0000
+Message-ID: <67596.rc318368506@nixpkgs.nixlore.dev>
+In-Reply-To: <67596.patch.b03016bf66fd@nixpkgs.nixlore.dev>
+References: <67596@nixpkgs.nixlore.dev> <67596.patch.b03016bf66fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67586#pullrequestreview-280557255
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67596#discussion_r318368506
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -14,9 +14,16 @@ python3Packages.buildPythonApplication rec {
+>    pname = "meson";
+>    version = "0.50.1";
 
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Doesn't appear to be bumped.
