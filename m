@@ -1,33 +1,35 @@
-From: "Vaibhav Sagar" <vaibhav.sagar@obsidian.systems>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc881.th-abstraction: fix build
-Date: Wed, 28 Aug 2019 21:19:08 +0000
-Message-ID: <67654.patch.5e9087b2a79f@nixpkgs.nixlore.dev>
-In-Reply-To: <67654@nixpkgs.nixlore.dev>
-References: <67654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.ghc881.th-lift: fix build
+Date: Wed, 28 Aug 2019 21:20:31 +0000
+Message-ID: <67655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67654/commits/5e9087b2a79f797233d1192367af1de69d23880b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67655
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 4 ----
- 1 file changed, 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 2209f5707323..dd2c04700808 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -104,10 +104,6 @@ self: super: {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/regex-posix-0.95.2.patch";
-     sha256 = "006yli58jpqp786zm1xlncjsilc38iv3a09r4pv94l587sdzasd2";
-   });
--  th-abstraction = appendPatch (doJailbreak super.th-abstraction) (pkgs.fetchpatch {
--    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/th-abstraction-0.2.11.0.patch";
--    sha256 = "0czqfszfblz6bvsybcd1z5jijj79f9czqq6dn992wp2gibsbrgj3";
--  });
-   zlib = appendPatch super.zlib (pkgs.fetchpatch {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/zlib-0.6.2.patch";
-     sha256 = "13fy730z9ihyc9kw3qkh642mi0bdbd7bz01dksj1zz845pr9jjif";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67655
+base-commit: 33b67761be99c21b151b9a3b8c5c8bd6398671a9
