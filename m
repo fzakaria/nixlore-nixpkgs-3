@@ -1,29 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.rage: 0.3.0 -> 0.3.1
-Date: Wed, 28 Aug 2019 17:24:50 +0000
-Message-ID: <67621.r280984830@nixpkgs.nixlore.dev>
-In-Reply-To: <67621@nixpkgs.nixlore.dev>
-References: <67621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ariang: init at 1.1.3
+Date: Wed, 28 Aug 2019 17:26:28 +0000
+Message-ID: <67616.rc318702405@nixpkgs.nixlore.dev>
+In-Reply-To: <67616.patch.a295a5c85a72@nixpkgs.nixlore.dev>
+References: <67616@nixpkgs.nixlore.dev> <67616.patch.a295a5c85a72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67621#pullrequestreview-280984830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67616#discussion_r318702405
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/web-apps/ariang/default.nix b/pkgs/servers/web-apps/ariang/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, fetchurl, unzip }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "ariang-${version}";
 
-`nix-review` passes on NixOS
-diff LGTM
-binary works
-leaf package
-
+```suggestion
+  pname = "ariang";
 ```
-[3 built, 45 copied (162.1 MiB), 35.7 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67621
-1 package were build:
-enlightenment.rage
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
