@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpv: fix drm and vulkan support
-Date: Tue, 27 Aug 2019 21:37:10 +0000
-Message-ID: <64442.c525493233@nixpkgs.nixlore.dev>
-In-Reply-To: <64442@nixpkgs.nixlore.dev>
-References: <64442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.49.2 -> 0.51.0
+Date: Wed, 28 Aug 2019 13:37:35 +0000
+Message-ID: <64134.c525748891@nixpkgs.nixlore.dev>
+In-Reply-To: <64134@nixpkgs.nixlore.dev>
+References: <64134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64442#issuecomment-525493233
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64134#issuecomment-525748891
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: I've just pushed the commit that adds `libplacebo` to master (https://github.com/NixOS/nixpkgs/commit/0a72c327232108a90153a9bd69f86271553039af) so that `dav1d` and other packages can use it in the meantime.
-
-(The rest of this PR has most likely to be delayed until the release of mpv 0.30.0.)
+Continued in #67596.
