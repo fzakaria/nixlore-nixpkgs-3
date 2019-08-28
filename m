@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option fails if configuration has trace output
-Date: Wed, 28 Aug 2019 22:33:57 +0000
-Message-ID: <67659.c525947886@nixpkgs.nixlore.dev>
-In-Reply-To: <67659@nixpkgs.nixlore.dev>
-References: <67659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcc: init at 5.5.1
+Date: Wed, 28 Aug 2019 22:33:58 +0000
+Message-ID: <67617.c525947889@nixpkgs.nixlore.dev>
+In-Reply-To: <67617@nixpkgs.nixlore.dev>
+References: <67617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67659#issuecomment-525947886
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67617#issuecomment-525947889
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp because git blame.
+Is `wrapQtAppsHook` necessary with `mkDerivationWith`?
