@@ -1,64 +1,64 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.mini-amf: init at 0.9.1
-Date: Wed, 28 Aug 2019 21:22:38 +0000
-Message-ID: <67656.patch.c7c58b1d048a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] yle-dl: 2.31 -> 20190614
+Date: Wed, 28 Aug 2019 21:22:39 +0000
+Message-ID: <67656.patch.93e5de598495@nixpkgs.nixlore.dev>
 In-Reply-To: <67656@nixpkgs.nixlore.dev>
 References: <67656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67656/commits/c7c58b1d048ac1f9ac8b2fe5969f9bfac6fa3262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67656/commits/93e5de598495436559f5022fb0bcc3aa1691e27c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mini-amf/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/mini-amf/default.nix
+ pkgs/tools/misc/yle-dl/default.nix | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mini-amf/default.nix b/pkgs/development/python-modules/mini-amf/default.nix
-new file mode 100644
-index 000000000000..edb06a415f76
---- /dev/null
-+++ b/pkgs/development/python-modules/mini-amf/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, six
-+, defusedxml
-+}:
+diff --git a/pkgs/tools/misc/yle-dl/default.nix b/pkgs/tools/misc/yle-dl/default.nix
+index 303722aac0b8..79eef84b1bdb 100644
+--- a/pkgs/tools/misc/yle-dl/default.nix
++++ b/pkgs/tools/misc/yle-dl/default.nix
+@@ -1,23 +1,35 @@
+-{ stdenv, fetchFromGitHub, rtmpdump, php, pythonPackages, ffmpeg }:
++{ lib, fetchFromGitHub, rtmpdump, php, pythonPackages, ffmpeg }:
+ 
+ pythonPackages.buildPythonApplication rec {
+-  name = "yle-dl-${version}";
+-  version = "2.31";
++  pname = "yle-dl";
++  version = "20190614";
+ 
+   src = fetchFromGitHub {
+     owner = "aajanki";
+     repo = "yle-dl";
+     rev = version;
+-    sha256 = "0k93p9csyjm0w33diwl5s22kzs3g78jl3n9k8nxxpqrybfjl912f";
++    sha256 = "1995528c4h7gr1zxs3f2ja1vaw16gbvbig4ra81x78270s5025l9";
+   };
+ 
+-  propagatedBuildInputs = with pythonPackages; [ lxml pyamf pycrypto requests future ffmpeg ];
++  propagatedBuildInputs = with pythonPackages; [
++    attrs
++    ConfigArgParse
++    ffmpeg
++    future
++    lxml
++    mini-amf
++    pyamf
++    pycrypto
++    pycryptodomex
++    requests
++  ];
 +
-+buildPythonPackage rec {
-+  pname = "mini-amf";
-+  version = "0.9.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "zackw";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1jirg4wnwx8yr65adhbiig0laspiqvplqd180dgpnabj89c72p0m";
-+  };
-+
-+  propagatedBuildInputs = [ defusedxml six ];
-+
+   pythonPath = [ rtmpdump php ];
+ 
+   doCheck = false; # tests require network access
+   checkInputs = with pythonPackages; [ pytest pytestrunner ];
+ 
+-  meta = with stdenv.lib; {
 +  meta = with lib; {
-+    description = "Minimal AMF encoder and decoder for Python";
-+    homepage = "https://github.com/zackw/mini-amf";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonringer ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e8dca7c924b7..250f6660de6a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -723,6 +723,8 @@ in {
- 
-   maxminddb = callPackage ../development/python-modules/maxminddb { };
- 
-+  mini-amf = callPackage ../development/python-modules/mini-amf { };
-+
-   mininet-python = (toPythonModule (pkgs.mininet.override{ inherit python; })).py;
- 
-   mkl-service = callPackage ../development/python-modules/mkl-service { };
+     description = "Downloads videos from Yle (Finnish Broadcasting Company) servers";
+     homepage = https://aajanki.github.io/yle-dl/;
+     license = licenses.gpl3;
