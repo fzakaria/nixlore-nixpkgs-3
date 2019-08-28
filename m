@@ -1,20 +1,15 @@
-From: "parisni" <parisni@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser on ubuntu core dump
-Date: Wed, 28 Aug 2019 22:27:18 +0000
-Message-ID: <66755.c525946369@nixpkgs.nixlore.dev>
-In-Reply-To: <66755@nixpkgs.nixlore.dev>
-References: <66755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.223 -> 32.0.0.238
+Date: Wed, 28 Aug 2019 23:22:33 +0000
+Message-ID: <66707.c525959452@nixpkgs.nixlore.dev>
+In-Reply-To: <66707@nixpkgs.nixlore.dev>
+References: <66707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66755#issuecomment-525946369
-X-GitHub-Login: parisni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66707#issuecomment-525959452
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-indeed, the problem applies to falkon too:
-
-> qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-> Fatal: This application failed to start because no Qt platform plugin could be initialized. Reinstalling > the application may fix this problem.
-
-> Aborted (core dumped)
+Meanwhile fixed (also in 19.03) via b7d04d6 and missing parts in #67431.
