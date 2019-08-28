@@ -1,67 +1,34 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_one=5Fgadget:_1.6.2_=E2=86=92_1.7.2?=
-Date: Wed, 28 Aug 2019 19:31:35 +0000
-Message-ID: <67647.patch.a4ca80771e30@nixpkgs.nixlore.dev>
-In-Reply-To: <67647@nixpkgs.nixlore.dev>
-References: <67647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
+Date: Wed, 28 Aug 2019 19:36:06 +0000
+Message-ID: <67643.c525891340@nixpkgs.nixlore.dev>
+In-Reply-To: <67643@nixpkgs.nixlore.dev>
+References: <67643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67647/commits/a4ca80771e302361e271def6f95453184f76636c
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#issuecomment-525891340
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/one_gadget/Gemfile.lock | 6 +++---
- pkgs/development/tools/misc/one_gadget/gemset.nix   | 8 ++++----
- 2 files changed, 7 insertions(+), 7 deletions(-)
+This doesn't display anything for me. Startup logs
+```
+Found path: /home/andy/.local/share/clonehero/clonehero
+Mono path[0] = '/home/andy/.local/share/clonehero/clonehero_Data/Managed'
+Mono config path = '/home/andy/.local/share/clonehero/clonehero_Data/MonoBleedingEdge/etc'
+Preloaded 'ScreenSelector.so'
+Preloaded 'libbass.so'
+Preloaded 'libdiscord-rpc.so'
+Unable to preload the following plugins:
+        libbass_fx.so
+Display 0 '2369M 23"': 1920x1080 (primary device).
+Display 1 '2276WM 22"': 1920x1080 (secondary device).
+Display 2 '2276WM 22"': 1920x1080 (secondary device).
+Loading player data from /home/andy/.local/share/clonehero/clonehero_Data/data.unity3d
+Logging to /home/andy/.config/unity3d/srylain Inc_/Clone Hero/Player.log
+ALSA lib pulse.c:243:(pulse_connect) PulseAudio: Unable to connect: Connection refused
+```
+and opens a fullscreen monocolor (dark green/blue) window.
 
-diff --git a/pkgs/development/tools/misc/one_gadget/Gemfile.lock b/pkgs/development/tools/misc/one_gadget/Gemfile.lock
-index 3e02f085ae6b..ea31cc3704fa 100644
---- a/pkgs/development/tools/misc/one_gadget/Gemfile.lock
-+++ b/pkgs/development/tools/misc/one_gadget/Gemfile.lock
-@@ -2,10 +2,10 @@ GEM
-   remote: https://rubygems.org/
-   specs:
-     bindata (2.4.4)
--    elftools (1.0.2)
-+    elftools (1.1.0)
-       bindata (~> 2)
--    one_gadget (1.6.2)
--      elftools (~> 1.0.2)
-+    one_gadget (1.7.2)
-+      elftools (>= 1.0.2, < 1.2.0)
- 
- PLATFORMS
-   ruby
-diff --git a/pkgs/development/tools/misc/one_gadget/gemset.nix b/pkgs/development/tools/misc/one_gadget/gemset.nix
-index 485ddf940fda..26507a26e915 100644
---- a/pkgs/development/tools/misc/one_gadget/gemset.nix
-+++ b/pkgs/development/tools/misc/one_gadget/gemset.nix
-@@ -15,10 +15,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1ajymn59fr9117dkwf5xl8vmr737h6xmrcf1033zjlj2l5qkxn4a";
-+      sha256 = "0kdf0ck4rzxpd006y09rfwppdrqb3sxww4gzfpv2053yq4mkimbn";
-       type = "gem";
-     };
--    version = "1.0.2";
-+    version = "1.1.0";
-   };
-   one_gadget = {
-     dependencies = ["elftools"];
-@@ -26,9 +26,9 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0wacvysd7ddnbx2jl1vhzbkb28y974riyns7bpx889518zaa09z0";
-+      sha256 = "07s2nigjw1yik895gliz3a7ps0m9j5nccq82zwdd30sv740jmf5b";
-       type = "gem";
-     };
--    version = "1.6.2";
-+    version = "1.7.2";
-   };
- }
-\ No newline at end of file
+Assuming I'll get this working, I also have an XBox360 Wireless and a redoctane USB controller to test this with.
