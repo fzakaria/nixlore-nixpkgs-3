@@ -1,23 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ensure blas produces pkg config files
-Date: Wed, 28 Aug 2019 15:49:10 +0000
-Message-ID: <67629.rc318658292@nixpkgs.nixlore.dev>
-In-Reply-To: <67629.rc318636435@nixpkgs.nixlore.dev>
-References: <67629@nixpkgs.nixlore.dev> <67629.rc318636435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: 2.3.7.1 -> 2.3.7.2 (CVE-2019-11500)
+Date: Wed, 28 Aug 2019 15:49:37 +0000
+Message-ID: <67623.merged.1567007377@nixpkgs.nixlore.dev>
+In-Reply-To: <67623@nixpkgs.nixlore.dev>
+References: <67623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67629#discussion_r318658292
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67623
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/blas/default.nix b/pkgs/development/libraries/science/math/blas/default.nix
-> @@ -44,6 +44,19 @@ stdenv.mkDerivation rec {
->      install ${dashD} -m755 libblas.so.${version} "$out/lib/libblas.so.${version}"
->      ln -s libblas.so.${version} "$out/lib/libblas.so.3"
->      ln -s libblas.so.${version} "$out/lib/libblas.so"
-> +    # Write pkgconfig aliases. Upstream report:
-> +    # https://github.com/xianyi/OpenBLAS/issues/1740
-
-I actually find the comment misleading since blas and openblas are from very different sources.
+Merged into master as ec3271cc1551f0a5ba70a9b823a1063f2a955233.
