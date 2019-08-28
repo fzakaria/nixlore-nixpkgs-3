@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verifpal: init at 0.2
-Date: Wed, 28 Aug 2019 21:32:39 +0000
-Message-ID: <67607.rc318802421@nixpkgs.nixlore.dev>
-In-Reply-To: <67607.rc318458663@nixpkgs.nixlore.dev>
-References: <67607@nixpkgs.nixlore.dev> <67607.rc318458663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] enlightenment.enlightenment: 0.22.4 -> 0.23.0
+Date: Wed, 28 Aug 2019 21:43:12 +0000
+Message-ID: <67628.c525934480@nixpkgs.nixlore.dev>
+In-Reply-To: <67628@nixpkgs.nixlore.dev>
+References: <67628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67607#discussion_r318802421
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67628#issuecomment-525934480
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pigeon/default.nix b/pkgs/development/tools/pigeon/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "mna";
-> +    repo = "pigeon";
-> +    rev = "f3db42a662eded7550fc7cd11605d05311dfa30f";
-> +    sha256 = "1n0zqidwbqqfslrirpbqw14ylgiry6ggcp9ll4h8rf1chqwk6dhv";
-> +  };
-> +
-> +  meta = {
-
-Fair enough, I was just going off of what is usually done
+Tested on a VM.
