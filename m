@@ -1,16 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_fwupd:_1.2.8_=E2=86=92_1.2.10?=
-Date: Wed, 28 Aug 2019 19:51:38 +0000
-Message-ID: <67625.c525896637@nixpkgs.nixlore.dev>
-In-Reply-To: <67625@nixpkgs.nixlore.dev>
-References: <67625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotierone: 1.4.2 -> 1.4.4
+Date: Wed, 28 Aug 2019 20:11:25 +0000
+Message-ID: <67648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67625#issuecomment-525896637
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67648
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also packaged [gnome-firmware-updater](https://blogs.gnome.org/hughsie/2019/08/28/gnome-firmware-updater/): https://github.com/jtojnar/nixpkgs/tree/gnome-firmware-updater
-But it is probably not suitable for inclusion yet.
+###### Motivation for this change
+Update for latest version. See: https://github.com/zerotier/ZeroTierOne/releases/tag/1.4.4
+Note the license change to BSL 1.1.
+
+Tested working with my zerotier network.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @sjmackenzie @zimbatm @ehmry @obadz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67648
+base-commit: b602b5c06710e555776d4ae8765688f1665284f9
