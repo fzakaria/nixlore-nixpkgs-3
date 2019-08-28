@@ -1,35 +1,54 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Vika" <kisik21@fireburn.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lr: add myself (@kisik21) as maintainer
-Date: Wed, 28 Aug 2019 17:26:47 +0000
-Message-ID: <67642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lr: add myself (@kisik21) as maintainer
+Date: Wed, 28 Aug 2019 17:26:48 +0000
+Message-ID: <67642.patch.cd7142b28863@nixpkgs.nixlore.dev>
+In-Reply-To: <67642@nixpkgs.nixlore.dev>
+References: <67642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67642/commits/cd7142b2886356c49765352bb43a1ab81dc0d767
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As an answer to #67638, I'm adopting this package, adding myself as a maintainer.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-There was no maintainer before me, so... do I need to do that to myself? :smile:
-
+As an answer to #67638, I'm adopting this package, adding myself as a
+maintainer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67642
-base-commit: 58fd72f3e996856d5a4ba21ae25f87a82fe3e5dc
+ maintainers/maintainer-list.nix  | 10 ++++++++++
+ pkgs/tools/system/lr/default.nix |  2 +-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index aca54c9f1023..7db37f7f1f10 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6640,6 +6640,16 @@
+     githubId = 5837359;
+     name = "Adrian Pistol";
+   };
++  vika_nezrimaya = {
++    email = "vika@fireburn.ru";
++    github = "kisik21";
++    githubId = 7953163;
++    name = "Vika Shleina";
++    keys = [{
++      longkeyid = "rsa4096/0x5402B9B5497BACDB";
++      fingerprint = "A03C D09C 36CF D9F6 1ADF  AF11 5402 B9B5 497B ACDB";
++    }];
++  };
+   vinymeuh = {
+     email = "vinymeuh@gmail.com";
+     github = "vinymeuh";
+diff --git a/pkgs/tools/system/lr/default.nix b/pkgs/tools/system/lr/default.nix
+index 38fe1e6347f9..39cd429e1f93 100644
+--- a/pkgs/tools/system/lr/default.nix
++++ b/pkgs/tools/system/lr/default.nix
+@@ -18,6 +18,6 @@ stdenv.mkDerivation rec {
+     description = "List files recursively";
+     license = licenses.mit;
+     platforms = platforms.all;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ vika_nezrimaya ];
+   };
+ }
