@@ -1,13 +1,13 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Ensure blas produces pkg config files
-Date: Wed, 28 Aug 2019 15:38:15 +0000
-Message-ID: <67629.rc318652373@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2019 15:49:10 +0000
+Message-ID: <67629.rc318658292@nixpkgs.nixlore.dev>
 In-Reply-To: <67629.rc318636435@nixpkgs.nixlore.dev>
 References: <67629@nixpkgs.nixlore.dev> <67629.rc318636435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67629#discussion_r318652373
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67629#discussion_r318658292
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Write pkgconfig aliases. Upstream report:
 > +    # https://github.com/xianyi/OpenBLAS/issues/1740
 
-I think the discussion in that ticket is quite useful even though it is talking about `openblas`. I can remove the comment if that is going to stop this being accepted.
+I actually find the comment misleading since blas and openblas are from very different sources.
