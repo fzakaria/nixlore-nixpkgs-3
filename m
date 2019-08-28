@@ -1,22 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Access system level option from profile level overlays
-Date: Wed, 28 Aug 2019 21:11:23 +0000
-Message-ID: <67636.c525924315@nixpkgs.nixlore.dev>
-In-Reply-To: <67636@nixpkgs.nixlore.dev>
-References: <67636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
+Date: Wed, 28 Aug 2019 21:14:41 +0000
+Message-ID: <67643.c525925348@nixpkgs.nixlore.dev>
+In-Reply-To: <67643@nixpkgs.nixlore.dev>
+References: <67643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67636#issuecomment-525924315
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#issuecomment-525925348
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![Screenshot from 2019-08-28 17 08 19](https://user-images.githubusercontent.com/28888242/63892799-74a96480-c9b6-11e9-8252-fb3348666d1f.png)
+@ajs124 ~It looks like the game requires pulseaudio~. After removing ``hardware.pulseaudio.enable = true`` from my ``configuration.nix`` I ran into the following problem:
 
-For `nix repl` you'd need to use `nix repl "<nixpkgs/nixos>"` to bring in the current nixos config.
+![Screenshot from 2019-08-28 17:13:13](https://user-images.githubusercontent.com/382041/63893043-247ed200-c9b7-11e9-852a-f73f894d8e57.png)
 
-> idk something like being able to define shared.isMyDesktopPc or shared.anything
-and access it from anywhere (nix-env overlays) would also be nice
-
-That sounds like nixos modules, and `shared.isMyDesktopPc` is an option that you could access. It would have differing values depending on which value a host has declared. You could access that value from `config`.
+I had the same issue before adding alsaLib, so I'll try to see if the game tries to load some other library when pulseaudio is not available.
