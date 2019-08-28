@@ -1,15 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unmaintained Packages
-Date: Wed, 28 Aug 2019 20:34:32 +0000
-Message-ID: <67638.c525911451@nixpkgs.nixlore.dev>
-In-Reply-To: <67638@nixpkgs.nixlore.dev>
-References: <67638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.ghc881.unordered-containers: remove broken override
+Date: Wed, 28 Aug 2019 20:40:08 +0000
+Message-ID: <67650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67638#issuecomment-525911451
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67650
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did try this [approach](https://gist.github.com/markuskowa/c62ab264b4db6d084372f02c5a023aea), which yields a longer [list](https://gist.github.com/markuskowa/e5c05ea01814aec11a404ecc256350a4) (includes some false positives such as automatically generated derviations).
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67650
+base-commit: 33b67761be99c21b151b9a3b8c5c8bd6398671a9
