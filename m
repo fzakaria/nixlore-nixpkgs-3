@@ -1,21 +1,28 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yubikey-manager-qt: build using Qt mkDerivation
-Date: Wed, 28 Aug 2019 17:05:05 +0000
-Message-ID: <67613.c525834785@nixpkgs.nixlore.dev>
-In-Reply-To: <67613@nixpkgs.nixlore.dev>
-References: <67613@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2019 17:08:34 +0000
+Message-ID: <67613.rc318694625@nixpkgs.nixlore.dev>
+In-Reply-To: <67613.patch.08d3c59d2084@nixpkgs.nixlore.dev>
+References: <67613@nixpkgs.nixlore.dev> <67613.patch.08d3c59d2084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67613#issuecomment-525834785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67613#discussion_r318694625
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Though I'm wondering this, does the shebang get corrected before it gets embedded?
-> > If not that would introduce an impurity relying on python being in the environment.
-> 
-> I don't think the shebang is in any way relevant, since the file is never unpacked on disc for a shell to consume. It is directly called by the embedded interpreter.
+> diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+> @@ -27,30 +24,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +    substituteInPlace ykman-gui/deployment.pri \
+> +      --replace /usr/bin $out/bin
+>    '';
+>  
+> -  buildInputs = [ pythonPackages.python qtbase qtgraphicaleffects qtquickcontrols qtquickcontrols2 pyotherside ];
+> +  buildInputs = [ python3Packages.python qtbase qtgraphicaleffects qtquickcontrols qtquickcontrols2 pyotherside ];
+> +
+> +  nativeBuildInputs = [ python3Packages.wrapPython qmake ];
 
-Ahh, I guess it's used as a module 
-* https://github.com/Yubico/yubikey-manager-qt/blob/00f11afa3b882e7568a286cd93a79352312b13ad/ykman-gui/qml/YubiKey.qml#L73
+`wrapPython` isn't going to do anything to the files in this package.
+You could however get it to apply its sed expression to the `ykman-cli.py` file, and then I think you shouldn't need the `PYTHONPATH` wrapper.
