@@ -1,47 +1,38 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] cabal-install: override native Cabal version on older compilers
-Date: Wed, 28 Aug 2019 15:58:54 +0000
-Message-ID: <67635.patch.2e08ac73ca00@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] configuration-ghc-8.8.x.nix: cosmetic
+Date: Wed, 28 Aug 2019 15:58:55 +0000
+Message-ID: <67635.patch.995d0782f523@nixpkgs.nixlore.dev>
 In-Reply-To: <67635@nixpkgs.nixlore.dev>
 References: <67635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67635/commits/2e08ac73ca0098bf6dead801631c909d3a6b8e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67635/commits/995d0782f523bab0ed4e83fed84c74fedcddbe0d
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 3 +++
- pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 3 +++
- 2 files changed, 6 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index eba62c95be92..0919292d44a5 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -40,6 +40,9 @@ self: super: {
-   unix = null;
-   xhtml = null;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index 0ba27168ce41..2209f5707323 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -50,6 +50,7 @@ self: super: {
+   doctest = doJailbreak super.doctest;
+   hashable = doJailbreak super.hashable;
+   hashable-time = doJailbreak super.hashable-time;
++  hledger-lib = doJailbreak super.hledger-lib;  # base >=4.8 && <4.13, easytest >=0.2.1 && <0.3
+   integer-logarithms = doJailbreak super.integer-logarithms;
+   lucid = doJailbreak super.lucid;
+   parallel = doJailbreak super.parallel;
+@@ -59,7 +60,6 @@ self: super: {
+   tasty-expected-failure = doJailbreak super.tasty-expected-failure;
+   test-framework = doJailbreak super.test-framework;
+   th-lift = self.th-lift_0_8_0_1;
+-  hledger-lib = doJailbreak super.hledger-lib;  # base >=4.8 && <4.13, easytest >=0.2.1 && <0.3
  
-+  # Needs Cabal 3.0.x.
-+  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_0_0_0; });
-+
-   # Restricts aeson to <1.4
-   # https://github.com/purescript/purescript/pull/3537
-   purescript = doJailbreak super.purescript;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index 4e70648b71a0..4addc834040a 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -41,6 +41,9 @@ self: super: {
-   unix = null;
-   xhtml = null;
- 
-+  # Needs Cabal 3.0.x.
-+  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_0_0_0; });
-+
-   # https://github.com/tibbe/unordered-containers/issues/214
-   unordered-containers = dontCheck super.unordered-containers;
- 
+   # These packages don't work and need patching and/or an update.
+   primitive = overrideSrc (doJailbreak super.primitive) {
