@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripasso-cursive: init unstable at 2019-08-27
-Date: Wed, 28 Aug 2019 12:25:03 +0000
-Message-ID: <67402.merged.1566995103@nixpkgs.nixlore.dev>
-In-Reply-To: <67402@nixpkgs.nixlore.dev>
-References: <67402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] dhall-json: fix build
+Date: Wed, 28 Aug 2019 13:26:45 +0000
+Message-ID: <67438.c525744597@nixpkgs.nixlore.dev>
+In-Reply-To: <67438@nixpkgs.nixlore.dev>
+References: <67438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67402
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67438#issuecomment-525744597
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb0189c1dc2454bb9dd88b2739f986d3d0cef526.
+Thanks a lot for this information!  So it sounds like the `haskell-updates` branch should always be used for changes to `configuration-hackage2nix.yaml`, and it general it should also be used for any changes in the files in `pkgs/development/haskell-modules/`.
