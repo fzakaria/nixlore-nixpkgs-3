@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evtest-qt: use qt5's mkDerivation
-Date: Wed, 28 Aug 2019 13:00:01 +0000
-Message-ID: <67614.merged.1566997201@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2019 13:01:09 +0000
+Message-ID: <67614.c525734463@nixpkgs.nixlore.dev>
 In-Reply-To: <67614@nixpkgs.nixlore.dev>
 References: <67614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67614
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67614#issuecomment-525734463
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ae9d16c07df86c9f6ab93ff40ade85d3d6a662e.
+Thanks for the quick merge
