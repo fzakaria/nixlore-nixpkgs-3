@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.ClusterSSH: init at 4.13.2
-Date: Tue, 27 Aug 2019 10:05:03 +0000
-Message-ID: <48857.closed.1566900303@nixpkgs.nixlore.dev>
-In-Reply-To: <48857@nixpkgs.nixlore.dev>
-References: <48857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xrdp: allow extra keymap files to be installed
+Date: Wed, 28 Aug 2019 11:56:18 +0000
+Message-ID: <48932.c525711608@nixpkgs.nixlore.dev>
+In-Reply-To: <48932@nixpkgs.nixlore.dev>
+References: <48932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48857
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48932#issuecomment-525711608
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@volth: Does this pr need any changes?
