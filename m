@@ -1,42 +1,35 @@
-From: "Imuli" <i@imu.li>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fly: 5.3.0 -> 5.4.1
-Date: Wed, 28 Aug 2019 15:50:59 +0000
-Message-ID: <67633.patch.96b1e36ea1ed@nixpkgs.nixlore.dev>
-In-Reply-To: <67633@nixpkgs.nixlore.dev>
-References: <67633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ensure blas produces pkg config files
+Date: Wed, 28 Aug 2019 15:52:34 +0000
+Message-ID: <67629.rc318660015@nixpkgs.nixlore.dev>
+In-Reply-To: <67629.patch.5a14342ce163@nixpkgs.nixlore.dev>
+References: <67629@nixpkgs.nixlore.dev> <67629.patch.5a14342ce163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67633/commits/96b1e36ea1ed41d7dc7dd2f6faa2c80145384b29
-X-GitHub-Login: imuli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67629#discussion_r318660015
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/fly/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/science/math/blas/default.nix b/pkgs/development/libraries/science/math/blas/default.nix
+> @@ -44,6 +44,19 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # This is a copy from openblas/default.nix
+> +    mkdir $out/lib/pkgconfig
+> +    for alias in blas cblas lapack; do
+> +      cat <<EOF > $out/lib/pkgconfig/$alias.pc
+> +Name: $alias
+> +Version: ${version}
+> +Description: $alias provided by the BLAS package.
+> +Cflags: -I$out/include
 
-diff --git a/pkgs/development/tools/continuous-integration/fly/default.nix b/pkgs/development/tools/continuous-integration/fly/default.nix
-index 47af70b37029..3f394472c40f 100644
---- a/pkgs/development/tools/continuous-integration/fly/default.nix
-+++ b/pkgs/development/tools/continuous-integration/fly/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fly";
--  version = "5.3.0";
-+  version = "5.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "concourse";
-     repo = "concourse";
-     rev = "v${version}";
--    sha256 = "06ns98k47nafhkkj7gkmxp7msn4ssypyss6ll0fm6380vq2cavnj";
-+    sha256 = "15lkhdvxqcryn5k7qflkby666ddj66gpqzga13yxjgjjp7zx2mi3";
-   };
- 
--  modSha256 = "11rnlmn5hp9nsgkmd716dsjmkr273035j9gzfhjxjsfpiax60i0a";
-+  modSha256 = "0wz0v7w2di23cvqpg35zzqs2hvsbjgcrl7pr90ymmpsspq97fkf7";
- 
-   subPackages = [ "fly" ];
- 
+Since `blas` is a simple Fortran library it does not have includes. This is the complete file listing of `nix-build -A blas`:
+```
+result/
+result/lib
+result/lib/libblas.so.3
+result/lib/libblas.so.3.8.0
+result/lib/libblas.so
+result/lib/libblas.a
+```
