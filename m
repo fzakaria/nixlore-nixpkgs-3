@@ -1,33 +1,56 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] haskell-HTTP: drop obsolete patches for ghc 8.8.x
-Date: Wed, 28 Aug 2019 15:58:51 +0000
-Message-ID: <67635.patch.5137dc389ac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] haskell-resolv: add overrides for older compilers
+Date: Wed, 28 Aug 2019 15:58:52 +0000
+Message-ID: <67635.patch.a9dd9c7c2f19@nixpkgs.nixlore.dev>
 In-Reply-To: <67635@nixpkgs.nixlore.dev>
 References: <67635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67635/commits/5137dc389ac893d459f152399698266f84e31639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67635/commits/a9dd9c7c2f1900db1808debe3b465bf15b63652c
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix    | 1 +
+ pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 3 +++
+ pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 3 +++
+ 3 files changed, 7 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 07e23d4782b7..2413c5926601 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -119,10 +119,6 @@ self: super: {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/optparse-applicative-0.14.3.0.patch";
-     sha256 = "068sjj98jqiq3h8h03mg4w2pa11q8lxkx2i4lmxivq77xyhlwq3y";
-   });
--  HTTP = appendPatch (doJailbreak super.HTTP) (pkgs.fetchpatch {
--    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/HTTP-4000.3.13.patch";
--    sha256 = "1fadi529x7dnmbfmls5969qfn9d4z954nc4lbqxmrwgirphkpmn4";
--  });
-   hackage-security = appendPatch (doJailbreak super.hackage-security) (pkgs.fetchpatch {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hackage-security-0.5.3.0.patch";
-     sha256 = "0l8x0pbsn18fj5ak5q0g5rva4xw1s9yc4d86a1pfyaz467b9i5a4";
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9fcc18ab2b02..f0e53b97266a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1005,6 +1005,7 @@ self: super: {
+ 
+   # https://github.com/haskell-hvr/resolv/issues/1
+   resolv = dontCheck super.resolv;
++  resolv_0_1_1_2 = dontCheck super.resolv_0_1_1_2;
+ 
+   # spdx 0.2.2.0 needs older tasty
+   # was fixed in spdx master (4288df6e4b7840eb94d825dcd446b42fef25ef56)
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index e8c138e594cd..eba62c95be92 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -76,4 +76,7 @@ self: super: {
+   aeson = addBuildDepend super.aeson self.contravariant;
+   base-compat-batteries = addBuildDepend super.base-compat-batteries self.contravariant;
+ 
++  # Newer versions don't compile.
++  resolv = self.resolv_0_1_1_2;
++
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+index 8d0582a8d067..4e70648b71a0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+@@ -88,4 +88,7 @@ self: super: {
+     version = "0.8.6.0-pre-release";
+   };
+ 
++  # Newer versions don't compile.
++  resolv = self.resolv_0_1_1_2;
++
+ }
