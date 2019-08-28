@@ -1,37 +1,15 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot-pigeonhole: 0.5.7.1 -> 0.5.7.2 (CVE-2019-11500)
-Date: Wed, 28 Aug 2019 16:05:02 +0000
-Message-ID: <67637.patch.46ff96c05b24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot-pigeonhole: 0.5.7.1 -> 0.5.7.2 (CVE-2019-11500)
+Date: Wed, 28 Aug 2019 16:06:43 +0000
+Message-ID: <67637.c525813171@nixpkgs.nixlore.dev>
 In-Reply-To: <67637@nixpkgs.nixlore.dev>
 References: <67637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67637/commits/46ff96c05b24fe5f7b82ff0f188d367bb84bc40c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67637#issuecomment-525813171
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a followup on #67623
----
- pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index 3d0f921409c6..dce0b9174092 100644
---- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "dovecot-pigeonhole-${version}";
--  version = "0.5.7.1";
-+  version = "0.5.7.2";
- 
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/2.3/dovecot-2.3-pigeonhole-${version}.tar.gz";
--    sha256 = "0a10mam68pmdh3fw8fnv5jff6xj1k770hvadym2c39vm3x6b4w1j";
-+    sha256 = "1c0ijjmdskxydmvfk8ixxgg8ndnxx1smvycbp7jjd895a9f0r7fm";
-   };
- 
-   buildInputs = [ dovecot openssl ];
+cc @tokudan
