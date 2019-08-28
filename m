@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strawberry: init at 0.6.3
-Date: Wed, 28 Aug 2019 13:40:13 +0000
-Message-ID: <67605.c525749930@nixpkgs.nixlore.dev>
-In-Reply-To: <67605@nixpkgs.nixlore.dev>
-References: <67605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fwupd:_1.2.8_=E2=86=92_1.2.10?=
+Date: Wed, 28 Aug 2019 13:45:12 +0000
+Message-ID: <67625.c525752112@nixpkgs.nixlore.dev>
+In-Reply-To: <67625@nixpkgs.nixlore.dev>
+References: <67625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67605#issuecomment-525749930
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67625#issuecomment-525752112
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would run nix-review but it's trying to run a mass rebuild so I might try again when nixpkgs moves forwards
-
-This touches  `taglib` so it's likely you have to rebuild gstreamer.
+Still building the polkit fix. fwupd builds extremely slow while I am also building #67596.
