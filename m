@@ -1,17 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
-Date: Wed, 28 Aug 2019 20:55:13 +0000
-Message-ID: <67643.c525918906@nixpkgs.nixlore.dev>
-In-Reply-To: <67643@nixpkgs.nixlore.dev>
-References: <67643@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fwupd:_1.2.8_=E2=86=92_1.2.10?=
+Date: Wed, 28 Aug 2019 20:55:36 +0000
+Message-ID: <67625.c525919032@nixpkgs.nixlore.dev>
+In-Reply-To: <67625@nixpkgs.nixlore.dev>
+References: <67625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#issuecomment-525918906
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67625#issuecomment-525919032
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to get it working without any patches using ``steam-run``. From there I just added libraries and other fixes until it matched the behaviour with ``steam-run``.
+> There will be a new release soon so we might want to wait [fwupd/fwupd#1320](https://github.com/fwupd/fwupd/issues/1320)
 
-Hopefully once you have it running it'll be more stable. It's been pretty stable for me once I worked out the issues.
+Sounds fine by me, we should be sure to have it in the release though.
