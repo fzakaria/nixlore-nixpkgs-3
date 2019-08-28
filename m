@@ -1,38 +1,37 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] rl-1909: add note about Xfce 4.14
-Date: Wed, 28 Aug 2019 21:45:54 +0000
-Message-ID: <67657.patch.722746c0567e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] dovecot-pigeonhole: 0.5.7.1 -> 0.5.7.2 (CVE-2019-11500)
+Date: Wed, 28 Aug 2019 21:45:55 +0000
+Message-ID: <67657.patch.46ff96c05b24@nixpkgs.nixlore.dev>
 In-Reply-To: <67657@nixpkgs.nixlore.dev>
 References: <67657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67657/commits/722746c0567e5e0a104aca79637e07019a66a5d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67657/commits/46ff96c05b24fe5f7b82ff0f188d367bb84bc40c
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a followup on #67623
 ---
- nixos/doc/manual/release-notes/rl-1909.xml | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 6493bb995967..2111b25930e7 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -48,6 +48,15 @@
-      To gain root privileges use <literal>sudo -i</literal> without a password.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      We've updated to Xfce 4.14, which brings a new module <option>services.xserver.desktopManager.xfce4-14</option>.
-+      If you'd like to upgrade, please switch from the <option>services.xserver.desktopManager.xfce</option> module as it
-+      will be deprecated in a future release. They're incompatibilities with the current Xfce module; it doesn't support
-+      <option>thunarPlugins</option> and it isn't recommended to use <option>services.xserver.desktopManager.xfce</option>
-+      and <option>services.xserver.desktopManager.xfce4-14</option> simultaneously or to downgrade from Xfce 4.14 after upgrading.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+index 3d0f921409c6..dce0b9174092 100644
+--- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
++++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+@@ -2,11 +2,11 @@
  
+ stdenv.mkDerivation rec {
+   name = "dovecot-pigeonhole-${version}";
+-  version = "0.5.7.1";
++  version = "0.5.7.2";
+ 
+   src = fetchurl {
+     url = "https://pigeonhole.dovecot.org/releases/2.3/dovecot-2.3-pigeonhole-${version}.tar.gz";
+-    sha256 = "0a10mam68pmdh3fw8fnv5jff6xj1k770hvadym2c39vm3x6b4w1j";
++    sha256 = "1c0ijjmdskxydmvfk8ixxgg8ndnxx1smvycbp7jjd895a9f0r7fm";
+   };
+ 
+   buildInputs = [ dovecot openssl ];
