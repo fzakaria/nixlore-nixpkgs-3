@@ -1,27 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verifpal: init at 0.2
-Date: Wed, 28 Aug 2019 20:21:36 +0000
-Message-ID: <67607.rc318773975@nixpkgs.nixlore.dev>
-In-Reply-To: <67607.rc318457201@nixpkgs.nixlore.dev>
-References: <67607@nixpkgs.nixlore.dev> <67607.rc318457201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
+Date: Wed, 28 Aug 2019 20:23:13 +0000
+Message-ID: <67643.c525907449@nixpkgs.nixlore.dev>
+In-Reply-To: <67643@nixpkgs.nixlore.dev>
+References: <67643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67607#discussion_r318773975
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#issuecomment-525907449
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pigeon/default.nix b/pkgs/development/tools/pigeon/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    repo = "pigeon";
-> +    rev = "f3db42a662eded7550fc7cd11605d05311dfa30f";
-> +    sha256 = "1n0zqidwbqqfslrirpbqw14ylgiry6ggcp9ll4h8rf1chqwk6dhv";
-> +  };
-> +
-> +  meta = {
-> +    homepage = "https://github.com/mna/pigeon";
-> +    description = "a PEG parser generator for Go";
+@ajs124 It looks like you launched the game before without the ``libXrandr`` runtime dependency and it's disabled native resolution detection. I had the hardest time trying to figure out how to get the game running because of this:
 
-fixed, thanks!
+![Screenshot from 2019-08-28 18:07:23](https://user-images.githubusercontent.com/382041/63895978-bfc77580-c9be-11e9-89ca-48fb7fc676a5.png)
+
+Try updating `/home/andy/.config/unity3d/srylain Inc_/Clone Hero/prefs` so that `Screenmanager Resolution Use Native` is ``1`` instead of ``0``.
