@@ -1,13 +1,13 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Wed, 28 Aug 2019 02:04:04 +0000
-Message-ID: <60788.rc318365104@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2019 07:22:15 +0000
+Message-ID: <60788.rc318427005@nixpkgs.nixlore.dev>
 In-Reply-To: <60788.rc318263624@nixpkgs.nixlore.dev>
 References: <60788@nixpkgs.nixlore.dev> <60788.rc318263624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r318365104
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r318427005
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +        cd ${pkgs.mastodon}
 > +        rake db:migrate
 
-i'm concerned that some mastodon releases have other upgrade steps that aren't covered with a simple automatic `db:migrate`. maybe this should be left to the user?
+As soon as tootctl works, I will add a "cache clear" call. This should be sufficient for 99% of the releases. The mastodon releases page lists the following steps for a major release:
+ - Install dependencies - done by Nix
+ - Run database migrations - done by mastodon-init-db.service
+ - Precompile the assets - done by Nix
+ - Restart all Mastodon processes - done by the activate script
+ - Clear cache - this is what we are still missing
