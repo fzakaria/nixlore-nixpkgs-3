@@ -1,15 +1,30 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 12.2.7 -> 14.2.1
-Date: Tue, 27 Aug 2019 15:16:00 +0000
-Message-ID: <65470.c525348878@nixpkgs.nixlore.dev>
-In-Reply-To: <65470@nixpkgs.nixlore.dev>
-References: <65470@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Wed, 28 Aug 2019 07:35:11 +0000
+Message-ID: <65399.c525621888@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65470#issuecomment-525348878
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-525621888
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The two of you use it actively and I'll be okay with your decision. However, it looks like the dashboard is now enabled by default -- is that safe? I don't recall whether the interface is protected initially or whether it even matters. Other than that: Are any release notes required?
+There is an issue with variables added to ```qtWrapperArgs``` not being expanded properly.
+
+In case of a ```gstreamer``` application, this doesn't work:
+
+```nix
+  qtWrapperArgs = [
+    "--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : $GST_PLUGIN_SYSTEM_PATH_1_0"
+  ];
+```
+
+Where as this does:
+
+```nix
+postInstall = ''
+  qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : $GST_PLUGIN_SYSTEM_PATH_1_0)
+'';
