@@ -1,21 +1,40 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] dhall-json: fix build
-Date: Tue, 27 Aug 2019 23:29:01 +0000
-Message-ID: <67438.c525522019@nixpkgs.nixlore.dev>
-In-Reply-To: <67438@nixpkgs.nixlore.dev>
-References: <67438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
+Date: Wed, 28 Aug 2019 04:20:05 +0000
+Message-ID: <67187.c525577745@nixpkgs.nixlore.dev>
+In-Reply-To: <67187@nixpkgs.nixlore.dev>
+References: <67187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67438#issuecomment-525522019
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-525577745
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pinging @peti for this, but as far as my understanding goes:
+Note that if you do this atm, its still using the old 1.5.1 code.
 
-I think `haskell-updates` should only be used for updates that influence Haskell package builds, like the `configuration-*` files or `generic-builder.nix`. On that branch hackage2nix will get run with `configuration-hackage2nix.yaml` to regenerate `hackage-packages.nix`, which then gets used [by hydra](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates#tabs-evaluations) to build everything (with potential fixes in `configuration-*.nix` files), whose results then get used to mark packages as broken, which in turn then `configuration-hackage2nix.yaml` again.
+On 28 August 2019 01:29:33 GMT+10:00, Jon <notifications@github.com> wrote:
+>@tdenniston if you want to experiment locally, you can follow these
+>steps:
+>
+>- install nixpkgs: https://nixos.org/nix/download.html
+>- then do:
+>```
+>git clone git@github.com:NixOS/nixpkgs.git
+>cd nixpkgs
+>git fetch pull/67187/head:tiledb   # fetch this PR and assign it to the
+>branch  tiledb
+>git checkout tiledb
+>nix-build -A tiledb
+>```
+>nixpkgs will pull down or build all of your dependencies, then attempt
+>to build the tiledb package.
+>
+>--
+>You are receiving this because you were mentioned.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-525354950
 
-And doing this on a separate branch allows Haskell updates to be bunched together so they can be fixed up if necessary and be built by hydra before merging to master
-
-While I guess updates to these files in `master` would also make it to that branch eventually, this might be annoying with merge conflicts, it might take a while for it to apply (if you change `configuration-hackage2nix.nix`), and the changes might make some packages not be cached for some time (since hydra doesn't build haskell changes in master I don't think).
+--
+Sent from my Android device with K-9 Mail. Please excuse my brevity.
