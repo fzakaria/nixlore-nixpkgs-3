@@ -1,30 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fire: 0.1.3 -> 0.2.1
-Date: Wed, 28 Aug 2019 18:10:02 +0000
-Message-ID: <67571.r281010590@nixpkgs.nixlore.dev>
-In-Reply-To: <67571@nixpkgs.nixlore.dev>
-References: <67571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2p: 0.9.41 -> 0.9.42
+Date: Wed, 28 Aug 2019 18:13:31 +0000
+Message-ID: <67641.rc318723073@nixpkgs.nixlore.dev>
+In-Reply-To: <67641.rc318716307@nixpkgs.nixlore.dev>
+References: <67641@nixpkgs.nixlore.dev> <67641.rc318716307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67571#pullrequestreview-281010590
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67641#discussion_r318723073
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/i2p/default.nix b/pkgs/tools/networking/i2p/default.nix
+> @@ -1,13 +1,16 @@
+>  { stdenv, ps, coreutils, fetchurl, jdk, jre, ant, gettext, which }:
+>  
+>  let wrapper = stdenv.mkDerivation rec {
+> -  name = "wrapper-${version}";
+> +  pname = "wrapper";
 
-Odd, I was able to run the tests without needing the enum module
-
-`nix-review` passes on NixOS
-diff LGTM (Although, it should apply Isix's fixes)
-leaf package
-
-```
-[4 built, 15 copied (10.3 MiB), 1.7 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67571
-2 package were build:
-python27Packages.fire python37Packages.fire
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Maybe it's a good idea to move Java Service Wrapper into a separate package.
