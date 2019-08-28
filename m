@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.{zed,lambdaTerm,utop}: update
-Date: Wed, 28 Aug 2019 06:36:58 +0000
-Message-ID: <67168.merged.1566974218@nixpkgs.nixlore.dev>
-In-Reply-To: <67168@nixpkgs.nixlore.dev>
-References: <67168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] dhall-json: fix build
+Date: Wed, 28 Aug 2019 07:45:04 +0000
+Message-ID: <67438.c525625111@nixpkgs.nixlore.dev>
+In-Reply-To: <67438@nixpkgs.nixlore.dev>
+References: <67438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67168
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67438#issuecomment-525625111
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7387ad383926b37f40aa3a87e5383b7765e1448.
+@Infinisil's explanation in https://github.com/NixOS/nixpkgs/pull/67438#issuecomment-525522019 is exactly right. Manual changes to `hackage-packages.nix` in `master` may cause merge errors on `haskell-updates` that break the automatic scripts and should be avoided. Generally speaking, changes to `configuration-hackage2nix.yaml` almost always need to be merged to `haskell-updates` to achieve the correct effect.
