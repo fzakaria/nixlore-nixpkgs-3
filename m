@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Tue, 27 Aug 2019 21:48:26 +0000
-Message-ID: <60788.rc318311760@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2019 02:04:04 +0000
+Message-ID: <60788.rc318365104@nixpkgs.nixlore.dev>
 In-Reply-To: <60788.rc318263624@nixpkgs.nixlore.dev>
 References: <60788@nixpkgs.nixlore.dev> <60788.rc318263624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r318311760
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r318365104
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        cd ${pkgs.mastodon}
 > +        rake db:migrate
 
-I think this is a question of state management, which is not really dealt with by Nix. The same problem exists for all stateful data on the system (it can not be rolled back unless the user has a backup). Maybe a note in the docs would be good to remind users of that.
+i'm concerned that some mastodon releases have other upgrade steps that aren't covered with a simple automatic `db:migrate`. maybe this should be left to the user?
