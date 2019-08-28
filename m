@@ -1,57 +1,22 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kakounePlugins: Add 5 kakoune plugins
-Date: Wed, 28 Aug 2019 13:24:46 +0000
-Message-ID: <67593.rc318577710@nixpkgs.nixlore.dev>
-In-Reply-To: <67593.patch.16e0743e6087@nixpkgs.nixlore.dev>
-References: <67593@nixpkgs.nixlore.dev> <67593.patch.16e0743e6087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] haskell: get cabal-install 3.0.0.0 building on ghc-8.6.5 and ghc-8.8.1
+Date: Wed, 28 Aug 2019 13:28:51 +0000
+Message-ID: <67624.rc318579902@nixpkgs.nixlore.dev>
+In-Reply-To: <67624.patch.f88e075bae43@nixpkgs.nixlore.dev>
+References: <67624@nixpkgs.nixlore.dev> <67624.patch.f88e075bae43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67593#discussion_r318577710
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67624#discussion_r318579902
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/kakoune/plugins/kak-fzf.nix b/pkgs/applications/editors/kakoune/plugins/kak-fzf.nix
-> @@ -0,0 +1,37 @@
-> +{ stdenv, fetchFromGitHub, fzf, skim, implBin ? "fzf" }:
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+> @@ -109,13 +96,21 @@ self: super: {
+>      url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/cabal-doctest-1.0.6.patch";
+>      sha256 = "0735mkxhv557pgnfvdjakkw9r85l5gy28grdwg929m26ghbf9s8j";
+>    });
+> -  QuickCheck = appendPatch super.QuickCheck (pkgs.fetchpatch {
 
-I think this might be brittle - we might have an `implBin` attribute on `pkgs` some day, breaking this.   I've seen `config` or `configure` for this, defaulting to a map.   e.g.:
-
-```nix
-{ stdenv, fetchFromGitHub, configure ? { package = null; } }:
-
-let fzfPackage = configure.package or fzf;
-in
-# ...
-```
-
-But I think there might be a cleaner idea.  Since it's already called `fzf.kak`, just allow overriding `fzf`, replacing it with `skim`:
-
-```nix
-{ stdenv, fetchFromGiHub, fzf }:
-
-
-# ...
-{
-  # ...
-  configurePhase = ''
-    if [[ -x "${fzf}/bin/fzf" ]]; then
-      fzfImpl='${fzf}/bin/fzf'
-    else
-      fzfImpl='${fzf}/bin/sk'
-    fi
-    substituteInPlace rc/fzf.kak \
-      --replace \'fzf\' \'"$fzfImpl"\'
-  '';
-}
-```
-
-This would allow an overlay:
-```nix
-super: self: {
-  kakounePackages = super.kakounePackages // {
-    kak-fzf = super.kak-fzf.override { fzf = self.skim; };
-  };
-}
-```
+This QuickCheck patch is no longer needed because hackage-packages.nix has a recent version of QuickCheck.
