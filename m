@@ -1,51 +1,42 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "Dominic Steinitz" <dominic@steinitz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Ensure blas produces pkg config files
-Date: Wed, 28 Aug 2019 14:35:38 +0000
-Message-ID: <67629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Ensure blas produces pkg config files
+Date: Wed, 28 Aug 2019 14:35:39 +0000
+Message-ID: <67629.patch.d22bb472de2d@nixpkgs.nixlore.dev>
+In-Reply-To: <67629@nixpkgs.nixlore.dev>
+References: <67629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67629/commits/d22bb472de2d7e48c56db5bab440f3c39df6bb57
 X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some Haskell packages use `PkgConfig-Depends: blas` and currently the `blas` package doesn't produce these.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-
-I tried to use this but
-```
-nix-shell -I nixpkgs=~/nixpkgs -p nix-review --run "nix-review wip"
-...
-Has to be execute from nixpkgs repository
-```
-and
-```
-nix-shell -p nix-review --run "nix-review wip"
-error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I), at (string):1:13
-```
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
-There doesn't seem to be a maintainer (at least I couldn't find one in the `default.nix`)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67629
-base-commit: b6d906732c823b0e5f55b3a9309a9cc120c977aa
+ .../libraries/science/math/blas/default.nix         | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/libraries/science/math/blas/default.nix b/pkgs/development/libraries/science/math/blas/default.nix
+index 286be260052b..5419088de20a 100644
+--- a/pkgs/development/libraries/science/math/blas/default.nix
++++ b/pkgs/development/libraries/science/math/blas/default.nix
+@@ -44,6 +44,19 @@ stdenv.mkDerivation rec {
+     install ${dashD} -m755 libblas.so.${version} "$out/lib/libblas.so.${version}"
+     ln -s libblas.so.${version} "$out/lib/libblas.so.3"
+     ln -s libblas.so.${version} "$out/lib/libblas.so"
++    # Write pkgconfig aliases. Upstream report:
++    # https://github.com/xianyi/OpenBLAS/issues/1740
++    # This is a copy from openblas/default.nix
++    mkdir $out/lib/pkgconfig
++    for alias in blas cblas lapack; do
++      cat <<EOF > $out/lib/pkgconfig/$alias.pc
++Name: $alias
++Version: ${version}
++Description: $alias provided by the BLAS package.
++Cflags: -I$out/include
++Libs: -L$out/lib -lblas
++EOF
++    done
+   '';
+ 
+   preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
