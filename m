@@ -1,67 +1,17 @@
-From: "hauleth" <hauleth@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: telepresence doesn't build due to fuse dependency
-Date: Tue, 27 Aug 2019 14:55:32 +0000
-Message-ID: <57680.c525339456@nixpkgs.nixlore.dev>
-In-Reply-To: <57680@nixpkgs.nixlore.dev>
-References: <57680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] mpd: 0.20.13 -> 0.21.16
+Date: Wed, 28 Aug 2019 15:09:16 +0000
+Message-ID: <57608.c525789040@nixpkgs.nixlore.dev>
+In-Reply-To: <57608@nixpkgs.nixlore.dev>
+References: <57608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57680#issuecomment-525339456
-X-GitHub-Login: hauleth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57608#issuecomment-525789040
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got something like that:
+@tobim I will do that as soon as possible (I'm travelling right now).
 
-```nix
-  sshfs-fuse = stdenv.mkDerivation rec {
-    version = "2.10";
-    name = "sshfs-osxfuse-${version}";
-
-    src = fetchzip {
-      url = "https://github.com/libfuse/sshfs/releases/download/sshfs-${version}/sshfs-${version}.tar.gz";
-      sha256 = "0r3l4jl7bkyglv78ql0cg13rfhcy6am4mgdp91kswk70j5sdmr2r";
-    };
-
-    nativeBuildInputs = [ pkgconfig ];
-    buildInputs = [ osxfuse glib ];
-  };
-  torsocks = pkgs.torsocks.overrideAttrs (old: {
-    patches = [
-      ./.nix/fix-macros-for-accept4.patch
-    ];
-
-    postPatch = "";
-  });
-  telepresence = stdenv.mkDerivation rec {
-    name = "telepresence";
-    version = "0.101";
-
-    src = fetchzip {
-      url = "https://s3.amazonaws.com/datawire-static-files/telepresence/telepresence-${version}.tar.gz";
-      sha256 = "0r1fi743ff0m3f8gcv6np9cn5gcil8rzz2sdrlq3a68xxv8rpa3k";
-    };
-
-    buildInputs = with python37Packages; [ python setuptools makeWrapper ];
-
-    dontBuild = true;
-
-    installPhase = ''
-      mkdir -p $out
-      mv bin libexec $out
-      wrapProgram $out/bin/telepresence \
-        --prefix PATH : ${lib.makeBinPath [
-          osxfuse
-          sshfs-fuse
-          torsocks
-          openssh
-          coreutils
-        ]}
-    '';
-
-    doCheck = false;
-  };
-```
-
-Which almost work. It still fails on `sshfs` though.
+Side question: I see you removed the `log_file "syslog"` line, presumably so that MPD logs directly to systemd's journal. MPD is also run as a user service in home-manager, so shouldn't we make it log directly to the journal in home-manager as well (removing `log_file "syslog"` in its MPD config)? This would remove the dependency on syslog, but it may still be a good thing to have.
