@@ -1,36 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
-Date: Wed, 28 Aug 2019 21:51:58 +0000
-Message-ID: <67643.c525937027@nixpkgs.nixlore.dev>
-In-Reply-To: <67643@nixpkgs.nixlore.dev>
-References: <67643@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fwupd:_1.2.8_=E2=86=92_1.2.10?=
+Date: Wed, 28 Aug 2019 22:05:14 +0000
+Message-ID: <67625.c525940895@nixpkgs.nixlore.dev>
+In-Reply-To: <67625@nixpkgs.nixlore.dev>
+References: <67625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#issuecomment-525937027
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67625#issuecomment-525940895
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 After looking into the issue further I found that I just needed to configure my default card.
+From the blog post:
 
-I found it through `aplay -l`
-```
-card 1: Generic [HD-Audio Generic], device 0: ALC1220 Analog [ALC1220 Analog]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: Generic [HD-Audio Generic], device 1: ALC1220 Digital [ALC1220 Digital]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-
-Then set it in my ``configuration.nix`` with:
-```nix
-{
-  sound.enable = true;
-  sound.extraConfig = ''
-   defaults.pcm.card 1
-   defaults.ctl.card 1
-  '';
-}
-```
+> At the moment it’s a seporate project and binary, as we’re still prototyping the UI and working out what kind of UX we want from a power user tool. It’s mostly complete and a few weeks away from it’s first release. When it does get an official release
