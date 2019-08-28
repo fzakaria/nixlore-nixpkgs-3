@@ -1,53 +1,65 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] nixos/magnetico: add test
-Date: Wed, 28 Aug 2019 21:45:52 +0000
-Message-ID: <67657.patch.ea40c66bf5aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] nixos-containers: add TimeoutStartSec option
+Date: Wed, 28 Aug 2019 21:45:53 +0000
+Message-ID: <67657.patch.eba686ddfad9@nixpkgs.nixlore.dev>
 In-Reply-To: <67657@nixpkgs.nixlore.dev>
 References: <67657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67657/commits/ea40c66bf5aa739d02f483921082fc3b8e3a0d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67657/commits/eba686ddfad91d8f59d61e3ca0e26f1360ff9a81
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/magnetico.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 nixos/tests/magnetico.nix
+Default is now 1m instead of global default of 15sec. It is also
+configurable.
 
-diff --git a/nixos/tests/magnetico.nix b/nixos/tests/magnetico.nix
-new file mode 100644
-index 000000000000..bc7aef653ee5
---- /dev/null
-+++ b/nixos/tests/magnetico.nix
-@@ -0,0 +1,28 @@
-+import ./make-test.nix ({ pkgs, ...} : {
-+  name = "magnetico";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ rnhmjoj ];
-+  };
+Fixes issue where start of many containers (40+) fail
+https://github.com/NixOS/nixpkgs/issues/65001
+---
+ nixos/modules/virtualisation/containers.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index b65374c92577..b61558b22019 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -256,6 +256,10 @@ let
+     RestartForceExitStatus = "133";
+     SuccessExitStatus = "133";
+ 
++    # Some containers take long to start
++    # especially when you automatically start many at once
++    TimeoutStartSec = cfg.timeoutStartSec;
 +
-+  machine = { ... }: {
-+    imports = [ ../modules/profiles/minimal.nix ];
+     Restart = "on-failure";
+ 
+     Slice = "machine.slice";
+@@ -423,6 +427,7 @@ let
+       extraVeths = {};
+       additionalCapabilities = [];
+       ephemeral = false;
++      timeoutStartSec = "15s";
+       allowedDevices = [];
+       hostAddress = null;
+       hostAddress6 = null;
+@@ -595,6 +600,18 @@ in
+               '';
+             };
+ 
++		    timeoutStartSec = mkOption {
++		      type = types.str;
++		      default = "1min";
++		      description = ''
++		        Time for the container to start. In case of a timeout,
++		        the container processes get killed.
++		        See <citerefentry><refentrytitle>systemd.time</refentrytitle>
++		        <manvolnum>7</manvolnum></citerefentry>
++		        for more information about the format.
++		       '';
++		    };
 +
-+    networking.firewall.allowedTCPPorts = [ 9000 ];
-+
-+    services.magnetico = {
-+      enable = true;
-+      crawler.port = 9000;
-+      web.credentials.user = "$2y$12$P88ZF6soFthiiAeXnz64aOWDsY3Dw7Yw8fZ6GtiqFNjknD70zDmNe";
-+    };
-+  };
-+
-+  testScript =
-+    ''
-+      startAll;
-+      $machine->waitForUnit("magneticod");
-+      $machine->waitForUnit("magneticow");
-+      $machine->succeed("${pkgs.curl}/bin/curl -u user:password http://localhost:8080");
-+      $machine->succeed("${pkgs.curl}/bin/curl -u user:wrongpwd http://localhost:8080") =~ "Unauthorised." or die;
-+      $machine->shutdown();
-+    '';
-+})
+             bindMounts = mkOption {
+               type = with types; loaOf (submodule bindMountOpts);
+               default = {};
