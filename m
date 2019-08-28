@@ -1,34 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
-Date: Wed, 28 Aug 2019 19:36:06 +0000
-Message-ID: <67643.c525891340@nixpkgs.nixlore.dev>
-In-Reply-To: <67643@nixpkgs.nixlore.dev>
-References: <67643@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fwupd:_1.2.8_=E2=86=92_1.2.10?=
+Date: Wed, 28 Aug 2019 19:44:50 +0000
+Message-ID: <67625.c525894330@nixpkgs.nixlore.dev>
+In-Reply-To: <67625@nixpkgs.nixlore.dev>
+References: <67625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#issuecomment-525891340
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67625#issuecomment-525894330
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't display anything for me. Startup logs
-```
-Found path: /home/andy/.local/share/clonehero/clonehero
-Mono path[0] = '/home/andy/.local/share/clonehero/clonehero_Data/Managed'
-Mono config path = '/home/andy/.local/share/clonehero/clonehero_Data/MonoBleedingEdge/etc'
-Preloaded 'ScreenSelector.so'
-Preloaded 'libbass.so'
-Preloaded 'libdiscord-rpc.so'
-Unable to preload the following plugins:
-        libbass_fx.so
-Display 0 '2369M 23"': 1920x1080 (primary device).
-Display 1 '2276WM 22"': 1920x1080 (secondary device).
-Display 2 '2276WM 22"': 1920x1080 (secondary device).
-Loading player data from /home/andy/.local/share/clonehero/clonehero_Data/data.unity3d
-Logging to /home/andy/.config/unity3d/srylain Inc_/Clone Hero/Player.log
-ALSA lib pulse.c:243:(pulse_connect) PulseAudio: Unable to connect: Connection refused
-```
-and opens a fullscreen monocolor (dark green/blue) window.
-
-Assuming I'll get this working, I also have an XBox360 Wireless and a redoctane USB controller to test this with.
+There will be a new release soon so we might want to wait https://github.com/fwupd/fwupd/issues/1320
