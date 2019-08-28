@@ -1,48 +1,37 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ruby: replace bundled RubyGems with our RubyGems
-Date: Wed, 28 Aug 2019 00:33:15 +0000
-Message-ID: <67597.patch.7561e60ad432@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ruby: 2.5.5 -> 2.6.3
+Date: Wed, 28 Aug 2019 00:33:16 +0000
+Message-ID: <67597.patch.1bc4071bde0c@nixpkgs.nixlore.dev>
 In-Reply-To: <67597@nixpkgs.nixlore.dev>
 References: <67597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67597/commits/7561e60ad4321192e8025361b12e702e1eb056d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67597/commits/1bc4071bde0c582911fdbafa82ede4445e89eeef
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should prevent problems caused by trying to install our own
-RubyGems over the top of the one that comes with Ruby.
----
- pkgs/development/interpreters/ruby/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+According to nix-review, this does not introduce any new build failures and I
+had it run on my systems for a while, but there might be breakages at runtime.
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 5908ecac269d..54c1e70d5534 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -93,7 +93,9 @@ let
-           }).${ver.majMinTiny};
+Since I'm not going to go through every Ruby package one at a time, I
+think the best thing to do is bump this so we can get bug reports of
+breakages from people who actually use those packages.
+---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 676dda9b971e..c3f93c6d9823 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8855,7 +8855,7 @@ in
+     ruby_2_5
+     ruby_2_6;
  
-         postUnpack = opString rubygemsSupport ''
--          cp -r ${rubygems} $sourceRoot/rubygems
-+          rm -rf $sourceRoot/{lib,test}/rubygems*
-+          cp -r ${rubygems}/lib/rubygems* $sourceRoot/lib
-+          cp -r ${rubygems}/test/rubygems $sourceRoot/test
-         '';
+-  ruby = ruby_2_5;
++  ruby = ruby_2_6;
  
-         postPatch = if atLeast25 then ''
-@@ -158,12 +160,6 @@ let
-           EOF
+   mruby = callPackage ../development/compilers/mruby { };
  
-           rbConfig=$(find $out/lib/ruby -name rbconfig.rb)
--        '' + opString rubygemsSupport ''
--          # Update rubygems
--          pushd rubygems
--          chmod +w bundler/bundler.gemspec
--          ${buildRuby} setup.rb
--          popd
-         '' + opString docSupport ''
-           # Prevent the docs from being included in the closure
-           sed -i "s|\$(DESTDIR)$devdoc|\$(datarootdir)/\$(RI_BASE_NAME)|" $rbConfig
