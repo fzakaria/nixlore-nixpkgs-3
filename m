@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kakounePlugins: Add 5 kakoune plugins
-Date: Wed, 28 Aug 2019 06:13:46 +0000
-Message-ID: <67593.c525599540@nixpkgs.nixlore.dev>
-In-Reply-To: <67593@nixpkgs.nixlore.dev>
-References: <67593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libguestfs: 1.38.6 -> 1.40.2
+Date: Wed, 28 Aug 2019 07:28:37 +0000
+Message-ID: <67572.c525619863@nixpkgs.nixlore.dev>
+In-Reply-To: <67572@nixpkgs.nixlore.dev>
+References: <67572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67593#issuecomment-525599540
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67572#issuecomment-525619863
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @eraserhd I addressed all of your ideas with a couple of commits. Allowing a toggle between fzf and skim was a great idea. Thanks
+@GrahamcOfBorg build libguestfs
