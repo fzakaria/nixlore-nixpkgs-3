@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos cups: support for socket activation [WIP]
-Date: Sun, 25 Aug 2019 18:28:46 +0000
-Message-ID: <40491.c524653073@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2019 14:26:48 +0000
+Message-ID: <40491.c525770449@nixpkgs.nixlore.dev>
 In-Reply-To: <40491@nixpkgs.nixlore.dev>
 References: <40491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40491#issuecomment-524653073
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40491#issuecomment-525770449
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this pull request, please?
+I believe this was implemented in #65040.
