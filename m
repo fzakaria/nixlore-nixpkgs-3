@@ -1,35 +1,44 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] haskell-dhall-json: disable broken test suite to fix the build
-Date: Wed, 28 Aug 2019 15:58:42 +0000
-Message-ID: <67635.patch.4792a6db4cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] hackage2nix: unbreak dhall-json build
+Date: Wed, 28 Aug 2019 15:58:43 +0000
+Message-ID: <67635.patch.ecea5f472852@nixpkgs.nixlore.dev>
 In-Reply-To: <67635@nixpkgs.nixlore.dev>
 References: <67635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67635/commits/4792a6db4cbadf40f7d855b4504b1820631b3d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67635/commits/ecea5f47285245d5e5eda8b0ee70401adde3e262
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d920baa0dafb..c37667af5585 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1059,9 +1059,11 @@ self: super: {
-       dontCheck super.dhall
-   );
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 9da89156df66..c689b9303dee 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -4283,7 +4283,6 @@ broken-packages:
+   - dgim
+   - dgs
+   - dhall-check
+-  - dhall-json
+   - dhall-lsp-server
+   - dhall-nix
+   - dhall-to-cabal
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 689251869257..a85d4a046b03 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -67316,8 +67316,6 @@ self: {
+        ];
+        description = "Convert between Dhall and JSON or YAML";
+        license = stdenv.lib.licenses.bsd3;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
  
-+  # Missing test files in source distribution, fixed once 1.4.0 is bumped
-+  # https://github.com/dhall-lang/dhall-haskell/pull/997
-   dhall-json =
-     generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"] (
--      super.dhall-json
-+      dontCheck super.dhall-json
-   );
- 
-   dhall-nix =
+   "dhall-json_1_4_0" = callPackage
