@@ -1,32 +1,33 @@
-From: "pille" <pille@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [feature request] render additional grub loopback.cfg on live ISO
-Date: Wed, 28 Aug 2019 14:25:48 +0000
-Message-ID: <67627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] enlightenment.enlightenment: 0.22.4 -> 0.23.0
+Date: Wed, 28 Aug 2019 14:31:40 +0000
+Message-ID: <67628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67627
-X-GitHub-Login: pille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67628
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-loopback.cfg is a "standard", that suggests ISO media having a special file embedded, that is a snippet of a grub config, which can be included by the grub.cfg running on the host.
+###### Motivation for this change
 
-that way you can put ISO images on your boot partition and boot them without having to figure out the details like where the kernel  or initramfs is inside the ISO.
+Update to version [0.23.0](https://www.enlightenment.org/news/e23_release)
 
-it's documented here: http://www.supergrubdisk.org/wiki/Loopback.cfg
+###### Things done
 
-## Motivation ##
-* easy mode to try out NixOS without handling external media (DVD/USB)
-* my usecase is handing my crypted device to other people (unencrypted boot part with ISOs)
-  * they can't access my data
-  * they are not persistent on my system
-* just add a file: (nearly) no chances to break something
-* easy to implement: you generate your bootloader config already. just add another one.
-
-for reference, here's my post from the mailing-list, a couple of years ago: https://nixos.org/nix-dev/2015-December/018939.html
-hoping @Lassulus will pick it up, as we talked yesterday.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67627
+GitHub: https://github.com/NixOS/nixpkgs/pull/67628
+base-commit: b6d906732c823b0e5f55b3a9309a9cc120c977aa
