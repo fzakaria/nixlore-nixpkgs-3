@@ -1,23 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ensure blas produces pkg config files
-Date: Wed, 28 Aug 2019 15:08:54 +0000
-Message-ID: <67629.rc318636435@nixpkgs.nixlore.dev>
-In-Reply-To: <67629.patch.5a14342ce163@nixpkgs.nixlore.dev>
-References: <67629@nixpkgs.nixlore.dev> <67629.patch.5a14342ce163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-manager-qt: build using Qt mkDerivation
+Date: Wed, 28 Aug 2019 15:12:02 +0000
+Message-ID: <67613.c525790242@nixpkgs.nixlore.dev>
+In-Reply-To: <67613@nixpkgs.nixlore.dev>
+References: <67613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67629#discussion_r318636435
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67613#issuecomment-525790242
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/blas/default.nix b/pkgs/development/libraries/science/math/blas/default.nix
-> @@ -44,6 +44,19 @@ stdenv.mkDerivation rec {
->      install ${dashD} -m755 libblas.so.${version} "$out/lib/libblas.so.${version}"
->      ln -s libblas.so.${version} "$out/lib/libblas.so.3"
->      ln -s libblas.so.${version} "$out/lib/libblas.so"
-> +    # Write pkgconfig aliases. Upstream report:
-> +    # https://github.com/xianyi/OpenBLAS/issues/1740
+> > I'm intrigued by where the python code is in this application.
+> 
+> I think it gets packaged into the binary as a resource. Depending on how the app is started (out of the build directory or not) it gets loaded via the resource or directly from the file system: https://github.com/Yubico/yubikey-manager-qt/blob/master/ykman-gui/main.cpp#L58-L70
 
-Upstream isn't relevant here. There might be a relevant issue tracker for blas though.
+Yes it does generate a `resources.qrc` during the build with that python script as an input.
+Though I'm wondering this, does the shebang get corrected before it gets embedded?
+If not that would introduce an impurity relying on python being in the environment.
