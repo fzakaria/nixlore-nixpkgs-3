@@ -1,37 +1,39 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Access system level option from profile level overlays
-Date: Wed, 28 Aug 2019 16:04:39 +0000
-Message-ID: <67636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot-pigeonhole: 0.5.7.1 -> 0.5.7.2 (CVE-2019-11500)
+Date: Wed, 28 Aug 2019 16:05:01 +0000
+Message-ID: <67637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67636
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67637
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Let's say i got a service.xserver.videoDrivers = [ nvidia ]; in my configuration.nix
-it would be cool to access it from my ~/.config/nixpkgs/overlays.nix
-so i could have things like
-```
-   blender = (super.blender.override {
-     cudaSupport = if builtins.elem "nvidia" toplevel.xserver.videoDrivers then true else false;
-   });
-```
-That can be used with nix-env -i or other commands.
-because i got many computers which all use the same comon core but then also have imports specific to them, basically i use the same dotfiles for all my computers and have them load on top things that are specific to them.
-and that would be cool to be able to do the same with my overlays (ex when using nix-env -iA")
+This is a followup on #67623
 
-A thing to note is that my `nixpkgs.overlays = import ./overlays;`
-and my .config/nixpkgs/overlays contains `import ~/.config/nixos/overlays`
-i use the same file both for system level and my profile
-and i'd like to be able to have those options automatically enabled / disabled when doing a nix-env -i for ex
+I ran the dovecot test with the module enabled and it looked fine. No specific testing of pigeonhole has been done.
 
-the only way i found to do that is to create a file in /etc and then import it in .config/nixpkgs/overlays
+###### Things done
 
-But maybe there is a more elegant way to do that and if there isn't it would be cool there is
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @rickynils
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67636
+GitHub: https://github.com/NixOS/nixpkgs/pull/67637
+base-commit: 47391ab53bb7bf1d6277874999d7012d9a794784
