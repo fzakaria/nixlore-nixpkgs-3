@@ -1,34 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: 2.04-rc1 -> 2.04
-Date: Wed, 28 Aug 2019 13:20:20 +0000
-Message-ID: <67622.c525742020@nixpkgs.nixlore.dev>
-In-Reply-To: <67622@nixpkgs.nixlore.dev>
-References: <67622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] haskell: get cabal-install 3.0.0.0 building on ghc-8.6.5 and ghc-8.8.1
+Date: Wed, 28 Aug 2019 13:21:13 +0000
+Message-ID: <67624.c525742374@nixpkgs.nixlore.dev>
+In-Reply-To: <67624@nixpkgs.nixlore.dev>
+References: <67624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67622#issuecomment-525742020
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67624#issuecomment-525742374
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-News for 2.04, not sure how much changed from the rc
-```
-New in 2.04:
+@GrahamcOfBorg build haskell.packages.ghc865.cabal-install
 
-* GCC 8 and 9 support.
-* Gnulib integration overhaul.
-* RISC-V support.
-* Xen PVH support.
-* Native UEFI secure boot support.
-* UEFI TPM driver.
-* New IEEE 1275 obdisk driver.
-* Btrfs RAID 5 and RIAD 6 support.
-* PARTUUID support.
-* VLAN support.
-* Native DHCP support.
-* Many ARM and ARM64 fixes.
-* Many SPARC fixes.
-* Many IEEE 1275 fixes.
-* ...and tons of other fixes and cleanups...
-```
+@GrahamcOfBorg build haskell.packages.ghc881.cabal-install
+
+@GrahamcOfBorg build cabal-install
+
+---------------------------------------------------------------------------------------------
+
+*edit*: This was dumb.  `haskell.packages.ghc865.cabal-install` won't be able to be built until `hackage2nix` is run again and the `resolv_0_1_1_2` package is generated for us.  When that happens, `cabal-install` should start building again.
+
+You can see that building `haskell.packages.ghc881.cabal-install` *does* currently succeed with this PR though, since it uses the latest version of `resolv` (0.1.1.3).
