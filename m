@@ -1,39 +1,40 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grub2: 2.04-rc1 -> 2.04
-Date: Wed, 28 Aug 2019 13:12:23 +0000
-Message-ID: <67622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grub2: 2.04-rc1 -> 2.04
+Date: Wed, 28 Aug 2019 13:12:24 +0000
+Message-ID: <67622.patch.60cf3a488b40@nixpkgs.nixlore.dev>
+In-Reply-To: <67622@nixpkgs.nixlore.dev>
+References: <67622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67622/commits/60cf3a488b40f74677467c89c5154f1d173faac2
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Stable release, would look nice to have this in 19.09 instead of an RC.
-
-`nix-build -A nixosTests.installer` succeeded (seemed to be the most relevant test case for GRUB); my machine also came up again.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @volth
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67622
-base-commit: 5f07745f098da0f184f8738899f200728a339ea0
+ pkgs/tools/misc/grub/2.0x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
+index a176ef13fccb..7e30ffe0b288 100644
+--- a/pkgs/tools/misc/grub/2.0x.nix
++++ b/pkgs/tools/misc/grub/2.0x.nix
+@@ -31,7 +31,7 @@ let
+   canEfi = any (system: stdenv.hostPlatform.system == system) (mapAttrsToList (name: _: name) efiSystemsBuild);
+   inPCSystems = any (system: stdenv.hostPlatform.system == system) (mapAttrsToList (name: _: name) pcSystems);
+ 
+-  version = "2.04-rc1";
++  version = "2.04";
+ 
+ in (
+ 
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+   src = fetchgit {
+     url = "git://git.savannah.gnu.org/grub.git";
+     rev = "${pname}-${version}";
+-    sha256 = "0xkcfxs0hbzvi33kg4abkayl8b7gym9sv8ljbwlh2kpz8i4kmnk0";
++    sha256 = "02gly3xw88pj4zzqjniv1fxa1ilknbq1mdk30bj6qy8n44g90i8w";
+   };
+ 
+   patches = [
