@@ -1,15 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos aws: use in-kernel ixgbevf driver
-Date: Wed, 14 Aug 2019 23:58:22 +0000
-Message-ID: <58956.merged.1565827102@nixpkgs.nixlore.dev>
-In-Reply-To: <58956@nixpkgs.nixlore.dev>
-References: <58956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] gcc: put target-specific libs in lib output
+Date: Wed, 28 Aug 2019 18:22:39 +0000
+Message-ID: <58606.c525864722@nixpkgs.nixlore.dev>
+In-Reply-To: <58606@nixpkgs.nixlore.dev>
+References: <58606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58956
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58606#issuecomment-525864722
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 503ca1f40cff0b32a648c88e422220bcfee50b0b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/proposal-a-dedicated-cross-compiling-team/3824/8
