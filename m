@@ -1,19 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Amar1729" <Amar1729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5ct: fix missing app icon and name when running under Wayland
-Date: Wed, 28 Aug 2019 02:56:33 +0000
-Message-ID: <67559.r280566812@nixpkgs.nixlore.dev>
-In-Reply-To: <67559@nixpkgs.nixlore.dev>
-References: <67559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libguestfs: 1.38.6 -> 1.40.2
+Date: Wed, 28 Aug 2019 03:40:42 +0000
+Message-ID: <67572.c525571142@nixpkgs.nixlore.dev>
+In-Reply-To: <67572@nixpkgs.nixlore.dev>
+References: <67572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67559#pullrequestreview-280566812
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67572#issuecomment-525571142
+X-GitHub-Login: Amar1729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems sane.
-
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+@andrewrk really sorry about that, complete mistake on my part. thanks for the heads up.
