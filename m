@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] enlightenment.enlightenment: 0.22.4 -> 0.23.0
-Date: Wed, 28 Aug 2019 14:31:40 +0000
-Message-ID: <67628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] enlightenment.enlightenment: define pname attribute
+Date: Wed, 28 Aug 2019 14:31:41 +0000
+Message-ID: <67628.patch.674d71b6b584@nixpkgs.nixlore.dev>
+In-Reply-To: <67628@nixpkgs.nixlore.dev>
+References: <67628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67628/commits/674d71b6b584101da3ffad14c5157632c2bdcf4d
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.23.0](https://www.enlightenment.org/news/e23_release)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67628
-base-commit: b6d906732c823b0e5f55b3a9309a9cc120c977aa
+ pkgs/desktops/enlightenment/enlightenment.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/enlightenment.nix b/pkgs/desktops/enlightenment/enlightenment.nix
+index 07aac3d611b7..dc0469cd1447 100644
+--- a/pkgs/desktops/enlightenment/enlightenment.nix
++++ b/pkgs/desktops/enlightenment/enlightenment.nix
+@@ -5,11 +5,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "enlightenment-${version}";
++  pname = "enlightenment";
+   version = "0.22.4";
+ 
+   src = fetchurl {
+-    url = "http://download.enlightenment.org/rel/apps/enlightenment/${name}.tar.xz";
++    url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
+     sha256 = "0ygy891rrw5c7lhk539nhif77j88phvz2h0fhx172iaridy9kx2r";
+   };
+ 
