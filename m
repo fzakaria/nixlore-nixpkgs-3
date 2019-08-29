@@ -1,27 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Update: meguca, quicktemplate, statik, hydron -> Convert to buildGoModule
-Date: Thu, 29 Aug 2019 03:18:07 +0000
-Message-ID: <67666.rc318871047@nixpkgs.nixlore.dev>
-In-Reply-To: <67666.patch.7d32f7d44cad@nixpkgs.nixlore.dev>
-References: <67666@nixpkgs.nixlore.dev> <67666.patch.7d32f7d44cad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
+Date: Thu, 29 Aug 2019 03:19:11 +0000
+Message-ID: <67667.r281201059@nixpkgs.nixlore.dev>
+In-Reply-To: <67667@nixpkgs.nixlore.dev>
+References: <67667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67666#discussion_r318871047
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#pullrequestreview-281201059
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/meguca.nix b/nixos/modules/services/web-servers/meguca.nix
-> @@ -28,68 +28,122 @@ in with lib; {
-> [...]
-> +      example = "/home/okina/meguca/keys/server-config";
-> +      description = "Meguca server configuration JSON file.";
->      };
->  
->      videoPaths = mkOption {
->        type = types.listOf types.path;
-> -      default = [];
-> +      default = [ ];
+Approved.
 
-is that sthg done by a linter ?
+Tested using #67522 which adds the noto font default for gnome3 and the following configuration
+```
+fonts.fonts = [ pkgs.joypixels ];
+fonts.fontconfig.defaultFonts.emoji = ["JoyPixels"];
+```
+(note penultimate has to be disabled for this to work properly)
+
+And `fc-match --verbose "Emoji"` shows that `JoyPixels` was matched. :heavy_check_mark:
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
