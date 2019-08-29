@@ -1,89 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] citrix_workspace: add 1908 (`citrix_workspace_19_8_0`)
-Date: Thu, 29 Aug 2019 18:28:10 +0000
-Message-ID: <67715.patch.87f818d9b21b@nixpkgs.nixlore.dev>
-In-Reply-To: <67715@nixpkgs.nixlore.dev>
-References: <67715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.blis: 0.2.4 -> 0.4.0, pythonPackages.thinc: 7.0.8 -> 7.1.0
+Date: Thu, 29 Aug 2019 18:32:02 +0000
+Message-ID: <67716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67715/commits/87f818d9b21b16b067048a6ee0178b782886f0f0
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67716
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New release:
-https://www.citrix.de/downloads/workspace-app/linux/workspace-app-for-linux-latest.html
-(unfortunately there's no version-specific link for the latest version).
+###### Motivation for this change
 
-Also added `preferLocalBuild = true;` to the derivation, due to
-`requireFile` you have to build it yourself anyway, however I use
-distributed builds by default and figured that this shouldn't be needed
-since the longest part of the build would be the upload of the source
-archive in that case.
+Update the blis and thinc dependencies of spaCy. Tested using the `en_core_web_sm` model
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- .../remote/citrix-workspace/default.nix           | 15 ++++++++++++++-
- pkgs/top-level/all-packages.nix                   |  4 ++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/remote/citrix-workspace/default.nix b/pkgs/applications/networking/remote/citrix-workspace/default.nix
-index cf89666a379e..33f1f06e0b30 100644
---- a/pkgs/applications/networking/remote/citrix-workspace/default.nix
-+++ b/pkgs/applications/networking/remote/citrix-workspace/default.nix
-@@ -23,7 +23,7 @@
- , gtk_engines
- , alsaLib
- , zlib
--, version ? "19.6.0"
-+, version ? "19.8.0"
- }:
- 
- let
-@@ -50,6 +50,17 @@ let
-         x86suffix = "60";
-         homepage  = https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html;
-       };
-+
-+      "19.8.0" = {
-+        major     = "19";
-+        minor     = "8";
-+        patch     = "0";
-+        x64hash   = "0f8djw8lp5wihb23y09yac1mh09w1qp422h72r6zfx9k1lqfsdbw";
-+        x86hash   = "0afcqirb4q349r3izy88vqkszg6y2wg14iwypk6nrmvwgvcl6jdn";
-+        x64suffix = "20";
-+        x86suffix = "20";
-+        homepage  = https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html;
-+      };
-     };
- 
-     # Copied this file largely from the citrix-receiver package
-@@ -75,6 +86,8 @@ let
- 
-       prefixWithBitness = if stdenv.is64bit then "linuxx64" else "linuxx86";
- 
-+      preferLocalBuild = true;
-+
-       src = requireFile rec {
-         name    = if stdenv.is64bit then "${prefixWithBitness}-${version}.${x64suffix}.tar.gz" else "${prefixWithBitness}-${version}.${x86suffix}.tar.gz";
-         sha256  = if stdenv.is64bit then x64hash else x86hash;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d290cb592e16..ed31149ebbd0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2229,12 +2229,16 @@ in
-   };
- 
-   citrix_workspace_unwrapped = callPackage ../applications/networking/remote/citrix-workspace { };
-+  citrix_workspace_unwrapped_19_8_0 = citrix_workspace_unwrapped.override { version = "19.8.0"; };
-   citrix_workspace_unwrapped_19_6_0 = citrix_workspace_unwrapped.override { version = "19.6.0"; };
-   citrix_workspace_unwrapped_19_3_0 = citrix_workspace_unwrapped.override { version = "19.3.0"; };
- 
-   citrix_workspace = callPackage ../applications/networking/remote/citrix-workspace/wrapper.nix {
-     citrix_workspace = citrix_workspace_unwrapped;
-   };
-+  citrix_workspace_19_8_0 = callPackage ../applications/networking/remote/citrix-workspace/wrapper.nix {
-+    citrix_workspace = citrix_workspace_unwrapped_19_8_0;
-+  };
-   citrix_workspace_19_6_0 = callPackage ../applications/networking/remote/citrix-workspace/wrapper.nix {
-     citrix_workspace = citrix_workspace_unwrapped_19_6_0;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/67716
+base-commit: 19a1e15501e9f47eb48a6bc39cd2e3085c319e86
