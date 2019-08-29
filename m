@@ -1,15 +1,16 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.223 -> 32.0.0.238
-Date: Wed, 28 Aug 2019 23:22:33 +0000
-Message-ID: <66707.c525959452@nixpkgs.nixlore.dev>
-In-Reply-To: <66707@nixpkgs.nixlore.dev>
-References: <66707@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser on ubuntu core dump
+Date: Thu, 29 Aug 2019 07:15:43 +0000
+Message-ID: <66755.c526058180@nixpkgs.nixlore.dev>
+In-Reply-To: <66755@nixpkgs.nixlore.dev>
+References: <66755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66707#issuecomment-525959452
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66755#issuecomment-526058180
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile fixed (also in 19.03) via b7d04d6 and missing parts in #67431.
+Not really, that error is probably due to https://github.com/NixOS/nixpkgs/issues/65399.
+EDIT: It definitely was that. I submitted a PR to fix this unrelated problem. You should be able to try again once it's accepted.
