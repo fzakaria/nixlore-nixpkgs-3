@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
-Date: Thu, 29 Aug 2019 03:05:23 +0000
-Message-ID: <67667.c526001864@nixpkgs.nixlore.dev>
-In-Reply-To: <67667@nixpkgs.nixlore.dev>
-References: <67667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Update: meguca, quicktemplate, statik, hydron -> Convert to buildGoModule
+Date: Thu, 29 Aug 2019 03:11:24 +0000
+Message-ID: <67666.c526002861@nixpkgs.nixlore.dev>
+In-Reply-To: <67666@nixpkgs.nixlore.dev>
+References: <67666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#issuecomment-526001864
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67666#issuecomment-526002861
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat @ttuegel (https://github.com/NixOS/nixpkgs/issues/9110#issuecomment-127650850) re `binding="same"`.
+Ran `nix-shell -p nix-review --run "nix-review wip"`, only a few relatively unrelated failures in nodePackages, like usual.
