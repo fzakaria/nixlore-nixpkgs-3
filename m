@@ -1,31 +1,33 @@
 From: "Vaibhav Sagar" <vaibhav.sagar@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] haskell.packages.ghc881.attoparsec: fix build
-Date: Thu, 29 Aug 2019 17:05:11 +0000
-Message-ID: <67709.patch.2c7393043e9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] ghc881: fix happy build
+Date: Thu, 29 Aug 2019 17:05:12 +0000
+Message-ID: <67709.patch.8c34394e9b9c@nixpkgs.nixlore.dev>
 In-Reply-To: <67709@nixpkgs.nixlore.dev>
 References: <67709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67709/commits/2c7393043e9f794142e7aa2499bc5d6a637582c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67709/commits/8c34394e9b9c049f5740d5e37d47f67742e62ec6
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 2fd241c41837..2894d758d3c5 100644
+index 2894d758d3c5..c3cf203a8234 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -132,7 +132,7 @@ self: super: {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/regex-tdfa-1.2.3.1.patch";
-     sha256 = "1lhas4s2ms666prb475gaw2bqw1v4y8cxi66sy20j727sx7ppjs7";
+@@ -120,8 +120,8 @@ self: super: {
+     sha256 = "0l8x0pbsn18fj5ak5q0g5rva4xw1s9yc4d86a1pfyaz467b9i5a4";
    });
--  attoparsec = appendPatch super.attoparsec (pkgs.fetchpatch {
-+  attoparsec = appendPatch (doJailbreak super.attoparsec) (pkgs.fetchpatch {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/attoparsec-0.13.2.2.patch";
-     sha256 = "13i1p5g0xzxnv966nlyb77mfmxvg9jzbym1d36h1ajn045yf4igl";
+   happy = appendPatch super.happy (pkgs.fetchpatch {
+-    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/happy-1.19.9.patch";
+-    sha256 = "1zmcb7dgcwivq2mddcy1f20djw2kds1m7ahwsa4xpbbwnijc6zjx";
++    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/happy-1.19.11.patch";
++    sha256 = "16m659kxbq0s87ak2y1pqggfy67yfvcwc0zi3hcphf3v8735xhkk";
    });
+   hedgehog = appendPatch super.hedgehog (pkgs.fetchpatch {
+     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hedgehog-0.6.1.patch";
