@@ -1,12 +1,12 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] jetbrains.idea-ultimate: 2019.2.1 -> 2019.2.2
-Date: Thu, 29 Aug 2019 19:18:52 +0000
-Message-ID: <67719.patch.eaf2a81554d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] jetbrains.rider: 2019.2.1 -> 2019.2.2
+Date: Thu, 29 Aug 2019 19:18:53 +0000
+Message-ID: <67719.patch.092f8227bda9@nixpkgs.nixlore.dev>
 In-Reply-To: <67719@nixpkgs.nixlore.dev>
 References: <67719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67719/commits/eaf2a81554d3fca21424079bcdafceb6681c2ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67719/commits/092f8227bda96a0871f3c7b7bf0838d9d652640d
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 24500745636d..ffd3c2603a0d 100644
+index ffd3c2603a0d..95cf627c2f6b 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -302,12 +302,12 @@ in
+@@ -354,12 +354,12 @@ in
  
-   idea-ultimate = buildIdea rec {
-     name = "idea-ultimate-${version}";
+   rider = buildRider rec {
+     name = "rider-${version}";
 -    version = "2019.2.1"; /* updated by script */
 +    version = "2019.2.2"; /* updated by script */
-     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+     description = "A cross-platform .NET IDE based on the IntelliJ platform and ReSharper";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/idea/ideaIU-${version}-no-jbr.tar.gz";
--      sha256 = "0mslmhakjjgwj76hbfw9dcidic6zprjfjryggic7dqywl7vjwc95"; /* updated by script */
-+      sha256 = "139im0w34wy9d1lplq1k2k6gmlav4n6nxdchxm3zqhx2isq4qx2f"; /* updated by script */
+       url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}.tar.gz";
+-      sha256 = "1p0mlch7qvkvgxjscx6rl65v6h8g6fwk8rcb8s27qkcjm0d78ic8"; /* updated by script */
++      sha256 = "1wv5vhiv3w1dwyklx1pr5javp4psqyiv4naq37cvxxp9zh7hk8rc"; /* updated by script */
      };
-     wmClass = "jetbrains-idea";
-     update-channel = "IntelliJ IDEA RELEASE";
+     wmClass = "jetbrains-rider";
+     update-channel = "Rider RELEASE";
