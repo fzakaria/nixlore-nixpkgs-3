@@ -1,17 +1,26 @@
-From: "stites" <stites@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytorchWithCuda fails to run
-Date: Thu, 29 Aug 2019 20:27:15 +0000
-Message-ID: <67468.c526348087@nixpkgs.nixlore.dev>
-In-Reply-To: <67468@nixpkgs.nixlore.dev>
-References: <67468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Change ISO image defaults
+Date: Thu, 29 Aug 2019 21:55:05 +0000
+Message-ID: <67305.rc319288017@nixpkgs.nixlore.dev>
+In-Reply-To: <67305.rc316932701@nixpkgs.nixlore.dev>
+References: <67305@nixpkgs.nixlore.dev> <67305.rc316932701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67468#issuecomment-526348087
-X-GitHub-Login: stites
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67305#discussion_r319288017
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#65041 will close this. Please check out https://github.com/stites/pytorch-world in the meantime to preview pytorch-1.2 and file any bugs you find (also check out the probtorch folder if you need help adding this to your project).
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
+> @@ -13,9 +13,7 @@ with lib;
+>        enable = true;
+>        enableQt4Support = false;
+>      };
+> -
+> -    # Enable touchpad support for many laptops.
+> -    synaptics.enable = true;
+> +    libinput.enable = true;
 
-Cachix binaries (primarily focused on cudatoolkit_10) are also available at https://pytorch-world.cachix.org
+If anything that means `libinput` should be the default for `plasma5`. 
+Not enabling `libinput` by default on our install media makes a lot of input devices feel strange or just plain won't work.
