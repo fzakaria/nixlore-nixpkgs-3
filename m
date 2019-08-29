@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Post-RFC0035 cleanup
-Date: Sun, 25 Aug 2019 18:28:56 +0000
-Message-ID: <49843.c524653097@nixpkgs.nixlore.dev>
-In-Reply-To: <49843@nixpkgs.nixlore.dev>
-References: <49843@nixpkgs.nixlore.dev>
+Subject: Re: new version of base-compat breaks cryptol build
+Date: Thu, 29 Aug 2019 16:56:38 +0000
+Message-ID: <49804.c526272889@nixpkgs.nixlore.dev>
+In-Reply-To: <49804@nixpkgs.nixlore.dev>
+References: <49804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49843#issuecomment-524653097
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49804#issuecomment-526272889
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this pull request, please?
+Cryptol 2.7.0 is on [Hackage](https://hackage.haskell.org/package/cryptol) and [Github](https://github.com/GaloisInc/cryptol/releases/tag/2.7.0). Relase 2.8.0 should be coming very soon as well.
