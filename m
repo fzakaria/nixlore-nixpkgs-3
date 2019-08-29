@@ -1,15 +1,29 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.blis: 0.2.4 -> 0.4.0, pythonPackages.thinc: 7.0.8 -> 7.1.0
-Date: Thu, 29 Aug 2019 18:38:40 +0000
-Message-ID: <67716.c526310392@nixpkgs.nixlore.dev>
-In-Reply-To: <67716@nixpkgs.nixlore.dev>
-References: <67716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fwupd: add package option
+Date: Thu, 29 Aug 2019 18:44:19 +0000
+Message-ID: <67702.rc319218668@nixpkgs.nixlore.dev>
+In-Reply-To: <67702.rc319211143@nixpkgs.nixlore.dev>
+References: <67702@nixpkgs.nixlore.dev> <67702.rc319211143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67716#issuecomment-526310392
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67702#discussion_r319218668
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.spacy
+> diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
+> @@ -77,13 +77,21 @@ in {
+> [...]
+>          '';
+>        };
+> +
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.fwupd;
+> +        description = ''
+> +          Which fwupd package to use
+
+The whole file uses multiline strings as descriptions, I don't think we should mix here.
+
+Will add the missing period.
