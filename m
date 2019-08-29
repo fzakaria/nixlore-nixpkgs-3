@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Crystal package builder
-Date: Thu, 29 Aug 2019 01:32:59 +0000
-Message-ID: <67510.c525984378@nixpkgs.nixlore.dev>
-In-Reply-To: <67510@nixpkgs.nixlore.dev>
-References: <67510@nixpkgs.nixlore.dev>
+Subject: Re: unable to find clang-tidy and clang-format installed with clang-tools
+Date: Thu, 29 Aug 2019 05:01:21 +0000
+Message-ID: <67188.c526023247@nixpkgs.nixlore.dev>
+In-Reply-To: <67188@nixpkgs.nixlore.dev>
+References: <67188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67510#issuecomment-525984378
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67188#issuecomment-526023247
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just added a commit to switch `crystal` to `openssl_1_0_2` which makes `crystal play` work.
+Though this error is still shown but tiledb build is successful.
