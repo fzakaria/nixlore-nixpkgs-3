@@ -1,19 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] kea: 1.5.0 -> 1.5.0-P1 (security)
-Date: Thu, 29 Aug 2019 08:47:36 +0000
-Message-ID: <67674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kea: 1.5.0 -> 1.5.0-P1 (security)
+Date: Thu, 29 Aug 2019 08:47:37 +0000
+Message-ID: <67674.patch.09a56744b2e3@nixpkgs.nixlore.dev>
+In-Reply-To: <67674@nixpkgs.nixlore.dev>
+References: <67674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67674/commits/09a56744b2e3c38c8ac9f56e4d048f5593658584
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
-
-Backport of #67672
 
 Fixes:
 
@@ -34,25 +31,25 @@ Fixes:
 
 Annoucement: https://www.openwall.com/lists/oss-security/2019/08/29/1
 (cherry picked from commit e6e3270bd44ddc7d94df6b054a1e4e543055ca05)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @fpletz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67674
-base-commit: 147bd882fc66dda061f2eda14b3358f295320615
+ pkgs/tools/networking/kea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
+index a1c156475fb4..0d1bd462d3b4 100644
+--- a/pkgs/tools/networking/kea/default.nix
++++ b/pkgs/tools/networking/kea/default.nix
+@@ -4,11 +4,11 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "kea";
+-  version = "1.5.0";
++  version = "1.5.0-P1";
+ 
+   src = fetchurl {
+     url = "https://ftp.isc.org/isc/${pname}/${version}/${name}.tar.gz";
+-    sha256 = "1v5a3prgrplw6dp9124f9gpy0kz0jrjwhnvzrw3zcynad2mlzkpd";
++    sha256 = "0bqxzp3f7cmraa5davj2az1hx1gbbchqzlz3ai26c802agzafyhz";
+   };
+ 
+   patches = [ ./dont-create-var.patch ];
