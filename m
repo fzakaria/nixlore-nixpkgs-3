@@ -1,12 +1,12 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] jetbrains.ruby-mine: 2019.2.1 -> 2019.2.3
-Date: Thu, 29 Aug 2019 19:19:02 +0000
-Message-ID: <67719.patch.f3d611f108cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] jetbrains.webstorm: 2019.2.1 -> 2019.2.3
+Date: Thu, 29 Aug 2019 19:19:03 +0000
+Message-ID: <67719.patch.6b91398870ce@nixpkgs.nixlore.dev>
 In-Reply-To: <67719@nixpkgs.nixlore.dev>
 References: <67719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67719/commits/f3d611f108cd4e5237018df056d332a5cf9e4af9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67719/commits/6b91398870ce9d55ae6af79d493f8f458307e0f4
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index dab1f6850884..9105928a5000 100644
+index 9105928a5000..3b6418877ee9 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -367,12 +367,12 @@ in
+@@ -380,12 +380,12 @@ in
  
-   ruby-mine = buildRubyMine rec {
-     name = "ruby-mine-${version}";
+   webstorm = buildWebStorm rec {
+     name = "webstorm-${version}";
 -    version = "2019.2.1"; /* updated by script */
 +    version = "2019.2.3"; /* updated by script */
-     description = "The Most Intelligent Ruby and Rails IDE";
+     description = "Professional IDE for Web and JavaScript development";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/ruby/RubyMine-${version}.tar.gz";
--      sha256 = "0l0kwc1mih55px8j6bvp1g3pxrv0scd9vpydwvkaqmq5x0r1n3jf"; /* updated by script */
-+      sha256 = "0g8yxsq9xn8l8wnmcm0y5y0ll5081s83mmwrb62k4bldlsr25iba"; /* updated by script */
+       url = "https://download.jetbrains.com/webstorm/WebStorm-${version}.tar.gz";
+-      sha256 = "1wwy32xq332vwx70v7haa5mvrq1wq8mk5icdpgp5l6pqkzy5xayn"; /* updated by script */
++      sha256 = "0l3c3b1d53b3w90d4g99pjw8vmjj716jjaxsv4hy53shh1ncd55g"; /* updated by script */
      };
-     wmClass = "jetbrains-rubymine";
-     update-channel = "RubyMine RELEASE";
+     wmClass = "jetbrains-webstorm";
+     update-channel = "WebStorm RELEASE";
