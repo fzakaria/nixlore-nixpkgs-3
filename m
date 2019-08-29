@@ -1,62 +1,37 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] jetbrains.jdk: 164 -> 451
-Date: Thu, 29 Aug 2019 19:18:48 +0000
-Message-ID: <67719.patch.925abd008b0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] jetbrains.datagrip: 2019.2.2 -> 2019.2.3
+Date: Thu, 29 Aug 2019 19:18:49 +0000
+Message-ID: <67719.patch.0b3e7a212aa9@nixpkgs.nixlore.dev>
 In-Reply-To: <67719@nixpkgs.nixlore.dev>
 References: <67719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67719/commits/925abd008b0d577768d2b4890928bc3eb1e01cd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67719/commits/0b3e7a212aa943209e22401f80bbc396ed55b61d
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jetbrains/default.nix      | 2 +-
- pkgs/development/compilers/jetbrains-jdk/default.nix | 9 ++++-----
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 92355552fcec..de1f4232f104 100644
+index de1f4232f104..e12ed39cade3 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -240,7 +240,7 @@ let
-       patchPhase = (attrs.patchPhase or "") + optionalString (stdenv.isLinux) ''
-         # Webstorm tries to use bundled jre if available.
-         # Lets prevent this for the moment
--        rm -r jre64
-+        rm -r jbr
-       '';
-     });
- in
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 1349b7f0dddc..24bbb59c7008 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -7,12 +7,12 @@
+@@ -263,12 +263,12 @@ in
  
- let drv = stdenv.mkDerivation rec {
-   pname = "jetbrainsjdk";
--  version = "164";
-+  version = "451";
- 
-   src = if stdenv.hostPlatform.system == "x86_64-linux" then
-     fetchurl {
--      url = "https://bintray.com/jetbrains/intellij-jdk/download_file?file_path=jbrsdk-11_0_2-linux-x64-b${version}.tar.gz";
--      sha256 = "121yzgvkfx7lq0k9s8wjnhz09a564br5y7zlkxgh191sbm2i7zdi";
-+      url = "https://bintray.com/jetbrains/intellij-jbr/download_file?file_path=jbrsdk-11_0_4-linux-x64-b${version}.tar.gz";
-+      sha256 = "05khf817i8lywfdp68a6lniv8hgi20rmnxqp3963k6vw41ar9qba";
-     }
-   else
-     throw "unsupported system: ${stdenv.hostPlatform.system}";
-@@ -24,8 +24,7 @@ let drv = stdenv.mkDerivation rec {
-   installPhase = ''
-     cd ..
- 
--    mv $sourceRoot $out
--    jrePath=$out/jre
-+    mv $sourceRoot/jbrsdk $out
-   '';
- 
-   postFixup = ''
+   datagrip = buildDataGrip rec {
+     name = "datagrip-${version}";
+-    version = "2019.2.2"; /* updated by script */
++    version = "2019.2.3"; /* updated by script */
+     description = "Your Swiss Army Knife for Databases and SQL";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/datagrip/${name}.tar.gz";
+-      sha256 = "1babydzmgaas1rxjv11yhgbp0l5scsdwy17l9927qwlbgccf24mb"; /* updated by script */
++      sha256 = "04zhasf22wb3nd6p5zrwa84vbcnbrr40sjlm8djsabhskmy7f6pc"; /* updated by script */
+     };
+     wmClass = "jetbrains-datagrip";
+     update-channel = "DataGrip RELEASE";
