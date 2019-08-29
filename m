@@ -1,35 +1,36 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "mtrsk" <marcos.schonfinkel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: pip 19.1.1 -> 19.2.3
-Date: Thu, 29 Aug 2019 23:57:35 +0000
-Message-ID: <67734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Updated pip 19.1.1 -> 19.2.3
+Date: Thu, 29 Aug 2019 23:57:36 +0000
+Message-ID: <67734.patch.6118a84395bb@nixpkgs.nixlore.dev>
+In-Reply-To: <67734@nixpkgs.nixlore.dev>
+References: <67734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67734/commits/6118a84395bbd850ace7b568adf3c5f62b07f677
 X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67734
-base-commit: 3155fbff0adcd8abf762a5689de4af1c7b93b974
+ pkgs/development/python-modules/pip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index 76f3b0b7176b..125cf0cb3535 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -10,11 +10,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pip";
+-  version = "19.1.1";
++  version = "19.2.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "44d3d7d3d30a1eb65c7e5ff1173cdf8f7467850605ac7cc3707b6064bddd0958";
++    sha256 = "e7a31f147974362e6c82d84b91c7f2bdf57e4d3163d3d454e6c3e71944d67135";
+   };
+ 
+   # pip detects that we already have bootstrapped_pip "installed", so we need
