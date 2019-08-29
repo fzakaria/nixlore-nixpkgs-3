@@ -1,39 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "valebes" <valebes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
-Date: Thu, 29 Aug 2019 19:20:23 +0000
-Message-ID: <67667.rc319232521@nixpkgs.nixlore.dev>
-In-Reply-To: <67667.rc319215391@nixpkgs.nixlore.dev>
-References: <67667@nixpkgs.nixlore.dev> <67667.rc319215391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsclock: 0.1.0 -> 0.1.4
+Date: Thu, 29 Aug 2019 19:22:41 +0000
+Message-ID: <67720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#discussion_r319232521
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67720
+X-GitHub-Login: valebes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-> @@ -344,6 +346,33 @@ in
-> [...]
->            };
-> +
-> +          emoji = mkOption {
-> +            type = types.listOf types.str;
-> +            default = [
-> +              # taken from fontconfig’s 60-generic.conf
-> +              "Noto Color Emoji"
-> +              "Apple Color Emoji"
+###### Motivation for this change
+New release.
 
-> Though users can copy fonts from their Windows/Mac systems.
+###### Things done
 
-I don't think we can support that.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Doing what the other options might make even more sense:
-> Keep just Noto Color Emoji there, and install it in fonts.enableDefaultFonts.
-> Or maybe default to [ ] and let 60-generic.conf do its job.
+###### Notify maintainers
 
-So `fonts.enableDefaultFonts` happens in `fonts.nix` and it installs the packages there, but it appears this conf gets generated with these defaults unconditionally. I don't think we can have a default emoji font system wide unless penultimate is disabled.
-
-So if that happens we could install `noto-fonts-emoji` in `fonts.nix` and have the default here as the noto font. Otherwise `60-generic.conf` will work as expected.
+cc @
 
 ---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67720
+base-commit: 484a541e7bb7ee8eea206be03f93957e0830ad99
