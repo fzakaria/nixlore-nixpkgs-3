@@ -1,27 +1,26 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update my maintainer information
-Date: Thu, 29 Aug 2019 12:25:44 +0000
-Message-ID: <67686.rc319039694@nixpkgs.nixlore.dev>
-In-Reply-To: <67686.rc319035634@nixpkgs.nixlore.dev>
-References: <67686@nixpkgs.nixlore.dev> <67686.rc319035634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minio: allow multiple data directories for erasure coding
+Date: Thu, 29 Aug 2019 12:29:43 +0000
+Message-ID: <67684.rc319041235@nixpkgs.nixlore.dev>
+In-Reply-To: <67684.patch.9ffc4ad790db@nixpkgs.nixlore.dev>
+References: <67684@nixpkgs.nixlore.dev> <67684.patch.9ffc4ad790db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67686#discussion_r319039694
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67684#discussion_r319041235
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1225,11 +1225,15 @@
-> [...]
-> -  ckampka = {
-> +  kampka = {
->      email = "christian@kampka.net";
->      github = "kampka";
->      githubId = 422412;
->      name = "Christian Kampka";
-> +    keys = [{
-> +      longkeyid = "ed25519/0x1CBE9645DD68E915";
+> diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
+> @@ -18,9 +18,9 @@ in
+>      };
+>  
+>      dataDir = mkOption {
+> -      default = "/var/lib/minio/data";
+> -      type = types.path;
+> -      description = "The data directory, for storing the objects.";
+> +      default = [ "/var/lib/minio/data" ];
+> +      type = types.listOf types.path;
 
-This is intentional. The key given in the commit is the master key ID while the key used for signing is my signing sub-key.
+Isn't this a breaking change? This should at least be documented in the changelog.
