@@ -1,15 +1,15 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "freeman42x" <freeman42x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
-Date: Tue, 27 Aug 2019 10:48:42 +0000
-Message-ID: <30391.c525247674@nixpkgs.nixlore.dev>
-In-Reply-To: <30391@nixpkgs.nixlore.dev>
-References: <30391@nixpkgs.nixlore.dev>
+Subject: Re: Snap support
+Date: Thu, 29 Aug 2019 09:27:36 +0000
+Message-ID: <30336.c526104585@nixpkgs.nixlore.dev>
+In-Reply-To: <30336@nixpkgs.nixlore.dev>
+References: <30336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-525247674
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-526104585
+X-GitHub-Login: freeman42x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same, really enthousiastic about NixOS on WSL2 !! Would be the best 😄
+Anyone working on implementing `snap` support under Nix / NixOS?
