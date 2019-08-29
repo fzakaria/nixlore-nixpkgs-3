@@ -1,71 +1,116 @@
 From: "Okinan" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] hydron: 2019-02-17 -> 3.0.3
-Date: Thu, 29 Aug 2019 01:01:11 +0000
-Message-ID: <67666.patch.44e969234448@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] meguca: 2019-03-12 -> 6.5.3
+Date: Thu, 29 Aug 2019 01:01:12 +0000
+Message-ID: <67666.patch.72a61efdf8dc@nixpkgs.nixlore.dev>
 In-Reply-To: <67666@nixpkgs.nixlore.dev>
 References: <67666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67666/commits/44e9692344481591389abdbf371f9fe17865dfe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67666/commits/72a61efdf8dc7da091aaa1fd9cdb661cae01fe94
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/hydron/default.nix |  21 +++--
- pkgs/servers/hydron/deps.nix    | 138 --------------------------------
- pkgs/top-level/all-packages.nix |   4 +-
- 3 files changed, 13 insertions(+), 150 deletions(-)
- delete mode 100644 pkgs/servers/hydron/deps.nix
+ pkgs/servers/meguca/default.nix     |  51 ++--
+ pkgs/servers/meguca/server_deps.nix | 390 ----------------------------
+ 2 files changed, 19 insertions(+), 422 deletions(-)
+ delete mode 100644 pkgs/servers/meguca/server_deps.nix
 
-diff --git a/pkgs/servers/hydron/default.nix b/pkgs/servers/hydron/default.nix
-index 6ac37a98deea..199e771c6b24 100644
---- a/pkgs/servers/hydron/default.nix
-+++ b/pkgs/servers/hydron/default.nix
-@@ -1,24 +1,23 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, pkgconfig, ffmpeg-full, graphicsmagick
--, quicktemplate, go-bindata, easyjson }:
-+{ lib, buildGoModule, fetchFromGitHub, pkgconfig, pth, ffmpeg-full }:
+diff --git a/pkgs/servers/meguca/default.nix b/pkgs/servers/meguca/default.nix
+index 47530ba9db60..18142da68265 100644
+--- a/pkgs/servers/meguca/default.nix
++++ b/pkgs/servers/meguca/default.nix
+@@ -1,52 +1,39 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub, pkgconfig, cmake, ffmpeg-full
+-, ghostscript, graphicsmagick, quicktemplate, go-bindata, easyjson
+-, nodePackages, emscripten, opencv, statik }:
++{ lib, buildGoModule, fetchFromGitHub, pkgconfig, nodePackages, pth
++, ffmpeg-full, opencv, geoip }:
  
 -buildGoPackage {
--  pname = "hydron-unstable";
--  version = "2019-02-17";
--  goPackagePath = "github.com/bakape/hydron";
--  goDeps = ./deps.nix;
+-  pname = "meguca-unstable";
+-  version = "2019-03-12";
+-  goPackagePath = "github.com/bakape/meguca";
+-  goDeps = ./server_deps.nix;
 +buildGoModule rec {
-+  pname = "hydron";
-+  version = "3.0.3";
++  pname = "meguca";
++  version = "6.5.3";
  
    src = fetchFromGitHub {
      owner = "bakape";
-     repo = "hydron";
--    rev = "824789fb108966432e507143db39b358dd7ff233";
--    sha256 = "1xxykjf5iyavm12gd6nx4j8x2mlzzn7x8vm0j5009lsir98qr5zn";
+     repo = "meguca";
+-    rev = "21b08de09b38918061c5cd0bbd0dc9bcc1280525";
+-    sha256 = "1nb3bf1bscbdma83sp9fbgvmxxlxh21j9h80wakfn85sndcrws5i";
+-    fetchSubmodules = true;
 +    rev = "v${version}";
-+    sha256 = "0hij7xkz09qmfx8qacwxgkdpnc3anc852vwzq2lhv8zx6aikdm8l";
++    sha256 = "0fbldmbjg33whgphkpngx19vs6ch0b709li1fhgxzqik0qzy37fs";
    };
  
-+  modSha256 = "1565hcpwnaxjm9jap5628whp7ma1gdcq7jqzqkl1cznggg9w9a30";
++  modSha256 = "0ic3nc6pil3rw4spl9va6sykfk71a4y8qa9j6h8ppx8a095rq9w4";
    enableParallelBuilding = true;
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ ffmpeg-full graphicsmagick quicktemplate go-bindata easyjson ];
-+  buildInputs = [ pth ];
-+  propagatedBuildInputs = [ ffmpeg-full ];
+-  nativeBuildInputs = [ pkgconfig cmake ];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ pth ffmpeg-full opencv geoip ];
+ 
+-  buildInputs = [
+-    ffmpeg-full graphicsmagick ghostscript quicktemplate go-bindata
+-    easyjson emscripten opencv statik
+-  ];
+-
+-  buildPhase = ''
+-    export HOME=`pwd`
+-    cd go/src/github.com/bakape/meguca
++  postBuild = ''
+     ln -sf ${nodePackages.meguca}/lib/node_modules/meguca/node_modules
+     sed -i "/npm install --progress false --depth 0/d" Makefile
+-    make -j $NIX_BUILD_CORES generate all
+-  '' + stdenv.lib.optionalString (!stdenv.isDarwin) ''
+-    make -j $NIX_BUILD_CORES wasm
++    make client
+   '';
+ 
+-  installPhase = ''
+-    mkdir -p $bin/bin $bin/share/meguca
+-    cp meguca $bin/bin
+-    cp -r www $bin/share/meguca
++  postInstall = ''
++    mkdir -p $out/share
++    rm -rf www/videos
++    cp -r www $out/share
+   '';
  
 -  meta = with stdenv.lib; {
 +  meta = with lib; {
-     homepage = "https://github.com/bakape/hydron";
-     description = "High performance media tagger and organizer";
-     license = licenses.lgpl3Plus;
-diff --git a/pkgs/servers/hydron/deps.nix b/pkgs/servers/hydron/deps.nix
+     homepage = "https://github.com/bakape/meguca";
+-    description = "High performance anonymous realtime imageboard";
++    description = "Anonymous realtime imageboard focused on high performance, free speech, and transparent moderation";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ chiiruno ];
+     platforms = platforms.all;
+-    broken = true; # Broken on Hydra since 2019-04-18:
+-    # https://hydra.nixos.org/build/98885902
++    maintainers = with maintainers; [ chiiruno ];
+   };
+ }
+diff --git a/pkgs/servers/meguca/server_deps.nix b/pkgs/servers/meguca/server_deps.nix
 deleted file mode 100644
-index 08f165af76b2..000000000000
---- a/pkgs/servers/hydron/deps.nix
+index bff9d5624e83..000000000000
+--- a/pkgs/servers/meguca/server_deps.nix
 +++ /dev/null
-@@ -1,138 +0,0 @@
+@@ -1,390 +0,0 @@
 -# This file was generated by https://github.com/kamilchm/go2nix v1.3.0
 -[
+-  {
+-    goPackagePath = "github.com/ErikDubbelboer/gspt";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/ErikDubbelboer/gspt";
+-      rev = "e68493906b8382891943ddc9960cb9c6ecd1a1f0";
+-      sha256 = "17xjyg6zw02yzly30hs92pwgn0w85naixr4kb2c0mgp5zavl1ffz";
+-    };
+-  }
 -  {
 -    goPackagePath = "github.com/Masterminds/squirrel";
 -    fetch = {
@@ -73,6 +118,42 @@ index 08f165af76b2..000000000000
 -      url = "https://github.com/Masterminds/squirrel";
 -      rev = "d67d6a236213ef67cff454e09ea1bf742d943f6c";
 -      sha256 = "0gzvnws0a29c663hjk379bybvxfmkiic3spkc985hdvn5gkbrwkq";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/PuerkitoBio/goquery";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/PuerkitoBio/goquery";
+-      rev = "3dcf72e6c17f694381a21592651ca1464ded0e10";
+-      sha256 = "0fpsf6b54z33a7zl28x860jbaj3g5722g8kpqs6rdpaqv99yyvnn";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/andybalholm/cascadia";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/andybalholm/cascadia";
+-      rev = "680b6a57bda4f657485ad44bdea42342ead737bc";
+-      sha256 = "0v95plagirbjlc4p00y9brhpvv4nm8q0gr63gcfs3shyh1a8xwbm";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/aquilax/tripcode";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/aquilax/tripcode";
+-      rev = "1a14b0a5e89f7fdb8a821562569338ad59ab2da5";
+-      sha256 = "1ishrg37gkkx04gbchhsk7jp01mmfvln2i2zrncbj4qxs2amnn2l";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/badoux/goscraper";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/badoux/goscraper";
+-      rev = "9b4686c4b62c22b0489d53dddf5421605caba33e";
+-      sha256 = "1f1wc4s2b6g1ndpihb0gn7cxmwyi4wfqi5slvsk6i6p9q4kxrkvx";
 -    };
 -  }
 -  {
@@ -85,12 +166,39 @@ index 08f165af76b2..000000000000
 -    };
 -  }
 -  {
+-    goPackagePath = "github.com/bakape/captchouli";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/bakape/captchouli";
+-      rev = "b57177c8d2f239547e9545354e2f55fbc851ab47";
+-      sha256 = "1fi24322bbicc2bpfla37nhy2w89cf67345dbybcavgcny5rs65a";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/bakape/mnemonics";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/bakape/mnemonics";
+-      rev = "056d8d3259923b93bb0449a45b0c56ac20c77f1b";
+-      sha256 = "137dl4bkpszj7pm4dyj222xdvy9lmwsgmm0l6bxni0msc3jdrqkl";
+-    };
+-  }
+-  {
 -    goPackagePath = "github.com/bakape/thumbnailer";
 -    fetch = {
 -      type = "git";
 -      url = "https://github.com/bakape/thumbnailer";
 -      rev = "3d9565548e572a385b5a1ecf3bb9840c9ccd9949";
 -      sha256 = "0zriks4j694y65ryf9xkiz0sc932hskjigmk83bj1069hkgzx9dk";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/boltdb/bolt";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/boltdb/bolt";
+-      rev = "fd01fc79c553a8e99d512a07e8e0c63d4a3ccfc5";
+-      sha256 = "12f5swiwzcamk87r9j73nn7rmyyday7jkgzfh7x5wdg9blzhrir2";
 -    };
 -  }
 -  {
@@ -112,12 +220,84 @@ index 08f165af76b2..000000000000
 -    };
 -  }
 -  {
+-    goPackagePath = "github.com/dsnet/compress";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/dsnet/compress";
+-      rev = "da652975a8eea9fa0735aba8056747a751db0bd3";
+-      sha256 = "1wwjaymzb1xxq3ybch3nwn72xhi2s40cvz0cl986yad3w1xwzj91";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/fsnotify/fsnotify";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/fsnotify/fsnotify";
+-      rev = "11844c0959f6fff69ba325d097fce35bd85a8e93";
+-      sha256 = "0driasljawka9r914530mr9df2i5cwldcgj2v94qkhzlkb48ljwc";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/go-playground/ansi";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/go-playground/ansi";
+-      rev = "777788a9be1a7296979a999c86b251fc777077a9";
+-      sha256 = "1y2pqx04lc7cqg50scfivzw0n8f0dliflnih14f5jf4svff8s561";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/go-playground/errors";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/go-playground/errors";
+-      rev = "4050dd2e2e3b2052ef736048661d1d23a4a4e55d";
+-      sha256 = "0b3bhf2c9fpv095db3ajyb1fz7nxjn7rfg9rjb83hqfm492wjy86";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/go-playground/log";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/go-playground/log";
+-      rev = "fdcdf507e3bf20900bc1a44b0cbd73fee5bcbe19";
+-      sha256 = "0mbzawm09n2kggrkmj0khrhipmdi191z01mw120ahbmmjdjls749";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/golang/snappy";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/golang/snappy";
+-      rev = "2a8bb927dd31d8daada140a5d09578521ce5c36a";
+-      sha256 = "0gp3kkzlm3wh37kgkhbqxq3zx07iqbgis5w9mf4d64h6vjq760is";
+-    };
+-  }
+-  {
 -    goPackagePath = "github.com/gorilla/handlers";
 -    fetch = {
 -      type = "git";
 -      url = "https://github.com/gorilla/handlers";
 -      rev = "ac6d24f88de4584385a0cb3a88f953d08a2f7a05";
 -      sha256 = "166p7yw2sy6lbxgyk722phkskmxzv3v21vf0l145zicrn30m9zli";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/gorilla/websocket";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/gorilla/websocket";
+-      rev = "0ec3d1bd7fe50c503d6df98ee649d81f4857c564";
+-      sha256 = "0mdq489izwy20bpjg31k8qnfgvh5r7mm5yq709q6xyzmzdd5nasx";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/julienschmidt/httprouter";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/julienschmidt/httprouter";
+-      rev = "26a05976f9bf5c3aa992cc20e8588c359418ee58";
+-      sha256 = "0bmvrgg373fxwqsr6nri01bmi9qdj6knxkmnbw70h9rmi2d9c585";
 -    };
 -  }
 -  {
@@ -148,15 +328,6 @@ index 08f165af76b2..000000000000
 -    };
 -  }
 -  {
--    goPackagePath = "github.com/mailru/easyjson";
--    fetch = {
--      type = "git";
--      url = "https://github.com/mailru/easyjson";
--      rev = "1de009706dbeb9d05f18586f0735fcdb7c524481";
--      sha256 = "0y4wq6wwj9ivqr397wcr6n0bd9m85qpk367bp65hkfi9x3mnlcb4";
--    };
--  }
--  {
 -    goPackagePath = "github.com/mattn/go-sqlite3";
 -    fetch = {
 -      type = "git";
@@ -172,6 +343,69 @@ index 08f165af76b2..000000000000
 -      url = "https://github.com/nwaples/rardecode";
 -      rev = "197ef08ef68c4454ae5970a9c2692d6056ceb8d7";
 -      sha256 = "0vvijw7va283dbdvnf4bgkn7bjngxqzk1rzdpy8sl343r62bmh4g";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/oschwald/maxminddb-golang";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/oschwald/maxminddb-golang";
+-      rev = "fc04c43d3c694a35570a7e4358b0f4d4ac3fea32";
+-      sha256 = "16bz3g8mkg2xhb4pxcpk6scxrmn48485jgky7wvi4gzpizlhsxxq";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/otium/ytdl";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/otium/ytdl";
+-      rev = "5c8ee71b4175be285baaff66147458254884f748";
+-      sha256 = "1w22cfc6nr7z5fc3hmcymmx2xfcb66ylhfs89vn4i19ksxbkkcjk";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/pierrec/lz4";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/pierrec/lz4";
+-      rev = "062282ea0dcff40c9fb8525789eef9644b1fbd6e";
+-      sha256 = "04lzigxv2f4yv9gr1dybsjkcnmv1lj0mx9ls2ry1pzy2l9z6i6cp";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/rakyll/statik";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/rakyll/statik";
+-      rev = "79258177a57a85a8ab2eca7ce0936aad80307f4e";
+-      sha256 = "14wqh38a7dhm2jgr1lsl2wdvjmkgdapzl2z4a1vl7ncv3x43gkg5";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/sevlyar/go-daemon";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/sevlyar/go-daemon";
+-      rev = "fedf95d0cd0be92511436dbc84c290ff1c104f61";
+-      sha256 = "1ffjgx75wvpharzq60aqbpl78z1jwx13b21ifcadm1f976vdjq1q";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/sirupsen/logrus";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/sirupsen/logrus";
+-      rev = "dae0fa8d5b0c810a8ab733fbd5510c7cae84eca4";
+-      sha256 = "1y1qjcg19z7q9sy32rhc148kdql2aw7xkcm9d6r1blrl0mdgpx0w";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/ulikunitz/xz";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/ulikunitz/xz";
+-      rev = "6f934d456d51e742b4eeab20d925a827ef22320a";
+-      sha256 = "1qpk02c0nfgfyg110nmbaiy5x12fpn0pm8gy7h1s8pwns133n831";
 -    };
 -  }
 -  {
@@ -193,6 +427,24 @@ index 08f165af76b2..000000000000
 -    };
 -  }
 -  {
+-    goPackagePath = "gitlab.com/nyarla/go-crypt";
+-    fetch = {
+-      type = "git";
+-      url = "https://gitlab.com/nyarla/go-crypt.git";
+-      rev = "d9a5dc2b789bc330075d4b805d9b7c971f2865a1";
+-      sha256 = "0249hbwvhy0xywi9b5k8964km27pvfkr3jvliy3azri6vnyvkkx1";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/crypto";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/crypto";
+-      rev = "c2843e01d9a2bc60bb26ad24e09734fdc2d9ec58";
+-      sha256 = "01xgxbj5r79nmisdvpq48zfy8pzaaj90bn6ngd4nf33j9ar1dp8r";
+-    };
+-  }
+-  {
 -    goPackagePath = "golang.org/x/net";
 -    fetch = {
 -      type = "git";
@@ -201,19 +453,40 @@ index 08f165af76b2..000000000000
 -      sha256 = "1wfm6ngxjyj7v5a2dqib6lw8bb2rdnf1kl48diykxjrsddn0s163";
 -    };
 -  }
+-  {
+-    goPackagePath = "golang.org/x/sys";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/sys";
+-      rev = "fead79001313d15903fb4605b4a1b781532cd93e";
+-      sha256 = "12vwl6sv6w7q0dyvynjhbp67242rhh77d6nlsb22ajr8rf17c63i";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/text";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/text";
+-      rev = "5d731a35f4867878fc89f7744f7b6debb3beded6";
+-      sha256 = "1ipmjki0i0dvpal1g0vgr8qc77kkvw3ka6yxlm0qzjk9j3579bsq";
+-    };
+-  }
+-  {
+-    goPackagePath = "gopkg.in/gomail.v2";
+-    fetch = {
+-      type = "git";
+-      url = "https://gopkg.in/gomail.v2";
+-      rev = "81ebce5c23dfd25c6c67194b37d3dd3f338c98b1";
+-      sha256 = "0zdykrv5s19lnq0g49p6njldy4cpk4g161vyjafiw7f84h8r28mc";
+-    };
+-  }
+-  {
+-    goPackagePath = "gopkg.in/mholt/archiver.v2";
+-    fetch = {
+-      type = "git";
+-      url = "https://gopkg.in/mholt/archiver.v2";
+-      rev = "de0d89e255e17c8d75a40122055763e743ab0593";
+-      sha256 = "02fsc0za0yi3dg0r5caa8vpxz6kqxjxxlmwzzj5899dlmdvqk57g";
+-    };
+-  }
 -]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 85270623a5d8..ca99ed70cc4f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14929,7 +14929,9 @@ in
- 
-   home-assistant-cli = callPackage ../servers/home-assistant/cli.nix { };
- 
--  hydron = callPackage ../servers/hydron { };
-+  hydron = callPackage ../servers/hydron {
-+    buildGoModule = buildGo112Module;
-+  };
- 
-   icingaweb2 = callPackage ../servers/icingaweb2 { };
-   icingaweb2Modules = {
