@@ -1,43 +1,57 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Vika" <kisik21@fireburn.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: Try to fix cross-compilation
-Date: Thu, 29 Aug 2019 14:24:45 +0000
-Message-ID: <67694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: Try to fix cross-compilation
+Date: Thu, 29 Aug 2019 14:24:46 +0000
+Message-ID: <67694.patch.4b5fc2cfae20@nixpkgs.nixlore.dev>
+In-Reply-To: <67694@nixpkgs.nixlore.dev>
+References: <67694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67694/commits/4b5fc2cfae20913472aceb0a08bda11c93d63578
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Note**: This makes redis use libc malloc when cross-compiling to ARM. This may or may not degrade performance.
+**Note**: This makes redis use libc malloc when cross-compiling to
+ARM. This may or may not degrade performance.
 
-The reason for this is vendored jemalloc with Redis' patches. The makefile for deps has hardcoded configure flags for jemalloc, and as a result, it is unable to cross-compile it.
-
-This may be ugly, and may be rejected. There is an alternative, which is fixing the vendored jemalloc build and sending patches upstream, but I'm proposing this as a temporary fix.
-
-The build for this is available at https://glovebox.fireburn.ru/job/nixos-armv7l/nixos-unstable/redis-libc-malloc, built against latest nixos-unstable channel.
-
-###### Motivation for this change
-Redis won't cross-compile, particularly for ARM. I'm trying to fix it here.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-cc @globin @berdario
-
+The reason for this is vendored jemalloc with Redis' patches. The
+makefile for deps has hardcoded configure flags for jemalloc, and as a
+result, it is unable to cross-compile it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67694
-base-commit: 097ae482d42815d6698b9799218a7ecc3e998c64
+ pkgs/servers/nosql/redis/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 20a6321e0a80..118edb60156d 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, lua }:
++{ stdenv, fetchurl, lua, jemalloc }:
+ 
+ stdenv.mkDerivation rec {
+   version = "5.0.5";
+@@ -9,8 +9,21 @@ stdenv.mkDerivation rec {
+     sha256 = "0xd3ak527cnkz2cn422l2ag9nsa6mhv7y2y49zwqy7fjk6bh0f91";
+   };
+ 
++  # Cross-compiling fixes
++  configurePhase = ''
++    ${stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
++      # This fixes hiredis, which has the AR awkwardly coded.
++      # Probably a good candidate for a patch upstream.
++      makeFlagsArray+=('STLIB_MAKE_CMD=${stdenv.cc.targetPrefix}ar rcs $(STLIBNAME)')
++    ''}
++  '';
++
+   buildInputs = [ lua ];
+-  makeFlags = "PREFIX=$(out)";
++  # More cross-compiling fixes.
++  # Note: this enables libc malloc as a temporary fix for cross-compiling.
++  # Due to hardcoded configure flags in jemalloc, we can't cross-compile vendored jemalloc properly, and so we're forced to use libc allocator.
++  # It's weird that the build isn't failing because of failure to compile dependencies, it's from failure to link them!
++  makeFlags = "PREFIX=$(out)" + stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " AR=${stdenv.cc.targetPrefix}ar RANLIB=${stdenv.cc.targetPrefix}ranlib MALLOC=libc";
+ 
+   enableParallelBuilding = true;
+ 
