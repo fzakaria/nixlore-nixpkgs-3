@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] virt-viewer: remove unused packages
-Date: Thu, 29 Aug 2019 11:23:14 +0000
-Message-ID: <67177.rc319016721@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2019 12:20:11 +0000
+Message-ID: <67177.rc319037416@nixpkgs.nixlore.dev>
 In-Reply-To: <67177.rc316132339@nixpkgs.nixlore.dev>
 References: <67177@nixpkgs.nixlore.dev> <67177.rc316132339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67177#discussion_r319016721
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67177#discussion_r319037416
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -  enableParallelBuilding = true;
 
-I do not know.
-Checked without this parameter - the package parallel building.
+It does not build in parallel without this!
