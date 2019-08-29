@@ -1,12 +1,12 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] jetbrains.phpstorm: 2019.2.1 -> 2019.2.3
-Date: Thu, 29 Aug 2019 19:18:59 +0000
-Message-ID: <67719.patch.a440d6d7f195@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] jetbrains.pycharm-community: 2019.2.1 -> 2019.2.3
+Date: Thu, 29 Aug 2019 19:19:00 +0000
+Message-ID: <67719.patch.ac3c6be8b806@nixpkgs.nixlore.dev>
 In-Reply-To: <67719@nixpkgs.nixlore.dev>
 References: <67719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67719/commits/a440d6d7f19592db482ecace37d021fcaffcaacf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67719/commits/ac3c6be8b80675547dcc90cb5ef12ad7e97d66b9
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index ac365d0aedd2..676f488547ec 100644
+index 676f488547ec..34e23490b234 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -315,12 +315,12 @@ in
+@@ -328,12 +328,12 @@ in
  
-   phpstorm = buildPhpStorm rec {
-     name = "phpstorm-${version}";
+   pycharm-community = buildPycharm rec {
+     name = "pycharm-community-${version}";
 -    version = "2019.2.1"; /* updated by script */
 +    version = "2019.2.3"; /* updated by script */
-     description = "Professional IDE for Web and PHP developers";
-     license = stdenv.lib.licenses.unfree;
+     description = "PyCharm Community Edition";
+     license = stdenv.lib.licenses.asl20;
      src = fetchurl {
-       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
--      sha256 = "1m198p6586dych6mrgwqxs486qndypsmnikl0rxx45ddrwfjl42g"; /* updated by script */
-+      sha256 = "0pra0hmyczxcxnvsc7rqiwhwj23ckx97c9m1wcyn7ik612xwik1i"; /* updated by script */
+       url = "https://download.jetbrains.com/python/${name}.tar.gz";
+-      sha256 = "0a3fi2wjj0166199pyhvvpaih9nx0xr6q7zf7jfj8i7khpkdk8i5"; /* updated by script */
++      sha256 = "02fynwi54libibgigwggh6xaf5p4046n0kjsqsck1kjbnrlghp10"; /* updated by script */
      };
-     wmClass = "jetbrains-phpstorm";
-     update-channel = "PhpStorm RELEASE";
+     wmClass = "jetbrains-pycharm-ce";
+     update-channel = "PyCharm RELEASE";
