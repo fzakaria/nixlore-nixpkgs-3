@@ -1,37 +1,50 @@
-From: "valebes" <valebes@users.noreply.github.com>
+From: "Valerio Besozzi" <valebes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: 0.7.2 -> 0.8.0
-Date: Thu, 29 Aug 2019 10:17:20 +0000
-Message-ID: <67682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: 0.7.2 -> 0.8.0
+Date: Thu, 29 Aug 2019 10:17:21 +0000
+Message-ID: <67682.patch.7dfe735465b7@nixpkgs.nixlore.dev>
+In-Reply-To: <67682@nixpkgs.nixlore.dev>
+References: <67682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67682/commits/7dfe735465b715cf409dfffefb45253d4b516bae
 X-GitHub-Login: valebes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release.
-Added scdoc for man pages (see [#431](https://github.com/Alexays/Waybar/pull/431)).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @FlorianFranzen @minijackson  @Synthetica9
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67682
-base-commit: 132a8382b0cabc66389be98024419ad0af8613a1
+ pkgs/applications/misc/waybar/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index d6cbb442b898..002bdef7333e 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, meson, pkgconfig, ninja
+-, wayland, wlroots, gtkmm3, libinput, libsigcxx, jsoncpp, fmt, spdlog
++, wayland, wlroots, gtkmm3, libinput, libsigcxx, jsoncpp, fmt, scdoc, spdlog
+ , traySupport  ? true,  libdbusmenu-gtk3
+ , pulseSupport ? false, libpulseaudio
+ , nlSupport    ? true,  libnl
+@@ -9,17 +9,17 @@
+ }:
+   stdenv.mkDerivation rec {
+     pname = "waybar";
+-    version = "0.7.2";
++    version = "0.8.0";
+ 
+     src = fetchFromGitHub {
+       owner = "Alexays";
+       repo = "Waybar";
+       rev = version;
+-      sha256 = "15biyr422s5f2csw395fz9cikir9wffdwqq8y0i6ayzpymzsqbzs";
++      sha256 = "0s8ck7qxka0l91ayma6amp9sc8cidi43byqgzcavi3a6id983r1z";
+     };
+ 
+     nativeBuildInputs = [
+-      meson ninja pkgconfig
++      meson ninja pkgconfig scdoc
+     ];
+ 
+     buildInputs = with stdenv.lib;
