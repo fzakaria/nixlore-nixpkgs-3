@@ -1,36 +1,42 @@
-From: "valebes" <valebes@users.noreply.github.com>
+From: "Valerio Besozzi" <valebes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsclock: 0.1.0 -> 0.1.4
-Date: Thu, 29 Aug 2019 19:22:41 +0000
-Message-ID: <67720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsclock: 0.1.0 -> 0.1.4
+Date: Thu, 29 Aug 2019 19:22:42 +0000
+Message-ID: <67720.patch.b5fc76e753e1@nixpkgs.nixlore.dev>
+In-Reply-To: <67720@nixpkgs.nixlore.dev>
+References: <67720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67720/commits/b5fc76e753e15a4e278fc531ba7b5e0b0416efee
 X-GitHub-Login: valebes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67720
-base-commit: 484a541e7bb7ee8eea206be03f93957e0830ad99
+ pkgs/applications/misc/rsclock/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/rsclock/default.nix b/pkgs/applications/misc/rsclock/default.nix
+index 81c001509f34..c427eda8c773 100644
+--- a/pkgs/applications/misc/rsclock/default.nix
++++ b/pkgs/applications/misc/rsclock/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rsClock";
+-  version = "0.1.0";
++  version = "0.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "valebes";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fpidswkgpf9yr4vxqn38livz6r3z5i0lhg7ngj9f1ki4yqxn9zh";
++    sha256 = "1i93qkz6d8sbk78i4rvx099hnn4lklp4cjvanpm9ssv8na4rqvh2";
+   };
+    
+-  cargoSha256 = "1m0lm8xh1qp0cbx870xy2m0bv047mb00vcwzq7r5gxqx8n61qm4n";
++  cargoSha256 = "0zg5q2p9snpfyxl0gx87ix1f46afrfm5jq0m6c7s8qw2x9hpvxzr";
+ 
+   meta = with stdenv.lib; {
+     description = "A simple terminal clock written in Rust";
