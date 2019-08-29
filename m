@@ -1,53 +1,38 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] dovecot: remove cve patches, as the latest released version includes them all
-Date: Thu, 29 Aug 2019 15:05:10 +0000
-Message-ID: <67698.patch.c246d3e9e0f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] dovecot_pigeonhole: 0.5.5 -> 0.5.6
+Date: Thu, 29 Aug 2019 15:05:11 +0000
+Message-ID: <67698.patch.ea3989fb3197@nixpkgs.nixlore.dev>
 In-Reply-To: <67698@nixpkgs.nixlore.dev>
 References: <67698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67698/commits/c246d3e9e0f5a31d63b0be0bc9a836f0b6e4baf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67698/commits/ea3989fb31979c832ec48d2e9ca8b9b0aa6bd439
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://dovecot.org/pipermail/dovecot-news/2019-April/000411.html
+(cherry picked from commit c38b485197af79e281d3c45d405480b1eaedc911)
 ---
- pkgs/servers/mail/dovecot/default.nix | 24 ------------------------
- 1 file changed, 24 deletions(-)
+ pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index 2e0357eb62fe..bcec3a535847 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -43,30 +43,6 @@ stdenv.mkDerivation rec {
-     # so we can symlink plugins from several packages there.
-     # The symlinking needs to be done in NixOS.
-     ./2.2.x-module_dir.patch
--
--    (fetchpatch {
--      name = "CVE-2019-11494.patch";
--      url = https://github.com/dovecot/core/commit/f79745dae4a9a5fca33320e03a4fc9064b88d01e.patch;
--      sha256 = "0qyhcw8xsnjhk7s29mhsqa46m28r2bcjz7bxbjr48d7wl9r3v3fm";
--    })
--    (fetchpatch {
--      name = "CVE-2019-11499.patch";
--      url = https://github.com/dovecot/core/commit/e9d60648abb9bbceff89882a5309cb9532e702e9.patch;
--      sha256 = "1di6adkd8f6gjkpf8aiqxzwvscsq188qqah6b7r23q9j3zlv47mv";
--    })
--
--    (fetchpatch {
--      name = "CVE-2019-11500-1.patch";
--      url = https://github.com/dovecot/core/commit/85fcb895ca7f0bcb8ee72047fe0e1e78532ff90b.patch;
--      sha256 = "0cn0sk5giaf2z26zp53cj9h0xcbj347ad6zgp2k377fphn9yjcc5";
--    })
--
--    (fetchpatch {
--      name = "CVE-2019-11500-2.patch";
--      url = https://github.com/dovecot/core/commit/f904cbdfec25582bc5e2a7435bf82ff769f2526a.patch;
--      sha256 = "1dcp8axbpcib837n2x54xxylyglbh2zh9bf0y3vpvmapya162s1a";
--    })
--
-   ];
+diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+index 59b68b7e99a7..8ed26f92f27f 100644
+--- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
++++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+@@ -2,11 +2,11 @@
  
-   configureFlags = [
+ stdenv.mkDerivation rec {
+   name = "dovecot-pigeonhole-${version}";
+-  version = "0.5.5";
++  version = "0.5.6";
+ 
+   src = fetchurl {
+     url = "https://pigeonhole.dovecot.org/releases/2.3/dovecot-2.3-pigeonhole-${version}.tar.gz";
+-    sha256 = "19a9a6rdvdlrm00k2npprj6lrikjhngnmpgg412848rb3ip11anb";
++    sha256 = "1f7m2213w4hvqr3lvr03bv4lh92k35gxl01c2x8q8akk7viffbvw";
+   };
+ 
+   buildInputs = [ dovecot openssl ];
