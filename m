@@ -1,36 +1,71 @@
-From: "indiscipline" <indiscipline@users.noreply.github.com>
+From: "Indiscipline" <elephanttalk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/minio: allow multiple data directories for erasure coding
-Date: Thu, 29 Aug 2019 12:04:23 +0000
-Message-ID: <67684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minio: allow multiple data directories for erasure coding
+Date: Thu, 29 Aug 2019 12:04:24 +0000
+Message-ID: <67684.patch.9ffc4ad790db@nixpkgs.nixlore.dev>
+In-Reply-To: <67684@nixpkgs.nixlore.dev>
+References: <67684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67684/commits/9ffc4ad790dbbfcb0ac061d650c1df943b9e084d
 X-GitHub-Login: indiscipline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allowing minio to use multiple data directories for erasure coding.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @aanderse @bachp
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67684
-base-commit: cdf1b1eae6e3a8d8071ca0a5345f2768cc25b978
+ nixos/doc/manual/release-notes/rl-2105.xml   |  6 ++++++
+ nixos/modules/services/web-servers/minio.nix | 11 +++++------
+ 2 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index b5290b374f9d..d6cab4afa2a7 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -658,6 +658,12 @@ environment.systemPackages = [
+      Environment variables can be set using <option>environment.variables</option>.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     <option>services.minio.dataDir</option> changed type to a list of paths, required for specifiyng multiple data directories for using with erasure coding.
++     Currently, the service doesn't enforce nor checks the correct number of paths to correspond to minio requirements.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
+diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
+index cd123000f009..381a55faff16 100644
+--- a/nixos/modules/services/web-servers/minio.nix
++++ b/nixos/modules/services/web-servers/minio.nix
+@@ -18,9 +18,9 @@ in
+     };
+ 
+     dataDir = mkOption {
+-      default = "/var/lib/minio/data";
+-      type = types.path;
+-      description = "The data directory, for storing the objects.";
++      default = [ "/var/lib/minio/data" ];
++      type = types.listOf types.path;
++      description = "The list of data directories for storing the objects. Use one path for regular operation and the minimum of 4 endpoints for Erasure Code mode.";
+     };
+ 
+     configDir = mkOption {
+@@ -74,15 +74,14 @@ in
+   config = mkIf cfg.enable {
+     systemd.tmpfiles.rules = [
+       "d '${cfg.configDir}' - minio minio - -"
+-      "d '${cfg.dataDir}' - minio minio - -"
+-    ];
++    ] ++ (map (x:  "d '" + x + "' - minio minio - - ") cfg.dataDir);
+ 
+     systemd.services.minio = {
+       description = "Minio Object Storage";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+-        ExecStart = "${cfg.package}/bin/minio server --json --address ${cfg.listenAddress} --config-dir=${cfg.configDir} ${cfg.dataDir}";
++        ExecStart = "${cfg.package}/bin/minio server --json --address ${cfg.listenAddress} --config-dir=${cfg.configDir} ${toString cfg.dataDir}";
+         Type = "simple";
+         User = "minio";
+         Group = "minio";
