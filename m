@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.4.2 -> 0.4.3
-Date: Thu, 29 Aug 2019 12:57:26 +0000
-Message-ID: <67640.merged.1567083446@nixpkgs.nixlore.dev>
-In-Reply-To: <67640@nixpkgs.nixlore.dev>
-References: <67640@nixpkgs.nixlore.dev>
+Subject: Re: blender 2.8 fails to build with cudaSupport = true;
+Date: Thu, 29 Aug 2019 13:24:08 +0000
+Message-ID: <67646.c526183260@nixpkgs.nixlore.dev>
+In-Reply-To: <67646@nixpkgs.nixlore.dev>
+References: <67646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67640
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67646#issuecomment-526183260
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fc011ed25c93d1da5a08a2990cef39a5b26f24e.
+No worry it is okay, no one is entitled to your time ^
+prbly a version mismatch or something
