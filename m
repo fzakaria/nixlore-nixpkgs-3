@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Proposal: Engineering a Common "Plugin" Infrastructure
-Date: Mon, 26 Aug 2019 21:39:43 +0000
-Message-ID: <59344.c525043971@nixpkgs.nixlore.dev>
-In-Reply-To: <59344@nixpkgs.nixlore.dev>
-References: <59344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lumo 1.9.0 -> 1.10.1 plus darwin support
+Date: Thu, 29 Aug 2019 23:37:17 +0000
+Message-ID: <59414.c526399614@nixpkgs.nixlore.dev>
+In-Reply-To: <59414@nixpkgs.nixlore.dev>
+References: <59414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59344#issuecomment-525043971
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59414#issuecomment-526399614
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO: read through https://discourse.nixos.org/t/scaling-the-python-package-set-in-nixpkgs/3749/ , evaluate relevance in both directions, steal ideas
+rebased and merge conflict resolved. Can this be merged @markuskowa ?
