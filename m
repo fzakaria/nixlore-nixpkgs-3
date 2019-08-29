@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] enlightenment.enlightenment: 0.22.4 -> 0.23.0
-Date: Thu, 29 Aug 2019 13:28:42 +0000
-Message-ID: <67628.merged.1567085322@nixpkgs.nixlore.dev>
-In-Reply-To: <67628@nixpkgs.nixlore.dev>
-References: <67628@nixpkgs.nixlore.dev>
+Subject: Re: Access system level option from profile level overlays
+Date: Thu, 29 Aug 2019 13:29:42 +0000
+Message-ID: <67636.c526185504@nixpkgs.nixlore.dev>
+In-Reply-To: <67636@nixpkgs.nixlore.dev>
+References: <67636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67628
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67636#issuecomment-526185504
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 097ae482d42815d6698b9799218a7ecc3e998c64.
+also yeah not only i don't think you can import <nixpkgs/nixos> but on top it is lacking some options
+like some of them are just missing for some reasons ^^
+Also i need the overlay to both work with rebuild switch and nix-env
