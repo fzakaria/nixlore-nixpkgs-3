@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: add unprivileged option
-Date: Thu, 29 Aug 2019 10:12:38 +0000
-Message-ID: <67130.c526120705@nixpkgs.nixlore.dev>
-In-Reply-To: <67130@nixpkgs.nixlore.dev>
-References: <67130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virt-viewer: remove unused packages
+Date: Thu, 29 Aug 2019 11:05:20 +0000
+Message-ID: <67177.rc319010736@nixpkgs.nixlore.dev>
+In-Reply-To: <67177.rc316132339@nixpkgs.nixlore.dev>
+References: <67177@nixpkgs.nixlore.dev> <67177.rc316132339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67130#issuecomment-526120705
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67177#discussion_r319010736
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/libvirt-glib/default.nix b/pkgs/development/libraries/libvirt-glib/default.nix
+> @@ -15,15 +12,8 @@ in stdenv.mkDerivation rec {
+> [...]
+> -  buildInputs = [
+> -    libvirt glib libxml2 intltool libtool yajl nettle libgcrypt
+> -    python pygobject2 gobject-introspection libcap_ng numactl libapparmor
+> -  ] ++ stdenv.lib.optionals stdenv.isx86_64 [
+> -    xen
+> -  ];
+> -
+> -  enableParallelBuilding = true;
 
-https://discourse.nixos.org/t/nixos-container-limitations/1835/6
+Default is already parallel building
