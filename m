@@ -1,63 +1,15 @@
-From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum: update for #65399
-Date: Thu, 29 Aug 2019 21:28:45 +0000
-Message-ID: <67727.patch.3d5144a554b4@nixpkgs.nixlore.dev>
-In-Reply-To: <67727@nixpkgs.nixlore.dev>
-References: <67727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fontconfig: add support for JoyPixels font
+Date: Thu, 29 Aug 2019 21:32:39 +0000
+Message-ID: <67663.c526370782@nixpkgs.nixlore.dev>
+In-Reply-To: <67663@nixpkgs.nixlore.dev>
+References: <67663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67727/commits/3d5144a554b4097031dca7aa83edc8f53dd04f87
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67663#issuecomment-526370782
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum/default.nix | 9 ++++++++-
- pkgs/top-level/all-packages.nix             | 2 +-
- 2 files changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 5233aaf8fcdb..8940c8dfd221 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchFromGitHub, python3, python3Packages, zbar, secp256k1
-+{ stdenv, fetchurl, fetchFromGitHub, wrapQtAppsHook, python3, python3Packages, zbar, secp256k1
- , enableQt ? !stdenv.isDarwin
- 
- 
-@@ -54,6 +54,8 @@ python3Packages.buildPythonApplication rec {
-     cp -ar ${tests} $sourceRoot/electrum/tests
-   '';
- 
-+  nativeBuildInputs = stdenv.lib.optionals enableQt [ wrapQtAppsHook ];
-+
-   propagatedBuildInputs = with python3Packages; [
-     aiorpcx
-     aiohttp
-@@ -102,6 +104,11 @@ python3Packages.buildPythonApplication rec {
-                 "Exec=$out/bin/electrum %u" \
-       --replace 'Exec=sh -c "PATH=\"\\$HOME/.local/bin:\\$PATH\"; electrum --testnet %u"' \
-                 "Exec=$out/bin/electrum --testnet %u"
-+
-+  '';
-+
-+  postFixup = stdenv.lib.optionalString enableQt ''
-+    wrapQtApp $out/bin/electrum
-   '';
- 
-   checkInputs = with python3Packages; [ pytest ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 22200239c9bc..f7eee90370a8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17894,7 +17894,7 @@ in
- 
-   electron-cash = libsForQt5.callPackage ../applications/misc/electron-cash { };
- 
--  electrum = callPackage ../applications/misc/electrum { };
-+  electrum = libsForQt5.callPackage ../applications/misc/electrum { };
- 
-   electrum-dash = callPackage ../applications/misc/electrum/dash.nix { };
- 
+https://github.com/NixOS/nixpkgs/pull/67667 can supplant the changes of `60-generic.conf` but I think we still need the change of `45-generic.conf`.
