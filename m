@@ -1,44 +1,38 @@
-From: "luz.paz" <luzpaz@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olive-editor: 0.1.0 -> 0.1.1
-Date: Thu, 29 Aug 2019 17:37:49 +0000
-Message-ID: <67711.patch.aaad52ba7af2@nixpkgs.nixlore.dev>
-In-Reply-To: <67711@nixpkgs.nixlore.dev>
-References: <67711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.12.0 -> 0.13.1
+Date: Thu, 29 Aug 2019 17:40:58 +0000
+Message-ID: <67712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67711/commits/aaad52ba7af22bc4771c54b740f31e5b424aff46
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67712
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit updated according to #65399
----
- pkgs/applications/video/olive-editor/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+New release. New features include nix-shell support.
 
-diff --git a/pkgs/applications/video/olive-editor/default.nix b/pkgs/applications/video/olive-editor/default.nix
-index 15db28b05e46..efa06f4794ef 100644
---- a/pkgs/applications/video/olive-editor/default.nix
-+++ b/pkgs/applications/video/olive-editor/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchFromGitHub, pkgconfig, which, qmake, 
-+{ stdenv, fetchFromGitHub, pkgconfig, which, qmake, mkDerivation,
-   qtbase, qtmultimedia, frei0r, opencolorio, hicolor-icon-theme, ffmpeg-full,
-   CoreFoundation  }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "olive-editor";
--  version = "0.1.0";
-+  version = "0.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "olive-editor";
-     repo = "olive";
-     rev = version;
--    sha256 = "191nk4c35gys4iypykcidn6h27c3sbjfy117q7h9h1qilz2wm94z";
-+    sha256 = "15q4qwf5rc3adssywl72jrhkpqk55ihpd5h5wf07baw0s47vv5kq";
-   };
- 
-   nativeBuildInputs = [ 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+nix path-info -S /nix/store/bp3mszps4fwnm6z3kfb5vw2llljrb6r9-starship-0.12.0
+/nix/store/bp3mszps4fwnm6z3kfb5vw2llljrb6r9-starship-0.12.0	   36270408
+
+nix path-info -S /nix/store/kb99qf3700zdplnv98q23m4yvh3p1gxd-starship-0.13.1
+/nix/store/kb99qf3700zdplnv98q23m4yvh3p1gxd-starship-0.13.1	   36293928
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67712
+base-commit: d147d457e5472ae53674636111e21f0d181fec6b
