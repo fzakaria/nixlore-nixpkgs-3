@@ -1,35 +1,31 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "Justin Wood" <me@ankhers.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update my email address in maintainers-list.nix
-Date: Thu, 29 Aug 2019 16:56:15 +0000
-Message-ID: <67706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update my email address in maintainers-list.nix
+Date: Thu, 29 Aug 2019 16:56:16 +0000
+Message-ID: <67706.patch.5f74970e286f@nixpkgs.nixlore.dev>
+In-Reply-To: <67706@nixpkgs.nixlore.dev>
+References: <67706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67706/commits/5f74970e286facf32042c10f1d387eafa135ce5f
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67706
-base-commit: 3e30f3e1f95667185972bcb4efd8d217cd200e98
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ce6ff26a819b..9e67e8657d01 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -478,7 +478,7 @@
+     name = "Stanislas Lange";
+   };
+   ankhers = {
+-    email = "justin.k.wood@gmail.com";
++    email = "me@ankhers.dev";
+     github = "ankhers";
+     githubId = 750786;
+     name = "Justin Wood";
