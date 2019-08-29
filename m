@@ -1,150 +1,181 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] invidious: init at 0.19.1
-Date: Thu, 29 Aug 2019 00:44:23 +0000
-Message-ID: <67664.patch.7565feda3dac@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] nixos/invidious: init
+Date: Thu, 29 Aug 2019 00:44:24 +0000
+Message-ID: <67664.patch.3d7133e68616@nixpkgs.nixlore.dev>
 In-Reply-To: <67664@nixpkgs.nixlore.dev>
 References: <67664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664/commits/7565feda3dac4fd92901ab48b56af7c328f02aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664/commits/3d7133e68616fdc6776b66513aa4fe5879312db6
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/invidious/default.nix | 59 ++++++++++++++++++++++++++++++
- pkgs/servers/invidious/shards.nix  | 44 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 +
- 3 files changed, 105 insertions(+)
- create mode 100644 pkgs/servers/invidious/default.nix
- create mode 100644 pkgs/servers/invidious/shards.nix
+ nixos/modules/services/web-apps/invidious.nix | 156 ++++++++++++++++++
+ 1 file changed, 156 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/invidious.nix
 
-diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
+diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
 new file mode 100644
-index 000000000000..301add5bfc07
+index 000000000000..0445341836f9
 --- /dev/null
-+++ b/pkgs/servers/invidious/default.nix
-@@ -0,0 +1,59 @@
-+{ lib, crystal, fetchgit, git, libxml2, sqlite, openssl_1_0_2, yaml2json }:
-+crystal.buildCrystalPackage rec {
-+  pname = "invidious";
-+  version = "0.19.1";
++++ b/nixos/modules/services/web-apps/invidious.nix
+@@ -0,0 +1,156 @@
++{ lib, config, pkgs, ... }:
++let
++  cfg = config.services.invidious;
 +
-+  src = fetchgit {
-+    url = "https://github.com/omarroth/invidious.git";
-+    rev = version;
-+    sha256 = "1z3s9qq6bzzgwjyijffy46cby2f8n03461a0ykpwsjhlyd9ls8bf";
-+    # Needed for extracting commit history, as well as for git version embedding
-+    deepClone = true;
-+  };
++  # Default from https://github.com/kemalcr/kemal/blob/15022c25b824ecbfe465862bfa8a8e37a4b6ab40/src/kemal/config.cr#L31
++  port = cfg.settings.external_port or 3000;
 +
-+  nativeBuildInputs = [ git ];
++  databaseUser = "kemal";
++  databaseName = "invidious";
 +
-+  postPatch = ''
-+    # Patch the assets and locales paths to be absolute
-+    sed -i src/invidious.cr \
-+      -e 's|public_folder "assets"|public_folder "${placeholder "out"}/share/invidious/assets"|g'
-+    sed -i src/invidious/helpers/i18n.cr \
-+      -e 's|File.read("locales/|File.read("${placeholder "out"}/share/invidious/locales/|g'
++  # TODO: Automatic db cleanup as described in https://github.com/omarroth/invidious/wiki/Database-Information-and-Maintenance
++  # TODO: Add a test
++  # TODO: Detect rollbacks, warn for potential problems
 +
-+    # Make sql script paths absolute
-+    sed -i config/migrate-scripts/* src/invidious/helpers/helpers.cr \
-+      -e 's|config/sql|${placeholder "out"}/share/invidious/config/sql|g'
-+
-+    # https://github.com/omarroth/invidious/pull/729
-+    sed -i config/migrate-scripts/migrate-db-3646395.sh \
-+      -e 's|psql invidious <|psql invidious kemal <|g'
++  workingDir = pkgs.runCommandNoCC "invidious-config" {
++    config = builtins.toJSON cfg.settings;
++    passAsFile = "config";
++  } ''
++    mkdir -p $out/config
++    mv "$configPath" $out/config/config.yml
 +  '';
 +
-+  shardsFile = ./shards.nix;
-+  crystalBinaries.invidious.src = "src/invidious.cr";
++in {
 +
-+  buildInputs = [ libxml2 sqlite openssl_1_0_2 ];
++  options.services.invidious = {
++    enable = lib.mkEnableOption "Invidious";
 +
-+  postInstall = ''
-+    mkdir -p $out/nix-support/invidious $out/share/invidious/config
++    settings =
++      let jsonType = with lib.types; nullOr (oneOf
++        [ bool str int (listOf jsonType) (attrsOf jsonType) ] );
++      in lib.mkOption {
++        type = jsonType;
++        default = {};
++        description = ''
++          Invidious settings, see <xlink href="https://github.com/omarroth/invidious/wiki/Configuration"/>.
++        '';
++      };
 +
-+    # Extract the list of past commits in chronological order, such that when
-+    # migrating, we know which migration scripts need to be run, since migration
-+    # scripts are named after the commit they introduced the change
-+    # necessitating it
-+    git rev-list --abbrev-commit --reverse HEAD > $out/nix-support/invidious/pastcommits
++    # TODO: Only export a `port` option? Different web servers?
++    nginx = lib.mkEnableOption "nginx";
 +
-+    # Copy static parts
-+    cp -r assets locales $out/share/invidious
-+    cp -r config/{sql,migrate-scripts} $out/share/invidious/config
-+
-+    chmod +x $out/share/invidious/config/migrate-scripts/*
-+  '';
-+
-+  meta = with lib; {
-+    description = "Invidious is an alternative front-end to YouTube";
-+    homepage = "https://invidio.us/";
-+    license = licenses.agpl3;
-+    maintainers = with maintainers; [ infinisil ];
 +  };
++
++  config = lib.mkIf cfg.enable {
++
++    services.invidious.settings = {
++      channel_threads = lib.mkDefault 1;
++      feed_threads = lib.mkDefault 1;
++      full_refresh = lib.mkDefault false;
++
++      db = {
++        user = databaseUser;
++        dbname = databaseName;
++        port = config.services.postgresql.port;
++        host = ""; # Blank for unix sockets if possible, see https://github.com/will/crystal-pg/blob/1548bb2552104241a8b020869f1a64c9744cfe44/src/pq/conninfo.cr#L100-L108
++        password = ""; # Not needed because peer authentication is enabled
++      };
++    };
++
++    systemd.services.invidious = {
++      description = "Invidious (An alternative YouTube front-end)";
++      after = [ "postgresql.service" "syslog.target" "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      path = [ config.services.postgresql.package ];
++
++      preStart = ''
++        configDir=${pkgs.invidious}/share/invidious/config
++        pastcommitsFile=${pkgs.invidious}/nix-support/invidious/pastcommits
++        versionFile=$STATE_DIRECTORY/database-version
++
++        if ! [ -f "$versionFile" ]; then
++
++          echo "Creating initial database tables"
++          for sqlFile in "$configDir"/sql/*; do
++            psql invidious kemal < "$sqlFile"
++          done
++
++          commit=$(tail -1 "$pastcommitsFile")
++          echo "Initialized database at commit $commit"
++          echo "$commit" > "$versionFile"
++
++        else
++
++          previous=$(cat "$versionFile")
++          current=$(tail -1 "$pastcommitsFile")
++
++          if [ "$previous" != "$current" ]; then
++            echo "Database is from version $previous while the current " \
++              "version is $current, running migration scripts if any"
++
++            commits=$(sed -e "0,/$previous/d" "$pastcommitsFile")
++            for commit in $commits; do
++              migrationScript=$configDir/migrate-scripts/migrate-db-$commit.sh
++              if [ -f "$migrationScript" ]; then
++                echo "Running migration script $migrationScript"
++                "$migrationScript"
++              fi
++              echo "$commit" > "$versionFile"
++            done
++            echo "Finished running all migration scripts"
++          fi
++        fi
++      '';
++
++      # https://github.com/crystal-lang/crystal/issues/8126
++      environment.HOME = "/var/empty";
++
++      serviceConfig = {
++        RestartSec = "2s";
++        User = "invidious";
++        Group = "invidious";
++        DynamicUser = true;
++        # Used for storing database version
++        StateDirectory = "invidious";
++        ExecStart = "${pkgs.invidious}/bin/invidious";
++        WorkingDirectory = workingDir;
++      };
++
++    };
++
++    services.postgresql = {
++      enable = true;
++      ensureDatabases = [ databaseName ];
++      ensureUsers = [{
++        name = databaseUser;
++        ensurePermissions = {
++          "DATABASE ${databaseName}" = "ALL PRIVILEGES";
++        };
++      }];
++      authentication = ''
++        local ${databaseName} ${databaseUser} peer map=invidious
++      '';
++      identMap = ''
++        invidious invidious ${databaseUser}
++      '';
++    };
++
++    services.nginx = lib.mkIf cfg.nginx {
++      enable = true;
++      virtualHosts.${cfg.settings.domain} = {
++        # TODO: Should this be the other way around? set https_only if nginx enabled and forceSSL true?
++        forceSSL = lib.mkIf (cfg.settings ? https_only) cfg.settings.https_only;
++        locations."/".proxyPass = "http://localhost:${port}";
++      };
++
++    };
++
++    assertions = [{
++      assertion = cfg.nginx -> cfg.settings ? domain;
++      message = "To use services.invidious.nginx, you need to set services.invidious.settings.domain";
++    }];
++
++  };
++
 +}
-diff --git a/pkgs/servers/invidious/shards.nix b/pkgs/servers/invidious/shards.nix
-new file mode 100644
-index 000000000000..bef4b3221a22
---- /dev/null
-+++ b/pkgs/servers/invidious/shards.nix
-@@ -0,0 +1,44 @@
-+{
-+  db = {
-+    owner = "crystal-lang";
-+    repo = "crystal-db";
-+    rev = "dcd0af5ce81b5a43305e02846106633373f65004";
-+    sha256 = "1gf6ylzcb8ywpy6m7w7d49xnvn6q636xb86f3vh292s1kml3vm99";
-+  };
-+  exception_page = {
-+    owner = "crystal-loot";
-+    repo = "exception_page";
-+    rev = "v0.1.2";
-+    sha256 = "0j5ishhyriq9p339yaawrmawl9wgmp1paniq30a8d6a0568h3avq";
-+  };
-+  kemal = {
-+    owner = "kemalcr";
-+    repo = "kemal";
-+    rev = "v0.26.0";
-+    sha256 = "0ja5q87djz43fdwc6wgvghgd0qly9pliwjcw4gidb8vwvjmn8hsx";
-+  };
-+  kilt = {
-+    owner = "jeromegn";
-+    repo = "kilt";
-+    rev = "v0.4.0";
-+    sha256 = "1w9ib6j4xhwxdxx58nzc06gw7ci7vga03vgj1z1bnklamb0b0l0k";
-+  };
-+  pg = {
-+    owner = "will";
-+    repo = "crystal-pg";
-+    rev = "v0.18.1";
-+    sha256 = "0q2ckgwmyh03cd13lw0p2h7cyqdrggml39f3hw0hx2h4a7wjl9mg";
-+  };
-+  radix = {
-+    owner = "luislavena";
-+    repo = "radix";
-+    rev = "v0.3.9";
-+    sha256 = "19pksfr7ddc31hvikb433jg0zav1ar93k6zmsgaf3vsrjnvia3ix";
-+  };
-+  sqlite3 = {
-+    owner = "crystal-lang";
-+    repo = "crystal-sqlite3";
-+    rev = "v0.13.0";
-+    sha256 = "0myd9vvz40wnwl5ij1n1sva63nnmdbfv6xka5fb4y7v77l512y7c";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09bd48b084ba..5547bee46910 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4118,6 +4118,8 @@ in
- 
-   intel-media-sdk = callPackage ../development/libraries/intel-media-sdk { };
- 
-+  invidious = callPackage ../servers/invidious { };
-+
-   invoice2data  = callPackage ../tools/text/invoice2data  { };
- 
-   inxi = callPackage ../tools/system/inxi { };
