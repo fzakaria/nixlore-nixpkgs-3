@@ -1,70 +1,38 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: konsole is slow to start, stats too many icons
-Date: Thu, 29 Aug 2019 14:04:11 +0000
-Message-ID: <67691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slirp4netns: 0.3.0 -> 0.4.2
+Date: Thu, 29 Aug 2019 14:08:22 +0000
+Message-ID: <67692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67691
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67692
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
 
-konsole is slow to start because it tries to stat ~120K icon files. For some icons, it tries to stat every icon size in every theme.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run NixOS master with `services.xserver.desktopManager.xfce4-14.enable = true;` 
-2. Run konsole and observe 1 second startup; strace to see way too many stats
+Update the package to the latest version
 
-I did not test plasma to see if it reproduces there.
+###### Things done
 
-**Additional context**
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-### NixOS master
+###### Notify maintainers
 
-```
-$ /run/current-system/sw/bin/konsole --version
-konsole 19.04.1
-
-$ strace /run/current-system/sw/bin/konsole 2>&1 | grep /share/icons/ | wc -l
-120065
-```
-
-Startup time is ~1s
-
-I also built konsole 18.08.1 (with dependencies left unchanged) and it had the same problem, so it is not a recent regression in konsole itself.
-
-### Ubuntu 19.04
-
-```
-$ strace konsole 2>&1 | grep /share/icons/ | wc -l
-968
-```
-
-Startup time is ~250ms
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.68-hardened, NixOS, 19.09.git.2610a7b (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-18.09.1922.97e0d53d669"`
- - channels(at): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
-cc maintainer @ttuegel
+cc @orivej
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67691
+GitHub: https://github.com/NixOS/nixpkgs/pull/67692
+base-commit: 173bf3473cceef1f56b116f8ad43fb1262d8d4b6
