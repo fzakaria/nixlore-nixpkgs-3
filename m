@@ -1,27 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcompris: use Qt mkDerivation
-Date: Thu, 29 Aug 2019 00:45:54 +0000
-Message-ID: <67604.rc318847773@nixpkgs.nixlore.dev>
-In-Reply-To: <67604.rc318571045@nixpkgs.nixlore.dev>
-References: <67604@nixpkgs.nixlore.dev> <67604.rc318571045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackage.nixpart0: disable for python3
+Date: Thu, 29 Aug 2019 00:59:24 +0000
+Message-ID: <67665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67604#discussion_r318847773
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67665
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-> @@ -1,37 +1,54 @@
-> [...]
->    postInstall = ''
-> -    # install .desktop and icon file
-> -    mkdir -p $out/share/applications/
-> -    mkdir -p $out/share/icons/hicolor/256x256/apps/
-> -    cp ../org.kde.gcompris.desktop $out/share/applications/gcompris.desktop
-> -    cp -r ../images/256-apps-gcompris-qt.png $out/share/icons/hicolor/256x256/apps/gcompris-qt.png
-> +    install -Dm444 ../org.kde.gcompris.desktop        $out/share/applications/gcompris.desktop
-> +    install -Dm444 ../images/256-apps-gcompris-qt.png $out/share/icons/hicolor/256x256/apps/gcompris-qt.png
+###### Motivation for this change
+noticed it was failling to build when reviewing #67658
 
-`/share/metainfo`
+`python2Packages.nixpart0` still builds fine.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aszlig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67665
+base-commit: d147d457e5472ae53674636111e21f0d181fec6b
