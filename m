@@ -1,19 +1,34 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [19.03] dovecot: 2.3.5.7 -> 2.3.7.2, pigeonhole: 0.5.5 -> 0.5.7.2
-Date: Thu, 29 Aug 2019 15:13:39 +0000
-Message-ID: <67698.r281532160@nixpkgs.nixlore.dev>
-In-Reply-To: <67698@nixpkgs.nixlore.dev>
-References: <67698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 6.3.3 -> 6.3.4 [CVE-2019-15043]
+Date: Thu, 29 Aug 2019 15:22:10 +0000
+Message-ID: <67699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67698#pullrequestreview-281532160
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67699
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Patch relase for CVE-2019-15043.
 
-Looks good. Tests passed locally.
+###### Things done
 
-Reviewed-by: andir <andir@users.noreply.github.com>
+Updated URL for the [static source](https://grafana.com/grafana/download).
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67699
+base-commit: 604b7c139f4d44d9fb0e84d812efdfcf5dda3448
