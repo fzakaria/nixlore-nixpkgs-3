@@ -1,38 +1,36 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixFlakes: pre20190712_aa82f8b -> pre20190829_ebc4dae
-Date: Thu, 29 Aug 2019 19:17:05 +0000
-Message-ID: <67718.patch.786804a1048b@nixpkgs.nixlore.dev>
-In-Reply-To: <67718@nixpkgs.nixlore.dev>
-References: <67718@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] jetbrains/update-2
+Date: Thu, 29 Aug 2019 19:18:47 +0000
+Message-ID: <67719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67718/commits/786804a1048b87d0b17ec4833af127652f16425a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67719
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+JDK seems to work fine on Intellij. See #67539 and #65383.
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index a5501e88ed90..58662f4c0451 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -195,12 +195,12 @@ in rec {
- 
-   nixFlakes = lib.lowPrio (callPackage common rec {
-     name = "nix-2.3${suffix}";
--    suffix = "pre20190712_aa82f8b";
-+    suffix = "pre20190829_ebc4dae";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "aa82f8b2d2a2c42f0d713e8404b668cef1a4b108";
--      hash = "sha256-MRY2CCjnTPSWIv0/aguZcg5U+DA+ODLKl9vjB/qXFpU=";
-+      rev = "ebc4dae51761cb54c1db28cf4d328d3f2f55b758";
-+      hash = "sha256-yfp56L7lu0DIhskzxooF/26T9d4ufl5/k5LlXMI0PSM=";
-     };
-     fromGit = true;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @edwtjo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67719
+base-commit: e0795aa5e8c759bca435270facb5f90fefaa909a
