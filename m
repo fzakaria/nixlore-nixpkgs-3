@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcompris: use Qt mkDerivation
-Date: Thu, 29 Aug 2019 02:26:43 +0000
-Message-ID: <67604.merged.1567045603@nixpkgs.nixlore.dev>
-In-Reply-To: <67604@nixpkgs.nixlore.dev>
-References: <67604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtpass: 1.2.3 -> 1.3.0
+Date: Thu, 29 Aug 2019 02:41:10 +0000
+Message-ID: <67660.rc318865583@nixpkgs.nixlore.dev>
+In-Reply-To: <67660.rc318861426@nixpkgs.nixlore.dev>
+References: <67660@nixpkgs.nixlore.dev> <67660.rc318861426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67604
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67660#discussion_r318865583
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bde1c6b5e85be5da166a9789474c1b7fc5961780.
+> diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
+> @@ -1,20 +1,29 @@
+> [...]
+>    };
+>  
+>    buildInputs = [ git gnupg pass qtbase qtsvg qttools ];
+>  
+>    nativeBuildInputs = [ makeWrapper qmake ];
+>  
+> +  patches = [
+> +    (fetchpatch {  # Fix missing app icon on Wayland
+
+Done. I was relying on the fact that once the next version is released the patch will fail to apply. No harm in documenting it though.
