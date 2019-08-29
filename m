@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkAliasOptionModule doesn't work if the newly created option doesn't have any definitions
-Date: Tue, 27 Aug 2019 20:06:24 +0000
-Message-ID: <63693.closed.1566936384@nixpkgs.nixlore.dev>
-In-Reply-To: <63693@nixpkgs.nixlore.dev>
-References: <63693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-firmware: enable cross compilation
+Date: Thu, 29 Aug 2019 16:14:09 +0000
+Message-ID: <63866.c526257518@nixpkgs.nixlore.dev>
+In-Reply-To: <63866@nixpkgs.nixlore.dev>
+References: <63866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63693
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63866#issuecomment-526257518
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@lopsided98 sad to hear. Okay, I will use a `fetchpatch` then.
