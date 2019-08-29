@@ -1,21 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "svniemeijer" <svniemeijer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/printers: declarative configuration
-Date: Wed, 28 Aug 2019 17:57:02 +0000
-Message-ID: <55510.c525854858@nixpkgs.nixlore.dev>
-In-Reply-To: <55510@nixpkgs.nixlore.dev>
-References: <55510@nixpkgs.nixlore.dev>
+Subject: Re: Use pyhome instead of pythonpath for uwsgi vassals
+Date: Thu, 29 Aug 2019 11:15:13 +0000
+Message-ID: <55221.c526140648@nixpkgs.nixlore.dev>
+In-Reply-To: <55221@nixpkgs.nixlore.dev>
+References: <55221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55510#issuecomment-525854858
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55221#issuecomment-526140648
+X-GitHub-Login: svniemeijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In light of #53027, would we want to have paper size as a declarative option?
-
-That could be a very nice thing, at least for us that aren't in the US.
-
-But at the moment I'm more worried if we get it in at all before the release.
-
-Freeze in 10 days. https://discourse.nixos.org/t/nixos-19-09-feature-freeze/3707
+Any chance for this to be included in 19.09?
