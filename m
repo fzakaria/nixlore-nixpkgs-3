@@ -1,70 +1,32 @@
-From: "tobias pflug" <tobias.pflug@gmail.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra-cli: init at 0.2.0
-Date: Thu, 29 Aug 2019 10:10:59 +0000
-Message-ID: <67680.patch.11ec70c0ff30@nixpkgs.nixlore.dev>
-In-Reply-To: <67680@nixpkgs.nixlore.dev>
-References: <67680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atlassian-confluence: 6.15.6 -> 6.15.8
+Date: Thu, 29 Aug 2019 10:13:30 +0000
+Message-ID: <67681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67680/commits/11ec70c0ff305520ec2ba83bd852e138f4cf4ccf
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67681
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/hydra-cli/default.nix          | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/tools/misc/hydra-cli/default.nix
+###### Motivation for this change
+[Confluence Security Advisory](https://confluence.atlassian.com/doc/confluence-security-advisory-2019-08-28-976161720.html) regarding CVE-2019-3394
 
-diff --git a/pkgs/development/tools/misc/hydra-cli/default.nix b/pkgs/development/tools/misc/hydra-cli/default.nix
-new file mode 100644
-index 000000000000..24ca98118bdc
---- /dev/null
-+++ b/pkgs/development/tools/misc/hydra-cli/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, lib, pkgconfig, openssl, fetchFromGitHub, rustPlatform, darwin }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "hydra-cli";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "nlewo";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1jdlmc45hwblcxs6hvy3gi2dr7qyzs1sg5zr26jrpxrbvqqzrdhc";
-+  };
-+
-+  cargoSha256 = "0dqj2pdqfbgg8r3h2s07p3m9zgl9xl4vislbqs6a0f1ahrczlda5";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+    openssl
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A client for the Hydra CI";
-+    homepage = "https://github.com/nlewo/hydra-cli";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ gilligan lewo ];
-+    platforms = platforms.all;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d04329080ede..6e78e9b5a831 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11299,6 +11299,8 @@ in
- 
-   hydra = callPackage ../development/tools/misc/hydra { };
- 
-+  hydra-cli = callPackage ../development/tools/misc/hydra-cli { };
-+
-   hydraAntLogger = callPackage ../development/libraries/java/hydra-ant-logger { };
- 
-   hyena = callPackage ../development/libraries/hyena { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67681
+base-commit: 132a8382b0cabc66389be98024419ad0af8613a1
