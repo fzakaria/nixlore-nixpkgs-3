@@ -1,154 +1,269 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] invidious: 0.19.1 -> 0.20.1
-Date: Thu, 29 Aug 2019 00:44:29 +0000
-Message-ID: <67664.patch.5a62aac6ebf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] More module improvements
+Date: Thu, 29 Aug 2019 00:44:30 +0000
+Message-ID: <67664.patch.3af5a3730134@nixpkgs.nixlore.dev>
 In-Reply-To: <67664@nixpkgs.nixlore.dev>
 References: <67664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664/commits/5a62aac6ebf3d7cf4711eaa378d6de4dab240519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664/commits/3af5a3730134a2d6214dbd0e6aa8e8dbe708db19
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/invidious/default.nix | 39 +++---------------------------
- pkgs/servers/invidious/shards.nix  | 34 ++++++++++++++++++++------
- 2 files changed, 30 insertions(+), 43 deletions(-)
+ nixos/modules/services/web-apps/invidious.nix | 174 ++++++++++++------
+ 1 file changed, 118 insertions(+), 56 deletions(-)
 
-diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
-index 5efaf3818852..03f5f6340353 100644
---- a/pkgs/servers/invidious/default.nix
-+++ b/pkgs/servers/invidious/default.nix
-@@ -1,44 +1,18 @@
--{ lib, crystal, fetchgit, git, libxml2, sqlite, openssl_1_0_2, imagemagick7, writeText }:
-+{ lib, crystal, fetchgit, git, libxml2, sqlite, openssl_1_0_2, librsvg, writeText }:
- crystal.buildCrystalPackage rec {
-   pname = "invidious";
--  version = "0.19.1";
-+  version = "0.20.1";
+diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+index cb9f9370e77a..29e1d9ad01b9 100644
+--- a/nixos/modules/services/web-apps/invidious.nix
++++ b/nixos/modules/services/web-apps/invidious.nix
+@@ -1,26 +1,16 @@
+-{ lib, config, pkgs, ... }:
++{ lib, config, pkgs, options, ... }:
+ let
+   cfg = config.services.invidious;
++  inherit (lib) types;
  
-   src = fetchgit {
-     url = "https://github.com/omarroth/invidious.git";
-     rev = version;
--    sha256 = "1y062ngy0wi6aa4bnz68c6jniy6c6bmz6lcvh40gz7c85rwqm23g";
-+    sha256 = "17il5mmmz5960aask63wv8vyy3hkyrq30ak5vzdql9pwcmdf6zs8";
-     # Needed for extracting commit history, as well as for git version embedding
-     deepClone = true;
+-  # TODO: Add a test
+-
+-  inherit ((import ../../../../lib).types) oneOf;
+-
+-  serviceConfig = {
++  databaseUser = "kemal";
++  databaseName = "invidious";
+ 
+-    services.invidious.settings = {
+-      # These defaults are needed because otherwise invidious doesn't start
+-      channel_threads = lib.mkDefault 1;
+-      feed_threads = lib.mkDefault 1;
+-      full_refresh = lib.mkDefault false;
++  settingsFile = pkgs.writeText "invidious-settings" (builtins.toJSON cfg.settings);
+ 
+-      # The cfg.port option is provided such that the value can be used to open
+-      # the port in the firewall or be forwarded to with a web server
+-      external_port = lib.mkDefault cfg.port;
++  # TODO: Add a test
+ 
+-      # Automatically initializes the database if necessary
+-      check_tables = true;
+-    };
++  serviceConfig = {
+ 
+     systemd.services.invidious = {
+       description = "Invidious (An alternative YouTube front-end)";
+@@ -29,52 +19,71 @@ let
+       wantedBy = [ "multi-user.target" ];
+ 
+       # https://github.com/crystal-lang/crystal/issues/8126
+-      # TODO: Can I remove this?
++      # TODO: Can I remove this now?
+       environment.HOME = "/var/empty";
+ 
++      # TODO: Remove set -x
++      preStart = let
++        jqFilter = if cfg.database.host == null
++          then "."
++          else ".db.password = $(cat ${cfg.database.passwordFile})";
++        in ''
++          set -x
++          mkdir -p config
++          ${lib.getBin pkgs.jq}/bin/jq "${jqFilter}" ${settingsFile} > config/config.yml
++          ln -sf ${pkgs.invidious}/share/invidious/config/sql config
++        '';
++
+       serviceConfig = {
+         RestartSec = "2s";
+         DynamicUser = true;
+         ExecStart = "${pkgs.invidious}/bin/invidious";
+-        WorkingDirectory = pkgs.runCommandNoCC "invidious-working-dir" {
+-          config = builtins.toJSON cfg.settings;
+-          passAsFile = "config";
+-        } ''
+-          mkdir -p $out/config
++        # Needed to read and store password in a config file
++        RuntimeDirectory = "invidious";
++        WorkingDirectory = "%t/invidious";
++      };
++    };
+ 
+-          # Invidious reads the configuration from this path
+-          mv "$configPath" $out/config/config.yml
++    services.invidious.settings = {
++      # These defaults are needed because otherwise invidious doesn't start
++      # TODO: Are these all needed still?
++      channel_threads = lib.mkDefault 1;
++      feed_threads = lib.mkDefault 1;
++      full_refresh = lib.mkDefault false;
+ 
+-          # Needed for check_tables to be able to initialize the database
+-          ln -s ${pkgs.invidious}/share/invidious/config/sql $out/config
+-        '';
++      # The cfg.port option is provided such that the value can be used to open
++      # the port in the firewall or be forwarded to with a web server
++      port = lib.mkDefault cfg.port;
++
++      # Automatically initializes the database if necessary
++      check_tables = true;
++
++      ## Database parts
++      db = {
++        # TODO: mkDefault's here?
++        user = databaseUser;
++        dbname = databaseName;
++        port = cfg.database.port;
++        # Blank for unix sockets, see
++        # https://github.com/will/crystal-pg/blob/1548bb255210/src/pq/conninfo.cr#L100-L108
++        host = if cfg.database.host == null then "" else cfg.database.host;
++        # Not needed because peer authentication is enabled
++        password = lib.mkIf (cfg.database.host == null) "";
+       };
+     };
+ 
++    assertions = [{
++      assertion = cfg.database.host != null -> cfg.database.passwordFile != null;
++      message = "If database host isn't null, database password needs to be set";
++    }];
++
    };
  
-   nativeBuildInputs = [ git ];
+   # Settings necessary for running with an automatically managed local database
+-  localDatabaseConfig = let
+-    databaseUser = "kemal";
+-    databaseName = "invidious";
+-  in {
+-
+-    # While Invidious does support using a different non-local database, the
+-    # migration scripts are hardcoded to this. So to get this working you'd have
+-    # to run the (potentially adjusted) migration scripts manually on the other
+-    # host, and that in sync with the Invidious update on this host, which would
+-    # be a hassle. So for simplicity and better user experience, this module
+-    # always uses a local database which gets managed fully automatic.
+-
+-    services.invidious.settings.db = {
+-      user = databaseUser;
+-      dbname = databaseName;
+-      port = config.services.postgresql.port;
+-      # Blank for unix sockets, see https://github.com/will/crystal-pg/blob/1548bb2552104241a8b020869f1a64c9744cfe44/src/pq/conninfo.cr#L100-L108
+-      host = "";
+-      # Not needed because peer authentication is enabled
+-      password = "";
+-    };
++  localDatabaseConfig = lib.mkIf cfg.database.createLocally {
++
++    # Default to using the local database if we create it
++    services.invidious.database.host = lib.mkDefault null;
  
--  patches = [ (writeText "patch" ''
--    diff --git a/src/invidious.cr b/src/invidious.cr
--    index 315363d..d0cda68 100644
--    --- a/src/invidious.cr
--    +++ b/src/invidious.cr
--    @@ -5202,4 +5202,5 @@ add_context_storage_type(Preferences)
--     add_context_storage_type(User)
--
--     Kemal.config.logger = logger
--    +Kemal.config.port = config.external_port || 3000
--     Kemal.run
--    diff --git a/src/invidious/helpers/utils.cr b/src/invidious/helpers/utils.cr
--    index 69aae83..91e1c14 100644
--    --- a/src/invidious/helpers/utils.cr
--    +++ b/src/invidious/helpers/utils.cr
--    @@ -209,7 +209,7 @@ end
--
--     def make_host_url(config, kemal_config)
--       ssl = config.https_only || kemal_config.ssl
--    -  port = config.external_port || kemal_config.port
--    +  port = kemal_config.port
--
--       if ssl
--         scheme = "https://"
--  '') ];
--
-   postPatch = ''
-     # Patch the assets and locales paths to be absolute
-     sed -i src/invidious.cr \
-@@ -50,13 +24,8 @@ crystal.buildCrystalPackage rec {
-     sed -i config/migrate-scripts/* src/invidious/helpers/helpers.cr \
-       -e 's|config/sql|${placeholder "out"}/share/invidious/config/sql|g'
+     services.postgresql = {
+       enable = true;
+@@ -90,14 +99,23 @@ let
+       identMap = ''
+         invidious invidious ${databaseUser}
+       '';
+-      # And this specifically enables peer authentication for only this database
+-      # , which allows passwordless authentication over the postgres unix socket
+-      # for the user map given above
++      # And this specifically enables peer authentication for only this
++      # database, which allows passwordless authentication over the postgres
++      # unix socket for the user map given above
+       authentication = ''
+         local ${databaseName} ${databaseUser} peer map=invidious
+       '';
+     };
  
--    # https://github.com/omarroth/invidious/pull/729
--    sed -i config/migrate-scripts/migrate-db-3646395.sh \
--      -e 's|psql invidious <|psql invidious kemal <|g'
--
--    # Needed for captcha to work. Note that imagemagick7_light wouldn't work
-     substituteInPlace src/invidious/users.cr \
--      --replace 'Process.run(%(convert' 'Process.run(%(${imagemagick7}/bin/convert'
-+      --replace 'Process.run(%(rsvg-convert' 'Process.run(%(${lib.getBin librsvg}/bin/rsvg-convert'
-   '';
++    systemd.services.invidious-db-password = lib.mkIf (cfg.database.passwordFile != null) {
++      description = "Invidious database password setter";
++      path = [ config.services.postgresql.package ];
++      script = ''
++        psql -c "ALTER ROLE ${databaseUser} WITH PASSWORD '$(cat ${lib.escapeShellArg cfg.database.passwordFile})';"
++      '';
++      serviceConfig.User = "invidious";
++    };
++
+     systemd.services.invidious-db-clean = {
+       description = "Invidious database cleanup";
+       documentation = [ "https://github.com/omarroth/invidious/wiki/Database-Information-and-Maintenance" ];
+@@ -118,7 +136,6 @@ let
+       # TODO: Add description and docs
+       requires = [ "postgresql.service" ];
+       after = [ "postgresql.service" ];
+-      wantedBy = [ "multi-user.target" ];
  
-   shardsFile = ./shards.nix;
-diff --git a/pkgs/servers/invidious/shards.nix b/pkgs/servers/invidious/shards.nix
-index bef4b3221a22..d37c047c4cb4 100644
---- a/pkgs/servers/invidious/shards.nix
-+++ b/pkgs/servers/invidious/shards.nix
-@@ -2,8 +2,8 @@
-   db = {
-     owner = "crystal-lang";
-     repo = "crystal-db";
--    rev = "dcd0af5ce81b5a43305e02846106633373f65004";
--    sha256 = "1gf6ylzcb8ywpy6m7w7d49xnvn6q636xb86f3vh292s1kml3vm99";
-+    rev = "v0.7.0";
-+    sha256 = "0is08qrz5wc09j052jsj67zwmg362xv4k2wl353hn7lzim3s517j";
-   };
-   exception_page = {
-     owner = "crystal-loot";
-@@ -14,8 +14,8 @@
-   kemal = {
-     owner = "kemalcr";
-     repo = "kemal";
--    rev = "v0.26.0";
--    sha256 = "0ja5q87djz43fdwc6wgvghgd0qly9pliwjcw4gidb8vwvjmn8hsx";
-+    rev = "v0.26.1";
-+    sha256 = "169pwkjmk7x6j8i0rf5rpyk1y0hl7jaf9h6yrq4ha2ag9yq9i8fr";
-   };
-   kilt = {
-     owner = "jeromegn";
-@@ -23,11 +23,29 @@
-     rev = "v0.4.0";
-     sha256 = "1w9ib6j4xhwxdxx58nzc06gw7ci7vga03vgj1z1bnklamb0b0l0k";
-   };
-+  lsquic = {
-+    owner = "omarroth";
-+    repo = "lsquic.cr";
-+    rev = "v0.1.8";
-+    sha256 = "1i999mxc8wvdmqdn8lz8gfz8i3mkcl1j869zy2gwrssl4fmjf70b";
-+  };
-   pg = {
-     owner = "will";
-     repo = "crystal-pg";
--    rev = "v0.18.1";
--    sha256 = "0q2ckgwmyh03cd13lw0p2h7cyqdrggml39f3hw0hx2h4a7wjl9mg";
-+    rev = "v0.19.0";
-+    sha256 = "19w7saa30761jxflr7r3h93al7iidlp7mw39myd0kv65bwc4gv0v";
-+  };
-+  pool = {
-+    owner = "ysbaddaden";
-+    repo = "pool";
-+    rev = "v0.2.3";
-+    sha256 = "00wxadhl6v82yyjl28kzmr9kv1yq6msv9dqhbsqdrdq0gg2hnvrs";
-+  };
-+  protodec = {
-+    owner = "omarroth";
-+    repo = "protodec";
-+    rev = "v0.1.2";
-+    sha256 = "1z7651ymjbvxrc6bgpxjbslm0agzd0pwvx1x8rbic2qdmzhfs21r";
-   };
-   radix = {
-     owner = "luislavena";
-@@ -38,7 +56,7 @@
-   sqlite3 = {
-     owner = "crystal-lang";
-     repo = "crystal-sqlite3";
--    rev = "v0.13.0";
--    sha256 = "0myd9vvz40wnwl5ij1n1sva63nnmdbfv6xka5fb4y7v77l512y7c";
-+    rev = "v0.14.0";
-+    sha256 = "0hmfya6zj2nhyqk910hj250p5dhiw52s7pm3ykk9vlbfs4wj74mi";
-   };
- }
+       path = [ config.services.postgresql.package ];
+ 
+@@ -222,7 +239,7 @@ in {
+     enable = lib.mkEnableOption "Invidious";
+ 
+     settings =
+-      let jsonType = with lib.types; nullOr (oneOf
++      let jsonType = with types; nullOr (oneOf
+         [ bool str int (listOf jsonType) (attrsOf jsonType) ] ) // {
+           description = "JSON (null, bool, string, int, list of JSON or attrs of JSON)";
+         };
+@@ -235,8 +252,9 @@ in {
+       };
+ 
+     port = lib.mkOption {
+-      type = lib.types.port;
++      type = types.port;
+       # Default from https://github.com/kemalcr/kemal/blob/15022c25b824ecbfe465862bfa8a8e37a4b6ab40/src/kemal/config.cr#L31
++      # TODO: Still from there?
+       default = 3000;
+       description = ''
+         Port Invidious should listen on. To allow access from outside, you can
+@@ -246,8 +264,52 @@ in {
+       '';
+     };
+ 
++    database = {
++      createLocally = lib.mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to create a local database.
++        '';
++      };
++
++      host = lib.mkOption {
++        type = types.nullOr types.str;
++        # Set this to null if createLocally is true, otherwise don't set this
++        description = ''
++          Database host. If null, the local unix socket is used. Otherwise TPC is used.
++        '';
++
++      };
++
++      port = lib.mkOption {
++        type = types.port;
++        default = if cfg.database.host == null
++          then config.services.postgresql.port
++          else options.services.postgresql.port.default;
++        description = ''
++          Database port. Defaults to the local postgresql port if host == null
++          Defaults to the default postgresql port if host != null
++        '';
++      };
++
++      passwordFile = lib.mkOption {
++        type = types.nullOr types.str;
++        apply = lib.mapNullable toString;
++        default = null;
++        # Should be required if host != null
++        # When this is set and createLocally is true then set a database password
++        description = ''
++          Path to file containing database password.
++          If createLocally is true, the database password is set to this
++          If createLocally is false, it is used to access the remote database
++        '';
++      };
++
++    };
++
+     nginx = lib.mkOption {
+-      type = lib.types.bool;
++      type = types.bool;
+       default = false;
+       description = ''
+         Integrate Invidious with nginx by defining a proxy pass to it from the
