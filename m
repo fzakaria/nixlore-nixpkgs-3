@@ -1,33 +1,22 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.spacy: remove blis/thinc upper bounds
-Date: Thu, 29 Aug 2019 18:32:05 +0000
-Message-ID: <67716.patch.0cca8578aecd@nixpkgs.nixlore.dev>
-In-Reply-To: <67716@nixpkgs.nixlore.dev>
-References: <67716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
+Date: Thu, 29 Aug 2019 18:35:45 +0000
+Message-ID: <67667.rc319215213@nixpkgs.nixlore.dev>
+In-Reply-To: <67667.patch.ee7c590b605d@nixpkgs.nixlore.dev>
+References: <67667@nixpkgs.nixlore.dev> <67667.patch.ee7c590b605d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67716/commits/0cca8578aecd2010a675c6078ddadbddbfdb4c34
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#discussion_r319215213
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spacy/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -87,6 +87,7 @@ in
+>    flatpak = handleTest ./flatpak.nix {};
+>    flatpak-builder = handleTest ./flatpak-builder.nix {};
+>    fluentd = handleTest ./fluentd.nix {};
+> +  fontconfig-default-fonts = handleTest ./fontconfig-default-fonts.nix {};
 
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index cdef1b2a9bd0..408063b9c4fc 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -34,7 +34,9 @@ buildPythonPackage rec {
- 
-   prePatch = ''
-     substituteInPlace setup.py \
--      --replace "plac<1.0.0,>=0.9.6" "plac>=0.9.6"
-+      --replace "plac<1.0.0,>=0.9.6" "plac>=0.9.6" \
-+      --replace "thinc>=7.0.8,<7.1.0" "thinc>=7.0.8" \
-+      --replace "blis>=0.2.2,<0.3.0" "blis>=0.2.2"
-   '';
- 
-   propagatedBuildInputs = [
+I think this should be a test in the release?
