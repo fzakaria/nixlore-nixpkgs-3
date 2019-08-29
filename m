@@ -1,37 +1,62 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "Matthew Glazar" <strager.nds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] include-what-you-use: 0.10 -> 0.12
-Date: Thu, 29 Aug 2019 06:05:36 +0000
-Message-ID: <67668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] include-what-you-use: 0.10 -> 0.12
+Date: Thu, 29 Aug 2019 06:05:37 +0000
+Message-ID: <67668.patch.7ba8b728dc11@nixpkgs.nixlore.dev>
+In-Reply-To: <67668@nixpkgs.nixlore.dev>
+References: <67668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67668/commits/7ba8b728dc1100b4a114d92974a17587a02f0c21
 X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Release notes:
+https://github.com/include-what-you-use/include-what-you-use/releases/tag/clang_8.0
 
-Upgrade include-what-you-use to the latest released version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+IWYU version 0.12 is based on LLVM/Clang version 8.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67668
-base-commit: 3f632253094adbf884e7e33a82f7289555bcb734
+ .../tools/analysis/include-what-you-use/default.nix         | 6 +++---
+ pkgs/top-level/all-packages.nix                             | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+index 4222f72248a8..019a449ebcd9 100644
+--- a/pkgs/development/tools/analysis/include-what-you-use/default.nix
++++ b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+@@ -3,10 +3,10 @@
+ stdenv.mkDerivation rec {
+   name = "include-what-you-use-${version}";
+   # Also bump llvmPackages in all-packages.nix to the supported version!
+-  version = "0.10";
++  version = "0.12";
+ 
+   src = fetchurl {
+-    sha256 = "16alan9rwbhpyfxmlpc7gbfnbqd877wdqrkvgqrjb1jlqkzpg55s";
++    sha256 = "09b0h704fh7r4f5h92p5997cj3zk1v04bqp4jk1j1f6cmfq2z2d5";
+     url = "${meta.homepage}/downloads/${name}.src.tar.gz";
+   };
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     substituteInPlace $out/bin/iwyu_tool.py \
+-      --replace "['include-what-you-use']" "['$out/bin/include-what-you-use']"
++      --replace "'include-what-you-use'" "'$out/bin/include-what-you-use'"
+   '';
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06dd28295702..493aa3bead86 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9352,7 +9352,7 @@ in
+   };
+ 
+   include-what-you-use = callPackage ../development/tools/analysis/include-what-you-use {
+-    llvmPackages = llvmPackages_6;
++    llvmPackages = llvmPackages_8;
+   };
+ 
+   indent = callPackage ../development/tools/misc/indent { };
