@@ -1,181 +1,46 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] nixos/invidious: init
-Date: Thu, 29 Aug 2019 00:44:24 +0000
-Message-ID: <67664.patch.3d7133e68616@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] fixup! Actually include the module and fix inf rec for type
+Date: Thu, 29 Aug 2019 00:44:25 +0000
+Message-ID: <67664.patch.eff50199d765@nixpkgs.nixlore.dev>
 In-Reply-To: <67664@nixpkgs.nixlore.dev>
 References: <67664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664/commits/3d7133e68616fdc6776b66513aa4fe5879312db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664/commits/eff50199d765e784a0f02d636bbfb2a845f28675
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/invidious.nix | 156 ++++++++++++++++++
- 1 file changed, 156 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/invidious.nix
+ nixos/modules/module-list.nix                 | 1 +
+ nixos/modules/services/web-apps/invidious.nix | 4 +++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e577ea9ab057..ec23d5089cc7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -799,6 +799,7 @@
+   ./services/web-apps/gotify-server.nix
+   ./services/web-apps/icingaweb2/icingaweb2.nix
+   ./services/web-apps/icingaweb2/module-monitoring.nix
++  ./services/web-apps/invidious.nix
+   ./services/web-apps/limesurvey.nix
+   ./services/web-apps/mattermost.nix
+   ./services/web-apps/mediawiki.nix
 diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
-new file mode 100644
-index 000000000000..0445341836f9
---- /dev/null
+index 0445341836f9..e89c244f1a76 100644
+--- a/nixos/modules/services/web-apps/invidious.nix
 +++ b/nixos/modules/services/web-apps/invidious.nix
-@@ -0,0 +1,156 @@
-+{ lib, config, pkgs, ... }:
-+let
-+  cfg = config.services.invidious;
-+
-+  # Default from https://github.com/kemalcr/kemal/blob/15022c25b824ecbfe465862bfa8a8e37a4b6ab40/src/kemal/config.cr#L31
-+  port = cfg.settings.external_port or 3000;
-+
-+  databaseUser = "kemal";
-+  databaseName = "invidious";
-+
-+  # TODO: Automatic db cleanup as described in https://github.com/omarroth/invidious/wiki/Database-Information-and-Maintenance
-+  # TODO: Add a test
-+  # TODO: Detect rollbacks, warn for potential problems
-+
-+  workingDir = pkgs.runCommandNoCC "invidious-config" {
-+    config = builtins.toJSON cfg.settings;
-+    passAsFile = "config";
-+  } ''
-+    mkdir -p $out/config
-+    mv "$configPath" $out/config/config.yml
-+  '';
-+
-+in {
-+
-+  options.services.invidious = {
-+    enable = lib.mkEnableOption "Invidious";
-+
-+    settings =
-+      let jsonType = with lib.types; nullOr (oneOf
-+        [ bool str int (listOf jsonType) (attrsOf jsonType) ] );
-+      in lib.mkOption {
-+        type = jsonType;
-+        default = {};
-+        description = ''
-+          Invidious settings, see <xlink href="https://github.com/omarroth/invidious/wiki/Configuration"/>.
-+        '';
-+      };
-+
-+    # TODO: Only export a `port` option? Different web servers?
-+    nginx = lib.mkEnableOption "nginx";
-+
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+
-+    services.invidious.settings = {
-+      channel_threads = lib.mkDefault 1;
-+      feed_threads = lib.mkDefault 1;
-+      full_refresh = lib.mkDefault false;
-+
-+      db = {
-+        user = databaseUser;
-+        dbname = databaseName;
-+        port = config.services.postgresql.port;
-+        host = ""; # Blank for unix sockets if possible, see https://github.com/will/crystal-pg/blob/1548bb2552104241a8b020869f1a64c9744cfe44/src/pq/conninfo.cr#L100-L108
-+        password = ""; # Not needed because peer authentication is enabled
-+      };
-+    };
-+
-+    systemd.services.invidious = {
-+      description = "Invidious (An alternative YouTube front-end)";
-+      after = [ "postgresql.service" "syslog.target" "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      path = [ config.services.postgresql.package ];
-+
-+      preStart = ''
-+        configDir=${pkgs.invidious}/share/invidious/config
-+        pastcommitsFile=${pkgs.invidious}/nix-support/invidious/pastcommits
-+        versionFile=$STATE_DIRECTORY/database-version
-+
-+        if ! [ -f "$versionFile" ]; then
-+
-+          echo "Creating initial database tables"
-+          for sqlFile in "$configDir"/sql/*; do
-+            psql invidious kemal < "$sqlFile"
-+          done
-+
-+          commit=$(tail -1 "$pastcommitsFile")
-+          echo "Initialized database at commit $commit"
-+          echo "$commit" > "$versionFile"
-+
-+        else
-+
-+          previous=$(cat "$versionFile")
-+          current=$(tail -1 "$pastcommitsFile")
-+
-+          if [ "$previous" != "$current" ]; then
-+            echo "Database is from version $previous while the current " \
-+              "version is $current, running migration scripts if any"
-+
-+            commits=$(sed -e "0,/$previous/d" "$pastcommitsFile")
-+            for commit in $commits; do
-+              migrationScript=$configDir/migrate-scripts/migrate-db-$commit.sh
-+              if [ -f "$migrationScript" ]; then
-+                echo "Running migration script $migrationScript"
-+                "$migrationScript"
-+              fi
-+              echo "$commit" > "$versionFile"
-+            done
-+            echo "Finished running all migration scripts"
-+          fi
-+        fi
-+      '';
-+
-+      # https://github.com/crystal-lang/crystal/issues/8126
-+      environment.HOME = "/var/empty";
-+
-+      serviceConfig = {
-+        RestartSec = "2s";
-+        User = "invidious";
-+        Group = "invidious";
-+        DynamicUser = true;
-+        # Used for storing database version
-+        StateDirectory = "invidious";
-+        ExecStart = "${pkgs.invidious}/bin/invidious";
-+        WorkingDirectory = workingDir;
-+      };
-+
-+    };
-+
-+    services.postgresql = {
-+      enable = true;
-+      ensureDatabases = [ databaseName ];
-+      ensureUsers = [{
-+        name = databaseUser;
-+        ensurePermissions = {
-+          "DATABASE ${databaseName}" = "ALL PRIVILEGES";
+@@ -27,7 +27,9 @@ in {
+ 
+     settings =
+       let jsonType = with lib.types; nullOr (oneOf
+-        [ bool str int (listOf jsonType) (attrsOf jsonType) ] );
++        [ bool str int (listOf jsonType) (attrsOf jsonType) ] ) // {
++          description = "JSON (null, bool, string, int, list of JSON or attrs of JSON)";
 +        };
-+      }];
-+      authentication = ''
-+        local ${databaseName} ${databaseUser} peer map=invidious
-+      '';
-+      identMap = ''
-+        invidious invidious ${databaseUser}
-+      '';
-+    };
-+
-+    services.nginx = lib.mkIf cfg.nginx {
-+      enable = true;
-+      virtualHosts.${cfg.settings.domain} = {
-+        # TODO: Should this be the other way around? set https_only if nginx enabled and forceSSL true?
-+        forceSSL = lib.mkIf (cfg.settings ? https_only) cfg.settings.https_only;
-+        locations."/".proxyPass = "http://localhost:${port}";
-+      };
-+
-+    };
-+
-+    assertions = [{
-+      assertion = cfg.nginx -> cfg.settings ? domain;
-+      message = "To use services.invidious.nginx, you need to set services.invidious.settings.domain";
-+    }];
-+
-+  };
-+
-+}
+       in lib.mkOption {
+         type = jsonType;
+         default = {};
