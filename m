@@ -1,38 +1,35 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgcrypt: 1.8.4 -> 1.8.5
-Date: Thu, 29 Aug 2019 14:36:42 +0000
-Message-ID: <67695.patch.1f5721c7c362@nixpkgs.nixlore.dev>
-In-Reply-To: <67695@nixpkgs.nixlore.dev>
-References: <67695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bcachefs/update-7
+Date: Thu, 29 Aug 2019 14:37:16 +0000
+Message-ID: <67696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67695/commits/1f5721c7c3622d34146532a6427eb6b67838bc75
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67696
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2019-08/msg00008.html
-for release information
----
- pkgs/development/libraries/libgcrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-index 36a1b7d37208..75d8e6710e09 100644
---- a/pkgs/development/libraries/libgcrypt/default.nix
-+++ b/pkgs/development/libraries/libgcrypt/default.nix
-@@ -6,11 +6,11 @@ assert enableCapabilities -> stdenv.isLinux;
- 
- stdenv.mkDerivation rec {
-   pname = "libgcrypt";
--  version = "1.8.4";
-+  version = "1.8.5";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/libgcrypt/${pname}-${version}.tar.bz2";
--    sha256 = "09r27ywj9zplq6n9qw3mn7zmvf6y2jdmwx5d1kg8yqkj0qx18f7n";
-+    sha256 = "1hvsazms1bfd769q0ngl0r9g5i4m9mpz9jmvvrdzyzk3rfa2ljiv";
-   };
- 
-   outputs = [ "out" "dev" "info" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67696
+base-commit: 0eabe85d1a2d245143130f284fa51605a031c5cc
