@@ -1,44 +1,27 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: 4.2.0 -> 4.2.3
-Date: Thu, 29 Aug 2019 18:52:57 +0000
-Message-ID: <67717.patch.28f69f3633bb@nixpkgs.nixlore.dev>
-In-Reply-To: <67717@nixpkgs.nixlore.dev>
-References: <67717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Fixes for GHC 8.8.1
+Date: Thu, 29 Aug 2019 18:56:43 +0000
+Message-ID: <67709.rc319223688@nixpkgs.nixlore.dev>
+In-Reply-To: <67709.patch.48b430568e42@nixpkgs.nixlore.dev>
+References: <67709@nixpkgs.nixlore.dev> <67709.patch.48b430568e42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67717/commits/28f69f3633bb53c629ac46d5e24b60e49ec97e58
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67709#discussion_r319223688
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/mattermost-desktop/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+> @@ -82,18 +81,19 @@ self: super: {
+> [...]
+>      url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/vector-th-unbox-0.2.1.6.patch";
+>      sha256 = "0169yf9ms1g5mmkc5l6hpffzm34zdrqdng4df02nbdmfgba45h19";
+>    });
+> -  cabal-doctest = appendPatch  (doJailbreak super.cabal-doctest) (pkgs.fetchpatch {
+> -    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/cabal-doctest-1.0.6.patch";
+> -    sha256 = "0735mkxhv557pgnfvdjakkw9r85l5gy28grdwg929m26ghbf9s8j";
+> -  });
+> +  cabal-doctest = overrideSrc (doJailbreak super.cabal-doctest) {
 
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index 1fb743148118..4b8e270c4890 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -38,18 +38,18 @@ let
- in
-   stdenv.mkDerivation rec {
-     name = "mattermost-desktop-${version}";
--    version = "4.2.0";
-+    version = "4.2.3";
- 
-     src =
-       if stdenv.hostPlatform.system == "x86_64-linux" then
-         fetchurl {
-           url = "https://releases.mattermost.com/desktop/${version}/${name}-linux-x64.tar.gz";
--          sha256 = "0hka94gwpscjn61032c0grpjv5gjb0j8rkx6pgwci617n29xkyf6";
-+          sha256 = "14xyn8dp0xxl4j9xdsjik9p6srqdxbirgcgym2sv64p01w3kc9wf";
-         }
-       else if stdenv.hostPlatform.system == "i686-linux" then
-         fetchurl {
-           url = "https://releases.mattermost.com/desktop/${version}/${name}-linux-ia32.tar.gz";
--          sha256 = "1nx2sgbnr60h6kn56wv54m7cvyx27d64bfprpb94hqd5c2z21x80";
-+          sha256 = "063rrxw76mjz71wp9xd3ppkq3s017vrzms879r2cilypmay7fhgs";
-         }
-       else
-         throw "Mattermost-Desktop is not currently supported on ${stdenv.hostPlatform.system}";
+There is a `cabal-doctest_1_0_7` derivation.  Could that be used instead?
