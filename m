@@ -1,37 +1,31 @@
-From: "BrunoChevalier" <BrunoChevalier@users.noreply.github.com>
+From: "marenz2569" <marenz2569@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: add share path to XDG_DATA_DIRS for citrix-receiver
-Date: Thu, 29 Aug 2019 13:45:34 +0000
-Message-ID: <67689@nixpkgs.nixlore.dev>
+Subject: nixos/luksroot: GPG Smartcard support does not work with nixops
+Date: Thu, 29 Aug 2019 14:03:56 +0000
+Message-ID: <67690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67689
-X-GitHub-Login: BrunoChevalier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67690
+X-GitHub-Login: marenz2569
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-The installation path's share folder (f.e. /nix/store/lm0plpk26dxj3bqgis2r16gx5xqyy7s9-citrix-receiver-13.10.0/share/) should be added to XDG_DATA_DIRS.
+GPG Smartcard support does not work with nixops, as the keys are directly copied on build. There is not the use of a trivial builder.
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. try to open an ica file with xdg-open
-2. fail to find wfica.desktop
-3. use the wrong program to open the ica file
+1. Specify boot.initrd.luks.devices."name".gpgCard to the paths of encryptedPass and publicKey.
+2. Deploy with nixops
 
 **Expected behavior**
-wfica.desktop should be able to be found by xdg-open
-
-**Additional context**
-google chrome uses xdg-open to open ica files.
-I would like to be able to automatically start citrix receiver when clicking an ica link.
-
+A builder should copy the files in the nix store and then to initrd
 
 Maintainer information:
 ```yaml
-# a list of nixos modules affected by the problem
-module: https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/networking/remote/citrix-receiver
+module: system/boot/luksroot
 ```
+Fixed in PR #67582
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67689
+GitHub: https://github.com/NixOS/nixpkgs/issues/67690
