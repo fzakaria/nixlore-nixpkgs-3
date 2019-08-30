@@ -1,40 +1,37 @@
-From: "Mikhail Klementev" <blame@dumpstack.io>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] out-of-tree: 1.0.1 -> 1.1.1
-Date: Fri, 30 Aug 2019 18:08:44 +0000
-Message-ID: <67783.patch.c2cd35c4cb30@nixpkgs.nixlore.dev>
-In-Reply-To: <67783@nixpkgs.nixlore.dev>
-References: <67783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchurlBoot: remove cycles introduced by openssl_1_1 -> coreutils
+Date: Fri, 30 Aug 2019 18:15:14 +0000
+Message-ID: <67784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67783/commits/c2cd35c4cb30415f5f075c7a4d13c92d8198ed55
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67784
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/out-of-tree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/out-of-tree/default.nix b/pkgs/development/tools/out-of-tree/default.nix
-index 7064cb8285ee..0e4810f0ba41 100644
---- a/pkgs/development/tools/out-of-tree/default.nix
-+++ b/pkgs/development/tools/out-of-tree/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "out-of-tree";
--  version = "1.0.1";
-+  version = "1.1.1";
- 
-   buildInputs = [ makeWrapper ];
- 
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-   src = fetchgit {
-     rev = "refs/tags/v${version}";
-     url = "https://code.dumpstack.io/tools/${pname}.git";
--    sha256 = "0p0ps73w6lmsdyf7irqgbhfxjg5smgbn081d06pnr1zmxvw8dryx";
-+    sha256 = "048jda3vng11mg62fd3d8vs9yjsp569zlfylnkqv8sb6wd1qn66d";
-   };
- 
-   goDeps = ./deps.nix;
+Along the same lines as #58283, the change to openssl_1_1 in c18167cd9eb7cda09070a5d0fd8a6d42a2c46c48 introduced a dependency cycle from fetchurl -> curl -> openssl -> coreutills -> ... -> fetchurl.  This breaks these cycles.  (However, the dependency on coreutils itself is only for a /bin/env reference, so there may be a simpler way to remove this.)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67784
+base-commit: 52be1a3de07163b8c418f9b89a9d89aef38ae629
