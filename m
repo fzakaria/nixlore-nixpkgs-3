@@ -1,39 +1,30 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-bin: add maintainer
-Date: Fri, 30 Aug 2019 11:24:16 +0000
-Message-ID: <67756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-bin: add maintainer
+Date: Fri, 30 Aug 2019 11:24:17 +0000
+Message-ID: <67756.patch.a278d1d0c3db@nixpkgs.nixlore.dev>
+In-Reply-To: <67756@nixpkgs.nixlore.dev>
+References: <67756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67756/commits/a278d1d0c3db1b6dc9e8d0e84322c8efce5d0e6c
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As I have joined the Package Maintainer Team and the `firefox-bin` package have no maintainer.
-
-Should I also add @edolstra and @andir, who are the maintainers of the `firefox` package? @adisbladis is also a candidate as they updates `beta` and `deveditions`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67756
-base-commit: 88c3f36033aa2b9dc4f5af55d821b8a063847b6d
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 2f79f6900cd9..dea752874ddb 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -205,6 +205,6 @@ stdenv.mkDerivation {
+       url = http://www.mozilla.org/en-US/foundation/trademarks/policy/;
+     };
+     platforms = builtins.attrNames mozillaPlatforms;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ taku0 ];
+   };
+ }
