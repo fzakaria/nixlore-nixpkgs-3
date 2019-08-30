@@ -1,39 +1,43 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Invidious: init
-Date: Fri, 30 Aug 2019 19:00:05 +0000
-Message-ID: <67664.rc319640190@nixpkgs.nixlore.dev>
-In-Reply-To: <67664.rc319582414@nixpkgs.nixlore.dev>
-References: <67664@nixpkgs.nixlore.dev> <67664.rc319582414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maturin: 0.6.1 -> 0.7.0
+Date: Fri, 30 Aug 2019 19:02:37 +0000
+Message-ID: <67786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664#discussion_r319640190
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67786
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +crystal.buildCrystalPackage rec {
-> +  pname = "invidious";
-> +  version = "0.19.1";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/omarroth/invidious.git";
-> +    rev = version;
-> +    sha256 = "026ywx2a32m48lniwln5d54iscmvvc5q6y619aj5wvprwsyyqcz3";
+###### Motivation for this change
 
-@jonringer Can you upload the result of this? That's the store path you're getting
-```
-nix-store --export /nix/store/x9ra6k5lg8g5wlpy3kr0vd81fwn5gkjx-invidious > exported
-```
+pyo3-pack has been renamed to maturin version 0.7.0. Other larger
+changes are:
 
-I'm also uploading the result of the one I'm getting:
-```
-nix-store --export /nix/store/zh66m0qy9rwlm9qkvvdl7q90qgn2nfqd-invidious > exported
-```
+- Mixed rust/python layout
+- Added PEP 517 support
+- Support settings all applicable fields from the python core
+  metadata specification in Cargo.toml
 
-Here's mine: https://send.firefox.com/download/8a55393099407fc4/#n84JTTDS9jRoVXxxrGhF5Q
+###### Things done
 
-I'd like to compare the two to see the differences
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67786
+base-commit: 4388f7709a8770f99c9f103354b8054da4d2652d
