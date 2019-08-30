@@ -1,27 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [19.03] gitlab 12.1.6 -> 2.2.3
-Date: Fri, 30 Aug 2019 17:25:14 +0000
-Message-ID: <67773.rc319607007@nixpkgs.nixlore.dev>
-In-Reply-To: <67773.rc319585625@nixpkgs.nixlore.dev>
-References: <67773@nixpkgs.nixlore.dev> <67773.rc319585625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubico-pam: unstable-2019-03-19 -> unstable-2019-07-01
+Date: Fri, 30 Aug 2019 17:25:55 +0000
+Message-ID: <67747.rc319607228@nixpkgs.nixlore.dev>
+In-Reply-To: <67747.rc319421018@nixpkgs.nixlore.dev>
+References: <67747@nixpkgs.nixlore.dev> <67747.rc319421018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67773#discussion_r319607007
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67747#discussion_r319607228
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-> @@ -3,13 +3,13 @@
-> [...]
-> +  version = "8.8.1";
+> diff --git a/pkgs/development/libraries/yubico-pam/default.nix b/pkgs/development/libraries/yubico-pam/default.nix
+> @@ -4,12 +4,12 @@
 >  
->    src = fetchFromGitLab {
->      owner = "gitlab-org";
->      repo = "gitlab-workhorse";
->      rev = "v${version}";
-> -    sha256 = "1zlngc498hnzbxwdjn3ymr0xwrnfgnzzhn9lyf37yfbjl8x28n3z";
-> +    sha256 = "02a1z2nky31acd17q2n4pi4jkbkr6x6frfi6qlcsmfza0x0kzpc0";
+>  stdenv.mkDerivation rec {
+>    pname = "yubico-pam";
+> -  version = "unstable-2019-03-19";
+> +  version = "unstable-2019-06-01";
 
-doing a nix-review on my macbook yields spectacular failures all over the place from trying to build ruby packages :(
+Good catch!
