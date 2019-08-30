@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.nixpart0: disable for python3
-Date: Fri, 30 Aug 2019 02:32:29 +0000
-Message-ID: <67665.c526431740@nixpkgs.nixlore.dev>
-In-Reply-To: <67665@nixpkgs.nixlore.dev>
-References: <67665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] manual.configuration.userManagement: mkpasswd
+Date: Fri, 30 Aug 2019 02:32:47 +0000
+Message-ID: <67742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67665#issuecomment-526431740
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67742
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixpart0
+Added clarification about mkpasswd in User Management section of the manual
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67742
+base-commit: 3155fbff0adcd8abf762a5689de4af1c7b93b974
