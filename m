@@ -1,32 +1,65 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] usbtop: init at 1.0
-Date: Fri, 30 Aug 2019 11:53:28 +0000
-Message-ID: <67758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] usbtop: init at 1.0
+Date: Fri, 30 Aug 2019 11:53:29 +0000
+Message-ID: <67758.patch.93a27dbe9f4c@nixpkgs.nixlore.dev>
+In-Reply-To: <67758@nixpkgs.nixlore.dev>
+References: <67758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67758/commits/93a27dbe9f4c3689e4b62089be1a7d5e7eb6a8aa
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-usbtop is a top-like utility for displaying traffic on USB buses.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67758
-base-commit: eedf3dc6e28ddc6b8315ea8a4b5dd0d46b09f3a7
+ pkgs/os-specific/linux/usbtop/default.nix | 26 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/usbtop/default.nix
+
+diff --git a/pkgs/os-specific/linux/usbtop/default.nix b/pkgs/os-specific/linux/usbtop/default.nix
+new file mode 100644
+index 000000000000..0ff8fcf0ddf7
+--- /dev/null
++++ b/pkgs/os-specific/linux/usbtop/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub
++, cmake
++, libpcap, boost }:
++
++stdenv.mkDerivation rec {
++  pname = "usbtop";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "aguinet";
++    repo = pname;
++    rev = "release-${version}";
++    sha256 = "0qbad0aq6j4jrh90l6a0akk71wdzhyzmy6q8wl138axyj2bp9kss";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ libpcap boost ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/aguinet/usbtop";
++    description = "A top utility that shows an estimated instantaneous bandwidth on USB buses and devices";
++    maintainers = with maintainers; [ etu ];
++    license = licenses.bsd3;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c3af89bc8d3..14318795a7be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16494,6 +16494,8 @@ in
+     withGui = false;
+   };
+ 
++  usbtop = callPackage ../os-specific/linux/usbtop { };
++
+   usbutils = callPackage ../os-specific/linux/usbutils { };
+ 
+   usermount = callPackage ../os-specific/linux/usermount { };
