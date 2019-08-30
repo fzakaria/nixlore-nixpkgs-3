@@ -1,19 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs-irony: fix build
-Date: Fri, 30 Aug 2019 10:36:08 +0000
-Message-ID: <67471.c526553248@nixpkgs.nixlore.dev>
-In-Reply-To: <67471@nixpkgs.nixlore.dev>
-References: <67471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxdiff: drop the old qt4 version in favour of qt5
+Date: Fri, 30 Aug 2019 11:04:26 +0000
+Message-ID: <67498.c526560459@nixpkgs.nixlore.dev>
+In-Reply-To: <67498@nixpkgs.nixlore.dev>
+References: <67498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67471#issuecomment-526553248
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67498#issuecomment-526560459
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer is irony working for you after this pr, I'm getting 
-```
-(void-function irony-cdb-autosetup-compile-options)
-```
-and am trying to work out if I am doing something wrong or if the package has somehow gone weird after the update
+Why build-time `sourceRoot` is any different from doing `cd src` in `preConfigure`?
