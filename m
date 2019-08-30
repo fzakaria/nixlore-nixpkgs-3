@@ -1,47 +1,38 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] targetcli: 2.1.fb49 -> 2.1.50
-Date: Fri, 30 Aug 2019 07:33:12 +0000
-Message-ID: <67749.patch.220f04fcb406@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.configshell: 1.1.26 -> 1.1.27
+Date: Fri, 30 Aug 2019 07:33:13 +0000
+Message-ID: <67749.patch.2c067b46adb8@nixpkgs.nixlore.dev>
 In-Reply-To: <67749@nixpkgs.nixlore.dev>
 References: <67749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67749/commits/220f04fcb4060802b113ce88cfa2229dc398c455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67749/commits/2c067b46adb82b915019b634a16a65a82ef324ea
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* install man page
 ---
- pkgs/os-specific/linux/targetcli/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/configshell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/targetcli/default.nix b/pkgs/os-specific/linux/targetcli/default.nix
-index b8990484cb98..6f39b3250e0e 100644
---- a/pkgs/os-specific/linux/targetcli/default.nix
-+++ b/pkgs/os-specific/linux/targetcli/default.nix
-@@ -2,17 +2,21 @@
+diff --git a/pkgs/development/python-modules/configshell/default.nix b/pkgs/development/python-modules/configshell/default.nix
+index 538f7e5e9db0..fed5a71fd178 100644
+--- a/pkgs/development/python-modules/configshell/default.nix
++++ b/pkgs/development/python-modules/configshell/default.nix
+@@ -2,13 +2,13 @@
  
- python.pkgs.buildPythonApplication rec {
-   pname = "targetcli";
--  version = "2.1.fb49";
-+  version = "2.1.50";
+ buildPythonPackage rec {
+   pname = "configshell";
+-  version = "1.1.26";
++  version = "1.1.27";
  
    src = fetchFromGitHub {
      owner = "open-iscsi";
-     repo = "${pname}-fb";
+     repo ="${pname}-fb";
      rev = "v${version}";
--    sha256 = "093dmwc5g6yz4cdgpbfszmc97i7nd286w4x447dvg22hvwvjwqhh";
-+    sha256 = "0xrvby63i39rvi778bnvnxacghaix63q72vzxdc3i87ji1ki58hc";
+-    sha256 = "0y2mk4y3462k2vmrydfrf5zvq55nbqxrjh0dhz8nsz5km4fzaxng";
++    sha256 = "1nldzq3097xqgzd8qxv36ydvx6vj2crwanihz53k46is0myrwcnn";
    };
  
-   propagatedBuildInputs = with python.pkgs; [ configshell rtslib ];
- 
-+  postInstall = ''
-+    install -D targetcli.8 -t $out/share/man/man8/
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "A command shell for managing the Linux LIO kernel target";
-     homepage = https://github.com/open-iscsi/targetcli-fb;
+   propagatedBuildInputs = [ pyparsing six urwid ];
