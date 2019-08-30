@@ -1,20 +1,21 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv, ffmpeg: use addOpenGLRunpath to fix CUDA-accelerated playback
-Date: Fri, 30 Aug 2019 20:14:34 +0000
-Message-ID: <67790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv, ffmpeg: use addOpenGLRunpath to fix CUDA-accelerated playback
+Date: Fri, 30 Aug 2019 20:14:35 +0000
+Message-ID: <67790.patch.46cbb8453afa@nixpkgs.nixlore.dev>
+In-Reply-To: <67790@nixpkgs.nixlore.dev>
+References: <67790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67790/commits/46cbb8453afa5b74612ffd795cfbcab71e3d141a
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This fixes #67780.
 
-Currently, using `mpv --hwdec=nvdec --msg-level=vd=debug ...` on NVIDIA results in:
+Currently, using `mpv --hwdec=nvdec --msg-level=vd=debug` on NVIDIA results in:
+
 ```
 [vd] Opening decoder hevc
 [vd] Looking at hwdec hevc-nvdec...
@@ -22,7 +23,9 @@ Cannot load libcuda.so.1
 [vd] Could not create device.
 [vd] No hardware decoding available for this codec.
 ```
+
 With just mpv patched, ffmpeg cannot load libnvcuvid.so.1:
+
 ```
 [vd] Opening decoder hevc
 [vd] Looking at hwdec hevc-nvdec...
@@ -35,7 +38,9 @@ With just mpv patched, ffmpeg cannot load libnvcuvid.so.1:
 [ffmpeg/video] hevc: Failed loading nvcuvid.
 [ffmpeg/video] hevc: Failed setup for format cuda: hwaccel initialisation returned error.
 ```
+
 With both mpv and ffmpeg patched, it works:
+
 ```
 [vd] Opening decoder hevc
 [vd] Looking at hwdec hevc-nvdec...
@@ -47,27 +52,89 @@ With both mpv and ffmpeg patched, it works:
 Using hardware decoding (nvdec).
 [vd] Decoder format: 3840x2160 cuda[p010] bt.2020-ncl/bt.2020/pq/limited/auto SP=10.000000 CL=unknown (auto 0.000000/0.000000/0.000000)
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I tested a very similar commit on master, not staging.
-
-###### Notify maintainers
-
-mpv: cc @AndersonTorres @Fuuzetsu @fpletz @globin
-ffmpeg: cc @codyopel @Fuuzetsu
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67790
-base-commit: 60db597e86e289ef61dcac551060f571fb366f8e
+ pkgs/applications/video/mpv/default.nix       | 15 ++++++++++-----
+ pkgs/development/libraries/ffmpeg/generic.nix | 10 +++++++---
+ 2 files changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index bb0b92eee030..2a8a0a64274f 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -1,6 +1,6 @@
+ { config, stdenv, fetchurl, fetchFromGitHub, makeWrapper
+-, docutils, perl, pkgconfig, python3, which, ffmpeg_4
+-, freefont_ttf, freetype, libass, libpthreadstubs, mujs
++, addOpenGLRunpath, docutils, perl, pkgconfig, python3, which
++, ffmpeg_4, freefont_ttf, freetype, libass, libpthreadstubs, mujs
+ , nv-codec-headers, lua, libuchardet, libiconv ? null, darwin
+ 
+ , waylandSupport ? stdenv.isLinux
+@@ -135,8 +135,7 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    docutils makeWrapper perl
+-    pkgconfig python3 which
++    addOpenGLRunpath docutils makeWrapper perl pkgconfig python3 which
+   ];
+ 
+   buildInputs = [
+@@ -214,11 +213,17 @@ in stdenv.mkDerivation rec {
+       ${wrapperFlags}
+   '';
+ 
++  # Set RUNPATH so that libcuda in /run/opengl-driver(-32)/lib can be found.
++  # See the explanation in addOpenGLRunpath.
++  postFixup = optionalString stdenv.isLinux ''
++    addOpenGLRunpath $out/bin/.mpv-wrapped
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A media player that supports many video formats (MPlayer and mplayer2 fork)";
+     homepage = https://mpv.io;
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ AndersonTorres fuuzetsu fpletz globin ];
++    maintainers = with maintainers; [ AndersonTorres fuuzetsu fpletz globin ivan ];
+     platforms = platforms.darwin ++ platforms.linux;
+ 
+     longDescription = ''
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 4c0ca0210cc8..b3310e44ae06 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, perl, texinfo, yasm
++{ stdenv, fetchurl, pkgconfig, addOpenGLRunpath, perl, texinfo, yasm
+ , alsaLib, bzip2, fontconfig, freetype, gnutls, libiconv, lame, libass, libogg
+ , libssh, libtheora, libva, libdrm, libvorbis, libvpx, lzma, libpulseaudio, soxr
+ , x264, x265, xvidcore, zlib, libopus, speex, nv-codec-headers, dav1d
+@@ -42,7 +42,7 @@
+ 
+ let
+   inherit (stdenv) isDarwin isFreeBSD isLinux isAarch32;
+-  inherit (stdenv.lib) optional optionals enableFeature;
++  inherit (stdenv.lib) optional optionals optionalString enableFeature;
+ 
+   cmpVer = builtins.compareVersions;
+   reqMin = requiredVersion: (cmpVer requiredVersion branch != 1);
+@@ -157,7 +157,7 @@ stdenv.mkDerivation rec {
+       "--enable-cross-compile"
+   ] ++ optional stdenv.cc.isClang "--cc=clang";
+ 
+-  nativeBuildInputs = [ perl pkgconfig texinfo yasm ];
++  nativeBuildInputs = [ addOpenGLRunpath perl pkgconfig texinfo yasm ];
+ 
+   buildInputs = [
+     bzip2 fontconfig freetype gnutls libiconv lame libass libogg libssh libtheora
+@@ -186,6 +186,10 @@ stdenv.mkDerivation rec {
+       substituteInPlace $pc \
+         --replace "includedir=$out" "includedir=''${!outputInclude}"
+     done
++  '' + optionalString stdenv.isLinux ''
++    # Set RUNPATH so that libnvcuvid in /run/opengl-driver(-32)/lib can be found.
++    # See the explanation in addOpenGLRunpath.
++    addOpenGLRunpath $out/lib/libavcodec.so*
+   '';
+ 
+   installFlags = [ "install-man" ];
