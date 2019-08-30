@@ -1,45 +1,68 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] make_ext4fs: init at unstable-2017-05-21
-Date: Fri, 30 Aug 2019 03:09:23 +0000
-Message-ID: <67744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] make_ext4fs: init at unstable-2017-05-21
+Date: Fri, 30 Aug 2019 03:09:24 +0000
+Message-ID: <67744.patch.5f3a32b00c90@nixpkgs.nixlore.dev>
+In-Reply-To: <67744@nixpkgs.nixlore.dev>
+References: <67744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67744/commits/5f3a32b00c90e6fdc42f159802621e181500f3ea
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The upstream tools for ext4 does not create reproducible images. [`make_ext4fs`](), from the OpenWRT project (initially from the now merged LEDE project) [is recommended by Reproducible Builds](https://reproducible-builds.org/docs/system-images/) for the purpose of reproducibly producing ext4fs filesystems.
-
-This is needed if we want `sd_image` to be reproducible. This is also [work needed towards mobile-nixos](https://github.com/samueldr/mobile-nixos/tree/feature/image-builder).
-
-###### Things to do
-
- * [ ] **Have other contributors review the patches.**
-
-I have [written a patch adding support to specify an UUID](https://github.com/mobile-nixos/make_ext4fs/compare/feature/UUID). I do not think I should be trusted with bare C. I want both stylistic review (though desire it to be good for use upstream) and a security review. Though, I figure the security issues are likely of extremely low severity, if any. I may have done a off-by-one or two in the code, though from testing if there are they are benign.
-
-This is the *only* reason this PR is a draft. The quality of the patches are still unknown. Once the patches have been reviewed I will do the process with upstream to get them upstreamed.
-
-###### Things done
-
-- ☑️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ☑️ NixOS
-   - 🔲 macOS
-   - 🔲 other Linux distributions
-- 🔲 Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ☑️ Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- ☑️ Tested execution of all binary files (usually in `./result/bin/`)
-- ☑️ Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ☑️ Ensured that relevant documentation is up to date
-- ☑️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Of note: I have a test harness in the image-builder work for mobile-nixos which tests software. It will continue testing it while I expand the scope of the image building. Additionally, that image-builder infra is intended to be upstreamed in NixOS proper.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67744
-base-commit: 8a388c82969263152d815c96fdfae3a1e242a757
+ .../tools/filesystems/make_ext4fs/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/make_ext4fs/default.nix
+
+diff --git a/pkgs/tools/filesystems/make_ext4fs/default.nix b/pkgs/tools/filesystems/make_ext4fs/default.nix
+new file mode 100644
+index 000000000000..ecca465b4416
+--- /dev/null
++++ b/pkgs/tools/filesystems/make_ext4fs/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchgit, zlib }:
++
++stdenv.mkDerivation {
++  pname = "make_ext4fs";
++  version = "unstable-2017-05-21";
++
++  src = fetchgit {
++    url = "git://git.openwrt.org/project/make_ext4fs.git";
++    rev = "eebda1d55d9701ace2700d7ae461697fadf52d1f";
++    sha256 = "03lqd5qy3nli9mmnlbgxwsplwz8v10cyjyzl1fxcfz8jvzr00c61";
++  };
++
++  buildInputs = [
++    zlib
++  ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp make_ext4fs $out/bin
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://git.openwrt.org/?p=project/make_ext4fs.git;
++    description = "Standalone fork of Android make_ext4fs utility";
++    license = licenses.asl20;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.samueldr ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e84f95243ed..ceb52eb7dc65 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13706,6 +13706,8 @@ in
+ 
+   opencl-clang = callPackage ../development/libraries/opencl-clang { };
+ 
++  make_ext4fs = callPackage ../tools/filesystems/make_ext4fs {};
++
+   mapnik = callPackage ../development/libraries/mapnik { };
+ 
+   marisa = callPackage ../development/libraries/marisa {};
