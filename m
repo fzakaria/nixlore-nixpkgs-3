@@ -1,27 +1,42 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blueman: 2.0.8 -> 2.1.1
-Date: Fri, 30 Aug 2019 00:02:35 +0000
-Message-ID: <67731.rc319316413@nixpkgs.nixlore.dev>
-In-Reply-To: <67731.patch.e0850f8a94ce@nixpkgs.nixlore.dev>
-References: <67731@nixpkgs.nixlore.dev> <67731.patch.e0850f8a94ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python uvloop libary: updating, 0.12.2 to 0.13.0
+Date: Fri, 30 Aug 2019 00:03:04 +0000
+Message-ID: <67735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67731#discussion_r319316413
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67735
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
-> @@ -1,38 +1,46 @@
-> [...]
->    };
->  
->    nativeBuildInputs = [
->      gobject-introspection intltool pkgconfig pythonPackages.cython
-> -    pythonPackages.wrapPython wrapGAppsHook
-> -  ];
-> +    libappindicator pythonPackages.wrapPython wrapGAppsHook
-> +  ] ++ lib.optional withNetworkManager networkmanager;
+###### Motivation for this change
 
-These should most likely go to `buildInputs`. `nativeBuildInputs` is for programs executed during build.
+As mentioned in https://github.com/NixOS/nixpkgs/issues/67492
+the build is currently broken after an update of openssl versions.
+
+The updated version fixes the issue but requires an additional
+patch adding a flake8 file as its needed by a test-case but is not
+shipped in released versions.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc  @costrouc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67735
+base-commit: d64d6c520e306de2ea619e1a427875d1c6a994da
