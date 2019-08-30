@@ -1,15 +1,17 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
-Date: Fri, 30 Aug 2019 06:24:26 +0000
-Message-ID: <67187.c526474880@nixpkgs.nixlore.dev>
-In-Reply-To: <67187@nixpkgs.nixlore.dev>
-References: <67187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxdiff: drop the old qt4 version in favour of qt5
+Date: Fri, 30 Aug 2019 06:39:53 +0000
+Message-ID: <67498.c526478923@nixpkgs.nixlore.dev>
+In-Reply-To: <67498@nixpkgs.nixlore.dev>
+References: <67498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-526474880
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67498#issuecomment-526478923
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @tdenniston , Did you get a chance to look into the tiledb test failures? Thanks.
+> And if you GC the output
+
+You're a star! That did it.
