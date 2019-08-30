@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] NixOS module for GNU Mailman Core
-Date: Fri, 30 Aug 2019 13:36:30 +0000
-Message-ID: <67708.rc319515192@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2019 13:38:19 +0000
+Message-ID: <67708.rc319515888@nixpkgs.nixlore.dev>
 In-Reply-To: <67708.patch.c1c1ce72213d@nixpkgs.nixlore.dev>
 References: <67708@nixpkgs.nixlore.dev> <67708.patch.c1c1ce72213d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67708#discussion_r319515192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67708#discussion_r319515888
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -0,0 +1,120 @@
+> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+> @@ -752,12 +753,12 @@ in
 > [...]
-> +        message = "Postfix's recipientDelimiter must be set to '+'.";
-> +      }
-> +    ];
-> +
-> +    users.users = singleton {
-> +      name = "mailman";
-> +      group = "mailman";
-> +      uid = config.ids.uids.mailman;
+> +      // optionalAttrs haveRelayDomains { relay_domains = optionals (cfg.relayDomains != null) cfg.relayDomains ++ optional config.services.mailman.enable "hash:/var/lib/mailman/data/postfix_domains"; }
+>        // optionalAttrs (cfg.recipientDelimiter != "") { recipient_delimiter = cfg.recipientDelimiter; }
+>        // optionalAttrs haveAliases { alias_maps = [ "${cfg.aliasMapType}:/etc/postfix/aliases" ]; }
+> -      // optionalAttrs haveTransport { transport_maps = [ "hash:/etc/postfix/transport" ]; }
+> +      // optionalAttrs haveTransport { transport_maps = [ "hash:/etc/postfix/transport" ] ++ optional config.services.mailman.enable "hash:/var/lib/mailman/data/postfix_lmtp"; }
+>        // optionalAttrs haveVirtual { virtual_alias_maps = [ "${cfg.virtualMapType}:/etc/postfix/virtual" ]; }
+> -      // optionalAttrs haveLocalRecipients { local_recipient_maps = [ "hash:/etc/postfix/local_recipients" ] ++ optional haveAliases "$alias_maps"; }
+> +      // optionalAttrs haveLocalRecipients { local_recipient_maps = [ "hash:/etc/postfix/local_recipients" ] ++ optional haveAliases "$alias_maps" ++ optional config.services.mailman.enable "hash:/var/lib/mailman/data/postfix_lmtp"; }
 
-Not sure why you pushed these id reserves [to master](https://github.com/NixOS/nixpkgs/commit/95c021393f3)? PR's are there to get a second pair of eyes to look at changes, I gave you a review in [the previous PR](https://github.com/NixOS/nixpkgs/pull/67461#discussion_r318253808), but arguing that a change is fine because you already pushed it to master isn't alright.
+It would be nice if postfix and mailman would be independent modules, instead of mixing them like this.
