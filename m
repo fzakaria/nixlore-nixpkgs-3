@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uq: init at 2018-05-27
-Date: Fri, 30 Aug 2019 16:02:07 +0000
-Message-ID: <67380.c526656592@nixpkgs.nixlore.dev>
-In-Reply-To: <67380@nixpkgs.nixlore.dev>
-References: <67380@nixpkgs.nixlore.dev>
+Subject: Re: nix-build -A ignore overlays
+Date: Fri, 30 Aug 2019 16:35:35 +0000
+Message-ID: <67397.c526667253@nixpkgs.nixlore.dev>
+In-Reply-To: <67397@nixpkgs.nixlore.dev>
+References: <67397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67380#issuecomment-526656592
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67397#issuecomment-526667253
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar oops! Need to add to the package list!
+@FRidh just a --pure option would have been nice tho
