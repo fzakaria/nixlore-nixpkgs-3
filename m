@@ -1,43 +1,24 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tests/systemd.nix is broken
-Date: Fri, 30 Aug 2019 20:40:21 +0000
-Message-ID: <67555.c526742377@nixpkgs.nixlore.dev>
-In-Reply-To: <67555@nixpkgs.nixlore.dev>
-References: <67555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontconfig-penultimate: disable by default
+Date: Fri, 30 Aug 2019 20:58:21 +0000
+Message-ID: <67529.rc319673115@nixpkgs.nixlore.dev>
+In-Reply-To: <67529.rc319655285@nixpkgs.nixlore.dev>
+References: <67529@nixpkgs.nixlore.dev> <67529.rc319655285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67555#issuecomment-526742377
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67529#discussion_r319673115
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, or flaky behaviour of the implementation:
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -527,6 +527,12 @@
+>       features.
+>     </para>
+>    </listitem>
+> +  <listitem>
+> +   <para>
+> +     We no longer ship the custom font rendering settings from <option>fonts.fontconfig.penultimate.enable</option>.
 
-```
-Remounting '/test-x-initrd-mount' read-only in with options 'errors=continue,user_xattr,acl'.
-Unmounting '/test-x-initrd-mount'.
-```
-
-When the test is failing, the file system is unmounted **before** the last state where all the remaining mount points are unmounted, compare:
-
-```
-systemd[1]: Unmounting /run/keys...
-systemd[1]: Unmounting /nix/.rw-store...
-systemd[1]: Unmounting /run/wrappers...
-systemd[1]: Unmounting /tmp/xchg...
-systemd[1]: Unmounting /nix/.ro-store...
-systemd[1]: Unmounting /tmp/shared...
-```
-
-with (test failing):
-
-```
-Unmounting /tmp/shared...
-Unmounting /test-x-initrd-mount...
-Unmounting /run/keys...
-Unmounting /nix/.rw-store...
-Unmounting /run/wrappers...
-Unmounting /nix/.ro-store...
-Unmounting /tmp/xchg...
-```
+Yeah, I was wondering is the working could be misinterpreted. Will change :+1:
