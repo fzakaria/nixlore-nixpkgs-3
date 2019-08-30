@@ -1,27 +1,35 @@
 From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blueman: 2.0.8 -> 2.1.1
-Date: Fri, 30 Aug 2019 00:37:19 +0000
-Message-ID: <67731.rc319321847@nixpkgs.nixlore.dev>
-In-Reply-To: <67731.rc319316413@nixpkgs.nixlore.dev>
-References: <67731@nixpkgs.nixlore.dev> <67731.rc319316413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pithos: 1.1.2 -> 1.4.1
+Date: Fri, 30 Aug 2019 01:50:07 +0000
+Message-ID: <67740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67731#discussion_r319321847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67740
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
-> @@ -1,38 +1,46 @@
-> [...]
->    };
->  
->    nativeBuildInputs = [
->      gobject-introspection intltool pkgconfig pythonPackages.cython
-> -    pythonPackages.wrapPython wrapGAppsHook
-> -  ];
-> +    libappindicator pythonPackages.wrapPython wrapGAppsHook
-> +  ] ++ lib.optional withNetworkManager networkmanager;
+###### Motivation for this change
 
-Fixed!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @obadz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67740
+base-commit: 3155fbff0adcd8abf762a5689de4af1c7b93b974
