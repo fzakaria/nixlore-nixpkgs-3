@@ -1,35 +1,33 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Rakesh Gupta" <rakeshgupta4u@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
-Date: Fri, 30 Aug 2019 12:03:27 +0000
-Message-ID: <67760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rakesh4g
+Date: Fri, 30 Aug 2019 12:03:28 +0000
+Message-ID: <67760.patch.6a01f27f4ab8@nixpkgs.nixlore.dev>
+In-Reply-To: <67760@nixpkgs.nixlore.dev>
+References: <67760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760/commits/6a01f27f4ab895aae0696b81fab0dd81f10f2654
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @CMCDragonkai
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67760
-base-commit: 10bccd2952b8c67a113e76cc98e4d9507472b0f7
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5ecb2f78195f..2509b3a5b0af 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7403,4 +7403,10 @@
+     githubId = 51886259;
+     name = "Zokre Zyl";
+   };
++  rakesh4g = {
++    email = "rakeshgupta4u@gmail.com";
++    github = "rakesh4g";
++    githubId = 50867187;
++    name = "Rakesh Gupta";
++  };
+ }
