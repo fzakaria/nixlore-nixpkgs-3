@@ -1,27 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS module for GNU Mailman Core
-Date: Fri, 30 Aug 2019 16:01:18 +0000
-Message-ID: <67708.rc319578014@nixpkgs.nixlore.dev>
-In-Reply-To: <67708.rc319515192@nixpkgs.nixlore.dev>
-References: <67708@nixpkgs.nixlore.dev> <67708.rc319515192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirage: fix build failure
+Date: Fri, 30 Aug 2019 16:01:27 +0000
+Message-ID: <67765.r282119475@nixpkgs.nixlore.dev>
+In-Reply-To: <67765@nixpkgs.nixlore.dev>
+References: <67765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67708#discussion_r319578014
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67765#pullrequestreview-282119475
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +        message = "Postfix's recipientDelimiter must be set to '+'.";
-> +      }
-> +    ];
-> +
-> +    users.users = singleton {
-> +      name = "mailman";
-> +      group = "mailman";
-> +      uid = config.ids.uids.mailman;
+Approved.
 
-6b87772ca4a0b7d8448365b4f1c1a08a904fb3e8
+Thanks, fixes the build for me.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
