@@ -1,32 +1,75 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monero-gui: cleanup
-Date: Fri, 30 Aug 2019 23:45:13 +0000
-Message-ID: <67802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monero-gui: cleanup for qt wrappers
+Date: Fri, 30 Aug 2019 23:45:14 +0000
+Message-ID: <67802.patch.bd1e4424e51e@nixpkgs.nixlore.dev>
+In-Reply-To: <67802@nixpkgs.nixlore.dev>
+References: <67802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67802/commits/bd1e4424e51ec3240933377f0746c4e9d10e856e
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Cleanup some leftovers after the WrapQtAppsHook change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67802
-base-commit: 41a3746a90de9aafacc0f2eda48efd6f9c754728
+ .../blockchains/monero-gui/default.nix        | 27 +++++--------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
+index aaff39f1c6be..92f6f0080219 100644
+--- a/pkgs/applications/blockchains/monero-gui/default.nix
++++ b/pkgs/applications/blockchains/monero-gui/default.nix
+@@ -1,5 +1,4 @@
+-{ stdenv, fetchFromGitHub
+-, wrapQtAppsHook, makeDesktopItem
++{ mkDerivation, lib, makeDesktopItem, fetchFromGitHub
+ , qtbase, qmake, qtmultimedia, qttools
+ , qtgraphicaleffects, qtdeclarative
+ , qtlocation, qtquickcontrols, qtquickcontrols2
+@@ -9,22 +8,10 @@
+ , hidapi
+ }:
+ 
+-with stdenv.lib;
++with lib;
+ 
+-let
+-  qmlPath = qmlLib: "${qmlLib}/${qtbase.qtQmlPrefix}";
+-
+-  qml2ImportPath = concatMapStringsSep ":" qmlPath [
+-    qtbase.bin qtmultimedia.bin qtgraphicaleffects
+-    qtdeclarative.bin qtlocation.bin
+-    qtquickcontrols qtquickcontrols2.bin
+-    qtwebchannel.bin qtwebengine.bin qtxmlpatterns
+-  ];
+-
+-in
+-
+-stdenv.mkDerivation rec {
+-  name = "monero-gui-${version}";
++mkDerivation rec {
++  pname = "monero-gui";
+   version = "0.14.1.2";
+ 
+   src = fetchFromGitHub {
+@@ -34,7 +21,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1rm043r6y2mzy8pclnzbjjfxgps8pkfa2b92p66k8y8rdmgq6m1k";
+   };
+ 
+-  nativeBuildInputs = [ qmake pkgconfig wrapQtAppsHook ];
++  nativeBuildInputs = [ qmake pkgconfig ];
+ 
+   buildInputs = [
+     qtbase qtmultimedia qtgraphicaleffects
+@@ -46,9 +33,7 @@ stdenv.mkDerivation rec {
+     cppzmq hidapi
+   ];
+ 
+-  patches = [
+-    ./move-log-file.patch
+-  ];
++  patches = [ ./move-log-file.patch ];
+ 
+   postPatch = ''
+     echo '
