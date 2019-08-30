@@ -1,38 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/system-path: remove wrappers from system-path
-Date: Fri, 30 Aug 2019 21:44:39 +0000
-Message-ID: <67795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/system-path: remove wrappers from system-path
+Date: Fri, 30 Aug 2019 21:44:40 +0000
+Message-ID: <67795.patch.54d039f8f45c@nixpkgs.nixlore.dev>
+In-Reply-To: <67795@nixpkgs.nixlore.dev>
+References: <67795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67795/commits/54d039f8f45c520f4d3e100d3bfc5a7809c3c602
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Remove .*-wrapped files from system-path. These files aren’t needed in
-the path for users. Gets rid of clutter.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+the path for users.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67795
-base-commit: f0d6a96202061d871afa59b85759bb2baec30e13
+ nixos/modules/config/system-path.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+index fae2fc740082..aba9bc0945b1 100644
+--- a/nixos/modules/config/system-path.nix
++++ b/nixos/modules/config/system-path.nix
+@@ -135,6 +135,9 @@ in
+       # outputs TODO: note that the tools will often not be linked by default
+       postBuild =
+         ''
++          # Remove wrapped binaries, they shouldn't be accessible via PATH.
++          find $out/bin -maxdepth 1 -name ".*-wrapped" -type l -delete
++
+           if [ -x $out/bin/glib-compile-schemas -a -w $out/share/glib-2.0/schemas ]; then
+               $out/bin/glib-compile-schemas $out/share/glib-2.0/schemas
+           fi
