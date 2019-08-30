@@ -1,98 +1,15 @@
-From: "Demyan Rogozhin" <Demyan.Rogozhin@gmail.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] particl-core: 0.17.1.2 -> 0.18.1.3
-Date: Fri, 30 Aug 2019 22:35:57 +0000
-Message-ID: <67799.patch.a54dc85c2e91@nixpkgs.nixlore.dev>
-In-Reply-To: <67799@nixpkgs.nixlore.dev>
-References: <67799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/systemd: Fix x-initrd-mount flakiness
+Date: Fri, 30 Aug 2019 22:46:31 +0000
+Message-ID: <67798.c526771274@nixpkgs.nixlore.dev>
+In-Reply-To: <67798@nixpkgs.nixlore.dev>
+References: <67798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67799/commits/a54dc85c2e914e0972b7db50e49f8ef394b6447e
-X-GitHub-Login: demyanrogozhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67798#issuecomment-526771274
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/particl/particl-core.nix      | 52 +++++++++----------
- 1 file changed, 24 insertions(+), 28 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/particl/particl-core.nix b/pkgs/applications/blockchains/particl/particl-core.nix
-index 613d57cd9c8c..fec71460f743 100644
---- a/pkgs/applications/blockchains/particl/particl-core.nix
-+++ b/pkgs/applications/blockchains/particl/particl-core.nix
-@@ -1,51 +1,47 @@
--{ stdenv
--, autoreconfHook
--, boost
--, db48
--, fetchurl
--, libevent
--, miniupnpc
--, openssl
--, pkgconfig
--, zeromq
--, zlib
--, unixtools
--, python3
--}:
-+{ stdenv, fetchFromGitHub, autoreconfHook, boost, db48, fetchurl, libevent
-+, miniupnpc, openssl, pkgconfig, zeromq, zlib, unixtools, python3 }:
- 
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "particl-core";
--  version = "0.17.1.2";
- 
--  src = fetchurl {
--    url = "https://github.com/particl/particl-core/archive/v${version}.tar.gz";
--    sha256 = "16hcyxwp6yrypwvxz6i2987z3jmpk47xcgnsgh9klih8baqg64p5";
-+  version = "0.18.1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "particl";
-+    repo = "particl-core";
-+    rev = "v${version}";
-+    sha256 = "1djfg5zhf9c0pvfybj56rq3rl9n41b9mmdsq7znrxh2zjkkiqdwy";
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
--  buildInputs = [ openssl db48 boost zlib miniupnpc libevent zeromq unixtools.hexdump python3 ];
- 
--  configureFlags = [
--    "--disable-bench"
--    "--with-boost-libdir=${boost.out}/lib"
--  ] ++ optionals (!doCheck) [
--    "--enable-tests=no"
--  ];
-+  buildInputs =
-+    [ openssl db48 boost zlib miniupnpc libevent zeromq unixtools.hexdump ];
-+
-+  configureFlags = [ "--disable-bench" "--with-boost-libdir=${boost.out}/lib" ]
-+    ++ optionals (!doCheck) [ "--enable-tests=no" ];
-+
-+  checkInputs = [ python3 ];
- 
-   # Always check during Hydra builds
-   doCheck = true;
-+
-+  checkFlags = [ "LC_ALL=C.UTF-8" ];
-+
-   preCheck = "patchShebangs test";
-+
-   enableParallelBuilding = true;
- 
-   meta = {
--    description = "Privacy-Focused Marketplace & Decentralized Application Platform";
--    longDescription= ''
-+    description =
-+      "Privacy-Focused Marketplace & Decentralized Application Platform";
-+    longDescription = ''
-       An open source, decentralized privacy platform built for global person to person eCommerce.
-       RPC daemon and CLI client only.
-     '';
--    homepage = https://particl.io/;
-+    homepage = "https://particl.io/";
-     maintainers = with maintainers; [ demyanrogozhin ];
-     license = licenses.mit;
-     platforms = platforms.unix;
+The test [failure on `aarch64-linux`](https://logs.nix.ci/?key=nixos/nixpkgs.67798&attempt_id=2f3361ab-045f-4f02-8697-7d8f86cba4a4) is unrelated to this and the failing subtest was introduced in 8e923dfe36c9dea007f8ff709be3d47e5d5ef8e1 (#66482).
