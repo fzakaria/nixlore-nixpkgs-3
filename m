@@ -1,42 +1,82 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python uvloop libary: updating, 0.12.2 to 0.13.0
-Date: Fri, 30 Aug 2019 00:03:04 +0000
-Message-ID: <67735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.uvloop: 0.12.2 -> 0.13.0
+Date: Fri, 30 Aug 2019 00:03:05 +0000
+Message-ID: <67735.patch.642382f604b6@nixpkgs.nixlore.dev>
+In-Reply-To: <67735@nixpkgs.nixlore.dev>
+References: <67735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67735/commits/642382f604b6671fdf779ebbbbe7a91826f48d30
 X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+* As mentioned in https://github.com/NixOS/nixpkgs/issues/67492
+the build was broken after an update of openssl versions.
 
-As mentioned in https://github.com/NixOS/nixpkgs/issues/67492
-the build is currently broken after an update of openssl versions.
+* Fixes a flake8 unit-test case that requires a flake8 config
+which is not shipped with the distribution.
 
-The updated version fixes the issue but requires an additional
-patch adding a flake8 file as its needed by a test-case but is not
-shipped in released versions.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc  @costrouc
-
+* Fixes build on darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67735
-base-commit: d64d6c520e306de2ea619e1a427875d1c6a994da
+ .../python-modules/uvloop/default.nix            | 16 +++++++++++++---
+ pkgs/top-level/python-packages.nix               |  4 +++-
+ 2 files changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index 9c3dae74a79e..2093f4d7053c 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -1,23 +1,33 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , fetchPypi
+ , pyopenssl
+ , libuv
+ , psutil
+ , isPy27
++, CoreServices
++, ApplicationServices
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "uvloop";
+-  version = "0.12.2";
++  version = "0.13.0";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c48692bf4587ce281d641087658eca275a5ad3b63c78297bbded96570ae9ce8f";
++    sha256 = "0blcnrd5vky2k1m1p1skx4516dr1jx76yyb0c6fi82si6mqd0b4l";
+   };
+ 
+-  buildInputs = [ libuv ];
++  buildInputs = [
++    libuv
++  ] ++ lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ];
++
++  postPatch = ''
++    # Removing code linting tests, which we don't care about
++    rm tests/test_sourcecode.py
++  '';
+ 
+   checkInputs = [ pyopenssl psutil ];
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e8dca7c924b7..d949425c5c89 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1233,7 +1233,9 @@ in {
+ 
+   unifi = callPackage ../development/python-modules/unifi { };
+ 
+-  uvloop = callPackage ../development/python-modules/uvloop { };
++  uvloop = callPackage ../development/python-modules/uvloop {
++    inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
++  };
+ 
+   pyunifi = callPackage ../development/python-modules/pyunifi { };
+ 
