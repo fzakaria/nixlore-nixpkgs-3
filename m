@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: clearer origin for settings configuration
-Date: Fri, 30 Aug 2019 03:13:27 +0000
-Message-ID: <67192.c526439225@nixpkgs.nixlore.dev>
-In-Reply-To: <67192@nixpkgs.nixlore.dev>
-References: <67192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxdiff: drop the old qt4 version in favour of qt5
+Date: Fri, 30 Aug 2019 04:52:29 +0000
+Message-ID: <67498.c526454700@nixpkgs.nixlore.dev>
+In-Reply-To: <67498@nixpkgs.nixlore.dev>
+References: <67498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67192#issuecomment-526439225
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67498#issuecomment-526454700
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sphalerite @dtzWill any comment ? it's quite a simple change
+Wait, `nix-prefetch-url` on what? The new expression uses `fetchFromBitbucket`, which unpacks.
+
+Local build produces the same hash mismatch error as ofBorg.
