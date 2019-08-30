@@ -1,23 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [wip] Statically built Nix
-Date: Wed, 28 Aug 2019 21:38:55 +0000
-Message-ID: <56281.rc318804554@nixpkgs.nixlore.dev>
-In-Reply-To: <56281.rc276389418@nixpkgs.nixlore.dev>
-References: <56281@nixpkgs.nixlore.dev> <56281.rc276389418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Adding railcar container module
+Date: Fri, 30 Aug 2019 13:59:21 +0000
+Message-ID: <56411.c526612338@nixpkgs.nixlore.dev>
+In-Reply-To: <56411@nixpkgs.nixlore.dev>
+References: <56411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56281#discussion_r318804554
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56411#issuecomment-526612338
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -295,6 +295,10 @@ stdenv.mkDerivation {
->        hardening_unsupported_flags+=" stackprotector fortify"
->      ''
->  
-> +    + optionalString targetPlatform.isx86_32 ''
-> +      hardening_unsupported_flags+=" stackprotector"
+Alright, it's been a while but I finally made some progress on this :sparkles: 
 
-see https://github.com/NixOS/nixpkgs/pull/62817
+Mounts into an OCI container now use a similar declarative structure as `filesystems`, making it all a bit less boilerplate-y. I adjusted the `railcar` module and docs accordingly.
+
+I kinda wanted to add a test for all this, but couldn't figure out how to make that work. I'd love to add one later, but also kinda just wanna see this merged :grimacing: So I'll do another PR at some point with tests (famous last words, I know)
