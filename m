@@ -1,15 +1,15 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-firmware: enable cross compilation
-Date: Thu, 29 Aug 2019 16:14:09 +0000
-Message-ID: <63866.c526257518@nixpkgs.nixlore.dev>
-In-Reply-To: <63866@nixpkgs.nixlore.dev>
-References: <63866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add python packages
+Date: Fri, 30 Aug 2019 21:38:56 +0000
+Message-ID: <63692.c526758340@nixpkgs.nixlore.dev>
+In-Reply-To: <63692@nixpkgs.nixlore.dev>
+References: <63692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63866#issuecomment-526257518
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63692#issuecomment-526758340
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lopsided98 sad to hear. Okay, I will use a `fetchpatch` then.
+What is the status?
