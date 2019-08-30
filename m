@@ -1,15 +1,24 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_factorio:_experimental_0.17.52_=E2=86=92_0.17.6?= =?utf-8?q?6?=
-Date: Fri, 30 Aug 2019 15:48:25 +0000
-Message-ID: <67766.c526651911@nixpkgs.nixlore.dev>
-In-Reply-To: <67766@nixpkgs.nixlore.dev>
-References: <67766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexchat: 2.12.4 -> 2.14.2
+Date: Fri, 30 Aug 2019 15:48:51 +0000
+Message-ID: <67714.r282112917@nixpkgs.nixlore.dev>
+In-Reply-To: <67714@nixpkgs.nixlore.dev>
+References: <67714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67766#issuecomment-526651911
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67714#pullrequestreview-282112917
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think that ofborg has the credentials required to download (both require an API key)
+Actually, I just noticed that 2.14.2 always dumps core when I close it:
+
+```
+# /run/current-system/sw/bin/hexchat -d $HOME/.config/hexchats/full
+Fatal Python error: PyInterpreterState_Delete: remaining subinterpreters
+
+zsh: abort (core dumped)  /run/current-system/sw/bin/hexchat -d $HOME/.config/hexchats/full
+```
+
+Upstream bug is https://github.com/hexchat/hexchat/issues/2237 but maybe this is just something users have to live with until it's fixed upstream?
