@@ -1,25 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubico-pam: unstable-2019-03-19 -> unstable-2019-07-01
-Date: Fri, 30 Aug 2019 08:59:44 +0000
-Message-ID: <67747.rc319421018@nixpkgs.nixlore.dev>
-In-Reply-To: <67747.patch.74bfecb7ee35@nixpkgs.nixlore.dev>
-References: <67747@nixpkgs.nixlore.dev> <67747.patch.74bfecb7ee35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] robo3t: 1.1.1 -> 1.3.1
+Date: Fri, 30 Aug 2019 09:00:22 +0000
+Message-ID: <67745.merged.1567155622@nixpkgs.nixlore.dev>
+In-Reply-To: <67745@nixpkgs.nixlore.dev>
+References: <67745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67747#discussion_r319421018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67745
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/yubico-pam/default.nix b/pkgs/development/libraries/yubico-pam/default.nix
-> @@ -4,12 +4,12 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "yubico-pam";
-> -  version = "unstable-2019-03-19";
-> +  version = "unstable-2019-06-01";
-
-```suggestion
-  version = "unstable-2019-07-01";
-```
+Merged into master as f1f50c10e5e0e66be6c2ee54f953fa436e463284.
