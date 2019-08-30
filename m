@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Access system level option from profile level overlays
-Date: Fri, 30 Aug 2019 15:14:28 +0000
-Message-ID: <67636.c526639892@nixpkgs.nixlore.dev>
-In-Reply-To: <67636@nixpkgs.nixlore.dev>
-References: <67636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
+Date: Fri, 30 Aug 2019 15:15:20 +0000
+Message-ID: <67760.rc319558534@nixpkgs.nixlore.dev>
+In-Reply-To: <67760.rc319495421@nixpkgs.nixlore.dev>
+References: <67760@nixpkgs.nixlore.dev> <67760.rc319495421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67636#issuecomment-526639892
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760#discussion_r319558534
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overlays cover only the package set, not NixOS options. Like @worldofpeace showed, you can import the `nixos/` modules, in that case from the value that `<nixpkgs>` corresponds to. I am of the opinion the package set should really not point to the operating system modules. It should always go the other way around. Packages may provide options, and modules provide options that can pass items to the package functions.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6187,6 +6187,8 @@ in {
+>    runway-python = callPackage ../development/python-modules/runway-python { };
+>  
+>    pyprof2calltree = callPackage ../development/python-modules/pyprof2calltree { };
+> +
+> +  opentracing = callPackage ../development/python-modules/opentracing { };
+
+some of the packages are meant to be clumped together based on relevance, however, the current state is very from either grouping or alphabetical sorting. I think we should just have a alphabetical sorted list given that we're now at 8,000+ python packages.
