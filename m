@@ -1,38 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cmst: use Qt mkDerivation
-Date: Fri, 30 Aug 2019 00:18:36 +0000
-Message-ID: <67737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cmst: use pname
+Date: Fri, 30 Aug 2019 00:18:37 +0000
+Message-ID: <67737.patch.b98adbc2d5c5@nixpkgs.nixlore.dev>
+In-Reply-To: <67737@nixpkgs.nixlore.dev>
+References: <67737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67737/commits/b98adbc2d5c590c8c327ea9eb3052c33523872f4
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- cmst: use `pname`
-- cmst: use Qt `mkDerivation`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67737
-base-commit: 3155fbff0adcd8abf762a5689de4af1c7b93b974
+ pkgs/tools/networking/cmst/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/cmst/default.nix b/pkgs/tools/networking/cmst/default.nix
+index cc88153bab9c..2e7570ea649a 100644
+--- a/pkgs/tools/networking/cmst/default.nix
++++ b/pkgs/tools/networking/cmst/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, qmake, qtbase }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "cmst-${version}";
++  pname = "cmst";
+   version = "2019.01.13";
+ 
+   src = fetchFromGitHub {
+     repo = "cmst";
+     owner = "andrew-bibb";
+-    rev = name;
++    rev = "cmst-${version}";
+     sha256 = "13739f0ddld34dcqlfhylzn1zqz5a7jbp4a4id7gj7pcxjx1lafh";
+   };
+ 
