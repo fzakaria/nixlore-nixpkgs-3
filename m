@@ -1,34 +1,37 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Invidious: init
-Date: Fri, 30 Aug 2019 16:30:08 +0000
-Message-ID: <67664.rc319588116@nixpkgs.nixlore.dev>
-In-Reply-To: <67664.rc319582414@nixpkgs.nixlore.dev>
-References: <67664@nixpkgs.nixlore.dev> <67664.rc319582414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/{namecoind,bitcoind}: removing the altcoin prefix
+Date: Fri, 30 Aug 2019 16:30:26 +0000
+Message-ID: <67777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664#discussion_r319588116
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67777
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +crystal.buildCrystalPackage rec {
-> +  pname = "invidious";
-> +  version = "0.19.1";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/omarroth/invidious.git";
-> +    rev = version;
-> +    sha256 = "026ywx2a32m48lniwln5d54iscmvvc5q6y619aj5wvprwsyyqcz3";
+###### Motivation for this change
 
-Oh yeah and just now when I wanted to build it with that hash:
-```
-hash mismatch in fixed-output derivation '/nix/store/zh66m0qy9rwlm9qkvvdl7q90qgn2nfqd-invidious':
-  wanted: sha256:1j8cpijgin8p1hhg89pcmls59675rs9vir45dycas30cl4xmh4cn
-  got:    sha256:026ywx2a32m48lniwln5d54iscmvvc5q6y619aj5wvprwsyyqcz3
-```
+Given we have renamed the altcoin section, we need to rename these packages too.
 
-I think `deepClone` *is* the cause of it unfortunately..
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jb55
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67777
+base-commit: 81760f32353fa7f309a49fda17d90f43ac1e9a42
