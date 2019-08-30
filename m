@@ -1,28 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quassel: Fix use of `mkDerivation`
-Date: Fri, 30 Aug 2019 15:43:10 +0000
-Message-ID: <67746.r282109943@nixpkgs.nixlore.dev>
-In-Reply-To: <67746@nixpkgs.nixlore.dev>
-References: <67746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: update for the Qt5 change (#65399)
+Date: Fri, 30 Aug 2019 15:45:13 +0000
+Message-ID: <67727.rc319571429@nixpkgs.nixlore.dev>
+In-Reply-To: <67727.patch.3d5144a554b4@nixpkgs.nixlore.dev>
+References: <67727@nixpkgs.nixlore.dev> <67727.patch.3d5144a554b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67746#pullrequestreview-282109943
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67727#discussion_r319571429
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+> @@ -102,7 +104,8 @@ python3Packages.buildPythonApplication rec {
+>                  "Exec=$out/bin/electrum %u" \
+>        --replace 'Exec=sh -c "PATH=\"\\$HOME/.local/bin:\\$PATH\"; electrum --testnet %u"' \
+>                  "Exec=$out/bin/electrum --testnet %u"
+> -  '';
+> +
+> +  '' + (if enableQt then "wrapQtApp $out/bin/electrum" else "");
 
-`nix-review` passes on NixOS
-diff LGTM
-binaries seem to work (although double wrapped)
+I think this should really happen in the `postFixup` phase
 
 ```
-[3 built, 123 copied (297.0 MiB), 49.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67746
-2 package were build:
-quassel quasselClient
+postFixup = lib.optionalString enableQt ''
+  wrapQtApp $out/bin/electrum
+'';
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
