@@ -1,24 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontconfig-penultimate: disable by default
-Date: Fri, 30 Aug 2019 20:58:21 +0000
-Message-ID: <67529.rc319673115@nixpkgs.nixlore.dev>
-In-Reply-To: <67529.rc319655285@nixpkgs.nixlore.dev>
-References: <67529@nixpkgs.nixlore.dev> <67529.rc319655285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckb-next: use qt5's mkDerivation
+Date: Fri, 30 Aug 2019 21:41:46 +0000
+Message-ID: <67417.c526758897@nixpkgs.nixlore.dev>
+In-Reply-To: <67417@nixpkgs.nixlore.dev>
+References: <67417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67529#discussion_r319673115
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67417#issuecomment-526758897
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-> @@ -527,6 +527,12 @@
->       features.
->     </para>
->    </listitem>
-> +  <listitem>
-> +   <para>
-> +     We no longer ship the custom font rendering settings from <option>fonts.fontconfig.penultimate.enable</option>.
+> TIL this is a thing
 
-Yeah, I was wondering is the working could be misinterpreted. Will change :+1:
+Yeah it is pretty new and isn't even in the official manual, but basically you need to use that for qt apps now or they might not work and have "xcb pluging missing" errors
