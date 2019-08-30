@@ -1,27 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS module for GNU Mailman Core
-Date: Fri, 30 Aug 2019 15:57:47 +0000
-Message-ID: <67708.rc319576625@nixpkgs.nixlore.dev>
-In-Reply-To: <67708.rc319509014@nixpkgs.nixlore.dev>
-References: <67708@nixpkgs.nixlore.dev> <67708.rc319509014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] parity: 2.5.6 -> 2.5.7, parity-beta: 2.6.1 -> 2.6.2
+Date: Fri, 30 Aug 2019 15:58:02 +0000
+Message-ID: <67755.rc319576717@nixpkgs.nixlore.dev>
+In-Reply-To: <67755.patch.b2cc915003eb@nixpkgs.nixlore.dev>
+References: <67755@nixpkgs.nixlore.dev> <67755.patch.b2cc915003eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67708#discussion_r319576625
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67755#discussion_r319576717
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +
-> +  mailmanExe = with pkgs; stdenv.mkDerivation {
-> +    name = "mailman-" + python3Packages.mailman.version;
-> +    unpackPhase = ":";
-> +    installPhase = ''
-> +      mkdir -p $out/bin
-> +      sed >"$out/bin/mailman" <"${pythonEnv}/bin/mailman" \
-> +        -e "2 iexport MAILMAN_CONFIG_FILE=/etc/mailman.cfg"
+> diff --git a/pkgs/applications/blockchains/parity/parity.nix b/pkgs/applications/blockchains/parity/parity.nix
+> @@ -26,10 +26,7 @@ rustPlatform.buildRustPackage rec {
+>      inherit sha256;
+>    };
+>  
+> -  buildInputs = [
+> -    pkgconfig cmake perl
+> -    systemd.lib systemd.dev openssl openssl.dev
+> -  ];
+> +  buildInputs = [ cmake openssl perl pkgconfig systemd ];
 
-Alright yeah that sounds reasonable. There is however `makeWrapper ${pythonEnv}/bin/mailman $out/bin/mailman --set MAILMAN_CONFIG_FILE /etc/mailman.cfg` you can use to make such wrappers.
+Are we sure we need `cmake` and `pkgconfig` as `buildInputs`? Those are typically only needed during the build so they're `nativeBuildInputs`.
