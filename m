@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Invidious: init
-Date: Fri, 30 Aug 2019 16:36:12 +0000
-Message-ID: <67664.rc319590281@nixpkgs.nixlore.dev>
-In-Reply-To: <67664.rc319582414@nixpkgs.nixlore.dev>
-References: <67664@nixpkgs.nixlore.dev> <67664.rc319582414@nixpkgs.nixlore.dev>
+Subject: Re: Access system level option from profile level overlays
+Date: Fri, 30 Aug 2019 16:40:14 +0000
+Message-ID: <67636.c526668608@nixpkgs.nixlore.dev>
+In-Reply-To: <67636@nixpkgs.nixlore.dev>
+References: <67636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664#discussion_r319590281
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67636#issuecomment-526668608
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +crystal.buildCrystalPackage rec {
-> +  pname = "invidious";
-> +  version = "0.19.1";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/omarroth/invidious.git";
-> +    rev = version;
-> +    sha256 = "026ywx2a32m48lniwln5d54iscmvvc5q6y619aj5wvprwsyyqcz3";
-
-Very weird, and unfortunate :(
+@FRidh The thing is that it isn't possible to go the other way arround for what i'm trying to do...
+the only way is to access a system level option from the overlay
+And a more elegant way to do that than creating a file that contain nix and importing it would have been more elegant.
