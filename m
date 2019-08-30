@@ -1,28 +1,37 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsof: 4.91 -> 4.93.2
-Date: Fri, 30 Aug 2019 04:27:42 +0000
-Message-ID: <67658.c526450743@nixpkgs.nixlore.dev>
-In-Reply-To: <67658@nixpkgs.nixlore.dev>
-References: <67658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quassel: Fix use of `mkDerivation`
+Date: Fri, 30 Aug 2019 04:28:53 +0000
+Message-ID: <67746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67658#issuecomment-526450743
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67746
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-``Darwin``:
+The `with stdenv;` would override the `mkDerivation` to be the regular
+one, instead of the libsForQt5 one.
 
-``
-applying patch /nix/store/z8ldknl7n2511d2qixxgxgga0x8iq52y-no-build-info.patch
-patching file usage.c
-applying patch /nix/store/9ci7i9agyhbmdkvxcjk5xzjsycjg5cc0-darwin-dfile.patch
-patching file dialects/darwin/libproc/dfile.c
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-Skipping patch.
-1 out of 1 hunk ignored -- saving rejects to file dialects/darwin/libproc/dfile.c.rej
-builder for '/nix/store/a73fs4k8hx0rm9i6nz21z4mryyc9mnr7-lsof-4.93.2.drv' failed with exit code 1
-error: build of '/nix/store/a73fs4k8hx0rm9i6nz21z4mryyc9mnr7-lsof-4.93.2.drv' failed
-``
+This simply removes the dangerous use of the all-encompassing `with`,
+and prefers using a more precise inherit for `lib`.
+
+###### Motivation for this change
+
+###### Things done
+
+- ☑️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ☑️ NixOS
+   - 🔲 macOS
+   - 🔲 other Linux distributions
+- 🔲 Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ☑️ Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- ☑️ Tested execution of all binary files (usually in `./result/bin/`)
+- ☑️ Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- ☑️ Ensured that relevant documentation is up to date
+- ☑️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67746
+base-commit: 72e80436cd6c187cbd609a3113750ed7639458a1
