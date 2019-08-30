@@ -1,35 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Maintainers: handle renamed accounts, add more IDs
-Date: Fri, 30 Aug 2019 15:38:42 +0000
-Message-ID: <67774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainer: mimadrid: update github handle to mimame
+Date: Fri, 30 Aug 2019 15:38:43 +0000
+Message-ID: <67774.patch.2f7372b772c1@nixpkgs.nixlore.dev>
+In-Reply-To: <67774@nixpkgs.nixlore.dev>
+References: <67774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67774/commits/2f7372b772c1fcd0b52692f45b84f176ff8eee44
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Update github handles and add new IDs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @mimame, @razvan-flavius-panda
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67774
-base-commit: cb7d0d226ebbd9eb08230138f7ffb87e5229370c
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fb7db98fa3a5..59615802d58b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4117,7 +4117,7 @@
+   };
+   mimadrid = {
+     email = "mimadrid@ucm.es";
+-    github = "mimadrid";
++    github = "mimame";
+     githubId = 3269878;
+     name = "Miguel Madrid";
+   };
