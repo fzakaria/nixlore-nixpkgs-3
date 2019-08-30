@@ -1,32 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uq: init at 2018-05-27
-Date: Fri, 30 Aug 2019 11:25:24 +0000
-Message-ID: <67380.rc319470074@nixpkgs.nixlore.dev>
-In-Reply-To: <67380.patch.c11fd45c244b@nixpkgs.nixlore.dev>
-References: <67380@nixpkgs.nixlore.dev> <67380.patch.c11fd45c244b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: init at 2.4.0
+Date: Fri, 30 Aug 2019 11:34:13 +0000
+Message-ID: <67333.c526568036@nixpkgs.nixlore.dev>
+In-Reply-To: <67333@nixpkgs.nixlore.dev>
+References: <67333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67380#discussion_r319470074
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67333#issuecomment-526568036
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uq/default.nix b/pkgs/misc/uq/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +, fetchFromGitHub
-> +, rustPlatform
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "uq";
-> +  version = "2018-05-27";
-> +  name = "${pname}-unstable-${version}"
-
-@doronbehar how did this sneak it? You should have:
-```
-pname = "uq";
-version = "unstable-2018-05-27";
-```
-No `name`, as it is already implied.
+@GrahamcOfBorg build yq-go
