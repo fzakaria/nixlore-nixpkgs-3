@@ -1,35 +1,40 @@
-From: "craigem" <craigem@users.noreply.github.com>
+From: "Craige McWhirter" <craige@mcwhirter.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libhandy: 0.0.10. -> 0.0.11
-Date: Fri, 30 Aug 2019 00:34:23 +0000
-Message-ID: <67739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libhandy: 0.0.10. -> 0.0.11
+Date: Fri, 30 Aug 2019 00:34:24 +0000
+Message-ID: <67739.patch.d2512c134ad9@nixpkgs.nixlore.dev>
+In-Reply-To: <67739@nixpkgs.nixlore.dev>
+References: <67739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67739/commits/d2512c134ad9020ca29275aa06ff8bd631e19419
 X-GitHub-Login: craigem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jtojnar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67739
-base-commit: 3155fbff0adcd8abf762a5689de4af1c7b93b974
+ pkgs/development/libraries/libhandy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
+index 9c3d9faf1f4f..4883b39b7cf7 100644
+--- a/pkgs/development/libraries/libhandy/default.nix
++++ b/pkgs/development/libraries/libhandy/default.nix
+@@ -7,7 +7,7 @@
+ 
+ let
+   pname = "libhandy";
+-  version = "0.0.10";
++  version = "0.0.11";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
+     owner = "Librem5";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1702hbdqhfpgw0c4vj2ag08vgl83byiryrbngbq11b9azmj3jhzs";
++    sha256 = "0622zp5wrvn5bvgardijxd11y76g1i54fs32y03dw9nrar7i6vb0";
+   };
+ 
+   nativeBuildInputs = [
