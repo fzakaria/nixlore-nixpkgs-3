@@ -1,35 +1,15 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] caf: enable checks
-Date: Fri, 30 Aug 2019 14:12:46 +0000
-Message-ID: <67771.patch.f5d99970d09e@nixpkgs.nixlore.dev>
-In-Reply-To: <67771@nixpkgs.nixlore.dev>
-References: <67771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yle-dl: 2.31 -> 20190614
+Date: Fri, 30 Aug 2019 14:14:58 +0000
+Message-ID: <67656.c526617930@nixpkgs.nixlore.dev>
+In-Reply-To: <67656@nixpkgs.nixlore.dev>
+References: <67656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67771/commits/f5d99970d09ed60831a997719404b8a26cd5f070
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67656#issuecomment-526617930
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/caf/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/libraries/caf/default.nix b/pkgs/development/libraries/caf/default.nix
-index b0ca85ce69a0..ebe89985977e 100644
---- a/pkgs/development/libraries/caf/default.nix
-+++ b/pkgs/development/libraries/caf/default.nix
-@@ -19,6 +19,12 @@ stdenv.mkDerivation rec {
-     "-DCAF_NO_EXAMPLES:BOOL=TRUE"
-   ];
- 
-+  doCheck = true;
-+  checkTarget = "test";
-+  preCheck = ''
-+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/lib
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "An open source implementation of the actor model in C++";
-     homepage = http://actor-framework.org/;
+Looks like endian-ness failures, since it's likely assumed-to-be-correct behavior, but fails; I'm not sure what to do but mark it as disabled for arm. Also, the project hasn't seen an update in 4 years, so I don't think opening a ticket to get arm support would be likely.
