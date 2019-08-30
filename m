@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbtop: init at 1.0
-Date: Fri, 30 Aug 2019 12:56:08 +0000
-Message-ID: <67758.rc319499122@nixpkgs.nixlore.dev>
-In-Reply-To: <67758.patch.93a27dbe9f4c@nixpkgs.nixlore.dev>
-References: <67758@nixpkgs.nixlore.dev> <67758.patch.93a27dbe9f4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.blis: 0.2.4 -> 0.4.0, pythonPackages.thinc: 7.0.8 -> 7.1.0
+Date: Fri, 30 Aug 2019 13:00:34 +0000
+Message-ID: <67716.c526592702@nixpkgs.nixlore.dev>
+In-Reply-To: <67716@nixpkgs.nixlore.dev>
+References: <67716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67758#discussion_r319499122
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67716#issuecomment-526592702
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbtop/default.nix b/pkgs/os-specific/linux/usbtop/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ libpcap boost ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/aguinet/usbtop";
-> +    description = "top-like utility that shows an estimated instantaneous bandwidth on USB buses and devices";
-
-Description should be capitalised
+Looks good to me, good job spotting the license issue.
