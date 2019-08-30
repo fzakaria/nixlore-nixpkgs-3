@@ -1,21 +1,27 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Access system level option from profile level overlays
-Date: Fri, 30 Aug 2019 17:18:50 +0000
-Message-ID: <67636.c526680756@nixpkgs.nixlore.dev>
-In-Reply-To: <67636@nixpkgs.nixlore.dev>
-References: <67636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [19.03] gitlab 12.1.6 -> 2.2.3
+Date: Fri, 30 Aug 2019 17:23:02 +0000
+Message-ID: <67773.rc319606236@nixpkgs.nixlore.dev>
+In-Reply-To: <67773.rc319585625@nixpkgs.nixlore.dev>
+References: <67773@nixpkgs.nixlore.dev> <67773.rc319585625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67636#issuecomment-526680756
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67773#discussion_r319606236
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh But i want nix-env -iA to also have those override specific to each computer
-not just the configuration.nix when nix-rebuild switch
+> diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+> @@ -3,13 +3,13 @@
+> [...]
+> +  version = "8.8.1";
+>  
+>    src = fetchFromGitLab {
+>      owner = "gitlab-org";
+>      repo = "gitlab-workhorse";
+>      rev = "v${version}";
+> -    sha256 = "1zlngc498hnzbxwdjn3ymr0xwrnfgnzzhn9lyf37yfbjl8x28n3z";
+> +    sha256 = "02a1z2nky31acd17q2n4pi4jkbkr6x6frfi6qlcsmfza0x0kzpc0";
 
-i'm using the same overlay file both in my configuration.nix and my .config/nixpkgs/overlays.nix
-it is just an import
-
-So NO it isn't possible to go the other way arround
+very odd, i know, but that's what ofborg is tripping on
