@@ -1,30 +1,23 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
-Date: Fri, 30 Aug 2019 12:42:16 +0000
-Message-ID: <67760.rc319494009@nixpkgs.nixlore.dev>
-In-Reply-To: <67760.patch.fddc35fcdaca@nixpkgs.nixlore.dev>
-References: <67760@nixpkgs.nixlore.dev> <67760.patch.fddc35fcdaca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix{Flakes,Unstable}/update-1
+Date: Fri, 30 Aug 2019 12:45:25 +0000
+Message-ID: <67718.rc319495149@nixpkgs.nixlore.dev>
+In-Reply-To: <67718.rc319484051@nixpkgs.nixlore.dev>
+References: <67718@nixpkgs.nixlore.dev> <67718.rc319484051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760#discussion_r319494009
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67718#discussion_r319495149
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opentracing/default.nix b/pkgs/development/python-modules/opentracing/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +#    ../env/bin/activate
-> +#    make bootstrap
-> +#    make test
-> +#  '';
-> +
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -181,12 +181,12 @@ in rec {
+>  
+>    nixUnstable = lib.lowPrio (callPackage common rec {
+>      name = "nix-2.3${suffix}";
+> -    suffix = "pre6779_324a5dc9";
+> +    suffix = "pre6779_84de821";
 
-```suggestion
-  meta = with lib; {
-```
-You can just use lib here if you put `lib` instead of `stdenv` in the function arguments at the top
+Done, thanks for help.
