@@ -1,38 +1,38 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.rtslib: 2.1.fb69 -> 2.1.70
-Date: Fri, 30 Aug 2019 07:33:10 +0000
-Message-ID: <67749.patch.d096ee57d0e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pythonPackages.configshell: 1.1.fb25 -> 1.1.26
+Date: Fri, 30 Aug 2019 07:33:11 +0000
+Message-ID: <67749.patch.7c8f37b24fb7@nixpkgs.nixlore.dev>
 In-Reply-To: <67749@nixpkgs.nixlore.dev>
 References: <67749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67749/commits/d096ee57d0e42cdb2cb1c29b217821fc0098e18b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67749/commits/7c8f37b24fb7abd9c8d427ee8881df02e5402c99
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rtslib/default.nix | 4 ++--
+ pkgs/development/python-modules/configshell/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rtslib/default.nix b/pkgs/development/python-modules/rtslib/default.nix
-index 5453541e2de5..db000b26d388 100644
---- a/pkgs/development/python-modules/rtslib/default.nix
-+++ b/pkgs/development/python-modules/rtslib/default.nix
+diff --git a/pkgs/development/python-modules/configshell/default.nix b/pkgs/development/python-modules/configshell/default.nix
+index 9b54f4398477..538f7e5e9db0 100644
+--- a/pkgs/development/python-modules/configshell/default.nix
++++ b/pkgs/development/python-modules/configshell/default.nix
 @@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "rtslib";
--  version = "2.1.fb69";
-+  version = "2.1.70";
+   pname = "configshell";
+-  version = "1.1.fb25";
++  version = "1.1.26";
  
    src = fetchFromGitHub {
      owner = "open-iscsi";
      repo ="${pname}-fb";
      rev = "v${version}";
--    sha256 = "17rlcrd9757nq91pa8xjr7147k7mxxp8zdka7arhlgsp3kcnbsfd";
-+    sha256 = "14f527c28j43w5v1pasrk98jvrpqxa0gmqiafn1rim0x1yrwanjm";
+-    sha256 = "0zpr2n4105qqsklyfyr9lzl1rhxjcv0mnsl57hgk0m763w6na90h";
++    sha256 = "0y2mk4y3462k2vmrydfrf5zvq55nbqxrjh0dhz8nsz5km4fzaxng";
    };
  
-   propagatedBuildInputs = [ six pyudev pygobject3 ];
+   propagatedBuildInputs = [ pyparsing six urwid ];
