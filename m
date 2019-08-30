@@ -1,17 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pivx wallet pivx: 3.2.0 -> 3.4.0
-Date: Fri, 30 Aug 2019 13:01:55 +0000
-Message-ID: <67412.c526593144@nixpkgs.nixlore.dev>
-In-Reply-To: <67412@nixpkgs.nixlore.dev>
-References: <67412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
+Date: Fri, 30 Aug 2019 13:06:22 +0000
+Message-ID: <67232.c526594630@nixpkgs.nixlore.dev>
+In-Reply-To: <67232@nixpkgs.nixlore.dev>
+References: <67232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67412#issuecomment-526593144
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#issuecomment-526594630
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where do they claim that?
-https://github.com/PIVX-Project/PIVX/blob/master/doc/build-unix.md only mentiones `openssl-1.0`
-Anyway, why didn't the build succeed? Shall I rebase on master once more?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/49
