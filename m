@@ -1,37 +1,35 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "craigem" <craigem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] anki: 2.1.14 -> 2.1.15
-Date: Fri, 30 Aug 2019 00:24:28 +0000
-Message-ID: <67738.patch.a3598952c6f0@nixpkgs.nixlore.dev>
-In-Reply-To: <67738@nixpkgs.nixlore.dev>
-References: <67738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libhandy: 0.0.10. -> 0.0.11
+Date: Fri, 30 Aug 2019 00:34:23 +0000
+Message-ID: <67739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67738/commits/a3598952c6f072d2b910c30f28f2e2efd669a0a7
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67739
+X-GitHub-Login: craigem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index 52ecaaefd828..cd7f941ccd18 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -32,10 +32,10 @@ let
-     # when updating, also update rev-manual to a recent version of
-     # https://github.com/dae/ankidocs
-     # The manual is distributed independently of the software.
--    version = "2.1.14";
--    sha256-pkg = "0yw2lij8h6cbvyybsyypzw1l0r1si1gh82fzsyyzcyxd4h4m3f4l";
--    rev-manual = "04210375b949a6555095962bba547ae27b39fe77";
--    sha256-manual = "03kyjsz30ri0l6zq7x13xnq7naapm8vh9yybsm6f67hvd1k1ycrd";
-+    version = "2.1.15";
-+    sha256-pkg = "12dvyf3j9df4nrhhnqbzd9b21rpzkh4i6yhhangn2zf7ch0pclss";
-+    rev-manual = "8f6387867ac37ef3fe9d0b986e70f898d1a49139";
-+    sha256-manual = "0pm5slxn78r44ggvbksz7rv9hmlnsvn9z811r6f63dsc8vm6mfml";
- 
-     manual = stdenv.mkDerivation {
-       name = "anki-manual-${version}";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67739
+base-commit: 3155fbff0adcd8abf762a5689de4af1c7b93b974
