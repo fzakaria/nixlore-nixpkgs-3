@@ -1,35 +1,36 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: 3.46.0 -> 3.47.0
-Date: Fri, 30 Aug 2019 23:00:46 +0000
-Message-ID: <67800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: 3.46.0 -> 3.47.0
+Date: Fri, 30 Aug 2019 23:00:47 +0000
+Message-ID: <67800.patch.80f07c17154b@nixpkgs.nixlore.dev>
+In-Reply-To: <67800@nixpkgs.nixlore.dev>
+References: <67800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67800/commits/80f07c17154b449e75da01634c439ed5aa39d650
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67800
-base-commit: 19c18e104b14f3203a419c5ea3159e615e312c58
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 39fdc8e5e1cf..b4c8bbb3f311 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -6,11 +6,11 @@
+ 
+ mkDerivation rec {
+   pname = "calibre";
+-  version = "3.46.0";
++  version = "3.47.0";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "1dlss01kaz2qlg9ji8c9dn9rd73mmpm5yjg50zp49cwx9y2vjiz9";
++    sha256 = "0mjj47w9pa7ihycialijrfq2qk107dcxwcwriz3b2mg4lixlawy4";
+   };
+ 
+   patches = [
