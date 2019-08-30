@@ -1,27 +1,37 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colmap: init at 3.5
-Date: Fri, 30 Aug 2019 14:20:06 +0000
-Message-ID: <67759.rc319534297@nixpkgs.nixlore.dev>
-In-Reply-To: <67759.rc319486174@nixpkgs.nixlore.dev>
-References: <67759@nixpkgs.nixlore.dev> <67759.rc319486174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.bisc: unmark as broken
+Date: Fri, 30 Aug 2019 14:33:52 +0000
+Message-ID: <67772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67759#discussion_r319534297
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67772
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +     owner = "colmap";
-> +     repo = "colmap";
-> +     rev = version;
-> +     sha256 = "1vnb62p0y2bnga173wmjs0lnyqdjikv0fkcxjzxm8187khk2lly8";
-> +  };
-> +  
-> +  buildInputs = [ boost_static ceres-solver eigen freeimage
+###### Motivation for this change
 
-I would personally put a newline after `[` and before `]` but I get this is personal preference
+One of my little packages, seeing it broken breaks my heart.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files (just one)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67772
+base-commit: 23a58fb23302f7173b040628218b1e02f64d1d93
