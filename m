@@ -1,15 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_factorio:_experimental_0.17.52_=E2=86=92_0.17.6?= =?utf-8?q?6?=
-Date: Fri, 30 Aug 2019 15:38:27 +0000
-Message-ID: <67766.c526648374@nixpkgs.nixlore.dev>
-In-Reply-To: <67766@nixpkgs.nixlore.dev>
-References: <67766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Maintainers: handle renamed accounts, add more IDs
+Date: Fri, 30 Aug 2019 15:38:42 +0000
+Message-ID: <67774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67766#issuecomment-526648374
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67774
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build factorio factorio-experimental
+##### Motivation for this change
+
+Update github handles and add new IDs
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @mimame, @razvan-flavius-panda
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67774
+base-commit: cb7d0d226ebbd9eb08230138f7ffb87e5229370c
