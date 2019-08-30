@@ -1,82 +1,15 @@
-From: "Dima" <dgoldin+github@protonmail.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.uvloop: 0.12.2 -> 0.13.0
-Date: Fri, 30 Aug 2019 00:03:05 +0000
-Message-ID: <67735.patch.642382f604b6@nixpkgs.nixlore.dev>
-In-Reply-To: <67735@nixpkgs.nixlore.dev>
-References: <67735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blueman: 2.0.8 -> 2.1.1
+Date: Fri, 30 Aug 2019 00:04:54 +0000
+Message-ID: <67731.c526404515@nixpkgs.nixlore.dev>
+In-Reply-To: <67731@nixpkgs.nixlore.dev>
+References: <67731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67735/commits/642382f604b6671fdf779ebbbbe7a91826f48d30
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67731#issuecomment-526404515
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* As mentioned in https://github.com/NixOS/nixpkgs/issues/67492
-the build was broken after an update of openssl versions.
-
-* Fixes a flake8 unit-test case that requires a flake8 config
-which is not shipped with the distribution.
-
-* Fixes build on darwin.
----
- .../python-modules/uvloop/default.nix            | 16 +++++++++++++---
- pkgs/top-level/python-packages.nix               |  4 +++-
- 2 files changed, 16 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index 9c3dae74a79e..2093f4d7053c 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -1,23 +1,33 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchPypi
- , pyopenssl
- , libuv
- , psutil
- , isPy27
-+, CoreServices
-+, ApplicationServices
- }:
- 
- buildPythonPackage rec {
-   pname = "uvloop";
--  version = "0.12.2";
-+  version = "0.13.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c48692bf4587ce281d641087658eca275a5ad3b63c78297bbded96570ae9ce8f";
-+    sha256 = "0blcnrd5vky2k1m1p1skx4516dr1jx76yyb0c6fi82si6mqd0b4l";
-   };
- 
--  buildInputs = [ libuv ];
-+  buildInputs = [
-+    libuv
-+  ] ++ lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ];
-+
-+  postPatch = ''
-+    # Removing code linting tests, which we don't care about
-+    rm tests/test_sourcecode.py
-+  '';
- 
-   checkInputs = [ pyopenssl psutil ];
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e8dca7c924b7..d949425c5c89 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1233,7 +1233,9 @@ in {
- 
-   unifi = callPackage ../development/python-modules/unifi { };
- 
--  uvloop = callPackage ../development/python-modules/uvloop { };
-+  uvloop = callPackage ../development/python-modules/uvloop {
-+    inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
-+  };
- 
-   pyunifi = callPackage ../development/python-modules/pyunifi { };
- 
+Changes: https://github.com/blueman-project/blueman/blob/2.1.1/CHANGELOG.md
