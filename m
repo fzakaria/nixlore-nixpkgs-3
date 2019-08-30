@@ -1,31 +1,24 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] maintainers: fixup trailing whitespace
-Date: Fri, 30 Aug 2019 15:38:46 +0000
-Message-ID: <67774.patch.76f43c06f3b4@nixpkgs.nixlore.dev>
-In-Reply-To: <67774@nixpkgs.nixlore.dev>
-References: <67774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quassel: Fix use of `mkDerivation`
+Date: Fri, 30 Aug 2019 15:40:05 +0000
+Message-ID: <67746.c526648968@nixpkgs.nixlore.dev>
+In-Reply-To: <67746@nixpkgs.nixlore.dev>
+References: <67746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67774/commits/76f43c06f3b45226dae98200fffbb30dd906a9fe
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67746#issuecomment-526648968
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+There's already a wrapProgram call happening in `preFixup` which will prevent the client from being wrapped.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 50a3147ac3ad..bcdcd28a1990 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6588,7 +6588,7 @@
-     githubId = 1525767;
-     name = "Vaibhav Sagar";
-   };
--  valebes = {  
-+  valebes = {
-     email = "valebes@gmail.com";
-     github = "valebes";
-     githubid = 10956211;
+```
+lib.optionalString buildClient ''
+  wrapProgram "$out/bin/quassel${lib.optionalString client "client"}" \
+    --prefix GIO_EXTRA_MODULES : "${dconf}/lib/gio/modules"
+'';
+```
+
+Interesting that it needs `dconf`, we could add this to `qtWrapperArgs`.
