@@ -1,27 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS module for GNU Mailman Core
-Date: Fri, 30 Aug 2019 16:45:13 +0000
-Message-ID: <67708.rc319593361@nixpkgs.nixlore.dev>
-In-Reply-To: <67708.rc319515888@nixpkgs.nixlore.dev>
-References: <67708@nixpkgs.nixlore.dev> <67708.rc319515888@nixpkgs.nixlore.dev>
+Subject: Re: Access system level option from profile level overlays
+Date: Fri, 30 Aug 2019 16:46:00 +0000
+Message-ID: <67636.c526670388@nixpkgs.nixlore.dev>
+In-Reply-To: <67636@nixpkgs.nixlore.dev>
+References: <67636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67708#discussion_r319593361
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67636#issuecomment-526670388
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-> @@ -752,12 +753,12 @@ in
-> [...]
-> +      // optionalAttrs haveRelayDomains { relay_domains = optionals (cfg.relayDomains != null) cfg.relayDomains ++ optional config.services.mailman.enable "hash:/var/lib/mailman/data/postfix_domains"; }
->        // optionalAttrs (cfg.recipientDelimiter != "") { recipient_delimiter = cfg.recipientDelimiter; }
->        // optionalAttrs haveAliases { alias_maps = [ "${cfg.aliasMapType}:/etc/postfix/aliases" ]; }
-> -      // optionalAttrs haveTransport { transport_maps = [ "hash:/etc/postfix/transport" ]; }
-> +      // optionalAttrs haveTransport { transport_maps = [ "hash:/etc/postfix/transport" ] ++ optional config.services.mailman.enable "hash:/var/lib/mailman/data/postfix_lmtp"; }
->        // optionalAttrs haveVirtual { virtual_alias_maps = [ "${cfg.virtualMapType}:/etc/postfix/virtual" ]; }
-> -      // optionalAttrs haveLocalRecipients { local_recipient_maps = [ "hash:/etc/postfix/local_recipients" ] ++ optional haveAliases "$alias_maps"; }
-> +      // optionalAttrs haveLocalRecipients { local_recipient_maps = [ "hash:/etc/postfix/local_recipients" ] ++ optional haveAliases "$alias_maps" ++ optional config.services.mailman.enable "hash:/var/lib/mailman/data/postfix_lmtp"; }
+If you want to achieve 
 
-Oh, that is a very nice idea! eedf3dc6e28
+> because i want to use the same overlays for all my computers (with nix-env) but have things specific to each computers (using conditions) in the overlays and have those options defined in configuration.nix
+
+then I find it hard to believe that
+
+> The thing is that it isn't possible to go the other way arround for what i'm trying to do...
+
+Again, the packages can have options. In the configuration files of the various machines (be it in a module or `environment.systemPackages` you override the packages with whatever machine specific flags you have. This is the normal way of working.
