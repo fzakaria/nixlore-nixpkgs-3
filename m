@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_factorio:_experimental_0.17.52_=E2=86=92_0.17.6?= =?utf-8?q?6?=
-Date: Fri, 30 Aug 2019 16:00:26 +0000
-Message-ID: <67766.c526656042@nixpkgs.nixlore.dev>
-In-Reply-To: <67766@nixpkgs.nixlore.dev>
-References: <67766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS module for GNU Mailman Core
+Date: Fri, 30 Aug 2019 16:01:18 +0000
+Message-ID: <67708.rc319578014@nixpkgs.nixlore.dev>
+In-Reply-To: <67708.rc319515192@nixpkgs.nixlore.dev>
+References: <67708@nixpkgs.nixlore.dev> <67708.rc319515192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67766#issuecomment-526656042
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67708#discussion_r319578014
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the headless servers don't require a key to download, they're "freely" available here: https://factorio.com/download/experimental
+> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +        message = "Postfix's recipientDelimiter must be set to '+'.";
+> +      }
+> +    ];
+> +
+> +    users.users = singleton {
+> +      name = "mailman";
+> +      group = "mailman";
+> +      uid = config.ids.uids.mailman;
+
+6b87772ca4a0b7d8448365b4f1c1a08a904fb3e8
