@@ -1,23 +1,38 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
-Date: Fri, 30 Aug 2019 13:30:13 +0000
-Message-ID: <67760.rc319512614@nixpkgs.nixlore.dev>
-In-Reply-To: <67760.rc319495421@nixpkgs.nixlore.dev>
-References: <67760@nixpkgs.nixlore.dev> <67760.rc319495421@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_factorio:_experimental_0.17.52_=E2=86=92_0.17.66?=
+Date: Fri, 30 Aug 2019 13:35:52 +0000
+Message-ID: <67766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760#discussion_r319512614
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67766
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6187,6 +6187,8 @@ in {
->    runway-python = callPackage ../development/python-modules/runway-python { };
->  
->    pyprof2calltree = callPackage ../development/python-modules/pyprof2calltree { };
-> +
-> +  opentracing = callPackage ../development/python-modules/opentracing { };
+###### Motivation for this change
+Factorio experimental was out of date
 
-Fair enough, maybe this should be fixed at some point
+###### Things done
+Update versions and hashes, and add the new libpulseaudio dependency
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+I thought ofborg would do this automatically, but
+cc @Baughn @elitak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67766
+base-commit: 8c7c18992f6bb20bd7ec61cdbfcd683c881baf49
