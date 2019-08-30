@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix{Flakes,Unstable}/update-1
-Date: Fri, 30 Aug 2019 13:42:51 +0000
-Message-ID: <67718.merged.1567172571@nixpkgs.nixlore.dev>
-In-Reply-To: <67718@nixpkgs.nixlore.dev>
-References: <67718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/redis: disable transparent huge pages (TLP) before starting Redis
+Date: Fri, 30 Aug 2019 13:48:35 +0000
+Message-ID: <67768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67718
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67768
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6ab68ba1f7015a33c275813f1f65bfaf7fe7c71.
+Redis doesn't cope well with TLP and wants it disabled before the main process is started. I put the shell code into a separate systemd unit (instead of adding it to `preStart` in the existing one) because I thought it might be useful for other services with the same problem to depend on this unit and re-use it rather than everyone cooking their own soup.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67768
+base-commit: d327f6a0456efa8c09d54304e06ca7377d78854b
