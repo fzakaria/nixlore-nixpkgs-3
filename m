@@ -1,15 +1,21 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffsend: v0.2.50 -> v0.2.51
-Date: Fri, 30 Aug 2019 06:56:48 +0000
-Message-ID: <67729.merged.1567148208@nixpkgs.nixlore.dev>
-In-Reply-To: <67729@nixpkgs.nixlore.dev>
-References: <67729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: update for the Qt5 change (#65399)
+Date: Fri, 30 Aug 2019 07:06:35 +0000
+Message-ID: <67727.rc319381645@nixpkgs.nixlore.dev>
+In-Reply-To: <67727.rc319355778@nixpkgs.nixlore.dev>
+References: <67727@nixpkgs.nixlore.dev> <67727.rc319355778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67729
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67727#discussion_r319381645
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c20107e626daaa2573af1d6d7038e8ea1892640.
+> diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, fetchurl, fetchFromGitHub, python3, python3Packages, zbar, secp256k1
+> +{ stdenv, fetchurl, fetchFromGitHub, qt5, python3, python3Packages, zbar, secp256k1
+>  , enableQt ? !stdenv.isDarwin
+
+It brings in using `pyqt`.
