@@ -1,36 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] targetcli: 2.1.fb49 -> 2.1.51
-Date: Fri, 30 Aug 2019 07:33:09 +0000
-Message-ID: <67749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.rtslib: 2.1.fb69 -> 2.1.70
+Date: Fri, 30 Aug 2019 07:33:10 +0000
+Message-ID: <67749.patch.d096ee57d0e4@nixpkgs.nixlore.dev>
+In-Reply-To: <67749@nixpkgs.nixlore.dev>
+References: <67749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67749/commits/d096ee57d0e42cdb2cb1c29b217821fc0098e18b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-Regular update. Now the man page is also installed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67749
-base-commit: e1e381f02f436e15aa89e787f19d739c2273472d
+ pkgs/development/python-modules/rtslib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rtslib/default.nix b/pkgs/development/python-modules/rtslib/default.nix
+index 5453541e2de5..db000b26d388 100644
+--- a/pkgs/development/python-modules/rtslib/default.nix
++++ b/pkgs/development/python-modules/rtslib/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "rtslib";
+-  version = "2.1.fb69";
++  version = "2.1.70";
+ 
+   src = fetchFromGitHub {
+     owner = "open-iscsi";
+     repo ="${pname}-fb";
+     rev = "v${version}";
+-    sha256 = "17rlcrd9757nq91pa8xjr7147k7mxxp8zdka7arhlgsp3kcnbsfd";
++    sha256 = "14f527c28j43w5v1pasrk98jvrpqxa0gmqiafn1rim0x1yrwanjm";
+   };
+ 
+   propagatedBuildInputs = [ six pyudev pygobject3 ];
