@@ -1,17 +1,27 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blender 2.8 fails to build with cudaSupport = true;
-Date: Fri, 30 Aug 2019 16:15:48 +0000
-Message-ID: <67646.c526661072@nixpkgs.nixlore.dev>
-In-Reply-To: <67646@nixpkgs.nixlore.dev>
-References: <67646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS module for GNU Mailman Core
+Date: Fri, 30 Aug 2019 16:18:11 +0000
+Message-ID: <67708.rc319583873@nixpkgs.nixlore.dev>
+In-Reply-To: <67708.rc319509014@nixpkgs.nixlore.dev>
+References: <67708@nixpkgs.nixlore.dev> <67708.rc319509014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67646#issuecomment-526661072
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67708#discussion_r319583873
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't post screenshots of text unless there is a good reason. And fill in the issue template! The least you could do is provide the actual build command you used.
+> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +
+> +  mailmanExe = with pkgs; stdenv.mkDerivation {
+> +    name = "mailman-" + python3Packages.mailman.version;
+> +    unpackPhase = ":";
+> +    installPhase = ''
+> +      mkdir -p $out/bin
+> +      sed >"$out/bin/mailman" <"${pythonEnv}/bin/mailman" \
+> +        -e "2 iexport MAILMAN_CONFIG_FILE=/etc/mailman.cfg"
 
-The log doesn't appear to contain any error message; you should be able to get a more informative build log with a verbose make. Use `blender.overrideAttrs(s: { VERBOSE = 1; })`
+I know. That file is a wrapper already, though, and I'd rather not wrap that wrapped script in another wrapper script.
