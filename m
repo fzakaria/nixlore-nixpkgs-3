@@ -1,15 +1,43 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uq: init at 2018-05-27
-Date: Fri, 30 Aug 2019 20:32:48 +0000
-Message-ID: <67380.c526740140@nixpkgs.nixlore.dev>
-In-Reply-To: <67380@nixpkgs.nixlore.dev>
-References: <67380@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests/systemd.nix is broken
+Date: Fri, 30 Aug 2019 20:40:21 +0000
+Message-ID: <67555.c526742377@nixpkgs.nixlore.dev>
+In-Reply-To: <67555@nixpkgs.nixlore.dev>
+References: <67555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67380#issuecomment-526740140
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67555#issuecomment-526742377
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank _you_! :beers:
+Well, or flaky behaviour of the implementation:
+
+```
+Remounting '/test-x-initrd-mount' read-only in with options 'errors=continue,user_xattr,acl'.
+Unmounting '/test-x-initrd-mount'.
+```
+
+When the test is failing, the file system is unmounted **before** the last state where all the remaining mount points are unmounted, compare:
+
+```
+systemd[1]: Unmounting /run/keys...
+systemd[1]: Unmounting /nix/.rw-store...
+systemd[1]: Unmounting /run/wrappers...
+systemd[1]: Unmounting /tmp/xchg...
+systemd[1]: Unmounting /nix/.ro-store...
+systemd[1]: Unmounting /tmp/shared...
+```
+
+with (test failing):
+
+```
+Unmounting /tmp/shared...
+Unmounting /test-x-initrd-mount...
+Unmounting /run/keys...
+Unmounting /nix/.rw-store...
+Unmounting /run/wrappers...
+Unmounting /nix/.ro-store...
+Unmounting /tmp/xchg...
+```
