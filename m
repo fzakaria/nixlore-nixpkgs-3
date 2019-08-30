@@ -1,42 +1,50 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exempi: 2.4.5 -> 2.5.1
-Date: Fri, 30 Aug 2019 18:04:18 +0000
-Message-ID: <67782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exempi: 2.4.5 -> 2.5.1
+Date: Fri, 30 Aug 2019 18:04:19 +0000
+Message-ID: <67782.patch.e594088ae872@nixpkgs.nixlore.dev>
+In-Reply-To: <67782@nixpkgs.nixlore.dev>
+References: <67782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67782/commits/e594088ae872801cff534cc20f8e30582b96c79f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixing more @r-ryantm failed updates
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[63 built, 506 copied (1532.4 MiB), 336.4 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67782
-35 package were build:
-deja-dup dropbox-cli empathy exempi gnome-photos gnome3.cheese gnome3.eog gnome3.file-roller gnome3.gnome-books gnome3.gnome-boxes gnome3.gnome-contacts gnome3.gnome-control-center gnome3.gnome-documents gnome3.gnome-terminal gnome3.gnome-tweak-tool gnome3.gnome-user-share gnome3.nautilus gnome3.nautilus-python gnome3.totem gnome3.tracker-miners gnomeExtensions.gsconnect mate.atril mate.caja mate.caja-dropbox mate.caja-extensions mate.caja-with-extensions mate.engrampa mate.eom mate.mate-user-share mate.python-caja ocrmypdf pantheon.extra-elementary-contracts python27Packages.python-xmp-toolkit python37Packages.pikepdf python37Packages.python-xmp-toolkit
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67782
-base-commit: 4388f7709a8770f99c9f103354b8054da4d2652d
+ pkgs/development/libraries/exempi/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/exempi/default.nix b/pkgs/development/libraries/exempi/default.nix
+index 3bc5270f0537..22c812ba4c21 100644
+--- a/pkgs/development/libraries/exempi/default.nix
++++ b/pkgs/development/libraries/exempi/default.nix
+@@ -1,24 +1,14 @@
+ { stdenv, fetchurl, fetchpatch, expat, zlib, boost, libiconv, darwin }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "exempi-2.4.5";
++  pname = "exempi";
++  version = "2.5.1";
+ 
+   src = fetchurl {
+-    url = "https://libopenraw.freedesktop.org/download/${name}.tar.bz2";
++    url = "https://libopenraw.freedesktop.org/download/${pname}-${version}.tar.bz2";
+     sha256 = "07i29xmg8bqriviaf4vi1mwha4lrw85kfla29cfym14fp3z8aqa0";
+   };
+ 
+-  patches = [
+-    # CVE-2018-12648
+-    # https://gitlab.freedesktop.org/libopenraw/exempi/issues/9
+-    # remove with exempi > 2.4.5
+-    (fetchpatch {
+-      name = "CVE-2018-12648.patch";
+-      url = https://gitlab.freedesktop.org/libopenraw/exempi/commit/8ed2f034705fd2d032c81383eee8208fd4eee0ac.patch;
+-      sha256 = "1nh8irk5p26868875wq5n8g92xp4crfb8fdd8gyna76ldyzqqx9q";
+-    })
+-  ];
+-
+   configureFlags = [
+     "--with-boost=${boost.dev}"
+   ];
