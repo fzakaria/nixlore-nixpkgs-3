@@ -1,27 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add x2goserver module
-Date: Fri, 30 Aug 2019 15:28:48 +0000
-Message-ID: <65283.rc319564418@nixpkgs.nixlore.dev>
-In-Reply-To: <65283.patch.f0d23b63432d@nixpkgs.nixlore.dev>
-References: <65283@nixpkgs.nixlore.dev> <65283.patch.f0d23b63432d@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Fri, 30 Aug 2019 15:42:42 +0000
+Message-ID: <65399.c526649894@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65283#discussion_r319564418
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-526649894
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/x2goserver.nix b/nixos/modules/programs/x2goserver.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +      done
-> +      mkdir -p /var/lib/x2go/conf
-> +      cp -r ${x2goserver}/etc/x2go/* /var/lib/x2go/conf/
-> +      ln -sf ${x2goServerConf} /var/lib/x2go/conf/x2goserver.conf
-> +      ln -sf ${x2goAgentOptions} /var/lib/x2go/conf/x2goagent.options
-> +      if [ ! -f /var/lib/x2go/db/x2go_sessions ]
-> +      then
-> +        ${x2goserver}/bin/x2godbadmin --createdb
+> > Why is it called `mkDerivation` rather than something like `mkQtDerivation`? The difference between `stdenv.mkDerivation` and `mkDerivation` is non-obvious to someone who is reading a derivation expression without having also read the call site, and even then they still need to know that `qt5.mkDerivation` exists a priori.
+> 
+> Agree that the naming isn't ideal. It would be a bit of a pain to rename everything now though.
 
-Putting all those commands outside of an activationScript would make this PR a lot nicer imo. The ln/cp setup can be done with the `L+`/`C` rule of `systemd.tmpfiles` I think, and the `createdb` can be done in a prestart script of the systemd unit.
+Indeed. Though if someone wanted to submit a proposal to change this it would be considered.
+(obviously after the branch off)
