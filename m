@@ -1,17 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quassel: use wrapQtAppsHook for the client
-Date: Fri, 30 Aug 2019 05:02:14 +0000
-Message-ID: <66550.c526456249@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2019 05:43:41 +0000
+Message-ID: <66550.c526464871@nixpkgs.nixlore.dev>
 In-Reply-To: <66550@nixpkgs.nixlore.dev>
 References: <66550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66550#issuecomment-526456249
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66550#issuecomment-526464871
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Doesn't that mean `quasselCore` will end up pulling in extra runtime dependencies...?
+@samueldr That seems a lot less clear as to what it is actually doing, though, because the difference between `mkDerivation` and `stdenv.mkDerivation` is not apparent to someone reading the derivation expression. Even assuming they're familiar with `libsForQt5.mkDerivation`, they still need to either check the call site or make the *assumption* that `libsForQt5.callPackage` was used there.
 
-I guess it's possible, then switching which `mkDerivation` to use on whether it needs Qt is probably the better option in that case. I just [pushed that change](https://github.com/NixOS/nixpkgs/compare/e302d7a1ac5594c2d8d4f457d77260bf0cfaf70c..901984ca88b05cdc645e2236212cd503cc9f3b99). The core does start when using `stdenv.mkDerivation` (as expected). In my case everything else was a no-op compared to the state before the change.
+Actually, I guess that's more of an issue with the 'use a custom deriver' approach in general.
