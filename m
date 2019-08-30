@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv cannot find libcuda.so.1
-Date: Fri, 30 Aug 2019 17:32:28 +0000
-Message-ID: <67780.c526685092@nixpkgs.nixlore.dev>
-In-Reply-To: <67780@nixpkgs.nixlore.dev>
-References: <67780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.8.0 -> 68.0
+Date: Fri, 30 Aug 2019 17:34:37 +0000
+Message-ID: <67754.c526685776@nixpkgs.nixlore.dev>
+In-Reply-To: <67754@nixpkgs.nixlore.dev>
+References: <67754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67780#issuecomment-526685092
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67754#issuecomment-526685776
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will see if doing https://github.com/NixOS/nixpkgs/commit/28a09189166c767ad284adb9f7e137a3f98546a4 helps
+Isn't that the same problem as we patched in Firefox?  (Perhaps it might even apply the same?)
