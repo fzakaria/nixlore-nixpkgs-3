@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dbus: don't make datadir /etc, set runstatedir to /run
-Date: Thu, 29 Aug 2019 23:46:51 +0000
-Message-ID: <67363.merged.1567122411@nixpkgs.nixlore.dev>
-In-Reply-To: <67363@nixpkgs.nixlore.dev>
-References: <67363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pass hoogle-local's buildCommand as a file.
+Date: Fri, 30 Aug 2019 02:09:51 +0000
+Message-ID: <67228.c526427410@nixpkgs.nixlore.dev>
+In-Reply-To: <67228@nixpkgs.nixlore.dev>
+References: <67228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67363
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67228#issuecomment-526427410
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2f7d0993b734b81490327321b42f30955a4408aa.
+Base changed to `haskell-updates`.
