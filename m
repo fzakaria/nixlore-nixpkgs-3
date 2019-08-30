@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
-Date: Fri, 30 Aug 2019 15:15:20 +0000
-Message-ID: <67760.rc319558534@nixpkgs.nixlore.dev>
-In-Reply-To: <67760.rc319495421@nixpkgs.nixlore.dev>
-References: <67760@nixpkgs.nixlore.dev> <67760.rc319495421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS module for GNU Mailman Core
+Date: Fri, 30 Aug 2019 15:16:30 +0000
+Message-ID: <67708.rc319559057@nixpkgs.nixlore.dev>
+In-Reply-To: <67708.rc319509014@nixpkgs.nixlore.dev>
+References: <67708@nixpkgs.nixlore.dev> <67708.rc319509014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760#discussion_r319558534
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67708#discussion_r319559057
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6187,6 +6187,8 @@ in {
->    runway-python = callPackage ../development/python-modules/runway-python { };
->  
->    pyprof2calltree = callPackage ../development/python-modules/pyprof2calltree { };
+> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+> @@ -0,0 +1,120 @@
+> [...]
 > +
-> +  opentracing = callPackage ../development/python-modules/opentracing { };
+> +  mailmanExe = with pkgs; stdenv.mkDerivation {
+> +    name = "mailman-" + python3Packages.mailman.version;
+> +    unpackPhase = ":";
+> +    installPhase = ''
+> +      mkdir -p $out/bin
+> +      sed >"$out/bin/mailman" <"${pythonEnv}/bin/mailman" \
+> +        -e "2 iexport MAILMAN_CONFIG_FILE=/etc/mailman.cfg"
 
-some of the packages are meant to be clumped together based on relevance, however, the current state is very from either grouping or alphabetical sorting. I think we should just have a alphabetical sorted list given that we're now at 8,000+ python packages.
+I don't think that's cleaner at all. I don't want to pollute the global environment to set a variable that's relevant only for one, maybe two users on the system. This solution is much cleaner, IMHO.
