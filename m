@@ -1,24 +1,26 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colmap: init at 3.5
-Date: Fri, 30 Aug 2019 15:58:05 +0000
-Message-ID: <67759.r282117794@nixpkgs.nixlore.dev>
-In-Reply-To: <67759@nixpkgs.nixlore.dev>
-References: <67759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] parity: 2.5.6 -> 2.5.7, parity-beta: 2.6.1 -> 2.6.2
+Date: Fri, 30 Aug 2019 15:58:41 +0000
+Message-ID: <67755.rc319576965@nixpkgs.nixlore.dev>
+In-Reply-To: <67755.rc319576717@nixpkgs.nixlore.dev>
+References: <67755@nixpkgs.nixlore.dev> <67755.rc319576717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67759#pullrequestreview-282117794
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67755#discussion_r319576965
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/blockchains/parity/parity.nix b/pkgs/applications/blockchains/parity/parity.nix
+> @@ -26,10 +26,7 @@ rustPlatform.buildRustPackage rec {
+>      inherit sha256;
+>    };
+>  
+> -  buildInputs = [
+> -    pkgconfig cmake perl
+> -    systemd.lib systemd.dev openssl openssl.dev
+> -  ];
+> +  buildInputs = [ cmake openssl perl pkgconfig systemd ];
 
-Tested with nix-review and both binaries run.
-It gives a lot of errors of the form
-```
-qt.glx: qglx_findConfig: Failed to finding matching FBConfig (8 8 8 0)
-```
-I don't know if these are a problem. Might be more to do with setup of qt apps on my laptop
-
-Reviewed-by: alexarice <alexarice@users.noreply.github.com>
+Also where is perl needed https://github.com/paritytech/parity-ethereum/search?q=perl&type=Code ?
