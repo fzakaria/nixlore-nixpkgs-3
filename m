@@ -1,31 +1,36 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.phonenumbers: 8.10.16 -> 8.10.17
-Date: Fri, 30 Aug 2019 08:39:19 +0000
-Message-ID: <67752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.phonenumbers: 8.10.16 -> 8.10.17
+Date: Fri, 30 Aug 2019 08:39:20 +0000
+Message-ID: <67752.patch.10d0ab20ffec@nixpkgs.nixlore.dev>
+In-Reply-To: <67752@nixpkgs.nixlore.dev>
+References: <67752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67752/commits/10d0ab20ffec0ae4e73c8bc36914edf77ba3fab0
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67752
-base-commit: 03c496cb8b46377333f6d5b405d3d73e767cefba
+ pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
+index b9c4a62f0de0..6d2e8169eb76 100644
+--- a/pkgs/development/python-modules/phonenumbers/default.nix
++++ b/pkgs/development/python-modules/phonenumbers/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "phonenumbers";
+-  version = "8.10.16";
++  version = "8.10.17";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1cfkyz991nbqsak3mdwybaxvzqbdcqivxnl84n8p4dyi5lk45v4b";
++    sha256 = "023rcv3qishd5n33gj22dzgq51kzpk41ckcmim96s1xvdbd2sxg9";
+   };
+ 
+   meta = {
