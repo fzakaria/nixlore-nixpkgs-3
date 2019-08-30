@@ -1,28 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.phonenumbers: 8.10.16 -> 8.10.17
-Date: Fri, 30 Aug 2019 15:33:39 +0000
-Message-ID: <67752.r282104778@nixpkgs.nixlore.dev>
-In-Reply-To: <67752@nixpkgs.nixlore.dev>
-References: <67752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: disable transparent huge pages (TLP) before starting Redis
+Date: Fri, 30 Aug 2019 15:38:22 +0000
+Message-ID: <67768.c526648341@nixpkgs.nixlore.dev>
+In-Reply-To: <67768@nixpkgs.nixlore.dev>
+References: <67768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67752#pullrequestreview-282104778
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67768#issuecomment-526648341
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What do you propose we do instead?
 
-`nix-review` passes on NixOS
-diff LGTM
-matrix-synapse executables seem to work
-
-```
-[5 built, 44 copied (58.7 MiB), 10.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67752
-3 package were build:
-matrix-synapse python27Packages.phonenumbers python37Packages.phonenumbers
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I'm not sure what the correct approach is, but what's currently proposed in this PR is counter-intuitive.
+At the _very least_ the Redis module should contain a note stating that this is a side-effect of enabling the module though I think that this is also not enough.
