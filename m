@@ -1,27 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: 0.1.0 -> 0.1.1
-Date: Fri, 30 Aug 2019 05:05:33 +0000
-Message-ID: <67711.rc319357412@nixpkgs.nixlore.dev>
-In-Reply-To: <67711.rc319357330@nixpkgs.nixlore.dev>
-References: <67711@nixpkgs.nixlore.dev> <67711.rc319357330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsof: 4.91 -> 4.93.2
+Date: Fri, 30 Aug 2019 05:52:04 +0000
+Message-ID: <67658.c526466955@nixpkgs.nixlore.dev>
+In-Reply-To: <67658@nixpkgs.nixlore.dev>
+References: <67658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67711#discussion_r319357412
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67658#issuecomment-526466955
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/olive-editor/default.nix b/pkgs/applications/video/olive-editor/default.nix
-> @@ -4,13 +4,13 @@
-> [...]
-> +  version = "0.1.1";
->  
->    src = fetchFromGitHub {
->      owner = "olive-editor";
->      repo = "olive";
->      rev = version;
-> -    sha256 = "191nk4c35gys4iypykcidn6h27c3sbjfy117q7h9h1qilz2wm94z";
-> +    sha256 = "0df1b596d48d8b9d9fa3f5d0055000ef3b1ac2f12ce18fdedeb54b3c0e882a89";
-
-https://github.com/NixOS/nixpkgs/pull/67711/checks?check_run_id=207631261
+@GrahamcOfBorg build lsof
