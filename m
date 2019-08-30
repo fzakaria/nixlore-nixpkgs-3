@@ -1,38 +1,43 @@
 From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] caf: 0.17.1 -> 0.17.2
-Date: Fri, 30 Aug 2019 14:12:43 +0000
-Message-ID: <67771.patch.dc1e9ee48df9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] caf: enable openssl support
+Date: Fri, 30 Aug 2019 14:12:44 +0000
+Message-ID: <67771.patch.53bd4ebd1799@nixpkgs.nixlore.dev>
 In-Reply-To: <67771@nixpkgs.nixlore.dev>
 References: <67771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67771/commits/dc1e9ee48df9c1b5513760ed658b01a735c5d109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67771/commits/53bd4ebd1799fa81330db873075cc477de5902be
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/caf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/caf/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/caf/default.nix b/pkgs/development/libraries/caf/default.nix
-index 4a4cba31735c..f49c7ca01387 100644
+index f49c7ca01387..e048e21aac28 100644
 --- a/pkgs/development/libraries/caf/default.nix
 +++ b/pkgs/development/libraries/caf/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake }:
++{ stdenv, fetchFromGitHub, cmake, openssl }:
  
  stdenv.mkDerivation rec {
    pname = "actor-framework";
--  version = "0.17.1";
-+  version = "0.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "actor-framework";
-     repo = "actor-framework";
-     rev = version;
--    sha256 = "1xbq591m3v6pkz4z3dg2lsxr6bxv1lpz4yhdci3vi55y6x9pwyfw";
-+    sha256 = "0z9qh580pa1mx9h48npwji24bjyqxm1w93wdcc4inmjzdmrqwzim";
-   };
+@@ -13,11 +13,13 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = [ openssl ];
++
+   meta = with stdenv.lib; {
+     description = "An open source implementation of the actor model in C++";
+     homepage = http://actor-framework.org/;
+     license = licenses.bsd3;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ bobakker ];
++    maintainers = with maintainers; [ bobakker tobim ];
+   };
+ }
