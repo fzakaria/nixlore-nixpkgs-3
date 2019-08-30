@@ -1,39 +1,58 @@
-From: "Eric Wolf" <eric@boese-wolf.eu>
+From: "Eric Wolf" <ericwolf42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yubico-pam: unstable-2019-03-19 -> unstable-2019-07-01
-Date: Fri, 30 Aug 2019 06:26:09 +0000
-Message-ID: <67748.patch.74bfecb7ee35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yubico-pam: make local authentication possible
+Date: Fri, 30 Aug 2019 06:26:10 +0000
+Message-ID: <67748.patch.edf538f7b9da@nixpkgs.nixlore.dev>
 In-Reply-To: <67748@nixpkgs.nixlore.dev>
 References: <67748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67748/commits/74bfecb7ee35a9eedb200ec8c6ae9f6f737d6b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67748/commits/edf538f7b9da60b318a0b1881881e90cf7884d67
 X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Marek Mahut <marek.mahut@gmail.com>
----
- pkgs/development/libraries/yubico-pam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+using challenge response
 
-diff --git a/pkgs/development/libraries/yubico-pam/default.nix b/pkgs/development/libraries/yubico-pam/default.nix
-index 5d7d0e664c64..e6a3fa9fbe14 100644
---- a/pkgs/development/libraries/yubico-pam/default.nix
-+++ b/pkgs/development/libraries/yubico-pam/default.nix
-@@ -4,12 +4,12 @@
+see https://developers.yubico.com/yubico-pam/Authentication_Using_Challenge-Response.html
+---
+ nixos/modules/security/pam.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 89e71c5136e4..d6622cb1e2f5 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -351,7 +351,7 @@ let
+           ${let oath = config.security.pam.oath; in optionalString cfg.oathAuth
+               "auth requisite ${pkgs.oathToolkit}/lib/security/pam_oath.so window=${toString oath.window} usersfile=${toString oath.usersFile} digits=${toString oath.digits}"}
+           ${let yubi = config.security.pam.yubico; in optionalString cfg.yubicoAuth
+-              "auth ${yubi.control} ${pkgs.yubico-pam}/lib/security/pam_yubico.so id=${toString yubi.id} ${optionalString yubi.debug "debug"}"}
++              "auth ${yubi.control} ${pkgs.yubico-pam}/lib/security/pam_yubico.so mode=${toString yubi.mode} ${optionalString (yubi.mode == "client") "id=${toString yubi.id}"} ${optionalString yubi.debug "debug"}"}
+         '' +
+           # Modules in this block require having the password set in PAM_AUTHTOK.
+           # pam_unix is marked as 'sufficient' on NixOS which means nothing will run
+@@ -696,6 +696,23 @@ in
+           Debug output to stderr.
+         '';
+       };
++      mode = mkOption {
++        default = "client";
++        type = types.enum [ "client" "challenge-response" ];
++        description = ''
++          Mode of operation.
++
++          Use "client" for online validation with a YubiKey validation service such as
++          the YubiCloud.
++
++          Use "challenge-response" for offline validation using YubiKeys with HMAC-SHA-1
++          Challenge-Response configurations. See the man-page ykpamcfg(1) for further
++          details on how to configure offline Challenge-Response validation. 
++
++          More information can be found <link
++          xlink:href="https://developers.yubico.com/yubico-pam/Authentication_Using_Challenge-Response.html">here</link>.
++        '';
++      };
+     };
  
- stdenv.mkDerivation rec {
-   pname = "yubico-pam";
--  version = "unstable-2019-03-19";
-+  version = "unstable-2019-07-01";
-   src = fetchFromGitHub {
-     owner = "Yubico";
-     repo = pname;
--    rev = "1c6fa66825e77b3ad8df46513d0125bed9bde704";
--    sha256 = "1g41wdwa1wbp391w1crbis4hwz60m3y06rd6j59m003zx40sk9s4";
-+    rev = "b5bd00db81e0e0e0ecced65c684080bb56ddc35b";
-+    sha256 = "10dq8dqi3jldllj6p8r9hldx9sank9n82c44w8akxrs1vli6nj3m";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig asciidoc libxslt docbook_xsl ];
+     security.pam.enableEcryptfs = mkOption {
