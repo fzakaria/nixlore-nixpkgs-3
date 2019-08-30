@@ -1,21 +1,17 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem starting chromium
-Date: Fri, 30 Aug 2019 18:48:27 +0000
-Message-ID: <67234.c526709120@nixpkgs.nixlore.dev>
-In-Reply-To: <67234@nixpkgs.nixlore.dev>
-References: <67234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uq: init at 2018-05-27
+Date: Fri, 30 Aug 2019 19:48:21 +0000
+Message-ID: <67380.r282218314@nixpkgs.nixlore.dev>
+In-Reply-To: <67380@nixpkgs.nixlore.dev>
+References: <67380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67234#issuecomment-526709120
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67380#pullrequestreview-282218314
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this by running `nix run nixpkgs.chromium -c chromium` on NixOS master.
+Approved.
 
-The error message indicates that this is a problem with grep. Does `grep` work for you elsewhere?
-
-Are you still seeing this? Do you have any relevant system configuration or bashrc/zshrc?
-
-Does `nix-store --verify --check-contents` complain about anything?
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
