@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-build -A ignore overlays
-Date: Fri, 30 Aug 2019 15:06:10 +0000
-Message-ID: <67397.closed.1567177570@nixpkgs.nixlore.dev>
-In-Reply-To: <67397@nixpkgs.nixlore.dev>
-References: <67397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeoffice: init at 966
+Date: Fri, 30 Aug 2019 15:23:04 +0000
+Message-ID: <67105.c526642845@nixpkgs.nixlore.dev>
+In-Reply-To: <67105@nixpkgs.nixlore.dev>
+References: <67105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67397
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67105#issuecomment-526642845
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It turns out that it is easy to add Softmaker Office as well, while sharing a large part of the derivation. I will create a new PR adding both FreeOffice and Softmaker Office.
