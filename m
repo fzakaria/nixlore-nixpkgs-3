@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/opengl: set LD_LIBRARY_PATH everywhere
-Date: Fri, 30 Aug 2019 20:26:19 +0000
-Message-ID: <67791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/opengl: set LD_LIBRARY_PATH everywhere
+Date: Fri, 30 Aug 2019 20:26:20 +0000
+Message-ID: <67791.patch.6934870810b7@nixpkgs.nixlore.dev>
+In-Reply-To: <67791@nixpkgs.nixlore.dev>
+References: <67791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67791/commits/6934870810b7a70c2c95b713edf1d817b448c4e2
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,27 +22,20 @@ these cases are handled. Relevant issues:
 - https://discourse.nixos.org/t/getting-an-error-has-anything-regarding-opengl-in-nixpkgs/3641
 
 /cc @ambrop72 @disassembler @lheckemann
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67791
-base-commit: 08e05a0ffea592775ade9b714e7d6a1b428d5c3d
+ nixos/modules/hardware/opengl.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
+index 57cac56bd8ab..152914a10268 100644
+--- a/nixos/modules/hardware/opengl.nix
++++ b/nixos/modules/hardware/opengl.nix
+@@ -122,7 +122,7 @@ in
+       setLdLibraryPath = mkOption {
+         type = types.bool;
+         internal = true;
+-        default = false;
++        default = true;
+         description = ''
+           Whether the <literal>LD_LIBRARY_PATH</literal> environment variable
+           should be set to the locations of driver libraries. Drivers which
