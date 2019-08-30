@@ -1,27 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS module for GNU Mailman Core
-Date: Fri, 30 Aug 2019 16:18:11 +0000
-Message-ID: <67708.rc319583873@nixpkgs.nixlore.dev>
-In-Reply-To: <67708.rc319509014@nixpkgs.nixlore.dev>
-References: <67708@nixpkgs.nixlore.dev> <67708.rc319509014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: pip 19.1.1 -> 19.2.3
+Date: Fri, 30 Aug 2019 16:20:01 +0000
+Message-ID: <67734.c526662484@nixpkgs.nixlore.dev>
+In-Reply-To: <67734@nixpkgs.nixlore.dev>
+References: <67734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67708#discussion_r319583873
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67734#issuecomment-526662484
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +
-> +  mailmanExe = with pkgs; stdenv.mkDerivation {
-> +    name = "mailman-" + python3Packages.mailman.version;
-> +    unpackPhase = ":";
-> +    installPhase = ''
-> +      mkdir -p $out/bin
-> +      sed >"$out/bin/mailman" <"${pythonEnv}/bin/mailman" \
-> +        -e "2 iexport MAILMAN_CONFIG_FILE=/etc/mailman.cfg"
+> Thanks for the reply, this seems to rebuild quite a lot of packages and if there are already updates by the maintainer I'm closing this.
 
-I know. That file is a wrapper already, though, and I'd rather not wrap that wrapped script in another wrapper script.
+pip gets used in the default `buildPythonPackage`, so updating pip will likely rebuild most python packages.
