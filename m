@@ -1,17 +1,15 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] magma: 2.0.2 -> 2.5.0
-Date: Fri, 30 Aug 2019 07:28:46 +0000
-Message-ID: <61347.c526491936@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2019 16:00:32 +0000
+Message-ID: <61347.c526656071@nixpkgs.nixlore.dev>
 In-Reply-To: <61347@nixpkgs.nixlore.dev>
 References: <61347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61347#issuecomment-526491936
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61347#issuecomment-526656071
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that PyTorch 1.2 https://github.com/NixOS/nixpkgs/pull/65041#issuecomment-526338435 is ready, this is blocking. Would someone be able to review? Thanks!
-
-Edit: I plan to remove the changes to pytorch, and just have the addition of magma, but would be great to make all changes in one swoop
+It's worth pointing out that I have been using this code and running the full pytorch test suite with it (on cudatoolkit 10 and 9.2), so you can consider this functional and tested. Code changes get a +1 from me.
