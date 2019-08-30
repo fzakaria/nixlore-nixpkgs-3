@@ -1,15 +1,32 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] targetcli: 2.1.fb49 -> 2.1.51
-Date: Fri, 30 Aug 2019 14:11:20 +0000
-Message-ID: <67749.c526616606@nixpkgs.nixlore.dev>
-In-Reply-To: <67749@nixpkgs.nixlore.dev>
-References: <67749@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] gitlab: 12.1.6 -> 12.2.3
+Date: Fri, 30 Aug 2019 14:11:35 +0000
+Message-ID: <67770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67749#issuecomment-526616606
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67770
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a local test with the the open-iscsi initiator and the targetcli/fileio backend on my laptop (before I updated the libraries), which worked fine. A great thing to have would be a NixOS test, that covers a few basic scenarios.
+###### Motivation for this change
+https://about.gitlab.com/2019/08/29/security-release-gitlab-12-dot-2-dot-3-released/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67770
+base-commit: 3cd425fa344f5f198470197646f760dc930385ff
