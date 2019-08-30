@@ -1,47 +1,38 @@
-From: "MoritzFago" <MoritzFago@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: virt-manager doesn't save config
-Date: Fri, 30 Aug 2019 00:18:26 +0000
-Message-ID: <67736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cmst: use Qt mkDerivation
+Date: Fri, 30 Aug 2019 00:18:36 +0000
+Message-ID: <67737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67736
-X-GitHub-Login: MoritzFago
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67737
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. $ nix-env -iA nixos.virtmanager
-2. change some config, for example add a connection
-3. close virt-manager
-4. reopen virt-manager
+- cmst: use `pname`
+- cmst: use Qt `mkDerivation`
 
-**Expected behavior**
-config is preserved through restarts of application
+###### Things done
 
-**Additional context**
-Fix: $ nix-env -iA nixos.gnome3.dconf
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.57, NixOS, 19.03.173389.51e1e3ceaf0 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.173389.51e1e3ceaf0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Notify maintainers
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nixpkgs/pkgs/applications/virtualization/virt-manager/default.nix
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67736
+GitHub: https://github.com/NixOS/nixpkgs/pull/67737
+base-commit: 3155fbff0adcd8abf762a5689de4af1c7b93b974
