@@ -1,12 +1,12 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] colmap: init at 3.5
-Date: Fri, 30 Aug 2019 13:07:37 +0000
-Message-ID: <67759.rc319503528@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2019 13:07:58 +0000
+Message-ID: <67759.rc319503664@nixpkgs.nixlore.dev>
 In-Reply-To: <67759.patch.f33a122a18f9@nixpkgs.nixlore.dev>
 References: <67759@nixpkgs.nixlore.dev> <67759.patch.f33a122a18f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67759#discussion_r319503528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67759#discussion_r319503664
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
 > @@ -0,0 +1,33 @@
 > [...]
-> +  freeimage, glog, libGLU, glew, qt5,
-> +  cudaSupport ? false, cudatoolkit ? null }:
+> +  buildInputs = [ boost_static ceres-solver eigen freeimage
+> +                  glog libGLU glew
+> +		  qt5.qtbase ] ++
+> +		  lib.optionals cudaSupport [ cudatoolkit ];
 > +
-> +assert !cudaSupport || cudatoolkit != null;
+> +  nativeBuildInputs = [ cmake ];
 > +
-> +let boost_static = boost.override {enableStatic = true; };
-> +in 
-> +stdenv.mkDerivation rec {
+> +  meta = with stdenv.lib; {
 
 ```suggestion
-mkDerivation rec {
+  meta = with lib; {
 ```
