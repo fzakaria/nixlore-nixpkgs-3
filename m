@@ -1,15 +1,15 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsof: 4.91 -> 4.93.2
-Date: Fri, 30 Aug 2019 04:52:43 +0000
-Message-ID: <67658.c526454743@nixpkgs.nixlore.dev>
-In-Reply-To: <67658@nixpkgs.nixlore.dev>
-References: <67658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olive-editor: 0.1.0 -> 0.1.1
+Date: Fri, 30 Aug 2019 05:00:33 +0000
+Message-ID: <67711.c526455991@nixpkgs.nixlore.dev>
+In-Reply-To: <67711@nixpkgs.nixlore.dev>
+References: <67711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67658#issuecomment-526454743
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67711#issuecomment-526455991
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Redundant patch removed.
+@GrahamcOfBorg build olive-editor
