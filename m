@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: add bs-platform
-Date: Fri, 30 Aug 2019 17:54:54 +0000
-Message-ID: <66914.c526692154@nixpkgs.nixlore.dev>
-In-Reply-To: <66914@nixpkgs.nixlore.dev>
-References: <66914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] selinux: 2.7 -> 2.9
+Date: Sat, 31 Aug 2019 01:32:31 +0000
+Message-ID: <66748.c526788999@nixpkgs.nixlore.dev>
+In-Reply-To: <66748@nixpkgs.nixlore.dev>
+References: <66748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66914#issuecomment-526692154
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66748#issuecomment-526788999
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just curious, does this work? IIRC bucklescript uses `postInstall` script to build their executables, which requires ninja and a specific ocaml version.
+@veprbl sounds good. @disassembler @lheckemann @veprbl - I'll leave it up to one of you to merge at this point then.
