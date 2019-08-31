@@ -1,19 +1,38 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.8.0 -> 68.0
-Date: Sat, 31 Aug 2019 08:34:51 +0000
-Message-ID: <67754.c526812352@nixpkgs.nixlore.dev>
-In-Reply-To: <67754@nixpkgs.nixlore.dev>
-References: <67754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove/crashplan
+Date: Sat, 31 Aug 2019 08:49:17 +0000
+Message-ID: <67818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67754#issuecomment-526812352
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67818
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't that the same problem as we patched in Firefox? (Perhaps it might even apply the same?)
+###### Motivation for this change
 
-Applied the fix.
+Crashplan home closed its service in October 2018.
+Crashplan for small business has been broken since December 2018 with me as only maintainer, and only subscribed users can access the installer, which I'm no longer.
 
-https://github.com/NixOS/nixpkgs/pull/61980
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @sztupi  @domenkozar @jerith666
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67818
+base-commit: d835da5ee9970616171b7e685a9ca0ecad0190c4
