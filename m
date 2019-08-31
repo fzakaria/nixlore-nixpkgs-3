@@ -1,39 +1,38 @@
-From: "xiorcale" <xiorcale@users.noreply.github.com>
+From: "Quentin Vaucher" <quentin.vaucher@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timetable: 1.0.6 -> 1.0.8
-Date: Sat, 31 Aug 2019 09:11:29 +0000
-Message-ID: <67822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timetable: 1.0.6 -> 1.0.8
+Date: Sat, 31 Aug 2019 09:11:30 +0000
+Message-ID: <67822.patch.e1c44d481c68@nixpkgs.nixlore.dev>
+In-Reply-To: <67822@nixpkgs.nixlore.dev>
+References: <67822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67822/commits/e1c44d481c687e58c603997e75af32942bee7b20
 X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bugs fixes, add drag and drop to organize tasks, see:
-
-https://github.com/lainsce/timetable/releases
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67822
-base-commit: 3059cd038c4ec45fd14a3ced5a90dc2272060d12
+ pkgs/applications/office/timetable/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/timetable/default.nix b/pkgs/applications/office/timetable/default.nix
+index bbf252d28923..fa2d59392180 100644
+--- a/pkgs/applications/office/timetable/default.nix
++++ b/pkgs/applications/office/timetable/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "timetable";
+-  version = "1.0.6";
++  version = "1.0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "lainsce";
+     repo = pname;
+     rev = version;
+-    sha256 = "080xgp917v6j40qxy0y1iycz01yylbcr8pahx6zd6mpi022ccfv0";
++    sha256 = "0s825al10s0hwfzl90bplwwasx89wx28n41sg2md71l9hfqy296q";
+   };
+ 
+   nativeBuildInputs = [
