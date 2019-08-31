@@ -1,15 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_fwupd:_1.2.8_=E2=86=92_1.2.10?=
-Date: Sat, 31 Aug 2019 20:00:44 +0000
-Message-ID: <67625.c526861302@nixpkgs.nixlore.dev>
-In-Reply-To: <67625@nixpkgs.nixlore.dev>
-References: <67625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulkan-headers: revert version back to 1.1.114.0
+Date: Sat, 31 Aug 2019 20:01:51 +0000
+Message-ID: <67847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67625#issuecomment-526861302
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67847
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superm1 we override it at build time. The pkg-config variable works for finding a path to install polkit actions but, due to the way we install global data, polkit needs to look for it in a different path.
+###### Motivation for this change
+Introduced through #66822
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67847
+base-commit: e0795aa5e8c759bca435270facb5f90fefaa909a
