@@ -1,30 +1,37 @@
-From: "Emily" <vcs@emily.moe>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] sdcc: extend platforms
-Date: Sat, 31 Aug 2019 13:08:23 +0000
-Message-ID: <67827.patch.7a3d59748fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <67827@nixpkgs.nixlore.dev>
-References: <67827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supercollider: Use qt5's own mkDerivation
+Date: Sat, 31 Aug 2019 13:10:21 +0000
+Message-ID: <67828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67827/commits/7a3d59748fe3f2efd71b8ea9302faf20aa8c54f0
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67828
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/sdcc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/sdcc/default.nix b/pkgs/development/compilers/sdcc/default.nix
-index 4fd46c35a0a9..50d35c0369ba 100644
---- a/pkgs/development/compilers/sdcc/default.nix
-+++ b/pkgs/development/compilers/sdcc/default.nix
-@@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
-     homepage = http://sdcc.sourceforge.net/;
-     license = with licenses; if (gputils == null) then gpl2 else unfreeRedistributable;
-     maintainers = with maintainers; [ bjornfor yorickvp ];
--    platforms = platforms.linux;
-+    platforms = platforms.all;
-   };
- }
+Fix for the addition of `wrapQtAppsHook`: https://github.com/NixOS/nixpkgs/issues/65399
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mrmebelman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67828
+base-commit: 107af97c9090cf0d0722889553fcc3ffc45b22ac
