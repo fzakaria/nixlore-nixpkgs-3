@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unmaintained Packages
-Date: Sat, 31 Aug 2019 10:25:24 +0000
-Message-ID: <67638.c526819437@nixpkgs.nixlore.dev>
-In-Reply-To: <67638@nixpkgs.nixlore.dev>
-References: <67638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] notmuch: 0.28.4 -> 0.29
+Date: Sat, 31 Aug 2019 10:28:08 +0000
+Message-ID: <67813.c526819603@nixpkgs.nixlore.dev>
+In-Reply-To: <67813@nixpkgs.nixlore.dev>
+References: <67813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67638#issuecomment-526819437
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67813#issuecomment-526819603
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh, the actionable part would be setting up a webpage that allows people to easily find packages that aren't maintained or have few maintainers. Using maybe some stats from the binary cache or about version lag to indicate which packages have a greater need of maintainers.
+Base version is approx. 0.28.4, not 0.28.2 as mentioned in the commit msg and PR msg.
