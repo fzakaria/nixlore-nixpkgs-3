@@ -1,68 +1,57 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openjdk: add license on Darwin
-Date: Sat, 31 Aug 2019 16:16:25 +0000
-Message-ID: <67839.patch.3e7df483d134@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openjfx: don't inherit license from openjdk
+Date: Sat, 31 Aug 2019 16:16:26 +0000
+Message-ID: <67839.patch.7c543d054b26@nixpkgs.nixlore.dev>
 In-Reply-To: <67839@nixpkgs.nixlore.dev>
 References: <67839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67839/commits/3e7df483d134878028d4ff9acc298962b428537d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67839/commits/7c543d054b269ff3d0ae43c3a1399e388cb25ebc
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/darwin/11.nix      | 5 ++++-
- pkgs/development/compilers/openjdk/darwin/8.nix       | 5 ++++-
- pkgs/development/compilers/openjdk/darwin/default.nix | 5 ++++-
- 3 files changed, 12 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/openjdk/openjfx/11.nix | 4 ++--
+ pkgs/development/compilers/openjdk/openjfx/12.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/darwin/11.nix b/pkgs/development/compilers/openjdk/darwin/11.nix
-index 61c2d57423e4..4c808302b4fa 100644
---- a/pkgs/development/compilers/openjdk/darwin/11.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/11.nix
-@@ -52,7 +52,10 @@ let
-       home = jdk;
-     };
+diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+index e1c94ffb5979..9e6d30efda81 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/11.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, writeText, openjdk11, gradleGen, pkgconfig, perl, cmake
++{ stdenv, lib, fetchurl, writeText, gradleGen, pkgconfig, perl, cmake
+ , gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsaLib, ffmpeg, python, ruby
+ , openjdk11-bootstrap }:
  
--    meta.platforms = stdenv.lib.platforms.darwin;
-+    meta = with stdenv.lib; {
-+      license = licenses.gpl2;
-+      platforms = platforms.darwin;
-+    };
+@@ -99,7 +99,7 @@ in makePackage {
  
-   };
- in jdk
-diff --git a/pkgs/development/compilers/openjdk/darwin/8.nix b/pkgs/development/compilers/openjdk/darwin/8.nix
-index 7457ffceab1f..045901b1bae6 100644
---- a/pkgs/development/compilers/openjdk/darwin/8.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/8.nix
-@@ -53,7 +53,10 @@ let
-       home = jdk;
-     };
+   meta = with stdenv.lib; {
+     homepage = http://openjdk.java.net/projects/openjfx/;
+-    license = openjdk11.meta.license;
++    license = licenses.gpl2;
+     description = "The next-generation Java client toolkit.";
+     maintainers = with maintainers; [ abbradar ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
+diff --git a/pkgs/development/compilers/openjdk/openjfx/12.nix b/pkgs/development/compilers/openjdk/openjfx/12.nix
+index 22c608f36c1d..418c58ac683e 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/12.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/12.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, writeText, openjdk11_headless, openjdk12, gradleGen
++{ stdenv, lib, fetchurl, writeText, openjdk11_headless, gradleGen
+ , pkgconfig, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsaLib
+ , ffmpeg, python, ruby }:
  
--    meta.platforms = stdenv.lib.platforms.darwin;
-+    meta = with stdenv.lib; {
-+      license = licenses.gpl2;
-+      platforms = platforms.darwin;
-+    };
+@@ -99,7 +99,7 @@ in makePackage {
  
-   };
- in jdk
-diff --git a/pkgs/development/compilers/openjdk/darwin/default.nix b/pkgs/development/compilers/openjdk/darwin/default.nix
-index b4e19c32e26d..58e4ba990149 100644
---- a/pkgs/development/compilers/openjdk/darwin/default.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/default.nix
-@@ -52,7 +52,10 @@ let
-       home = jdk;
-     };
- 
--    meta.platforms = stdenv.lib.platforms.darwin;
-+    meta = with stdenv.lib; {
-+      license = licenses.gpl2;
-+      platforms = platforms.darwin;
-+    };
- 
-   };
- in jdk
+   meta = with stdenv.lib; {
+     homepage = http://openjdk.java.net/projects/openjfx/;
+-    license = openjdk12.meta.license;
++    license = licenses.gpl2;
+     description = "The next-generation Java client toolkit.";
+     maintainers = with maintainers; [ abbradar ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
