@@ -1,33 +1,68 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openjfx: fix licenses
-Date: Sat, 31 Aug 2019 16:16:24 +0000
-Message-ID: <67839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openjdk: add license on Darwin
+Date: Sat, 31 Aug 2019 16:16:25 +0000
+Message-ID: <67839.patch.3e7df483d134@nixpkgs.nixlore.dev>
+In-Reply-To: <67839@nixpkgs.nixlore.dev>
+References: <67839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67839/commits/3e7df483d134878028d4ff9acc298962b428537d
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds a license to the macOS JDK and explicitly specifies the license of OpenJFX. See https://github.com/NixOS/nixpkgs/pull/65247#issuecomment-526842068
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67839
-base-commit: f1d6ed40a0790ce28e0b234b2592ee1f9b2868eb
+ pkgs/development/compilers/openjdk/darwin/11.nix      | 5 ++++-
+ pkgs/development/compilers/openjdk/darwin/8.nix       | 5 ++++-
+ pkgs/development/compilers/openjdk/darwin/default.nix | 5 ++++-
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/darwin/11.nix b/pkgs/development/compilers/openjdk/darwin/11.nix
+index 61c2d57423e4..4c808302b4fa 100644
+--- a/pkgs/development/compilers/openjdk/darwin/11.nix
++++ b/pkgs/development/compilers/openjdk/darwin/11.nix
+@@ -52,7 +52,10 @@ let
+       home = jdk;
+     };
+ 
+-    meta.platforms = stdenv.lib.platforms.darwin;
++    meta = with stdenv.lib; {
++      license = licenses.gpl2;
++      platforms = platforms.darwin;
++    };
+ 
+   };
+ in jdk
+diff --git a/pkgs/development/compilers/openjdk/darwin/8.nix b/pkgs/development/compilers/openjdk/darwin/8.nix
+index 7457ffceab1f..045901b1bae6 100644
+--- a/pkgs/development/compilers/openjdk/darwin/8.nix
++++ b/pkgs/development/compilers/openjdk/darwin/8.nix
+@@ -53,7 +53,10 @@ let
+       home = jdk;
+     };
+ 
+-    meta.platforms = stdenv.lib.platforms.darwin;
++    meta = with stdenv.lib; {
++      license = licenses.gpl2;
++      platforms = platforms.darwin;
++    };
+ 
+   };
+ in jdk
+diff --git a/pkgs/development/compilers/openjdk/darwin/default.nix b/pkgs/development/compilers/openjdk/darwin/default.nix
+index b4e19c32e26d..58e4ba990149 100644
+--- a/pkgs/development/compilers/openjdk/darwin/default.nix
++++ b/pkgs/development/compilers/openjdk/darwin/default.nix
+@@ -52,7 +52,10 @@ let
+       home = jdk;
+     };
+ 
+-    meta.platforms = stdenv.lib.platforms.darwin;
++    meta = with stdenv.lib; {
++      license = licenses.gpl2;
++      platforms = platforms.darwin;
++    };
+ 
+   };
+ in jdk
