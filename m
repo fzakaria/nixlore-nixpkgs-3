@@ -1,35 +1,32 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Rakesh Gupta" <50867187+Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: add rakesh4g
-Date: Sat, 31 Aug 2019 07:36:45 +0000
-Message-ID: <67817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update maintainer-list.nix
+Date: Sat, 31 Aug 2019 07:36:46 +0000
+Message-ID: <67817.patch.da1f69440167@nixpkgs.nixlore.dev>
+In-Reply-To: <67817@nixpkgs.nixlore.dev>
+References: <67817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67817/commits/da1f69440167063cdadd5f77e504884e5c592f0b
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @alexarice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67817
-base-commit: 81760f32353fa7f309a49fda17d90f43ac1e9a42
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c5ab50ba5e36..56c9812abd8e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5757,4 +5757,9 @@
+     github = "turboMaCk";
+     name = "Marek Fajkus";
+   };
++  rakesh4g = {
++    email = "rakeshgupta4u@gmail.com";
++    github = "Rakesh4G";
++    name = "Rakesh Gupta";
++  };
+ }
