@@ -1,15 +1,15 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_lwt: 4.1.0 -> 4.2.1
-Date: Sat, 31 Aug 2019 09:33:05 +0000
-Message-ID: <67816.c526816304@nixpkgs.nixlore.dev>
-In-Reply-To: <67816@nixpkgs.nixlore.dev>
-References: <67816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki: 2.1.11 -> 2.1.14
+Date: Sat, 31 Aug 2019 09:40:08 +0000
+Message-ID: <67738.c526816737@nixpkgs.nixlore.dev>
+In-Reply-To: <67738@nixpkgs.nixlore.dev>
+References: <67738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67816#issuecomment-526816304
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67738#issuecomment-526816737
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell -p nix-review --run "nix-review wip"` was successful on my machine too
+Cool, thanks.
