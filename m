@@ -1,25 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: Remove some pack file non-determinism
-Date: Sat, 31 Aug 2019 00:53:35 +0000
-Message-ID: <67805.rc319705073@nixpkgs.nixlore.dev>
-In-Reply-To: <67805.rc319704611@nixpkgs.nixlore.dev>
-References: <67805@nixpkgs.nixlore.dev> <67805.rc319704611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 2019-02-06 -> 2019-08-27
+Date: Sat, 31 Aug 2019 00:59:36 +0000
+Message-ID: <67583.r282285328@nixpkgs.nixlore.dev>
+In-Reply-To: <67583@nixpkgs.nixlore.dev>
+References: <67583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67805#discussion_r319705073
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67583#pullrequestreview-282285328
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-> @@ -265,7 +265,9 @@ make_deterministic_repo(){
->      rm -f .git/config
->  
->      # Garbage collect unreferenced objects.
-> -    git gc --prune=all
-> +    # Note: --keep-largest-pack prevents non-deterministic ordering of packs
-> +    #   listed in .git/objects/info/packs by only using a single pack
-> +    git gc --prune=all --keep-largest-pack
+Approved.
 
-This workaround will only affect derivations which were nondeterministic before
+Runs for me. Thanks for bumping! :+1:
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
