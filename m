@@ -1,15 +1,15 @@
-From: "Sciencei" <Sciencei@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd fails to start anything with unstable live usb
-Date: Fri, 30 Aug 2019 22:33:17 +0000
-Message-ID: <66239.closed.1567204397@nixpkgs.nixlore.dev>
-In-Reply-To: <66239@nixpkgs.nixlore.dev>
-References: <66239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ectool: init at 4.9
+Date: Sat, 31 Aug 2019 01:46:29 +0000
+Message-ID: <66494.c526789857@nixpkgs.nixlore.dev>
+In-Reply-To: <66494@nixpkgs.nixlore.dev>
+References: <66494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66239
-X-GitHub-Login: Sciencei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66494#issuecomment-526789857
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build ectool
