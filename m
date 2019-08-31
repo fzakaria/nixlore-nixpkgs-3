@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-prefetch-git: Remove some pack file non-determinism
-Date: Sat, 31 Aug 2019 00:43:38 +0000
-Message-ID: <67805.rc319704611@nixpkgs.nixlore.dev>
-In-Reply-To: <67805.patch.89636b9a5e23@nixpkgs.nixlore.dev>
-References: <67805@nixpkgs.nixlore.dev> <67805.patch.89636b9a5e23@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2019 00:48:12 +0000
+Message-ID: <67805.rc319704815@nixpkgs.nixlore.dev>
+In-Reply-To: <67805.rc319704611@nixpkgs.nixlore.dev>
+References: <67805@nixpkgs.nixlore.dev> <67805.rc319704611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67805#discussion_r319704611
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67805#discussion_r319704815
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    #   listed in .git/objects/info/packs by only using a single pack
 > +    git gc --prune=all --keep-largest-pack
 
-An alternative suggested in #git was to just remove .git/objects/info/packs because this file seems to be only used for dumb http serves or so. That solution however would force an update to all existing hashes (with `keepDotGit = true`), so I didn't do that.
+Honestly, that sounds like the more correct solution for removing non-determinism. Maybe do a PR against staging?
