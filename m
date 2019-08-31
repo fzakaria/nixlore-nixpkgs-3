@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.12 base: Add patch to fix QTBUG-73459
-Date: Sat, 31 Aug 2019 15:38:35 +0000
-Message-ID: <63775.c526840251@nixpkgs.nixlore.dev>
-In-Reply-To: <63775@nixpkgs.nixlore.dev>
-References: <63775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Handbrake build on Darwin by turning off GUI support
+Date: Sat, 31 Aug 2019 15:40:25 +0000
+Message-ID: <63643.c526840369@nixpkgs.nixlore.dev>
+In-Reply-To: <63643@nixpkgs.nixlore.dev>
+References: <63643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63775#issuecomment-526840251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63643#issuecomment-526840369
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bkchr ping (status?)
+@GrahamcOfBorg build handbrake
