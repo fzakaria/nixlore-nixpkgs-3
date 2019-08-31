@@ -1,17 +1,23 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] google-compute-config.nix: fix comments, update google-*.service units, fix paths in gce
-Date: Sat, 31 Aug 2019 23:11:14 +0000
-Message-ID: <67848.c526872012@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2019 23:49:35 +0000
+Message-ID: <67848.c526873598@nixpkgs.nixlore.dev>
 In-Reply-To: <67848@nixpkgs.nixlore.dev>
 References: <67848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67848#issuecomment-526872012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67848#issuecomment-526873598
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I patched shebangs and fixed paths. The scripts previously erroring into syslog are now properly executed.
+I also verified startup and shutdown scripts configured in metadata are properly executed:
 
-We now set `virtionet` IRQ affinities, and local SSD parameters as well :-)
+```
+	metadata {
+        enable-oslogin = "TRUE"
+		startup-script = "echo METADATA > /var/lib/start.txt"
+		shutdown-script = "echo METADATA > /var/lib/stop.txt"
+	}
+```
