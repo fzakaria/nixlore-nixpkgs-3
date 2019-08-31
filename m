@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: I am unable to use bundlerEnv to create an environment that includes tzinfo
-Date: Sat, 31 Aug 2019 14:50:29 +0000
-Message-ID: <66411.closed.1567263029@nixpkgs.nixlore.dev>
-In-Reply-To: <66411@nixpkgs.nixlore.dev>
-References: <66411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ectool: init at 4.9
+Date: Sat, 31 Aug 2019 15:32:40 +0000
+Message-ID: <66494.c526839768@nixpkgs.nixlore.dev>
+In-Reply-To: <66494@nixpkgs.nixlore.dev>
+References: <66494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66411
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66494#issuecomment-526839768
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+superseeded by https://github.com/NixOS/nixpkgs/pull/67836
