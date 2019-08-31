@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q: init at 1.7.1
-Date: Sat, 31 Aug 2019 22:01:09 +0000
-Message-ID: <64785.c526868325@nixpkgs.nixlore.dev>
-In-Reply-To: <64785@nixpkgs.nixlore.dev>
-References: <64785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tacacs+: init 4.0.4.28
+Date: Sat, 31 Aug 2019 23:17:18 +0000
+Message-ID: <64595.c526872278@nixpkgs.nixlore.dev>
+In-Reply-To: <64595@nixpkgs.nixlore.dev>
+References: <64595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64785#issuecomment-526868325
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64595#issuecomment-526872278
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh yes! Honestly this had completely slipped my mind. I'll go ahead and change the name...
-
-Great! I look forward to you pushing the commit. After that I see no reason not to merge, just in time for `19.09`!
+Since the license appears to be bespoke (I couldn't find any uses of it
+outside this software), I think we should just use licenses.free rather
+than adding it to licenses.nix.
