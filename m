@@ -1,50 +1,42 @@
-From: "Tadeo Kondrak" <me@tadeo.ca>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neofetch: 6.0.0 -> 6.1.0
-Date: Sat, 31 Aug 2019 05:31:23 +0000
-Message-ID: <67811.patch.b79f6f68a7d9@nixpkgs.nixlore.dev>
-In-Reply-To: <67811@nixpkgs.nixlore.dev>
-References: <67811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maturin: 0.7.0 -> 0.7.1
+Date: Sat, 31 Aug 2019 05:38:03 +0000
+Message-ID: <67812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67811/commits/b79f6f68a7d9c8476da46b497643d9053881d968
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67812
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/neofetch/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/neofetch/default.nix b/pkgs/tools/misc/neofetch/default.nix
-index 18ae88547a09..5850c4a90af7 100644
---- a/pkgs/tools/misc/neofetch/default.nix
-+++ b/pkgs/tools/misc/neofetch/default.nix
-@@ -1,21 +1,21 @@
- { stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  name = "neofetch-${version}";
--  version = "6.0.0";
-+  pname = "neofetch";
-+  version = "6.1.0";
-+
-   src = fetchFromGitHub {
-     owner = "dylanaraps";
-     repo = "neofetch";
-     rev = version;
--    sha256 = "0j0r40llyry1sgc6p9wd7jrpydps2lnj4rwajjp37697g2bik89i";
-+    sha256 = "022xzn9jk18k2f4b6011d8jk5nbl84i3mw3inlz4q52p2hvk8fch";
-   };
- 
-   dontBuild = true;
- 
--
-   makeFlags = [
--    "PREFIX=$(out)"
--    "SYSCONFDIR=$(out)/etc"
-+    "PREFIX=${placeholder "out"}"
-+    "SYSCONFDIR=${placeholder "out"}/etc"
-   ];
- 
-   meta = with stdenv.lib; {
+Seems that we get the first dot release within the day ;).
+
+Change:
+
+- maturin build --interpreter/maturin publish --interpreter builds
+  only a source distribution.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67812
+base-commit: 1bf70fd2f178647d40784e6c6fce8431b3b5f0d8
