@@ -1,16 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
-Date: Sat, 31 Aug 2019 10:54:46 +0000
-Message-ID: <65247.c526821092@nixpkgs.nixlore.dev>
-In-Reply-To: <65247@nixpkgs.nixlore.dev>
-References: <65247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: update packages
+Date: Sat, 31 Aug 2019 11:07:54 +0000
+Message-ID: <65222.rc319720371@nixpkgs.nixlore.dev>
+In-Reply-To: <65222.rc319719224@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev> <65222.rc319719224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#issuecomment-526821092
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r319720371
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke the tarball job on `staging`. Please fix because it would block the next `staging` -> `staging-next` merge.
-https://hydra.nixos.org/build/98995742
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -187,7 +187,7 @@ mapAliases ({
+>    libintlOrEmpty = stdenv.lib.optional (!stdenv.isLinux || stdenv.hostPlatform.libc != "glibc") gettext; # added 2018-03-14
+>    libjson_rpc_cpp = libjson-rpc-cpp; # added 2017-02-28
+>    liblapackWithoutAtlas = liblapack; # added 2018-11-05
+> -  libmysql = mysql.connector-c; # added # 2017-12-28, this was a misnomer refering to libmysqlclient
+> +  libmysql = mariadb-connector-c; # added # 2017-12-28, this was a misnomer refering to libmysqlclient
+
+removed alias
