@@ -1,23 +1,19 @@
-From: "q3k" <q3k@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add FPGA tools nMigen and Glasgow
-Date: Sat, 31 Aug 2019 16:18:29 +0000
-Message-ID: <67827.rc319729138@nixpkgs.nixlore.dev>
-In-Reply-To: <67827.rc319729032@nixpkgs.nixlore.dev>
-References: <67827@nixpkgs.nixlore.dev> <67827.rc319729032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackagesNg.telega: Add server binary to the default search path
+Date: Sat, 31 Aug 2019 16:26:39 +0000
+Message-ID: <67833.c526844220@nixpkgs.nixlore.dev>
+In-Reply-To: <67833@nixpkgs.nixlore.dev>
+References: <67833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67827#discussion_r319729138
-X-GitHub-Login: q3k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67833#issuecomment-526844220
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-> @@ -8,14 +8,14 @@ with builtins;
->  
->  stdenv.mkDerivation rec {
->    pname = "yosys";
-> -  version = "2019.08.21";
-> +  version = "2019.08.31";
+> I think we should revisit #30705.
 
-Ah! Didn't know `-abc9` didn't get into 0.9.
+It wouldn't hurt, but it should already be handled in site-start.e:
+
+https://github.com/nixos/nixpkgs/blob/master/pkgs/build-support/emacs/wrapper.nix#L134-L136
