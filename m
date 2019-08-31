@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Enable work variant firewall with iptables-compat
-Date: Sat, 31 Aug 2019 13:08:01 +0000
-Message-ID: <66953.rc319723665@nixpkgs.nixlore.dev>
-In-Reply-To: <66953.rc319722620@nixpkgs.nixlore.dev>
-References: <66953@nixpkgs.nixlore.dev> <66953.rc319722620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 31 Aug 2019 16:05:44 +0000
+Message-ID: <66822.merged.1567267544@nixpkgs.nixlore.dev>
+In-Reply-To: <66822@nixpkgs.nixlore.dev>
+References: <66822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953#discussion_r319723665
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66822
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
-> @@ -1,32 +1,49 @@
-> [...]
-> +
-> +with stdenv.lib;
->  
->  stdenv.mkDerivation rec {
-> -  pname = "iptables";
->    version = "1.8.3";
-> +  pname = "iptables";
-> +  name = pname + "-" + (if modeCompat then "compat" else "legacy") + "-" + version;
-
-Fixed.
+Merged into master as 69d58ee24506e2b3b5aff347ae3b0791110340ec.
