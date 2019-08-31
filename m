@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrohttpd: 0.9.64 -> 0.9.66
-Date: Sat, 31 Aug 2019 13:17:57 +0000
-Message-ID: <65976.c526830038@nixpkgs.nixlore.dev>
-In-Reply-To: <65976@nixpkgs.nixlore.dev>
-References: <65976@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 73: python-2.7.16: 1 advisory
+Date: Sat, 31 Aug 2019 14:45:33 +0000
+Message-ID: <65653.c526836174@nixpkgs.nixlore.dev>
+In-Reply-To: <65653@nixpkgs.nixlore.dev>
+References: <65653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65976#issuecomment-526830038
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65653#issuecomment-526836174
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libmicrohttpd
+The vuln only affects Windows. It's out of scope for us. Please close, thanks.
