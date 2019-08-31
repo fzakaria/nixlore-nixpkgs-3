@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: thespian: 3.9.9 -> 3.9.10
-Date: Sat, 31 Aug 2019 08:31:49 +0000
-Message-ID: <67814.c526812163@nixpkgs.nixlore.dev>
-In-Reply-To: <67814@nixpkgs.nixlore.dev>
-References: <67814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{namecoind,bitcoind}: removing the altcoin prefix
+Date: Sat, 31 Aug 2019 08:33:45 +0000
+Message-ID: <67777.merged.1567240425@nixpkgs.nixlore.dev>
+In-Reply-To: <67777@nixpkgs.nixlore.dev>
+References: <67777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67814#issuecomment-526812163
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67777
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build python3.pkgs.thespian
+Merged into master as 3059cd038c4ec45fd14a3ced5a90dc2272060d12.
