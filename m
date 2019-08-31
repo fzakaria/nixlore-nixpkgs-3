@@ -1,21 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eduroam SSL incompatibilities
-Date: Sat, 31 Aug 2019 09:54:59 +0000
-Message-ID: <67540.c526817669@nixpkgs.nixlore.dev>
-In-Reply-To: <67540@nixpkgs.nixlore.dev>
-References: <67540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightspark: init at 0.8.1
+Date: Sat, 31 Aug 2019 10:00:21 +0000
+Message-ID: <67425.merged.1567245621@nixpkgs.nixlore.dev>
+In-Reply-To: <67425@nixpkgs.nixlore.dev>
+References: <67425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67540#issuecomment-526817669
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67425
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be related to the IPv6 issues other people already experienced.
-In [your output of the diagnostic script](https://gist.github.com/eadwu/eea0755ca1233617f32328bffbf96cb5) the HTTPS connections succeeds via IPv4 but not with IPv6 (last six tests).
-The output of `curl -v -I -6 https://cache.nixos.org/` might be interesting as well (with the `-v` option; and maybe additionally something like `host -t aaaa cache.nixos.org`).
-
-The following Discourse threads might be interesting regarding this issue:
-- https://discourse.nixos.org/t/improvements-to-cache-nixos-org-help-test-the-new-config/3620
-- https://discourse.nixos.org/t/the-nixos-cache-is-now-hosted-by-fastly/1061
+Merged into master as e3aaada61de9d9d4940e8a2416f041e842c8893d.
