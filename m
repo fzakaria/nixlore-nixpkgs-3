@@ -1,21 +1,23 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Sat, 31 Aug 2019 10:43:20 +0000
-Message-ID: <65222.rc319719640@nixpkgs.nixlore.dev>
-In-Reply-To: <65222.rc319719074@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev> <65222.rc319719074@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2019 10:44:14 +0000
+Message-ID: <65222.rc319719657@nixpkgs.nixlore.dev>
+In-Reply-To: <65222.rc319719224@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev> <65222.rc319719224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r319719640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r319719657
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/connector-c/2_3.nix b/pkgs/servers/sql/mariadb/connector-c/2_3.nix
-> @@ -0,0 +1,6 @@
-> +{ callPackage, ... } @ args:
-> +
-> +callPackage ./default.nix (args // {
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -187,7 +187,7 @@ mapAliases ({
+>    libintlOrEmpty = stdenv.lib.optional (!stdenv.isLinux || stdenv.hostPlatform.libc != "glibc") gettext; # added 2018-03-14
+>    libjson_rpc_cpp = libjson-rpc-cpp; # added 2017-02-28
+>    liblapackWithoutAtlas = liblapack; # added 2018-11-05
+> -  libmysql = mysql.connector-c; # added # 2017-12-28, this was a misnomer refering to libmysqlclient
+> +  libmysql = mariadb-connector-c; # added # 2017-12-28, this was a misnomer refering to libmysqlclient
 
-Thanks, fixed
+not sure
