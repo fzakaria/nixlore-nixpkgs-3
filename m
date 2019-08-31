@@ -1,23 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: update packages
-Date: Sat, 31 Aug 2019 11:07:54 +0000
-Message-ID: <65222.rc319720371@nixpkgs.nixlore.dev>
-In-Reply-To: <65222.rc319719224@nixpkgs.nixlore.dev>
-References: <65222@nixpkgs.nixlore.dev> <65222.rc319719224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: 0.93.2 -> 0.96.2
+Date: Sat, 31 Aug 2019 11:55:46 +0000
+Message-ID: <65128.merged.1567252546@nixpkgs.nixlore.dev>
+In-Reply-To: <65128@nixpkgs.nixlore.dev>
+References: <65128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#discussion_r319720371
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65128
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -187,7 +187,7 @@ mapAliases ({
->    libintlOrEmpty = stdenv.lib.optional (!stdenv.isLinux || stdenv.hostPlatform.libc != "glibc") gettext; # added 2018-03-14
->    libjson_rpc_cpp = libjson-rpc-cpp; # added 2017-02-28
->    liblapackWithoutAtlas = liblapack; # added 2018-11-05
-> -  libmysql = mysql.connector-c; # added # 2017-12-28, this was a misnomer refering to libmysqlclient
-> +  libmysql = mariadb-connector-c; # added # 2017-12-28, this was a misnomer refering to libmysqlclient
-
-removed alias
+Merged into staging as 9c566ecbef955c9fb8f1e33d5c98fcf57ed0e750.
