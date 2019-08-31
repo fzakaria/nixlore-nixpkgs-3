@@ -1,64 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/redis: add test
-Date: Sat, 31 Aug 2019 18:40:56 +0000
-Message-ID: <67845.patch.c00c4b1940af@nixpkgs.nixlore.dev>
-In-Reply-To: <67845@nixpkgs.nixlore.dev>
-References: <67845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: disable transparent huge pages (TLP) before starting Redis
+Date: Sat, 31 Aug 2019 18:41:03 +0000
+Message-ID: <67768.c526855843@nixpkgs.nixlore.dev>
+In-Reply-To: <67768@nixpkgs.nixlore.dev>
+References: <67768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67845/commits/c00c4b1940afe842675e32b2e69c3b13f7035643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67768#issuecomment-526855843
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/redis.nix     | 26 ++++++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 nixos/tests/redis.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 14dca7409c46..8ee4dfbf13bc 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -234,6 +234,7 @@ in
-   rabbitmq = handleTest ./rabbitmq.nix {};
-   radarr = handleTest ./radarr.nix {};
-   radicale = handleTest ./radicale.nix {};
-+  redis = handleTest ./redis.nix {};
-   redmine = handleTest ./redmine.nix {};
-   roundcube = handleTest ./roundcube.nix {};
-   rspamd = handleTest ./rspamd.nix {};
-diff --git a/nixos/tests/redis.nix b/nixos/tests/redis.nix
-new file mode 100644
-index 000000000000..325d93424dd7
---- /dev/null
-+++ b/nixos/tests/redis.nix
-@@ -0,0 +1,26 @@
-+import ./make-test.nix ({ pkgs, ...} : {
-+  name = "redis";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ flokli ];
-+  };
-+
-+  nodes = {
-+    machine =
-+      { pkgs, ... }:
-+
-+      {
-+        services.redis.enable = true;
-+        services.redis.unixSocket = "/run/redis/redis.sock";
-+      };
-+  };
-+
-+  testScript = ''
-+    startAll;
-+
-+    $machine->waitForUnit("redis");
-+    $machine->waitForOpenPort("6379");
-+
-+    $machine->succeed("redis-cli ping | grep PONG");
-+    $machine->succeed("redis-cli -s /run/redis/redis.sock ping | grep PONG");
-+  '';
-+})
+@peti at least for me, the redis module is entirely broken, noticed during https://github.com/NixOS/nixpkgs/pull/67770. PR at https://github.com/NixOS/nixpkgs/pull/67845.
