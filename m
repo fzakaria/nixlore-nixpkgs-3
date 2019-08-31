@@ -1,146 +1,190 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.nmigen{,-boards}: init at unstable-2019-08-{31,30}
-Date: Sat, 31 Aug 2019 13:08:19 +0000
-Message-ID: <67827.patch.0f53b50f5bad@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] {glasgow,libfx2}: init at 2018-{09-01,08-27}
+Date: Sat, 31 Aug 2019 13:08:20 +0000
+Message-ID: <67827.patch.44e8693bd86e@nixpkgs.nixlore.dev>
 In-Reply-To: <67827@nixpkgs.nixlore.dev>
 References: <67827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67827/commits/0f53b50f5badfbb5acba733d677ca1d7da055cff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67827/commits/44e8693bd86e1c9f59bc839219541c9019e7d13e
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nmigen-boards/default.nix  | 32 +++++++++
- .../python-modules/nmigen/default.nix         | 65 +++++++++++++++++++
+ .../python-modules/fx2/default.nix            | 45 +++++++++++++
+ .../python-modules/glasgow/default.nix        | 66 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
  pkgs/top-level/python-packages.nix            |  4 ++
- 3 files changed, 101 insertions(+)
- create mode 100644 pkgs/development/python-modules/nmigen-boards/default.nix
- create mode 100644 pkgs/development/python-modules/nmigen/default.nix
+ 4 files changed, 119 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fx2/default.nix
+ create mode 100644 pkgs/development/python-modules/glasgow/default.nix
 
-diff --git a/pkgs/development/python-modules/nmigen-boards/default.nix b/pkgs/development/python-modules/nmigen-boards/default.nix
+diff --git a/pkgs/development/python-modules/fx2/default.nix b/pkgs/development/python-modules/fx2/default.nix
 new file mode 100644
-index 000000000000..4151d08b60f4
+index 000000000000..fa5edc1077c6
 --- /dev/null
-+++ b/pkgs/development/python-modules/nmigen-boards/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/fx2/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
++, python
 +, fetchFromGitHub
-+, nmigen
++, sdcc
++, libusb1
++, crcmod
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "nmigen-boards";
-+  version = "unstable-2019-08-30";
-+  realVersion = lib.substring 0 7 src.rev;
++buildPythonPackage {
++  pname = "fx2";
++  version = "unstable-2019-08-27";
 +
 +  src = fetchFromGitHub {
-+    owner = "m-labs";
-+    repo = "nmigen-boards";
-+    rev = "3b80b3a3749ae8f123ff258a25e81bd21412aed4";
-+    sha256 = "01qynxip8bq23jfjc5wjd97vxfvhld2zb8sxphwf0zixrmmyaspi";
++    owner = "whitequark";
++    repo = "libfx2";
++    rev = "dd1e42c7b46ff410dbb18beab46111bb5491400c";
++    sha256 = "0xvlmx6ym0ylrvnlqzf18d475wa0mfci7wkdbv30gl3hgdhsppjz";
 +  };
 +
-+  propagatedBuildInputs = [ nmigen ];
++  nativeBuildInputs = [ sdcc ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'versioneer.get_version()' '"${realVersion}"'
++  propagatedBuildInputs = [ libusb1 crcmod ];
++
++  preBuild = ''
++    cd software
++    ${python.pythonForBuild.interpreter} setup.py build_ext
 +  '';
 +
++  preInstall = ''
++    mkdir -p $out/share/libfx2
++    cp -R ../firmware/library/{.stamp,lib,include,fx2{rules,conf}.mk} \
++      $out/share/libfx2
++  '';
++
++  # installCheckPhase tries to run build_ext again and there are no tests
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "Board and connector definitions for nMigen";
-+    homepage = https://github.com/m-labs/nmigen-boards;
++    description = "Chip support package for Cypress EZ-USB FX2 series microcontrollers";
++    homepage = https://github.com/whitequark/libfx2;
 +    license = licenses.bsd0;
 +    maintainers = with maintainers; [ emily ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/nmigen/default.nix b/pkgs/development/python-modules/nmigen/default.nix
+diff --git a/pkgs/development/python-modules/glasgow/default.nix b/pkgs/development/python-modules/glasgow/default.nix
 new file mode 100644
-index 000000000000..7375eda43271
+index 000000000000..264a13aed5e7
 --- /dev/null
-+++ b/pkgs/development/python-modules/nmigen/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/glasgow/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
 +, fetchFromGitHub
++, sdcc
++, nmigen
++, fx2
++, libusb1
++, aiohttp
 +, pyvcd
 +, bitarray
-+, jinja2
-+
-+# nmigen.{test,build} call out to these
++, crcmod
 +, yosys
-+, symbiyosys
-+, nextpnr ? null
-+, icestorm ? null
-+, trellis ? null
-+
-+# for tests
-+, yices
++, icestorm
++, nextpnr
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nmigen";
++  pname = "glasgow";
 +  version = "unstable-2019-08-31";
 +  realVersion = lib.substring 0 7 src.rev;
 +
 +  src = fetchFromGitHub {
-+    owner = "m-labs";
-+    repo = "nmigen";
-+    rev = "2e206220462c67aa6ae97f7515a2191440fd61b3";
-+    sha256 = "0y3w6vd493jqm9b8ppgwzs02v1al8w1n5gylljlsw70ci7fyk4qa";
++    owner = "GlasgowEmbedded";
++    repo = "Glasgow";
++    rev = "21641a13c6a0daaf8618aff3c5bfffcb26ef6cca";
++    sha256 = "1dpm1jmm4fg8xf17s6h9g5sc09gq8b6xq955sv2x11nrbqf98l4v";
 +  };
 +
-+  disabled = pythonOlder "3.6";
++  nativeBuildInputs = [ sdcc ];
 +
-+  propagatedBuildInputs = [ pyvcd bitarray jinja2 ];
++  propagatedBuildInputs = [
++    nmigen
++    fx2
++    libusb1
++    aiohttp
++    pyvcd
++    bitarray
++    crcmod
++  ];
 +
-+  checkInputs = [ yosys yices ];
-+
-+  postPatch = let
-+    tool = pkg: name:
-+      if pkg == null then {} else { "${name}" = "${pkg}/bin/${name}"; };
-+
-+    # Only FOSS toolchain supported out of the box, sorry!
-+    toolchainOverrides =
-+      tool yosys "yosys" //
-+      tool symbiyosys "sby" //
-+      tool nextpnr "nextpnr-ice40" //
-+      tool nextpnr "nextpnr-ecp5" //
-+      tool icestorm "icepack" //
-+      tool trellis "ecppack";
-+  in ''
-+    substituteInPlace setup.py \
++  postPatch = ''
++    substituteInPlace software/setup.py \
 +      --replace 'versioneer.get_version()' '"${realVersion}"'
++  '';
 +
-+    substituteInPlace nmigen/_toolchain.py \
-+      --replace 'overrides = {}' \
-+                'overrides = ${builtins.toJSON toolchainOverrides}'
++  preBuild = ''
++    make -C firmware LIBFX2=${fx2}/share/libfx2
++    cp firmware/glasgow.ihex software/glasgow
++    cd software
++  '';
++
++  # a couple failing tests and also installCheck tries to build_ext again
++  doInstallCheck = false;
++  doCheck = false;
++
++  checkPhase = ''
++    python -m unittest discover
 +  '';
 +
 +  meta = with lib; {
-+    description = "A refreshed Python toolbox for building complex digital hardware";
-+    homepage = https://github.com/m-labs/nmigen;
++    description = "Software for Glasgow, a digital interface multitool";
++    homepage = https://github.com/GlasgowEmbedded/Glasgow;
 +    license = licenses.bsd0;
 +    maintainers = with maintainers; [ emily ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d290cb592e16..717c76d29769 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -818,6 +818,8 @@ in
+ 
+   ezstream = callPackage ../tools/audio/ezstream { };
+ 
++  libfx2 = with python3Packages; toPythonApplication fx2;
++
+   fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
+ 
+   genymotion = callPackage ../development/mobile/genymotion { };
+@@ -842,6 +844,8 @@ in
+ 
+   gitter = callPackage  ../applications/networking/instant-messengers/gitter { };
+ 
++  glasgow = with python3Packages; toPythonApplication glasgow;
++
+   gucci = callPackage ../tools/text/gucci { };
+ 
+   grc = callPackage ../tools/misc/grc { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e8dca7c924b7..0853db39b7ca 100644
+index 0853db39b7ca..c078845cf99e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2565,6 +2565,10 @@ in {
+@@ -2325,6 +2325,8 @@ in {
  
-   Nikola = callPackage ../development/python-modules/Nikola { };
+   future-fstrings = callPackage ../development/python-modules/future-fstrings { };
  
-+  nmigen = callPackage ../development/python-modules/nmigen { };
++  fx2 = callPackage ../development/python-modules/fx2 { };
 +
-+  nmigen-boards = callPackage ../development/python-modules/nmigen-boards { };
-+
-   nxt-python = callPackage ../development/python-modules/nxt-python { };
+   gateone = callPackage ../development/python-modules/gateone { };
  
-   odfpy = callPackage ../development/python-modules/odfpy { };
+   # TODO: Remove after 19.03 is branched off:
+@@ -2335,6 +2337,8 @@ in {
+ 
+   GeoIP = callPackage ../development/python-modules/GeoIP { };
+ 
++  glasgow = callPackage ../development/python-modules/glasgow { };
++
+   gmpy = callPackage ../development/python-modules/gmpy { };
+ 
+   gmpy2 = callPackage ../development/python-modules/gmpy2 { };
