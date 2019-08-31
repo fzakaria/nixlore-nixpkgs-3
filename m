@@ -1,31 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waypipe: init at 0.6.1
-Date: Sat, 31 Aug 2019 11:04:33 +0000
-Message-ID: <67713.rc319720278@nixpkgs.nixlore.dev>
-In-Reply-To: <67713.rc319713948@nixpkgs.nixlore.dev>
-References: <67713@nixpkgs.nixlore.dev> <67713.rc319713948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python uvloop libary: updating, 0.12.2 to 0.13.0
+Date: Sat, 31 Aug 2019 11:14:08 +0000
+Message-ID: <67735.rc319720506@nixpkgs.nixlore.dev>
+In-Reply-To: <67735.rc319713131@nixpkgs.nixlore.dev>
+References: <67735@nixpkgs.nixlore.dev> <67735.rc319713131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67713#discussion_r319720278
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67735#discussion_r319720506
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/waypipe/default.nix b/pkgs/applications/networking/remote/waypipe/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+> @@ -9,16 +9,19 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "waypipe-unstable";
-> +  version = "0.6.1";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "gitlab.freedesktop.org";
-> +    owner = "mstoeckl";
-> +    repo = pname;
+>      inherit pname version;
+> -    sha256 = "c48692bf4587ce281d641087658eca275a5ad3b63c78297bbded96570ae9ce8f";
+> +    sha256 = "0blcnrd5vky2k1m1p1skx4516dr1jx76yyb0c6fi82si6mqd0b4l";
+>    };
+>  
+>    buildInputs = [ libuv ];
+>  
+> +  # The flake8 config file is not bundled with the pypi release, but
 
-Oh, sorry! My bad, I've completely missed that and was surprised about the change :o :D
-
-Thanks for paying better attention!
-
-(Note: I'll keep `unstable` in `pname` for now as this is afaik the preferred solution, see https://github.com/NixOS/nixpkgs/pull/67460#discussion_r317415142)
+Yeah, I'm also a bit torn. I was kinda just trying to keep the changes as minimal as possible and stay close to upstream, since I'm not the maintainer. Would you prefer us to try and blacklist this test?
