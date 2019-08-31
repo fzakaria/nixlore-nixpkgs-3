@@ -1,16 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
-Date: Sat, 31 Aug 2019 00:37:04 +0000
-Message-ID: <67667.c526784973@nixpkgs.nixlore.dev>
-In-Reply-To: <67667@nixpkgs.nixlore.dev>
-References: <67667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Invidious: init
+Date: Sat, 31 Aug 2019 00:37:42 +0000
+Message-ID: <67664.rc319704296@nixpkgs.nixlore.dev>
+In-Reply-To: <67664.rc319582414@nixpkgs.nixlore.dev>
+References: <67664@nixpkgs.nixlore.dev> <67664.rc319582414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#issuecomment-526784973
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664#discussion_r319704296
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release note looks like
-![Screenshot from 2019-08-30 20 36 31](https://user-images.githubusercontent.com/28888242/64056988-e4aa1d00-cb65-11e9-9e8b-e594877c3554.png)
+> diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +crystal.buildCrystalPackage rec {
+> +  pname = "invidious";
+> +  version = "0.19.1";
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/omarroth/invidious.git";
+> +    rev = version;
+> +    sha256 = "026ywx2a32m48lniwln5d54iscmvvc5q6y619aj5wvprwsyyqcz3";
+
+Ah wait, I didn't push the hash update yet, that's indeed the hash I'm also getting :D
