@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reredirect: init at 0.2
-Date: Sat, 31 Aug 2019 16:16:40 +0000
-Message-ID: <62868.rc319729087@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2019 16:16:57 +0000
+Message-ID: <62868.rc319729097@nixpkgs.nixlore.dev>
 In-Reply-To: <62868.patch.3617fdf73bf9@nixpkgs.nixlore.dev>
 References: <62868@nixpkgs.nixlore.dev> <62868.patch.3617fdf73bf9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62868#discussion_r319729087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62868#discussion_r319729097
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/misc/reredirect/default.nix b/pkgs/tools/misc/reredirect/default.nix
 > @@ -0,0 +1,24 @@
-> +{ stdenv, fetchFromGitHub }:
-> +
+> [...]
 > +stdenv.mkDerivation rec {
 > +  pname = "reredirect";
 > +  version = "v0.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jerome-pouiller";
+> +    repo = "reredirect";
+> +    rev = version;
 
-Please omit `v`.
+-> `rev = "v${version}";`
