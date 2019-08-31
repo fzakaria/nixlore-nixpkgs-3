@@ -1,27 +1,38 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Invidious: init
-Date: Sat, 31 Aug 2019 01:22:01 +0000
-Message-ID: <67664.rc319706160@nixpkgs.nixlore.dev>
-In-Reply-To: <67664.patch.3af5a3730134@nixpkgs.nixlore.dev>
-References: <67664@nixpkgs.nixlore.dev> <67664.patch.3af5a3730134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arx-libertatis: 2019-02-16 -> 2019-07-22
+Date: Sat, 31 Aug 2019 01:27:22 +0000
+Message-ID: <67806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664#discussion_r319706160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67806
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +in {
-> +
-> +  options.services.invidious = {
-> +    enable = lib.mkEnableOption "Invidious";
-> +
-> +    settings =
-> +      let jsonType = with lib.types; nullOr (oneOf
-> +        [ bool str int (listOf jsonType) (attrsOf jsonType) ] );
+###### Motivation for this change
 
-I didn't know this was possibile. How does a recursive type shows up in the manual?
+The crash reporter needs wrapping (#65399). The package also needs its usual update before the 19.09 release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of the game
+- [x] Tested the crash reporter is wrapped and works (by killing -11 the game)
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Btw, here's proof the crash reported is working:
+![crash](https://user-images.githubusercontent.com/2817565/64132620-5b971e00-cdd1-11e9-900c-df3b8b1f2397.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67806
+base-commit: af5ddcdd6ff47fd9a550b107645e40cce73f7aa0
