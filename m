@@ -1,27 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Invidious: init
-Date: Sat, 31 Aug 2019 00:32:29 +0000
-Message-ID: <67664.rc319703949@nixpkgs.nixlore.dev>
-In-Reply-To: <67664.rc319582414@nixpkgs.nixlore.dev>
-References: <67664@nixpkgs.nixlore.dev> <67664.rc319582414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
+Date: Sat, 31 Aug 2019 00:32:44 +0000
+Message-ID: <67667.rc319703965@nixpkgs.nixlore.dev>
+In-Reply-To: <67667.patch.b31c7e527e1c@nixpkgs.nixlore.dev>
+References: <67667@nixpkgs.nixlore.dev> <67667.patch.b31c7e527e1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664#discussion_r319703949
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#discussion_r319703965
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +crystal.buildCrystalPackage rec {
-> +  pname = "invidious";
-> +  version = "0.19.1";
+> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+> @@ -344,6 +346,21 @@ in
+>                in case multiple languages must be supported.
+>              '';
+>            };
 > +
-> +  src = fetchgit {
-> +    url = "https://github.com/omarroth/invidious.git";
-> +    rev = version;
-> +    sha256 = "026ywx2a32m48lniwln5d54iscmvvc5q6y619aj5wvprwsyyqcz3";
+> +          emoji = mkOption {
+> +            type = types.listOf types.str;
+> +            default = ["Noto Color Emoji"];
 
-that's some good detective work, sir
+Do we actually need to do this?
