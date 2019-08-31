@@ -1,15 +1,36 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "joncojonathan" <joncojonathan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] notmuch: 0.28.4 -> 0.29
-Date: Sat, 31 Aug 2019 12:33:08 +0000
-Message-ID: <67813.c526827008@nixpkgs.nixlore.dev>
-In-Reply-To: <67813@nixpkgs.nixlore.dev>
-References: <67813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] veracrypt: 1.23 -> 1.23-hotfix-2
+Date: Sat, 31 Aug 2019 12:52:36 +0000
+Message-ID: <67826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67813#issuecomment-526827008
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67826
+X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a link towards the changelog in commit message is appreciated: https://notmuchmail.org/news/release-0.29/
+###### Motivation for this change
+Applied upstream hotfix
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dsferruzza
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67826
+base-commit: 107af97c9090cf0d0722889553fcc3ffc45b22ac
