@@ -1,50 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] perlPackages.MHonArc: update metadata and style
-Date: Sat, 31 Aug 2019 22:29:17 +0000
-Message-ID: <67854.patch.45236980eac5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mhonarc: add top-level path to perlPackages.MHonArc
+Date: Sat, 31 Aug 2019 22:29:18 +0000
+Message-ID: <67854.patch.9268e5de6bbd@nixpkgs.nixlore.dev>
 In-Reply-To: <67854@nixpkgs.nixlore.dev>
 References: <67854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67854/commits/45236980eac50f1fa3adea0833991f8d0f141ef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67854/commits/9268e5de6bbd640ce75e0031115f652012bd4f5c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since MHonArc is a program, not a library, it makes sense to expose it
+on the top level, in lowercase, like other programs.
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8daf6d115ff1..67792257c030 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -10661,12 +10661,12 @@ let
-     };
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ccdb4e25cd95..42cd01966569 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4332,6 +4332,8 @@ in
  
--  MHonArc = buildPerlPackage {
-+  MHonArc = buildPerlPackage rec {
-     pname = "MHonArc";
-     version = "2.6.19";
+   memtester = callPackage ../tools/system/memtester { };
  
-     src = fetchurl {
--      url    = "http://dcssrv1.oit.uci.edu/indiv/ehood/release/MHonArc/tar/MHonArc-2.6.19.tar.gz";
-+      url = "https://www.mhonarc.org/release/MHonArc/tar/MHonArc-${version}.tar.gz";
-       sha256 = "0ll3v93yji334zqp6xfzfxc0127pmjcznmai1l5q6dzawrs2igzq";
-     };
++  mhonarc = perlPackages.MHonArc;
++
+   minergate = callPackage ../applications/misc/minergate { };
  
-@@ -10677,10 +10677,10 @@ let
-     installTargets = "install";
- 
-     meta = with stdenv.lib; {
--      homepage    = http://dcssrv1.oit.uci.edu/indiv/ehood/mhonarch.html;
-+      homepage = "https://www.mhonarc.org/";
-       description = "A mail-to-HTML converter";
-       maintainers = with maintainers; [ lovek323 ];
--      license     = licenses.gpl2;
-+      license = licenses.gpl2;
-     };
-   };
- 
+   minergate-cli = callPackage ../applications/misc/minergate-cli { };
