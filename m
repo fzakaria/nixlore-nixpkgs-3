@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openrazer: init at 2.6.0
-Date: Sat, 31 Aug 2019 04:40:47 +0000
-Message-ID: <64552.r282292249@nixpkgs.nixlore.dev>
-In-Reply-To: <64552@nixpkgs.nixlore.dev>
-References: <64552@nixpkgs.nixlore.dev>
+Subject: Re: [nixos] ttrss service does not start
+Date: Sat, 31 Aug 2019 10:45:53 +0000
+Message-ID: <64312.c526820618@nixpkgs.nixlore.dev>
+In-Reply-To: <64312@nixpkgs.nixlore.dev>
+References: <64312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64552#pullrequestreview-282292249
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64312#issuecomment-526820618
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Worked.
