@@ -1,15 +1,25 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 0.93.2 -> 0.96.2
-Date: Sat, 31 Aug 2019 11:55:46 +0000
-Message-ID: <65128.merged.1567252546@nixpkgs.nixlore.dev>
-In-Reply-To: <65128@nixpkgs.nixlore.dev>
-References: <65128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tome2: init at 2.4
+Date: Sat, 31 Aug 2019 12:08:11 +0000
+Message-ID: <65438.rc319721953@nixpkgs.nixlore.dev>
+In-Reply-To: <65438.patch.d3f6aef265a3@nixpkgs.nixlore.dev>
+References: <65438@nixpkgs.nixlore.dev> <65438.patch.d3f6aef265a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65128
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65438#discussion_r319721953
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9c566ecbef955c9fb8f1e33d5c98fcf57ed0e750.
+> diff --git a/pkgs/games/tome2/default.nix b/pkgs/games/tome2/default.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenv, fetchFromGitHub,  makeDesktopItem, ncurses, libX11, boost, cmake }:
+> +
+> +let
+> +  pname = "tome2";
+> +  description = "A dungeon crawler similar to Angband, based on the works of Tolkien.";
+> +
+> +  desktop = makeDesktopItem {
+
+You don't reference this anywhere.
