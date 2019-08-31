@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] auditd service: make more useful
-Date: Sat, 31 Aug 2019 15:57:57 +0000
-Message-ID: <62954.rc319728531@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2019 16:00:04 +0000
+Message-ID: <62954.rc319728583@nixpkgs.nixlore.dev>
 In-Reply-To: <62954.rc305578057@nixpkgs.nixlore.dev>
 References: <62954@nixpkgs.nixlore.dev> <62954.rc305578057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62954#discussion_r319728531
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62954#discussion_r319728583
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    environment.systemPackages = [ pkgs.audit ];
 
-@FRidh does that sound reasonable to you?
+I don't know. Its hard to decide where to draw the line. I agree that at least a user needs it, but should all. Maybe because we do not have a general way to deal with such issues we should just ignore it and go ahead with it.
