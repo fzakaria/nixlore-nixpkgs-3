@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
-Date: Sat, 31 Aug 2019 17:45:34 +0000
-Message-ID: <66274.r282314465@nixpkgs.nixlore.dev>
-In-Reply-To: <66274@nixpkgs.nixlore.dev>
-References: <66274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] v2ray: init at 4.21.3
+Date: Sat, 31 Aug 2019 20:10:12 +0000
+Message-ID: <66089.c526861924@nixpkgs.nixlore.dev>
+In-Reply-To: <66089@nixpkgs.nixlore.dev>
+References: <66089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#pullrequestreview-282314465
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66089#issuecomment-526861924
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Rebased with some fix-up
