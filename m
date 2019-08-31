@@ -1,15 +1,25 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: 430.40 -> 435.21
-Date: Sat, 31 Aug 2019 21:04:17 +0000
-Message-ID: <67762.c526865132@nixpkgs.nixlore.dev>
-In-Reply-To: <67762@nixpkgs.nixlore.dev>
-References: <67762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
+Date: Sat, 31 Aug 2019 21:15:03 +0000
+Message-ID: <67667.rc319736554@nixpkgs.nixlore.dev>
+In-Reply-To: <67667.rc319703965@nixpkgs.nixlore.dev>
+References: <67667@nixpkgs.nixlore.dev> <67667.rc319703965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67762#issuecomment-526865132
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#discussion_r319736554
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc maintainer @baracoder
+> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+> @@ -344,6 +346,21 @@ in
+>                in case multiple languages must be supported.
+>              '';
+>            };
+> +
+> +          emoji = mkOption {
+> +            type = types.listOf types.str;
+> +            default = ["Noto Color Emoji"];
+
+Yes. With the current fontconfig, Noto is not very high in the priority list.
