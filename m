@@ -1,15 +1,38 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] out-of-tree: 1.0.1 -> 1.1.1
-Date: Sat, 31 Aug 2019 08:55:31 +0000
-Message-ID: <67783.c526813755@nixpkgs.nixlore.dev>
-In-Reply-To: <67783@nixpkgs.nixlore.dev>
-References: <67783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-generators: init at 1.0.0
+Date: Sat, 31 Aug 2019 09:02:10 +0000
+Message-ID: <67820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67783#issuecomment-526813755
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67820
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build out-of-tree
+###### Motivation for this change
+
+add nixos-generators into nixpkgs, this was asked for by several people.
+closes https://github.com/nix-community/nixos-generators/issues/34
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67820
+base-commit: b4e1c45e4cfaf581f0c2b58bd82fc88837c0f487
