@@ -1,37 +1,60 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pybind11: 2.2.4 -> 2.3.0
-Date: Sat, 31 Aug 2019 22:25:15 +0000
-Message-ID: <67853.patch.eeec6d732583@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pikepdf: 1.1.0 -> 1.6.2
+Date: Sat, 31 Aug 2019 22:25:16 +0000
+Message-ID: <67853.patch.a1349065d6db@nixpkgs.nixlore.dev>
 In-Reply-To: <67853@nixpkgs.nixlore.dev>
 References: <67853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67853/commits/eeec6d732583f824d75901d97a2a734e7de7b3f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67853/commits/a1349065d6dbf86058233d94acbc1ac1a6b92da6
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pikepdf wants a newer pybind11.
----
- pkgs/development/python-modules/pybind11/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+pikepdf's tests work with the nixpkgs versions of pytest, attrs, and
+hypothesis. I skipped bumping these to avoid mass rebuilds.
 
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index f49c50185db7..1b89cb5ada7f 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -2,11 +2,11 @@
+This fixes #67850.
+---
+ pkgs/development/python-modules/pikepdf/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index c2662915b12d..025b17d19ae9 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -22,12 +22,12 @@
  
  buildPythonPackage rec {
-   pname = "pybind11";
--  version = "2.2.4";
-+  version = "2.3.0";
+   pname = "pikepdf";
+-  version = "1.1.0";
++  version = "1.6.2";
+   disabled = ! isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1kz1z2cg3q901q9spkdhksmcfiskaghzmbb9ivr5mva856yvnak4";
-+    sha256 = "0923ngd2cvck3lhl7584y08n36pm6zqihfm1s69sbdc11xg936hr";
+-    sha256 = "14b36r6h3088z2sxp2pqvm171js53hz53mwm1g52iadignjnp0my";
++    sha256 = "1x1b55znr0j4fib69l2h0xq0qmbf2nbxwbwd4f7y8r4sqi20239z";
    };
  
-   patches = [
+   buildInputs = [
+@@ -55,8 +55,11 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ defusedxml lxml ];
+ 
+   postPatch = ''
+-    substituteInPlace requirements/test.txt \
+-       --replace "pytest >= 3.6.0, < 4.1.0" "pytest >= 4.2.1, < 5"
++    sed -i \
++      -e 's/^pytest .*/pytest/g' \
++      -e 's/^attrs .*/attrs/g' \
++      -e 's/^hypothesis .*/hypothesis/g' \
++      requirements/test.txt
+   '';
+ 
+   preBuild = ''
+@@ -70,4 +73,3 @@ buildPythonPackage rec {
+     maintainers = [ maintainers.kiwi ];
+   };
+ }
+-
