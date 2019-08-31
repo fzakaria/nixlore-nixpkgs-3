@@ -1,48 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] lib.makeOverridable: Propagate function arguments
-Date: Sat, 31 Aug 2019 04:39:31 +0000
-Message-ID: <67809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] gimp: Fix derivation detection
+Date: Sat, 31 Aug 2019 04:39:32 +0000
+Message-ID: <67809.patch.a41af6a27b0b@nixpkgs.nixlore.dev>
+In-Reply-To: <67809@nixpkgs.nixlore.dev>
+References: <67809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67809/commits/a41af6a27b0b56b22b8200bb43e26714aa9e3ab7
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Propagate the arguments of `f` to `(makeOverridable f args).override`
-
-This allows people to query what arguments they can override for
-derivations without having to look at the nix expression with
-
-```
-nix-repl> lib.functionArgs pkgs.hello.override
-{ fetchurl = false; stdenv = false; }
-```
-
-- If `f args` is a function, propagates its arguments to
-`makeOverridable f args`
-
-This allows querying function arguments even after it's been
-makeOverridable'd. E.g.
-
-```
-nix-repl> lib.functionArgs pkgs.fetchgit
-{ branchName = true; deepClone = true; fetchSubmodules = true; ... }
-```
-
-This is a continuation of https://github.com/NixOS/nixpkgs/pull/47535, this time with correct behavior even when `.overrideDerivation` or `.overrideAttrs` is used.
-
-I took the liberty to remove the `overrideDerivation = throw "overrideDerivation not yet supported for functors";` while I'm at it.
-
-Ping @nbp @Profpatsch 
-
-###### Things done
-
-- [x] Double-checked to make sure the code doesn't change any behavior
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67809
-base-commit: cdc963c5f3693eabffc9e6a3488d203d461ac09e
+ pkgs/applications/graphics/gimp/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/gimp/wrapper.nix b/pkgs/applications/graphics/gimp/wrapper.nix
+index 11c1e9ada931..d58dc375cb9b 100644
+--- a/pkgs/applications/graphics/gimp/wrapper.nix
++++ b/pkgs/applications/graphics/gimp/wrapper.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, symlinkJoin, gimp, makeWrapper, gimpPlugins, gnome3, plugins ? null}:
+ 
+ let
+-allPlugins = lib.filter (pkg: builtins.isAttrs pkg && pkg.type == "derivation" && !pkg.meta.broken or false) (lib.attrValues gimpPlugins);
++allPlugins = lib.filter (pkg: lib.isDerivation pkg && !pkg.meta.broken or false) (lib.attrValues gimpPlugins);
+ selectedPlugins = if plugins == null then allPlugins else plugins;
+ extraArgs = map (x: x.wrapArgs or "") selectedPlugins;
+ versionBranch = stdenv.lib.versions.majorMinor gimp.version;
