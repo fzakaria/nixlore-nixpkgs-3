@@ -1,29 +1,27 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
-Date: Sat, 31 Aug 2019 07:51:09 +0000
-Message-ID: <67760.rc319715539@nixpkgs.nixlore.dev>
-In-Reply-To: <67760.rc319560732@nixpkgs.nixlore.dev>
-References: <67760@nixpkgs.nixlore.dev> <67760.rc319560732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotestsum: Init at 0.3.5
+Date: Sat, 31 Aug 2019 08:10:01 +0000
+Message-ID: <67618.rc319715994@nixpkgs.nixlore.dev>
+In-Reply-To: <67618.rc319703975@nixpkgs.nixlore.dev>
+References: <67618@nixpkgs.nixlore.dev> <67618.rc319703975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760#discussion_r319715539
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67618#discussion_r319715994
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opentracing/default.nix b/pkgs/development/python-modules/opentracing/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +#    make test
-> +#  '';
+> +    sha256 = "1d4sbvk9wqzl3g3da8inqdkvd43rkwvmq969jlgl1k1agv5xjxqv";
+> +  };
 > +
-> +  doCheck = false;
+> +  modSha256 = "1dgs643pmcw68yc003zss52hbvsy6hxzwkrhr0qmsqkmzxryb3bn";
 > +
 > +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/opentracing/opentracing-python;
-> +    description = "This library is a Python platform API for OpenTracing";
+> +    homepage = https://github.com/gotestyourself/gotestsum;
+> +    description = "A human friendly `go test` runner";
 
-> I would also shorten this, we already know it's a python library
-
-OK, I will update this with my next commit.
+Quoted the homepage now :+1:
