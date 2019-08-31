@@ -1,37 +1,38 @@
-From: "Corbin" <cds@corbinsimpson.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.scandir: Fix tests on non-CPython.
-Date: Sat, 31 Aug 2019 14:21:47 +0000
-Message-ID: <67831.patch.5b42d1344c40@nixpkgs.nixlore.dev>
-In-Reply-To: <67831@nixpkgs.nixlore.dev>
-References: <67831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ccls: 0.20190314.1 -> 0.20190823
+Date: Sat, 31 Aug 2019 14:25:17 +0000
+Message-ID: <67832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67831/commits/5b42d1344c40a605357b009ff9cdc59afb9a2ee8
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67832
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scandir/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upgrade ccls to the latest version. Noticed an improvement in code navigation & completion for large projects.
 
-diff --git a/pkgs/development/python-modules/scandir/default.nix b/pkgs/development/python-modules/scandir/default.nix
-index 2736eb2ee9a3..bc71fde5cedb 100644
---- a/pkgs/development/python-modules/scandir/default.nix
-+++ b/pkgs/development/python-modules/scandir/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib, python, buildPythonPackage, fetchPypi }:
- 
- buildPythonPackage rec {
-   pname = "scandir";
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
-     sha256 ="1bkqwmf056pkchf05ywbnf659wqlp6lljcdb0y88wr9f0vv32ijd";
-   };
- 
--  checkPhase = "python test/run_tests.py";
-+  checkPhase = "${python.interpreter} test/run_tests.py";
- 
-   meta = with lib; {
-     description = "A better directory iterator and faster os.walk()";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+     - Ubuntu 18.04
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - 1228630608 → 1289047400 bytes
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67832
+base-commit: cca5cb5a0288352208a4b1f46008aa3ccb7aeccd
