@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: 0.1.0 -> 0.1.1
-Date: Sat, 31 Aug 2019 00:30:07 +0000
-Message-ID: <67711.c526784386@nixpkgs.nixlore.dev>
-In-Reply-To: <67711@nixpkgs.nixlore.dev>
-References: <67711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Invidious: init
+Date: Sat, 31 Aug 2019 00:32:29 +0000
+Message-ID: <67664.rc319703949@nixpkgs.nixlore.dev>
+In-Reply-To: <67664.rc319582414@nixpkgs.nixlore.dev>
+References: <67664@nixpkgs.nixlore.dev> <67664.rc319582414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67711#issuecomment-526784386
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664#discussion_r319703949
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luzpaz I'm thinking this should be updated according to https://github.com/NixOS/nixpkgs/issues/65399.
+> diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +crystal.buildCrystalPackage rec {
+> +  pname = "invidious";
+> +  version = "0.19.1";
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/omarroth/invidious.git";
+> +    rev = version;
+> +    sha256 = "026ywx2a32m48lniwln5d54iscmvvc5q6y619aj5wvprwsyyqcz3";
+
+that's some good detective work, sir
