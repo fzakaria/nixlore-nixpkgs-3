@@ -1,19 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-fancy: Bugfix, make scrot overwrite file
-Date: Sat, 31 Aug 2019 13:29:59 +0000
-Message-ID: <67825.r282306454@nixpkgs.nixlore.dev>
-In-Reply-To: <67825@nixpkgs.nixlore.dev>
-References: <67825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python uvloop libary: updating, 0.12.2 to 0.13.0
+Date: Sat, 31 Aug 2019 13:35:18 +0000
+Message-ID: <67735.c526831122@nixpkgs.nixlore.dev>
+In-Reply-To: <67735@nixpkgs.nixlore.dev>
+References: <67735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67825#pullrequestreview-282306454
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67735#issuecomment-526831122
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you, I actually encountered this the other day
-
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+@GrahamcOfBorg build python3Packages.uvloop
