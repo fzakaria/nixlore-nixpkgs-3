@@ -1,35 +1,45 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pi-hole
-Date: Wed, 28 Aug 2019 12:16:34 +0000
-Message-ID: <61617.c525718518@nixpkgs.nixlore.dev>
-In-Reply-To: <61617@nixpkgs.nixlore.dev>
-References: <61617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby: --disable-rubygems for baseruby
+Date: Sat, 31 Aug 2019 11:25:28 +0000
+Message-ID: <61684.c526822800@nixpkgs.nixlore.dev>
+In-Reply-To: <61684@nixpkgs.nixlore.dev>
+References: <61684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61617#issuecomment-525718518
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61684#issuecomment-526822800
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The docker-containers module is a recent addition (last few months I think).
 
-I also have an nginx virtualhost forwarding http to port 3080 for access to
-the pihole admin console.
+To summarise how PATH order is determined in temporary environments:
 
-Hope this helps
+In nix-shell, order matters:
 
-On Wed, 28 Aug 2019, 02:34 Bernardo Meurer, <notifications@github.com>
-wrote:
+    ~ $ nix-shell -p ruby_2_6 -p bundler --run 'which bundle'
+    /nix/store/0cqkbznpnvjw1lwkq05dh0psyykzqw3z-ruby-2.6.3/bin/bundle
+    ~ $ nix-shell -p bundler -p ruby_2_6 --run 'which bundle'
+    /nix/store/zqbn9k0rk06bllxk1k2wk5xs1q1j6m5z-bundler-1.17.2/bin/bundle
 
-> Oh, I think it got renamed to
-> https://nixos.org/nixpkgs/manual/#ssec-pkgs-dockerTools-buildImage
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/61617?email_source=notifications&email_token=AAGRJXFQCFXDWIQSF7AVVYLQGVXS3A5CNFSM4HNS3R42YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOD5IWPTQ#issuecomment-525428686>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAGRJXFAEETAMGYAOXT3PKLQGVXS3ANCNFSM4HNS3R4Q>
-> .
->
+So, users need to always put Bundler first.
+
+In nix run, order doesn't matter and paths are always sorted
+reverse-lexicographically:
+
+    ~ $ nix run -f '<nixpkgs>' bundler ruby_2_6 -c which bundle
+    /nix/store/zqbn9k0rk06bllxk1k2wk5xs1q1j6m5z-bundler-1.17.2/bin/bundle
+    ~ $ nix run -f '<nixpkgs>' ruby_2_6 bundler -c which bundle
+    /nix/store/zqbn9k0rk06bllxk1k2wk5xs1q1j6m5z-bundler-1.17.2/bin/bundle
+
+    ~ $ env -i nix run -f /home/src/nixlib bash hello coreutils ruby_2_6 bundler -c sh -c 'echo $PATH' | tr : '\n'
+    /nix/store/zqbn9k0rk06bllxk1k2wk5xs1q1j6m5z-bundler-1.17.2/bin
+    /nix/store/xfghy8ixrhz3kyy6p724iv3cxji088dx-bash-4.4-p23/bin
+    /nix/store/k8lhqzpaaymshchz8ky3z4653h4kln9d-coreutils-8.31/bin
+    /nix/store/d31xwav4imnlpw7zk2ipsc6szbi8dp4k-hello-2.10/bin
+    /nix/store/0cqkbznpnvjw1lwkq05dh0psyykzqw3z-ruby-2.6.3/bin
+
+It does not appear that there is anything we can do in Nixpkgs
+(e.g. setting meta.priority) to alter this order. So, while this isn't
+ideal, improving it is out of scope for this PR (and Nixpkgs in
+general), and needs to be a change in Nix.
