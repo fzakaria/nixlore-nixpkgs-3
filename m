@@ -1,33 +1,57 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] symbiyosys: fix path to bash (again)
-Date: Sat, 31 Aug 2019 13:08:17 +0000
-Message-ID: <67827.patch.70e50d4a18eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nextpnr: 2019.08.21 -> 2019.08.31
+Date: Sat, 31 Aug 2019 13:08:18 +0000
+Message-ID: <67827.patch.23275b2dae46@nixpkgs.nixlore.dev>
 In-Reply-To: <67827@nixpkgs.nixlore.dev>
 References: <67827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67827/commits/70e50d4a18ebabe847d4133b56b991ab4022addc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67827/commits/23275b2dae469067c137e4033b18dfd3aa5210e6
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/usr/bin/env works on NixOS normally, but previously sby would fail if
-used from inside the Nix sandbox.
 ---
- pkgs/applications/science/logic/symbiyosys/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/nextpnr/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
-index 58674a4cacf2..29eb8026366b 100644
---- a/pkgs/applications/science/logic/symbiyosys/default.nix
-+++ b/pkgs/applications/science/logic/symbiyosys/default.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
-     substituteInPlace $out/bin/sby \
-       --replace "##yosys-sys-path##" \
-                 "sys.path += [p + \"/share/yosys/python3/\" for p in [\"$out\", \"${yosys}\"]]"
-+    substituteInPlace $out/share/yosys/python3/sby_core.py \
-+      --replace '"/usr/bin/env", "bash"' '"${bash}/bin/bash"'
-   '';
-   meta = {
-     description = "Tooling for Yosys-based verification flows";
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index c1e01ef77828..52673e619960 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchFromGitHub, cmake
+ , boost, python3, eigen
+ , icestorm, trellis
++, llvmPackages
+ 
+ , enableGui ? true
+ , wrapQtAppsHook
+@@ -12,13 +13,13 @@ let
+ in
+ with stdenv; mkDerivation rec {
+   pname = "nextpnr";
+-  version = "2019.08.21";
++  version = "2019.08.31";
+ 
+   src = fetchFromGitHub {
+     owner  = "yosyshq";
+     repo   = "nextpnr";
+-    rev    = "c192ba261d77ad7f0a744fb90b01e4a5b63938c4";
+-    sha256 = "0g2ar1z89b31qw5vgqj2rrcv9rzncs94184dgcsrz19p866654mf";
++    rev    = "c0b7379e8672b6263152d5e340e62f22179fdc8b";
++    sha256 = "174n962xiwyzy53cn192h9rq95h951k3xy6bs43p5ya592ai5mjh";
+   };
+ 
+   nativeBuildInputs
+@@ -26,7 +27,8 @@ with stdenv; mkDerivation rec {
+     ++ (lib.optional enableGui wrapQtAppsHook);
+   buildInputs
+      = [ boostPython python3 eigen ]
+-    ++ (lib.optional enableGui qtbase);
++    ++ (lib.optional enableGui qtbase)
++    ++ (lib.optional stdenv.cc.isClang llvmPackages.openmp);
+ 
+   enableParallelBuilding = true;
+   cmakeFlags =
