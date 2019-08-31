@@ -1,15 +1,15 @@
 From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] out-of-tree: 1.0.1 -> 1.1.1
-Date: Sat, 31 Aug 2019 04:24:10 +0000
-Message-ID: <67783.c526798405@nixpkgs.nixlore.dev>
-In-Reply-To: <67783@nixpkgs.nixlore.dev>
-References: <67783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-bindgen-cli: init at 0.2.51
+Date: Sat, 31 Aug 2019 04:27:17 +0000
+Message-ID: <67722.c526798545@nixpkgs.nixlore.dev>
+In-Reply-To: <67722@nixpkgs.nixlore.dev>
+References: <67722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67783#issuecomment-526798405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67722#issuecomment-526798545
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build out-of-tree
+@GrahamcOfBorg build wasm-bindgen-cli
