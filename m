@@ -1,37 +1,68 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kresd: support DNS-over-HTTPS
-Date: Sat, 31 Aug 2019 13:58:35 +0000
-Message-ID: <67829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kresd: support DNS-over-HTTPS
+Date: Sat, 31 Aug 2019 13:58:36 +0000
+Message-ID: <67829.patch.2c4a9529bb70@nixpkgs.nixlore.dev>
+In-Reply-To: <67829@nixpkgs.nixlore.dev>
+References: <67829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67829/commits/2c4a9529bb7049348318a2d12e37e15144770226
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds the missing DNS-over-HTTPS support to our module.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vcunat
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67829
-base-commit: c4adeddb5f8e945517068968d06ea838b7c24bd3
+ nixos/modules/services/networking/kresd.nix | 25 ++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+index fc516c01230a..a1f2e237b6ce 100644
+--- a/nixos/modules/services/networking/kresd.nix
++++ b/nixos/modules/services/networking/kresd.nix
+@@ -55,6 +55,16 @@ in
+         For detailed syntax see ListenStream in man systemd.socket.
+       '';
+     };
++    listenDoH = mkOption {
++      type = with types; listOf str;
++      default = [];
++      example = [ "198.51.100.1:444353" "[2001:db8::1]:44353" "44353" ];
++      description = ''
++        Addresses on which kresd should provide DNS over HTTP (see RFC 8484).
++        For detailed syntax see ListenStream in man systemd.socket.
++      '';
++    };
++
+     # TODO: perhaps options for more common stuff like cache size or forwarding
+   };
+ 
+@@ -99,6 +109,18 @@ in
+       };
+     };
+ 
++    systemd.sockets.kresd-doh = mkIf (cfg.listenDoH != []) rec {
++      wantedBy = [ "sockets.target" ];
++      before = wantedBy;
++      partOf = [ "kresd.socket" ];
++      listenStreams = cfg.listenDoH;
++      socketConfig = {
++        FileDescriptorName = "doh";
++        FreeBind = true;
++        Service = "kresd.service";
++      };
++    };
++
+     systemd.sockets.kresd-control = rec {
+       wantedBy = [ "sockets.target" ];
+       before = wantedBy;
+@@ -122,7 +144,8 @@ in
+         WorkingDirectory = cfg.cacheDir;
+         Restart = "on-failure";
+         Sockets = [ "kresd.socket" "kresd-control.socket" ]
+-          ++ optional (cfg.listenTLS != []) "kresd-tls.socket";
++          ++ optional (cfg.listenTLS != []) "kresd-tls.socket"
++          ++ optional (cfg.listenDoH != []) "kresd-doh.socket";
+       };
+ 
+       # Trust anchor goes from dns-root-data by default.
