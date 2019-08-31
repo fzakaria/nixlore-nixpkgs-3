@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coreboot-utils: init at 4.10
-Date: Sat, 31 Aug 2019 15:55:36 +0000
-Message-ID: <67836.rc319728466@nixpkgs.nixlore.dev>
-In-Reply-To: <67836@nixpkgs.nixlore.dev>
-References: <67836@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2019 15:57:54 +0000
+Message-ID: <67836.rc319728530@nixpkgs.nixlore.dev>
+In-Reply-To: <67836.rc319728466@nixpkgs.nixlore.dev>
+References: <67836@nixpkgs.nixlore.dev> <67836.rc319728466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67836#discussion_r319728466
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67836#discussion_r319728530
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  pname = "corebootutils";
 
-Most distros are calling this "coreboot-utils":
-
-https://repology.org/project/coreboot-utils/versions
+changed, thanks
