@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib.makeOverridable: Propagate function arguments
-Date: Sat, 31 Aug 2019 15:07:55 +0000
-Message-ID: <67809.c526837883@nixpkgs.nixlore.dev>
-In-Reply-To: <67809@nixpkgs.nixlore.dev>
-References: <67809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kresd: support DNS-over-HTTPS
+Date: Sat, 31 Aug 2019 15:19:20 +0000
+Message-ID: <67829.c526838771@nixpkgs.nixlore.dev>
+In-Reply-To: <67829@nixpkgs.nixlore.dev>
+References: <67829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67809#issuecomment-526837883
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67829#issuecomment-526838771
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah looking much better now (only 3.5% slower), not sure how much I can trust the eval time now.
+While this is interesting for experimentation I think we shouldn't add it after all... Closing this but leaving the branch in case we ever want to have it for yet unknown reasons.
