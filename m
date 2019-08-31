@@ -1,39 +1,37 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pikepdf: 1.1.0 -> 1.6.2, pybind11: 2.2.4 -> 2.3.0
-Date: Sat, 31 Aug 2019 22:25:14 +0000
-Message-ID: <67853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pybind11: 2.2.4 -> 2.3.0
+Date: Sat, 31 Aug 2019 22:25:15 +0000
+Message-ID: <67853.patch.eeec6d732583@nixpkgs.nixlore.dev>
+In-Reply-To: <67853@nixpkgs.nixlore.dev>
+References: <67853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67853/commits/eeec6d732583f824d75901d97a2a734e7de7b3f0
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes #67850.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I tested ocrmypdf on NixOS x86_64.
-
-###### Notify maintainers
-
-cc @yuriaisaka @Kiwi @FRidh
-
+pikepdf wants a newer pybind11.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67853
-base-commit: 12e248660521e5cd23905d5bd48b078f91e6fac5
+ pkgs/development/python-modules/pybind11/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+index f49c50185db7..1b89cb5ada7f 100644
+--- a/pkgs/development/python-modules/pybind11/default.nix
++++ b/pkgs/development/python-modules/pybind11/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pybind11";
+-  version = "2.2.4";
++  version = "2.3.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1kz1z2cg3q901q9spkdhksmcfiskaghzmbb9ivr5mva856yvnak4";
++    sha256 = "0923ngd2cvck3lhl7584y08n36pm6zqihfm1s69sbdc11xg936hr";
+   };
+ 
+   patches = [
