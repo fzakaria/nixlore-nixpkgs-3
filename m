@@ -1,23 +1,15 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: fix missing app icon and name when running under Wayland
-Date: Sat, 31 Aug 2019 09:26:20 +0000
-Message-ID: <67732.rc319717649@nixpkgs.nixlore.dev>
-In-Reply-To: <67732.rc319584858@nixpkgs.nixlore.dev>
-References: <67732@nixpkgs.nixlore.dev> <67732.rc319584858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_lwt: 4.1.0 -> 4.2.1
+Date: Sat, 31 Aug 2019 09:33:05 +0000
+Message-ID: <67816.c526816304@nixpkgs.nixlore.dev>
+In-Reply-To: <67816@nixpkgs.nixlore.dev>
+References: <67816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67732#discussion_r319717649
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67816#issuecomment-526816304
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-> @@ -1,6 +1,6 @@
-> -{ stdenv, mkDerivation, fetchurl, cmake, ninja, coin3d, xercesc, ode, eigen, qt5, opencascade-occt, gts
-> -, hdf5, vtk, medfile, zlib, python3Packages, swig, gfortran, libXmu
-> -, soqt, libf2c, libGLU, makeWrapper, pkgconfig
-> +{ stdenv, mkDerivation, fetchurl, fetchpatch, cmake, ninja, coin3d, xercesc, ode
-> +, eigen, qt5, opencascade-occt, gts, hdf5, vtk, medfile, zlib, python3Packages
-
-Right you are. Updated.
+`nix-shell -p nix-review --run "nix-review wip"` was successful on my machine too
