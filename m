@@ -1,15 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /boot/config.txt related questions for Raspberry Pi
-Date: Sat, 31 Aug 2019 09:53:19 +0000
-Message-ID: <67792.c526817570@nixpkgs.nixlore.dev>
-In-Reply-To: <67792@nixpkgs.nixlore.dev>
-References: <67792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update
+Date: Sat, 31 Aug 2019 09:53:51 +0000
+Message-ID: <67823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67792#issuecomment-526817570
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67823
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried using overlays on a RPI3 but did not succeed so far on aarch64. My understanding is that the overlay feature, as it works flawlessly in raspian or arch, is only supported by the 32bit raspberrypi Linux kernel right now. I tried to compile a new device tree (with dtc) on aarch64 by including/merging the required overlays but this just left me with a kernel that didn't boot. I would be awesome to have that feature in NixOS at some point.
+###### Motivation for this change
+
+Regular update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67823
+base-commit: 5fd022d65c9c41db3799293676d13be3f19592a1
