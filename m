@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandelbulber: init at 2.20
-Date: Sun, 01 Sep 2019 19:08:13 +0000
-Message-ID: <66390.rc319771528@nixpkgs.nixlore.dev>
-In-Reply-To: <66390@nixpkgs.nixlore.dev>
-References: <66390@nixpkgs.nixlore.dev>
+Subject: Re: Python virtualenv not working because of sys.prefix mismatch
+Date: Sun, 01 Sep 2019 19:53:09 +0000
+Message-ID: <66366.c526948074@nixpkgs.nixlore.dev>
+In-Reply-To: <66366@nixpkgs.nixlore.dev>
+References: <66366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66390#discussion_r319771528
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-526948074
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mandelbulber2/default.nix b/pkgs/applications/graphics/mandelbulber2/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +        "$out/share/mandelbulber2/examples/Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/Construct by Ectoplaz 2.fract" \
-> +        "$out/share/mandelbulber2/data/mandelbulber_1.21_defaults.fract" \
-> +        "$out/share/doc/mandelbulber2/NEWS"; do
-> +      substituteInPlace "$f" --replace "/usr" "$out"
-> +    done
-> +  '';
-> +
-> +  meta = with lib; {
-
-@KoviRobi sorry I seem to have forgotten to ask you to provide a value for `meta.platforms`.
+I was able to do a cheap workaround by copying `sitecustomize.py` from the system python lib dir into the virtualenv.
