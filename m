@@ -1,17 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zlib: enable check and parallel building
-Date: Sun, 01 Sep 2019 02:33:59 +0000
-Message-ID: <62025.r282325560@nixpkgs.nixlore.dev>
-In-Reply-To: <62025@nixpkgs.nixlore.dev>
-References: <62025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ircdHybrid: 8.2.24 -> 8.2.25
+Date: Sun, 01 Sep 2019 02:58:55 +0000
+Message-ID: <61843.c526881445@nixpkgs.nixlore.dev>
+In-Reply-To: <61843@nixpkgs.nixlore.dev>
+References: <61843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62025#pullrequestreview-282325560
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61843#issuecomment-526881445
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: disassembler <disassembler@users.noreply.github.com>
+Hm, no idea by now… (in particular, no idea if just dropping all the deprecated options is a good idea)
