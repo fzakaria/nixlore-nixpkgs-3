@@ -1,45 +1,37 @@
-From: "justinwoo" <moomoowoo@gmail.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] purescript: 0.13.0 -> 0.13.3
-Date: Sun, 01 Sep 2019 10:56:59 +0000
-Message-ID: <67875.patch.632d0c8a7e67@nixpkgs.nixlore.dev>
-In-Reply-To: <67875@nixpkgs.nixlore.dev>
-References: <67875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.wsmatrix: new package
+Date: Sun, 01 Sep 2019 10:58:10 +0000
+Message-ID: <67876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67875/commits/632d0c8a7e670ea5b067d68059befe47397f7ba4
-X-GitHub-Login: justinwoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67876
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/compilers/purescript/purescript/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add the wsmatrix extension to Ghome Shell (compatible with v3.32):
 
-diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
-index d25cd9fee770..7a6778216873 100644
---- a/pkgs/development/compilers/purescript/purescript/default.nix
-+++ b/pkgs/development/compilers/purescript/purescript/default.nix
-@@ -18,19 +18,19 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "purescript";
--  version = "0.13.0";
-+  version = "0.13.3";
- 
-   src =
-     if stdenv.isDarwin
-     then
-     fetchurl {
-       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/macos.tar.gz";
--      sha256 = "0xpisy38gj6fgyyzm6fdl0v819dhjmil4634xxangvhvs7jf5il0";
-+      sha256 = "04ylhqadj7wnclhiar9il6fkrxmh9qkz6fpas7z3b37w4qg0gshl";
-     }
-     else
-     fetchurl {
-       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/linux64.tar.gz";
--      sha256 = "06g5q69yv6c3alq9vr8zjqqzamlii7xf6vj9j52akjq5lww214ba";
-+      sha256 = "1xcn694qfql87pdjh09hhvfvpakzxb2hagss61vh9msqq3s96l3z";
-     };
- 
- 
+- https://extensions.gnome.org/extension/1485/workspace-matrix/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67876
+base-commit: d9db65ce4bf93bc09dee106e6f4c60a78d816b21
