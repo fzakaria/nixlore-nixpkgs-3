@@ -1,31 +1,41 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/redis: unbreak module, add test
-Date: Sun, 01 Sep 2019 11:57:53 +0000
-Message-ID: <67845.rc319756372@nixpkgs.nixlore.dev>
-In-Reply-To: <67845.rc319745795@nixpkgs.nixlore.dev>
-References: <67845@nixpkgs.nixlore.dev> <67845.rc319745795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qolibri: 2018-11-14 -> 2019-07-22
+Date: Sun, 01 Sep 2019 11:59:25 +0000
+Message-ID: <67882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67845#discussion_r319756372
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67882
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-> @@ -285,6 +285,13 @@ with lib;
-> [...]
->  
-> +    # Redis
-> +    (mkRemovedOptionModule [ "services" "redis" "user" ] "The redis module now is hardcoded to the redis user.")
-> +    (mkRemovedOptionModule [ "services" "redis" "dbpath" ] "The redis module now uses /var/lib/redis as data directory.")
-> +    (mkRemovedOptionModule [ "services" "redis" "dbFilename" ] "The redis module now uses /var/lib/redis/dump.rdb as database dump location.")
-> +    (mkRemovedOptionModule [ "services" "redis" "appendOnlyFilename" ] "This option was never used.")
-> +    (mkRemovedOptionModule [ "services" "redis" "pidFile" ] "This option was removed.")
-> +
+###### Motivation for this change
 
-I don't think people care about the pidFile option, and appendOnlyFilename wasn't used at all.
+This update makes qolibri a lot more usable on hidpi displays.
 
-Some might care about user, dbpath and dbfilename, but only if they changed the defaults - we previously also used /var/lib/redis/dump.rdb by default, as the `redis` user.
+https://github.com/ludios/qolibri/compare/133a1c33e74d931ad54407f70d84a0016d96981f...b58f9838d39300cba444eba725a369181c5d746b
 
-So in that case, nix will complain during rebuild (don't just spin up an empty redis) and people will be able to move the `dump.rbd` file to the new location.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Built and tested on NixOS x86_64.
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67882
+base-commit: 93bf6e26485280e9cfe811e4e5b6f30673e31347
