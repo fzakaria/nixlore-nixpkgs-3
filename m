@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagecodecs-lite: init at 2019.4.20
-Date: Sun, 01 Sep 2019 01:53:52 +0000
-Message-ID: <62754.c526878908@nixpkgs.nixlore.dev>
-In-Reply-To: <62754@nixpkgs.nixlore.dev>
-References: <62754@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tasks/network-interfaces.nix:_Enable_ip=5Fforwa?= =?utf-8?q?rding_for_ipv4_and_p=E2=80=A6?=
+Date: Sun, 01 Sep 2019 02:13:56 +0000
+Message-ID: <62671.c526879726@nixpkgs.nixlore.dev>
+In-Reply-To: <62671@nixpkgs.nixlore.dev>
+References: <62671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62754#issuecomment-526878908
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62671#issuecomment-526879726
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tbenst maybe you can take a look at the failures when you get a chance.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/4
