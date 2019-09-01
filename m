@@ -1,27 +1,35 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebot: init at 4.8.5
-Date: Sun, 01 Sep 2019 20:51:30 +0000
-Message-ID: <67849.rc319774849@nixpkgs.nixlore.dev>
-In-Reply-To: <67849.rc319771530@nixpkgs.nixlore.dev>
-References: <67849@nixpkgs.nixlore.dev> <67849.rc319771530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] govc: 0.20.0 -> 0.21.0
+Date: Sun, 01 Sep 2019 20:54:20 +0000
+Message-ID: <67904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67849#discussion_r319774849
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67904
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +  buildPhase = '''';
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    cp -r lib/ jar/ $out/
-> +    mkdir -p $out/bin
-> +    # Keeping original location of 'filebot.sh' file relative to other files in the package due to assumptions in the script.
-> +    cp filebot.sh $out/filebot.sh
+###### Motivation for this change
 
-Great idea! I'm onto it
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @nicknovitski
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67904
+base-commit: c2fc61c5f70b5157ac470169662268fce951eb60
