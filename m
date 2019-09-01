@@ -1,39 +1,57 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "Jonas Nick" <jonasd.nick@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clightning: 0.7.1 -> 0.7.2.1
-Date: Sun, 01 Sep 2019 16:47:09 +0000
-Message-ID: <67891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clightning: 0.7.1 -> 0.7.2.1
+Date: Sun, 01 Sep 2019 16:47:10 +0000
+Message-ID: <67891.patch.f74070baf51a@nixpkgs.nixlore.dev>
+In-Reply-To: <67891@nixpkgs.nixlore.dev>
+References: <67891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67891/commits/f74070baf51a14ccd34cb6b4c475358f4ce0b634
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-new release!
-
-Supercedes/ Closes #67763
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jonasnick @mmahut
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67891
-base-commit: 15f3e4eb814e7701492762326ebcfc8b21543a4d
+ pkgs/applications/blockchains/clightning.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/clightning.nix b/pkgs/applications/blockchains/clightning.nix
+index a8846431f1ef..b20a6b3e8aa8 100644
+--- a/pkgs/applications/blockchains/clightning.nix
++++ b/pkgs/applications/blockchains/clightning.nix
+@@ -4,17 +4,19 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   pname = "clightning";
+-  version = "0.7.1";
++  version = "0.7.2.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/ElementsProject/lightning/releases/download/v${version}/clightning-v${version}.zip";
+-    sha256 = "557be34410f27a8d55d9f31a40717a8f5e99829f2bd114c24e7ca1dd5f6b7d85";
++    sha256 = "3be716948efc1208b5e6a41e3034e4e4eecc5abbdac769fd1d999a104ac3a2ec";
+   };
+ 
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [ autoconf autogen automake libtool pkgconfig which unzip ];
+-  buildInputs = [ sqlite gmp zlib python3 ];
++  buildInputs =
++    let py3 = python3.withPackages (p: [ p.Mako ]);
++    in [ sqlite gmp zlib py3 ];
+ 
+   makeFlags = [ "prefix=$(out) VERSION=v${version}" ];
+ 
+@@ -23,7 +25,10 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postPatch = ''
+-    patchShebangs tools/generate-wire.py
++    patchShebangs \
++      tools/generate-wire.py \
++      tools/update-mocks.sh \
++      tools/mockup.sh
+   '';
+ 
+   doCheck = false;
