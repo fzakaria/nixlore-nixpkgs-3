@@ -1,37 +1,31 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/redis: unbreak module, add test
-Date: Sun, 01 Sep 2019 11:53:23 +0000
-Message-ID: <67845.rc319756195@nixpkgs.nixlore.dev>
-In-Reply-To: <67845.rc319745840@nixpkgs.nixlore.dev>
-References: <67845@nixpkgs.nixlore.dev> <67845.rc319745840@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2019 11:57:53 +0000
+Message-ID: <67845.rc319756372@nixpkgs.nixlore.dev>
+In-Reply-To: <67845.rc319745795@nixpkgs.nixlore.dev>
+References: <67845@nixpkgs.nixlore.dev> <67845.rc319745795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67845#discussion_r319756195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67845#discussion_r319756372
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -8,7 +8,6 @@ let
->    condOption = name: value: if value != null then "${name} ${toString value}" else "";
+> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+> @@ -285,6 +285,13 @@ with lib;
+> [...]
 >  
->    redisConfig = pkgs.writeText "redis.conf" ''
-> -    pidfile ${cfg.pidFile}
+> +    # Redis
+> +    (mkRemovedOptionModule [ "services" "redis" "user" ] "The redis module now is hardcoded to the redis user.")
+> +    (mkRemovedOptionModule [ "services" "redis" "dbpath" ] "The redis module now uses /var/lib/redis as data directory.")
+> +    (mkRemovedOptionModule [ "services" "redis" "dbFilename" ] "The redis module now uses /var/lib/redis/dump.rdb as database dump location.")
+> +    (mkRemovedOptionModule [ "services" "redis" "appendOnlyFilename" ] "This option was never used.")
+> +    (mkRemovedOptionModule [ "services" "redis" "pidFile" ] "This option was removed.")
+> +
 
-So far, we did ran redis in non-daemonized mode, meaning it didn't create a pidfile if not explicitly told so (and I removed the line in the version you specified).
-In daemonized mode, it'll default to put it in `/run/redis.pid`, but won't complain if it can't at all.
+I don't think people care about the pidFile option, and appendOnlyFilename wasn't used at all.
 
-> If a pid file is specified, Redis writes it where specified at startup
-> and removes it at exit.
-> 
-> When the server runs non daemonized, no pid file is created if none is
-> specified in the configuration. When the server is daemonized, the pid file
-> is used even if not specified, defaulting to "/var/run/redis.pid".
-> 
-> Creating a pid file is best effort: if Redis is not able to create it
-> nothing bad happens, the server will start and run normally.
+Some might care about user, dbpath and dbfilename, but only if they changed the defaults - we previously also used /var/lib/redis/dump.rdb by default, as the `redis` user.
 
-As we don't need the pidfile to manage the service, I removed the nixos module option.
-
-I now hardcoded it to /run/redis/redis.pid (which is inside the RuntimeDirectory), enabled daemonizitation, and also enabled `Type=notify` support to signal readyness.
+So in that case, nix will complain during rebuild (don't just spin up an empty redis) and people will be able to move the `dump.rbd` file to the new location.
