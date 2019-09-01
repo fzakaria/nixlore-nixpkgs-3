@@ -1,10 +1,12 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-notes: add altcoins removal note
-Date: Sun, 01 Sep 2019 17:05:55 +0000
-Message-ID: <67892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-notes: add altcoins removal note
+Date: Sun, 01 Sep 2019 17:05:56 +0000
+Message-ID: <67892.patch.cec822a7bb3e@nixpkgs.nixlore.dev>
+In-Reply-To: <67892@nixpkgs.nixlore.dev>
+References: <67892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67892/commits/cec822a7bb3e8b83faebbe6e4f194cd03c2322cb
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,28 +20,26 @@ Related issue: #25025 [2]
 
 Suggested-by: @mmahut
 Signed-off-by: William Casarin <jb55@jb55.com>
-
-###### Motivation for this change
-Release notes for altcoins removal
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mmahut
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67892
-base-commit: 7f42adf7a2a6ab0f18dd441820f1089a7b2c0cfd
+ nixos/doc/manual/release-notes/rl-1909.xml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 3bb5bd84e0c9..a4419f1c8a17 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -628,6 +628,14 @@
+      </itemizedlist>
+     </para>
+    </listitem>
++   <listitem>
++     <para>
++       The <literal>altcoins</literal> categorization of packages has
++       been removed. You now access these packages at the top level,
++       ie. <literal>nix-shell -p dogecoin</literal> instead of
++       <literal>nix-shell -p altcoins.dogecoin</literal>, etc.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
