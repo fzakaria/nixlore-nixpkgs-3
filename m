@@ -1,27 +1,43 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
-Date: Sun, 01 Sep 2019 10:28:29 +0000
-Message-ID: <66274.rc319753092@nixpkgs.nixlore.dev>
-In-Reply-To: <66274.rc319752859@nixpkgs.nixlore.dev>
-References: <66274@nixpkgs.nixlore.dev> <66274.rc319752859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mandelbulber: init at 2.20
+Date: Sun, 01 Sep 2019 11:12:37 +0000
+Message-ID: <66390.rc319754646@nixpkgs.nixlore.dev>
+In-Reply-To: <66390@nixpkgs.nixlore.dev>
+References: <66390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r319753092
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66390#discussion_r319754646
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -401,81 +474,192 @@ in {
+> diff --git a/pkgs/applications/graphics/mandelbulber2/default.nix b/pkgs/applications/graphics/mandelbulber2/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +        message = "For local automatic database provisioning services.gitlab.user and services.gitlab.databaseUsername should be identical.";
-> +      }
-> +      {
-> +        assertion = (cfg.databaseHost != "") -> (cfg.databasePasswordFile != null);
-> +        message = "When services.gitlab.databaseHost is customized, services.gitlab.databasePasswordFile must be set!";
-> +      }
-> +      {
-> +        assertion = cfg.initialRootPasswordFile != null;
+> +                  else "qmake/mandelbulber.pro") ];
+> +
+> +  preBuild = ''
+> +      substituteInPlace "src/system.cpp" --replace "/usr" "$out"
+> +  '';
+> +
+> +  postFixup = ''
+> +    for f in \
 
-I did this because I find the generic message you get when you use an undefined parameter less helpful, but if you want them gone, I can remove them.
+Thank you for the packaging!
+
+Could you also patch these three example files?
+
+```
+/nix/store/slc8qi79n23wsripnj5vgrwjr9ylb8sm-mandelbulber2-2.19# rg /usr
+[...]
+
+share/mandelbulber2/examples/gradients - reflectance and transparency.fract
+14:file_background /usr/share/mandelbulber2/textures/background3.jpg;
+
+share/mandelbulber2/examples/gradients - specular highlights.fract
+12:file_background /usr/share/mandelbulber2/textures/background3.jpg;
+
+share/mandelbulber2/examples/transparency reflectance roughness textures.fract
+14:file_background /usr/share/mandelbulber2/textures/background3.jpg;
+```
