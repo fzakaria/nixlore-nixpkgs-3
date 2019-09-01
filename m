@@ -1,15 +1,15 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/deluge: fix directory creation errors
-Date: Sun, 01 Sep 2019 15:16:21 +0000
-Message-ID: <67888.c526927384@nixpkgs.nixlore.dev>
-In-Reply-To: <67888@nixpkgs.nixlore.dev>
-References: <67888@nixpkgs.nixlore.dev>
+Subject: Re: please create a "fetchgitee"
+Date: Sun, 01 Sep 2019 15:17:27 +0000
+Message-ID: <67883.c526927481@nixpkgs.nixlore.dev>
+In-Reply-To: <67883@nixpkgs.nixlore.dev>
+References: <67883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67888#issuecomment-526927384
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67883#issuecomment-526927481
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! Can we still depend on using `/var/lib/deluge` as a storage for scripts, keys/secrets and other non-Nixified files if it is not created as a home directory?
+It is fairly new, but seems to be getting a lot of traction in China because of trade wars. Just flagging.
