@@ -1,24 +1,37 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlrobs: init at tip
-Date: Sun, 01 Sep 2019 19:42:34 +0000
-Message-ID: <67897.rc319772635@nixpkgs.nixlore.dev>
-In-Reply-To: <67897.patch.ab5502241782@nixpkgs.nixlore.dev>
-References: <67897@nixpkgs.nixlore.dev> <67897.patch.ab5502241782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] materia-theme: 20190315 -> 20190831
+Date: Sun, 01 Sep 2019 20:02:48 +0000
+Message-ID: <67900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67897#discussion_r319772635
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67900
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/wlrobs.nix b/pkgs/applications/video/obs-studio/wlrobs.nix
-> @@ -0,0 +1,36 @@
-> +# We don't have a wrapper which can supply obs-studio plugins so you have to
-> +# somewhat manually install this:
-> +
-> +# nix-env -f . -iA wlrobs
-> +# mkdir -p ~/.config/obs-studio/plugins
-> +# ln -s ~/.nix-profile/share/obs/obs-plugins/wlrobs ~/.config/obs-studio/plugins/
+###### Motivation for this change
 
-Suggestion: some packages put this kind of useful information in `meta.longDescription` so that it is displayed on the online package search page, for example.
+Update to version [20190831](https://github.com/nana-4/materia-theme/releases/tag/v20190831)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67900
+base-commit: ea34c61c0f1e8541de506ce627816c02c066a3f8
