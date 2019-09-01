@@ -1,23 +1,25 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/redis: unbreak module, add test
-Date: Sun, 01 Sep 2019 06:51:36 +0000
-Message-ID: <67845.rc319745731@nixpkgs.nixlore.dev>
-In-Reply-To: <67845.patch.ff2fd6c4e572@nixpkgs.nixlore.dev>
-References: <67845@nixpkgs.nixlore.dev> <67845.patch.ff2fd6c4e572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
+Date: Sun, 01 Sep 2019 06:54:15 +0000
+Message-ID: <67667.rc319745789@nixpkgs.nixlore.dev>
+In-Reply-To: <67667.rc319703965@nixpkgs.nixlore.dev>
+References: <67667@nixpkgs.nixlore.dev> <67667.rc319703965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67845#discussion_r319745731
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#discussion_r319745789
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -218,7 +187,7 @@ in
->      };
->  
->      users.users.redis =
-> -      { name = cfg.user;
-> +      { name = "redis";
+> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+> @@ -344,6 +346,21 @@ in
+>                in case multiple languages must be supported.
+>              '';
+>            };
+> +
+> +          emoji = mkOption {
+> +            type = types.listOf types.str;
+> +            default = ["Noto Color Emoji"];
 
-`name` doesn't need to be set here. AFAIK, it's implied by `users.users.redis`.
+The order is listed here https://gitlab.freedesktop.org/fontconfig/fontconfig/commit/c41c9220181b203d1cf1f6435f6e3735cb7c84ac
