@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] v2ray: init at 4.21.3
-Date: Sat, 31 Aug 2019 22:06:47 +0000
-Message-ID: <66089.c526868625@nixpkgs.nixlore.dev>
-In-Reply-To: <66089@nixpkgs.nixlore.dev>
-References: <66089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ectool: init at 4.9
+Date: Sun, 01 Sep 2019 01:12:32 +0000
+Message-ID: <66494.c526877308@nixpkgs.nixlore.dev>
+In-Reply-To: <66494@nixpkgs.nixlore.dev>
+References: <66494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66089#issuecomment-526868625
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66494#issuecomment-526877308
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I will replace this with a PR merging all coreboot util packages into one for easier maintenance in the future.
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/51
+That's great @petabyteboy :sparkles:
