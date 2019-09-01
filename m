@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-cli: init at 1.4.0
-Date: Sun, 01 Sep 2019 03:57:19 +0000
-Message-ID: <67865.c526883932@nixpkgs.nixlore.dev>
-In-Reply-To: <67865@nixpkgs.nixlore.dev>
-References: <67865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
+Date: Sun, 01 Sep 2019 04:12:55 +0000
+Message-ID: <67667.c526884551@nixpkgs.nixlore.dev>
+In-Reply-To: <67667@nixpkgs.nixlore.dev>
+References: <67667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67865#issuecomment-526883932
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#issuecomment-526884551
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build diesel-cli
+Rebase as the release notes are quickly getting conflicts.
