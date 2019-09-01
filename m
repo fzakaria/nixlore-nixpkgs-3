@@ -1,15 +1,24 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-notes: add altcoins removal note
-Date: Sun, 01 Sep 2019 20:14:18 +0000
-Message-ID: <67892.merged.1567368858@nixpkgs.nixlore.dev>
-In-Reply-To: <67892@nixpkgs.nixlore.dev>
-References: <67892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlrobs: init at tip
+Date: Sun, 01 Sep 2019 20:16:12 +0000
+Message-ID: <67897.rc319773788@nixpkgs.nixlore.dev>
+In-Reply-To: <67897.rc319772635@nixpkgs.nixlore.dev>
+References: <67897@nixpkgs.nixlore.dev> <67897.rc319772635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67892
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67897#discussion_r319773788
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a36b2925a5082e821ad80b3a7bfedcc6e488b91c.
+> diff --git a/pkgs/applications/video/obs-studio/wlrobs.nix b/pkgs/applications/video/obs-studio/wlrobs.nix
+> @@ -0,0 +1,36 @@
+> +# We don't have a wrapper which can supply obs-studio plugins so you have to
+> +# somewhat manually install this:
+> +
+> +# nix-env -f . -iA wlrobs
+> +# mkdir -p ~/.config/obs-studio/plugins
+> +# ln -s ~/.nix-profile/share/obs/obs-plugins/wlrobs ~/.config/obs-studio/plugins/
+
+SGTM, I've transferred this information into `longDescription`. It probably would not hurt to do the same for the other OBS plugin later on.
