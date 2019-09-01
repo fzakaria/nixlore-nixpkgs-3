@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Huddo121" <Huddo121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: remove pytest_xdist and fix the tests
-Date: Sun, 01 Sep 2019 03:17:48 +0000
-Message-ID: <66574.merged.1567307868@nixpkgs.nixlore.dev>
-In-Reply-To: <66574@nixpkgs.nixlore.dev>
-References: <66574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: add bs-platform
+Date: Sun, 01 Sep 2019 05:18:59 +0000
+Message-ID: <66914.c526887645@nixpkgs.nixlore.dev>
+In-Reply-To: <66914@nixpkgs.nixlore.dev>
+References: <66914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66574
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66914#issuecomment-526887645
+X-GitHub-Login: Huddo121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0eb0b742f0c56e9b069347f408c52dff9ab253bb.
+@marsam Argh, good spot, you're right, I just tried this out on my NixOS machine and it crapped out. I must have already had Ninja laying around when I first tried to nixify this. I've settled on using the JS ecosystem tools from within a nix-shell for now, I'll close this PR, as it seems like it might be tricky to deal with their `scripts/install.js` script and there's an alternative approach.
