@@ -1,19 +1,37 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "hce" <hce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.28.1 -> 0.29.0
-Date: Sun, 01 Sep 2019 14:26:16 +0000
-Message-ID: <67835.c526923569@nixpkgs.nixlore.dev>
-In-Reply-To: <67835@nixpkgs.nixlore.dev>
-References: <67835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] commandergenius 2.3.3 -> 2.3.5
+Date: Sun, 01 Sep 2019 14:32:47 +0000
+Message-ID: <67887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67835#issuecomment-526923569
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67887
+X-GitHub-Login: hce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The breakage in rules_haskell is due to c4813515ca34e7f2aef73280646c94c4c1b0eb86 which is already in nixpkgs master. So I now consider that my current PR (update to 0.29.0) is not worse than the current status of bazel in nixpkgs.
+###### Motivation for this change
 
-I'll try to fix rules_haskell later and see if the fix leads to a change in nixpkgs.
+Minor version bump that uses SDL2_ttf to display nicer UI texts
 
-@Profpatsch @kalbasit review please.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67887
+base-commit: 09340647918b70bda1b5168664ec405f2b7634a4
