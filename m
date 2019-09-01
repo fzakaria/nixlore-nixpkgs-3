@@ -1,40 +1,89 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sd-image: don't use installer.cloneConfig option that is not imported
-Date: Sun, 01 Sep 2019 19:06:20 +0000
-Message-ID: <67895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sd-image: don't use installer.cloneConfig option that is not imported
+Date: Sun, 01 Sep 2019 19:06:21 +0000
+Message-ID: <67895.patch.9e5aa25c538e@nixpkgs.nixlore.dev>
+In-Reply-To: <67895@nixpkgs.nixlore.dev>
+References: <67895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67895/commits/9e5aa25c538e411ee857847275b63ee4137ac3c6
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-`sd-image.nix` does not import `clone-config.nix`, so the `installer.cloneConfig` option does not exist when `sd-image.nix` is imported on its own. The ability to do that is very useful for creating SD images for arbitrary NixOS configurations, rather than a generic installer image. Here is how I use this capability: https://github.com/lopsided98/nixos-config/blob/master/modules/local/machine/raspberry-pi.nix
-
-In the future, we might want to create a `installer-sd-image.nix` that imports `installation-device.nix` and sets `cloneConfig`, but for now I just moved the `cloneConfig` setting to each SD image module.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @flokli @samueldr
-
+This once again allows sd-image.nix to imported standalone to build SD images
+of arbitrary NixOS systems.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67895
-base-commit: 80bda4933272f7e244dc9702f39d18433988cdd0
+ nixos/doc/manual/configuration/profiles/clone-config.xml      | 2 +-
+ nixos/modules/installer/cd-dvd/sd-image-aarch64.nix           | 4 ++++
+ .../installer/cd-dvd/sd-image-armv7l-multiplatform.nix        | 4 ++++
+ nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix       | 4 ++++
+ nixos/modules/installer/cd-dvd/sd-image.nix                   | 4 ----
+ 5 files changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/configuration/profiles/clone-config.xml b/nixos/doc/manual/configuration/profiles/clone-config.xml
+index 21c4ea75d6dd..04fa1643d0fd 100644
+--- a/nixos/doc/manual/configuration/profiles/clone-config.xml
++++ b/nixos/doc/manual/configuration/profiles/clone-config.xml
+@@ -16,6 +16,6 @@
+   On images where the installation media also becomes an installation target,
+   copying over <literal>configuration.nix</literal> should be disabled by
+   setting <literal>installer.cloneConfig</literal> to <literal>false</literal>.
+-  This is already done in <literal>sd-image.nix</literal>.
++  For example, this is done in <literal>sd-image-aarch64.nix</literal>.
+  </para>
+ </section>
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
+index a9241870fa71..2d34406a0320 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
+@@ -59,4 +59,8 @@ in
+       ${extlinux-conf-builder} -t 3 -c ${config.system.build.toplevel} -d ./files/boot
+     '';
+   };
++
++  # the installation media is also the installation target,
++  # so we don't want to provide the installation configuration.nix.
++  installer.cloneConfig = false;
+ }
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
+index dab092415316..651d1a36dc11 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
+@@ -56,4 +56,8 @@ in
+       ${extlinux-conf-builder} -t 3 -c ${config.system.build.toplevel} -d ./files/boot
+     '';
+   };
++
++  # the installation media is also the installation target,
++  # so we don't want to provide the installation configuration.nix.
++  installer.cloneConfig = false;
+ }
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
+index 8c9090471dcd..2a131d9ce980 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
+@@ -45,4 +45,8 @@ in
+       ${extlinux-conf-builder} -t 3 -c ${config.system.build.toplevel} -d ./files/boot
+     '';
+   };
++
++  # the installation media is also the installation target,
++  # so we don't want to provide the installation configuration.nix.
++  installer.cloneConfig = false;
+ }
+diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
+index 34b95478944c..0a0150441554 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image.nix
+@@ -194,9 +194,5 @@ in
+         rm -f /nix-path-registration
+       fi
+     '';
+-
+-    # the installation media is also the installation target,
+-    # so we don't want to provide the installation configuration.nix.
+-    installer.cloneConfig = false;
+   };
+ }
