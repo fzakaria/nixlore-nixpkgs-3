@@ -1,39 +1,25 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postgresql-wal-receiver: remove restart limit
-Date: Sun, 01 Sep 2019 01:07:34 +0000
-Message-ID: <67857.patch.76cda8b4c076@nixpkgs.nixlore.dev>
-In-Reply-To: <67857@nixpkgs.nixlore.dev>
-References: <67857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
+Date: Sun, 01 Sep 2019 01:08:35 +0000
+Message-ID: <67667.rc319740380@nixpkgs.nixlore.dev>
+In-Reply-To: <67667.rc319703965@nixpkgs.nixlore.dev>
+References: <67667@nixpkgs.nixlore.dev> <67667.rc319703965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67857/commits/76cda8b4c076373cd2ec29de78400745aadd6700
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#discussion_r319740380
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-useful in case of network disruption
----
- nixos/modules/services/backup/postgresql-wal-receiver.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+> @@ -344,6 +346,21 @@ in
+>                in case multiple languages must be supported.
+>              '';
+>            };
+> +
+> +          emoji = mkOption {
+> +            type = types.listOf types.str;
+> +            default = ["Noto Color Emoji"];
 
-diff --git a/nixos/modules/services/backup/postgresql-wal-receiver.nix b/nixos/modules/services/backup/postgresql-wal-receiver.nix
-index d9a37037992e..3d9869d53431 100644
---- a/nixos/modules/services/backup/postgresql-wal-receiver.nix
-+++ b/nixos/modules/services/backup/postgresql-wal-receiver.nix
-@@ -169,13 +169,14 @@ in {
-     systemd.services = with attrsets; mapAttrs' (name: config: nameValuePair "postgresql-wal-receiver-${name}" {
-       description = "PostgreSQL WAL receiver (${name})";
-       wantedBy = [ "multi-user.target" ];
-+      startLimitIntervalSec = 0; # retry forever, useful in case of network disruption
- 
-       serviceConfig = {
-         User = "postgres";
-         Group = "postgres";
-         KillSignal = "SIGINT";
-         Restart = "always";
--        RestartSec = 30;
-+        RestartSec = 60;
-       };
- 
-       inherit (config) environment;
+So let's say the newer fontconfig gets merged, will the priority in the default config be higher but still lower than this? If so I'll make note of this in the issue tracker.
