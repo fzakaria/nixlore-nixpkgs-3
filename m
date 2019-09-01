@@ -1,23 +1,17 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] google-compute-config.nix: fix comments, update google-*.service units, fix paths in gce
-Date: Sat, 31 Aug 2019 23:49:35 +0000
-Message-ID: <67848.c526873598@nixpkgs.nixlore.dev>
-In-Reply-To: <67848@nixpkgs.nixlore.dev>
-References: <67848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notmuch: 0.28.4 -> 0.29.1 (and assorted fixes)
+Date: Sun, 01 Sep 2019 00:19:06 +0000
+Message-ID: <67844.c526875056@nixpkgs.nixlore.dev>
+In-Reply-To: <67844@nixpkgs.nixlore.dev>
+References: <67844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67848#issuecomment-526873598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67844#issuecomment-526875056
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also verified startup and shutdown scripts configured in metadata are properly executed:
+@puckipedia can you add a link to the release notes in the commit message bumping notmuch?
 
-```
-	metadata {
-        enable-oslogin = "TRUE"
-		startup-script = "echo METADATA > /var/lib/start.txt"
-		shutdown-script = "echo METADATA > /var/lib/stop.txt"
-	}
-```
+Can't comment on `notmuch-emacs-mua`, but otherwise looking good!
