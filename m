@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.28.1 -> 0.29.0
-Date: Sun, 01 Sep 2019 15:02:03 +0000
-Message-ID: <67835.c526926311@nixpkgs.nixlore.dev>
-In-Reply-To: <67835@nixpkgs.nixlore.dev>
-References: <67835@nixpkgs.nixlore.dev>
+Subject: Re: please create a "fetchgitee"
+Date: Sun, 01 Sep 2019 15:05:37 +0000
+Message-ID: <67883.c526926553@nixpkgs.nixlore.dev>
+In-Reply-To: <67883@nixpkgs.nixlore.dev>
+References: <67883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67835#issuecomment-526926311
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67883#issuecomment-526926553
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel bazel.tests
+Not sure it makes sense to add such a function if nothing in Nixpkgs needs it.
