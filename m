@@ -1,15 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pikepdf: 1.1.0 -> 1.6.2, pybind11: 2.2.4 -> 2.3.0
-Date: Sun, 01 Sep 2019 04:31:38 +0000
-Message-ID: <67853.merged.1567312298@nixpkgs.nixlore.dev>
-In-Reply-To: <67853@nixpkgs.nixlore.dev>
-References: <67853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-watch: init at 7.2.1
+Date: Sun, 01 Sep 2019 04:37:57 +0000
+Message-ID: <67815.r282327393@nixpkgs.nixlore.dev>
+In-Reply-To: <67815@nixpkgs.nixlore.dev>
+References: <67815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67853
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67815#pullrequestreview-282327393
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3104cb28673c96d0614abe71ecddbcaff3a1d4c0.
+Approved.
+
+Built and tested on NixOS x86_64, `cargo watch` seems to work fine.
+
+LGTM even without the `darwin` support, which could be added later.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
