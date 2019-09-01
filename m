@@ -1,43 +1,15 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/deluge: fix directory creation errors
-Date: Sun, 01 Sep 2019 14:35:59 +0000
-Message-ID: <67888.patch.c6b3ed4bfcf2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/deluge: fix directory creation errors
+Date: Sun, 01 Sep 2019 14:36:28 +0000
+Message-ID: <67888.c526924344@nixpkgs.nixlore.dev>
 In-Reply-To: <67888@nixpkgs.nixlore.dev>
 References: <67888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67888/commits/c6b3ed4bfcf28622d450df66bcc5f9d019489b3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67888#issuecomment-526924344
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/deluge.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
-index 48ec4d692e2f..d8810a4481b1 100644
---- a/nixos/modules/services/torrent/deluge.nix
-+++ b/nixos/modules/services/torrent/deluge.nix
-@@ -173,7 +173,11 @@ in {
-     # Provide a default set of `extraPackages`.
-     services.deluge.extraPackages = with pkgs; [ unzip gnutar xz p7zip bzip2 ];
- 
--    systemd.tmpfiles.rules = [ "d '${configDir}' 0770 ${cfg.user} ${cfg.group}" ]
-+    systemd.tmpfiles.rules = [
-+      "d '${cfg.dataDir}' 0770 ${cfg.user} ${cfg.group}"
-+      "d '${cfg.dataDir}/.config' 0770 ${cfg.user} ${cfg.group}"
-+      "d '${cfg.dataDir}/.config/deluge' 0770 ${cfg.user} ${cfg.group}"
-+    ]
-     ++ optional (cfg.config ? "download_location")
-       "d '${cfg.config.download_location}' 0770 ${cfg.user} ${cfg.group}"
-     ++ optional (cfg.config ? "torrentfiles_location")
-@@ -237,7 +241,6 @@ in {
-         group = cfg.group;
-         uid = config.ids.uids.deluge;
-         home = cfg.dataDir;
--        createHome = true;
-         description = "Deluge Daemon user";
-       };
-     };
+@GrahamcOfBorg test deluge
