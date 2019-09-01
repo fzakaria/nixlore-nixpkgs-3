@@ -1,46 +1,43 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/deluge: fix directory creation errors
-Date: Sun, 01 Sep 2019 14:35:58 +0000
-Message-ID: <67888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/deluge: fix directory creation errors
+Date: Sun, 01 Sep 2019 14:35:59 +0000
+Message-ID: <67888.patch.c6b3ed4bfcf2@nixpkgs.nixlore.dev>
+In-Reply-To: <67888@nixpkgs.nixlore.dev>
+References: <67888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67888/commits/c6b3ed4bfcf28622d450df66bcc5f9d019489b3f
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Directory creation errors exist in the `deluge` module currently because of the `systemd` `tmpfiles.d` rules.
-
-Summary of the problem:
-- the module creates `cfg.dataDir` to be owned by `cfg.user`
-- the module then attempts to create `${cfg.dataDir}/.config/deluge` to be owned by `cfg.user`
-- `tmpfiles.d` notices that `${cfg.dataDir}/.config` doesn't exist exist but is required... with no rule specified `tmpfiles.d` is forced to create the directory with `root` ownership (the default)
-- `tmpfiles.d` then attempts to create `${cfg.dataDir}/.config/deluge` to be owned by `cfg.user` which is considered unsafe because... `tmpfiles.d` won't create ownership hierarchies like this
-
-People who wish to utilize `tmpfiles.d` need to keep this in mind.
-
-NOTE: This PR is meant as a replacement for #67852.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @gleber @bricewge
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67888
-base-commit: 09340647918b70bda1b5168664ec405f2b7634a4
+ nixos/modules/services/torrent/deluge.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
+index 48ec4d692e2f..d8810a4481b1 100644
+--- a/nixos/modules/services/torrent/deluge.nix
++++ b/nixos/modules/services/torrent/deluge.nix
+@@ -173,7 +173,11 @@ in {
+     # Provide a default set of `extraPackages`.
+     services.deluge.extraPackages = with pkgs; [ unzip gnutar xz p7zip bzip2 ];
+ 
+-    systemd.tmpfiles.rules = [ "d '${configDir}' 0770 ${cfg.user} ${cfg.group}" ]
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' 0770 ${cfg.user} ${cfg.group}"
++      "d '${cfg.dataDir}/.config' 0770 ${cfg.user} ${cfg.group}"
++      "d '${cfg.dataDir}/.config/deluge' 0770 ${cfg.user} ${cfg.group}"
++    ]
+     ++ optional (cfg.config ? "download_location")
+       "d '${cfg.config.download_location}' 0770 ${cfg.user} ${cfg.group}"
+     ++ optional (cfg.config ? "torrentfiles_location")
+@@ -237,7 +241,6 @@ in {
+         group = cfg.group;
+         uid = config.ids.uids.deluge;
+         home = cfg.dataDir;
+-        createHome = true;
+         description = "Deluge Daemon user";
+       };
+     };
