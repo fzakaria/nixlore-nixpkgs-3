@@ -1,46 +1,46 @@
-From: "Hans-Christian Esperer" <hc@hcesperer.org>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commandergenius 2.3.3 -> 2.3.5
-Date: Sun, 01 Sep 2019 14:32:48 +0000
-Message-ID: <67887.patch.0dbad02e4534@nixpkgs.nixlore.dev>
-In-Reply-To: <67887@nixpkgs.nixlore.dev>
-References: <67887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/deluge: fix directory creation errors
+Date: Sun, 01 Sep 2019 14:35:58 +0000
+Message-ID: <67888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67887/commits/0dbad02e4534f674264dc2156da8a479b104c0c0
-X-GitHub-Login: hce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67888
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/commandergenius/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Directory creation errors exist in the `deluge` module currently because of the `systemd` `tmpfiles.d` rules.
 
-diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
-index 56164cfc017f..825cdb45502e 100644
---- a/pkgs/games/commandergenius/default.nix
-+++ b/pkgs/games/commandergenius/default.nix
-@@ -1,19 +1,19 @@
--{ stdenv, fetchFromGitLab, SDL2, SDL2_image, pkgconfig
-+{ stdenv, fetchFromGitLab, SDL2, SDL2_image, SDL2_ttf, pkgconfig
- , libvorbis, libGL, boost, cmake, zlib, curl, SDL2_mixer, python3
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "commandergenius";
--  version = "2.3.3";
-+  version = "2.3.5";
- 
-   src = fetchFromGitLab {
-     owner = "Dringgstein";
-     repo = "Commander-Genius";
-     rev = "v${version}";
--    sha256 = "04nb23wwvc3yywz3cr6gvn02fa7psfs22ssg4wk12s08z1azvz3h";
-+    sha256 = "0z8w73qcqb3nbpmh0jcfmac4zxrs41pdsnrbhhlvaawhsl1124yn";
-   };
- 
--  buildInputs = [ SDL2 SDL2_image SDL2_mixer libGL boost libvorbis zlib curl python3 ];
-+  buildInputs = [ SDL2 SDL2_image SDL2_ttf SDL2_mixer libGL boost libvorbis zlib curl python3 ];
- 
-   preConfigure = ''
-     export cmakeFlags="$cmakeFlags -DCMAKE_INSTALL_PREFIX=$out -DSHAREDIR=$out/share"
+Summary of the problem:
+- the module creates `cfg.dataDir` to be owned by `cfg.user`
+- the module then attempts to create `${cfg.dataDir}/.config/deluge` to be owned by `cfg.user`
+- `tmpfiles.d` notices that `${cfg.dataDir}/.config` doesn't exist exist but is required... with no rule specified `tmpfiles.d` is forced to create the directory with `root` ownership (the default)
+- `tmpfiles.d` then attempts to create `${cfg.dataDir}/.config/deluge` to be owned by `cfg.user` which is considered unsafe because... `tmpfiles.d` won't create ownership hierarchies like this
+
+People who wish to utilize `tmpfiles.d` need to keep this in mind.
+
+NOTE: This PR is meant as a replacement for #67852.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @gleber @bricewge
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67888
+base-commit: 09340647918b70bda1b5168664ec405f2b7634a4
