@@ -1,27 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/fontconfig: Allow setting default emoji font
-Date: Sun, 01 Sep 2019 01:06:58 +0000
-Message-ID: <67667.rc319740363@nixpkgs.nixlore.dev>
-In-Reply-To: <67667.rc319736708@nixpkgs.nixlore.dev>
-References: <67667@nixpkgs.nixlore.dev> <67667.rc319736708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/postgresql-wal-receiver: remove restart limit
+Date: Sun, 01 Sep 2019 01:07:33 +0000
+Message-ID: <67857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67667#discussion_r319740363
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67857
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-> @@ -591,6 +591,26 @@
-> [...]
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     Using <option>fonts.enableDefaultFonts</option> adds a default emoji font <literal>noto-fonts-emoji</literal>.
-> +     <itemizedlist>
-> +      <para>Users of the following options will have this enabled by default:</para>
-> +      <listitem>
-> +       <para><option>services.xserver.enable</option></para>
+###### Motivation for this change
 
-From a quick rg no, this has to be enabled manually along with the desktopManager.
+This removes the limit on restart attempts on the `postgresql-wal-receiver` service.
+This limit isn't desirable on a backup service which should automatically restart after some long network disruption for instance.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67857
+base-commit: d835da5ee9970616171b7e685a9ca0ecad0190c4
