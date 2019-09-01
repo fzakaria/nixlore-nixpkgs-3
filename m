@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Harmonize Gnome3 Defaults
-Date: Sun, 01 Sep 2019 01:17:26 +0000
-Message-ID: <67522.rc319740489@nixpkgs.nixlore.dev>
-In-Reply-To: <67522.rc319736617@nixpkgs.nixlore.dev>
-References: <67522@nixpkgs.nixlore.dev> <67522.rc319736617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: Add system.copySystemConfiguration = true
+Date: Sun, 01 Sep 2019 02:21:39 +0000
+Message-ID: <67475.c526880064@nixpkgs.nixlore.dev>
+In-Reply-To: <67475@nixpkgs.nixlore.dev>
+References: <67475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522#discussion_r319740489
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67475#issuecomment-526880064
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-> @@ -57,6 +57,64 @@
-> [...]
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +      The GNOME 3 desktop manager module sports an interface to enable/disable core services, applications, and optional GNOME packages
-> +      like games.
-> +      <itemizedlist>
-> +      <para>This can be achieved with the following options which the desktop manager default enables</para>
-> +      <listitem><para><link linkend="opt-services.gnome3.core-os-services.enable"><literal>services.gnome3.core-os-services.enable</literal></link></para></listitem>
-
-Doesn't appear so.
+I'm not a fan of protecting users from themselves. We have rollbacks, people can use version control for their nixos configs. I don't see much benefit in adding this option, and as @grahamc said above, it creates a false sense of security that their configs are backed up when really it's just configuration.nix, which I try to encourage people to keep as minimal as possible (ideally just imports) e.g. https://github.com/disassembler/network/blob/master/machines/irkutsk.nix is the configuration.nix I symlink for my main laptop.
