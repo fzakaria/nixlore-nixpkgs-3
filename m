@@ -1,40 +1,15 @@
-From: "Yann Hodique" <yann.hodique@gmail.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] govc: 0.20.0 -> 0.21.0
-Date: Sun, 01 Sep 2019 20:54:21 +0000
-Message-ID: <67904.patch.94387290a3f1@nixpkgs.nixlore.dev>
-In-Reply-To: <67904@nixpkgs.nixlore.dev>
-References: <67904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebot: init at 4.8.5
+Date: Sun, 01 Sep 2019 21:30:22 +0000
+Message-ID: <67849.c526954434@nixpkgs.nixlore.dev>
+In-Reply-To: <67849@nixpkgs.nixlore.dev>
+References: <67849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67904/commits/94387290a3f1d7b9bdb69fc3e5a2102db1831540
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67849#issuecomment-526954434
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/govc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/virtualization/govc/default.nix b/pkgs/tools/virtualization/govc/default.nix
-index 0d239547752a..b53c211d379f 100644
---- a/pkgs/tools/virtualization/govc/default.nix
-+++ b/pkgs/tools/virtualization/govc/default.nix
-@@ -2,7 +2,7 @@
-   
- buildGoPackage rec {
-   pname = "govc";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   goPackagePath = "github.com/vmware/govmomi";
- 
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "vmware";
-     repo = "govmomi";
--    sha256 = "16pgjhlps21vk3cb5h2y0b6skq095rd8kl0618rwrz84chdnzahk";
-+    sha256 = "0mig8w0szxqcii3gihrsm8n8hzziq9l6axc5z32nw9kiy9bi4130";
-   };
- 
-   meta = {
+@symphorien Addressed your comments, PTAL
