@@ -1,37 +1,33 @@
-From: "marzipankaiser" <marzipankaiser@users.noreply.github.com>
+From: =?utf-8?q?Marcial_Gai=C3=9Fert?= <gaisseml@studi.informatik.uni-stuttgart.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] caffeine-ng: use python3 and some other improvements
-Date: Sun, 01 Sep 2019 18:38:09 +0000
-Message-ID: <67894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] caffeine-ng: do not run tests
+Date: Sun, 01 Sep 2019 18:38:10 +0000
+Message-ID: <67894.patch.fc78d8e0a7b6@nixpkgs.nixlore.dev>
+In-Reply-To: <67894@nixpkgs.nixlore.dev>
+References: <67894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67894/commits/fc78d8e0a7b6bbb4425f14661c780799148434b8
 X-GitHub-Login: marzipankaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Using python3 is recommended by upstream, using python2 is not officially supported.
-Edit: After the review by @flokli, some other improvements were incorporated (cleaned up dependencies)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+There are no tests anyway. Not finding the tests results in build
+failures if using Python 3.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67894
-base-commit: ce37819c8b536ab8dd7bd8fea507913d52aeb97d
+ pkgs/tools/X11/caffeine-ng/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
+index 57f32ed82250..93f180df52be 100644
+--- a/pkgs/tools/X11/caffeine-ng/default.nix
++++ b/pkgs/tools/X11/caffeine-ng/default.nix
+@@ -18,6 +18,8 @@ pythonPackages.buildPythonApplication rec {
+     setproctitle setuptools setuptools_scm wheel
+   ];
+ 
++  doCheck = false; # There are no tests.
++
+   postBuild = ''
+     mkdir -p $out/share
+     cp -r share $out/
