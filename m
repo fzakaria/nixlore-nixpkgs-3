@@ -1,37 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] materia-theme: 20190315 -> 20190831
-Date: Sun, 01 Sep 2019 20:02:48 +0000
-Message-ID: <67900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] materia-theme: 20190315 -> 20190831
+Date: Sun, 01 Sep 2019 20:02:49 +0000
+Message-ID: <67900.patch.0ad44f80ad1b@nixpkgs.nixlore.dev>
+In-Reply-To: <67900@nixpkgs.nixlore.dev>
+References: <67900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67900/commits/0ad44f80ad1ba25f3a2128201446aa6bb58ddd07
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [20190831](https://github.com/nana-4/materia-theme/releases/tag/v20190831)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67900
-base-commit: ea34c61c0f1e8541de506ce627816c02c066a3f8
+ pkgs/data/themes/materia-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/materia-theme/default.nix b/pkgs/data/themes/materia-theme/default.nix
+index ccdd1067302e..9e69d78933b9 100644
+--- a/pkgs/data/themes/materia-theme/default.nix
++++ b/pkgs/data/themes/materia-theme/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "materia-theme";
+-  version = "20190315";
++  version = "20190831";
+ 
+   src = fetchFromGitHub {
+     owner = "nana-4";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fpipwvwxjiriqhysqgx51rnax73hyd5jkyxhc2g3y73s5r2xq82";
++    sha256 = "19b2wyq38wj3id0an47jln1y3zp5ih3kbrgmfpjp6bbdrmfcyccf";
+   };
+ 
+   nativeBuildInputs = [ glib libxml2 bc ];
