@@ -1,21 +1,36 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: 0.13.0 -> 0.13.3
-Date: Sun, 01 Sep 2019 23:05:34 +0000
-Message-ID: <67875.r282365001@nixpkgs.nixlore.dev>
-In-Reply-To: <67875@nixpkgs.nixlore.dev>
-References: <67875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nfpm: 0.12.0 -> 0.13.0
+Date: Sun, 01 Sep 2019 23:22:17 +0000
+Message-ID: <67911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67875#pullrequestreview-282365001
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67911
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM
+###### Motivation for this change
+Changelog: https://github.com/goreleaser/nfpm/releases/tag/v0.13.0
+###### Things done
 
-I built it and ran it locally.  Everything worked fine.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67911
+base-commit: 9b13731b72d643a4d8297488823c0ed115bf3c4f
