@@ -1,38 +1,39 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/postgresql-wal-receiver: remove restart limit
-Date: Sun, 01 Sep 2019 01:07:33 +0000
-Message-ID: <67857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/postgresql-wal-receiver: remove restart limit
+Date: Sun, 01 Sep 2019 01:07:34 +0000
+Message-ID: <67857.patch.76cda8b4c076@nixpkgs.nixlore.dev>
+In-Reply-To: <67857@nixpkgs.nixlore.dev>
+References: <67857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67857/commits/76cda8b4c076373cd2ec29de78400745aadd6700
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This removes the limit on restart attempts on the `postgresql-wal-receiver` service.
-This limit isn't desirable on a backup service which should automatically restart after some long network disruption for instance.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+useful in case of network disruption
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67857
-base-commit: d835da5ee9970616171b7e685a9ca0ecad0190c4
+ nixos/modules/services/backup/postgresql-wal-receiver.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/backup/postgresql-wal-receiver.nix b/nixos/modules/services/backup/postgresql-wal-receiver.nix
+index d9a37037992e..3d9869d53431 100644
+--- a/nixos/modules/services/backup/postgresql-wal-receiver.nix
++++ b/nixos/modules/services/backup/postgresql-wal-receiver.nix
+@@ -169,13 +169,14 @@ in {
+     systemd.services = with attrsets; mapAttrs' (name: config: nameValuePair "postgresql-wal-receiver-${name}" {
+       description = "PostgreSQL WAL receiver (${name})";
+       wantedBy = [ "multi-user.target" ];
++      startLimitIntervalSec = 0; # retry forever, useful in case of network disruption
+ 
+       serviceConfig = {
+         User = "postgres";
+         Group = "postgres";
+         KillSignal = "SIGINT";
+         Restart = "always";
+-        RestartSec = 30;
++        RestartSec = 60;
+       };
+ 
+       inherit (config) environment;
