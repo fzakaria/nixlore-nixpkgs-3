@@ -1,41 +1,53 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "tscholak" <tscholak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_cron: 1.1.4 -> 1.2.0
-Date: Sun, 01 Sep 2019 21:54:52 +0000
-Message-ID: <67909.patch.15f38453c4d7@nixpkgs.nixlore.dev>
-In-Reply-To: <67909@nixpkgs.nixlore.dev>
-References: <67909@nixpkgs.nixlore.dev>
+Subject: Re: overriding cabal in ghc
+Date: Sun, 01 Sep 2019 22:16:54 +0000
+Message-ID: <67761.c526958017@nixpkgs.nixlore.dev>
+In-Reply-To: <67761@nixpkgs.nixlore.dev>
+References: <67761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67909/commits/15f38453c4d7e5460f65ea0ccca2c81aaacf0e1a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67761#issuecomment-526958017
+X-GitHub-Login: tscholak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/citusdata/pg_cron/releases/tag/v1.2.0
----
- pkgs/servers/sql/postgresql/ext/pg_cron.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi, yes, I can confirm that cabal 3 and the current HIE from @Infinisil's all-hies don't work together.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_cron.nix b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
-index 15d670171899..1e5824d60d85 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_cron.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pg_cron";
--  version = "1.1.4";
-+  version = "1.2.0";
- 
-   buildInputs = [ postgresql ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner  = "citusdata";
-     repo   = pname;
-     rev    = "refs/tags/v${version}";
--    sha256 = "0wkqgrm3v999hjcc82h24jv1pib6f6bw8jsv83hgk6g3iv6xsjg9";
-+    sha256 = "1hkrk6jxl20k2b0ngchblwkrzigl77jaq1gvininp4yhjdlgaks8";
-   };
- 
-   installPhase = ''
+I'm trying to add cabal-install 2.4.1.0 to my overlays in configuration.nix, but I don't know how to do this for haskell packages.
+So far I've got this pulled out out of a previous hackage-packages.nix file:
+```
+{ mkDerivation, array, async, base, base16-bytestring, binary
+, bytestring, Cabal, containers, cryptohash-sha256, deepseq
+, directory, echo, edit-distance, filepath, hackage-security
+, hashable, HTTP, mtl, network, network-uri, parsec, pretty
+, process, random, resolv, stdenv, stm, tar, text, time, unix, zip-archive
+, zlib
+}:
+mkDerivation {
+  pname = "cabal-install";
+  version = "2.4.1.0";
+  sha256 = "1b91rcs00wr5mf55c6xl8hrxmymlq72w71qm5r0q4j869asv5g39";
+  revision = "3";
+  editedCabalFile = "1mnm6mfrgavq3blvkm3wz45pqrj10apjihg1g9cds58qp19m9r1h";
+  isLibrary = false;
+  isExecutable = true;
+  setupHaskellDepends = [ base Cabal filepath process ];
+  executableHaskellDepends = [
+    array async base base16-bytestring binary bytestring Cabal
+    containers cryptohash-sha256 deepseq directory echo edit-distance
+    filepath hackage-security hashable HTTP mtl network network-uri
+    parsec pretty process random resolv stm tar text time unix
+    zip-archive zlib
+  ];
+  doCheck = false;
+  postInstall = ''
+    mkdir $out/etc
+    mv bash-completion $out/etc/bash_completion.d
+  '';
+  description = "The command-line interface for Cabal and Hackage";
+  license = stdenv.lib.licenses.bsd3;
+  maintainers = with stdenv.lib.maintainers; [ peti ];
+}
+```
+How would I add this to the `nixpkgs.overlays` section in configuration.nix?
