@@ -1,15 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgraph: 0.8.2 -> 1.0.17
-Date: Sun, 01 Sep 2019 06:37:18 +0000
-Message-ID: <67863.merged.1567319838@nixpkgs.nixlore.dev>
-In-Reply-To: <67863@nixpkgs.nixlore.dev>
-References: <67863@nixpkgs.nixlore.dev>
+Subject: mac os x gitkraken support
+Date: Sun, 01 Sep 2019 06:49:14 +0000
+Message-ID: <67867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67863
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67867
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7a856e4c5773e9dbdd2d725a26cd99a0102c7ff.
+**Project description**
+
+`gitkraken` is already on linux
+
+currently there is no mac support
+
+**Metadata**
+
+* homepage URL: https://www.gitkraken.com/
+* source URL: https://www.gitkraken.com/download/mac
+* license: proprietary
+* platforms: windows/mac/linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67867
