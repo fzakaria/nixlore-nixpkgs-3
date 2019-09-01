@@ -1,139 +1,142 @@
 From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@klandest.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ma1sd: init at 2.1.1
-Date: Sun, 01 Sep 2019 15:01:46 +0000
-Message-ID: <67890.patch.ce587047e63e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/mxisd: add support for ma1sd
+Date: Sun, 01 Sep 2019 15:01:47 +0000
+Message-ID: <67890.patch.176b1aeb4ee1@nixpkgs.nixlore.dev>
 In-Reply-To: <67890@nixpkgs.nixlore.dev>
 References: <67890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67890/commits/ce587047e63ea6c44b55d915af4863d41d985b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67890/commits/176b1aeb4ee17f6ab7d5bb9275514d900e848ec1
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ma1sd is a fork of mxisd which is already packaged
-but EOL.
+both servers only differ slighly so the module
+can be reused
 ---
- pkgs/servers/ma1sd/0001-gradle.patch | 20 ++++++++
- pkgs/servers/ma1sd/default.nix       | 70 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 +
- 3 files changed, 92 insertions(+)
- create mode 100644 pkgs/servers/ma1sd/0001-gradle.patch
- create mode 100644 pkgs/servers/ma1sd/default.nix
+ nixos/modules/services/networking/mxisd.nix | 33 +++++++++++++++------
+ nixos/tests/mxisd.nix                       | 12 +++++++-
+ 2 files changed, 35 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/ma1sd/0001-gradle.patch b/pkgs/servers/ma1sd/0001-gradle.patch
-new file mode 100644
-index 000000000000..0980ec9a5df8
---- /dev/null
-+++ b/pkgs/servers/ma1sd/0001-gradle.patch
-@@ -0,0 +1,20 @@
-+--- a/build.gradle	2019-09-01 16:17:17.815513296 +0200
-++++ b/build.gradle	2019-09-01 16:21:14.688832785 +0200
-+@@ -73,7 +73,7 @@
-+ 
-+ buildscript {
-+     repositories {
-+-        jcenter()
-++REPLACE
-+     }
-+ 
-+     dependencies {
-+@@ -83,7 +83,7 @@
-+ }
-+ 
-+ repositories {
-+-    jcenter()
-++REPLACE
-+ }
-+ 
-+ dependencies {
-diff --git a/pkgs/servers/ma1sd/default.nix b/pkgs/servers/ma1sd/default.nix
-new file mode 100644
-index 000000000000..f35bc3bb3024
---- /dev/null
-+++ b/pkgs/servers/ma1sd/default.nix
-@@ -0,0 +1,70 @@
-+{ stdenv, fetchFromGitHub, jre, git, gradle_5, perl, makeWrapper }:
-+
-+let
-+  name = "ma1sd-${version}";
-+  version = "2.1.1";
-+  rev = "a112a5e57cb38ad282939d2dcb9c1476e038af39";
-+
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "ma1uta";
-+    repo = "ma1sd";
-+    sha256 = "1qibn6m6mvxwnbiypxlgkaqg6in358vkf0q47410rv1dx1gjcnv5";
-+  };
-+
-+
-+  deps = stdenv.mkDerivation {
-+    name = "${name}-deps";
-+    inherit src;
-+    nativeBuildInputs = [ gradle_5 perl git ];
-+
-+    buildPhase = ''
-+      export MA1SD_BUILD_VERSION=${rev}
-+      export GRADLE_USER_HOME=$(mktemp -d);
-+      gradle --no-daemon build -x test
-+    '';
-+
-+    # perl code mavenizes pathes (com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar -> com/squareup/okio/okio/1.13.0/okio-1.13.0.jar)
-+    installPhase = ''
-+      find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
-+        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
-+        | sh
-+    '';
-+
-+    dontStrip = true;
-+
-+    outputHashAlgo = "sha256";
-+    outputHashMode = "recursive";
-+    outputHash = "1w9cxq0rlzyh7bzqr3v3vn2cjhpn7hhc5lk9qzwj7sdj4jn2qxq6";
-+  };
-+
-+in
-+stdenv.mkDerivation {
-+  inherit name src version;
-+  nativeBuildInputs = [ gradle_5 perl makeWrapper ];
-+  buildInputs = [ jre ];
-+
-+  patches = [ ./0001-gradle.patch ];
-+
-+  buildPhase = ''
-+    export MA1SD_BUILD_VERSION=${rev}
-+    export GRADLE_USER_HOME=$(mktemp -d)
-+
-+    sed -ie "s#REPLACE#mavenLocal(); maven { url '${deps}' }#g" build.gradle
-+    gradle --offline --no-daemon build -x test
-+  '';
-+
-+  installPhase = ''
-+    install -D build/libs/source.jar $out/lib/ma1sd.jar
-+    makeWrapper ${jre}/bin/java $out/bin/ma1sd --add-flags "-jar $out/lib/ma1sd.jar"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "a federated matrix identity server; fork of mxisd";
-+    homepage = https://github.com/ma1uta/ma1sd;
-+    license = licenses.agpl3;
-+    maintainers = with maintainers; [ mguentner ];
-+    platforms = platforms.all;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67a338e5a793..9bcf5ab52919 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4331,6 +4331,8 @@ in
+diff --git a/nixos/modules/services/networking/mxisd.nix b/nixos/modules/services/networking/mxisd.nix
+index 02e89f441b34..a3d61922e578 100644
+--- a/nixos/modules/services/networking/mxisd.nix
++++ b/nixos/modules/services/networking/mxisd.nix
+@@ -3,6 +3,15 @@
+ with lib;
  
-   kzipmix = pkgsi686Linux.callPackage ../tools/compression/kzipmix { };
- 
-+  ma1sd = callPackage ../servers/ma1sd { };
+ let
 +
-   mailcatcher = callPackage ../development/web/mailcatcher { };
++  isMa1sd =
++    package:
++    lib.hasPrefix "ma1sd" package.name;
++
++  isMxisd =
++    package:
++    lib.hasPrefix "mxisd" package.name;
++
+   cfg = config.services.mxisd;
  
-   makebootfat = callPackage ../tools/misc/makebootfat { };
+   server = optionalAttrs (cfg.server.name != null) { inherit (cfg.server) name; }
+@@ -12,37 +21,41 @@ let
+     matrix.domain = cfg.matrix.domain;
+     key.path = "${cfg.dataDir}/signing.key";
+     storage = {
+-      provider.sqlite.database = "${cfg.dataDir}/mxisd.db";
++      provider.sqlite.database = if isMa1sd cfg.package
++                                 then "${cfg.dataDir}/ma1sd.db"
++                                 else "${cfg.dataDir}/mxisd.db";
+     };
+   } // optionalAttrs (server != {}) { inherit server; };
+ 
+   # merges baseConfig and extraConfig into a single file
+   fullConfig = recursiveUpdate baseConfig cfg.extraConfig;
+ 
+-  configFile = pkgs.writeText "mxisd-config.yaml" (builtins.toJSON fullConfig);
++  configFile = if isMa1sd cfg.package
++               then pkgs.writeText "ma1sd-config.yaml" (builtins.toJSON fullConfig)
++               else pkgs.writeText "mxisd-config.yaml" (builtins.toJSON fullConfig);
+ 
+ in {
+   options = {
+     services.mxisd = {
+-      enable = mkEnableOption "mxisd matrix federated identity server";
++      enable = mkEnableOption "matrix federated identity server";
+ 
+       package = mkOption {
+         type = types.package;
+         default = pkgs.mxisd;
+         defaultText = "pkgs.mxisd";
+-        description = "The mxisd package to use";
++        description = "The mxisd/ma1sd package to use";
+       };
+ 
+       dataDir = mkOption {
+         type = types.str;
+         default = "/var/lib/mxisd";
+-        description = "Where data mxisd uses resides";
++        description = "Where data mxisd/ma1sd uses resides";
+       };
+ 
+       extraConfig = mkOption {
+         type = types.attrs;
+         default = {};
+-        description = "Extra options merged into the mxisd configuration";
++        description = "Extra options merged into the mxisd/ma1sd configuration";
+       };
+ 
+       matrix = {
+@@ -62,7 +75,7 @@ in {
+           type = types.nullOr types.str;
+           default = null;
+           description = ''
+-            Public hostname of mxisd, if different from the Matrix domain.
++            Public hostname of mxisd/ma1sd, if different from the Matrix domain.
+           '';
+         };
+ 
+@@ -103,11 +116,13 @@ in {
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+ 
+-      serviceConfig = {
++      serviceConfig = let
++        executable = if isMa1sd cfg.package then "ma1sd" else "mxisd";
++      in {
+         Type = "simple";
+         User = "mxisd";
+         Group = "mxisd";
+-        ExecStart = "${cfg.package}/bin/mxisd -c ${configFile}";
++        ExecStart = "${cfg.package}/bin/${executable} -c ${configFile}";
+         WorkingDirectory = cfg.dataDir;
+         Restart = "on-failure";
+       };
+diff --git a/nixos/tests/mxisd.nix b/nixos/tests/mxisd.nix
+index 3d03a5a53e38..0039256f5861 100644
+--- a/nixos/tests/mxisd.nix
++++ b/nixos/tests/mxisd.nix
+@@ -10,12 +10,22 @@ import ./make-test.nix ({ pkgs, ... } : {
+       services.mxisd.enable = true;
+       services.mxisd.matrix.domain = "example.org";
+     };
++
++    server_ma1sd = args : {
++      services.mxisd.enable = true;
++      services.mxisd.matrix.domain = "example.org";
++      services.mxisd.package = pkgs.ma1sd;
++    };
+   };
+ 
+   testScript = ''
+     startAll;
+     $server_mxisd->waitForUnit("mxisd.service");
+     $server_mxisd->waitForOpenPort(8090);
+-    $server_mxisd->succeed("curl -Ssf \"http://127.0.0.1:8090/_matrix/identity/api/v1\"")
++    $server_mxisd->succeed("curl -Ssf \"http://127.0.0.1:8090/_matrix/identity/api/v1\"");
++    $server_ma1sd->waitForUnit("mxisd.service");
++    $server_ma1sd->waitForOpenPort(8090);
++    $server_ma1sd->succeed("curl -Ssf \"http://127.0.0.1:8090/_matrix/identity/api/v1\"")
++
+   '';
+ })
