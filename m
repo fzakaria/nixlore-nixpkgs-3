@@ -1,27 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/redis: unbreak module, add test
-Date: Sun, 01 Sep 2019 01:11:20 +0000
-Message-ID: <67845.rc319740412@nixpkgs.nixlore.dev>
-In-Reply-To: <67845.patch.ff2fd6c4e572@nixpkgs.nixlore.dev>
-References: <67845@nixpkgs.nixlore.dev> <67845.patch.ff2fd6c4e572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: remove dependencies on local-fs.target
+Date: Sun, 01 Sep 2019 01:12:02 +0000
+Message-ID: <67858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67845#discussion_r319740412
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67858
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -50,15 +50,9 @@ in
-> [...]
-> -        default = "redis";
-> -        description = "User account under which Redis runs.";
-> -      };
-> -
->        pidFile = mkOption {
->          type = types.path;
-> -        default = "/var/lib/redis/redis.pid";
-> +        default = "/run/redis/redis.pid";
+Since https://github.com/NixOS/nixpkgs/pull/61321, local-fs.target is
+part of sysinit.target again, meaning units without
+DefaultDependencies=no will automatically depend on it, and the manual
+set dependencies can be dropped.
 
-I suggest removing the `pidFile` option entirely as there is no code to ensure the directory exists or the `redis` user has permissions to write there, which could also cause breakage.
+###### Motivation for this change
+There's still a lot of now-redundant dependencies on `local-fs.target` in the NixOS module system.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67858
+base-commit: 7f42adf7a2a6ab0f18dd441820f1089a7b2c0cfd
