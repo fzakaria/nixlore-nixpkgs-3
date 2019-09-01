@@ -1,81 +1,37 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: meson: cross-compilation breaks when not using callPackage
-Date: Sun, 01 Sep 2019 11:30:56 +0000
-Message-ID: <67880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.trezor: fix typo (pyarg vs pyargs)
+Date: Sun, 01 Sep 2019 11:42:33 +0000
+Message-ID: <67881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67880
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67881
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Cross-compilation will break for derivations that depend on Meson unless wrapped in `callPackage`. Derivations that use `callPackage` work fine.
+This PR fixes typo in the package definition which is causing the build to fail.
 
-**To Reproduce**
+###### Things done
 
-Create `default.nix`:
-```
-let
-  pkgs = (import <nixpkgs> {}).pkgsCross.musl64;
-in
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-with pkgs;
+###### Notify maintainers
 
-stdenv.mkDerivation {
-  name = "example";
-  nativeBuildInputs = [ meson ninja ];
-}
-```
-Run `nix-build`. It will fail with:
-```
-error: attribute 'targetPlatform' missing, at /nix/store/jc62lsfijc5qab87yrbi6aag67jd0lr8-source/pkgs/development/tools/build-managers/meson/default.nix:82:17
-```
-Which points to: https://github.com/NixOS/nixpkgs/blob/8de795e22f026a75fceecd1792ced68cbf046e45/pkgs/development/tools/build-managers/meson/default.nix#L82
-
-**Expected behavior**
-
-If you modify `default.nix` to wrap derivation in `callPackage`, like this, you can successfully cross-compile a package that depends on Meson:
-```
-let
-  pkgs = (import <nixpkgs> {}).pkgsCross.musl64;
-in
-
-with pkgs;
-
-callPackage ({ stdenv, fetchFromGitHub, meson, ninja }: stdenv.mkDerivation {
-  name = "example";
-  # This can be any Meson project, providing one without deps as an example:
-  src = fetchFromGitHub {
-    owner = "transumption-unstable";
-    repo = "subnetgen";
-    rev = "f386dacfb54db2302c0b6905edfd486e94adf42c";
-    sha256 = "0szsmzgsrkkm56d37qp9inj06ik71hkn64fnims2wjn9izk3fpq2";
-  };
-  nativeBuildInputs = [ meson ninja ];
-}) {}
-```
-**Additional context**
-
-Seems that `targetPackages.stdenv.targetPlatform` is missing for `pkgsCross.*` unless using `callPackage`. I wonder if it's always true that `stdenv.targetPlatform == targetPackages.stdenv.targetPlatform`.
-
-**Metadata**
-
-Reproducible in the latest `nixos-unstable`:
-```nix
-import (fetchTarball {
-  url = "https://github.com/NixOS/nixpkgs/tarball/8d1510abfb592339e13ce8f6db6f29c1f8b72924";
-  sha256 = "0i4jscq2qy2vn9kr8ix9gr8ncf9dss24y09jrqhlpcpryi4i98dc";
-})
-```
-Maintainer information:
-```yaml
-attribute: meson
-module:
-```
-cc @jtojnar @Ericson2314
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67880
+GitHub: https://github.com/NixOS/nixpkgs/pull/67881
+base-commit: 3057b03c7ccab29ead64c14c53fc777a1d286821
