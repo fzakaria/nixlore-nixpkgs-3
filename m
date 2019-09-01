@@ -1,37 +1,46 @@
-From: "hce" <hce@users.noreply.github.com>
+From: "Hans-Christian Esperer" <hc@hcesperer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] commandergenius 2.3.3 -> 2.3.5
-Date: Sun, 01 Sep 2019 14:32:47 +0000
-Message-ID: <67887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] commandergenius 2.3.3 -> 2.3.5
+Date: Sun, 01 Sep 2019 14:32:48 +0000
+Message-ID: <67887.patch.0dbad02e4534@nixpkgs.nixlore.dev>
+In-Reply-To: <67887@nixpkgs.nixlore.dev>
+References: <67887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67887/commits/0dbad02e4534f674264dc2156da8a479b104c0c0
 X-GitHub-Login: hce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor version bump that uses SDL2_ttf to display nicer UI texts
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67887
-base-commit: 09340647918b70bda1b5168664ec405f2b7634a4
+ pkgs/games/commandergenius/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
+index 56164cfc017f..825cdb45502e 100644
+--- a/pkgs/games/commandergenius/default.nix
++++ b/pkgs/games/commandergenius/default.nix
+@@ -1,19 +1,19 @@
+-{ stdenv, fetchFromGitLab, SDL2, SDL2_image, pkgconfig
++{ stdenv, fetchFromGitLab, SDL2, SDL2_image, SDL2_ttf, pkgconfig
+ , libvorbis, libGL, boost, cmake, zlib, curl, SDL2_mixer, python3
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "commandergenius";
+-  version = "2.3.3";
++  version = "2.3.5";
+ 
+   src = fetchFromGitLab {
+     owner = "Dringgstein";
+     repo = "Commander-Genius";
+     rev = "v${version}";
+-    sha256 = "04nb23wwvc3yywz3cr6gvn02fa7psfs22ssg4wk12s08z1azvz3h";
++    sha256 = "0z8w73qcqb3nbpmh0jcfmac4zxrs41pdsnrbhhlvaawhsl1124yn";
+   };
+ 
+-  buildInputs = [ SDL2 SDL2_image SDL2_mixer libGL boost libvorbis zlib curl python3 ];
++  buildInputs = [ SDL2 SDL2_image SDL2_ttf SDL2_mixer libGL boost libvorbis zlib curl python3 ];
+ 
+   preConfigure = ''
+     export cmakeFlags="$cmakeFlags -DCMAKE_INSTALL_PREFIX=$out -DSHAREDIR=$out/share"
