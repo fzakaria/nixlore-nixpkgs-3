@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zlib: enable check and parallel building
-Date: Sun, 01 Sep 2019 03:20:03 +0000
-Message-ID: <62025.merged.1567308003@nixpkgs.nixlore.dev>
-In-Reply-To: <62025@nixpkgs.nixlore.dev>
-References: <62025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.nixos: Expose configuration directly
+Date: Sun, 01 Sep 2019 10:25:40 +0000
+Message-ID: <62046.merged.1567333540@nixpkgs.nixlore.dev>
+In-Reply-To: <62046@nixpkgs.nixlore.dev>
+References: <62046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62025
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62046
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 11acf66e00170097a282dab2bcf1c11c6dc3787d.
+Merged into master as d9db65ce4bf93bc09dee106e6f4c60a78d816b21.
