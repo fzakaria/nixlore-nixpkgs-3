@@ -1,36 +1,33 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netatalk: fix build
-Date: Sun, 01 Sep 2019 20:06:08 +0000
-Message-ID: <67901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netatalk: fix build
+Date: Sun, 01 Sep 2019 20:06:09 +0000
+Message-ID: <67901.patch.5306d4ed63eb@nixpkgs.nixlore.dev>
+In-Reply-To: <67901@nixpkgs.nixlore.dev>
+References: <67901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67901/commits/5306d4ed63eb0b20466187a51c4c11606ad696b3
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bundles a libevent version (2.0.18?) that is not openssl 1.1 compatible.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67901
-base-commit: ea34c61c0f1e8541de506ce627816c02c066a3f8
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6638473874f6..172f47a06b06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4938,7 +4938,9 @@ in
+ 
+   nestopia = callPackage ../misc/emulators/nestopia { };
+ 
+-  netatalk = callPackage ../tools/filesystems/netatalk { };
++  netatalk = callPackage ../tools/filesystems/netatalk {
++    openssl = openssl_1_0_2;
++  };
+ 
+   netcdf = callPackage ../development/libraries/netcdf { };
+ 
