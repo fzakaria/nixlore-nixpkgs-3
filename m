@@ -1,41 +1,43 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-exporters: fix user generation
-Date: Sun, 01 Sep 2019 11:03:41 +0000
-Message-ID: <67877.patch.7786d0718ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <67877@nixpkgs.nixlore.dev>
-References: <67877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Nim packages
+Date: Sun, 01 Sep 2019 11:04:26 +0000
+Message-ID: <67878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67877/commits/7786d0718ce064f54288969b1a3d5f1a0e5c9be6
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67878
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/exporters.nix     | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+##### Motivation for this change
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 2ab8910ff9db..b69310c34ff5 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -132,14 +132,10 @@ let
-     in
-     mkIf conf.enable {
-       warnings = conf.warnings or [];
--      users.users = (mkIf (conf.user == "${name}-exporter" && !enableDynamicUser) {
--        "${name}-exporter" = {
--          description = ''
--            Prometheus ${name} exporter service user
--          '';
--          isSystemUser = true;
--          inherit (conf) group;
--        };
-+      users.users."${name}-exporter" = (mkIf (conf.user == "${name}-exporter" && !enableDynamicUser) {
-+        description = "Prometheus ${name} exporter service user";
-+        isSystemUser = true;
-+        inherit (conf) group;
-       });
-       users.groups = (mkIf (conf.group == "${name}-exporter" && !enableDynamicUser) {
-         "${name}-exporter" = {};
+Repackage [NImble](https://github.com/nim-lang/nimble) packages using Nix.
+
+This is yet another `mkDerivation` wrapper for yet another programing language and package manager.
+
+A utility is provided at `nix-generate-from-nimble` for generating a JSON package description from Nimble metatdata and a skeleton `default.nix` file.
+
+The first example package is an interpreter for the [Spry](http://sprylang.se/) language.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @peterhoeg @dom96
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67878
+base-commit: d4283f47dca04ae5af0188b72c7f8d2b8e0cb7f1
