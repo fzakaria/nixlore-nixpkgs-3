@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ircdHybrid: 8.2.24 -> 8.2.25
-Date: Sun, 01 Sep 2019 02:13:58 +0000
-Message-ID: <61843.c526879731@nixpkgs.nixlore.dev>
-In-Reply-To: <61843@nixpkgs.nixlore.dev>
-References: <61843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zlib: enable check and parallel building
+Date: Sun, 01 Sep 2019 02:33:59 +0000
+Message-ID: <62025.r282325560@nixpkgs.nixlore.dev>
+In-Reply-To: <62025@nixpkgs.nixlore.dev>
+References: <62025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61843#issuecomment-526879731
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62025#pullrequestreview-282325560
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-in-distress/3604/4
+Reviewed-by: disassembler <disassembler@users.noreply.github.com>
