@@ -1,27 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tacacs+: init 4.0.4.28
-Date: Sun, 01 Sep 2019 07:28:45 +0000
-Message-ID: <64595.rc319746966@nixpkgs.nixlore.dev>
-In-Reply-To: <64595.rc319723884@nixpkgs.nixlore.dev>
-References: <64595@nixpkgs.nixlore.dev> <64595.rc319723884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q: init at 1.7.1
+Date: Sun, 01 Sep 2019 12:09:19 +0000
+Message-ID: <64785.c526913564@nixpkgs.nixlore.dev>
+In-Reply-To: <64785@nixpkgs.nixlore.dev>
+References: <64785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64595#discussion_r319746966
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64785#issuecomment-526913564
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/tacacs+/default.nix b/pkgs/servers/tacacs+/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ tcp_wrappers flex bison perl ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "TACACS+ authentication daemon";
-> +    homepage = "http://www.shrubbery.net/tac_plus/";
-> +    license = [ "cisco" ];
+@Taneb it seems like @FRidh wanted you to change the value of `pname` as well, if I'm not mistaken.
 
-Using `licenses.free` for this package.
+@FRidh @srhb after the change to `pname` are you happy to merge?
