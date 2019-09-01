@@ -1,22 +1,23 @@
 From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add FPGA tools nMigen and Glasgow
-Date: Sun, 01 Sep 2019 16:59:33 +0000
-Message-ID: <67827.rc319767594@nixpkgs.nixlore.dev>
-In-Reply-To: <67827.patch.70e50d4a18eb@nixpkgs.nixlore.dev>
-References: <67827@nixpkgs.nixlore.dev> <67827.patch.70e50d4a18eb@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2019 17:02:27 +0000
+Message-ID: <67827.r282352881@nixpkgs.nixlore.dev>
+In-Reply-To: <67827@nixpkgs.nixlore.dev>
+References: <67827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67827#discussion_r319767594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67827#pullrequestreview-282352881
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
-> @@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
->      substituteInPlace $out/bin/sby \
->        --replace "##yosys-sys-path##" \
->                  "sys.path += [p + \"/share/yosys/python3/\" for p in [\"$out\", \"${yosys}\"]]"
-> +    substituteInPlace $out/share/yosys/python3/sby_core.py \
+Approved.
 
-Sigh. I'm thinking we should really just patch the SymbiYosys build system at this point to make these parameters optional or more robust for discovery. (We can work something out and submit a PR to Clifford later, though)
+All the changes here look great as usual @emilazy, thank you! (though I haven't tested them all myself).
+
+Would you mind doing one thing: could we just flatten commit e9e73ab6ed321c33e3932b1f9c37519b86fde4b5 (`"nextpnr: fix build on clang/macOS"`) directly into ef19eba10e0b79e764dad6ea5a856d0114345058 (`"nextpnr: 2019.08.21 -> 2019.08.31"`) so that the update and fix are all-in-one? (I realize not everyone likes rebasing like this, but generally I prefer to avoid incurring commits for things that only strictly fix build breaks introduced by something else -- it makes `git bisect` for example more annoying to use.)
+
+But the actual changes themselves look fine. So let's go ahead and try to start getting borg to cycle things.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
