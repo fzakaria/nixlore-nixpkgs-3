@@ -1,27 +1,35 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebot: init at 4.8.5
-Date: Sun, 01 Sep 2019 19:08:14 +0000
-Message-ID: <67849.rc319771530@nixpkgs.nixlore.dev>
-In-Reply-To: <67849.patch.67cbdaed40cf@nixpkgs.nixlore.dev>
-References: <67849@nixpkgs.nixlore.dev> <67849.patch.67cbdaed40cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] h11: add pytest5 compatability
+Date: Sun, 01 Sep 2019 19:09:06 +0000
+Message-ID: <67896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67849#discussion_r319771530
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67896
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +  buildPhase = '''';
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    cp -r lib/ jar/ $out/
-> +    mkdir -p $out/bin
-> +    # Keeping original location of 'filebot.sh' file relative to other files in the package due to assumptions in the script.
-> +    cp filebot.sh $out/filebot.sh
+###### Motivation for this change
 
-To somewhat respect the FHS in $out, you could put everything in `$out/opt` and then link `$out/bin/filebot.sh` to `$out/opt/filebot.sh`.
+The `python37Packages.h11` build is currently failing.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67896
+base-commit: 80bda4933272f7e244dc9702f39d18433988cdd0
