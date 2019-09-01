@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_babl:_0.1.66_=E2=86=92_0.1.72?=
-Date: Sat, 31 Aug 2019 21:29:46 +0000
-Message-ID: <67416.c526866513@nixpkgs.nixlore.dev>
-In-Reply-To: <67416@nixpkgs.nixlore.dev>
-References: <67416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Harmonize Gnome3 Defaults
+Date: Sun, 01 Sep 2019 01:02:58 +0000
+Message-ID: <67522.rc319740315@nixpkgs.nixlore.dev>
+In-Reply-To: <67522.rc319736623@nixpkgs.nixlore.dev>
+References: <67522@nixpkgs.nixlore.dev> <67522.rc319736623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67416#issuecomment-526866513
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522#discussion_r319740315
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am away from computer. Could you please disable the tests for now? Will open an issue upstream when I get back.
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -57,6 +57,64 @@
+> [...]
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +      The GNOME 3 desktop manager module sports an interface to enable/disable core services, applications, and optional GNOME packages
+> +      like games.
+> +      <itemizedlist>
+> +      <para>This can be achieved with the following options which the desktop manager default enables</para>
+
+Oops, I'll express that they aren't
