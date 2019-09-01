@@ -1,35 +1,40 @@
-From: "sigma" <sigma@users.noreply.github.com>
+From: "Yann Hodique" <yann.hodique@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] govc: 0.20.0 -> 0.21.0
-Date: Sun, 01 Sep 2019 20:54:20 +0000
-Message-ID: <67904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] govc: 0.20.0 -> 0.21.0
+Date: Sun, 01 Sep 2019 20:54:21 +0000
+Message-ID: <67904.patch.94387290a3f1@nixpkgs.nixlore.dev>
+In-Reply-To: <67904@nixpkgs.nixlore.dev>
+References: <67904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67904/commits/94387290a3f1d7b9bdb69fc3e5a2102db1831540
 X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @nicknovitski
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67904
-base-commit: c2fc61c5f70b5157ac470169662268fce951eb60
+ pkgs/tools/virtualization/govc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/govc/default.nix b/pkgs/tools/virtualization/govc/default.nix
+index 0d239547752a..b53c211d379f 100644
+--- a/pkgs/tools/virtualization/govc/default.nix
++++ b/pkgs/tools/virtualization/govc/default.nix
+@@ -2,7 +2,7 @@
+   
+ buildGoPackage rec {
+   pname = "govc";
+-  version = "0.20.0";
++  version = "0.21.0";
+ 
+   goPackagePath = "github.com/vmware/govmomi";
+ 
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "vmware";
+     repo = "govmomi";
+-    sha256 = "16pgjhlps21vk3cb5h2y0b6skq095rd8kl0618rwrz84chdnzahk";
++    sha256 = "0mig8w0szxqcii3gihrsm8n8hzziq9l6axc5z32nw9kiy9bi4130";
+   };
+ 
+   meta = {
