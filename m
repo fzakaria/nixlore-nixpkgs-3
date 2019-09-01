@@ -1,63 +1,65 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-watch: enable for darwin
-Date: Sun, 01 Sep 2019 09:56:51 +0000
-Message-ID: <67873.patch.78d1b2d29e6c@nixpkgs.nixlore.dev>
-In-Reply-To: <67873@nixpkgs.nixlore.dev>
-References: <67873@nixpkgs.nixlore.dev>
+Subject: Enabling services.prometheus.exporters.node writes bad line to /etc/passwd
+Date: Sun, 01 Sep 2019 10:11:12 +0000
+Message-ID: <67874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67873/commits/78d1b2d29e6c64e78d423ddb718fb4451d462309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67874
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-watch/default.nix | 8 +++++---
- pkgs/top-level/all-packages.nix                     | 4 +++-
- 2 files changed, 8 insertions(+), 4 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/tools/rust/cargo-watch/default.nix b/pkgs/development/tools/rust/cargo-watch/default.nix
-index 3ffef315c317..5ea935babd19 100644
---- a/pkgs/development/tools/rust/cargo-watch/default.nix
-+++ b/pkgs/development/tools/rust/cargo-watch/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ stdenv, lib, rustPlatform, fetchFromGitHub, CoreServices }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-watch";
-@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1c3h9il3y0swvcdrrqgh5r7di522i1cc8zk1kfmx97chy8bhsqvg";
- 
-+  buildInputs = lib.optional stdenv.isDarwin CoreServices;
-+
-   # `test with_cargo` tries to call cargo-watch as a cargo subcommand
-   # (calling cargo-watch with command `cargo watch`)
-   checkPhase = "PATH=target/debug:$PATH cargo test";
-@@ -21,7 +23,7 @@ rustPlatform.buildRustPackage rec {
-     description = "A Cargo subcommand for watching over Cargo project's source";
-     homepage = https://github.com/passcod/cargo-watch;
-     license = licenses.cc0;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ xrelkd ];
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ xrelkd ivan ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c06d9aa50d4f..c2e866dbfa79 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8361,7 +8361,9 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
-   cargo-sweep = callPackage ../development/tools/rust/cargo-sweep { };
--  cargo-watch = callPackage ../development/tools/rust/cargo-watch { };
-+  cargo-watch = callPackage ../development/tools/rust/cargo-watch {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
-   cargo-xbuild = callPackage ../development/tools/rust/cargo-xbuild { };
-   cargo-generate = callPackage ../development/tools/rust/cargo-generate {
-     inherit (darwin.apple_sdk.frameworks) Security;
+Enabling prometheus-node-exporter with `services.prometheus.exporters.node.enable = true;` writes one or both of these lines to `/etc/passwd`:
+
+```
+:/var/empty:0::::
+```
+
+```
+:/var/empty:/run/current-system/sw/bin/nologin
+```
+
+and causes NixOS to show
+
+```
+activating the configuration...
+Argument "/run/current-system/sw/bin/nologin" isn't numeric in int at /nix/store/z9a0mg0qg4xhlih0wix950xgq285fbzh-update-users-groups.pl line 107.
+Use of uninitialized value in join or string at /nix/store/z9a0mg0qg4xhlih0wix950xgq285fbzh-update-users-groups.pl line 252.
+Use of uninitialized value in join or string at /nix/store/z9a0mg0qg4xhlih0wix950xgq285fbzh-update-users-groups.pl line 252.
+Use of uninitialized value in join or string at /nix/store/z9a0mg0qg4xhlih0wix950xgq285fbzh-update-users-groups.pl line 252.
+Use of uninitialized value in join or string at /nix/store/z9a0mg0qg4xhlih0wix950xgq285fbzh-update-users-groups.pl line 252.
+```
+
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. On NixOS master, set `services.prometheus.exporters.node.enable = true;` in configuration
+2. `nixos-rebuild switch`
+3. Observe bad line in `/etc/passwd` and warning from update-users-groups.pl
+
+**Additional context**
+
+I believe this regressed in #65810.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.69-hardened, NixOS, 19.09.git.4141df1 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+cc @WilliButz @cleverca22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67874
