@@ -1,22 +1,24 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onboard: Fix gobject-introspection
-Date: Sun, 01 Sep 2019 22:31:53 +0000
-Message-ID: <67884.rc319777608@nixpkgs.nixlore.dev>
-In-Reply-To: <67884.rc319774284@nixpkgs.nixlore.dev>
-References: <67884@nixpkgs.nixlore.dev> <67884.rc319774284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/system-config-printer: init
+Date: Sun, 01 Sep 2019 22:37:04 +0000
+Message-ID: <67585.c526959271@nixpkgs.nixlore.dev>
+In-Reply-To: <67585@nixpkgs.nixlore.dev>
+References: <67585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67884#discussion_r319777608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67585#issuecomment-526959271
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/onboard/default.nix b/pkgs/applications/misc/onboard/default.nix
-> @@ -91,6 +91,7 @@ in python3.pkgs.buildPythonApplication rec {
->      wrapGAppsHook
->      xorg.libXtst
->      xorg.libxkbfile
-> +    gobject-introspection # Temporary fix, see https://github.com/NixOS/nixpkgs/issues/56943
+cc @jtojnar.
 
-The issue is actually triggered preventing the setup hook from being ran because of strictDeps being used https://github.com/NixOS/nixpkgs/issues/56943#issuecomment-470059976.
+I'm realizing that this can either be used as a service or directly as the program (introducing the `system-config-printer` executable and xdg-autostart in the environment)
+
+Should I map the options like
+* `programs.system-config-printer.enable`
+* `services.system-config-printer.enable`
+
+Where `programs` enables the service and introduces it into `environment.systemPackages`?
+Or perhaps it's as a `service` but with an `enableGui` option.
