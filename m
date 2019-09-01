@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch: better integration with systemd
-Date: Sat, 31 Aug 2019 11:57:00 +0000
-Message-ID: <53033.c526824713@nixpkgs.nixlore.dev>
-In-Reply-To: <53033@nixpkgs.nixlore.dev>
-References: <53033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openvswitch: 2.5.4 -> 2.12.0
+Date: Sun, 01 Sep 2019 07:49:17 +0000
+Message-ID: <53032.c526896046@nixpkgs.nixlore.dev>
+In-Reply-To: <53032@nixpkgs.nixlore.dev>
+References: <53032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53033#issuecomment-526824713
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53032#issuecomment-526896046
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping up a level to @disassembler or @lheckemann :man_shrugging:
+Rebased to master and resolved conflicts.
+
+I can put myself as a maintainer if this helps!
