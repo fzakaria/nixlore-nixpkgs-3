@@ -1,29 +1,15 @@
-From: "b-m-f" <b-m-f@users.noreply.github.com>
+From: "rummik" <rummik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: owncloud-client and nextcloud-client prompt for password despite that the keyring is unlocked
-Date: Sat, 31 Aug 2019 18:01:22 +0000
-Message-ID: <38266.c526853255@nixpkgs.nixlore.dev>
-In-Reply-To: <38266@nixpkgs.nixlore.dev>
-References: <38266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: do not set ZSH prompt to the 'walters' style
+Date: Sun, 01 Sep 2019 00:26:11 +0000
+Message-ID: <38535.c526875360@nixpkgs.nixlore.dev>
+In-Reply-To: <38535@nixpkgs.nixlore.dev>
+References: <38535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38266#issuecomment-526853255
-X-GitHub-Login: b-m-f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#issuecomment-526875360
+X-GitHub-Login: rummik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to persist for me on 19.03. 
-
-```
-{ config, pkgs, ... }:
-{
-  services.gnome3.gnome-keyring.enable = true;
-  environment.systemPackages = with pkgs; [
-    nextcloud-client
-  ];
-}
-```
-
-Does unfortunately not work.
-
-Did you make any progress @caugner ?
+Additionally, it seems like the standard is for NixOS to not be opinionated -- or at least minimally opinionated -- in its default configurations, and this option seems highly opinionated
