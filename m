@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pikepdf build fails trying to download pytest from pypi
+Subject: Re: [PATCH 0/2] python3Packages.pikepdf: 1.1.0 -> 1.6.2, pybind11: 2.2.4 -> 2.3.0
 Date: Sun, 01 Sep 2019 04:31:38 +0000
-Message-ID: <67850.closed.1567312298@nixpkgs.nixlore.dev>
-In-Reply-To: <67850@nixpkgs.nixlore.dev>
-References: <67850@nixpkgs.nixlore.dev>
+Message-ID: <67853.merged.1567312298@nixpkgs.nixlore.dev>
+In-Reply-To: <67853@nixpkgs.nixlore.dev>
+References: <67853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67853
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 3104cb28673c96d0614abe71ecddbcaff3a1d4c0.
