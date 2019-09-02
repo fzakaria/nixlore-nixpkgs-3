@@ -1,38 +1,68 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] icestorm: use libftdi1 rather than libftdi
-Date: Mon, 02 Sep 2019 19:53:09 +0000
-Message-ID: <67961.patch.da52517f1d34@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nextpnr: (hopefully) fix build on Darwin
+Date: Mon, 02 Sep 2019 19:53:10 +0000
+Message-ID: <67961.patch.88617d3bd980@nixpkgs.nixlore.dev>
 In-Reply-To: <67961@nixpkgs.nixlore.dev>
 References: <67961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67961/commits/da52517f1d34856142a2795d3921c4b07bc4013a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67961/commits/88617d3bd9801b7407f29adbf1a5ae2c9bb444c7
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #67898, hopefully.
 ---
- pkgs/development/tools/icestorm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/nextpnr/default.nix | 8 ++++++--
+ pkgs/top-level/all-packages.nix                | 4 +++-
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/icestorm/default.nix b/pkgs/development/tools/icestorm/default.nix
-index adcacde14cf1..b3ce4f8f6a71 100644
---- a/pkgs/development/tools/icestorm/default.nix
-+++ b/pkgs/development/tools/icestorm/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub
--, pkgconfig, libftdi
-+, pkgconfig, libftdi1
- , python3, pypy3
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index 894ef8c45fa0..357f26cf3141 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -6,6 +6,7 @@
+ , enableGui ? true
+ , wrapQtAppsHook
+ , qtbase
++, OpenGL ? null
+ }:
  
- # PyPy yields large improvements in build time and runtime performance,
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+ let
+@@ -41,7 +42,10 @@ with stdenv; mkDerivation rec {
+       "-DSERIALIZE_CHIPDB=OFF"
+       # use PyPy for icestorm if enabled
+       "-DPYTHON_EXECUTABLE=${icestorm.pythonInterp}"
+-    ] ++ (lib.optional (!enableGui) "-DBUILD_GUI=OFF");
++    ]
++    ++ (lib.optional (!enableGui) "-DBUILD_GUI=OFF")
++    ++ (lib.optional (enableGui && stdenv.isDarwin)
++        "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks");
+ 
+   # Fix the version number. This is a bit stupid (and fragile) in practice
+   # but works ok. We should probably make this overrideable upstream.
+@@ -61,7 +65,7 @@ with stdenv; mkDerivation rec {
+     description = "Place and route tool for FPGAs";
+     homepage    = https://github.com/yosyshq/nextpnr;
+     license     = licenses.isc;
+-    platforms   = platforms.linux;
++    platforms   = platforms.all;
+     maintainers = with maintainers; [ thoughtpolice emily ];
    };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b574576b135..b4a9c68c1fe4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8265,7 +8265,9 @@ in
  
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ pythonPkg libftdi ];
-+  buildInputs = [ pythonPkg libftdi1 ];
-   makeFlags = [ "PREFIX=$(out)" ];
+   neko = callPackage ../development/compilers/neko { };
  
-   enableParallelBuilding = true;
+-  nextpnr = libsForQt5.callPackage ../development/compilers/nextpnr { };
++  nextpnr = libsForQt5.callPackage ../development/compilers/nextpnr {
++    inherit (darwin.apple_sdk.frameworks) OpenGL;
++  };
+ 
+   nasm = callPackage ../development/compilers/nasm { };
+ 
