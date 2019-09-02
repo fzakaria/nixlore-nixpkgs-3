@@ -1,39 +1,19 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_enchant:_2.2.4_=E2=86=92_2.2.5?=
-Date: Mon, 02 Sep 2019 08:36:29 +0000
-Message-ID: <67928.patch.eca6a1371f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <67928@nixpkgs.nixlore.dev>
-References: <67928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_libmypaint:_1.3.0_=E2=86=92_1.4.0?=
+Date: Mon, 02 Sep 2019 09:09:02 +0000
+Message-ID: <67929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67928/commits/eca6a1371f4fd91a70491820f50d42d06a73a8b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67929
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AbiWord/enchant/blob/v2.2.5/NEWS#L1-L4
----
- pkgs/development/libraries/enchant/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+http://mypaint.org/blog/2019/09/01/libmypaint-1.4.0-release/
 
-diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-index 185ab4739796..92e34145abde 100644
---- a/pkgs/development/libraries/enchant/2.x.nix
-+++ b/pkgs/development/libraries/enchant/2.x.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "enchant";
--  version = "2.2.4";
-+  version = "2.2.5";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://github.com/AbiWord/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "1p6a3qmrh8bjzds6x7rg9da0ir44gg804jzkf634h39wsa4vdmpm";
-+    sha256 = "0r41qjz3104h5raiwlw5ywwybafbxdjz12j1bnq3kq60jlr6d2pf";
-   };
- 
-   nativeBuildInputs = [
+- [x] built GIMP and verified that the mypaint brushes still work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67929
+base-commit: c02fe4620b79edcc797f250ef525697118d83738
