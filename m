@@ -1,35 +1,43 @@
-From: "mstarzyk" <mstarzyk@users.noreply.github.com>
+From: "Maciek Starzyk" <mstarzyk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] miller: 5.4.0 -> 5.5.0
-Date: Mon, 02 Sep 2019 20:00:28 +0000
-Message-ID: <67963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] miller: 5.4.0 -> 5.5.0
+Date: Mon, 02 Sep 2019 20:00:29 +0000
+Message-ID: <67963.patch.03d7679392a2@nixpkgs.nixlore.dev>
+In-Reply-To: <67963@nixpkgs.nixlore.dev>
+References: <67963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67963/commits/03d7679392a2017afedb044212cae82a440143a5
 X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67963
-base-commit: 8d70f49cbd9311dd33e543cefb4279546f446325
+ pkgs/tools/text/miller/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/text/miller/default.nix b/pkgs/tools/text/miller/default.nix
+index 9de7efa3a816..cd40b76b4518 100644
+--- a/pkgs/tools/text/miller/default.nix
++++ b/pkgs/tools/text/miller/default.nix
+@@ -1,15 +1,13 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, flex, libtool }:
++{ stdenv, fetchurl, autoreconfHook, flex, libtool }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "miller";
+ 
+-  version = "5.4.0";
++  version = "5.5.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "johnkerl";
+-    repo = "miller";
+-    rev = "${version}";
+-    sha256 = "0158by642frh9x6rrgqxwmk4766wb36kp0rrjg5swdbs9w3is3xg";
++  src = fetchurl {
++    url = "https://github.com/johnkerl/miller/releases/download/v${version}/mlr-${version}.tar.gz";
++    sha256 = "06pkmqfv325igpcyjcq6sqr1r6gab7a7qdfw6kw6a6kwksgk5f8d";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook flex libtool ];
