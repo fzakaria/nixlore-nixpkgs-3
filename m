@@ -1,17 +1,19 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechatScripts.weechat-otr: init at 1.9.2
-Date: Mon, 02 Sep 2019 09:32:50 +0000
-Message-ID: <62743.c527077238@nixpkgs.nixlore.dev>
-In-Reply-To: <62743@nixpkgs.nixlore.dev>
-References: <62743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [WIP] Windows Subsystem for Linux
+Date: Mon, 02 Sep 2019 11:48:56 +0000
+Message-ID: <63049.c527118585@nixpkgs.nixlore.dev>
+In-Reply-To: <63049@nixpkgs.nixlore.dev>
+References: <63049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62743#issuecomment-527077238
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63049#issuecomment-527118585
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus: Thanks for picking up this PR.
+> @Rizary @Renha it would be rad to have you help out. Are you able to take on:
+> 
+> > Create expression that generates an installation of nixos (without systemd, without grub, containermode?) that produces a install.tar.gz and/or investigate https://github.com/arkane-systems/genie
 
-You can test this WeeChat-Script as described in the [WeeChat chapter](https://nixos.org/nixpkgs/manual/#sec-weechat) of the nixpkgs manual. All you have to do is create an overlay for WeeChat with this package as a script.
+Hi, I will try to look into this after GSoC ended. One thing that I understand is that NixOS is integrated quite tightly with systemd on many levels. I think I am gonna look https://github.com/cloudwatt/nix-container-images as an example.
