@@ -1,10 +1,12 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeFontsCache: Fix cross-compiling, missing fc-cache
-Date: Mon, 02 Sep 2019 04:29:20 +0000
-Message-ID: <67916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeFontsCache: Fix cross-compiling, missing fc-cache
+Date: Mon, 02 Sep 2019 04:29:21 +0000
+Message-ID: <67916.patch.37aa69c76bdf@nixpkgs.nixlore.dev>
+In-Reply-To: <67916@nixpkgs.nixlore.dev>
+References: <67916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67916/commits/37aa69c76bdf68562488cf29431ce50d919f2c94
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +22,19 @@ cannot build derivation '/nix/store/4zhiwpiyccs0rs26bs3q0w8fwaxrrgw0-fontconfig-
 cannot build derivation '/nix/store/xhvljdp9b00fbkapx6cbfs4sjdh49qwv-etc.drv': 1 dependencies couldn't be built
 cannot build derivation '/nix/store/w63q0n0vh7vkdfrjmhb41qy1alx7qa8s-nixos-system-nixos-19.09.git.c814289.drv': 1 dependencies couldn't be built
 ```
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (debian)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67916
-base-commit: 5f07745f098da0f184f8738899f200728a339ea0
+ pkgs/development/libraries/fontconfig/make-fonts-cache.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/fontconfig/make-fonts-cache.nix b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
+index 2ee0af8cfc13..6b371ef195ca 100644
+--- a/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
++++ b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
+@@ -13,6 +13,7 @@ runCommand "fc-cache"
+   }
+   ''
+     export FONTCONFIG_FILE=$(pwd)/fonts.conf
++    export PATH=$PATH:${fontconfig}/bin
+ 
+     cat > fonts.conf << EOF
+     <?xml version='1.0'?>
