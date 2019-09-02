@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] palemoon: 28.6.0.1 -> 28.7.0, drop hardeningDisable
-Date: Mon, 02 Sep 2019 16:49:27 +0000
-Message-ID: <66669.c527203594@nixpkgs.nixlore.dev>
-In-Reply-To: <66669@nixpkgs.nixlore.dev>
-References: <66669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weechat-autojoin: init at 0.3.1; weechat-text-item: init at 0.9
+Date: Mon, 02 Sep 2019 17:48:04 +0000
+Message-ID: <66786.c527213710@nixpkgs.nixlore.dev>
+In-Reply-To: <66786@nixpkgs.nixlore.dev>
+References: <66786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66669#issuecomment-527203594
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66786#issuecomment-527213710
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New version compiled (eventually) and ran as expected.
-
-@OPNA2608 please squash commits.
+@jtojnar Thanks for the pointers on IRC. I’ve updated this to be a little simpler.
