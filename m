@@ -1,39 +1,27 @@
-From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nix-prefetch-github: 2.3 -> 2.3.1
-Date: Mon, 02 Sep 2019 12:42:16 +0000
-Message-ID: <67944.patch.1953a7764672@nixpkgs.nixlore.dev>
-In-Reply-To: <67944@nixpkgs.nixlore.dev>
-References: <67944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: unbreak cachix build
+Date: Mon, 02 Sep 2019 12:53:32 +0000
+Message-ID: <67914.rc319945937@nixpkgs.nixlore.dev>
+In-Reply-To: <67914@nixpkgs.nixlore.dev>
+References: <67914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67944/commits/1953a7764672483e94322c55183dea337ce0d395
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67914#discussion_r319945937
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b97a20a5672be3f39a6a8716ee02b9186b0e6ffb)
----
- pkgs/build-support/nix-prefetch-github/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -94,7 +94,7 @@ self: super: builtins.intersectAttrs super {
+>    # Won't find it's header files without help.
+>    sfml-audio = appendConfigureFlag super.sfml-audio "--extra-include-dirs=${pkgs.openal}/include/AL";
+>  
+> -  cachix = enableSeparateBinOutput super.cachix;
+> +  cachix = enableSeparateBinOutput (appendPatch super.cachix ./patches/cachix-servant-0.16.2-compat.patch);
 
-diff --git a/pkgs/build-support/nix-prefetch-github/default.nix b/pkgs/build-support/nix-prefetch-github/default.nix
-index 3c5cbe2b4928..10a6daaf53f7 100644
---- a/pkgs/build-support/nix-prefetch-github/default.nix
-+++ b/pkgs/build-support/nix-prefetch-github/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "nix-prefetch-github";
--  version = "2.3";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "seppeljordan";
-     repo = "nix-prefetch-github";
-     rev = "v${version}";
--    sha256 = "0b2hgfyxhlqq6lyi5cr98dz6if5kl6b3kq67f2lzfkalydywl1dh";
-+    sha256 = "13wvq13iiva97a16kahfpxar5ppb015nnbn7d4v9s9jyxdickc2c";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Is there anywhere to get this from upstream?
+
+In general it seems like people don't like carrying patches around in the nixpkgs repo if it is possible to just `fetchpatch` them from some upstream repo.  If you grep for `fetchpatch` in nixpkgs, you find a lot of places doing this.
+
+Of course, if it is not possible, then carrying the patch here is the only realistic option.
