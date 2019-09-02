@@ -2,14 +2,14 @@ From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: python3Packages.uvloop: build failure
 Date: Mon, 02 Sep 2019 08:27:05 +0000
-Message-ID: <67492.c527053894@nixpkgs.nixlore.dev>
+Message-ID: <67492.closed.1567412825@nixpkgs.nixlore.dev>
 In-Reply-To: <67492@nixpkgs.nixlore.dev>
 References: <67492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67492#issuecomment-527053894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67492
 X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed with the merge of #67735
+Closed.
