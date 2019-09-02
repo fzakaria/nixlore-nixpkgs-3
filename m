@@ -1,15 +1,38 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-prefetch-github: 2.3 -> 2.3.1
-Date: Mon, 02 Sep 2019 21:34:34 +0000
-Message-ID: <67944.c527246299@nixpkgs.nixlore.dev>
-In-Reply-To: <67944@nixpkgs.nixlore.dev>
-References: <67944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove uses of doBuild and doConfigure
+Date: Mon, 02 Sep 2019 21:42:39 +0000
+Message-ID: <67969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67944#issuecomment-527246299
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67969
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, will do.  Forgot about the cherry-picking rule.
+doBuild and doConfigure are not actually used by any builders, they were
+probably added by mistake and just confuse people.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67969
+base-commit: 12ae04518b004adf949a43125954b99c05189e6f
