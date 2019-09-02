@@ -1,23 +1,37 @@
-From: "sorbits" <sorbits@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: Improve usage on macOS and Windows
-Date: Mon, 02 Sep 2019 11:55:43 +0000
-Message-ID: <67870.c527120491@nixpkgs.nixlore.dev>
-In-Reply-To: <67870@nixpkgs.nixlore.dev>
-References: <67870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musescore: 3.0.5 -> 3.2.3
+Date: Mon, 02 Sep 2019 12:07:03 +0000
+Message-ID: <67941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67870#issuecomment-527120491
-X-GitHub-Login: sorbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67941
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> […] not sure you need to remove the call to sleep() when you remove the call to rkrphgvba() […]
+###### Motivation for this change
 
-You are correct, I have updated the patch.
+Fixes https://github.com/NixOS/nixpkgs/issues/66545.
 
-> While this change goes against the author's intentions, I guess we are allowed to make these changes (and it is something Homebrew for Mac does too)
+###### Things done
 
-I was hesitant about this PR, but `remind` is not useful on macOS nor Windows without it, and the freedom the author wish to protect, is exactly the freedom that grants us the right to use their unencumbered software on a platform of our choosing.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Ideally though, the author would have made an option or environment variable to suppress the banner and delay, then there would be no need for this patch, and their message would reach a wider audience.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67941
+base-commit: becf5adaebeb25e6379fc9f0d44f855494f7c696
