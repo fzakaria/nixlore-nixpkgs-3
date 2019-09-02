@@ -1,27 +1,37 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "dawidsowa" <dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi: fix rofi-theme-selector by setting $XDG_DATA_DIRS
-Date: Mon, 02 Sep 2019 22:55:40 +0000
-Message-ID: <67846.rc320053195@nixpkgs.nixlore.dev>
-In-Reply-To: <67846.rc319751202@nixpkgs.nixlore.dev>
-References: <67846@nixpkgs.nixlore.dev> <67846.rc319751202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gallery-dl: 1.10.2 -> 1.10.3
+Date: Mon, 02 Sep 2019 22:56:39 +0000
+Message-ID: <67974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67846#discussion_r320053195
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67974
+X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
-> @@ -19,11 +19,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [ autoreconfHook pkgconfig makeWrapper ];
->    buildInputs = [ libxkbcommon pango cairo git bison flex librsvg check
->      libstartup_notification libxcb xcbutil xcbutilwm xcbutilxrm which
->    ];
->  
-> +  postInstall = ''
-> +    wrapProgram $out/bin/rofi-theme-selector \
-> +      --set XDG_DATA_DIRS $out/share
+###### Motivation for this change
 
-Thanks for the argument. I hadn't thought of themes from other packages.
+Updated gallery-dl to [1.10.3](https://github.com/mikf/gallery-dl/releases/tag/v1.10.3)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67974
+base-commit: 9e90586cb6763d615448455ea0ac29358af165c3
