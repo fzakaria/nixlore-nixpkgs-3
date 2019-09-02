@@ -1,62 +1,31 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] nifticlib: 2.0.0 -> 3.0.1
-Date: Mon, 02 Sep 2019 12:11:29 +0000
-Message-ID: <67942.patch.98512f3eaa98@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] chrony: Create state directory with correct owner.
+Date: Mon, 02 Sep 2019 12:11:30 +0000
+Message-ID: <67942.patch.57b9d5c14456@nixpkgs.nixlore.dev>
 In-Reply-To: <67942@nixpkgs.nixlore.dev>
 References: <67942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/98512f3eaa9875bbc634e7e1f3f9e752de0dbcae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/57b9d5c14456042f86b41ef13880886fbee6e857
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes https://github.com/NixOS/nixpkgs/issues/97546
 ---
- .../science/biology/nifticlib/default.nix     | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ nixos/modules/services/networking/ntp/chrony.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/science/biology/nifticlib/default.nix b/pkgs/development/libraries/science/biology/nifticlib/default.nix
-index 37055259e7c8..572c31dd1e52 100644
---- a/pkgs/development/libraries/science/biology/nifticlib/default.nix
-+++ b/pkgs/development/libraries/science/biology/nifticlib/default.nix
-@@ -1,22 +1,30 @@
--{ stdenv, fetchurl, cmake, zlib }:
-+{ stdenv, fetchFromGitHub, cmake, zlib }:
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+index b7e4c89a155c..78de50583f34 100644
+--- a/nixos/modules/services/networking/ntp/chrony.nix
++++ b/nixos/modules/services/networking/ntp/chrony.nix
+@@ -117,7 +117,6 @@ in
+             ProtectHome = "yes";
+             ProtectSystem = "full";
+             PrivateTmp = "yes";
+-            StateDirectory = "chrony";
+           };
  
- stdenv.mkDerivation rec {
--  pname    = "nifticlib";
--  pversion = "2.0.0";
--  name  = "${pname}-${pversion}";
-+  pname = "nifticlib";
-+  version = "3.0.1";
- 
--  src = fetchurl {
--    url    = "mirror://sourceforge/project/niftilib/${pname}/${pname}_2_0_0/${name}.tar.gz";
--    sha256 = "123z9bwzgin5y8gi5ni8j217k7n683whjsvg0lrpii9flgk8isd3";
-+  src = fetchFromGitHub {
-+    owner = "NIFTI-Imaging";
-+    repo = "nifti_clib";
-+    rev = "v${version}";
-+    sha256 = "0hamm6nvbjdjjd5md4jahzvn5559frigxaiybnjkh59ckxwb1hy4";
-   };
- 
-+  cmakeFlags = [ "-DDOWNLOAD_TEST_DATA=OFF" ];
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ zlib ];
- 
--  doCheck = false; # fails 7 out of 293 tests
-+  checkPhase = ''
-+    runHook preCheck
-+    ctest -LE 'NEEDS_DATA'
-+    runHook postCheck
-+  '';
-+  doCheck = true;
- 
-   meta = with stdenv.lib; {
--    homepage = "https://sourceforge.net/projects/niftilib";
-+    homepage = "https://nifti-imaging.github.io";
-     description = "Medical imaging format C API";
-     maintainers = with maintainers; [ bcdarwin ];
-     platforms = platforms.unix;
+       };
