@@ -1,15 +1,16 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "jul1u5" <jul1u5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gawk: 4.2.1 -> 5.0.1
-Date: Sat, 31 Aug 2019 11:13:31 +0000
-Message-ID: <59503.merged.1567250011@nixpkgs.nixlore.dev>
-In-Reply-To: <59503@nixpkgs.nixlore.dev>
-References: <59503@nixpkgs.nixlore.dev>
+Subject: Re: wicd is unable to finilize connection due to error.
+Date: Mon, 02 Sep 2019 09:43:52 +0000
+Message-ID: <59359.c527081093@nixpkgs.nixlore.dev>
+In-Reply-To: <59359@nixpkgs.nixlore.dev>
+References: <59359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59503
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59359#issuecomment-527081093
+X-GitHub-Login: jul1u5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 50d8295cc6aea7ace262b754b36979e210de6967.
+How did you solve it in `19.03`?
+EDIT: Solved by using `19.09`
