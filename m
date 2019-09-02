@@ -1,36 +1,27 @@
-From: "dawidsowa" <dawid_sowa@posteo.net>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.10.2 -> 1.10.3
-Date: Mon, 02 Sep 2019 22:56:40 +0000
-Message-ID: <67974.patch.9cbb59f90ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <67974@nixpkgs.nixlore.dev>
-References: <67974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncplay module: init
+Date: Mon, 02 Sep 2019 23:01:13 +0000
+Message-ID: <67972.rc320053494@nixpkgs.nixlore.dev>
+In-Reply-To: <67972.patch.a22659e0157a@nixpkgs.nixlore.dev>
+References: <67972@nixpkgs.nixlore.dev> <67972.patch.a22659e0157a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67974/commits/9cbb59f90ea90a5a94cfc0f0a70232c60e50ba30
-X-GitHub-Login: dawidsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67972#discussion_r320053494
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/syncplay.nix b/nixos/modules/services/networking/syncplay.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +        type = types.str;
+> +        default = "nobody";
+> +        description = ''
+> +          User to use when running Syncplay.
+> +        '';
+> +      };
+> +
+> +      group = mkOption {
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 6b57c74c1234..169c5c11b8ce 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gallery_dl";
--  version = "1.10.2";
-+  version = "1.10.3";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "09q9l747vv6nrkscj08dv970qs6nm2azjcm015xf3bd5ab91l44r";
-+    sha256 = "1ippn0zbjy69n178vh4wgyzy6723ynvj2w23mzqw7v2mzcvkhmdz";
-   };
- 
-   doCheck = false;
+Is there any point in making user and group configurable? You could also try to use `DynamicUser`
