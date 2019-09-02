@@ -1,28 +1,37 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Carla window is black when loaded as a plugin
-Date: Mon, 02 Sep 2019 10:32:13 +0000
-Message-ID: <67923.c527097051@nixpkgs.nixlore.dev>
-In-Reply-To: <67923@nixpkgs.nixlore.dev>
-References: <67923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Trojita: PGP decryption support
+Date: Mon, 02 Sep 2019 10:46:33 +0000
+Message-ID: <67932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67923#issuecomment-527097051
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67932
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How to reproduce:
+###### Motivation for this change
 
-- Load carla in a plugin host
-- Try to open vst ui
+Every email client should have some sort of support for PGP. Trojitá is currently decrypt-only.
 
-Plugin hosts I tried: Helio Workstation, REAPER. To allow plugin hosts to find the plugin, symlink `~/.vst` to `~/.nix-profile/lib/vst` and install `carla` into the environment.
-```
-Traceback (most recent call last):
-  File "/home/suhr/.vst/carla.vst/resources/carla-plugin-patchbay", line 22, in <module>
-    from PyQt5.QtGui import QKeySequence, QMouseEvent
-ModuleNotFoundError: No module named 'PyQt5'
-waitForClientFirstMessage() - read returned 0
-```
-My custom [carla package](https://github.com/suhr/nur-packages/blob/f982add90f1f3694d3d3f0d27283bce9c138e3db/pkgs/carla/default.nix) didn't have the problem with PyQt5 (though it had all other kinds of issues). But it also had the black window problem, so don't close this issue straight after fixing the problem with PyQt5.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67932
+base-commit: dcbcabc4d20095d4a29883162c553fef869a76cd
