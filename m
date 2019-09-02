@@ -1,39 +1,96 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lightdm: fix pam rules
-Date: Mon, 02 Sep 2019 04:36:44 +0000
-Message-ID: <67917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lightdm: fix pam rules
+Date: Mon, 02 Sep 2019 04:36:45 +0000
+Message-ID: <67917.patch.0c602541a35a@nixpkgs.nixlore.dev>
+In-Reply-To: <67917@nixpkgs.nixlore.dev>
+References: <67917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67917/commits/0c602541a35a5a01f3a22e82002bde0e66b514d6
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The work "fix" is pretty subjective since this
-is literally a translation of what's done in the
-GDM module and adjustments based of
-looking at Arch Linux's configuration
+Rules are a translation of what's done in the
+GDM module and adjustments based of looking at
+Arch Linux's configuration and upstream's.
 
-###### Motivation for this change
-Fixes #64259
+A side effect of this change is that gnome-keyring
+and kwallet modules should work as expected when in-
+cluded.
 
-Any user of lightdm and gnome-keyring should now have the keyring created and unlocked on login. My PAM understanding is not completely there (literally read [this](https://developer.ibm.com/tutorials/l-pam/)) but I have been using this for a while.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #64259 #62045
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67917
-base-commit: 1d6c542b221d330a16f100fa9bbb42bc6d69c5d2
+ .../services/x11/display-managers/lightdm.nix | 51 ++++++++++---------
+ 1 file changed, 28 insertions(+), 23 deletions(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 9aed255f878a..2d421e4d6cd9 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -232,36 +232,41 @@ in
+     # Enable the accounts daemon to find lightdm's dbus interface
+     environment.systemPackages = [ lightdm ];
+ 
+-    security.pam.services.lightdm = {
+-      allowNullPassword = true;
+-      startSession = true;
+-    };
+-    security.pam.services.lightdm-greeter = {
+-      allowNullPassword = true;
+-      startSession = true;
+-      text = ''
+-        auth     required pam_env.so envfile=${config.system.build.pamEnvironment}
+-        auth     required pam_permit.so
++    security.pam.services.lightdm.text = ''
++        auth      substack      login
++        account   include       login
++        password  substack      login
++        session   include       login
++    '';
+ 
+-        account  required pam_permit.so
++    security.pam.services.lightdm-greeter.text = ''
++        auth     required       pam_succeed_if.so audit quiet_success user = lightdm
++        auth     optional       pam_permit.so
+ 
+-        password required pam_deny.so
++        account  required       pam_succeed_if.so audit quiet_success user = lightdm
++        account  sufficient     pam_unix.so
++
++        password required       pam_deny.so
++
++        session  required       pam_succeed_if.so audit quiet_success user = lightdm
++        session  required       pam_env.so envfile=${config.system.build.pamEnvironment}
++        session  optional       ${pkgs.systemd}/lib/security/pam_systemd.so
++        session  optional       pam_keyinit.so force revoke
++        session  optional       pam_permit.so
++    '';
+ 
+-        session  required pam_env.so envfile=${config.system.build.pamEnvironment}
+-        session  required pam_unix.so
+-        session  optional ${pkgs.systemd}/lib/security/pam_systemd.so
+-      '';
+-    };
+     security.pam.services.lightdm-autologin.text = ''
+-        auth     requisite pam_nologin.so
+-        auth     required  pam_succeed_if.so uid >= 1000 quiet
+-        auth     required  pam_permit.so
++        auth      requisite     pam_nologin.so
++
++        auth      required      pam_succeed_if.so uid >= 1000 quiet
++        auth      required      pam_permit.so
+ 
+-        account  include   lightdm
++        account   sufficient    pam_unix.so
+ 
+-        password include   lightdm
++        password  requisite     pam_unix.so nullok sha512
+ 
+-        session  include   lightdm
++        session   optional      pam_keyinit.so revoke
++        session   include       login
+     '';
+ 
+     users.users.lightdm = {
