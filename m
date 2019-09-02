@@ -1,15 +1,15 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_weechat-matrix-bridge:_fails_to_load_with_=E2=80=9Cundefine?= =?utf-8?q?d_symbol:_lua=5Fobjlen=E2=80=9D?=
-Date: Mon, 02 Sep 2019 18:13:25 +0000
-Message-ID: <65271.c527217639@nixpkgs.nixlore.dev>
-In-Reply-To: <65271@nixpkgs.nixlore.dev>
-References: <65271@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Mon, 02 Sep 2019 18:42:08 +0000
+Message-ID: <65399.c527221779@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65271#issuecomment-527217639
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-527221779
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still doesn’t seem to work, unfortunately 😕 Following the steps in the original post gives the same error as before.
+I want to fix #65564 but I still don't understand exactly what changed that caused VirtualBox to break. What exactly was changed in the behavior of the Qt derivations which results VirtualBox no longer finding what it needs? Was the default search behavior of Qt somehow modified?
