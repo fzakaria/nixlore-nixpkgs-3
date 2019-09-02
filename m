@@ -1,61 +1,43 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "William Kral" <william.kral@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] inkscape: introduce a way to add external extensions
-Date: Mon, 02 Sep 2019 12:12:12 +0000
-Message-ID: <67942.patch.67b4880faa39@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] jwt-cli: fix build
+Date: Mon, 02 Sep 2019 12:12:13 +0000
+Message-ID: <67942.patch.fb5a153c2683@nixpkgs.nixlore.dev>
 In-Reply-To: <67942@nixpkgs.nixlore.dev>
 References: <67942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/67b4880faa39b71356c6a085d4addce61a4f454d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/fb5a153c268327f6137212d6b05a0c0bc5de2ab1
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Stefan Siegl <stesie@brokenpipe.de>
 ---
- .../graphics/inkscape/with-extensions.nix     | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/graphics/inkscape/with-extensions.nix
+ pkgs/tools/security/jwt-cli/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/inkscape/with-extensions.nix b/pkgs/applications/graphics/inkscape/with-extensions.nix
-new file mode 100644
-index 000000000000..cca7b1fc3a54
---- /dev/null
-+++ b/pkgs/applications/graphics/inkscape/with-extensions.nix
-@@ -0,0 +1,21 @@
-+{ lib
-+, inkscape
-+, symlinkJoin
-+, makeWrapper
-+, inkscapeExtensions ? []
-+}:
-+
-+symlinkJoin {
-+  name = "inkscape-with-extensions-${lib.getVersion inkscape}";
-+
-+  paths = [ inkscape ] ++ inkscapeExtensions;
-+
-+  buildInputs = [ makeWrapper ];
-+
-+  postBuild = ''
-+    rm -f $out/bin/inkscape
-+    makeWrapper "${inkscape}/bin/inkscape" "$out/bin/inkscape" --set INKSCAPE_DATADIR "$out/share"
-+  '';
-+
-+  inherit (inkscape) meta;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b0985e78393..658e7f38e9ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20927,6 +20927,8 @@ in
-     lcms = lcms2;
-   };
+diff --git a/pkgs/tools/security/jwt-cli/default.nix b/pkgs/tools/security/jwt-cli/default.nix
+index be3de71f25ca..23c25accc930 100644
+--- a/pkgs/tools/security/jwt-cli/default.nix
++++ b/pkgs/tools/security/jwt-cli/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, Security }:
++{ stdenv, fetchFromGitHub, rustPlatform, Security, fetchpatch }:
  
-+  inkscape-with-extensions = callPackage ../applications/graphics/inkscape/with-extensions.nix { };
+ rustPlatform.buildRustPackage rec {
+   pname = "jwt-cli";
+@@ -13,6 +13,14 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "165g1v0c8jxs8ddm8ld0hh7k8mvk3566ig43pf99hnw009fg1yc2";
+ 
++  patches = [
++    # to fix `cargo test -- --test-threads $NIX_BUILD_CORES`
++    (fetchpatch {
++      url = "https://github.com/mike-engel/jwt-cli/commit/df87111f3084abdecce5d58ad031edb6e7fef94a.patch";
++      sha256 = "1vjk7wy8ddkz9wjkiayag61gklrq59m7bwlaiyinjp4n15gx0j1k";
++    })
++  ];
 +
-   inkscape_0 = callPackage ../applications/graphics/inkscape/0.x.nix {
-     lcms = lcms2;
-   };
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
+   meta = with stdenv.lib; {
