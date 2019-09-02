@@ -1,68 +1,67 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] electron-cash: 4.0.14 -> 4.1.0
-Date: Mon, 02 Sep 2019 12:11:41 +0000
-Message-ID: <67942.patch.d3958aa3fa5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] texlive: fix arara
+Date: Mon, 02 Sep 2019 12:11:42 +0000
+Message-ID: <67942.patch.37d65c869884@nixpkgs.nixlore.dev>
 In-Reply-To: <67942@nixpkgs.nixlore.dev>
 References: <67942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/d3958aa3fa5fbd9ee162a0872ef3d4562d951d6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/37d65c869884689a79655d9df19ba0b2534a423d
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/electron-cash/default.nix            | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/default.nix  | 17 ++++++++++++++++-
+ .../typesetting/tex/texlive/fixedHashes.nix     |  2 +-
+ 2 files changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
-index 1616c082c017..a6ba3444dcdb 100644
---- a/pkgs/applications/misc/electron-cash/default.nix
-+++ b/pkgs/applications/misc/electron-cash/default.nix
-@@ -1,14 +1,15 @@
--{ lib, fetchFromGitHub, python3Packages, qtbase, wrapQtAppsHook, secp256k1 }:
-+{ lib, fetchFromGitHub, python3Packages, qtbase, fetchpatch, wrapQtAppsHook
-+, secp256k1 }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "electron-cash";
--  version = "4.0.14";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Electron-Cash";
-     repo = "Electron-Cash";
-     rev = version;
--    sha256 = "1dp7cj1185h6xfz6jzh0iq58zvg3wq9hl96bkgxkf5h4ygni2vm6";
-+    sha256 = "1ccfm6kkmbkvykfdzrisxvr0lx9kgq4l43ixk6v3xnvhnbfwz4s2";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -35,6 +36,15 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeBuildInputs = [ wrapQtAppsHook ];
- 
-+  patches = [
-+    # Patch a failed test, this can be removed in next version
-+    (fetchpatch {
-+      url =
-+        "https://github.com/Electron-Cash/Electron-Cash/commit/1a9122d59be0c351b14c174a60880c2e927e6168.patch";
-+      sha256 = "0zw629ypn9jxb1y124s3dkbbf2q3wj1i97j16lzdxpjy3sk0p5hk";
-+    })
-+  ];
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index a2651c63e1d6..cc6763e9ee91 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -2,7 +2,7 @@
+   - source: ../../../../../doc/languages-frameworks/texlive.xml
+   - current html: https://nixos.org/nixpkgs/manual/#sec-language-texlive
+ */
+-{ stdenv, lib, fetchurl, runCommand, writeText, buildEnv
++{ stdenv, lib, fetchurl, fetchpatch, runCommand, writeText, buildEnv
+ , callPackage, ghostscriptX, harfbuzz, poppler_min
+ , makeWrapper, python, ruby, perl
+ , useFixedHashes ? true
+@@ -57,6 +57,21 @@ let
+       collection-plaingeneric = orig.collection-plaingeneric // {
+         deps = orig.collection-plaingeneric.deps // { inherit (tl) xdvi; };
+       };
 +
-   postPatch = ''
-     substituteInPlace contrib/requirements/requirements.txt \
-       --replace "qdarkstyle==2.6.8" "qdarkstyle<3"
-@@ -43,9 +53,7 @@ python3Packages.buildPythonApplication rec {
-       --replace "(share_dir" "(\"share\""
-   '';
++      # TODO revert for texlive 2020
++      arara = lib.recursiveUpdate orig.arara {
++        postUnpack = let
++          arara_jar_fix = fetchpatch {
++            url = "https://github.com/TeX-Live/texlive-source/commit/dbaf12f4a47dcd62bcc96346f65493fda3fec2c8.diff";
++            sha256 = "148knr8k6sm6fpyj31kdq85yxvzvwp1prjha3f07q24kbar2l830";
++          };
++        in ''
++          if [ -f "$out"/scripts/arara/arara.sh ]; then
++            cd "$out"/scripts/
++            patch -p4 <${arara_jar_fix}
++          fi
++        '';
++      };
+     }); # overrides
  
--  checkInputs = with python3Packages; [
--    pytest
--  ];
-+  checkInputs = with python3Packages; [ pytest ];
- 
-   checkPhase = ''
-     unset HOME
+     # tl =
+diff --git a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
+index e7ea017ac162..758b24f98e07 100644
+--- a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
++++ b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
+@@ -553,7 +553,7 @@
+ "adhocfilelist-2019"="l8ayz7mqaa5lma2bvqb2brc879y0viij";
+ "adhocfilelist.doc-2019"="gm20nhwq88s1cmch3pcgkqnyahb5gnri";
+ "adhocfilelist.source-2019"="3qx23im0z07cnk2bd5vrskl153zxy6ff";
+-"arara-4.0.6"="qk5dq5f0il52m1gp8ckd7ilqbmpkvfmj";
++"arara-4.0.6"="6jhbdl9kh0d7iaq9qrl71kqzrmvvx9ya";
+ "arara.doc-4.0.6"="rvkrcair91scrk763igaj9mmi23n5j7x";
+ "arara.source-4.0.6"="s7rlspqx9dqsbixbnmnaz9hh7gwkmkfi";
+ "asymptote-2.49"="ka921kxzvyq3hi5frln4hh7qg1kfgch7";
