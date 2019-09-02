@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add support for `js-unknown-ghcjs` -- for 19.03
-Date: Mon, 02 Sep 2019 05:52:31 +0000
-Message-ID: <67359.merged.1567403551@nixpkgs.nixlore.dev>
-In-Reply-To: <67359@nixpkgs.nixlore.dev>
-References: <67359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyamlcpp: Disable build & install of Google Test
+Date: Mon, 02 Sep 2019 06:07:36 +0000
+Message-ID: <67186.c527014533@nixpkgs.nixlore.dev>
+In-Reply-To: <67186@nixpkgs.nixlore.dev>
+References: <67186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67359
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67186#issuecomment-527014533
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 3e76b65e7a9f9b3b2f9deedd09631f9569e5be34.
+@andir: Would you mind taking a look?
