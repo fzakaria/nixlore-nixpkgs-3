@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Mon, 02 Sep 2019 13:15:26 +0000
-Message-ID: <60788.rc319953861@nixpkgs.nixlore.dev>
-In-Reply-To: <60788.rc319899859@nixpkgs.nixlore.dev>
-References: <60788@nixpkgs.nixlore.dev> <60788.rc319899859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usb_modeswitch: fixes
+Date: Mon, 02 Sep 2019 17:31:29 +0000
+Message-ID: <60981.c527211168@nixpkgs.nixlore.dev>
+In-Reply-To: <60981@nixpkgs.nixlore.dev>
+References: <60981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r319953861
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60981#issuecomment-527211168
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mastodon/update.nix b/pkgs/servers/mastodon/update.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +let
-> +  # until submodules support gets merged
-> +  bundix_with_submodules = bundix.overrideAttrs (attrs: {
-> +    src = fetchFromGitHub {
-> +      owner = "petabyteboy";
-> +      repo = "bundix";
-> +      rev = "feature/submodules";
-
-This will be gone very soon anyways
+What should be done before it can be merged ? I am using it for a few months now without issues
