@@ -1,54 +1,35 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] kops: Add meta.changelog
-Date: Mon, 02 Sep 2019 12:12:20 +0000
-Message-ID: <67942.patch.656915d250b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] CODEOWNERS: add stigtsp to perl
+Date: Mon, 02 Sep 2019 12:12:21 +0000
+Message-ID: <67942.patch.5198ec411389@nixpkgs.nixlore.dev>
 In-Reply-To: <67942@nixpkgs.nixlore.dev>
 References: <67942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/656915d250b83baa3955ce3bc7692109630f9cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/5198ec411389b29d2b3f51a0d4cfd3d0ee606cc0
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/cluster/kops/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .github/CODEOWNERS | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index 7bcc97c73921..baf10e273fb7 100644
---- a/pkgs/applications/networking/cluster/kops/default.nix
-+++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, lib, buildGoPackage, fetchFromGitHub, go-bindata, installShellFiles }:
--
- let
-   goPackagePath = "k8s.io/kops";
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 19b9ad57933c..556dcd770ca6 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -83,9 +83,9 @@
+ /pkgs/development/haskell-modules/hoogle.nix	      @cdepillabout
  
--  generic = { version, sha256, rev ? version, ...}@attrs:
--    let attrs' = builtins.removeAttrs attrs ["version" "sha256" "rev"] ; in
--      buildGoPackage {
-+  generic = { version, sha256, rev ? version, ... }@attrs:
-+    let attrs' = builtins.removeAttrs attrs [ "version" "sha256" "rev" ]; in
-+    buildGoPackage
-+      {
-         pname = "kops";
-         inherit version;
+ # Perl
+-/pkgs/development/interpreters/perl @volth
+-/pkgs/top-level/perl-packages.nix   @volth
+-/pkgs/development/perl-modules      @volth
++/pkgs/development/interpreters/perl @volth @stigtsp
++/pkgs/top-level/perl-packages.nix   @volth @stigtsp
++/pkgs/development/perl-modules      @volth @stigtsp
  
-@@ -42,12 +42,14 @@ let
-         meta = with stdenv.lib; {
-           description = "Easiest way to get a production Kubernetes up and running";
-           homepage = "https://github.com/kubernetes/kops";
-+          changelog = "https://github.com/kubernetes/kops/tree/master/docs/releases";
-           license = licenses.asl20;
-           maintainers = with maintainers; [ offline zimbatm kampka ];
-           platforms = platforms.unix;
-         };
-       } // attrs';
--in rec {
-+in
-+rec {
- 
-   mkKops = generic;
- 
+ # R
+ /pkgs/applications/science/math/R   @peti
