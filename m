@@ -1,31 +1,19 @@
-From: =?utf-8?q?Gabriel_F=C3=A9ron?= <feron.gabriel@gmail.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix typo in customisation.nix
-Date: Mon, 02 Sep 2019 11:40:23 +0000
-Message-ID: <67940.patch.4b5afe54dea9@nixpkgs.nixlore.dev>
-In-Reply-To: <67940@nixpkgs.nixlore.dev>
-References: <67940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 3.47.0 -> 3.47.1
+Date: Mon, 02 Sep 2019 11:44:48 +0000
+Message-ID: <67937.c527117361@nixpkgs.nixlore.dev>
+In-Reply-To: <67937@nixpkgs.nixlore.dev>
+References: <67937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67940/commits/4b5afe54dea9d76735ea5d591f60a2b46553a04b
-X-GitHub-Login: gferon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67937#issuecomment-527117361
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/customisation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Not sure the `calibre-edit-ebook` rename is entirely neccessary but otherwise this update looks good
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 1f5eb0d11e8b..3be36fcd719b 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -47,7 +47,7 @@ rec {
- 
- 
-   /* `makeOverridable` takes a function from attribute set to attribute set and
--     injects `override` attibute which can be used to override arguments of
-+     injects `override` attribute which can be used to override arguments of
-      the function.
- 
-        nix-repl> x = {a, b}: { result = a + b; }
+`calibre-edit-book` is the app ID of the ebook editor. Before the change the app icon wasn't shown under Wayland (see https://community.kde.org/Guidelines_and_HOWTOs/Wayland_Porting_Notes#Application_Icon).
+
+Interestingly the [upstream filename](https://github.com/kovidgoyal/calibre/blob/fab8c8f2d4d8c0c1b2046c2fbfd204189191c4c5/src/calibre/linux.py#L870) is `calibre-ebook-edit.desktop`, which should also be problematic (I haven't tested it to confirm). It wouldn't surprise me if it's just never been tested under Wayland - lots of apps have similar misconfigurations.
