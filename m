@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.43.0 -> 1.44.5
-Date: Mon, 02 Sep 2019 03:48:17 +0000
-Message-ID: <65670.c526991612@nixpkgs.nixlore.dev>
-In-Reply-To: <65670@nixpkgs.nixlore.dev>
-References: <65670@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox: Virtual machines fail to start.
+Date: Mon, 02 Sep 2019 21:35:10 +0000
+Message-ID: <65564.c527246374@nixpkgs.nixlore.dev>
+In-Reply-To: <65564@nixpkgs.nixlore.dev>
+References: <65564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65670#issuecomment-526991612
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65564#issuecomment-527246374
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@disassembler I think we can get the security fixes without bumping to 1.44.
+I've opened pull request #67968 which fixes this.
