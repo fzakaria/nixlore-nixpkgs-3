@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask: 1.0.3 -> 1.0.4
-Date: Mon, 02 Sep 2019 09:21:25 +0000
-Message-ID: <67925.c527073140@nixpkgs.nixlore.dev>
-In-Reply-To: <67925@nixpkgs.nixlore.dev>
-References: <67925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss2email: 3.9 -> 3.10
+Date: Mon, 02 Sep 2019 09:48:44 +0000
+Message-ID: <67889.c527082807@nixpkgs.nixlore.dev>
+In-Reply-To: <67889@nixpkgs.nixlore.dev>
+References: <67889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67925#issuecomment-527073140
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67889#issuecomment-527082807
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3.pkgs.flask
+Whooo
