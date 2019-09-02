@@ -1,15 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python virtualenv not working because of sys.prefix mismatch
-Date: Sun, 01 Sep 2019 19:53:09 +0000
-Message-ID: <66366.c526948074@nixpkgs.nixlore.dev>
-In-Reply-To: <66366@nixpkgs.nixlore.dev>
-References: <66366@nixpkgs.nixlore.dev>
+Subject: Re: sys-fs-fuse-connections.mount and sys-kernel-config.mount fail on testing kernel 5.2.8
+Date: Mon, 02 Sep 2019 05:07:05 +0000
+Message-ID: <66481.c527003063@nixpkgs.nixlore.dev>
+In-Reply-To: <66481@nixpkgs.nixlore.dev>
+References: <66481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-526948074
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66481#issuecomment-527003063
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to do a cheap workaround by copying `sitecustomize.py` from the system python lib dir into the virtualenv.
+Can no longer reproduce this with newer kernel, closing.
