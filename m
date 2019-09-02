@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 12.2.7 -> 14.2.1
-Date: Mon, 02 Sep 2019 17:02:34 +0000
-Message-ID: <65470.c527206028@nixpkgs.nixlore.dev>
-In-Reply-To: <65470@nixpkgs.nixlore.dev>
-References: <65470@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_weechat-matrix-bridge:_fails_to_load_with_=E2=80=9Cundefine?= =?utf-8?q?d_symbol:_lua=5Fobjlen=E2=80=9D?=
+Date: Mon, 02 Sep 2019 18:13:25 +0000
+Message-ID: <65271.c527217639@nixpkgs.nixlore.dev>
+In-Reply-To: <65271@nixpkgs.nixlore.dev>
+References: <65271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65470#issuecomment-527206028
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65271#issuecomment-527217639
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there's some bootstrap permission errors in the test as well.
+It still doesn’t seem to work, unfortunately 😕 Following the steps in the original post gives the same error as before.
