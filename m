@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?b?TWlsYW4gUMOkc3NsZXIgKHdvcmsp?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifi: remove unifiTesting
-Date: Mon, 02 Sep 2019 21:59:52 +0000
-Message-ID: <67971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifi: remove unifiTesting
+Date: Mon, 02 Sep 2019 21:59:53 +0000
+Message-ID: <67971.patch.b85f48c35113@nixpkgs.nixlore.dev>
+In-Reply-To: <67971@nixpkgs.nixlore.dev>
+References: <67971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67971/commits/b85f48c3511386bd71e2939bb242cf9745cc9c4a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 The testing branch is not updated anymore and all mentions have been
 removed from the Ubiquiti website.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67971
-base-commit: cc2deaf210f86f71cd4aeef37a4a3efb20b86af4
+ pkgs/servers/unifi/default.nix  | 7 -------
+ pkgs/top-level/all-packages.nix | 3 +--
+ 2 files changed, 1 insertion(+), 9 deletions(-)
+
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index eb7a072799dc..834f169b4757 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -54,11 +54,4 @@ in rec {
+     version = "5.11.39";
+     sha256 = "0v1gnvdazxa3bcbq8hl6796yw0mxzki2xn4s5im5k5ngmfmnswyj";
+   };
+-
+-  # TODO: update as it is outdated
+-  unifiTesting = generic {
+-    version = "5.11.18";
+-    suffix = "-996baf2ca5";
+-    sha256 = "14yyfn39ix8bnn0cb6bn0ly6pqxg81lvy83y40bk0y8vxfg6maqc";
+-  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ccdb4e25cd95..443fab688466 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15253,8 +15253,7 @@ in
+ 
+   inherit (callPackages ../servers/unifi { })
+     unifiLTS
+-    unifiStable
+-    unifiTesting;
++    unifiStable;
+   unifi = unifiStable;
+ 
+   virtlyst = libsForQt5.callPackage ../servers/web-apps/virtlyst { };
