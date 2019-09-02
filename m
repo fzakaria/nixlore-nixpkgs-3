@@ -1,15 +1,17 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vulkan and vulkan-headers are out of sync
-Date: Mon, 02 Sep 2019 06:45:40 +0000
-Message-ID: <67919.c527023397@nixpkgs.nixlore.dev>
-In-Reply-To: <67919@nixpkgs.nixlore.dev>
-References: <67919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h11: add pytest5 compatability
+Date: Mon, 02 Sep 2019 07:02:31 +0000
+Message-ID: <67896.c527027902@nixpkgs.nixlore.dev>
+In-Reply-To: <67896@nixpkgs.nixlore.dev>
+References: <67896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67919#issuecomment-527023397
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67896#issuecomment-527027902
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed in master in #67841, I guess the unstable channel just needs to update?
+@grahamcofborg build python3Packages.h11 pythonPackages.h11
+
+Looks good, I'm using this locally to partially unblock broken builds from the recent python fallout.
