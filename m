@@ -1,22 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia module: set LD_LIBRARY_PATH
-Date: Mon, 02 Sep 2019 06:28:09 +0000
-Message-ID: <67893.c527019089@nixpkgs.nixlore.dev>
-In-Reply-To: <67893@nixpkgs.nixlore.dev>
-References: <67893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Further clean up systems list
+Date: Mon, 02 Sep 2019 06:29:20 +0000
+Message-ID: <67921.merged.1567405760@nixpkgs.nixlore.dev>
+In-Reply-To: <67921@nixpkgs.nixlore.dev>
+References: <67921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67893#issuecomment-527019089
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67921
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we'll need to roll back on 19.09 after all. However there are at least two different issues:
-
-* older applications not working without LD_LIBRARY_PATH;
-* CUDA broken because libcuda cannot be found.
-
-I don't know any better way to solve the second issue than leaving LD_LIBRARY_PATH enabled for Nvidia (on master too).
-
-EDIT: github layout explodes when replying by mail and even with manual editing I cannot fix it!
+Merged into master as 170e02122442468cd695d9e9293c1048cb063c13.
