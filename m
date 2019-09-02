@@ -1,37 +1,63 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Trojita: PGP decryption support
-Date: Mon, 02 Sep 2019 10:46:33 +0000
-Message-ID: <67932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kf5gpgmepp: init at 16.08.3
+Date: Mon, 02 Sep 2019 10:46:34 +0000
+Message-ID: <67932.patch.6d03ad2fec92@nixpkgs.nixlore.dev>
+In-Reply-To: <67932@nixpkgs.nixlore.dev>
+References: <67932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67932/commits/6d03ad2fec92b92bba08316d085624539206da01
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Every email client should have some sort of support for PGP. Trojitá is currently decrypt-only.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @FRidh
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67932
-base-commit: dcbcabc4d20095d4a29883162c553fef869a76cd
+ .../libraries/kf5gpgmepp/default.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/kf5gpgmepp/default.nix
+
+diff --git a/pkgs/development/libraries/kf5gpgmepp/default.nix b/pkgs/development/libraries/kf5gpgmepp/default.nix
+new file mode 100644
+index 000000000000..32aa17e687eb
+--- /dev/null
++++ b/pkgs/development/libraries/kf5gpgmepp/default.nix
+@@ -0,0 +1,24 @@
++{ mkDerivation, lib, fetchgit, cmake, extra-cmake-modules, qtbase, boost, gpgme }:
++
++mkDerivation {
++  pname = "kf5gpgmepp";
++  version = "16.08.3";
++
++  src = fetchgit {
++    url = "https://anongit.kde.org/gpgmepp.git";
++    rev = "9826f6674e496ce575f606d17c318566381b3b15";
++    sha256 = "02ck2l3s8s7xh44blqaqnc5k49ccicdnzvhiwa67a3zgicz5i0vh";
++  };
++
++  buildInputs = [ extra-cmake-modules qtbase boost ];
++  propagatedBuildInputs = [ gpgme ];
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    license = [ licenses.lgpl2 ];
++    maintainers = [ maintainers.ehmry ];
++    platforms = platforms.linux;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45c63c44d81b..494fbc764a45 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11637,6 +11637,8 @@ in
+     automake = automake111x;
+   };
+ 
++  kf5gpgmepp = libsForQt5.callPackage ../development/libraries/kf5gpgmepp { };
++
+   kinetic-cpp-client = callPackage ../development/libraries/kinetic-cpp-client {
+     openssl = openssl_1_0_2;
+   };
