@@ -1,15 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.uvloop: build failure
-Date: Mon, 02 Sep 2019 08:27:05 +0000
-Message-ID: <67492.closed.1567412825@nixpkgs.nixlore.dev>
-In-Reply-To: <67492@nixpkgs.nixlore.dev>
-References: <67492@nixpkgs.nixlore.dev>
+Subject: Re: Tensorflow crashes on GPU
+Date: Mon, 02 Sep 2019 10:20:14 +0000
+Message-ID: <67257.c527093458@nixpkgs.nixlore.dev>
+In-Reply-To: <67257@nixpkgs.nixlore.dev>
+References: <67257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67492
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67257#issuecomment-527093458
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+As far as I can tell this is the interface to the kernel module. (You'll notice it is suffixed with the driver version).
