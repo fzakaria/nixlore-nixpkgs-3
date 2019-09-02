@@ -1,86 +1,67 @@
-From: "Frank Doepper" <github@woffs.de>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] recoll: qt4 -> qt5, fix build
-Date: Mon, 02 Sep 2019 12:11:08 +0000
-Message-ID: <67942.patch.9cdfa8adc25d@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] mlton: fix build
+Date: Mon, 02 Sep 2019 12:11:09 +0000
+Message-ID: <67942.patch.a7f9d336b7fa@nixpkgs.nixlore.dev>
 In-Reply-To: <67942@nixpkgs.nixlore.dev>
 References: <67942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/9cdfa8adc25daaabe4e08de040826a088f2f0dc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/a7f9d336b7fa7c0a14f056e5acdadae9d7b3c58e
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/search/recoll/default.nix | 14 +++++++-------
- pkgs/top-level/all-packages.nix             |  2 +-
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/mlton/default.nix         | 6 +++---
+ pkgs/development/compilers/mlton/from-git-source.nix | 3 +++
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
-index 425e82000b79..fe9719efdef8 100644
---- a/pkgs/applications/search/recoll/default.nix
-+++ b/pkgs/applications/search/recoll/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, lib, bison
--, qt4, xapian, file, python, perl
-+{ mkDerivation, stdenv, fetchurl, lib, bison
-+, qtbase, xapian, file, python, perl
- , djvulibre, groff, libxslt, unzip, poppler_utils, antiword, catdoc, lyx
- , libwpd, unrtf, untex
- , ghostscript, gawk, gnugrep, gnused, gnutar, gzip, libiconv, zlib
-@@ -7,7 +7,7 @@
- 
- assert stdenv.hostPlatform.system != "powerpc-linux";
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   ver = "1.24.5";
-   name = "recoll-${ver}";
- 
-@@ -16,12 +16,12 @@ stdenv.mkDerivation rec {
-     sha256 = "10m3a0ghnyipjcxapszlr8adyy2yaaxx4vgrkxrfmz13814z89cv";
+diff --git a/pkgs/development/compilers/mlton/default.nix b/pkgs/development/compilers/mlton/default.nix
+index aaf588851402..67dfd3d26898 100644
+--- a/pkgs/development/compilers/mlton/default.nix
++++ b/pkgs/development/compilers/mlton/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchgit, patchelf, gmp }:
++{ stdenv, fetchurl, fetchgit, patchelf, gmp, which }:
+ rec {
+   mlton20130715 = import ./20130715.nix {
+     inherit stdenv fetchurl patchelf gmp;
+@@ -13,7 +13,7 @@ rec {
+     version = "20180207";
+     rev = "on-20180207-release";
+     sha256 = "00rdd2di5x1dzac64il9z05m3fdzicjd3226wwjyynv631jj3q2a";
+-    inherit stdenv fetchgit gmp;
++    inherit stdenv fetchgit gmp which;
    };
  
--  configureFlags = [ "--enable-recollq" ]
-+  configureFlags = [ "--enable-recollq" "--disable-webkit" ]
-     ++ lib.optionals (!withGui) [ "--disable-qtgui" "--disable-x11mon" ]
-     ++ (if stdenv.isLinux then [ "--with-inotify" ] else [ "--without-inotify" ]);
+   mltonHEAD = import ./from-git-source.nix {
+@@ -21,6 +21,6 @@ rec {
+     version = "HEAD";
+     rev = "e149c9917cfbfe6aba5c986a958ed76d5cc6cfde";
+     sha256 = "0a0j1i0f0fxw2my1309srq5j3vz0kawrrln01gxms2m5hy5dl50d";
+-    inherit stdenv fetchgit gmp;
++    inherit stdenv fetchgit gmp which;
+   };
+ }
+diff --git a/pkgs/development/compilers/mlton/from-git-source.nix b/pkgs/development/compilers/mlton/from-git-source.nix
+index 2585b599caf3..dc5862e6e3d8 100644
+--- a/pkgs/development/compilers/mlton/from-git-source.nix
++++ b/pkgs/development/compilers/mlton/from-git-source.nix
+@@ -6,6 +6,7 @@
+ , sha256
+ , stdenv
+ , version
++, which
+ }:
  
-   buildInputs = [ xapian file python bison zlib ]
--    ++ lib.optional withGui qt4
-+    ++ lib.optional withGui qtbase
-     ++ lib.optional stdenv.isDarwin libiconv;
+ stdenv.mkDerivation {
+@@ -16,6 +17,8 @@ stdenv.mkDerivation {
+     inherit url rev sha256;
+   };
  
-   patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
++  nativeBuildInputs = [ which ];
++
+   buildInputs = [mltonBootstrap gmp];
  
-   # the filters search through ${PATH} using a sh proc 'checkcmds' for the
-   # filtering utils. Short circuit this by replacing the filtering command with
--  # the absolute path to the filtering command. 
-+  # the absolute path to the filtering command.
-   postInstall = ''
-     for f in $out/share/recoll/filters/* ; do
-       if [[ ! "$f" =~ \.zip$ ]]; then
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
-     description = "A full-text search tool";
-     longDescription = ''
-       Recoll is an Xapian frontend that can search through files, archive
--      members, email attachments. 
-+      members, email attachments.
-     '';
-     homepage = "https://www.lesbonscomptes.com/recoll/";
-     license = licenses.gpl2;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f4caf98bd192..16a79932be45 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6588,7 +6588,7 @@ in
- 
-   recutils = callPackage ../tools/misc/recutils { };
- 
--  recoll = callPackage ../applications/search/recoll { };
-+  recoll = libsForQt5.callPackage ../applications/search/recoll { };
- 
-   redoc-cli = nodePackages.redoc-cli;
- 
+   preBuild = ''
