@@ -1,91 +1,61 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] libproxy: format with nixpkgs-fmt
-Date: Mon, 02 Sep 2019 17:20:24 +0000
-Message-ID: <67957.patch.e9953b602c67@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] libproxy: wrap GSetings helper
+Date: Mon, 02 Sep 2019 17:20:25 +0000
+Message-ID: <67957.patch.0aa934aa2daa@nixpkgs.nixlore.dev>
 In-Reply-To: <67957@nixpkgs.nixlore.dev>
 References: <67957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67957/commits/e9953b602c673f1d0524b4df06bd796d8a89feb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67957/commits/0aa934aa2daaae81f2f1e6073c92ee0582687a46
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add GSettings schemas required for GNOME helper.
 ---
- .../libraries/libproxy/default.nix            | 47 +++++++++++++++----
- 1 file changed, 37 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/libproxy/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
-index 78709edff644..16c90d0a1501 100644
+index 16c90d0a1501..844d626f49e3 100644
 --- a/pkgs/development/libraries/libproxy/default.nix
 +++ b/pkgs/development/libraries/libproxy/default.nix
-@@ -1,6 +1,19 @@
--{ stdenv, fetchFromGitHub, pkgconfig, cmake, zlib, fetchpatch
--, dbus, networkmanager, spidermonkey_38, pcre, python2, python3
--, SystemConfiguration, CoreFoundation, JavaScriptCore }:
-+{ stdenv
-+, fetchFromGitHub
-+, pkgconfig
-+, cmake
-+, zlib
-+, fetchpatch
-+, dbus
-+, networkmanager
-+, spidermonkey_38
-+, pcre
-+, python2
-+, python3
-+, SystemConfiguration
-+, CoreFoundation
-+, JavaScriptCore
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libproxy";
-@@ -15,12 +28,25 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" "py2" "py3" ];
- 
--  nativeBuildInputs = [ pkgconfig cmake ];
-+  nativeBuildInputs = [
-+    pkgconfig
-+    cmake
-+  ];
- 
--  buildInputs = [ pcre python2 python3 zlib ]
--        ++ (if stdenv.hostPlatform.isDarwin
--            then [ SystemConfiguration CoreFoundation JavaScriptCore ]
--            else [ spidermonkey_38 dbus networkmanager ]);
-+  buildInputs = [
-+    pcre
-+    python2
-+    python3
-+    zlib
-+  ] ++ (if stdenv.hostPlatform.isDarwin then [
-+    SystemConfiguration
-+    CoreFoundation
-+    JavaScriptCore
-+  ] else [
-+    spidermonkey_38
-+    dbus
-+    networkmanager
-+  ]);
- 
-   cmakeFlags = [
-     "-DWITH_MOZJS=ON"
-@@ -28,11 +54,12 @@ stdenv.mkDerivation rec {
-     "-DPYTHON3_SITEPKG_DIR=${placeholder "py3"}/${python3.sitePackages}"
+@@ -8,6 +8,9 @@
+ , networkmanager
+ , spidermonkey_38
+ , pcre
++, gsettings-desktop-schemas
++, glib
++, makeWrapper
+ , python2
+ , python3
+ , SystemConfiguration
+@@ -31,6 +34,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     pkgconfig
+     cmake
++    makeWrapper
    ];
  
--  patches = stdenv.lib.optional stdenv.isDarwin
-+  patches = stdenv.lib.optionals stdenv.isDarwin [
-     (fetchpatch {
-       url = "https://github.com/libproxy/libproxy/commit/44158f03f8522116758d335688ed840dfcb50ac8.patch";
-       sha256 = "0axfvb6j7gcys6fkwi9dkn006imhvm3kqr83gpwban8419n0q5v1";
--    });
-+    })
-+  ];
+   buildInputs = [
+@@ -43,6 +47,7 @@ stdenv.mkDerivation rec {
+     CoreFoundation
+     JavaScriptCore
+   ] else [
++    glib
+     spidermonkey_38
+     dbus
+     networkmanager
+@@ -61,6 +66,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
++  postFixup = ''
++    # config_gnome3 uses the helper to find GNOME proxy settings
++    wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
++  '';
++
    doCheck = false; # fails 1 out of 10 tests
  
+   meta = with stdenv.lib; {
