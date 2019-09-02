@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Further clean up systems list
-Date: Mon, 02 Sep 2019 06:29:20 +0000
-Message-ID: <67921.merged.1567405760@nixpkgs.nixlore.dev>
-In-Reply-To: <67921@nixpkgs.nixlore.dev>
-References: <67921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
+Date: Mon, 02 Sep 2019 06:30:28 +0000
+Message-ID: <67760.rc319820227@nixpkgs.nixlore.dev>
+In-Reply-To: <67760.rc319494009@nixpkgs.nixlore.dev>
+References: <67760@nixpkgs.nixlore.dev> <67760.rc319494009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67921
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760#discussion_r319820227
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 170e02122442468cd695d9e9293c1048cb063c13.
+> diff --git a/pkgs/development/python-modules/opentracing/default.nix b/pkgs/development/python-modules/opentracing/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +#    ../env/bin/activate
+> +#    make bootstrap
+> +#    make test
+> +#  '';
+> +
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+
+@alexarice Done.
