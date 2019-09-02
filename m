@@ -1,37 +1,38 @@
-From: "TANIGUCHI Kohei" <a.d.xvii.kal.mai@gmail.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] skktools: 1.3.3 -> 1.3.4
-Date: Mon, 02 Sep 2019 12:10:58 +0000
-Message-ID: <67942.patch.8b435d9e6f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] pythonPackages.aresponses: only py3k
+Date: Mon, 02 Sep 2019 12:10:59 +0000
+Message-ID: <67942.patch.467dcc5b7516@nixpkgs.nixlore.dev>
 In-Reply-To: <67942@nixpkgs.nixlore.dev>
 References: <67942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/8b435d9e6f5aaa151b9a564cd478aef22c967bbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/467dcc5b75165a8a62d84b932a44f6393275b6fc
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/skk/skktools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aresponses/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/inputmethods/skk/skktools/default.nix b/pkgs/tools/inputmethods/skk/skktools/default.nix
-index 435f40be3c14..b150521396c3 100644
---- a/pkgs/tools/inputmethods/skk/skktools/default.nix
-+++ b/pkgs/tools/inputmethods/skk/skktools/default.nix
-@@ -10,12 +10,12 @@
- #   Probably, shall package the newer tools as skktools-extra in the future.
- stdenv.mkDerivation rec {
-   pname = "skktools";
--  version = "1.3.3";
-+  version = "1.3.4";
-   src = fetchFromGitHub {
-     owner = "skk-dev";
-     repo = "skktools";
-     rev = "skktools-${stdenv.lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "11v1i5gkxvfsipigc1w1m16ijzh85drpl694kg6ih4jfam1q4vdh";
-+    sha256 = "1zway8jsm18279xq8zlpr84iqiw373x3v0ysay74n9bjqxbl234a";
-   };
-   # # See "12.2. Package naming"
-   # name = "skktools-unstable-${version}";
+diff --git a/pkgs/development/python-modules/aresponses/default.nix b/pkgs/development/python-modules/aresponses/default.nix
+index c790f4804105..56093192d6c7 100644
+--- a/pkgs/development/python-modules/aresponses/default.nix
++++ b/pkgs/development/python-modules/aresponses/default.nix
+@@ -6,12 +6,15 @@
+ # buildInputs
+ , pytest
+ , pytest-asyncio
++, isPy3k
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aresponses";
+   version = "2.0.0";
+ 
++  disabled = !isPy3k;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "58693a6b715edfa830a20903ee1d1b2a791251923f311b3bebf113e8ff07bb35";
