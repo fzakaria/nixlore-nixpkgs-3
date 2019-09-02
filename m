@@ -1,69 +1,51 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_libmypaint:_1.3.0_=E2=86=92_1.4.0?=
-Date: Mon, 02 Sep 2019 09:09:04 +0000
-Message-ID: <67929.patch.30853a61f58b@nixpkgs.nixlore.dev>
-In-Reply-To: <67929@nixpkgs.nixlore.dev>
-References: <67929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trivial-builders: add the applyPatches function
+Date: Mon, 02 Sep 2019 09:19:21 +0000
+Message-ID: <67930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67929/commits/30853a61f58b0459d7dab02a51465fff5baa60a9
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67930
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://mypaint.org/blog/2019/09/01/libmypaint-1.4.0-release/
----
- .../libraries/libmypaint/default.nix            | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+`applyPatches` is a useful function that I extracted out of https://github.com/NixOS/nixpkgs/pull/59990.
 
-diff --git a/pkgs/development/libraries/libmypaint/default.nix b/pkgs/development/libraries/libmypaint/default.nix
-index a3361997774e..91e0b5ef0722 100644
---- a/pkgs/development/libraries/libmypaint/default.nix
-+++ b/pkgs/development/libraries/libmypaint/default.nix
-@@ -2,39 +2,34 @@
- , autoconf
- , automake
- , fetchFromGitHub
--, fetchpatch
- , glib
- , intltool
- , json_c
- , libtool
- , pkgconfig
-+, python2
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "libmypaint";
--  version = "1.3.0";
-+  version = "1.4.0";
-+
-+  outputs = [ "out" "dev" ];
- 
-   src = fetchFromGitHub {
-     owner = "mypaint";
-     repo = "libmypaint";
-     rev = "v${version}";
--    sha256 = "0b7aynr6ggigwhjkfzi8x3dwz15blj4grkg9hysbgjh6lvzpy9jc";
-+    sha256 = "1ynm2g2wdb9zsymncndlgs6gpcbsa122n52d11161jrj5nrdliaq";
-   };
- 
--  patches = [
--    # build with automake 1.16
--    (fetchpatch {
--      url = https://github.com/mypaint/libmypaint/commit/40d9077a80be13942476f164bddfabe842ab2a45.patch;
--      sha256 = "1dclh7apgvr2bvzy9z3rgas3hk9pf2hpf5h52q94kmx8s4a47qpi";
--    })
--  ];
--
-   nativeBuildInputs = [
-     autoconf
-     automake
-     intltool
-     libtool
-     pkgconfig
-+    python2
-   ];
- 
-   buildInputs = [
+`applyPatches` applies a list of patches to a source directory.
+
+For example to patch nixpkgs you can use:
+```
+  pkgs.applyPatches {
+    src = pkgs.path;
+    patches = [
+      (pkgs.fetchpatch {
+        url = "https://github.com/NixOS/nixpkgs/commit/1f770d20550a413e508e081ddc08464e9d08ba3d.patch";
+        sha256 = "1nlzx171y3r3jbk0qhvnl711kmdk57jlq4na8f8bs8wz2pbffymr";
+      })
+    ];
+  }
+```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67930
+base-commit: ddefb5f067f08d0846e82c60ac44a8791930be66
