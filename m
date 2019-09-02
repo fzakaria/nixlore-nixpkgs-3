@@ -1,39 +1,69 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dqlite: 0.2.6 -> 1.0.0
-Date: Mon, 02 Sep 2019 16:26:31 +0000
-Message-ID: <67955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libco: init at unstable-20190821
+Date: Mon, 02 Sep 2019 16:26:32 +0000
+Message-ID: <67955.patch.244dee3b4490@nixpkgs.nixlore.dev>
+In-Reply-To: <67955@nixpkgs.nixlore.dev>
+References: <67955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67955/commits/244dee3b44900f1b8a67f7f548ded5de9385ee36
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted to attempt to use `dqlite`.
-
-Note that the `lxd` build is broken in this PR, we need to await a new release before merging.
-I don't feel comfortable backporting API changes from the master branch.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67955
-base-commit: 6756cc540826b48d7c91ffec3657f14fe3eb5185
+ pkgs/development/libraries/libco/default.nix | 30 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/libco/default.nix
+
+diff --git a/pkgs/development/libraries/libco/default.nix b/pkgs/development/libraries/libco/default.nix
+new file mode 100644
+index 000000000000..97b963e8b8d6
+--- /dev/null
++++ b/pkgs/development/libraries/libco/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, fetchFromGitHub
++}:
++
++let
++  pname = "libco";
++  version = "unstable-20190821";
++
++in stdenv.mkDerivation {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "canonical";
++    repo = pname;
++    rev = "b8b70b0cf5d6c6521174001133bb4fde6cce761a";
++    sha256 = "0wf6lhk72iq37h32s8sf373z45cls86rk66dsnq0d130s3clx93q";
++  };
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "libco is a cooperative multithreading library written in C89";
++    homepage = "https://github.com/CanonicalLtd/libco";
++    license = licenses.isc;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d27cccbc9c9a..0a4968bca739 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13700,6 +13700,8 @@ in
+       echo -n "8250984a368079bb1838d48d99f8c1a6282e00bc" > manifest.uuid
+     '';
+   });
++  libco = callPackage ../development/libraries/libco { };
++
+ 
+   dqlite = callPackage ../development/libraries/dqlite { };
+ 
