@@ -1,60 +1,35 @@
-From: "Milan" <me@pbb.lc>
+From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] qutebrowser: use qt515 (#97586)
-Date: Mon, 02 Sep 2019 12:12:14 +0000
-Message-ID: <67942.patch.c1a0dfadea3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] traefik: build with go 1.14
+Date: Mon, 02 Sep 2019 12:12:15 +0000
+Message-ID: <67942.patch.1db7f6459758@nixpkgs.nixlore.dev>
 In-Reply-To: <67942@nixpkgs.nixlore.dev>
 References: <67942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/c1a0dfadea3c0f56d5213a677dbbd7b3e89ee98f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942/commits/1db7f6459758314b3c9a46652b438c40c916ee92
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See containous/traefik#7234, containous/traefik#7169
 ---
- pkgs/top-level/all-packages.nix    | 7 ++++++-
- pkgs/top-level/python-packages.nix | 7 ++-----
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f254f56027db..ae19e77cadb8 100644
+index f4caf98bd192..51926876ff82 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22776,7 +22776,12 @@ in
+@@ -1511,7 +1511,10 @@ in
  
-   quodlibet-xine-full = quodlibet-full.override { xineBackend = true; tag = "-xine-full"; };
+   caddy = callPackage ../servers/caddy { buildGoModule = buildGo114Module; };  # https://github.com/lucas-clemente/quic-go/issues/2614
+   caddy1 = callPackage ../servers/caddy/v1.nix { buildGoModule = buildGo114Module; };
+-  traefik = callPackage ../servers/traefik { };
++
++  # Traefik 2.2 uses go1.14, pinning can be removed with 2.3
++  # https://github.com/containous/traefik/issues/7234#issuecomment-684950612
++  traefik = callPackage ../servers/traefik { buildGoModule = buildGo114Module; };
  
--  qutebrowser = libsForQt514.callPackage ../applications/networking/browsers/qutebrowser { };
-+  qutebrowser = libsForQt515.callPackage ../applications/networking/browsers/qutebrowser {
-+    python3Packages = python3Packages.override {
-+      qt5 = qt515;
-+      libsForQt5 = libsForQt515;
-+    };
-+  };
- 
-   rabbitvcs = callPackage ../applications/version-management/rabbitvcs {};
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71723b1b2d87..610e50fe84d0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9,16 +9,13 @@
- { pkgs
- , stdenv
- , python
-+, qt5
-+, libsForQt5
- , overrides ? (self: super: {})
- }:
- 
- with pkgs.lib;
- 
--let
--  qt5 = pkgs.qt514;
--  libsForQt5 = pkgs.libsForQt514;
--in
--
- let
-   packages = ( self:
- 
+   calamares = libsForQt514.callPackage ../tools/misc/calamares {
+     python = python3;
