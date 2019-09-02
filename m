@@ -1,27 +1,28 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dkabot" <dkabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncplay module: init
-Date: Mon, 02 Sep 2019 23:01:13 +0000
-Message-ID: <67972.rc320053494@nixpkgs.nixlore.dev>
-In-Reply-To: <67972.patch.a22659e0157a@nixpkgs.nixlore.dev>
-References: <67972@nixpkgs.nixlore.dev> <67972.patch.a22659e0157a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.arc-menu: init at 31
+Date: Mon, 02 Sep 2019 23:05:11 +0000
+Message-ID: <67964.rc320053721@nixpkgs.nixlore.dev>
+In-Reply-To: <67964.rc320051958@nixpkgs.nixlore.dev>
+References: <67964@nixpkgs.nixlore.dev> <67964.rc320051958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67972#discussion_r320053494
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67964#discussion_r320053721
+X-GitHub-Login: dkabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncplay.nix b/nixos/modules/services/networking/syncplay.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix b/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +        type = types.str;
-> +        default = "nobody";
-> +        description = ''
-> +          User to use when running Syncplay.
-> +        '';
-> +      };
+> +    glib gettext
+> +  ];
 > +
-> +      group = mkOption {
+> +  makeFlags = [ "INSTALL_BASE=$(out)/share/gnome-shell/extensions" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Gnome shell extension designed to replace the standard menu found in Gnome 3";
+> +    license = licenses.gpl2;
 
-Is there any point in making user and group configurable? You could also try to use `DynamicUser`
+Ah; missed that there was a distinction.
+That should be changed now.
