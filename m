@@ -1,19 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 6.1.4 -> 6.1.5
-Date: Tue, 03 Sep 2019 16:27:56 +0000
-Message-ID: <68000.r283116290@nixpkgs.nixlore.dev>
-In-Reply-To: <68000@nixpkgs.nixlore.dev>
-References: <68000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dqlite: 0.2.6 -> 1.0.0
+Date: Tue, 03 Sep 2019 16:31:30 +0000
+Message-ID: <67955.rc320366512@nixpkgs.nixlore.dev>
+In-Reply-To: <67955.rc320122226@nixpkgs.nixlore.dev>
+References: <67955@nixpkgs.nixlore.dev> <67955.rc320122226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68000#pullrequestreview-283116290
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67955#discussion_r320366512
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/raft/default.nix b/pkgs/development/libraries/raft/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +, autoreconfHook
+> +, pkgconfig
+> +, libuv
+> +}:
+> +
+> +let
+> +  pname = "raft";
+> +  version = "0.9.5";
 
-Tested connecting to a `mssql` database successfully. LGTM :+1:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+? you can still use overrideAttrs just fine
