@@ -1,30 +1,31 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] rubyPackages.grpc: fix build with gcc9
-Date: Tue, 03 Sep 2019 20:40:54 +0000
-Message-ID: <68029.patch.abec42e8ebda@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] fwupdate: fix build with gcc9
+Date: Tue, 03 Sep 2019 20:40:55 +0000
+Message-ID: <68029.patch.f7ba4a807fef@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/abec42e8ebdaca6ec116935d42dc6d6cdbb1ad59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/f7ba4a807fefbcdc61f3fb8f44aed0c1689cf2ff
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ruby-modules/gem-config/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/firmware/fwupdate/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index d8c3d484f436..0e4260b6e2d1 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -249,6 +249,7 @@ in
-       "-Wno-error=class-memaccess"
-       "-Wno-error=ignored-qualifiers"
-       "-Wno-error=tautological-compare"
-+      "-Wno-error=stringop-truncation"
-     ];
-     dontBuild = false;
-     postPatch = ''
+diff --git a/pkgs/os-specific/linux/firmware/fwupdate/default.nix b/pkgs/os-specific/linux/firmware/fwupdate/default.nix
+index 70a0bdbe2406..60b87d2dd9aa 100644
+--- a/pkgs/os-specific/linux/firmware/fwupdate/default.nix
++++ b/pkgs/os-specific/linux/firmware/fwupdate/default.nix
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
+     ./do-not-create-sharedstatedir.patch
+   ];
+ 
+-  NIX_CFLAGS_COMPILE = [ "-I${gnu-efi}/include/efi" ];
++  NIX_CFLAGS_COMPILE = [ "-I${gnu-efi}/include/efi" "-Wno-error=address-of-packed-member" ];
+ 
+   # TODO: Just apply the disable to the efi subdir
+   hardeningDisable = [ "stackprotector" ];
