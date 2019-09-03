@@ -1,25 +1,37 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vulkan and vulkan-headers are out of sync
-Date: Tue, 03 Sep 2019 17:38:56 +0000
-Message-ID: <67919.c527562585@nixpkgs.nixlore.dev>
-In-Reply-To: <67919@nixpkgs.nixlore.dev>
-References: <67919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terranix: init at 2.1.1
+Date: Tue, 03 Sep 2019 17:40:23 +0000
+Message-ID: <68019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67919#issuecomment-527562585
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68019
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Would it be a solution to use unstable-small channel in such a case?
-> 
-> Should be possible. I haven't checked the Git history but it was updated 3h ago: https://howoldis.herokuapp.com/.
-> 
-> > Doing so would enable the small binary cache. At first sight cloning nixpkgs and building last versions from source seems less optimal.
-> 
-> Depending on the latest commits and current capacity of Hydra you might not have to build anything/much from source as Hydra regularly builds everything (but this is only theoretical, I'm usually following `nixos-unstable`).
-> 
-> You could also use a local Git clone instead of channels, follow the `nixos-unstable` channel and only cherry-pick [e540073](https://github.com/NixOS/nixpkgs/commit/e54007370fafe4b0d50ce4f0b5dcfab34e80042d) (that's what I did and usually do in general).
+###### Motivation for this change
 
-I'll move that over to my fork. I just didn't know the precise Commit that broke things and didn't really have the time to go digging. I really appreciate the help!
+terranix is a very nixy project and it makes it easier if it is upstream.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68019
+base-commit: ce8cd5fd00277c307beaf1189bbd4e2a8868cc14
