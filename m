@@ -1,32 +1,35 @@
-From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phc-intel: Don't define the package if the assert would fail.
-Date: Tue, 03 Sep 2019 19:08:40 +0000
-Message-ID: <68023.patch.97a2ef37c07a@nixpkgs.nixlore.dev>
-In-Reply-To: <68023@nixpkgs.nixlore.dev>
-References: <68023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: fix for vulkan in >= 435
+Date: Tue, 03 Sep 2019 19:13:10 +0000
+Message-ID: <68024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68023/commits/97a2ef37c07a76cecf5afe2ea4c4bffc40f1d711
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68024
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the kernel is too old one gets the assertion error, even if nothing specifically request that package. Some code must be going through all defined kernel module packages that triggers the assert.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Fixes #67997, renamed file in the upstream package (and already included patch).
+###### Things done
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5045c8894f24..7fec5440d903 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15923,7 +15923,7 @@ in
- 
-     perf = callPackage ../os-specific/linux/kernel/perf.nix { };
- 
--    phc-intel = callPackage ../os-specific/linux/phc-intel { };
-+    phc-intel = if stdenv.lib.versionAtLeast kernel.version "4.10" then callPackage ../os-specific/linux/phc-intel { } else null;
- 
-     # Disable for kernels 4.15 and above due to compatibility issues
-     prl-tools = if stdenv.lib.versionOlder kernel.version "4.15" then callPackage ../os-specific/linux/prl-tools { } else null;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68024
+base-commit: ce8cd5fd00277c307beaf1189bbd4e2a8868cc14
