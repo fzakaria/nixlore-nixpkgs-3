@@ -1,22 +1,27 @@
 From: "boxofrox" <boxofrox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Can't start 200 nixos-containers
-Date: Tue, 03 Sep 2019 15:00:42 +0000
-Message-ID: <67970.c527498142@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2019 15:13:07 +0000
+Message-ID: <67970.c527503776@nixpkgs.nixlore.dev>
 In-Reply-To: <67970@nixpkgs.nixlore.dev>
 References: <67970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67970#issuecomment-527498142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67970#issuecomment-527503776
 X-GitHub-Login: boxofrox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ...and a call for ideas what to check. Any hints welcome!
+On second glance, it appears that you may be hitting an open file limit on linux?  The container is then killed, but not unregistered, hence the above error.  There might be two bugs here.
 
-<s>From the logs, it looks like there's a race condition with the machine name assignments and duplicates are occurring.  I've no idea which code to poke at, unfortunately.</s>
 ```
-Sep 02 21:18:43 targets-host container target101[101043]: Spawning container target101 on /var/lib/containers/target101.
-Sep 02 21:18:43 targets-host container target101[101043]: Press ^] three times within 1s to kill container.
-Sep 02 21:18:43 targets-host container target101[101043]: Failed to register machine: Machine 'target101' already exists
+Sep 02 21:17:03 targets-host container target101[2702]: [FAILED] Failed to start Nginx Web Server.
+Sep 02 21:17:03 targets-host container target101[2702]: See 'systemctl status nginx.service' for details.
+Sep 02 21:17:10 targets-host container target101[89675]: /nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/bash: /nix/store/nh6qsmg2vyzpyf3sykgr9m2dnblcp42m-unit-script-container_target101-post-start: Too many open files
 ```
+
+Some reference material on file limits.
+[1]: https://easyengine.io/tutorials/linux/increase-open-files-limit/
+[2]: https://www.tecmint.com/increase-set-open-file-limits-in-linux/
+
+You might be able to adjust the max file limit with the `boot.kernel.sysctl` nixos option.
