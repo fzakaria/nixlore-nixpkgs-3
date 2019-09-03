@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microwindows: init at unstable-2019-05-20
-Date: Sun, 01 Sep 2019 19:26:49 +0000
-Message-ID: <61837.r282357465@nixpkgs.nixlore.dev>
-In-Reply-To: <61837@nixpkgs.nixlore.dev>
-References: <61837@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate `networking.defaultGateway{,6}`
+Date: Tue, 03 Sep 2019 23:51:12 +0000
+Message-ID: <61629.c527683170@nixpkgs.nixlore.dev>
+In-Reply-To: <61629@nixpkgs.nixlore.dev>
+References: <61629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61837#pullrequestreview-282357465
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61629#issuecomment-527683170
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@bignaux I'm terribly sorry this has sat so long without attention. A few changes I have outlined which I hope you will find helpful.
+@fpletz WIll you manage to get this into 19.09? :-)
