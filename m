@@ -1,23 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Bump patchelf and patchelfUnstable to 0.10
-Date: Mon, 02 Sep 2019 07:38:46 +0000
-Message-ID: <58715.rc319838081@nixpkgs.nixlore.dev>
-In-Reply-To: <58715.rc280557873@nixpkgs.nixlore.dev>
-References: <58715@nixpkgs.nixlore.dev> <58715.rc280557873@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2019 20:26:32 +0000
+Message-ID: <58715.c527625464@nixpkgs.nixlore.dev>
+In-Reply-To: <58715@nixpkgs.nixlore.dev>
+References: <58715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58715#discussion_r319838081
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58715#issuecomment-527625464
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
-> @@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ autoreconfHook ];
->    buildInputs = [ ];
->  
-> -  doCheck = !stdenv.isDarwin;
-> +  doCheck = stdenv.hostPlatform.isMusl;
+@domenkozar for some reason, now that I tried to run tests for unstable, they worked on standard platform. So I've dropped the patch that disabled the tests for non-musl platforms from the series.
 
-`nix-build -A patchelfUnstable` should work
+Note that tests are still failing on non-musl for default.nix but that's not a regression since they failed before the bump too.
