@@ -1,18 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-utils: init at 4.10
-Date: Tue, 03 Sep 2019 14:32:20 +0000
-Message-ID: <67836.c527485403@nixpkgs.nixlore.dev>
-In-Reply-To: <67836@nixpkgs.nixlore.dev>
-References: <67836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ensure blas produces pkg config files
+Date: Tue, 03 Sep 2019 14:34:04 +0000
+Message-ID: <67629.r283040339@nixpkgs.nixlore.dev>
+In-Reply-To: <67629@nixpkgs.nixlore.dev>
+References: <67629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67836#issuecomment-527485403
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67629#pullrequestreview-283040339
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It moves the files, and then creates a symlink from sbin to bin so that things don't break. Is this a problem?
+Approved.
 
-Ahh, I forgot it was a `buildEnv`. So what happens is it works properly individually, but when they get merged with `buildEnv` `sbin` becomes an actual directory with symlinks to symlinks.
-I think that's kinda messy for `coreboot-utils`, can you prune that away?
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
