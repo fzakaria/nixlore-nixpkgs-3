@@ -1,59 +1,50 @@
-From: "lutnos" <lutnos@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot update to vault-1.2.2 on OSX
-Date: Tue, 03 Sep 2019 08:56:12 +0000
-Message-ID: <67995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.cleanSourceWith: Allow name to be set, optional filter, doc
+Date: Tue, 03 Sep 2019 08:56:13 +0000
+Message-ID: <67996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67995
-X-GitHub-Login: lutnos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67996
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After a channel update I now cannot update packages because vault cannot be updated to 1.2.2, I see a build error:
 
-> go: git.apache.org/thrift.git@v0.12.0: unknown revision v0.12.0
-> go: error loading module requirements
-> builder for '/nix/store/x82vqflw6c75kcw73blp5pgdsfvn6cbv-vault-1.2.2-go-modules.drv' failed with exit code 1
-> cannot build derivation '/nix/store/gaaq83isgdmm334g820nb6x58wjgd7cf-vault-1.2.2.drv': 1 dependencies couldn't be built
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-channel --update
-2. nix-env -u
+Worktree locations were causing hash changes. With the `name` parameter you can avoid that.
 
+To quote the new inline doc: We recommend setting `name` whenever `src` is syntactically `./.`. Otherwise, you depend on `./.`'s name in the parent directory, which can cause inconsistent names, defeating caching.
 
-**Expected behavior**
-Update vault to 1.2./2 and emacs to 26.3
+###### From the commit message
 
-**Screenshots**
+This change is API-compatible and hash-compatible with the previous
+version.
 
-**Additional context**
+At first I considered to write a rename function too, but adding
+it name to cleanSourceWith was a no-brainer for ease of use. It
+turns out that a rename function isn't any more useful than
+cleanSourceWith.
+To avoid having to write the identity predicate when renaming,
+the filter is now optional.
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+builtins.path is supported since Nix 2.0 which is required by nixpkgs
 
-> Daves-MacBook-Pro:.nix dave$ nix run nixpkgs.nix-info -c nix-info -m
-> [2 copied (0.0 MiB), 0.0 MiB DL]
->  - system: `"x86_64-darwin"`
->  - host os: `Darwin 18.7.0, macOS 10.14.6`
->  - multi-user?: `no`
->  - sandbox: `no`
->  - version: `nix-env (Nix) 2.2.2`
->  - channels(dave): `"nixpkgs-19.09pre191265.c4adeddb5f8"`
->  - nixpkgs: `/Users/dave/.nix-defexpr/channels/nixpkgs`
-> 
+###### Things done
 
-Daves-MacBook-Pro:.nix dave$ 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/67995
+GitHub: https://github.com/NixOS/nixpkgs/pull/67996
+base-commit: 79cfb44011f6a2a108e09112f5573aee56d02907
