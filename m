@@ -1,36 +1,57 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/81] docs: Fix viewport in JS
-Date: Tue, 03 Sep 2019 17:42:23 +0000
-Message-ID: <68020.patch.e828971e91ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/81] docs: Add a global menu
+Date: Tue, 03 Sep 2019 17:42:24 +0000
+Message-ID: <68020.patch.f99447e8db16@nixpkgs.nixlore.dev>
 In-Reply-To: <68020@nixpkgs.nixlore.dev>
 References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/e828971e91ce503ef955222ce3a70dcc23eb9f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/f99447e8db1684869332a239bccc201433b25487
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/doc-support/search.js | 7 +++++++
- 1 file changed, 7 insertions(+)
+ doc/doc-support/search.js | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/doc/doc-support/search.js b/doc/doc-support/search.js
-index af9fe23fdf1f..76972c07c9c4 100644
+index 76972c07c9c4..fb21d44dd4dd 100644
 --- a/doc/doc-support/search.js
 +++ b/doc/doc-support/search.js
-@@ -6,6 +6,13 @@ document.addEventListener("DOMContentLoaded", function(event) {
-     // Allows applying rules that would break usability without JS
-     $body.classList.add("with-javascript");
+@@ -18,8 +18,34 @@ document.addEventListener("DOMContentLoaded", function(event) {
  
-+    // Adds the expected viewport tag dynamically.
-+    // This is because the current docbook output will not add one.
-+    const metaTag = document.createElement("meta");
-+    metaTag.name = "viewport";
-+    metaTag.content = "width=device-width, initial-scale=1";
-+    document.querySelector("head").appendChild(metaTag);
+     // Enhance the navigation
+     enhanceNavigation();
 +
-     // Adds the search engine
-     new SearchEngine();
++    makeGlobalTOC();
+ });
  
++// Copies the docbook TOC.
++// The original one will be kept with all non-active nodes closed.
++// The one we copy is the global menu.
++const makeGlobalTOC = function () {
++    const $body = document.body;
++
++    const $candidates = [].concat(
++        Array.from($body.querySelectorAll(".section > .toc")),
++        Array.from($body.querySelectorAll(".chapter > .toc")),
++        Array.from($body.querySelectorAll(".book > .toc"))
++    )
++    if ($candidates.length > 0) {
++        const $global_toc = document.createElement("div");
++        $global_toc.id = "global_toc";
++
++        const $toc = $candidates[0].cloneNode(true);
++        $global_toc.appendChild($toc);
++        $body.append($global_toc);
++    }
++    else {
++        console.warn("Couln't find TOC");
++    }
++}
++
+ const enhanceNavigation = function() {
+     // Adds a copy of the "up" link to the header
+     let up_td = document.querySelector(".navfooter tr:first-child [align=center]").cloneNode(true);
