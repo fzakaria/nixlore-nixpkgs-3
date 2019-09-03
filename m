@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyamlcpp: Disable build & install of Google Test
-Date: Tue, 03 Sep 2019 11:36:41 +0000
-Message-ID: <67186.c527421180@nixpkgs.nixlore.dev>
-In-Reply-To: <67186@nixpkgs.nixlore.dev>
-References: <67186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system-syzygy: init at 1.0.1
+Date: Tue, 03 Sep 2019 11:43:14 +0000
+Message-ID: <67353.c527423001@nixpkgs.nixlore.dev>
+In-Reply-To: <67353@nixpkgs.nixlore.dev>
+References: <67353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67186#issuecomment-527421180
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67353#issuecomment-527423001
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries. Just trying to do the right thing here :)
+@mmahut I've also corrected the problem here.
