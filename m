@@ -1,21 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kresd: support DNS-over-HTTPS
-Date: Tue, 03 Sep 2019 10:17:05 +0000
-Message-ID: <67829.c527397234@nixpkgs.nixlore.dev>
-In-Reply-To: <67829@nixpkgs.nixlore.dev>
-References: <67829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.28.1 -> 0.29.0
+Date: Tue, 03 Sep 2019 10:17:49 +0000
+Message-ID: <67835.c527397449@nixpkgs.nixlore.dev>
+In-Reply-To: <67835@nixpkgs.nixlore.dev>
+References: <67835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67829#issuecomment-527397234
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67835#issuecomment-527397449
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not see much point in DoH after looking at it more closely. The point I dislike most is probably the whole protocol stack that is involved and doesn't make it any easier to implement / debug / run / ….  From a resolver perspective DoT provides (probably) all the benefits with less stuff in between. For consumers it is probably fine (if they are happy with HTTP2 & json).
+> Here you can see the discussion for `rules_python`: [bazelbuild/bazel#9006](https://github.com/bazelbuild/bazel/issues/9006) which will be soon used by default,
 
-I guess I am also influenced by the upstreams (so probably at least partially you) documentation discouraging it.
+Luckily, it won’t happen for 1.0 yet: https://github.com/bazelbuild/bazel/issues/9006#issuecomment-523195423
 
-If things change around DoH we could still easily add the option. If someone needs it today they might just add that one socket unit themselves.
 
-I think adding the `webmgmt` socket option to the module would probably be of more value.
+> I however do agree now that the issue is in nixpkgs and not in rules_haskell.
+
+Do we merge this PR then, nonetheless?
