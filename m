@@ -1,30 +1,70 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/81] nix-doc-tools: adds xhtml namespace to xsl
-Date: Tue, 03 Sep 2019 17:42:56 +0000
-Message-ID: <68020.patch.e566c170e7ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/81] nix-doc-tools: (JS) redirects old anchors to new locations
+Date: Tue, 03 Sep 2019 17:42:57 +0000
+Message-ID: <68020.patch.7e1e7e836382@nixpkgs.nixlore.dev>
 In-Reply-To: <68020@nixpkgs.nixlore.dev>
 References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/e566c170e7ab34bff1af8ff48c5cfdd442b6c55e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/7e1e7e8363828b11bcd871b9d96d5666dab32199
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/nix-doc-tools/parameters.xsl | 1 +
- 1 file changed, 1 insertion(+)
+It is lacking:
 
-diff --git a/pkgs/tools/misc/nix-doc-tools/parameters.xsl b/pkgs/tools/misc/nix-doc-tools/parameters.xsl
-index 1401c2c6d56a..6c1bd8cbbb34 100644
---- a/pkgs/tools/misc/nix-doc-tools/parameters.xsl
-+++ b/pkgs/tools/misc/nix-doc-tools/parameters.xsl
-@@ -2,6 +2,7 @@
- <xsl:stylesheet
-  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:d="http://docbook.org/ns/docbook"
-+ xmlns="http://www.w3.org/1999/xhtml"
-  version="1.0">
-  <!--
-   `ul` option puts the `ul` underneat the parent's `li`, whereas `dd` and `dt` (default)
+ * Indexing the anchors/location pairs
+---
+ pkgs/tools/misc/nix-doc-tools/docs.js | 31 +++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/pkgs/tools/misc/nix-doc-tools/docs.js b/pkgs/tools/misc/nix-doc-tools/docs.js
+index 654eef536b55..48ad4d0d3548 100644
+--- a/pkgs/tools/misc/nix-doc-tools/docs.js
++++ b/pkgs/tools/misc/nix-doc-tools/docs.js
+@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", function(event) {
+     // Allows applying rules that would break usability without JS
+     $body.classList.add("with-javascript");
+ 
++    redirectOldAnchor();
++
+     // Adds the search engine
+     new SearchEngine();
+ 
+@@ -15,6 +17,35 @@ document.addEventListener("DOMContentLoaded", function(event) {
+     makeGlobalTOC();
+ });
+ 
++// Given an object where the keys are anchors, and the values
++// are new html location, redirects the user to the expected location.
++const redirectOldAnchor = function() {
++    const location = window.location;
++    // This is only right for as long as the only `index.html` is at the root.
++    // This is an assumption that is right for now.
++    const pathname = window.location.pathname;
++    if (
++        // For development usage, mainly. This is where the assumption will fail.
++        pathname.match(/\/index.html$/) ||
++        // For the nixos.org website
++        // If other deeper index.html files are produced, this check will still be good.
++        pathname.match(/\/manual\/(index.html)?$/)
++    ) {
++        const section = window.location.hash.replace(/^#/, "");
++        const page = window.anchorsIndex && window.anchorsIndex[section];
++        if (page) {
++            const new_pathname = pathname.replace(/(index\.html)?$/, page);
++            const url = [
++                location.protocol, "//",
++                location.host,
++                new_pathname,
++                location.hash
++            ].join("");
++            location.replace(url);
++        }
++    }
++}
++
+ // Copies the docbook TOC.
+ // The original one will be kept with all non-active nodes closed.
+ // The one we copy is the global menu.
