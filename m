@@ -1,15 +1,23 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 6.1.4 -> 6.1.5
-Date: Tue, 03 Sep 2019 19:31:49 +0000
-Message-ID: <68000.c527605499@nixpkgs.nixlore.dev>
-In-Reply-To: <68000@nixpkgs.nixlore.dev>
-References: <68000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
+Date: Tue, 03 Sep 2019 19:33:17 +0000
+Message-ID: <68014.c527606005@nixpkgs.nixlore.dev>
+In-Reply-To: <68014@nixpkgs.nixlore.dev>
+References: <68014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68000#issuecomment-527605499
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#issuecomment-527606005
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would have been fine to add the maintainers commit to this PR as well (for reference to people of the future) -- but merged! :)
+The shared libraries seem to be written to `$PWD/src`, modifying LD_LIBRARY_PATH seems to do nothing. This should help though:
+
+```
+checkInputs = [ autoPatchelfHook ];
+  preCheck = ''
+    addAutoPatchelfSearchPath $PWD/src
+    autoPatchelf tests examples
+  '';
+```
