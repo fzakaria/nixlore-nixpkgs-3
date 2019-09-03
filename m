@@ -1,17 +1,20 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 6.1.4 -> 6.1.5
-Date: Tue, 03 Sep 2019 15:23:20 +0000
-Message-ID: <68000.c527508162@nixpkgs.nixlore.dev>
-In-Reply-To: <68000@nixpkgs.nixlore.dev>
-References: <68000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-utils: init at 4.10
+Date: Tue, 03 Sep 2019 15:26:34 +0000
+Message-ID: <67836.c527509591@nixpkgs.nixlore.dev>
+In-Reply-To: <67836@nixpkgs.nixlore.dev>
+References: <67836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68000#issuecomment-527508162
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67836#issuecomment-527509591
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you desire so, you can add yourself to the [meta.maintainers](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes) attribute (after adding yourself to the [`maintainers-list`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix)). You can also remove my name from the list if add yourself. I will wait for an answer to this before merging.
+> > It moves the files, and then creates a symlink from sbin to bin so that things don't break. Is this a problem?
+> 
+> Ahh, I forgot it was a `buildEnv`. So what happens is it works properly individually, but when they get merged with `buildEnv` `sbin` becomes an actual directory with symlinks to symlinks.
+> I think that's kinda messy for `coreboot-utils`, can you prune that away?
 
-I opened a pull request (#68012) adding myself as a maintainer - will push an update here after the other pull request is merged.
+Sure, done.
