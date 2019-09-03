@@ -1,27 +1,15 @@
-From: "mstarzyk" <mstarzyk@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tab: init at 7.1
-Date: Tue, 03 Sep 2019 20:49:39 +0000
-Message-ID: <67965.rc320472055@nixpkgs.nixlore.dev>
-In-Reply-To: <67965.rc320096149@nixpkgs.nixlore.dev>
-References: <67965@nixpkgs.nixlore.dev> <67965.rc320096149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: 1.3.0 -> 1.4
+Date: Tue, 03 Sep 2019 20:51:05 +0000
+Message-ID: <67733.merged.1567543865@nixpkgs.nixlore.dev>
+In-Reply-To: <67733@nixpkgs.nixlore.dev>
+References: <67733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67965#discussion_r320472055
-X-GitHub-Login: mstarzyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67733
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/tab/default.nix b/pkgs/tools/text/tab/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp tab $out/bin
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Programming language/shell calculator";
-> +    homepage    = https://tkatchev.bitbucket.io/tab/;
-
-Why do you recommend quoting? Most examples at [Nixpkgs Contributors Guide](https://nixos.org/nixpkgs/manual/) are unquoted.
+Merged into master as ec57a12e66a93b6f6dca11ac3dd9f0420848beaf.
