@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 2.2.1 -> 2.3.0
-Date: Tue, 03 Sep 2019 09:08:41 +0000
-Message-ID: <67918.merged.1567501721@nixpkgs.nixlore.dev>
-In-Reply-To: <67918@nixpkgs.nixlore.dev>
-References: <67918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-aws-s3-exporter: init at 0.3.0
+Date: Tue, 03 Sep 2019 09:16:04 +0000
+Message-ID: <67994.merged.1567502164@nixpkgs.nixlore.dev>
+In-Reply-To: <67994@nixpkgs.nixlore.dev>
+References: <67994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67918
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67994
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3775e79ce9ad52cdd445e406c0349c10fd47c183.
+Merged into master as fbf0d53c3c4a8680b7f1c662f48e527a8dbaa324.
