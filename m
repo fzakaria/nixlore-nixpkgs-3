@@ -1,16 +1,15 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msbuild: init at 15.6
-Date: Thu, 29 Aug 2019 23:02:42 +0000
-Message-ID: <43680.c526392968@nixpkgs.nixlore.dev>
-In-Reply-To: <43680@nixpkgs.nixlore.dev>
-References: <43680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dRonin: init at 2018-06-30. breakpad: init at 2018-07-06
+Date: Tue, 03 Sep 2019 15:03:59 +0000
+Message-ID: <43572.c527499681@nixpkgs.nixlore.dev>
+In-Reply-To: <43572@nixpkgs.nixlore.dev>
+References: <43572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680#issuecomment-526392968
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43572#issuecomment-527499681
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jdanekrh, using msbuild from #66134 works!
-Thanks!
+sorry, @aanderse I'm not able to continue this at the moment.
