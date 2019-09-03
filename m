@@ -1,49 +1,40 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/81] nix-doc-tools: Produce an anchors index
-Date: Tue, 03 Sep 2019 17:43:00 +0000
-Message-ID: <68020.patch.98eeaebc0a9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/81] nix-doc-tools: build man pages
+Date: Tue, 03 Sep 2019 17:43:01 +0000
+Message-ID: <68020.patch.202d2e556da3@nixpkgs.nixlore.dev>
 In-Reply-To: <68020@nixpkgs.nixlore.dev>
 References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/98eeaebc0a9e4f83b3bafa09f11fe9dcceb0e328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/202d2e556da37728c528ed1656d5c04f6700a7c8
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the deal with the `cd`??
-
-The filename used in the index are relative to cwd/the given path. This
-means that to produce the expected filename associations, we need to be
-in the right directory when producing the index.
-
-Alternatively, the indexing tool could have been made to strip the
-leading path from the filenames.
 ---
- pkgs/tools/misc/nix-doc-tools/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/nix-doc-tools/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/tools/misc/nix-doc-tools/default.nix b/pkgs/tools/misc/nix-doc-tools/default.nix
-index 500ee1afb60d..2b8e2c7fd267 100644
+index 2b8e2c7fd267..0cfde816785b 100644
 --- a/pkgs/tools/misc/nix-doc-tools/default.nix
 +++ b/pkgs/tools/misc/nix-doc-tools/default.nix
-@@ -139,10 +139,15 @@ let
-       ./generated/chunk-xhtml.xsl \
-       ${combined-file-name}
+@@ -129,6 +129,17 @@ let
+       --noxincludenode "$input" \
+       --output "${combined-file-name}"
  
-+    (
-+    combined="$PWD/${combined-file-name}"
-+    cd $output/share/doc/${name}/html/
-     docbook-index \
--      ./${combined-file-name} \
--      $output/share/doc/${name}/html/ \
--      $output/share/doc/${name}/html/index.js
-+      --anchors \
-+      "$combined" \
-+      ./ \
-+      ./index.js
-+    )
- 
-     # Build the EPUB docs
-     mkdir -p "$scratch/epub/OEBPS"
++    # Build the man pages
++    mkdir -p $output/share/man
++    xsltproc --nonet \
++      --maxdepth 6000 \
++      --param man.output.in.separate.dir 1 \
++      --param man.output.base.dir "'$output/share/man/'" \
++      --param man.endnotes.are.numbered 0 \
++      --param man.break.after.slash 1 \
++      ${docbook-xsl-ns}/xml/xsl/docbook/manpages/docbook.xsl \
++      ${combined-file-name}
++
+     # Build the HTML docs
+     mkdir -p "$output/share/doc/${name}/html"
+     cp -r ./generated/web/* "$output/share/doc/${name}/html"
