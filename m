@@ -1,37 +1,36 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] josm: 15238 -> 15322
-Date: Tue, 03 Sep 2019 18:59:42 +0000
-Message-ID: <68022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] josm: 15238 -> 15322
+Date: Tue, 03 Sep 2019 18:59:43 +0000
+Message-ID: <68022.patch.06e5743e783c@nixpkgs.nixlore.dev>
+In-Reply-To: <68022@nixpkgs.nixlore.dev>
+References: <68022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68022/commits/06e5743e783cdd2fc406db29cddd21a68fcc6170
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Changelog (2019-08-26: Stable release 15322)](https://josm.openstreetmap.de/wiki/Changelog#stable-release-19.08)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rycee
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68022
-base-commit: ce8cd5fd00277c307beaf1189bbd4e2a8868cc14
+ pkgs/applications/misc/josm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
+index 56b28dbc8db9..4b70530987f1 100644
+--- a/pkgs/applications/misc/josm/default.nix
++++ b/pkgs/applications/misc/josm/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "josm";
+-  version = "15238";
++  version = "15322";
+ 
+   src = fetchurl {
+     url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
+-    sha256 = "0zh84glb4545av0s1qnccqqp8nrnfsr7rnwgbqpwwzvc2ngk91gv";
++    sha256 = "1i6cxs6rvqjwh7yfji5701xdzpnaxcv97gsd692fjrwasnsx1f1i";
+   };
+ 
+   buildInputs = [ jdk11 makeWrapper ];
