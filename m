@@ -1,27 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] glib-networking: clean up & add installed tests
-Date: Tue, 03 Sep 2019 01:58:07 +0000
-Message-ID: <67957.rc320068103@nixpkgs.nixlore.dev>
-In-Reply-To: <67957.rc320067653@nixpkgs.nixlore.dev>
-References: <67957@nixpkgs.nixlore.dev> <67957.rc320067653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blueman: 2.0.8 -> 2.1.1
+Date: Tue, 03 Sep 2019 01:59:54 +0000
+Message-ID: <67731.rc320068334@nixpkgs.nixlore.dev>
+In-Reply-To: <67731.patch.e0850f8a94ce@nixpkgs.nixlore.dev>
+References: <67731@nixpkgs.nixlore.dev> <67731.patch.e0850f8a94ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67957#discussion_r320068103
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67731#discussion_r320068334
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
-> @@ -1,49 +1,93 @@
+> diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
+> @@ -1,38 +1,47 @@
 > [...]
-> +    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-> +  ];
-> +
-> +  postFixup = ''
-> +    find "$installedTests/libexec" -type f -executable -print0 \
-> +      | while IFS= read -r -d "" file; do
-> +      echo "Wrapping program '$file'"
-> +      wrapProgram "$file" --prefix GIO_EXTRA_MODULES : "$out/lib/gio/modules"
+>    '';
+>  
+> -  pythonPath = with pythonPackages; [ dbus-python pygobject3 pycairo ];
+> +  pythonPath = with pythonPackages; [ pygobject3 pycairo ];
+>  
+>    propagatedUserEnvPkgs = [ obex_data_server ];
+>  
+> +  preConfigure = ''
 
-Right, can we make note of that so someone doesn't refactor it to this down the line?
+Replace `preConfigure` with just
+
+```nix
+configureFlags = [
+  "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+  "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user"
+];
+```
