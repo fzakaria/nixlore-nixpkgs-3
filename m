@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] firefox: 68.0.2 -> 69.0
-Date: Tue, 03 Sep 2019 21:26:52 +0000
-Message-ID: <67924.c527647335@nixpkgs.nixlore.dev>
-In-Reply-To: <67924@nixpkgs.nixlore.dev>
-References: <67924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tacacs+: tacacs+ -> tacacsplus
+Date: Tue, 03 Sep 2019 21:30:09 +0000
+Message-ID: <68027.c527648378@nixpkgs.nixlore.dev>
+In-Reply-To: <68027@nixpkgs.nixlore.dev>
+References: <68027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67924#issuecomment-527647335
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68027#issuecomment-527648378
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:thinking: Borg claims about 23k rebuilds for this PR, and there's 55k remaining for staging-next on Hydra (including the NSS bump).  The other CVEs fixed in current master..staging-next seem less important at a quick look, though.  It's not clear to me which way to go.
+Renamed directory and pname as well.
