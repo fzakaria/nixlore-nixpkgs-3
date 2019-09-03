@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: 3.7.0 -> 3.8.0
-Date: Tue, 03 Sep 2019 20:53:57 +0000
-Message-ID: <68010.merged.1567544037@nixpkgs.nixlore.dev>
-In-Reply-To: <68010@nixpkgs.nixlore.dev>
-References: <68010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kakounePlugins: Add 5 kakoune plugins
+Date: Tue, 03 Sep 2019 20:54:38 +0000
+Message-ID: <67593.merged.1567544078@nixpkgs.nixlore.dev>
+In-Reply-To: <67593@nixpkgs.nixlore.dev>
+References: <67593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68010
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67593
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 060909994383c38bea83a488f289413e874c6cf9.
+Merged into master as 0b32fe2d7ed70d42e5ed9dd82b79f4126e67555c.
