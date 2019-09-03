@@ -1,33 +1,44 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnucash: fix build issue with newer CMake
-Date: Tue, 03 Sep 2019 11:50:27 +0000
-Message-ID: <68003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnucash: fix build issue with newer CMake
+Date: Tue, 03 Sep 2019 11:50:28 +0000
+Message-ID: <68003.patch.7cda720326b4@nixpkgs.nixlore.dev>
+In-Reply-To: <68003@nixpkgs.nixlore.dev>
+References: <68003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68003/commits/7cda720326b4620ae25accb56abce471704d8fc2
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Fix gnucash's build break by incorporating a patch that has been accepted on upstream's `maint` branch.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68003
-base-commit: 67904dccbb0dfc01c9f8d242db6302cbdfcdb195
+ pkgs/applications/office/gnucash/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index d3ab02fabd3f..2bb6c54e2c57 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, pkgconfig, makeWrapper, cmake, gtest
++{ fetchurl, fetchpatch, stdenv, pkgconfig, makeWrapper, cmake, gtest
+ , boost, icu, libxml2, libxslt, gettext, swig, isocodes, gtk3, glibcLocales
+ , webkitgtk, dconf, hicolor-icon-theme, libofx, aqbanking, gwenhywfar, libdbi
+ , libdbiDrivers, guile, perl, perlPackages
+@@ -41,6 +41,15 @@ stdenv.mkDerivation rec {
+     perlWrapper perl
+   ] ++ (with perlPackages; [ FinanceQuote DateManip ]);
+ 
++  # Included in the maint branch, apparently required by newer CMake
++  patches = [
++    (fetchpatch {
++      name = "fix-cmake-failure.patch";
++      url = "https://github.com/Gnucash/gnucash/commit/ce6c3c22a15102341ca41ddba2a46ea7daf63f17.patch";
++      sha256 = "0h8h8klq5gpsnhw86yyzc2rx21kn5vn12mwiz9amn52s0zzp459b";
++    })
++  ];
++
+   propagatedUserEnvPkgs = [ dconf ];
+ 
+   # glib-2.58 deprecrated g_type_class_add_private
