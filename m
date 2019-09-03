@@ -1,27 +1,37 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blueman: 2.0.8 -> 2.1.1
-Date: Tue, 03 Sep 2019 08:28:31 +0000
-Message-ID: <67731.rc320148964@nixpkgs.nixlore.dev>
-In-Reply-To: <67731.rc320068334@nixpkgs.nixlore.dev>
-References: <67731@nixpkgs.nixlore.dev> <67731.rc320068334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: 0.12.0 -> 0.12.1
+Date: Tue, 03 Sep 2019 08:38:49 +0000
+Message-ID: <67993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67731#discussion_r320148964
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67993
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
-> @@ -1,38 +1,47 @@
-> [...]
->    '';
->  
-> -  pythonPath = with pythonPackages; [ dbus-python pygobject3 pycairo ];
-> +  pythonPath = with pythonPackages; [ pygobject3 pycairo ];
->  
->    propagatedUserEnvPkgs = [ obex_data_server ];
->  
-> +  preConfigure = ''
+###### Motivation for this change
+Update `bat` to the latest release.
+- https://github.com/sharkdp/bat/releases/tag/v0.12.1
 
-Ah, excellent, thanks.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dywedir @lilyball
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67993
+base-commit: 79cfb44011f6a2a108e09112f5573aee56d02907
