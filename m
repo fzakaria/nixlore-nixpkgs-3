@@ -1,87 +1,73 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/81] docbook-index: 0.1.2 -> 0.1.3
-Date: Tue, 03 Sep 2019 17:42:15 +0000
-Message-ID: <68020.patch.7f20974a3a74@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/81] nixpkgs docs: update docbook-index integration
+Date: Tue, 03 Sep 2019 17:42:16 +0000
+Message-ID: <68020.patch.935da2921477@nixpkgs.nixlore.dev>
 In-Reply-To: <68020@nixpkgs.nixlore.dev>
 References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/7f20974a3a74192874a5e9a6f70af2d0519189b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/935da2921477b392016374ffffd51fafbe4b3a34
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/docbook-index/Cargo.nix     |  4 +--
- pkgs/tools/misc/docbook-index/crates-io.nix | 30 ++++++++++-----------
- 2 files changed, 17 insertions(+), 17 deletions(-)
+ doc/Makefile                   |  2 +-
+ doc/doc-support/parameters.xsl |  2 +-
+ doc/doc-support/search.js      | 16 +++++-----------
+ 3 files changed, 7 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/tools/misc/docbook-index/Cargo.nix b/pkgs/tools/misc/docbook-index/Cargo.nix
-index 2b2c18811afa..00c89abf7322 100644
---- a/pkgs/tools/misc/docbook-index/Cargo.nix
-+++ b/pkgs/tools/misc/docbook-index/Cargo.nix
-@@ -6,12 +6,12 @@ let inherit (lib.lists) fold;
- in
- rec {
-   crates = cratesIO;
--  docbook_index = crates.crates.docbook_index."0.1.2" deps;
-+  docbook_index = crates.crates.docbook_index."0.1.3" deps;
-   __all = [ (docbook_index {}) ];
-   deps.aho_corasick."0.7.4" = {
-     memchr = "2.2.0";
-   };
--  deps.docbook_index."0.1.2" = {
-+  deps.docbook_index."0.1.3" = {
-     elasticlunr_rs = "2.3.5";
-     glob = "0.3.0";
-     xml_rs = "0.8.0";
-diff --git a/pkgs/tools/misc/docbook-index/crates-io.nix b/pkgs/tools/misc/docbook-index/crates-io.nix
-index abd49d4716e0..c8363cb08c92 100644
---- a/pkgs/tools/misc/docbook-index/crates-io.nix
-+++ b/pkgs/tools/misc/docbook-index/crates-io.nix
-@@ -39,29 +39,29 @@ rec {
+diff --git a/doc/Makefile b/doc/Makefile
+index c6ea9cec75b2..e794592d8698 100644
+--- a/doc/Makefile
++++ b/doc/Makefile
+@@ -46,7 +46,7 @@ out/html/index.html: doc-support/result manual-full.xml style.css highlightjs
+ 	docbook-index \
+ 		./manual-full.xml \
+ 		./out/html/ \
+-		./out/html/index.json
++		./out/html/index.js
  
+ 	mkdir -p out/html/highlightjs/
+ 	cp -r highlightjs out/html/
+diff --git a/doc/doc-support/parameters.xsl b/doc/doc-support/parameters.xsl
+index ffade67b0070..69f9fd9f76e7 100644
+--- a/doc/doc-support/parameters.xsl
++++ b/doc/doc-support/parameters.xsl
+@@ -12,7 +12,7 @@
+  <xsl:param name="section.autolabel" select="1" />
+  <xsl:param name="section.label.includes.component.label" select="1" />
+  <xsl:param name="html.stylesheet" select="'style.css overrides.css highlightjs/mono-blue.css'" />
+- <xsl:param name="html.script" select="'./highlightjs/highlight.pack.js ./highlightjs/loader.js ./search.js ./elasticlunr.min.js'" />
++ <xsl:param name="html.script" select="'./highlightjs/highlight.pack.js ./highlightjs/loader.js ./search.js ./elasticlunr.min.js ./index.js'" />
+  <xsl:param name="xref.with.number.and.title" select="1" />
+  <xsl:param name="use.id.as.filename" select="1" />
+  <xsl:param name="chunker.output.encoding" select="'UTF-8'" />
+diff --git a/doc/doc-support/search.js b/doc/doc-support/search.js
+index df0dcff9a808..4f4692c68a98 100644
+--- a/doc/doc-support/search.js
++++ b/doc/doc-support/search.js
+@@ -82,17 +82,11 @@ const SearchEngine = function() {
+     initDOM();
  
- # end
--# docbook-index-0.1.2
-+# docbook-index-0.1.3
+     // Fetches the search index
+-    fetch("index.json")
+-        .then((response) => response.json())
+-        .then((v) => {
+-            self.index = elasticlunr.Index.load(v);
+-            self.root.querySelector(".status").innerText = "Ready!";
+-            self.root.classList.remove("is-loading");
+-
+-            // Ensures a query entered while loading is searched.
+-            search(self.input.value);
+-        })
+-    ;
++
++    self.index = elasticlunr.Index.load(window.searchIndexData);
++    self.root.querySelector(".status").innerText = "Ready!";
++    self.root.classList.remove("is-loading");
++    search(self.input.value);
+ }
  
--  crates.docbook_index."0.1.2" = deps: { features?(features_.docbook_index."0.1.2" deps {}) }: buildRustCrate {
-+  crates.docbook_index."0.1.3" = deps: { features?(features_.docbook_index."0.1.3" deps {}) }: buildRustCrate {
-     crateName = "docbook-index";
--    version = "0.1.2";
-+    version = "0.1.3";
-     authors = [ "Graham Christensen <graham@grahamc.com>" ];
-     edition = "2018";
--    sha256 = "1iy8gjavq589rc2ccgavzjhvib7d8xkwm95rbii4jgf7ll1c23r3";
-+    sha256 = "0smn9jcpyhnl35cxg0pc0i7y95bkrd396h0rz1zdjm1gcbghp0ss";
-     dependencies = mapFeatures features ([
--      (crates."elasticlunr_rs"."${deps."docbook_index"."0.1.2"."elasticlunr_rs"}" deps)
--      (crates."glob"."${deps."docbook_index"."0.1.2"."glob"}" deps)
--      (crates."xml_rs"."${deps."docbook_index"."0.1.2"."xml_rs"}" deps)
-+      (crates."elasticlunr_rs"."${deps."docbook_index"."0.1.3"."elasticlunr_rs"}" deps)
-+      (crates."glob"."${deps."docbook_index"."0.1.3"."glob"}" deps)
-+      (crates."xml_rs"."${deps."docbook_index"."0.1.3"."xml_rs"}" deps)
-     ]);
-   };
--  features_.docbook_index."0.1.2" = deps: f: updateFeatures f (rec {
--    docbook_index."0.1.2".default = (f.docbook_index."0.1.2".default or true);
--    elasticlunr_rs."${deps.docbook_index."0.1.2".elasticlunr_rs}".default = true;
--    glob."${deps.docbook_index."0.1.2".glob}".default = true;
--    xml_rs."${deps.docbook_index."0.1.2".xml_rs}".default = true;
-+  features_.docbook_index."0.1.3" = deps: f: updateFeatures f (rec {
-+    docbook_index."0.1.3".default = (f.docbook_index."0.1.3".default or true);
-+    elasticlunr_rs."${deps.docbook_index."0.1.3".elasticlunr_rs}".default = true;
-+    glob."${deps.docbook_index."0.1.3".glob}".default = true;
-+    xml_rs."${deps.docbook_index."0.1.3".xml_rs}".default = true;
-   }) [
--    (features_.elasticlunr_rs."${deps."docbook_index"."0.1.2"."elasticlunr_rs"}" deps)
--    (features_.glob."${deps."docbook_index"."0.1.2"."glob"}" deps)
--    (features_.xml_rs."${deps."docbook_index"."0.1.2"."xml_rs"}" deps)
-+    (features_.elasticlunr_rs."${deps."docbook_index"."0.1.3"."elasticlunr_rs"}" deps)
-+    (features_.glob."${deps."docbook_index"."0.1.3"."glob"}" deps)
-+    (features_.xml_rs."${deps."docbook_index"."0.1.3"."xml_rs"}" deps)
-   ];
- 
- 
+ // lifted from rust-lang-nursery/mdBook 84d4063e4a60f0b0fc2058b9f100f91244d60f99
