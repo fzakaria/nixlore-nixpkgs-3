@@ -1,35 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evtest: 1.33 -> 1.34
-Date: Tue, 03 Sep 2019 23:37:37 +0000
-Message-ID: <68039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evtest: 1.33 -> 1.34
+Date: Tue, 03 Sep 2019 23:37:38 +0000
+Message-ID: <68039.patch.65995aa51748@nixpkgs.nixlore.dev>
+In-Reply-To: <68039@nixpkgs.nixlore.dev>
+References: <68039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68039/commits/65995aa517485de323122123e671e094dbb7390e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68039
-base-commit: 9dbda3eddf0be1e9c83877ae3929ab496a6688c6
+ pkgs/applications/misc/evtest/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/evtest/default.nix b/pkgs/applications/misc/evtest/default.nix
+index 3d715a1d16bd..d6d20367b060 100644
+--- a/pkgs/applications/misc/evtest/default.nix
++++ b/pkgs/applications/misc/evtest/default.nix
+@@ -1,14 +1,15 @@
+ { stdenv, fetchgit, autoreconfHook, pkgconfig, libxml2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "evtest-1.33";
++  pname = "evtest";
++  version = "1.34";
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   buildInputs = [ libxml2 ];
+ 
+   src = fetchgit {
+-    url = "git://anongit.freedesktop.org/evtest";
+-    rev = "refs/tags/evtest-1.33";
++    url = "git://anongit.freedesktop.org/${pname}";
++    rev = "refs/tags/${pname}-${version}";
+     sha256 = "168gdhzj11f4nk94a6z696sm8v1njzwww69bn6wr97l17897913g";
+   };
+ 
