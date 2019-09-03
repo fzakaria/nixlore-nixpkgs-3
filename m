@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pympress: init at 1.2.0
-Date: Sun, 01 Sep 2019 22:21:25 +0000
-Message-ID: <62137.c526958279@nixpkgs.nixlore.dev>
-In-Reply-To: <62137@nixpkgs.nixlore.dev>
-References: <62137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnat: init at 9
+Date: Tue, 03 Sep 2019 10:26:45 +0000
+Message-ID: <62314.c527400313@nixpkgs.nixlore.dev>
+In-Reply-To: <62314@nixpkgs.nixlore.dev>
+References: <62314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#issuecomment-526958279
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62314#issuecomment-527400313
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell` is not sandboxed at all. It can run in a clean environment (like `env -i`) when you supply `--pure` flag to it but that’s all.
-
-I can confirm that VLC is indeed loaded on NixOS without `nix-shell` as I do not have VLC installed but I see [errors from VLC](https://github.com/NixOS/nixpkgs/pull/62137#issuecomment-511083223) when I try to play the video.
-
-How does the failure manifest for you? Do you see the player but it does not play? What do you have in console?
+I've used the resulting GHDL successfully, but I don't think the intermittent build failure issue is resolved.
