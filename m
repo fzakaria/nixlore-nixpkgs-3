@@ -1,28 +1,30 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ruby 2.3 is EOL
-Date: Tue, 03 Sep 2019 01:15:47 +0000
-Message-ID: <67977@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: texlab
+Date: Tue, 03 Sep 2019 01:16:38 +0000
+Message-ID: <67934.c527268487@nixpkgs.nixlore.dev>
+In-Reply-To: <67934@nixpkgs.nixlore.dev>
+References: <67934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67977
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67934#issuecomment-527268487
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Ruby version 2.3 has reached EOL on March 31, 2019
-https://www.ruby-lang.org/en/news/2019/03/31/support-of-ruby-2-3-has-ended/
+I'm running into an issue that requires some investigation. It looks like `cargo vendor` fails when trying to build the `ducc` dependency.
 
-**To Reproduce**
-master branch as of 2019-09-02 (ad6ba90bdd74939b49d4b666772a0f1cb9aed46e).
+```
+Vendoring ducc v0.1.0 (https://github.com/SkylerLipthay/ducc?rev=558a0ec83cbb8aff57043cfafdb3d728cd509211#558a0ec8) (/build/source/cargo-home.waU/git/checkouts/ducc-19f01d0c414a7f8f/558a0ec/ducc) to /nix/store/1zb7yxnqjn8rn02qhd7mfh5kbl70w16j-texlab-1.5.0-vendor/ducc
+error: failed to sync
 
-packages affected:
-+ sonic-pi
-+ unit
+Caused by:
+  failed to copy over vendored sources for: ducc v0.1.0 (https://github.com/SkylerLipthay/ducc?rev=558a0ec83cbb8aff57043cfafdb3d728cd509211#558a0ec8)
 
-**Expected behavior**
-Remove `ruby_2_3`
+Caused by:
+  failed to copy `/build/source/cargo-home.waU/git/checkouts/ducc-19f01d0c414a7f8f/558a0ec/ducc/LICENSE` to `/nix/store/1zb7yxnqjn8rn02qhd7mfh5kbl70w16j-texlab-1.5.0-vendor/ducc/LICENSE`
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/67977
+Caused by:
+  Too many levels of symbolic links (os error 40)
+```
+I have pushed my progress so far to: https://github.com/MetaDark/nixpkgs/blob/texlab/pkgs/development/tools/misc/texlab/default.nix
