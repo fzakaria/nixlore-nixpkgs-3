@@ -1,19 +1,17 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 12.2.7 -> 14.2.1
-Date: Tue, 03 Sep 2019 13:53:54 +0000
-Message-ID: <65470.c527468695@nixpkgs.nixlore.dev>
-In-Reply-To: <65470@nixpkgs.nixlore.dev>
-References: <65470@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Tue, 03 Sep 2019 15:17:58 +0000
+Message-ID: <65399.c527505821@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65470#issuecomment-527468695
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-527505821
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok @srhb. Rebased with master again, conflicts fixed. Squashed from 20 down to 11 commits. Have a look at the latest 3 commits on the branch, those are the fixes for the newest issues.
+> So the reason that it worked before cannot be that `QT_PLUGIN_PATH` happened to include the right paths. So just by what mechanism did it find the plugins before?
 
-I believe the decision to remove kinetic is correct, since the project seems to be abandoned by Seagate anyway. I wrote on the ceph mailing list yesterday trying to get a current status of kinetic support in ceph - still waiting for a response on that one.
-
-Still Ceph doesn't build, because of cherrypy now. Feel free to cherrypick (no pun intended) this: https://github.com/NixOS/nixpkgs/pull/68001 for testing.
+We have a custom patch which scans for plugins relative to entries in `PATH`, and this was probably how it worked. This mechanism has always been very fragile; the purpose of the changes made to Qt packaging was to avoid relying on this mechanism. I don't have an explanation for why this mechanism has broken _now_, though.
