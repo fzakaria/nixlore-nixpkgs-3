@@ -1,39 +1,17 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add jojosch
-Date: Tue, 03 Sep 2019 15:22:59 +0000
-Message-ID: <68012.patch.69ab39c3b8db@nixpkgs.nixlore.dev>
-In-Reply-To: <68012@nixpkgs.nixlore.dev>
-References: <68012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 6.1.4 -> 6.1.5
+Date: Tue, 03 Sep 2019 15:23:20 +0000
+Message-ID: <68000.c527508162@nixpkgs.nixlore.dev>
+In-Reply-To: <68000@nixpkgs.nixlore.dev>
+References: <68000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68012/commits/69ab39c3b8db82dbc0fb309279eb665bb8c50ef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68000#issuecomment-527508162
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> If you desire so, you can add yourself to the [meta.maintainers](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes) attribute (after adding yourself to the [`maintainers-list`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix)). You can also remove my name from the list if add yourself. I will wait for an answer to this before merging.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ff88c717c253..abda812469ca 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3075,6 +3075,16 @@
-     githubId = 8735102;
-     name = "John Ramsden";
-   };
-+  jojosch = {
-+    name = "Johannes Schleifenbaum";
-+    email = "johannes@js-webcoding.de";
-+    github = "jojosch";
-+    githubId = 327488;
-+    keys = [{
-+      longkeyid = "ed25519/059093B1A278BCD0";
-+      fingerprint = "7249 70E6 A661 D84E 8B47  678A 0590 93B1 A278 BCD0";
-+    }];
-+  };
-   joko = {
-     email = "ioannis.koutras@gmail.com";
-     github = "jokogr";
+I opened a pull request (#68012) adding myself as a maintainer - will push an update here after the other pull request is merged.
