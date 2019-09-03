@@ -1,46 +1,54 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] gfortran: bump to 9
-Date: Tue, 03 Sep 2019 20:40:41 +0000
-Message-ID: <68029.patch.7dc03548d1d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] openimageio: 1.8.16 -> 1.8.17
+Date: Tue, 03 Sep 2019 20:40:42 +0000
+Message-ID: <68029.patch.f10159752742@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/7dc03548d1d614c329622c4a7c644f1a44cc6d98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/f1015975274282ee2636a459b0b8672ce89c37b4
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/openimageio/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                    | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
+diff --git a/pkgs/applications/graphics/openimageio/default.nix b/pkgs/applications/graphics/openimageio/default.nix
+index 7225efadebd9..c743f8bd6532 100644
+--- a/pkgs/applications/graphics/openimageio/default.nix
++++ b/pkgs/applications/graphics/openimageio/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openimageio";
+-  version = "1.8.16";
++  version = "1.8.17";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenImageIO";
+     repo = "oiio";
+     rev = "Release-${version}";
+-    sha256 = "0isx137c6anvs1xfxi0z35v1cw855xvnq2ca0pakqqpdh0yivrps";
++    sha256 = "0zq34szprgkrrayg5sl3whrsx2l6lr8nw4hdrnwv2qhn70jbi2w2";
+   };
+ 
+   outputs = [ "bin" "out" "dev" "doc" ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 850af6d96ac3..9bb3cfd23001 100644
+index 9bb3cfd23001..0f482a1e9f7e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7852,7 +7852,7 @@ in
-   }));
+@@ -20194,9 +20194,7 @@ in
  
-   # Version 8.x is marked broken on Darwin: https://gist.github.com/GrahamcOfBorg/bef0231b7129681950f03c4ac06781c8.
--  gfortran = if stdenv.isDarwin then gfortran7 else gfortran8;
-+  gfortran = if stdenv.isDarwin then gfortran7 else gfortran9;
+   openfx = callPackage ../development/libraries/openfx {};
  
-   gfortran48 = wrapCC (gcc48.cc.override {
-     name = "gfortran";
-@@ -7902,6 +7902,14 @@ in
-     profiledCompiler = false;
-   });
+-  openimageio = callPackage ../applications/graphics/openimageio {
+-    stdenv = gcc6Stdenv;
+-  };
++  openimageio = callPackage ../applications/graphics/openimageio { };
  
-+  gfortran9 = wrapCC (gcc9.cc.override {
-+    name = "gfortran";
-+    langFortran = true;
-+    langCC = false;
-+    langC = false;
-+    profiledCompiler = false;
-+  });
-+
-   gcj = gcj6;
-   gcj6 = wrapCC (gcc6.cc.override {
-     name = "gcj";
+   openimageio2 = callPackage ../applications/graphics/openimageio/2.x.nix { };
+ 
