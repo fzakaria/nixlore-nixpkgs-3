@@ -1,54 +1,30 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] pythonPackages.numcodecs: build with gcc8
-Date: Tue, 03 Sep 2019 20:41:01 +0000
-Message-ID: <68029.patch.f25479114f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] appleseed: fix build with gcc9
+Date: Tue, 03 Sep 2019 20:41:02 +0000
+Message-ID: <68029.patch.e9eb9ebad384@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/f25479114f3750a8deeac3745d3b9f354b575f36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/e9eb9ebad3849e56201446fcbf9e6fa0105d5dc3
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numcodecs/default.nix | 2 ++
- pkgs/top-level/python-packages.nix                    | 4 +++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/tools/graphics/appleseed/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-index 775cfeded8b4..f2ce5248b55d 100644
---- a/pkgs/development/python-modules/numcodecs/default.nix
-+++ b/pkgs/development/python-modules/numcodecs/default.nix
-@@ -7,6 +7,7 @@
- , msgpack
- , pytest
- , python
-+, gcc8
- }:
- 
- buildPythonPackage rec {
-@@ -21,6 +22,7 @@ buildPythonPackage rec {
-   nativeBuildInputs = [
-     setuptools_scm
-     cython
-+    gcc8
+diff --git a/pkgs/tools/graphics/appleseed/default.nix b/pkgs/tools/graphics/appleseed/default.nix
+index d7603c42fca9..d45c28528e72 100644
+--- a/pkgs/tools/graphics/appleseed/default.nix
++++ b/pkgs/tools/graphics/appleseed/default.nix
+@@ -33,6 +33,7 @@ in stdenv.mkDerivation rec {
+     "-Wno-error=class-memaccess"
+     "-Wno-error=maybe-uninitialized"
+     "-Wno-error=catch-value"
++    "-Wno-error=stringop-truncation"
    ];
  
-   propagatedBuildInputs = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1c38b47576ab..1c782e8f94b3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4075,7 +4075,9 @@ in {
- 
-   numba = callPackage ../development/python-modules/numba { };
- 
--  numcodecs = callPackage ../development/python-modules/numcodecs { };
-+  numcodecs = callPackage ../development/python-modules/numcodecs {
-+    inherit (pkgs) gcc8;
-+  };
- 
-   numexpr = callPackage ../development/python-modules/numexpr { };
- 
+   cmakeFlags = [
