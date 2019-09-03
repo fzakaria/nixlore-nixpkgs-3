@@ -1,27 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: don't use single quotes with placeholder
-Date: Tue, 03 Sep 2019 16:47:00 +0000
-Message-ID: <68016.rc320372956@nixpkgs.nixlore.dev>
-In-Reply-To: <68016.rc320371447@nixpkgs.nixlore.dev>
-References: <68016@nixpkgs.nixlore.dev> <68016.rc320371447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 3.7.0 -> 3.8.0
+Date: Tue, 03 Sep 2019 16:47:03 +0000
+Message-ID: <68010.r283126385@nixpkgs.nixlore.dev>
+In-Reply-To: <68010@nixpkgs.nixlore.dev>
+References: <68010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68016#discussion_r320372956
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68010#pullrequestreview-283126385
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix b/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix
-> @@ -21,9 +21,9 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    makeFlags = [
-> -    "PREFIX=${placeholder ''out''}"
-> -    "INSTALL_LIB=${placeholder ''out''}/bin"
-> -    "INSTALL_MAN=${placeholder ''out''}/share/man/man1"
-> +    "PREFIX=${placeholder "out"}"
-> +    "INSTALL_LIB=${placeholder "out"}/bin"
-> +    "INSTALL_MAN=${placeholder "out""}/share/man/man1"
+Approved.
 
-Thanks :+1:
+`nix-review` passes on NixOS
+diff LGTM
+executables seem to work
+
+```
+[5 built, 13 copied (37.6 MiB), 3.4 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/68010
+3 package were build:
+python27Packages.r2pipe python37Packages.r2pipe radare2
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
