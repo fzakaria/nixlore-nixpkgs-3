@@ -1,15 +1,15 @@
-From: "demyanrogozhin" <demyanrogozhin@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] particl-qt: init at 0.18.1.4
-Date: Tue, 03 Sep 2019 13:46:13 +0000
-Message-ID: <46760.c527465474@nixpkgs.nixlore.dev>
-In-Reply-To: <46760@nixpkgs.nixlore.dev>
-References: <46760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrazer: init at 2.3.1 (driver, daemon, lib and NixOS module)
+Date: Tue, 03 Sep 2019 20:14:12 +0000
+Message-ID: <47009.c527621136@nixpkgs.nixlore.dev>
+In-Reply-To: <47009@nixpkgs.nixlore.dev>
+References: <47009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46760#issuecomment-527465474
-X-GitHub-Login: demyanrogozhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47009#issuecomment-527621136
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut pull request updated with actual version of source.
+Resolved with #64552
