@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebot: init at 4.8.5
-Date: Tue, 03 Sep 2019 18:25:51 +0000
-Message-ID: <67849.rc320414850@nixpkgs.nixlore.dev>
-In-Reply-To: <67849.patch.67cbdaed40cf@nixpkgs.nixlore.dev>
-References: <67849@nixpkgs.nixlore.dev> <67849.patch.67cbdaed40cf@nixpkgs.nixlore.dev>
+Subject: Re: Cannot update to vault-1.2.2 on OSX
+Date: Tue, 03 Sep 2019 18:42:46 +0000
+Message-ID: <67995.c527587004@nixpkgs.nixlore.dev>
+In-Reply-To: <67995@nixpkgs.nixlore.dev>
+References: <67995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67849#discussion_r320414850
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67995#issuecomment-527587004
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +      --replace '$FILEBOT_HOME/data/.license' '$APP_DATA/.license'
-> +    wrapProgram $out/opt/filebot.sh \
-> +      --prefix PATH : ${stdenv.lib.makeBinPath [ openjdk8 ]}
-> +    # Expose the binary in bin to make runnable.
-> +    ln -s $out/opt/filebot.sh $out/bin/filebot
-> +  '';
-> +
-> +  patchPhase = '''';
-
-Is this line really needed ?
+`git.apache.org` is down. Not much we can do here.
