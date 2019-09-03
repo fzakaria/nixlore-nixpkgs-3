@@ -1,189 +1,163 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/81] fixups
-Date: Tue, 03 Sep 2019 17:42:13 +0000
-Message-ID: <68020.patch.6038d09e8318@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/81] doc: refactors search.js as strict and self-contained
+Date: Tue, 03 Sep 2019 17:42:14 +0000
+Message-ID: <68020.patch.4813a859f5d1@nixpkgs.nixlore.dev>
 In-Reply-To: <68020@nixpkgs.nixlore.dev>
 References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/6038d09e8318c6f2971aa1bba2e1ebfa6389e670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/4813a859f5d1cfc996f347e7751612494d2e8d2c
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/doc-support/parameters.xsl | 38 ++++++++++++++---------------
- doc/manual.xml                 | 44 +++++++++++++++++-----------------
- 2 files changed, 41 insertions(+), 41 deletions(-)
+ doc/doc-support/search.js | 126 +++++++++++++++++++++++++++-----------
+ 1 file changed, 91 insertions(+), 35 deletions(-)
 
-diff --git a/doc/doc-support/parameters.xsl b/doc/doc-support/parameters.xsl
-index 61bd9aa522c3..ffade67b0070 100644
---- a/doc/doc-support/parameters.xsl
-+++ b/doc/doc-support/parameters.xsl
-@@ -25,16 +25,16 @@
-   http://www.sagehill.net/docbookxsl/TOCcontrol.html#SectionTocs
-  -->
-  <xsl:param name="generate.section.toc.level" select="1" />
-- 
+diff --git a/doc/doc-support/search.js b/doc/doc-support/search.js
+index 00ab9c4e2e54..df0dcff9a808 100644
+--- a/doc/doc-support/search.js
++++ b/doc/doc-support/search.js
+@@ -1,49 +1,105 @@
+-window.onload = function() {
+-    surround = document.createElement("div");
+-    surround.innerHTML = `
+-    <div id='searchstatus'>LOADING...</div>
+-    <form>
+-      <input type='search' onkeyup='dosort(this.value);' />
+-    </form>
+-    <h2>search results for <tt id='searchterm'>(nothing)</tt></h2>
+-    <div id='searchresult'></div>
+-    <div class='navheader'>`;
+-    document.getElementsByTagName("body")[0].prepend(surround);
+-
+-fetch("index.json")
+-    .then(response => response.json())
+-    .then(v => window.index = elasticlunr.Index.load(v))
+-    .then(v => document.getElementById("searchstatus").innerText = "Ready!")
+-/*index = elasticlunr.Index.load(window.v)*/
++"use strict";
+ 
+-}
++document.addEventListener("DOMContentLoaded", function(event) {
++    // Adds the search engine
++    new SearchEngine();
++});
+ 
+-function removeChildren(elem) {
+-    while (elem.firstChild) {
+-        elem.removeChild(elem.firstChild);
++const getDocumentationTitle = () => {
++    const $link = document.querySelector("head > link[rel=home]");
++    if (!$link) {
++        return "";
+     }
+-}
+ 
+-function dosort(term) {
+-    searchresults = document.getElementById("searchresult")
+-    searchterm = document.getElementById("searchterm")
+-    result = window.index.search(term);
+-    removeChildren(searchresults);
+-    for(var i = 0; i < result.length ; i++){
+-        var resultElem = document.createElement('li');
+-        resultElem.innerHTML = '<a href="' + result[i].ref + '">' + result[i].doc.title + '</a>' +
+-            '<p>' + makeTeaser(result[i].doc.body, term.split(' ')) + '</p>';
+-
+-        searchresults.appendChild(resultElem);
++    return $link.title;
++};
 +
- <!-- <xsl:param name="qanda.in.toc" select="1" />-->
- <xsl:template name="make.toc">
-   <xsl:param name="toc-context" select="."/>
-   <xsl:param name="toc.title.p" select="true()"/>
-   <xsl:param name="nodes" select="/NOT-AN-ELEMENT"/>
-   <xsl:variable name="root-nodes" select="/"/>
--  
++const SearchEngine = function() {
++    const self = this;
 +
-   <xsl:variable name="nodes.plus" select="$root-nodes | d:qandaset"/>
--  
++    // http://elasticlunr.com/docs/configuration.js.html
++    const cfg = {
++        //fields: {title: {boost: 2}, body: {boost: 1}}
++    };
++    window.search = this;
 +
-   <xsl:variable name="toc.title">
-    <xsl:if test="$toc.title.p">
-     <xsl:choose>
-@@ -57,7 +57,7 @@
-     </xsl:choose>
-    </xsl:if>
-   </xsl:variable>
--  
++    const initDOM = function() {
++        const root = document.createElement("div");
++        root.id = "search-engine";
++        root.classList.add("is-loading");
++        self.root = root;
 +
-   <xsl:choose>
-    <xsl:when test="$manual.toc != ''">
-     <xsl:variable name="id">
-@@ -118,42 +118,42 @@
-       </xsl:if>
-      </xsl:otherwise>
-     </xsl:choose>
--    
++        // Lazily builds a DOM.
++        root.innerHTML = `
++            <div class="status">(Fetching search index...)</div>
++            <input type="search" />
++            <div class="results"></div>
++        `;
++        document.getElementsByTagName("body")[0].prepend(root);
 +
-    </xsl:otherwise>
-   </xsl:choose>
-  </xsl:template>
-- 
-- 
-- 
++        // Attaches to input events
++        const input = root.querySelector("input");
++        self.input = input;
++        input.placeholder = "Search the " + getDocumentationTitle() + "...";
++        input.addEventListener("keyup", (event) => search(event.target.value));
++    };
 +
++    const search = function (term) {
++        const $results = self.root.querySelector(".results");
++        const results = self.index.search(term, cfg);
 +
++        // Lazily empties search results
++        $results.innerHTML = "";
++        $results.classList.remove("is-empty");
 +
-  <xsl:template name="toc.contexutalization.classes">
-   <xsl:param name="toc-context" />
--  <xsl:param name="initial" select="''" /> 
--  
-+  <xsl:param name="initial" select="''" />
++        if (term.trim() === "") {
++            return;
++        }
 +
-   <xsl:attribute name="class">
-    <xsl:value-of select="$initial" />
-    <xsl:if test=". = $toc-context"> current-page</xsl:if>
-    <xsl:if test="./descendant-or-self::node() = $toc-context"> current-section</xsl:if>
-   </xsl:attribute>
-  </xsl:template>
-- 
++        const resultsList = document.createElement("ul");
++        resultsList.append(...results.map((result) => {
++            const el = document.createElement("li");
++            const link = document.createElement("a");
++            link.href = result.ref;
++            link.innerText = result.doc.title
++            el.append(link);
++            const para = document.createElement("p");
++            para.innerHTML = makeTeaser(result.doc.body, term.split(" "))
++            el.append(para);
 +
-  <xsl:template name="toc.line">
-   <xsl:param name="toc-context" select="."/>
-   <xsl:param name="depth" select="1"/>
-   <xsl:param name="depth.from.context" select="8"/>
--  
++            return el;
++        }));
++        $results.append(resultsList);
 +
-   <xsl:call-template name="toc.contexutalization.classes">
-    <xsl:with-param name="toc-context" select="$toc-context" />
-   </xsl:call-template>
--  
++        if (results.length === 0) {
++            $results.classList.add("is-empty");
++            $results.innerText = "Nothing could be found for “" + term + "”";
++        }
 +
-   <span>
--   
+     }
+-    searchterm.innerText = term;
++    self.search = search;
 +
-    <xsl:call-template name="toc.contexutalization.classes">
-     <xsl:with-param name="toc-context" select="$toc-context" />
-     <xsl:with-param name="initial">
-      <xsl:value-of select="local-name(.)"/>
-     </xsl:with-param>
-    </xsl:call-template>
--   
++    initDOM();
 +
-    <!-- * if $autotoc.label.in.hyperlink is zero, then output the label -->
-    <!-- * before the hyperlinked title (as the DSSSL stylesheet does) -->
-    <xsl:if test="$autotoc.label.in.hyperlink = 0">
-@@ -165,7 +165,7 @@
-      <xsl:value-of select="$autotoc.label.separator"/>
-     </xsl:if>
-    </xsl:if>
--   
++    // Fetches the search index
++    fetch("index.json")
++        .then((response) => response.json())
++        .then((v) => {
++            self.index = elasticlunr.Index.load(v);
++            self.root.querySelector(".status").innerText = "Ready!";
++            self.root.classList.remove("is-loading");
 +
-    <a>
-     <xsl:attribute name="href">
-      <xsl:call-template name="href.target">
-@@ -173,7 +173,7 @@
-       <xsl:with-param name="toc-context" select="$toc-context"/>
-      </xsl:call-template>
-     </xsl:attribute>
--    
-+
-     <!-- * if $autotoc.label.in.hyperlink is non-zero, then output the label -->
-     <!-- * as part of the hyperlinked title -->
-     <xsl:if test="not($autotoc.label.in.hyperlink = 0)">
-@@ -185,10 +185,10 @@
-       <xsl:value-of select="$autotoc.label.separator"/>
-      </xsl:if>
-     </xsl:if>
--    
-+
-     <xsl:apply-templates select="." mode="titleabbrev.markup"/>
-    </a>
-   </span>
-  </xsl:template>
-- 
-+
- </xsl:stylesheet>
-diff --git a/doc/manual.xml b/doc/manual.xml
-index 6ae59f3861fe..ab845e1a1086 100644
---- a/doc/manual.xml
-+++ b/doc/manual.xml
-@@ -1,25 +1,25 @@
- <book xmlns="http://docbook.org/ns/docbook"
-       xmlns:xi="http://www.w3.org/2001/XInclude">
--  <info>
--    <title>Nixpkgs Users and Contributors Guide</title>
--    <subtitle>Version <xi:include href=".version" parse="text" />
--    </subtitle>
--  </info>
--  <xi:include href="introduction.chapter.xml" />
--  <xi:include href="quick-start.xml" />
--  <xi:include href="package-specific-user-notes.xml" />
--  <xi:include href="stdenv.xml" />
--  <xi:include href="multiple-output.xml" />
--  <xi:include href="cross-compilation.xml" />
--  <xi:include href="configuration.xml" />
--  <xi:include href="functions.xml" />
--  <xi:include href="meta.xml" />
--  <xi:include href="languages-frameworks/index.xml" />
--  <xi:include href="platform-notes.xml" />
--  <xi:include href="package-notes.xml" />
--  <xi:include href="overlays.xml" />
--  <xi:include href="coding-conventions.xml" />
--  <xi:include href="submitting-changes.xml" />
--  <xi:include href="reviewing-contributions.xml" />
--  <xi:include href="contributing.xml" />
-+ <info>
-+  <title>Nixpkgs Users and Contributors Guide</title>
-+  <subtitle>Version <xi:include href=".version" parse="text" />
-+  </subtitle>
-+ </info>
-+ <xi:include href="introduction.chapter.xml" />
-+ <xi:include href="quick-start.xml" />
-+ <xi:include href="package-specific-user-notes.xml" />
-+ <xi:include href="stdenv.xml" />
-+ <xi:include href="multiple-output.xml" />
-+ <xi:include href="cross-compilation.xml" />
-+ <xi:include href="configuration.xml" />
-+ <xi:include href="functions.xml" />
-+ <xi:include href="meta.xml" />
-+ <xi:include href="languages-frameworks/index.xml" />
-+ <xi:include href="platform-notes.xml" />
-+ <xi:include href="package-notes.xml" />
-+ <xi:include href="overlays.xml" />
-+ <xi:include href="coding-conventions.xml" />
-+ <xi:include href="submitting-changes.xml" />
-+ <xi:include href="reviewing-contributions.xml" />
-+ <xi:include href="contributing.xml" />
- </book>
++            // Ensures a query entered while loading is searched.
++            search(self.input.value);
++        })
++    ;
+ }
+ 
+ // lifted from rust-lang-nursery/mdBook 84d4063e4a60f0b0fc2058b9f100f91244d60f99
+ // (MPL-2.0)
+ function makeTeaser(body, searchterms) {
+     //
+-    results_options = {
++    const results_options = {
+         teaser_word_count: 30,
+     };
+ 
