@@ -1,37 +1,51 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnucash: fix cmake configure phase, missing "include(CheckSymbolExists)"
-Date: Tue, 03 Sep 2019 20:00:18 +0000
-Message-ID: <68026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnucash: fix cmake configure phase, missing "include(CheckSymbolExists)"
+Date: Tue, 03 Sep 2019 20:00:19 +0000
+Message-ID: <68026.patch.1070251f88c9@nixpkgs.nixlore.dev>
+In-Reply-To: <68026@nixpkgs.nixlore.dev>
+References: <68026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68026/commits/1070251f88c9c03a67ba6ae4803117f7766b5a93
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gnucash did not build due to a cmake error. Now it does.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @peti @domenkozar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68026
-base-commit: 1f49035aca52303abb2e09976baf36f297eb68a6
+ .../office/gnucash/cmake_check_symbol_exists.patch   | 12 ++++++++++++
+ pkgs/applications/office/gnucash/default.nix         |  2 ++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/applications/office/gnucash/cmake_check_symbol_exists.patch
+
+diff --git a/pkgs/applications/office/gnucash/cmake_check_symbol_exists.patch b/pkgs/applications/office/gnucash/cmake_check_symbol_exists.patch
+new file mode 100644
+index 000000000000..5e0ae68e17c6
+--- /dev/null
++++ b/pkgs/applications/office/gnucash/cmake_check_symbol_exists.patch
+@@ -0,0 +1,12 @@
++Index: gnucash-3.6/gnucash/register/register-gnome/CMakeLists.txt
++===================================================================
++--- gnucash-3.6.orig/gnucash/register/register-gnome/CMakeLists.txt
+++++ gnucash-3.6/gnucash/register/register-gnome/CMakeLists.txt
++@@ -1,6 +1,7 @@
++ add_subdirectory(test)
++ 
++ #GTK before 3.14 didn't have GDK_MODIFIER_INTENT_DEFAULT_MOD_MASK
+++include(CheckSymbolExists)
++ check_symbol_exists(GDK_MODIFIER_INTENT_DEFAULT_MOD_MASK gdk/gdktypes.h have_mod_mask)
++ if (NOT have_mod_mask)
++ if (MAC_INTEGRATION)
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index d3ab02fabd3f..3abc447f6e9f 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -47,6 +47,8 @@ stdenv.mkDerivation rec {
+   # Should probably be removed next version bump
+   CXXFLAGS = [ "-Wno-deprecated-declarations" ];
+ 
++  patches = [ ./cmake_check_symbol_exists.patch ];
++
+   postPatch = ''
+     patchShebangs .
+   '';
