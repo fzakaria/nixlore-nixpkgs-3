@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-utils: init at 4.10
-Date: Tue, 03 Sep 2019 13:56:32 +0000
-Message-ID: <67836.rc320285940@nixpkgs.nixlore.dev>
-In-Reply-To: <67836.rc320284986@nixpkgs.nixlore.dev>
-References: <67836@nixpkgs.nixlore.dev> <67836.rc320284986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.hangul: fix ibus-setup-hangul
+Date: Tue, 03 Sep 2019 13:56:51 +0000
+Message-ID: <68008.c527469952@nixpkgs.nixlore.dev>
+In-Reply-To: <68008@nixpkgs.nixlore.dev>
+References: <68008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67836#discussion_r320285940
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68008#issuecomment-527469952
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +      installPhase = "install -Dm755 amdfwtool $out/bin/amdfwtool";
-> +    };
-> +    acpidump-all = generic {
-> +      pname = "acpidump-all";
-> +      path = "util/acpi";
-> +      meta.description = "Walk through all ACPI tables with their addresses";
-> +      nativeBuildInputs = [ makeWrapper ];
-> +      buildPhase = " ";
+Seems to work:
 
-Done
+![Screenshot from 2019-09-03 15-55-26](https://user-images.githubusercontent.com/705123/64179390-626e7100-ce63-11e9-83a0-5b171a067eba.png)
