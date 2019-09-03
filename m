@@ -1,17 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 12.2.7 -> 14.2.1
-Date: Tue, 03 Sep 2019 21:37:15 +0000
-Message-ID: <65470.r283275169@nixpkgs.nixlore.dev>
-In-Reply-To: <65470@nixpkgs.nixlore.dev>
-References: <65470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-chromecast: init at 0.0.11
+Date: Tue, 03 Sep 2019 23:27:28 +0000
+Message-ID: <65447.rc320518335@nixpkgs.nixlore.dev>
+In-Reply-To: <65447.rc307970829@nixpkgs.nixlore.dev>
+References: <65447@nixpkgs.nixlore.dev> <65447.rc307970829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65470#pullrequestreview-283275169
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65447#discussion_r320518335
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/go-chromecast/default.nix b/pkgs/applications/video/go-chromecast/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "go-chromecast";
+> +  version = "0.0.11";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "vishen";
+> +    repo = pname;
+> +    rev = "refs/tags/v${version}";
 
-Reviewed-by: globin <globin@users.noreply.github.com>
+FWIW if upstream has a /branch/ by this name ("v0.0.11") this may do the wrong thing.  Not very likely here, but I've seen this cause breakage elsewhere which is why I started specifying `refs/tags/TAG` explicitly.  I'm happy with the change, but they're not quite the same :3.
