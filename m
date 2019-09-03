@@ -1,39 +1,36 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] efivar: fix build with gcc9
-Date: Tue, 03 Sep 2019 20:39:33 +0000
-Message-ID: <68029.patch.0e4464e604b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] iasl: 20190108 -> 20191018
+Date: Tue, 03 Sep 2019 20:39:34 +0000
+Message-ID: <68029.patch.84d72c7e4ace@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/0e4464e604b6c794153bcc1d926e42eef34f3617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/84d72c7e4ace9ead8a91c060bc253e497a2dda4b
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/efivar/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/compilers/iasl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/efivar/default.nix b/pkgs/tools/system/efivar/default.nix
-index 365cfeab0581..f02923de349f 100644
---- a/pkgs/tools/system/efivar/default.nix
-+++ b/pkgs/tools/system/efivar/default.nix
-@@ -18,6 +18,16 @@ stdenv.mkDerivation rec {
-       url = "https://patch-diff.githubusercontent.com/raw/rhboot/efivar/pull/133.patch";
-       sha256 = "038cwldb8sqnal5l6mhys92cqv8x7j8rgsl8i4fiv9ih9znw26i6";
-     })
-+    (fetchurl {
-+      name = "fix-misaligned-pointer.patch";
-+      url = "https://github.com/rhboot/efivar/commit/b98ba8921010d03f46704a476c69861515deb1ca.patch";
-+      sha256 = "0ni9mz7y40a2wf1d1q5n9y5dhcbydxvfdhqic7zsmgnaxs3a0p27";
-+    })
-+    (fetchurl {
-+      name = "fix-gcc9-error.patch";
-+      url = "https://github.com/rhboot/efivar/commit/c3c553db85ff10890209d0fe48fb4856ad68e4e0.patch";
-+      sha256 = "0lc38npydp069nlcga25wzzm204ww9l6mpjfn6wmhdfhn0pgjwky";
-+    })
-   ];
+diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
+index fccdf7a978d4..9eb3748d0d48 100644
+--- a/pkgs/development/compilers/iasl/default.nix
++++ b/pkgs/development/compilers/iasl/default.nix
+@@ -2,11 +2,11 @@
  
-   nativeBuildInputs = [ pkgconfig ];
+ stdenv.mkDerivation rec {
+   pname = "iasl";
+-  version = "20190108";
++  version = "20191018";
+ 
+   src = fetchurl {
+     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
+-    sha256 = "0bqhr3ndchvfhxb31147z8gd81dysyz5dwkvmp56832d0js2564q";
++    sha256 = "0pz95fb1zvsj9238bg7a4vxl1svn5mnjg10sn5qvgr008q0v9782";
+   };
+ 
+   NIX_CFLAGS_COMPILE = [
