@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blueman: 2.0.8 -> 2.1.1
-Date: Tue, 03 Sep 2019 09:47:11 +0000
-Message-ID: <67731.c527387246@nixpkgs.nixlore.dev>
-In-Reply-To: <67731@nixpkgs.nixlore.dev>
-References: <67731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: simplify derivation
+Date: Tue, 03 Sep 2019 09:51:57 +0000
+Message-ID: <67954.closed.1567504317@nixpkgs.nixlore.dev>
+In-Reply-To: <67954@nixpkgs.nixlore.dev>
+References: <67954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67731#issuecomment-527387246
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67954
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Closed without merging.
