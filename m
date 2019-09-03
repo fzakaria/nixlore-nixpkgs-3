@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-bindgen-cli: init at 0.2.51
-Date: Tue, 03 Sep 2019 17:07:36 +0000
-Message-ID: <67722.c527550492@nixpkgs.nixlore.dev>
-In-Reply-To: <67722@nixpkgs.nixlore.dev>
-References: <67722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss2email: 3.9 -> 3.10
+Date: Tue, 03 Sep 2019 17:10:17 +0000
+Message-ID: <67889.c527551526@nixpkgs.nixlore.dev>
+In-Reply-To: <67889@nixpkgs.nixlore.dev>
+References: <67889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67722#issuecomment-527550492
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67889#issuecomment-527551526
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Disabled darwin build for now as I have no time and interest in maintaining a stable darwin build for this package as well. In case somebody is interested in darwin suport, feel free to file a patch :)
+> @Profpatsch have you had any issues with rss2email sending multiple of the same email? I had to turn rss2email off awhile ago because of that
 
-That's fine :+1: As the package maintainer it's best to support what you actually can support.
+Was it in 3.x? Some people didn’t like the 2 -> 3 rewrite because it introduced some bugs from what I heard.
