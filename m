@@ -1,41 +1,43 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] nss: 3.44.1 -> 3.46
-Date: Tue, 03 Sep 2019 06:55:33 +0000
-Message-ID: <67987.patch.e87345d6f3a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] rust-cbindgen: 0.8.7 -> 0.9.0
+Date: Tue, 03 Sep 2019 06:55:34 +0000
+Message-ID: <67987.patch.f8bcf6771d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <67987@nixpkgs.nixlore.dev>
 References: <67987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67987/commits/e87345d6f3a43f7bc4613a36cd373f4259d25514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67987/commits/f8bcf6771d3de8aa18731df162f4782bcbb352e6
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b504b49b0416089d13398fee1488b4f934f4a01)
+(cherry picked from commit 3c85b7155a47a588d6cb2f388d241a1a25682411)
 ---
- pkgs/development/libraries/nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 9233ac1ec23e..af1922da6fab 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -5,7 +5,7 @@ let
-     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
-     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-   };
--  version = "3.44.1";
-+  version = "3.46";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+index 15f48b0b940d..945b78caccc7 100644
+--- a/pkgs/development/tools/rust/cbindgen/default.nix
++++ b/pkgs/development/tools/rust/cbindgen/default.nix
+@@ -2,16 +2,16 @@
  
- in stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
+ rustPlatform.buildRustPackage rec {
+   name = "rust-cbindgen-${version}";
+-  version = "0.8.7";
++  version = "0.9.0";
  
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${name}.tar.gz";
--    sha256 = "1y0jvva4s3j7cjz22kqw2lsml0an1295bgpc2raf7kc9r60cpr7w";
-+    sha256 = "1vqcl6wxn2nsm2fmlwzmxyagrsj1p1y9bc54b2i2nq45s94rcsbb";
+   src = fetchFromGitHub {
+     owner = "eqrion";
+     repo = "cbindgen";
+     rev = "v${version}";
+-    sha256 = "040rivayr0dgmrhlly5827c850xbr0j5ngiy6rvwyba5j9iv2x0y";
++    sha256 = "1sh9kll3ky0d6chp7l7z8j91ckibxkfhi0v7imz2fgzzy2lbqy88";
    };
  
-   buildInputs = [ perl zlib sqlite ]
+-  cargoSha256 = "00j5nm491zil6kpjns31qyd6z7iqd77b5qp4h7149s70qjwfq2cb";
++  cargoSha256 = "1cn84xai1n0f8xwwwwig93dawk73g1w6n6zm4axg5zl4vrmq4j6w";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
