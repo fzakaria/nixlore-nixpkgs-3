@@ -1,163 +1,87 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/81] doc: refactors search.js as strict and self-contained
-Date: Tue, 03 Sep 2019 17:42:14 +0000
-Message-ID: <68020.patch.4813a859f5d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/81] docbook-index: 0.1.2 -> 0.1.3
+Date: Tue, 03 Sep 2019 17:42:15 +0000
+Message-ID: <68020.patch.7f20974a3a74@nixpkgs.nixlore.dev>
 In-Reply-To: <68020@nixpkgs.nixlore.dev>
 References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/4813a859f5d1cfc996f347e7751612494d2e8d2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/7f20974a3a74192874a5e9a6f70af2d0519189b3
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/doc-support/search.js | 126 +++++++++++++++++++++++++++-----------
- 1 file changed, 91 insertions(+), 35 deletions(-)
+ pkgs/tools/misc/docbook-index/Cargo.nix     |  4 +--
+ pkgs/tools/misc/docbook-index/crates-io.nix | 30 ++++++++++-----------
+ 2 files changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/doc/doc-support/search.js b/doc/doc-support/search.js
-index 00ab9c4e2e54..df0dcff9a808 100644
---- a/doc/doc-support/search.js
-+++ b/doc/doc-support/search.js
-@@ -1,49 +1,105 @@
--window.onload = function() {
--    surround = document.createElement("div");
--    surround.innerHTML = `
--    <div id='searchstatus'>LOADING...</div>
--    <form>
--      <input type='search' onkeyup='dosort(this.value);' />
--    </form>
--    <h2>search results for <tt id='searchterm'>(nothing)</tt></h2>
--    <div id='searchresult'></div>
--    <div class='navheader'>`;
--    document.getElementsByTagName("body")[0].prepend(surround);
--
--fetch("index.json")
--    .then(response => response.json())
--    .then(v => window.index = elasticlunr.Index.load(v))
--    .then(v => document.getElementById("searchstatus").innerText = "Ready!")
--/*index = elasticlunr.Index.load(window.v)*/
-+"use strict";
+diff --git a/pkgs/tools/misc/docbook-index/Cargo.nix b/pkgs/tools/misc/docbook-index/Cargo.nix
+index 2b2c18811afa..00c89abf7322 100644
+--- a/pkgs/tools/misc/docbook-index/Cargo.nix
++++ b/pkgs/tools/misc/docbook-index/Cargo.nix
+@@ -6,12 +6,12 @@ let inherit (lib.lists) fold;
+ in
+ rec {
+   crates = cratesIO;
+-  docbook_index = crates.crates.docbook_index."0.1.2" deps;
++  docbook_index = crates.crates.docbook_index."0.1.3" deps;
+   __all = [ (docbook_index {}) ];
+   deps.aho_corasick."0.7.4" = {
+     memchr = "2.2.0";
+   };
+-  deps.docbook_index."0.1.2" = {
++  deps.docbook_index."0.1.3" = {
+     elasticlunr_rs = "2.3.5";
+     glob = "0.3.0";
+     xml_rs = "0.8.0";
+diff --git a/pkgs/tools/misc/docbook-index/crates-io.nix b/pkgs/tools/misc/docbook-index/crates-io.nix
+index abd49d4716e0..c8363cb08c92 100644
+--- a/pkgs/tools/misc/docbook-index/crates-io.nix
++++ b/pkgs/tools/misc/docbook-index/crates-io.nix
+@@ -39,29 +39,29 @@ rec {
  
--}
-+document.addEventListener("DOMContentLoaded", function(event) {
-+    // Adds the search engine
-+    new SearchEngine();
-+});
  
--function removeChildren(elem) {
--    while (elem.firstChild) {
--        elem.removeChild(elem.firstChild);
-+const getDocumentationTitle = () => {
-+    const $link = document.querySelector("head > link[rel=home]");
-+    if (!$link) {
-+        return "";
-     }
--}
+ # end
+-# docbook-index-0.1.2
++# docbook-index-0.1.3
  
--function dosort(term) {
--    searchresults = document.getElementById("searchresult")
--    searchterm = document.getElementById("searchterm")
--    result = window.index.search(term);
--    removeChildren(searchresults);
--    for(var i = 0; i < result.length ; i++){
--        var resultElem = document.createElement('li');
--        resultElem.innerHTML = '<a href="' + result[i].ref + '">' + result[i].doc.title + '</a>' +
--            '<p>' + makeTeaser(result[i].doc.body, term.split(' ')) + '</p>';
--
--        searchresults.appendChild(resultElem);
-+    return $link.title;
-+};
-+
-+const SearchEngine = function() {
-+    const self = this;
-+
-+    // http://elasticlunr.com/docs/configuration.js.html
-+    const cfg = {
-+        //fields: {title: {boost: 2}, body: {boost: 1}}
-+    };
-+    window.search = this;
-+
-+    const initDOM = function() {
-+        const root = document.createElement("div");
-+        root.id = "search-engine";
-+        root.classList.add("is-loading");
-+        self.root = root;
-+
-+        // Lazily builds a DOM.
-+        root.innerHTML = `
-+            <div class="status">(Fetching search index...)</div>
-+            <input type="search" />
-+            <div class="results"></div>
-+        `;
-+        document.getElementsByTagName("body")[0].prepend(root);
-+
-+        // Attaches to input events
-+        const input = root.querySelector("input");
-+        self.input = input;
-+        input.placeholder = "Search the " + getDocumentationTitle() + "...";
-+        input.addEventListener("keyup", (event) => search(event.target.value));
-+    };
-+
-+    const search = function (term) {
-+        const $results = self.root.querySelector(".results");
-+        const results = self.index.search(term, cfg);
-+
-+        // Lazily empties search results
-+        $results.innerHTML = "";
-+        $results.classList.remove("is-empty");
-+
-+        if (term.trim() === "") {
-+            return;
-+        }
-+
-+        const resultsList = document.createElement("ul");
-+        resultsList.append(...results.map((result) => {
-+            const el = document.createElement("li");
-+            const link = document.createElement("a");
-+            link.href = result.ref;
-+            link.innerText = result.doc.title
-+            el.append(link);
-+            const para = document.createElement("p");
-+            para.innerHTML = makeTeaser(result.doc.body, term.split(" "))
-+            el.append(para);
-+
-+            return el;
-+        }));
-+        $results.append(resultsList);
-+
-+        if (results.length === 0) {
-+            $results.classList.add("is-empty");
-+            $results.innerText = "Nothing could be found for “" + term + "”";
-+        }
-+
-     }
--    searchterm.innerText = term;
-+    self.search = search;
-+
-+    initDOM();
-+
-+    // Fetches the search index
-+    fetch("index.json")
-+        .then((response) => response.json())
-+        .then((v) => {
-+            self.index = elasticlunr.Index.load(v);
-+            self.root.querySelector(".status").innerText = "Ready!";
-+            self.root.classList.remove("is-loading");
-+
-+            // Ensures a query entered while loading is searched.
-+            search(self.input.value);
-+        })
-+    ;
- }
+-  crates.docbook_index."0.1.2" = deps: { features?(features_.docbook_index."0.1.2" deps {}) }: buildRustCrate {
++  crates.docbook_index."0.1.3" = deps: { features?(features_.docbook_index."0.1.3" deps {}) }: buildRustCrate {
+     crateName = "docbook-index";
+-    version = "0.1.2";
++    version = "0.1.3";
+     authors = [ "Graham Christensen <graham@grahamc.com>" ];
+     edition = "2018";
+-    sha256 = "1iy8gjavq589rc2ccgavzjhvib7d8xkwm95rbii4jgf7ll1c23r3";
++    sha256 = "0smn9jcpyhnl35cxg0pc0i7y95bkrd396h0rz1zdjm1gcbghp0ss";
+     dependencies = mapFeatures features ([
+-      (crates."elasticlunr_rs"."${deps."docbook_index"."0.1.2"."elasticlunr_rs"}" deps)
+-      (crates."glob"."${deps."docbook_index"."0.1.2"."glob"}" deps)
+-      (crates."xml_rs"."${deps."docbook_index"."0.1.2"."xml_rs"}" deps)
++      (crates."elasticlunr_rs"."${deps."docbook_index"."0.1.3"."elasticlunr_rs"}" deps)
++      (crates."glob"."${deps."docbook_index"."0.1.3"."glob"}" deps)
++      (crates."xml_rs"."${deps."docbook_index"."0.1.3"."xml_rs"}" deps)
+     ]);
+   };
+-  features_.docbook_index."0.1.2" = deps: f: updateFeatures f (rec {
+-    docbook_index."0.1.2".default = (f.docbook_index."0.1.2".default or true);
+-    elasticlunr_rs."${deps.docbook_index."0.1.2".elasticlunr_rs}".default = true;
+-    glob."${deps.docbook_index."0.1.2".glob}".default = true;
+-    xml_rs."${deps.docbook_index."0.1.2".xml_rs}".default = true;
++  features_.docbook_index."0.1.3" = deps: f: updateFeatures f (rec {
++    docbook_index."0.1.3".default = (f.docbook_index."0.1.3".default or true);
++    elasticlunr_rs."${deps.docbook_index."0.1.3".elasticlunr_rs}".default = true;
++    glob."${deps.docbook_index."0.1.3".glob}".default = true;
++    xml_rs."${deps.docbook_index."0.1.3".xml_rs}".default = true;
+   }) [
+-    (features_.elasticlunr_rs."${deps."docbook_index"."0.1.2"."elasticlunr_rs"}" deps)
+-    (features_.glob."${deps."docbook_index"."0.1.2"."glob"}" deps)
+-    (features_.xml_rs."${deps."docbook_index"."0.1.2"."xml_rs"}" deps)
++    (features_.elasticlunr_rs."${deps."docbook_index"."0.1.3"."elasticlunr_rs"}" deps)
++    (features_.glob."${deps."docbook_index"."0.1.3"."glob"}" deps)
++    (features_.xml_rs."${deps."docbook_index"."0.1.3"."xml_rs"}" deps)
+   ];
  
- // lifted from rust-lang-nursery/mdBook 84d4063e4a60f0b0fc2058b9f100f91244d60f99
- // (MPL-2.0)
- function makeTeaser(body, searchterms) {
-     //
--    results_options = {
-+    const results_options = {
-         teaser_word_count: 30,
-     };
  
