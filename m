@@ -1,16 +1,17 @@
-From: "jul1u5" <jul1u5@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wicd is unable to finilize connection due to error.
-Date: Mon, 02 Sep 2019 09:43:52 +0000
-Message-ID: <59359.c527081093@nixpkgs.nixlore.dev>
-In-Reply-To: <59359@nixpkgs.nixlore.dev>
-References: <59359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] replace deprecated usage of PermissionsStartOnly (part 1)
+Date: Tue, 03 Sep 2019 14:04:51 +0000
+Message-ID: <59389.c527473439@nixpkgs.nixlore.dev>
+In-Reply-To: <59389@nixpkgs.nixlore.dev>
+References: <59389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59359#issuecomment-527081093
-X-GitHub-Login: jul1u5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59389#issuecomment-527473439
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How did you solve it in `19.03`?
-EDIT: Solved by using `19.09`
+@volth That is unfortunate. Sorry for the inconvenience. Given what you said I believe the fix should be to add an additional entry to `systemd.tmpfiles.rules`: `"Z '${cfg.dataDir}' 0700 zookeeper - - -"`.
+
+If you would be willing to test that would be appreciated.
