@@ -1,31 +1,41 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] snabb: fix build with gcc9
-Date: Tue, 03 Sep 2019 20:40:27 +0000
-Message-ID: <68029.patch.f8869ff69f0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] frostwire-bin: fix download url
+Date: Tue, 03 Sep 2019 20:40:28 +0000
+Message-ID: <68029.patch.d954e8a22392@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/f8869ff69f0faeabaffa585388832818f056cd5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/d954e8a2239284f0779d78a00a4904149b41df0d
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/snabb/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../applications/networking/p2p/frostwire/frostwire-bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/snabb/default.nix b/pkgs/tools/networking/snabb/default.nix
-index ba05ee8e8b51..9471efa92d75 100644
---- a/pkgs/tools/networking/snabb/default.nix
-+++ b/pkgs/tools/networking/snabb/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
+index ae20414a065d..982acb44b5e3 100644
+--- a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
++++ b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
+@@ -7,8 +7,8 @@ stdenv.mkDerivation rec {
+   pname = "frostwire";
  
-   buildInputs = [ makeWrapper ];
+   src = fetchurl {
+-    url = "https://dl.frostwire.com/frostwire/${version}/frostwire-${version}.noarch.tar.gz";
+-    sha256 = "00r7rxzk9a7a1sc0shdx7fq9p9dzg5pwfdf8day0kr1844a5arc2";
++    url = "https://dl.frostwire.com/frostwire/${version}/frostwire-${version}.amd64.tar.gz";
++    sha256 = "144qmvpnfmlq1xrkbhsjh4ib79gchdcr9pcasmdy1n9hqbk6y4bq";
+   };
  
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=stringop-truncation" ];
-+
-   patchPhase = ''
-     patchShebangs .
- 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
+     description = "BitTorrent Client and Cloud File Downloader";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ gavin ];
+-    platforms = platforms.all;
++    platforms = [ "x86_64-linux"];
+   };
+ }
