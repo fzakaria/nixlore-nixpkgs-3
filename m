@@ -1,69 +1,37 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libzip: 1.3.0 -> 1.5.2, fix pkgconfig paths
-Date: Tue, 03 Sep 2019 23:45:32 +0000
-Message-ID: <68044.patch.54b9b02cd9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <68044@nixpkgs.nixlore.dev>
-References: <68044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] recode: 3.7-gitrev -> 3.7.4, new home
+Date: Tue, 03 Sep 2019 23:48:01 +0000
+Message-ID: <68045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68044/commits/54b9b02cd9ccaad66118f5ab030db7226c238108
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68045
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libzip/default.nix | 24 +++++++------------
- 1 file changed, 9 insertions(+), 15 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libzip/default.nix b/pkgs/development/libraries/libzip/default.nix
-index 43a5f7dc8413..9f9331b90dd4 100644
---- a/pkgs/development/libraries/libzip/default.nix
-+++ b/pkgs/development/libraries/libzip/default.nix
-@@ -1,37 +1,31 @@
--{ stdenv, fetchurl, perl, zlib }:
-+{ stdenv, fetchurl, cmake, perl, zlib }:
- 
- stdenv.mkDerivation rec {
-   pname = "libzip";
--  version = "1.3.0";
-+  version = "1.5.2";
- 
-   src = fetchurl {
-     url = "https://www.nih.at/libzip/${pname}-${version}.tar.gz";
--    sha256 = "1633dvjc08zwwhzqhnv62rjf1abx8y5njmm8y16ik9iwd07ka6d9";
-+    sha256 = "05ay8cbm882br0ir2cmzrvdq8q5mr1bnf53l4305xzigpd54lsdy";
-   };
- 
-+  # Fix pkgconfig file paths
-   postPatch = ''
--    patchShebangs test-driver
--    patchShebangs man/handle_links
-+    sed -i CMakeLists.txt \
-+      -e 's#\\''${exec_prefix}/''${CMAKE_INSTALL_LIBDIR}#''${CMAKE_INSTALL_FULL_LIBDIR}#' \
-+      -e 's#\\''${prefix}/''${CMAKE_INSTALL_INCLUDEDIR}#''${CMAKE_INSTALL_FULL_INCLUDEDIR}#'
-   '';
- 
-   outputs = [ "out" "dev" ];
- 
--  nativeBuildInputs = [ perl ];
-+  nativeBuildInputs = [ cmake perl ];
-   propagatedBuildInputs = [ zlib ];
- 
-   preCheck = ''
--    # regress/runtests is a generated file
-+    # regress/runtest is a generated file
-     patchShebangs regress
-   '';
- 
--  # At least mysqlWorkbench cannot find zipconf.h; I think also openoffice
--  # had this same problem.  This links it somewhere that mysqlworkbench looks.
--  postInstall = ''
--    mkdir -p $dev/lib
--    mv $out/lib/libzip $dev/lib/libzip
--    ( cd $dev/include ; ln -s ../lib/libzip/include/zipconf.h zipconf.h )
--  '';
--
-   meta = with stdenv.lib; {
-     homepage = https://www.nih.at/libzip;
-     description = "A C library for reading, creating and modifying zip archives";
+See commits.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc "jcumming" (no github name in maintainer-list.nix)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68045
+base-commit: 34b3a314ca28b4f905bd1e4a21f2e59a83c78319
