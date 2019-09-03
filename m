@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] glib-networking: clean up & add installed tests
-Date: Tue, 03 Sep 2019 01:54:09 +0000
-Message-ID: <67957.rc320067653@nixpkgs.nixlore.dev>
-In-Reply-To: <67957.patch.ecf6f4aeb1f8@nixpkgs.nixlore.dev>
-References: <67957@nixpkgs.nixlore.dev> <67957.patch.ecf6f4aeb1f8@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2019 01:55:40 +0000
+Message-ID: <67957.rc320067841@nixpkgs.nixlore.dev>
+In-Reply-To: <67957.rc320067653@nixpkgs.nixlore.dev>
+References: <67957@nixpkgs.nixlore.dev> <67957.rc320067653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67957#discussion_r320067653
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67957#discussion_r320067841
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      echo "Wrapping program '$file'"
 > +      wrapProgram "$file" --prefix GIO_EXTRA_MODULES : "$out/lib/gio/modules"
 
-Why just the gio modules? Couldn't we use `wrapGAppsHook`, disable it, and wrap them with its args?
+I do not want to introduce dependencies on GTK, librsvg etc.
