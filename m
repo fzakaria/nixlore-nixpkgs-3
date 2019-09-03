@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
-Date: Tue, 03 Sep 2019 19:33:59 +0000
-Message-ID: <68014.c527606210@nixpkgs.nixlore.dev>
-In-Reply-To: <68014@nixpkgs.nixlore.dev>
-References: <68014@nixpkgs.nixlore.dev>
+Subject: Re: texlive.combined.scheme-full doesn't build on nixos-unstable
+Date: Tue, 03 Sep 2019 19:34:31 +0000
+Message-ID: <68018.c527606379@nixpkgs.nixlore.dev>
+In-Reply-To: <68018@nixpkgs.nixlore.dev>
+References: <68018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#issuecomment-527606210
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68018#issuecomment-527606379
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also, take note that this library may be highly coupled to intel processors, it might not work for AMD.
+Duplicate of #67903
