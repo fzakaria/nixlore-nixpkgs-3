@@ -1,31 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] ponyc: fix build with gcc9
-Date: Tue, 03 Sep 2019 20:40:19 +0000
-Message-ID: <68029.patch.9c3d1afc0397@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] cockroachdb: 19.1.4 -> 19.1.5
+Date: Tue, 03 Sep 2019 20:40:20 +0000
+Message-ID: <68029.patch.5957b4a8d9d4@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/9c3d1afc03979458b7f73d08f2084bf47e91fcc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/5957b4a8d9d49e5c9ffb553bdbc89f7ebb2b0b58
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ponyc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/sql/cockroachdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index f20a32acedde..7e525648691d 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -54,6 +54,8 @@ stdenv.mkDerivation ( rec {
+diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
+index ba395c5e7f6b..e9f41b4c9f5c 100644
+--- a/pkgs/servers/sql/cockroachdb/default.nix
++++ b/pkgs/servers/sql/cockroachdb/default.nix
+@@ -13,13 +13,13 @@ let
+ in
+ buildGoPackage rec {
+   pname = "cockroach";
+-  version = "19.1.4";
++  version = "19.1.5";
  
-   checkTarget = "test-ci";
+   goPackagePath = "github.com/cockroachdb/cockroach";
  
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=redundant-move" ];
-+
-   preCheck = ''
-     export PONYPATH="$out/lib:${stdenv.lib.makeLibraryPath [ pcre2 libressl ]}"
-   '';
+   src = fetchurl {
+     url = "https://binaries.cockroachdb.com/cockroach-v${version}.src.tgz";
+-    sha256 = "1bqzs844ildvyh4332vapsqhfkwcvjmgkkmn3i8ndd89q5yic6fq";
++    sha256 = "1pnzzmxxb7qxiiy8qpl2sifk4qrijjbhmzy47bnjj5ssdsjjjcqy";
+   };
+ 
+   inherit nativeBuildInputs buildInputs;
