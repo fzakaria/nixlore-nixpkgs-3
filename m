@@ -1,29 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: texlive.combined.scheme-full doesn't build on nixos-unstable
-Date: Tue, 03 Sep 2019 17:57:44 +0000
-Message-ID: <68018.c527569853@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2019 18:02:50 +0000
+Message-ID: <68018.c527571684@nixpkgs.nixlore.dev>
 In-Reply-To: <68018@nixpkgs.nixlore.dev>
 References: <68018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68018#issuecomment-527569853
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68018#issuecomment-527571684
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if I have the same exact problem but I also can't build `texlive.combined.scheme-full` with `7d5375ebf4c`.
+You mean something like this ?
 
-  log
+output
 ```
+sudo nixos-rebuild switch --upgrade
+unpacking channels...
+building Nix...
+building the system configuration...
 these derivations will be built:
   /nix/store/aihi1s4nq230v3lvxsnqm0kin830i77m-perl5.30.0-biber-2.12.drv
   /nix/store/i0dh9vwwy191gmiph63lzpvv72jlh7ks-texlive-combined-full-2018.drv
-  /nix/store/gcjhn5hfs3fa38635ilaghfzqpy6jf29-home-manager-path.drv
-  /nix/store/r4a07rak0l116s4hm395d7vjlfapbm64-activation-script.drv
-  /nix/store/c63ixmya2bmy76xd13ki9xv903s614jp-hm_fontconfigconf.d10hmfonts.conf.drv
-  /nix/store/vc04nsprsr35bslngvgdfg8mgw143gwl-home-manager-files.drv
-  /nix/store/5si46q3b7rq33qi5xmw5zsb9znbqff9k-home-manager-generation.drv
+  /nix/store/bzcr505jpj3xpi22rhprzvjscqynys4p-system-path.drv
+  /nix/store/4irs7479223694dx2giswnw36yr52bwk-set-environment.drv
+  /nix/store/1hkgspamrkhry1crlacrp0nggv3c6wbi-etc-profile.drv
+  /nix/store/46hpwhxvc7n313rx6wvgwiz74jihi2mv-unit-systemd-fsck-.service.drv
+  /nix/store/7yildwy39fcs4dk09zhqqfk4mbz9p30y-unit-accounts-daemon.service.drv
+  /nix/store/8q2byfr811yz41r9y7266lwsx2jxd60p-unit-polkit.service.drv
+  /nix/store/f3266z3wcn7qmg85q82bd4wszwfl4lbr-dbus-1.drv
+  /nix/store/c6h32vbdq483pkd02rx98zkz5xwg8ccc-unit-dbus.service.drv
+  /nix/store/ck2cigxizxikn49gz0jwfi8q5y73pdf6-etc-zshenv.drv
+  /nix/store/wg1al53gb6hqygr3j0lxi8zshbmg4wrf-unit-dbus.service.drv
+  /nix/store/ls1hvbkprjizabsakbv2rclds67f5x7k-system-units.drv
+  /nix/store/w52zhhsjywng58xxqw65n22anbx67ggr-user-units.drv
+  /nix/store/cw8yqh5f53n76bpqy56jnkkzi7axrma9-etc.drv
+  /nix/store/vgi8nlzwzx0apdghfb5wl1ka7dps615q-nixos-system-nixos-19.09pre191505.7d5375ebf4c.drv
 building '/nix/store/aihi1s4nq230v3lvxsnqm0kin830i77m-perl5.30.0-biber-2.12.drv'...
 unpacking sources
 unpacking source archive /nix/store/37ccz7vnlqbvz0l0y9v21n0ry4kqxx79-texlive-biber.source-2.12/source/bibtex/biber/biblatex-biber.tar.gz
@@ -934,7 +947,7 @@ t/bcfvalidation.t ......... ok
 t/biblatexml.t ............
 Dubious, test returned 2 (wstat 512, 0x200)
 Failed 2/5 subtests
-t/bibtex-aliases.t ........ ok
+ t/bibtex-aliases.t ........ ok
 t/bibtex-output.t ......... ok
 t/configfile.t ............ ok
 
@@ -5632,12 +5645,12 @@ t/uniqueness-nameparts.t (Wstat: 3840 Tests: 36 Failed: 15)
 t/xdata.t               (Wstat: 512 Tests: 5 Failed: 2)
   Failed tests:  1-2
   Non-zero exit status: 2
-Files=46, Tests=1145, 164 wallclock secs ( 0.49 usr  0.13 sys + 107.52 cusr 55.34 csys = 163.48 CPU)
+Files=46, Tests=1145, 79 wallclock secs ( 0.31 usr  0.08 sys + 48.25 cusr 30.08 csys = 78.72 CPU)
 Result: FAIL
 Failed 17/46 test programs. 152/1145 subtests failed.
 builder for '/nix/store/aihi1s4nq230v3lvxsnqm0kin830i77m-perl5.30.0-biber-2.12.drv' failed with exit code 2
 cannot build derivation '/nix/store/i0dh9vwwy191gmiph63lzpvv72jlh7ks-texlive-combined-full-2018.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/gcjhn5hfs3fa38635ilaghfzqpy6jf29-home-manager-path.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/5si46q3b7rq33qi5xmw5zsb9znbqff9k-home-manager-generation.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/5si46q3b7rq33qi5xmw5zsb9znbqff9k-home-manager-generation.drv' failed
+cannot build derivation '/nix/store/bzcr505jpj3xpi22rhprzvjscqynys4p-system-path.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/vgi8nlzwzx0apdghfb5wl1ka7dps615q-nixos-system-nixos-19.09pre191505.7d5375ebf4c.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/vgi8nlzwzx0apdghfb5wl1ka7dps615q-nixos-system-nixos-19.09pre191505.7d5375ebf4c.drv' failed
 ```
