@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openshot-qt usage of animated title and title isn't possible
-Date: Tue, 03 Sep 2019 15:50:08 +0000
-Message-ID: <48591.closed.1567525808@nixpkgs.nixlore.dev>
-In-Reply-To: <48591@nixpkgs.nixlore.dev>
-References: <48591@nixpkgs.nixlore.dev>
+Subject: Re: GNOME: gio, gvfs-open and gnome-open are all absent
+Date: Tue, 03 Sep 2019 19:41:19 +0000
+Message-ID: <48677.c527608664@nixpkgs.nixlore.dev>
+In-Reply-To: <48677@nixpkgs.nixlore.dev>
+References: <48677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48591
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48677#issuecomment-527608664
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I believe this was fixed in https://github.com/NixOS/nixpkgs/pull/38486
