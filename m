@@ -1,33 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] upower: 0.99.10 -> 0.99.11
-Date: Tue, 03 Sep 2019 23:32:57 +0000
-Message-ID: <68037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] upower: 0.99.10 -> 0.99.11
+Date: Tue, 03 Sep 2019 23:32:58 +0000
+Message-ID: <68037.patch.11b43cef8e7d@nixpkgs.nixlore.dev>
+In-Reply-To: <68037@nixpkgs.nixlore.dev>
+References: <68037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68037/commits/11b43cef8e7dac98e96502177caae37c9ed1c0fb
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://gitlab.freedesktop.org/upower/upower/-/tags/UPOWER_0_99_11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68037
-base-commit: 7e534e3eeb4ac4d786584467932efeb0c4d5669c
+ pkgs/os-specific/linux/upower/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/upower/default.nix b/pkgs/os-specific/linux/upower/default.nix
+index 6b0dc179d0fc..e931b28efbe2 100644
+--- a/pkgs/os-specific/linux/upower/default.nix
++++ b/pkgs/os-specific/linux/upower/default.nix
+@@ -14,11 +14,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "upower";
+-  version = "0.99.10";
++  version = "0.99.11";
+ 
+   src = fetchurl {
+-    url = https://gitlab.freedesktop.org/upower/upower/uploads/c438511024b9bc5a904f8775cfc8e4c4/upower-0.99.10.tar.xz;
+-    sha256 = "17d2bclv5fgma2y3g8bsn9pdvspn1zrzismzdnzfivc0f2wm28k4";
++    url = https://gitlab.freedesktop.org/upower/upower/uploads/93cfe7c8d66ed486001c4f3f55399b7a/upower-0.99.11.tar.xz;
++    sha256 = "1vxxvmz2cxb1qy6ibszaz5bskqdy9nd9fxspj9fv3gfmrjzzzdb4";
+   };
+ 
+   nativeBuildInputs = [
