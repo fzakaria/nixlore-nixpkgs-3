@@ -1,15 +1,15 @@
-From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vulkan and vulkan-headers are out of sync
-Date: Tue, 03 Sep 2019 04:24:32 +0000
-Message-ID: <67919.c527298635@nixpkgs.nixlore.dev>
-In-Reply-To: <67919@nixpkgs.nixlore.dev>
-References: <67919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtf: 0.20.0 -> 0.21.0
+Date: Tue, 03 Sep 2019 04:37:01 +0000
+Message-ID: <67981.c527300588@nixpkgs.nixlore.dev>
+In-Reply-To: <67981@nixpkgs.nixlore.dev>
+References: <67981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67919#issuecomment-527298635
-X-GitHub-Login: kcalvinalvin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67981#issuecomment-527300588
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For building nixpkgs with your local clone, use option `-I nixpkgs=/path/to/nixpkgs` in `nixos-rebuild build`
+@GrahamcOfBorg build wtf
