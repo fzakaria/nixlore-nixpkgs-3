@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc: add GNOME
-Date: Tue, 03 Sep 2019 03:47:03 +0000
-Message-ID: <43150.rc320082389@nixpkgs.nixlore.dev>
-In-Reply-To: <43150.rc320077536@nixpkgs.nixlore.dev>
-References: <43150@nixpkgs.nixlore.dev> <43150.rc320077536@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2019 03:55:23 +0000
+Message-ID: <43150.rc320083462@nixpkgs.nixlore.dev>
+In-Reply-To: <43150.patch.463377597b6b@nixpkgs.nixlore.dev>
+References: <43150@nixpkgs.nixlore.dev> <43150.patch.463377597b6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43150#discussion_r320082389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43150#discussion_r320083462
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/gnome.xml b/doc/languages-frameworks/gnome.xml
 > @@ -0,0 +1,211 @@
 > [...]
-> +   <title>Icons</title>
-> +
-> +   <para>
-> +    When an application uses icons, an icon theme should be available in
-> +    <envar>XDG_DATA_DIRS</envar>. The default
-> +    <link xlink:href="https://www.freedesktop.org/wiki/Software/icon-theme/">hicolor-icon-theme</link>
-> +    is recommended, unless the application needs some specific icons not
-> +    available in there.
+> +     </para>
+> +    </listitem>
+> +    <listitem>
+> +     <para>
+> +      <package>glib</package> setup hook will populate
+> +      <envar>GSETTINGS_SCHEMAS_PATH</envar> and then
+> +      <package>wrapGAppsHook</package> will append it to
+> +      <envar>XDG_DATA_DIR</envar>.
 
-And I guess XDG_ICON_DIRS
+```suggestion
+      <envar>XDG_DATA_DIRS</envar>.
+```
