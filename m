@@ -1,27 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libgdata:_0.17.10_=E2=86=92_0.17.11?=
-Date: Tue, 03 Sep 2019 01:51:28 +0000
-Message-ID: <67939.rc320067340@nixpkgs.nixlore.dev>
-In-Reply-To: <67939.rc320065727@nixpkgs.nixlore.dev>
-References: <67939@nixpkgs.nixlore.dev> <67939.rc320065727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 1.2.1 -> 1.2.2
+Date: Tue, 03 Sep 2019 01:53:55 +0000
+Message-ID: <67980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67939#discussion_r320067340
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67980
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/libgdata.nix b/nixos/tests/libgdata.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +  machine = { pkgs, ... }: {
-> +    environment.systemPackages = with pkgs; [ gnome-desktop-testing ];
-> +    # # GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation dummy (GDummyTlsBackend) for ‘gio-tls-backend’
-> +    # Bail out! libgdata:ERROR:../gdata/tests/common.c:134:gdata_test_init: assertion failed (child_error == NULL): TLS support is not available (g-tls-error-quark, 0)
-> +    services.gnome3.glib-networking.enable = true;
-> +    # TODO: remove this once libproxy is wrapped
-> +    environment.variables.XDG_DATA_DIRS = [ "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}" ];
 
-I would rebase this onto https://github.com/NixOS/nixpkgs/pull/67957, allowing us to drop this line.
+###### Motivation for this change
+Changelog: https://github.com/syncthing/syncthing/releases/tag/v1.2.2
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/67980
+base-commit: ad6ba90bdd74939b49d4b666772a0f1cb9aed46e
