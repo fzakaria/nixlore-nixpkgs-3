@@ -1,63 +1,131 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
-Date: Tue, 03 Sep 2019 17:41:47 +0000
-Message-ID: <68020@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/81] docs: initial search hacks
+Date: Tue, 03 Sep 2019 17:41:48 +0000
+Message-ID: <68020.patch.0fbeb7d2ce2c@nixpkgs.nixlore.dev>
+In-Reply-To: <68020@nixpkgs.nixlore.dev>
+References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/0fbeb7d2ce2cec98d77b2237a81a1e408e449ef2
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TLDR:
-
- - New nixpkgs manual: http://gsc.io/70266391-48a6-49be-ab5d-acb5d7f17e76-nixpkgs/doc/nixpkgs-manual/html/index.html
- - Nixpkgs manual, epub: http://gsc.io/70266391-48a6-49be-ab5d-acb5d7f17e76-nixpkgs/doc/nixpkgs-manual/nixpkgs-manual.epub
- - New NixOS manual: http://gsc.io/70266391-48a6-49be-ab5d-acb5d7f17e76-nixos/doc/nixos-manual/html/index.html
- - NixOS manual, epub: http://gsc.io/70266391-48a6-49be-ab5d-acb5d7f17e76-nixos/doc/nixos-manual/nixos-manual.epub
-
-###### Motivation for this change
-
- - The generated doc pages are huge and don't get indexed. 
- - Ctrl-F is a decent search tool, but a proper search engine with stemming is better.
- - Smaller pages are easier to navigate.
- - The output of `nix-build ` was boring.
-
-###### Things done
-
-1. Introduce a `docbook-index` tool for indexing DocBook against the generated HTML.
-2. Split up the outputted documentation in to many smaller pages.
-3. Added a whole new layout and theme to the docs which is consistent across NixOS and Nixpkgs.
-4. Added a local, in-browser search engine (Elasticlunr, what Rust uses.)
-5. Way reduced the complexity of generating the Nixpkgs and NixOS docs.
-6. Made the Nixpkgs and NixOS docs build the same way.
-7. Created `nix-doc-tools`, a metapackage used for building our documentation.
-8. Updated the `how to write docs for nixos` docs to account for the `nix-doc-tools` tooling updates. 
-
-BTW: nixpkgs and nixos docs are built the same way, so the docs apply to both.
-
-Major thanks to @samueldr for the work on this.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-NOT DONE:
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-Need to determine the impact of building these docs on the minimal ISO.
-
-I'm going on vacation, so I'll be back on the 16th or so to see what y'all think.
-
-_btw, samueldr can make fixes to this branch for style/js things :)_
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68020
-base-commit: 6289e66805dfc0b30c01990fedaef78725a32909
+ doc/Makefile                   |  4 ++++
+ doc/doc-support/default.nix    | 16 +++++++++++++-
+ doc/doc-support/parameters.xml |  2 +-
+ doc/doc-support/search.js      | 38 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 58 insertions(+), 2 deletions(-)
+ create mode 100644 doc/doc-support/search.js
+
+diff --git a/doc/Makefile b/doc/Makefile
+index e7ca31b20d71..25b135fd9807 100644
+--- a/doc/Makefile
++++ b/doc/Makefile
+@@ -36,6 +36,10 @@ out/html/index.html: doc-support/result manual-full.xml style.css highlightjs
+ 		doc-support/result/xhtml.xsl \
+ 		./manual-full.xml
+ 
++	cp doc-support/result/elasticlunr/elasticlunr.min.js out/html/
++	cp doc-support/result/search.js out/html/
++	cp doc-support/result/index.json out/html/
++
+ 	mkdir -p out/html/highlightjs/
+ 	cp -r highlightjs out/html/
+ 
+diff --git a/doc/doc-support/default.nix b/doc/doc-support/default.nix
+index 53990b677196..ab05a86f0c6d 100644
+--- a/doc/doc-support/default.nix
++++ b/doc/doc-support/default.nix
+@@ -19,10 +19,20 @@ let
+     <xsl:stylesheet
+       xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+       version="1.0">
+-      <xsl:import href="${pkgs.docbook_xsl_ns}/xml/xsl/docbook/xhtml/docbook.xsl" />
++      <xsl:import href="${pkgs.docbook_xsl_ns}/xml/xsl/docbook/xhtml/chunk.xsl" />
+       <xsl:import href="${./parameters.xml}"/>
+     </xsl:stylesheet>
+   '';
++
++  elasticlunr = pkgs.fetchFromGitHub {
++    owner = "weixsong";
++    repo = "elasticlunr.js";
++    # 2019-07-04
++    rev = "c468634165ecace8281f487a8f0e301a6880473b";
++    sha256 = "1kn4v96hjs2q4y0fqgj8k1xmbh5291s351r92x9w17j6g9wqj7li";
++  };
++
++  index =
+ in pkgs.runCommand "doc-support" {}
+ ''
+   mkdir result
+@@ -39,6 +49,10 @@ in pkgs.runCommand "doc-support" {}
+     ln -s ${../../nixos/doc/xmlformat.conf} ./xmlformat.conf
+     ln -s ${pkgs.documentation-highlighter} ./highlightjs
+ 
++    ln -s ${./search.js} ./search.js
++    ln -s ${elasticlunr} ./elasticlunr
++    ln -s ${index} ./index.json
++
+     echo -n "${version}" > ./version
+   )
+   mv result $out
+diff --git a/doc/doc-support/parameters.xml b/doc/doc-support/parameters.xml
+index bc13e2b70dec..957fea3df488 100644
+--- a/doc/doc-support/parameters.xml
++++ b/doc/doc-support/parameters.xml
+@@ -5,7 +5,7 @@
+  <xsl:param name="section.autolabel" select="1" />
+  <xsl:param name="section.label.includes.component.label" select="1" />
+  <xsl:param name="html.stylesheet" select="'style.css overrides.css highlightjs/mono-blue.css'" />
+- <xsl:param name="html.script" select="'./highlightjs/highlight.pack.js ./highlightjs/loader.js'" />
++ <xsl:param name="html.script" select="'./highlightjs/highlight.pack.js ./highlightjs/loader.js ./search.js ./elasticlunr.min.js'" />
+  <xsl:param name="xref.with.number.and.title" select="1" />
+  <xsl:param name="use.id.as.filename" select="1" />
+  <xsl:param name="toc.section.depth" select="3" />
+diff --git a/doc/doc-support/search.js b/doc/doc-support/search.js
+new file mode 100644
+index 000000000000..8e1ae0dc6c30
+--- /dev/null
++++ b/doc/doc-support/search.js
+@@ -0,0 +1,38 @@
++window.onload = function() {
++    surround = document.createElement("div");
++    surround.innerHTML = `
++    <div id='searchstatus'>LOADING...</div>
++    <form>
++      <input type='search' onkeyup='dosort(this.value);' />
++    </form>
++    <h2>search results for <tt id='searchterm'>(nothing)</tt></h2>
++    <div id='searchresult'></div>
++    <div class='navheader'>`;
++    document.getElementsByTagName("body")[0].prepend(surround);
++
++fetch("index.json")
++    .then(response => response.json())
++    .then(v => window.index = elasticlunr.Index.load(v))
++    .then(v => document.getElementById("searchstatus").innerText = "Ready!")
++/*index = elasticlunr.Index.load(window.v)*/
++
++}
++
++function removeChildren(elem) {
++    while (elem.firstChild) {
++        elem.removeChild(elem.firstChild);
++    }
++}
++
++function dosort(term) {
++    searchresults = document.getElementById("searchresult")
++    searchterm = document.getElementById("searchterm")
++    result = window.index.search(term);
++    removeChildren(searchresults);
++    for(var i = 0; i < result.length ; i++){
++        var resultElem = document.createElement('li');
++        resultElem.innerHTML = '<a href="' + result[i].ref + '">' + result[i].doc.title + '</a>';
++        searchresults.appendChild(resultElem);
++    }
++    searchterm.innerText = term;
++}
