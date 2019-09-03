@@ -1,41 +1,41 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [19.03] firefox: 68.0.2 -> 69.0 (and updated related packages)
-Date: Tue, 03 Sep 2019 06:55:32 +0000
-Message-ID: <67987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nss: 3.44.1 -> 3.46
+Date: Tue, 03 Sep 2019 06:55:33 +0000
+Message-ID: <67987.patch.e87345d6f3a4@nixpkgs.nixlore.dev>
+In-Reply-To: <67987@nixpkgs.nixlore.dev>
+References: <67987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67987/commits/e87345d6f3a43f7bc4613a36cd373f4259d25514
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Basically a backport of #67924
-Surprisingly we do not need a newer rust version this time around…
-
-Changelog: https://www.mozilla.org/en-US/firefox/69.0/releasenotes/
-Security Fixes: https://www.mozilla.org/en-US/security/advisories/mfsa2019-25/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 7b504b49b0416089d13398fee1488b4f934f4a01)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/67987
-base-commit: 541d9cce8af7a490fb9085305939569567cb58e6
+ pkgs/development/libraries/nss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 9233ac1ec23e..af1922da6fab 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -5,7 +5,7 @@ let
+     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+   };
+-  version = "3.44.1";
++  version = "3.46";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+ 
+ in stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${name}.tar.gz";
+-    sha256 = "1y0jvva4s3j7cjz22kqw2lsml0an1295bgpc2raf7kc9r60cpr7w";
++    sha256 = "1vqcl6wxn2nsm2fmlwzmxyagrsj1p1y9bc54b2i2nq45s94rcsbb";
+   };
+ 
+   buildInputs = [ perl zlib sqlite ]
