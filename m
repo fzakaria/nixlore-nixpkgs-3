@@ -1,31 +1,62 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] zookeeper_mt: fix build with gcc9
-Date: Tue, 03 Sep 2019 20:41:04 +0000
-Message-ID: <68029.patch.ef4c3a352b4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] bibletime: 2.10.1 -> 2.11.2
+Date: Tue, 03 Sep 2019 20:41:05 +0000
+Message-ID: <68029.patch.8162d6c037ff@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/ef4c3a352b4e513cd33ca195e158ea79d318a00f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/8162d6c037ff6439903a6027669f5ad01309dc38
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zookeeper_mt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/bibletime/default.nix | 25 +++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/zookeeper_mt/default.nix b/pkgs/development/libraries/zookeeper_mt/default.nix
-index 4f69c1c80790..e016bf95339c 100644
---- a/pkgs/development/libraries/zookeeper_mt/default.nix
-+++ b/pkgs/development/libraries/zookeeper_mt/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/bibletime/default.nix b/pkgs/applications/misc/bibletime/default.nix
+index a3f0a3b84f23..a467a7eff9bb 100644
+--- a/pkgs/applications/misc/bibletime/default.nix
++++ b/pkgs/applications/misc/bibletime/default.nix
+@@ -1,28 +1,25 @@
+-{stdenv, fetchurl, cmake, sword, qt4, boost, clucene_core}:
++{ stdenv, fetchurl, cmake, pkgconfig, sword, boost, clucene_core
++, qtbase, qttools, qtsvg, qtwebkit
++}:
  
-   setSourceRoot = "export sourceRoot=${zookeeper.name}/src/c";
+ stdenv.mkDerivation rec {
  
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=format-overflow" ];
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=format-overflow" "-Wno-error=stringop-truncation" ];
+-  version = "2.10.1";
++  version = "2.11.2";
  
-   buildInputs = [ zookeeper bash ];
+   pname = "bibletime";
  
+   src = fetchurl {
+     url = "mirror://sourceforge/bibletime/${pname}-${version}.tar.xz";
+-    sha256 = "14fayy5h1ffjxin669q56fflxn4ij1irgn60cygwx2y02cwxbll6";
++    sha256 = "1s5bvmwbz1gyp3ml8sghpc00h8nhdvx2iyq96iri30kwx1y1jy6i";
+   };
+ 
+-  prePatch = ''
+-    patchShebangs .;
+-  '';
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [
++   sword boost clucene_core
++   qtbase qttools qtsvg qtwebkit
++ ];
+ 
+-  preConfigure =  ''
+-    export CLUCENE_HOME=${clucene_core};
+-    export SWORD_HOME=${sword};
+-  '';
+-
+-  buildInputs = [ cmake sword qt4 boost clucene_core ];
+-
+-  cmakeFlags = "-DUSE_QT_WEBKIT=ON -DCMAKE_BUILD_TYPE=Debug";
++  cmakeFlags =  [ "-DUSE_QT_WEBKIT=ON" ];
+ 
+   meta = {
+     description = "A Qt4 Bible study tool";
