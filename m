@@ -1,19 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gnome3.gvfs: fix eval with allowAliases = false
-Date: Tue, 03 Sep 2019 02:04:47 +0000
-Message-ID: <67935.r282732180@nixpkgs.nixlore.dev>
-In-Reply-To: <67935@nixpkgs.nixlore.dev>
-References: <67935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-panel: 19 -> 23
+Date: Tue, 03 Sep 2019 02:09:29 +0000
+Message-ID: <67967.r282732914@nixpkgs.nixlore.dev>
+In-Reply-To: <67967@nixpkgs.nixlore.dev>
+References: <67967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67935#pullrequestreview-282732180
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67967#pullrequestreview-282732914
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Confirmed it works.
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
