@@ -1,31 +1,31 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] gnome3.gnome-screensaver: fix build with gcc9
-Date: Tue, 03 Sep 2019 20:40:25 +0000
-Message-ID: <68029.patch.c095ce86082f@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] simavr: fix build with gcc9
+Date: Tue, 03 Sep 2019 20:40:26 +0000
+Message-ID: <68029.patch.77cdd72c6509@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/c095ce86082f6baf0acfc052fc5506d2b261b6b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/77cdd72c65097c64df8a4be7e7462b1563d222d9
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/misc/gnome-screensaver/default.nix | 2 ++
+ pkgs/development/tools/simavr/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-screensaver/default.nix b/pkgs/desktops/gnome-3/misc/gnome-screensaver/default.nix
-index b1e9cde906cf..4a530e54de71 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-screensaver/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-screensaver/default.nix
-@@ -71,6 +71,8 @@ stdenv.mkDerivation rec {
-     systemd
+diff --git a/pkgs/development/tools/simavr/default.nix b/pkgs/development/tools/simavr/default.nix
+index 71f488c760a4..368419c07f5f 100644
+--- a/pkgs/development/tools/simavr/default.nix
++++ b/pkgs/development/tools/simavr/default.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+     "AVR=avr-"
    ];
  
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=return-type" ];
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=stringop-truncation" ];
 +
-   configureFlags = [ "--enable-locking" "--with-systemd=yes" ];
- 
-   enableParallelBuilding = true;
+   nativeBuildInputs = [ which pkgconfig avrgcc ];
+   buildInputs = [ libelf freeglut libGLU_combined ]
+     ++ stdenv.lib.optional stdenv.isDarwin GLUT;
