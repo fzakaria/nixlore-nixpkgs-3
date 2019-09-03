@@ -1,39 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] recode: 3.7.2 -> 3.7.4
-Date: Tue, 03 Sep 2019 23:48:05 +0000
-Message-ID: <68045.patch.68f25ed1a8a3@nixpkgs.nixlore.dev>
-In-Reply-To: <68045@nixpkgs.nixlore.dev>
-References: <68045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numactl: 2.0.12 -> 2.0.13
+Date: Tue, 03 Sep 2019 23:51:38 +0000
+Message-ID: <68046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68045/commits/68f25ed1a8a3dd90ef8e1333acbb21f8e5f16134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68046
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rrthomas/recode/blob/v3.7.4/NEWS
-(3.7.3 notes as well)
----
- pkgs/tools/text/recode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/recode/default.nix b/pkgs/tools/text/recode/default.nix
-index fd98d2642706..cb9e1a84a40e 100644
---- a/pkgs/tools/text/recode/default.nix
-+++ b/pkgs/tools/text/recode/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "recode";
--  version = "3.7.2";
-+  version = "3.7.4";
- 
-   # Use official tarball, avoid need to bootstrap/generate build system
-   src = fetchurl {
-     url = "https://github.com/rrthomas/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "1k1rjbcna6xn0nq8na9wi1d54q5671gc4s1ibkgayx95l47rsb4b";
-+    sha256 = "0j9rjkgx4r8nah90d2vbi92k33gfmgaqlj72z1ni0vsiccpcgfc8";
-   };
- 
-   nativeBuildInputs = [ python python.pkgs.cython perl intltool flex texinfo libiconv ];
+https://github.com/numactl/numactl/releases/tag/v2.0.13
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68046
+base-commit: 841c667e9d70baf33a01f58639b156f1eaa285aa
