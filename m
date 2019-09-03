@@ -1,34 +1,45 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] hybridreverb2: build with gcc8
-Date: Tue, 03 Sep 2019 20:40:59 +0000
-Message-ID: <68029.patch.00c0eb0026ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] adlplug: fix build with gcc9
+Date: Tue, 03 Sep 2019 20:41:00 +0000
+Message-ID: <68029.patch.cf824d609646@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/00c0eb0026ad5db1fe70cff119509c728a489dc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/cf824d6096467e98d46ad1fe6945518802bfe9cf
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bundled JUCE library fails to build with gcc9.
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/adlplug/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3047cde885bd..470d794dd94a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3961,7 +3961,9 @@ in
+diff --git a/pkgs/applications/audio/adlplug/default.nix b/pkgs/applications/audio/adlplug/default.nix
+index 631e0c9cca52..bc626cbad114 100644
+--- a/pkgs/applications/audio/adlplug/default.nix
++++ b/pkgs/applications/audio/adlplug/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, libjack2, alsaLib
+ , freetype, libX11, libXrandr, libXinerama, libXext, libXcursor
++, fetchpatch
+ , adlplugChip ? "-DADLplug_CHIP=OPL3"
+ , pname ? "ADLplug" }:
  
-   hwinfo = callPackage ../tools/system/hwinfo { };
+@@ -15,6 +16,15 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
  
--  hybridreverb2 = callPackage ../applications/audio/hybridreverb2 { };
-+  hybridreverb2 = callPackage ../applications/audio/hybridreverb2 {
-+    stdenv = gcc8Stdenv;
-+  };
++  patches = [
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/jpcima/ADLplug/83636c55bec1b86cabf634b9a6d56d07f00ecc61/resources/patch/juce-gcc9.patch";
++      sha256 = "15hkdb76n9lgjsrpczj27ld9b4804bzrgw89g95cj4sc8wwkplyy";
++      extraPrefix = "thirdparty/JUCE/";
++      stripLen = 1;
++    })
++  ];
++
+   cmakeFlags = [ adlplugChip ];
  
-   hylafaxplus = callPackage ../servers/hylafaxplus { };
- 
+   buildInputs = [
