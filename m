@@ -1,19 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea-community: add darwin support
-Date: Tue, 03 Sep 2019 09:35:56 +0000
-Message-ID: <64467.r282874838@nixpkgs.nixlore.dev>
-In-Reply-To: <64467@nixpkgs.nixlore.dev>
-References: <64467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openrazer: init at 2.6.0
+Date: Tue, 03 Sep 2019 17:14:58 +0000
+Message-ID: <64552.merged.1567530898@nixpkgs.nixlore.dev>
+In-Reply-To: <64552@nixpkgs.nixlore.dev>
+References: <64552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64467#pullrequestreview-282874838
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64552
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I am not an idea user, but, so I did not test in depth, but the changes look good to me.
-
-Reviewed-by: baracoder <baracoder@users.noreply.github.com>
+Merged into master as ce944b4bdedcd8619b75989b79188f26a16a2b5f.
