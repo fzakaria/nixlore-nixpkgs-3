@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc: add GNOME
-Date: Tue, 03 Sep 2019 03:55:23 +0000
-Message-ID: <43150.rc320083462@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2019 03:56:01 +0000
+Message-ID: <43150.rc320083552@nixpkgs.nixlore.dev>
 In-Reply-To: <43150.patch.463377597b6b@nixpkgs.nixlore.dev>
 References: <43150@nixpkgs.nixlore.dev> <43150.patch.463377597b6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43150#discussion_r320083462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43150#discussion_r320083552
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/gnome.xml b/doc/languages-frameworks/gnome.xml
 > @@ -0,0 +1,211 @@
 > [...]
+> +      <package>wrapGAppsHook</package>, which then also adds it to the
+> +      <envar>GIO_EXTRA_MODULES</envar> variable.
 > +     </para>
 > +    </listitem>
 > +    <listitem>
 > +     <para>
-> +      <package>glib</package> setup hook will populate
-> +      <envar>GSETTINGS_SCHEMAS_PATH</envar> and then
-> +      <package>wrapGAppsHook</package> will append it to
-> +      <envar>XDG_DATA_DIR</envar>.
+> +      <package>hicolor-icon-theme</package>’s setup hook will add themes to
+> +      <envar>XDG_ICON_DIRS</envar> which is appended to
 
-```suggestion
-      <envar>XDG_DATA_DIRS</envar>.
-```
+Is this also prepended
