@@ -1,87 +1,154 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/81] docbook-index: 0.1.0 -> 0.1.1
-Date: Tue, 03 Sep 2019 17:42:09 +0000
-Message-ID: <68020.patch.1cf748f6c1c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/81] Rip off mdBook's teaser code
+Date: Tue, 03 Sep 2019 17:42:10 +0000
+Message-ID: <68020.patch.f7f0b82dd541@nixpkgs.nixlore.dev>
 In-Reply-To: <68020@nixpkgs.nixlore.dev>
 References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/1cf748f6c1c6246a8f2f7de607e3b544b0662830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/f7f0b82dd541887259daae090729f5d77e35e87c
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/docbook-index/Cargo.nix     |  4 +--
- pkgs/tools/misc/docbook-index/crates-io.nix | 30 ++++++++++-----------
- 2 files changed, 17 insertions(+), 17 deletions(-)
+ doc/doc-support/search.js | 107 +++++++++++++++++++++++++++++++++++++-
+ doc/style.css             |   5 ++
+ 2 files changed, 111 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/docbook-index/Cargo.nix b/pkgs/tools/misc/docbook-index/Cargo.nix
-index 94e97d8d157b..bdc2d216bbd0 100644
---- a/pkgs/tools/misc/docbook-index/Cargo.nix
-+++ b/pkgs/tools/misc/docbook-index/Cargo.nix
-@@ -6,12 +6,12 @@ let inherit (lib.lists) fold;
- in
- rec {
-   crates = cratesIO;
--  docbook_index = crates.crates.docbook_index."0.1.0" deps;
-+  docbook_index = crates.crates.docbook_index."0.1.1" deps;
-   __all = [ (docbook_index {}) ];
-   deps.aho_corasick."0.7.4" = {
-     memchr = "2.2.0";
-   };
--  deps.docbook_index."0.1.0" = {
-+  deps.docbook_index."0.1.1" = {
-     elasticlunr_rs = "2.3.5";
-     glob = "0.3.0";
-     xml_rs = "0.8.0";
-diff --git a/pkgs/tools/misc/docbook-index/crates-io.nix b/pkgs/tools/misc/docbook-index/crates-io.nix
-index 31e316c328d2..222ccbd68555 100644
---- a/pkgs/tools/misc/docbook-index/crates-io.nix
-+++ b/pkgs/tools/misc/docbook-index/crates-io.nix
-@@ -39,29 +39,29 @@ rec {
+diff --git a/doc/doc-support/search.js b/doc/doc-support/search.js
+index 8e1ae0dc6c30..00ab9c4e2e54 100644
+--- a/doc/doc-support/search.js
++++ b/doc/doc-support/search.js
+@@ -31,8 +31,113 @@ function dosort(term) {
+     removeChildren(searchresults);
+     for(var i = 0; i < result.length ; i++){
+         var resultElem = document.createElement('li');
+-        resultElem.innerHTML = '<a href="' + result[i].ref + '">' + result[i].doc.title + '</a>';
++        resultElem.innerHTML = '<a href="' + result[i].ref + '">' + result[i].doc.title + '</a>' +
++            '<p>' + makeTeaser(result[i].doc.body, term.split(' ')) + '</p>';
++
+         searchresults.appendChild(resultElem);
+     }
+     searchterm.innerText = term;
+ }
++
++// lifted from rust-lang-nursery/mdBook 84d4063e4a60f0b0fc2058b9f100f91244d60f99
++// (MPL-2.0)
++function makeTeaser(body, searchterms) {
++    //
++    results_options = {
++        teaser_word_count: 30,
++    };
++
++        // The strategy is as follows:
++        // First, assign a value to each word in the document:
++        //  Words that correspond to search terms (stemmer aware): 40
++        //  Normal words: 2
++        //  First word in a sentence: 8
++        // Then use a sliding window with a constant number of words and count the
++        // sum of the values of the words within the window. Then use the window that got the
++        // maximum sum. If there are multiple maximas, then get the last one.
++        // Enclose the terms in <em>.
++        var stemmed_searchterms = searchterms.map(function(w) {
++            return elasticlunr.stemmer(w.toLowerCase());
++        });
++        var searchterm_weight = 40;
++        var weighted = []; // contains elements of ["word", weight, index_in_document]
++        // split in sentences, then words
++        var sentences = body.toLowerCase().split('. ');
++        var index = 0;
++        var value = 0;
++        var searchterm_found = false;
++        for (var sentenceindex in sentences) {
++            var words = sentences[sentenceindex].split(' ');
++            value = 8;
++            for (var wordindex in words) {
++                var word = words[wordindex];
++                if (word.length > 0) {
++                    for (var searchtermindex in stemmed_searchterms) {
++                        if (elasticlunr.stemmer(word).startsWith(stemmed_searchterms[searchtermindex])) {
++                            value = searchterm_weight;
++                            searchterm_found = true;
++                        }
++                    };
++                    weighted.push([word, value, index]);
++                    value = 2;
++                }
++                index += word.length;
++                index += 1; // ' ' or '.' if last word in sentence
++            };
++            index += 1; // because we split at a two-char boundary '. '
++        };
++
++        if (weighted.length == 0) {
++            return body;
++        }
++
++        var window_weight = [];
++        var window_size = Math.min(weighted.length, results_options.teaser_word_count);
++
++        var cur_sum = 0;
++        for (var wordindex = 0; wordindex < window_size; wordindex++) {
++            cur_sum += weighted[wordindex][1];
++        };
++        window_weight.push(cur_sum);
++        for (var wordindex = 0; wordindex < weighted.length - window_size; wordindex++) {
++            cur_sum -= weighted[wordindex][1];
++            cur_sum += weighted[wordindex + window_size][1];
++            window_weight.push(cur_sum);
++        };
++
++        if (searchterm_found) {
++            var max_sum = 0;
++            var max_sum_window_index = 0;
++            // backwards
++            for (var i = window_weight.length - 1; i >= 0; i--) {
++                if (window_weight[i] > max_sum) {
++                    max_sum = window_weight[i];
++                    max_sum_window_index = i;
++                }
++            };
++        } else {
++            max_sum_window_index = 0;
++        }
++
++        // add <em/> around searchterms
++        var teaser_split = [];
++        var index = weighted[max_sum_window_index][2];
++        for (var i = max_sum_window_index; i < max_sum_window_index+window_size; i++) {
++            var word = weighted[i];
++            if (index < word[2]) {
++                // missing text from index to start of `word`
++                teaser_split.push(body.substring(index, word[2]));
++                index = word[2];
++            }
++            if (word[1] == searchterm_weight) {
++                teaser_split.push("<em>")
++            }
++            index = word[2] + word[0].length;
++            teaser_split.push(body.substring(word[2], index));
++            if (word[1] == searchterm_weight) {
++                teaser_split.push("</em>")
++            }
++        };
++
++        return teaser_split.join('');
++    }
+diff --git a/doc/style.css b/doc/style.css
+index 0aa270f746c2..8a4781fcb3f8 100644
+--- a/doc/style.css
++++ b/doc/style.css
+@@ -7,6 +7,11 @@ ul.toc > li > ul > li:not(.current-section) {
+     display: none;
+ }
  
- 
- # end
--# docbook-index-0.1.0
-+# docbook-index-0.1.1
- 
--  crates.docbook_index."0.1.0" = deps: { features?(features_.docbook_index."0.1.0" deps {}) }: buildRustCrate {
-+  crates.docbook_index."0.1.1" = deps: { features?(features_.docbook_index."0.1.1" deps {}) }: buildRustCrate {
-     crateName = "docbook-index";
--    version = "0.1.0";
-+    version = "0.1.1";
-     authors = [ "Graham Christensen <graham@grahamc.com>" ];
-     edition = "2018";
--    sha256 = "0d50mjqz3ywz0wss1d0wczyc7bg803w2jkgfsb1238i0xpry3yg6";
-+    sha256 = "0y5bd6ygzqmcc0qw6qhki9mcnzlzcqz59dss98ibspqc6nk6l9p7";
-     dependencies = mapFeatures features ([
--      (crates."elasticlunr_rs"."${deps."docbook_index"."0.1.0"."elasticlunr_rs"}" deps)
--      (crates."glob"."${deps."docbook_index"."0.1.0"."glob"}" deps)
--      (crates."xml_rs"."${deps."docbook_index"."0.1.0"."xml_rs"}" deps)
-+      (crates."elasticlunr_rs"."${deps."docbook_index"."0.1.1"."elasticlunr_rs"}" deps)
-+      (crates."glob"."${deps."docbook_index"."0.1.1"."glob"}" deps)
-+      (crates."xml_rs"."${deps."docbook_index"."0.1.1"."xml_rs"}" deps)
-     ]);
-   };
--  features_.docbook_index."0.1.0" = deps: f: updateFeatures f (rec {
--    docbook_index."0.1.0".default = (f.docbook_index."0.1.0".default or true);
--    elasticlunr_rs."${deps.docbook_index."0.1.0".elasticlunr_rs}".default = true;
--    glob."${deps.docbook_index."0.1.0".glob}".default = true;
--    xml_rs."${deps.docbook_index."0.1.0".xml_rs}".default = true;
-+  features_.docbook_index."0.1.1" = deps: f: updateFeatures f (rec {
-+    docbook_index."0.1.1".default = (f.docbook_index."0.1.1".default or true);
-+    elasticlunr_rs."${deps.docbook_index."0.1.1".elasticlunr_rs}".default = true;
-+    glob."${deps.docbook_index."0.1.1".glob}".default = true;
-+    xml_rs."${deps.docbook_index."0.1.1".xml_rs}".default = true;
-   }) [
--    (features_.elasticlunr_rs."${deps."docbook_index"."0.1.0"."elasticlunr_rs"}" deps)
--    (features_.glob."${deps."docbook_index"."0.1.0"."glob"}" deps)
--    (features_.xml_rs."${deps."docbook_index"."0.1.0"."xml_rs"}" deps)
-+    (features_.elasticlunr_rs."${deps."docbook_index"."0.1.1"."elasticlunr_rs"}" deps)
-+    (features_.glob."${deps."docbook_index"."0.1.1"."glob"}" deps)
-+    (features_.xml_rs."${deps."docbook_index"."0.1.1"."xml_rs"}" deps)
-   ];
- 
++
++#searchresult em {
++    font-weight: bold;
++}
++
+ /* Copied from http://bakefile.sourceforge.net/, which appears
+    licensed under the GNU GPL. */
  
