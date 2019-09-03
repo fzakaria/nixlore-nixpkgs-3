@@ -1,37 +1,44 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: fix CVE-2019-15718
-Date: Tue, 03 Sep 2019 23:09:51 +0000
-Message-ID: <68032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: fix CVE-2019-15718
+Date: Tue, 03 Sep 2019 23:09:52 +0000
+Message-ID: <68032.patch.cde77150393b@nixpkgs.nixlore.dev>
+In-Reply-To: <68032@nixpkgs.nixlore.dev>
+References: <68032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68032/commits/cde77150393ba1fec58ae0fa3f877766f92b5f28
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 More details at: https://www.openwall.com/lists/oss-security/2019/09/03/1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @NixOS/security-notifications
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68032
-base-commit: 7547a7a1d411f07e416c259b322e528d4d1430d1
+ pkgs/os-specific/linux/systemd/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 45f4d60e4e31..602d973bfb97 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, pkgconfig, intltool, gperf, libcap, kmod
++{ stdenv, lib, fetchFromGitHub, fetchpatch, pkgconfig, intltool, gperf, libcap, kmod
+ , xz, pam, acl, libuuid, m4, utillinux, libffi
+ , glib, kbd, libxslt, coreutils, libgcrypt, libgpgerror, libidn2, libapparmor
+ , audit, lz4, bzip2, libmicrohttpd, pcre2
+@@ -28,6 +28,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0pyjvzzh8nnxv4z58n82lz1mjnzv44sylcjgkvw8sp35vx1ryxfh";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2019-15718.patch";
++      url = https://github.com/systemd/systemd/pull/13457/commits/35e528018f315798d3bffcb592b32a0d8f5162bd.patch;
++      sha256 = "0m0ypnnllx4r6a2qy1586as15i2qrzxwi1sqdp14rzdwajz1rvnv";
++    })
++  ];
++
+   outputs = [ "out" "lib" "man" "dev" ];
+ 
+   nativeBuildInputs =
