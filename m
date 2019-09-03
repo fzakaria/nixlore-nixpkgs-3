@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coreboot-utils: init at 4.10
-Date: Tue, 03 Sep 2019 13:54:51 +0000
-Message-ID: <67836.rc320284986@nixpkgs.nixlore.dev>
-In-Reply-To: <67836.patch.d977d48baf8c@nixpkgs.nixlore.dev>
-References: <67836@nixpkgs.nixlore.dev> <67836.patch.d977d48baf8c@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2019 13:56:32 +0000
+Message-ID: <67836.rc320285940@nixpkgs.nixlore.dev>
+In-Reply-To: <67836.rc320284986@nixpkgs.nixlore.dev>
+References: <67836@nixpkgs.nixlore.dev> <67836.rc320284986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67836#discussion_r320284986
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67836#discussion_r320285940
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      nativeBuildInputs = [ makeWrapper ];
 > +      buildPhase = " ";
 
-```suggestion
-      dontBuild = true;
-```
+Done
