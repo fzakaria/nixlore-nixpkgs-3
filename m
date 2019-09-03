@@ -1,52 +1,31 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] colmap: fix build with gcc9
-Date: Tue, 03 Sep 2019 20:40:03 +0000
-Message-ID: <68029.patch.dffcb8738384@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] cataclysm-dda: fix build with gcc9
+Date: Tue, 03 Sep 2019 20:40:04 +0000
+Message-ID: <68029.patch.65eb7fe785c5@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/dffcb8738384c488bec1878c023db21ce1e6b471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/65eb7fe785c5c49b2dd57641f00a37ec8908fdac
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/colmap/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/games/cataclysm-dda/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
-index 672569ed1002..da118f6bca57 100644
---- a/pkgs/applications/science/misc/colmap/default.nix
-+++ b/pkgs/applications/science/misc/colmap/default.nix
-@@ -1,11 +1,11 @@
--{ mkDerivation, lib, fetchFromGitHub, cmake, boost, ceres-solver, eigen,
-+{ mkDerivation, lib, fetchpatch, fetchFromGitHub, cmake, boost, ceres-solver, eigen,
-   freeimage, glog, libGLU, glew, qtbase,
-   cudaSupport ? false, cudatoolkit ? null }:
+diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
+index b1d8a27b5a22..9f34c60e16cb 100644
+--- a/pkgs/games/cataclysm-dda/default.nix
++++ b/pkgs/games/cataclysm-dda/default.nix
+@@ -25,6 +25,8 @@ stdenv.mkDerivation (common // rec {
+     substituteInPlace lua/autoexec.lua --replace "/usr/share" "$out/share"
+   '';
  
- assert !cudaSupport || cudatoolkit != null;
- 
- let boost_static = boost.override { enableStatic = true; };
--in 
-+in
- mkDerivation rec {
-   version = "3.5";
-   pname = "colmap";
-@@ -15,7 +15,14 @@ mkDerivation rec {
-      rev = version;
-      sha256 = "1vnb62p0y2bnga173wmjs0lnyqdjikv0fkcxjzxm8187khk2lly8";
-   };
--  
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated-copy" ];
 +
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/colmap/colmap/commit/6af3d8b0048cecc3b9fc6f4e78c3214dd038180b.patch";
-+      sha256 = "1zv5girmv4hv78w1xn131v8njwhpbyylc1m15731lnhrs8bri0jq";
-+    })
-+  ];
-+
-   buildInputs = [
-     boost_static ceres-solver eigen
-     freeimage glog libGLU glew qtbase
+   makeFlags = common.makeFlags ++ [
+     "LUA=1"
+   ];
