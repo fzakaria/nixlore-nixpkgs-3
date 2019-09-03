@@ -1,40 +1,39 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: 1.9.2 -> 1.9.3
-Date: Tue, 03 Sep 2019 12:52:36 +0000
-Message-ID: <68005.patch.d4d6c6b4d939@nixpkgs.nixlore.dev>
-In-Reply-To: <68005@nixpkgs.nixlore.dev>
-References: <68005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipp: init at 1.2.3
+Date: Tue, 03 Sep 2019 13:00:45 +0000
+Message-ID: <68007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68005/commits/d4d6c6b4d93963a7901965768b4e76d2ce264180
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68007
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/go-ethereum.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-index 740ecfa228fd..5f347fe91e9c 100644
---- a/pkgs/applications/blockchains/go-ethereum.nix
-+++ b/pkgs/applications/blockchains/go-ethereum.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "go-ethereum";
--  version = "1.9.2";
-+  version = "1.9.3";
- 
-   goPackagePath = "github.com/ethereum/go-ethereum";
- 
-@@ -17,7 +17,7 @@ buildGoPackage rec {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0lymwylh4j63fzj9jy7mcw676a2ksgpsj9mazif1r3d2q73h9m88";
-+    sha256 = "0lv6gxp34j26hqazcvyr4c7rsl1vljm6cfzkcmlapsjdgym505bg";
-   };
- 
-   meta = with stdenv.lib; {
+Adds the C++ command line parser library [`clipp`](https://github.com/muellan/clipp/).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Additionally:
+- [x] Consumed this `clipp` package using pkg-config discovery from an internal package (sandboxed).
+
+###### Notify Maintainers
+n/a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68007
+base-commit: 67904dccbb0dfc01c9f8d242db6302cbdfcdb195
