@@ -1,39 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo-font: 0.37 -> 0.40
-Date: Tue, 03 Sep 2019 23:15:02 +0000
-Message-ID: <68034.patch.a7749312829f@nixpkgs.nixlore.dev>
-In-Reply-To: <68034@nixpkgs.nixlore.dev>
-References: <68034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Setup hook to make Exec= paths absolute in desktop files
+Date: Tue, 03 Sep 2019 23:23:02 +0000
+Message-ID: <68035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68034/commits/a7749312829fde29641ac1fe6e6a29470150609c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jenskutilek/sudo-font/releases/tag/v0.38
-https://github.com/jenskutilek/sudo-font/releases/tag/v0.39
-https://github.com/jenskutilek/sudo-font/releases/tag/v0.40
----
- pkgs/data/fonts/sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/sudo/default.nix b/pkgs/data/fonts/sudo/default.nix
-index bfc66a77207f..adb69b6c9748 100644
---- a/pkgs/data/fonts/sudo/default.nix
-+++ b/pkgs/data/fonts/sudo/default.nix
-@@ -1,11 +1,11 @@
- { lib, fetchzip }:
- 
- let
--  version = "0.37";
-+  version = "0.40";
- in fetchzip rec {
-   name = "sudo-font-${version}";
-   url = "https://github.com/jenskutilek/sudo-font/releases/download/v${version}/sudo.zip";
--  sha256 = "16x6vs016wz6rmd4p248ri9fn35xq7r3dc8hv4w2c4rz1xl8c099";
-+  sha256 = "1nf025sjps4yysf6zkns5fzjgls6xdpifh7bz4ray9x8h5pz0z64";
- 
-   postFetch = ''
-     mkdir -p $out/share/fonts/truetype/
+Using sed to replace a path in a desktop file with an absolute one is a common idiom in nixpkgs: https://search.nix.gsc.io/?q=(sed%7Csubstitute).*desktop&i=nope&files=&repos= has about 150 matches.
+
+This setup hook automates this in a similar fashion as patchShebangs. A selection of derivations are converted to using this setup hook both to test and illustrate its usage.
+
+(the deepin changes were tested the last revision of nixpkgs where it builds)
+
+The setup hook is designed to be able to handle several Exec= lines in a single desktop file, and handle both existing and inexsting (think `/usr/bin`), absolute and relative paths. It will bail out if the Exec= line is quoted because I am unable to implement this in bash, and I found no perl or python library which can both read and write properly quoted argv arrays in desktop files.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Ensured that relevant documentation is up to date
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68035
+base-commit: b0bbacb52134a7e731e549f4c0a7a2a39ca6b481
