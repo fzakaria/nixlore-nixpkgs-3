@@ -1,19 +1,27 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] [WIP] Windows Subsystem for Linux
-Date: Mon, 02 Sep 2019 11:48:56 +0000
-Message-ID: <63049.c527118585@nixpkgs.nixlore.dev>
-In-Reply-To: <63049@nixpkgs.nixlore.dev>
-References: <63049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reredirect: init at 0.2
+Date: Tue, 03 Sep 2019 11:32:47 +0000
+Message-ID: <62868.rc320224181@nixpkgs.nixlore.dev>
+In-Reply-To: <62868.rc319729113@nixpkgs.nixlore.dev>
+References: <62868@nixpkgs.nixlore.dev> <62868.rc319729113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63049#issuecomment-527118585
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62868#discussion_r320224181
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Rizary @Renha it would be rad to have you help out. Are you able to take on:
-> 
-> > Create expression that generates an installation of nixos (without systemd, without grub, containermode?) that produces a install.tar.gz and/or investigate https://github.com/arkane-systems/genie
+> diff --git a/pkgs/tools/misc/reredirect/default.nix b/pkgs/tools/misc/reredirect/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jerome-pouiller";
+> +    repo = "reredirect";
+> +    rev = version;
+> +    sha256 = "0aqzs940kwvw80lhkszx8spcdh9ilsx5ncl9vnp611hwlryfw7kk";
+> +  };
+> +
+> +  makeFlags = [ "PREFIX=$(out)" ];
 
-Hi, I will try to look into this after GSoC ended. One thing that I understand is that NixOS is integrated quite tightly with systemd on many levels. I think I am gonna look https://github.com/cloudwatt/nix-container-images as an example.
+Great catch. Fixed.
