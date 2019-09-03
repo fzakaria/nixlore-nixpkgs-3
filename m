@@ -1,30 +1,33 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] appleseed: fix build with gcc9
-Date: Tue, 03 Sep 2019 20:41:02 +0000
-Message-ID: <68029.patch.e9eb9ebad384@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] helm: build with gcc8
+Date: Tue, 03 Sep 2019 20:41:03 +0000
+Message-ID: <68029.patch.095f2b980555@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/e9eb9ebad3849e56201446fcbf9e6fa0105d5dc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/095f2b9805552b166bdd3d84a9b066efdfdb94c7
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/appleseed/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/graphics/appleseed/default.nix b/pkgs/tools/graphics/appleseed/default.nix
-index d7603c42fca9..d45c28528e72 100644
---- a/pkgs/tools/graphics/appleseed/default.nix
-+++ b/pkgs/tools/graphics/appleseed/default.nix
-@@ -33,6 +33,7 @@ in stdenv.mkDerivation rec {
-     "-Wno-error=class-memaccess"
-     "-Wno-error=maybe-uninitialized"
-     "-Wno-error=catch-value"
-+    "-Wno-error=stringop-truncation"
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 470d794dd94a..3c19b98c28dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24306,7 +24306,9 @@ in
  
-   cmakeFlags = [
+   hatari = callPackage ../misc/emulators/hatari { };
+ 
+-  helm = callPackage ../applications/audio/helm { };
++  helm = callPackage ../applications/audio/helm {
++    stdenv = gcc8Stdenv;
++  };
+ 
+   helmfile = callPackage ../applications/networking/cluster/helmfile { };
+ 
