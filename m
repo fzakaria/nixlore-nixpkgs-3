@@ -1,15 +1,15 @@
-From: "rmarzocchi84" <rmarzocchi84@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running pkexec without a graphical agent fails even with falling back onto pkttyagent - polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: No session for cookie
-Date: Wed, 21 Aug 2019 13:48:35 +0000
-Message-ID: <18012.c523465261@nixpkgs.nixlore.dev>
-In-Reply-To: <18012@nixpkgs.nixlore.dev>
-References: <18012@nixpkgs.nixlore.dev>
+Subject: Re: openshot-qt icons do not appear
+Date: Tue, 03 Sep 2019 15:48:30 +0000
+Message-ID: <17964.c527518874@nixpkgs.nixlore.dev>
+In-Reply-To: <17964@nixpkgs.nixlore.dev>
+References: <17964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-523465261
-X-GitHub-Login: rmarzocchi84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17964#issuecomment-527518874
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@EstalillaJ you save me!
+I believe this problem has been fixed a while ago. I cannot reproduce it either. Please ping me if anyone still has this issue on `master`.
