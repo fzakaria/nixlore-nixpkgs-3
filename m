@@ -1,40 +1,38 @@
-From: "Jon Roberts" <jon@emptyflask.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] houdini: update sidefx.com to www.sidefx.com
-Date: Tue, 03 Sep 2019 02:52:41 +0000
-Message-ID: <67983.patch.4dae865a242a@nixpkgs.nixlore.dev>
-In-Reply-To: <67983@nixpkgs.nixlore.dev>
-References: <67983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.arc-menu: init at 31
+Date: Tue, 03 Sep 2019 02:53:11 +0000
+Message-ID: <67964.c527284296@nixpkgs.nixlore.dev>
+In-Reply-To: <67964@nixpkgs.nixlore.dev>
+References: <67964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67983/commits/4dae865a242a3bc22087cbae1e1d3fc22556746a
-X-GitHub-Login: emptyflask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67964#issuecomment-527284296
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/houdini/runtime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah, it is good to let someone else test it to reduce the chance that it is only working on your computer due to some thing installed globally. Unfortunately, the fact that environment variables are inherited by child processes makes the isolation hard.
 
-diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
-index 2423a84bfa2b..62b041876774 100644
---- a/pkgs/applications/misc/houdini/runtime.nix
-+++ b/pkgs/applications/misc/houdini/runtime.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1byigmhmby8lgi2vmgxy9jlrrqk7jyr507zqkihq5bv8kfsanv1x";
-     message = ''
-       This nix expression requires that ${name} is already part of the store.
--      Download it from https://sidefx.com and add it to the nix store with:
-+      Download it from https://www.sidefx.com and add it to the nix store with:
- 
-           nix-prefetch-url <URL>
- 
-@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
-   '';
-   meta = {
-     description = "3D animation application software";
--    homepage = https://sidefx.com;
-+    homepage = https://www.sidefx.com;
-     license = stdenv.lib.licenses.unfree;
-     platforms = stdenv.lib.platforms.linux;
-     maintainers = [ stdenv.lib.maintainers.canndrew ];
+I also like to click through the extension with `journaltl -xeaf` running in the terminal and checking for any errors. Here I only saw
+```
+JS WARNING: [/run/current-system/sw/share/gnome-shell/extensions/arc-menu@linxgem33.com/controller.js 46]: reference to undefined property "currentMonitorIndex"
+```
+when it was enabled and
+```
+JS ERROR: Error: No signal connection 0 found
+                                            _disconnect@resource:///org/gnome/gjs/modules/signals.js:78:11
+                                            _onDestroy@/run/current-system/sw/share/gnome-shell/extensions/arc-menu@linxgem33.com/menu.js:284:13
+                                            callParent@/run/current-system/sw/share/gnome-shell/extensions/arc-menu@linxgem33.com/utils.js line 74 > eval:1:180
+                                            _onDestroy@/run/current-system/sw/share/gnome-shell/extensions/arc-menu@linxgem33.com/menu.js:325:13
+                                            _disableButton@/run/current-system/sw/share/gnome-shell/extensions/arc-menu@linxgem33.com/controller.js:355:9
+                                            destroy@/run/current-system/sw/share/gnome-shell/extensions/arc-menu@linxgem33.com/controller.js:368:13
+                                            _disableButton@/run/current-system/sw/share/gnome-shell/extensions/arc-menu@linxgem33.com/extension.js:165:5
+                                            disable/<@/run/current-system/sw/share/gnome-shell/extensions/arc-menu@linxgem33.com/extension.js:90:39
+                                            disable@/run/current-system/sw/share/gnome-shell/extensions/arc-menu@linxgem33.com/extension.js:90:5
+                                            disableExtension@resource:///org/gnome/shell/ui/extensionSystem.js:79:9
+                                            onEnabledExtensionsChanged/<@resource:///org/gnome/shell/ui/extensionSystem.js:293:9
+                                            onEnabledExtensionsChanged@resource:///org/gnome/shell/ui/extensionSystem.js:290:5
+
+```
+when it was disabled. Both should probably be reported upstream.
