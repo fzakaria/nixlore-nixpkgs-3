@@ -1,15 +1,15 @@
-From: "emptyflask" <emptyflask@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] houdini: Add the GPU driver to LD_LIBRARY_PATH.
-Date: Tue, 03 Sep 2019 14:12:49 +0000
-Message-ID: <67958.c527476813@nixpkgs.nixlore.dev>
-In-Reply-To: <67958@nixpkgs.nixlore.dev>
-References: <67958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss2email: 3.9 -> 3.10
+Date: Tue, 03 Sep 2019 14:17:14 +0000
+Message-ID: <67889.c527478716@nixpkgs.nixlore.dev>
+In-Reply-To: <67889@nixpkgs.nixlore.dev>
+References: <67889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67958#issuecomment-527476813
-X-GitHub-Login: emptyflask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67889#issuecomment-527478716
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bumped the version in #67983, and it still builds with this change.
+@Profpatsch have you had any issues with rss2email sending multiple of the same email? I had to turn rss2email off awhile ago because of that
