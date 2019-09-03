@@ -1,15 +1,23 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
-Date: Tue, 03 Sep 2019 19:14:39 +0000
-Message-ID: <68014.c527599264@nixpkgs.nixlore.dev>
-In-Reply-To: <68014@nixpkgs.nixlore.dev>
-References: <68014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
+Date: Tue, 03 Sep 2019 19:17:42 +0000
+Message-ID: <67760.c527600371@nixpkgs.nixlore.dev>
+In-Reply-To: <67760@nixpkgs.nixlore.dev>
+References: <67760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#issuecomment-527599264
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760#issuecomment-527600371
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you know how to do that?
+I think you'll probably need to make the 7225cff commit (where you add yourself as maintainer) to be the first commit and then squash the rest into a second commit.
+
+Build works for me though.
+
+Result of `nix-review pr 67760` [1](https://github.com/Mic92/nix-review)
+
+  2 packages were built:
+- python27Packages.opentracing
+  - python37Packages.opentracing
