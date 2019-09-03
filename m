@@ -1,29 +1,47 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ruby_2_3: remove
-Date: Tue, 03 Sep 2019 21:38:32 +0000
-Message-ID: <68030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] unit: drop withRuby_2_3 option
+Date: Tue, 03 Sep 2019 21:38:33 +0000
+Message-ID: <68030.patch.2230dc4963b1@nixpkgs.nixlore.dev>
+In-Reply-To: <68030@nixpkgs.nixlore.dev>
+References: <68030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68030/commits/2230dc4963b178a5fcd84e6c6a427b8184bb3a7b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been EOL since December. We shouldn't still be facilitating its use.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Ruby 2.3 is EOL.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68030
-base-commit: 7f523f4d7e1f6eea06094e59ab6f55730ec0eb2e
+ pkgs/servers/http/unit/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+index 0c0f118d0b91..1dbf7eb2388b 100644
+--- a/pkgs/servers/http/unit/default.nix
++++ b/pkgs/servers/http/unit/default.nix
+@@ -4,7 +4,6 @@
+ , withPHP73 ? false, php73
+ , withPerl ? true, perl
+ , withPerldevel ? false, perldevel
+-, withRuby_2_3 ? false, ruby_2_3
+ , withRuby_2_4 ? false, ruby_2_4
+ , withRuby ? true, ruby
+ , withSSL ? true, openssl ? null
+@@ -33,7 +32,6 @@ stdenv.mkDerivation rec {
+     ++ optional withPHP73 php73
+     ++ optional withPerl perl
+     ++ optional withPerldevel perldevel
+-    ++ optional withRuby_2_3 ruby_2_3
+     ++ optional withRuby_2_4 ruby_2_4
+     ++ optional withRuby ruby
+     ++ optional withSSL openssl;
+@@ -53,7 +51,6 @@ stdenv.mkDerivation rec {
+     ${optionalString withPHP73      "./configure php     --module=php73     --config=${php73.dev}/bin/php-config  --lib-path=${php73}/lib"}
+     ${optionalString withPerl       "./configure perl    --module=perl      --perl=${perl}/bin/perl"}
+     ${optionalString withPerldevel  "./configure perl    --module=perl529   --perl=${perldevel}/bin/perl"}
+-    ${optionalString withRuby_2_3   "./configure ruby    --module=ruby23    --ruby=${ruby_2_3}/bin/ruby"}
+     ${optionalString withRuby_2_4   "./configure ruby    --module=ruby24    --ruby=${ruby_2_4}/bin/ruby"}
+     ${optionalString withRuby       "./configure ruby    --module=ruby      --ruby=${ruby}/bin/ruby"}
+   '';
