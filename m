@@ -1,37 +1,35 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "Ingolf Wagner" <contact@ingolf-wagner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terranix: init at 2.1.1
-Date: Tue, 03 Sep 2019 17:40:23 +0000
-Message-ID: <68019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terranix: init at 2.1.1
+Date: Tue, 03 Sep 2019 17:40:24 +0000
+Message-ID: <68019.patch.c86e062ec045@nixpkgs.nixlore.dev>
+In-Reply-To: <68019@nixpkgs.nixlore.dev>
+References: <68019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68019/commits/c86e062ec045a460a16e5ed8178009a7e5e0ee38
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-terranix is a very nixy project and it makes it easier if it is upstream.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68019
-base-commit: ce8cd5fd00277c307beaf1189bbd4e2a8868cc14
+ pkgs/top-level/all-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5045c8894f24..28fb05e121dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24391,6 +24391,12 @@ in
+ 
+   terragrunt = callPackage ../applications/networking/cluster/terragrunt {};
+ 
++  terranix = callPackage (super.fetchgit {
++    url = "https://github.com/mrVanDalo/terranix.git";
++    rev = "6097722f3a94972a92d810f3a707351cd425a4be";
++    sha256 = "1d8w82mvgflmscvq133pz9ynr79cgd5qjggng85byk8axj6fg6jw";
++  }) { };
++
+   tilt = callPackage ../applications/networking/cluster/tilt {};
+ 
+   tetex = callPackage ../tools/typesetting/tex/tetex { libpng = libpng12; };
