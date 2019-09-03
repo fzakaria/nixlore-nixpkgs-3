@@ -1,41 +1,42 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/upower: drop resumeCommands hack
-Date: Tue, 03 Sep 2019 23:33:02 +0000
-Message-ID: <68037.patch.16083defb5af@nixpkgs.nixlore.dev>
-In-Reply-To: <68037@nixpkgs.nixlore.dev>
-References: <68037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php73: 7.3.8 -> 7.3.9 (security)
+Date: Tue, 03 Sep 2019 23:34:36 +0000
+Message-ID: <68038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68037/commits/16083defb5aff18f70e938c6ecad1c9b11c3054a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68038
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced 7 years ago, it's likely the issue has
-been fixed. Even possible this could cause issues
-with recent upower.
----
- nixos/modules/services/hardware/upower.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/hardware/upower.nix b/nixos/modules/services/hardware/upower.nix
-index f6ce1101d548..5e7ac7a6e659 100644
---- a/nixos/modules/services/hardware/upower.nix
-+++ b/nixos/modules/services/hardware/upower.nix
-@@ -54,15 +54,6 @@ in
- 
-     systemd.packages = [ cfg.package ];
- 
--    # The upower daemon seems to get stuck after doing a suspend
--    # (i.e. subsequent suspend requests will say "Sleep has already
--    # been requested and is pending").  So as a workaround, restart
--    # the daemon.
--    powerManagement.resumeCommands =
--      ''
--        ${config.systemd.package}/bin/systemctl try-restart upower
--      '';
--
-   };
- 
- }
+https://www.php.net/archive/2019.php#2019-08-29-1
+
+https://www.php.net/ChangeLog-7.php#7.3.9
+
+We should probably bump other versions we package, released
+concurrently.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68038
+base-commit: 9dbda3eddf0be1e9c83877ae3929ab496a6688c6
