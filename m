@@ -1,25 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/modules/services/x11/hardware/: add cmt module
-Date: Tue, 03 Sep 2019 17:01:24 +0000
-Message-ID: <67241.rc320379131@nixpkgs.nixlore.dev>
-In-Reply-To: <67241.patch.00b8bf416c2e@nixpkgs.nixlore.dev>
-References: <67241@nixpkgs.nixlore.dev> <67241.patch.00b8bf416c2e@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2019 17:04:54 +0000
+Message-ID: <67241.rc320380434@nixpkgs.nixlore.dev>
+In-Reply-To: <67241.patch.fa538528043e@nixpkgs.nixlore.dev>
+References: <67241@nixpkgs.nixlore.dev> <67241.patch.fa538528043e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67241#discussion_r320379131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67241#discussion_r320380434
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3181,6 +3181,12 @@
->      githubId = 1047859;
->      name = "Kaz Wesley";
->    };
-> +  kcalvinalvin = {
-> +    email = "calvin@kcalvinalvin.info";
-> +    github = "kcalvinalvin";
-> +    githubId = "37185887";
+> diff --git a/nixos/modules/services/x11/hardware/cmt.nix b/nixos/modules/services/x11/hardware/cmt.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +      enable = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = "Enable chrome multitouch input (cmt). Touchpad drivers that are configured for chromebooks.";
+> +      };
+> +      models = mkOption {
+> +        type = types.enum [ "atlas" "banjo" "candy" "caroline" "cave" "celes" "clapper" "cyan" "daisy" "elan" "elm" "enguarde" "eve" "expresso" "falco" "gandof" "glimmer" "gnawty" "heli" "kevin" "kip" "leon" "lulu" "orco" "pbody" "peppy" "pi" "pit" "puppy" "quawks" "rambi" "samus" "snappy" "spring" "squawks" "swanky" "winky" "wolf" "auron_paine" "auron_yuna" "daisy_skate" "nyan_big" "nyan_blaze" "veyron_jaq" "veyron_jerry" "veyron_mighty" "veyron_minnie" "veyron_speedy" ];
+> +        default = [];
 
-Should be an integer, not a string
+This isn't a valid default, you should remove this
