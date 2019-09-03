@@ -1,39 +1,39 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] arachne-pnr: 2018.09.09 -> 2019.07.29
-Date: Tue, 03 Sep 2019 20:39:55 +0000
-Message-ID: <68029.patch.b65ce591dbf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] casync: 2-152 -> 2-219
+Date: Tue, 03 Sep 2019 20:39:56 +0000
+Message-ID: <68029.patch.a5c1df7b7787@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/b65ce591dbf73c9ff06df3b94bcfbc15f674069c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/a5c1df7b7787a0776dab5c03eadc7e9bd079d9ea
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/arachne-pnr/default.nix | 6 +++---
+ pkgs/applications/networking/sync/casync/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/arachne-pnr/default.nix b/pkgs/development/compilers/arachne-pnr/default.nix
-index 3058e926c3f9..0b5ff3817302 100644
---- a/pkgs/development/compilers/arachne-pnr/default.nix
-+++ b/pkgs/development/compilers/arachne-pnr/default.nix
-@@ -4,13 +4,13 @@ with builtins;
+diff --git a/pkgs/applications/networking/sync/casync/default.nix b/pkgs/applications/networking/sync/casync/default.nix
+index cdec695d90f2..82a99bf2df10 100644
+--- a/pkgs/applications/networking/sync/casync/default.nix
++++ b/pkgs/applications/networking/sync/casync/default.nix
+@@ -9,13 +9,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "arachne-pnr";
--  version = "2018.09.09";
-+  version = "2019.07.29";
+ stdenv.mkDerivation {
+   pname = "casync";
+-  version = "2-152-ge4a3c5e";
++  version = "2-219-ga8f6c84";
  
    src = fetchFromGitHub {
-     owner  = "yosyshq";
-     repo   = "arachne-pnr";
--    rev    = "840bdfdeb38809f9f6af4d89dd7b22959b176fdd";
--    sha256 = "1dqvjvgvsridybishv4pnigw9gypxh7r7nrqp9z9qq92v7c5rxzl";
-+    rev    = "c40fb2289952f4f120cc10a5a4c82a6fb88442dc";
-+    sha256 = "0lg9rccr486cvips3jf289af2b4a2j9chc8iqnkhykgi1hw4pszc";
+     owner  = "systemd";
+     repo   = "casync";
+-    rev    = "e4a3c5efc8f11e0e99f8cc97bd417665d92b40a9";
+-    sha256 = "0zx6zvj5a6rr3w9s207rvpfw7gwssiqmp1p3c75bsirmz4nmsdf0";
++    rev    = "a8f6c841ccfe59ca8c68aad64df170b64042dce8";
++    sha256 = "1i3c9wmpabpmx2wfbcyabmwfa66vz92iq5dlbm89v5mvgavz7bws";
    };
  
-   enableParallelBuilding = true;
+   buildInputs = [ acl curl xz zstd ]
