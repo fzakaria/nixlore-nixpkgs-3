@@ -1,19 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
-Date: Tue, 03 Sep 2019 21:39:29 +0000
-Message-ID: <68020.c527651322@nixpkgs.nixlore.dev>
-In-Reply-To: <68020@nixpkgs.nixlore.dev>
-References: <68020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
+Date: Tue, 03 Sep 2019 21:40:47 +0000
+Message-ID: <68014.rc320490155@nixpkgs.nixlore.dev>
+In-Reply-To: <68014@nixpkgs.nixlore.dev>
+References: <68014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#issuecomment-527651322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#discussion_r320490155
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-manpages no longer exists on manual attr set:
-https://github.com/NixOS/nixpkgs/blob/be8bd43041c834dcb47a11eb43d14cf225604ee2/nixos/modules/misc/documentation.nix#L194
+> diff --git a/pkgs/development/libraries/mkldnn/default.nix b/pkgs/development/libraries/mkldnn/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  doCheck = true;
+> +
+> +  checkInputs = [ autoPatchelfHook ];
+> +  preCheck = ''
+> +    addAutoPatchelfSearchPath $PWD/src
+> +    autoPatchelf tests
 
-I only see manual, manualHTML, manualHTMLShell
-https://github.com/NixOS/nixpkgs/blob/be8bd43041c834dcb47a11eb43d14cf225604ee2/nixos/doc/manual/module.nix#L41
+there's also tests in the examples directory
+```suggestion
+    autoPatchelf tests examples
+```
