@@ -1,40 +1,36 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] aeon: 0.12.9.0 -> 0.13.0.0
-Date: Tue, 03 Sep 2019 20:39:57 +0000
-Message-ID: <68029.patch.938d0a0d6c66@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] aerospike: fix build with gcc9
+Date: Tue, 03 Sep 2019 20:39:58 +0000
+Message-ID: <68029.patch.c72bd9094057@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/938d0a0d6c66a3974ef0bd1d3216edde2ad28220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/c72bd9094057dfeef25790018b994484e0d60a02
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/aeon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/nosql/aerospike/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/blockchains/aeon/default.nix b/pkgs/applications/blockchains/aeon/default.nix
-index d65889be3ac0..db9e68ae9050 100644
---- a/pkgs/applications/blockchains/aeon/default.nix
-+++ b/pkgs/applications/blockchains/aeon/default.nix
-@@ -4,7 +4,7 @@
- }:
+diff --git a/pkgs/servers/nosql/aerospike/default.nix b/pkgs/servers/nosql/aerospike/default.nix
+index d3b80aa00feb..b7b43edc1cd9 100644
+--- a/pkgs/servers/nosql/aerospike/default.nix
++++ b/pkgs/servers/nosql/aerospike/default.nix
+@@ -15,7 +15,12 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoconf automake libtool ];
+   buildInputs = [ openssl zlib ];
  
- let
--  version = "0.12.9.0";
-+  version = "0.13.0.0";
- in
- stdenv.mkDerivation {
-   pname = "aeon";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation {
-     repo = "aeon";
-     rev = "v${version}-aeon";
-     fetchSubmodules = true;
--    sha256 = "194nxf8c8ihkmdsxyhkhrxc2xiinipifk0ng1rmxiiyr2gjgxzga";
-+    sha256 = "07d87n1j4dc9gfwj6xy5jdpryn45095xdh961g6xjnjzc5fivjch";
-   };
+-  NIX_CFLAGS_COMPILE = "-Wno-error=format-truncation";
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error=format-truncation"
++    "-Wno-error=address-of-packed-member"
++    "-Wno-error=format-overflow"
++    "-Wno-error=stringop-truncation"
++  ];
  
-   nativeBuildInputs = [ cmake pkgconfig git doxygen graphviz ];
+   preBuild = ''
+     patchShebangs build/gen_version
