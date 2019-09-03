@@ -1,41 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numactl: 2.0.12 -> 2.0.13
-Date: Tue, 03 Sep 2019 23:51:39 +0000
-Message-ID: <68046.patch.ad19d037137f@nixpkgs.nixlore.dev>
-In-Reply-To: <68046@nixpkgs.nixlore.dev>
-References: <68046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] txr: 220 -> 224
+Date: Tue, 03 Sep 2019 23:53:34 +0000
+Message-ID: <68047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68046/commits/ad19d037137feb4c4302dcb83048c7152d954468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68047
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/numactl/numactl/releases/tag/v2.0.13
----
- pkgs/os-specific/linux/numactl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/numactl/default.nix b/pkgs/os-specific/linux/numactl/default.nix
-index 4417ffb569bf..f2188ee37cb4 100644
---- a/pkgs/os-specific/linux/numactl/default.nix
-+++ b/pkgs/os-specific/linux/numactl/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "numactl";
--  version = "2.0.12";
-+  version = "2.0.13";
- 
-   src = fetchFromGitHub {
--    owner = "numactl";
--    repo = "numactl";
-+    owner = pname;
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "0crhpxwakp0gvd7wwpbkfd3brnrdf89lkbf03axnbrs0b6kaygg2";
-+    sha256 = "08xj0n27qh0ly8hjallnx774gicz15nfq0yyxz8zhgy6pq8l33vv";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+http://www.kylheku.com/cgit/txr/tree/RELNOTES?id=txr-224
+http://www.kylheku.com/cgit/txr/tree/RELNOTES?id=txr-223
+http://www.kylheku.com/cgit/txr/tree/RELNOTES?id=txr-222
+http://www.kylheku.com/cgit/txr/tree/RELNOTES?id=txr-221
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dtzWill ;)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68047
+base-commit: 9dbda3eddf0be1e9c83877ae3929ab496a6688c6
