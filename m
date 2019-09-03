@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dummy, test bazel master on darwin
-Date: Tue, 03 Sep 2019 11:21:45 +0000
-Message-ID: <67999.closed.1567509705@nixpkgs.nixlore.dev>
-In-Reply-To: <67999@nixpkgs.nixlore.dev>
-References: <67999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cherrypy: fix tests after upgrade to pytest5
+Date: Tue, 03 Sep 2019 11:28:22 +0000
+Message-ID: <68001.c527418650@nixpkgs.nixlore.dev>
+In-Reply-To: <68001@nixpkgs.nixlore.dev>
+References: <68001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67999
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68001#issuecomment-527418650
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build python3Packages.cherrypy
