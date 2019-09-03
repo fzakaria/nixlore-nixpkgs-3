@@ -1,15 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Merge branch 'nixos-unstable' into desktopFileHook
-Date: Tue, 03 Sep 2019 23:23:09 +0000
-Message-ID: <68035.patch.71f7ba7a1e67@nixpkgs.nixlore.dev>
-In-Reply-To: <68035@nixpkgs.nixlore.dev>
-References: <68035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix CVE-2019-15718
+Date: Tue, 03 Sep 2019 23:30:52 +0000
+Message-ID: <68032.r283311874@nixpkgs.nixlore.dev>
+In-Reply-To: <68032@nixpkgs.nixlore.dev>
+References: <68032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035/commits/71f7ba7a1e67beefd194f1ffd2cea43af56a0b4a
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68032#pullrequestreview-283311874
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 71f7ba7a1e67beefd194f1ffd2cea43af56a0b4a is a merge and has no patch of its own.]
+Approved.
+
+LGTM. This should probably be followed up by a full systemd upgrade against `staging` (?)
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
