@@ -1,13 +1,13 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Tue, 03 Sep 2019 16:41:31 +0000
-Message-ID: <56255.rc320370720@nixpkgs.nixlore.dev>
-In-Reply-To: <56255.patch.2a413da57efc@nixpkgs.nixlore.dev>
-References: <56255@nixpkgs.nixlore.dev> <56255.patch.2a413da57efc@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2019 16:50:32 +0000
+Message-ID: <56255.rc320374526@nixpkgs.nixlore.dev>
+In-Reply-To: <56255.rc320368643@nixpkgs.nixlore.dev>
+References: <56255@nixpkgs.nixlore.dev> <56255.rc320368643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r320370720
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r320374526
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    systemd.tmpfiles.rules = [
 > +      "d '${cfg.stateDir}' 0750 ${cfg.user} ${cfg.group} - -"
-> +      "d '${cfg.stateDir}/logs' 0750 ${cfg.user} ${cfg.group} - -"
 
-You can use `LogsDirectory` from `systemd.exec` instead of this.
+Unfortunately not:
+> The specified directory names must be relative, and may not include "..".
