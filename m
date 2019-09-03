@@ -1,17 +1,15 @@
-From: "NefixEstrada" <NefixEstrada@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chronograf: init at 1.7.11
-Date: Tue, 03 Sep 2019 08:44:08 +0000
-Message-ID: <64703.c527365024@nixpkgs.nixlore.dev>
-In-Reply-To: <64703@nixpkgs.nixlore.dev>
-References: <64703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
+Date: Tue, 03 Sep 2019 17:33:35 +0000
+Message-ID: <65041.c527560449@nixpkgs.nixlore.dev>
+In-Reply-To: <65041@nixpkgs.nixlore.dev>
+References: <65041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64703#issuecomment-527365024
-X-GitHub-Login: NefixEstrada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#issuecomment-527560449
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone else wants to continue with the PR, feel free to do it. I feel that my Nix skills level might be too low for correctly add the service.
-
-If you tell me how should I solve the issues that you've pointed out, I can finish the work, but otherwise I'm not going to be able to finish it :(
+@tscholak were you able to figure out the build issues on OSX? I noticed you were able to make forward progress on https://github.com/hasktorch/hasktorch/pull/165. Double-checking on wikipedia, this bus error is hardware-related, something to do with memory access, right?
