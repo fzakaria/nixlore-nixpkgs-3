@@ -1,42 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] bctoolbox: fix build with gcc9
-Date: Tue, 03 Sep 2019 20:39:39 +0000
-Message-ID: <68029.patch.a45f93171b39@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] flatbuffers: 1.10.0 -> 1.11.0
+Date: Tue, 03 Sep 2019 20:39:40 +0000
+Message-ID: <68029.patch.126300372ab9@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/a45f93171b399e12d6d1a7d0f9ee027372b2878c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029/commits/126300372ab95982178c7bc37404a0a31d1ec37a
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/bctoolbox/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/flatbuffers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/bctoolbox/default.nix b/pkgs/development/libraries/bctoolbox/default.nix
-index 2730696344e0..3f64ca2addf1 100644
---- a/pkgs/development/libraries/bctoolbox/default.nix
-+++ b/pkgs/development/libraries/bctoolbox/default.nix
-@@ -1,9 +1,17 @@
--{stdenv, fetchFromGitHub, cmake, mbedtls, bcunit, srtp}:
-+{stdenv, fetchpatch, fetchFromGitHub, cmake, mbedtls, bcunit, srtp}:
+diff --git a/pkgs/development/libraries/flatbuffers/default.nix b/pkgs/development/libraries/flatbuffers/default.nix
+index d96ceb5d26b8..d43c10c8bf9a 100644
+--- a/pkgs/development/libraries/flatbuffers/default.nix
++++ b/pkgs/development/libraries/flatbuffers/default.nix
+@@ -2,13 +2,13 @@
+ 
  stdenv.mkDerivation rec {
-   name = "${baseName}-${version}";
-   baseName = "bctoolbox";
-   version = "0.6.0";
--  buildInputs = [cmake mbedtls bcunit srtp];
-+  nativeBuildInputs = [cmake];
-+  buildInputs = [mbedtls bcunit srtp];
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-gcc9.patch";
-+      url = "https://github.com/BelledonneCommunications/bctoolbox/commit/2425a224634c7a70ae91f809bbab51771f0a30d7.patch";
-+      sha256 = "0ib859mwwlr6jk6qbwp6x25pp8wgv21lh0qgdsx5hyzwdzqx1b3h";
-+    })
-+  ];
+   pname = "flatbuffers";
+-  version = "1.10.0";
++  version = "1.11.0";
+ 
    src = fetchFromGitHub {
-     owner = "BelledonneCommunications";
-     repo = baseName;
+     owner = "google";
+     repo = "flatbuffers";
+     rev = "v${version}";
+-    sha256 = "1b32kc5jp83l43w2gs1dkw2vqm2j0wi7xfxqa86m18n3l41ca734";
++    sha256 = "1gl8pnykzifh7pnnvl80f5prmj5ga60dp44inpv9az2k9zaqx3qr";
+   };
+ 
+   preConfigure = stdenv.lib.optional stdenv.buildPlatform.isDarwin ''
