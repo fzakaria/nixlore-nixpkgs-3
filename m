@@ -1,46 +1,42 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/81] Switch to docbook-index package
-Date: Tue, 03 Sep 2019 17:42:06 +0000
-Message-ID: <68020.patch.cfec95002ecd@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/81] Move params in to the store, was helpful for debugging, not needed anymore
+Date: Tue, 03 Sep 2019 17:42:07 +0000
+Message-ID: <68020.patch.31463d729f54@nixpkgs.nixlore.dev>
 In-Reply-To: <68020@nixpkgs.nixlore.dev>
 References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/cfec95002ecdac78e724ec85292cb39ca196dcb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020/commits/31463d729f5426766e246eaf00473751c93a7cbe
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/Makefile    | 2 +-
- doc/default.nix | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ doc/doc-support/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/doc/Makefile b/doc/Makefile
-index a052435f4312..c6ea9cec75b2 100644
---- a/doc/Makefile
-+++ b/doc/Makefile
-@@ -43,7 +43,7 @@ out/html/index.html: doc-support/result manual-full.xml style.css highlightjs
+diff --git a/doc/doc-support/default.nix b/doc/doc-support/default.nix
+index c70d224e290f..4f0525a0c171 100644
+--- a/doc/doc-support/default.nix
++++ b/doc/doc-support/default.nix
+@@ -19,8 +19,8 @@ let
+     <xsl:stylesheet
+       xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+       version="1.0">
+-      <xsl:import href="${builtins.toString ./../../docbook-xsl-1.79.2/xhtml/chunkfast.xsl}" />
+-      <xsl:import href="${builtins.toString ./parameters.xsl}"/>
++      <xsl:import href="${pkgs.docbook_xsl_ns}/xml/xsl/docbook/xhtml/chunkfast.xsl" />
++      <xsl:import href="${./parameters.xsl}"/>
+     </xsl:stylesheet>
+   '';
  
- 	cp doc-support/result/elasticlunr/elasticlunr.min.js out/html/
- 	cp doc-support/result/search.js out/html/
--	/home/grahamc/projects/github.com/grahamc/docbook-index/target/debug/docbook-index \
-+	docbook-index \
- 		./manual-full.xml \
- 		./out/html/ \
- 		./out/html/index.json
-diff --git a/doc/default.nix b/doc/default.nix
-index d9051167dee5..1855e5401f1c 100644
---- a/doc/default.nix
-+++ b/doc/default.nix
-@@ -5,7 +5,8 @@ let
- in pkgs.stdenv.mkDerivation {
-   name = "nixpkgs-manual";
- 
--  buildInputs = with pkgs; [ pandoc libxml2 libxslt zip jing  xmlformat ];
-+  buildInputs = with pkgs; [ pandoc libxml2 libxslt zip jing xmlformat
-+    docbook-index ];
- 
-   src = ./.;
+@@ -30,7 +30,7 @@ let
+       xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+       version="1.0">
+       <xsl:import href="${pkgs.docbook_xsl_ns}/xml/xsl/docbook/xhtml/docbook.xsl" />
+-      <xsl:import href="${builtins.toString ./parameters.xsl}"/>
++      <xsl:import href="${./parameters.xsl}"/>
+     </xsl:stylesheet>
+   '';
  
