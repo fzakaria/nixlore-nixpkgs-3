@@ -1,27 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dqlite: 0.2.6 -> 1.0.0
-Date: Tue, 03 Sep 2019 16:31:30 +0000
-Message-ID: <67955.rc320366512@nixpkgs.nixlore.dev>
-In-Reply-To: <67955.rc320122226@nixpkgs.nixlore.dev>
-References: <67955@nixpkgs.nixlore.dev> <67955.rc320122226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
+Date: Tue, 03 Sep 2019 16:35:14 +0000
+Message-ID: <68014.rc320368047@nixpkgs.nixlore.dev>
+In-Reply-To: <68014@nixpkgs.nixlore.dev>
+References: <68014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67955#discussion_r320366512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#discussion_r320368047
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/raft/default.nix b/pkgs/development/libraries/raft/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/libraries/mkldnn/default.nix b/pkgs/development/libraries/mkldnn/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +, autoreconfHook
-> +, pkgconfig
-> +, libuv
-> +}:
+> +  };
 > +
-> +let
-> +  pname = "raft";
-> +  version = "0.9.5";
+> +  patches = [ ./bash-to-sh.patch ];
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  doCheck = true;
+> +  checkPhase = "ctest";
 
-? you can still use overrideAttrs just fine
+this is the default for cmake projects, you should be able to remove
+```suggestion
+```
