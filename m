@@ -1,35 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] glib-networking: clean up & add installed tests
-Date: Tue, 03 Sep 2019 03:19:42 +0000
-Message-ID: <67957.rc320079024@nixpkgs.nixlore.dev>
-In-Reply-To: <67957.rc320067653@nixpkgs.nixlore.dev>
-References: <67957@nixpkgs.nixlore.dev> <67957.rc320067653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-utils: init at 4.10
+Date: Tue, 03 Sep 2019 03:21:04 +0000
+Message-ID: <67836.rc320079189@nixpkgs.nixlore.dev>
+In-Reply-To: <67836.patch.d977d48baf8c@nixpkgs.nixlore.dev>
+References: <67836@nixpkgs.nixlore.dev> <67836.patch.d977d48baf8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67957#discussion_r320079024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67836#discussion_r320079189
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
-> @@ -1,49 +1,93 @@
+> diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
+> @@ -0,0 +1,103 @@
 > [...]
-> +    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-> +  ];
+> +      cd ${path}
+> +    '';
 > +
-> +  postFixup = ''
-> +    find "$installedTests/libexec" -type f -executable -print0 \
-> +      | while IFS= read -r -d "" file; do
-> +      echo "Wrapping program '$file'"
-> +      wrapProgram "$file" --prefix GIO_EXTRA_MODULES : "$out/lib/gio/modules"
+> +    configureFlags = [
+> +      "INSTALL=install"
+> +      "PREFIX=${placeholder "out"}"
+> +    ];
+> +    installFlags = configureFlags;
 
-> > I do have notes locally on some things I wanted to add to #43150 but documentation writing escapes me also.
-> 
-> I guess I will try to work on I today.
-> 
-> > Though it would be good, just even as a start, to merge the parts about wrapGAppsHook which I believe was your original intent with this.
-> 
-> Yeah keeping the scope narrow will make it easier to consider it mergeable. It is just bad that the wrapper connects so much stuff.
-
-Great, I'd be happy to follow up on it once it's merged. And our roadmap can include what needs to be documented in the future.
+I don't think this is needed, since anything in `makeFlags` will already be there.
