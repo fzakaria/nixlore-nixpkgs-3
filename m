@@ -1,27 +1,59 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "lutnos" <lutnos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.28.1 -> 0.29.0
-Date: Tue, 03 Sep 2019 08:54:42 +0000
-Message-ID: <67835.c527368733@nixpkgs.nixlore.dev>
-In-Reply-To: <67835@nixpkgs.nixlore.dev>
-References: <67835@nixpkgs.nixlore.dev>
+Subject: Cannot update to vault-1.2.2 on OSX
+Date: Tue, 03 Sep 2019 08:56:12 +0000
+Message-ID: <67995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67835#issuecomment-527368733
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67995
+X-GitHub-Login: lutnos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be orthogonal to https://github.com/NixOS/nixpkgs/pull/66723, indeed. I've run the shebang tests from that branch on this PR and they passed, so there are no new unpatched shebangs.
+**Describe the bug**
+After a channel update I now cannot update packages because vault cannot be updated to 1.2.2, I see a build error:
 
-> considering that I can observe the same issue with bazel 0.28.1 from nixpkgs master
+> go: git.apache.org/thrift.git@v0.12.0: unknown revision v0.12.0
+> go: error loading module requirements
+> builder for '/nix/store/x82vqflw6c75kcw73blp5pgdsfvn6cbv-vault-1.2.2-go-modules.drv' failed with exit code 1
+> cannot build derivation '/nix/store/gaaq83isgdmm334g820nb6x58wjgd7cf-vault-1.2.2.drv': 1 dependencies couldn't be built
 
-That's odd, https://github.com/NixOS/nixpkgs/pull/66718 solved the similar issue for me with bazel 0.28.1. I see how https://github.com/NixOS/nixpkgs/commit/c4813515ca34e7f2aef73280646c94c4c1b0eb86 is related. But, it seems that another change in Bazel 0.29 triggers this issue in combination with https://github.com/NixOS/nixpkgs/commit/c4813515ca34e7f2aef73280646c94c4c1b0eb86.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-channel --update
+2. nix-env -u
 
-> My understanding is that bazel in nixpkgs is not correctly passing the PATH environment variable to the python script runner. For now I'm fixing it by manually injecting PATH: tweag/rules_haskell@0882c7c
 
-Looking at the `//tests/version-macros` failure, the Python stub template is instantiated with `%python_binary% = "python"`. Bazel has [some logic](https://github.com/bazelbuild/bazel/blob/bb26694806c9a9c2b3f39100ddd4b00e0d8285cd/src/main/java/com/google/devtools/build/lib/bazel/rules/python/BazelPythonSemantics.java#L403-L425) to calculate that value based on the Bazel configuration. Maybe nixpkgs should adjust the default config to produce a more sensible value for `%python_binary%` in the context of nixpkgs. If it was an absolute path, then Bazel [wouldn't consult `PATH`](https://github.com/bazelbuild/bazel/blob/bb26694806c9a9c2b3f39100ddd4b00e0d8285cd/src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt#L63-L65).
+**Expected behavior**
+Update vault to 1.2./2 and emacs to 26.3
 
-Alternatively, did you try extending the `defaultShellPath` in `bazel/default.nix` to include the Python interpreter? Bazel seems to assume that `python` is in `PATH`. So, maybe that's another solution to the problem. However, I'm not sure how that plays with Python 2 vs. 3.
+**Screenshots**
 
-Working around the issue downstream in rules sets by extending `PATH` does not seem like a good solution. Most rules sets are not written with nixpkgs in mind.
+**Additional context**
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+> Daves-MacBook-Pro:.nix dave$ nix run nixpkgs.nix-info -c nix-info -m
+> [2 copied (0.0 MiB), 0.0 MiB DL]
+>  - system: `"x86_64-darwin"`
+>  - host os: `Darwin 18.7.0, macOS 10.14.6`
+>  - multi-user?: `no`
+>  - sandbox: `no`
+>  - version: `nix-env (Nix) 2.2.2`
+>  - channels(dave): `"nixpkgs-19.09pre191265.c4adeddb5f8"`
+>  - nixpkgs: `/Users/dave/.nix-defexpr/channels/nixpkgs`
+> 
+
+Daves-MacBook-Pro:.nix dave$ 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/67995
