@@ -1,34 +1,40 @@
-From: "Will Dietz" <github@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libphonenumber: pname-ify
-Date: Wed, 04 Sep 2019 00:48:50 +0000
-Message-ID: <68067.patch.3bae6c2b52c7@nixpkgs.nixlore.dev>
-In-Reply-To: <68067@nixpkgs.nixlore.dev>
-References: <68067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa_glu: 9.0.0 -> 9.0.1
+Date: Wed, 04 Sep 2019 00:50:34 +0000
+Message-ID: <68068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68067/commits/3bae6c2b52c72e60470c736eae92b774bbd0b9f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68068
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @jonringer!
+###### Motivation for this change
 
-Co-Authored-By: Jon <jonringer@users.noreply.github.com>
+* source tarball is now xz, not bz2
+* pkgconfig was fixed to include Cflags
+
+https://gitlab.freedesktop.org/mesa/glu/compare/glu-9.0.0...glu-9.0.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- pkgs/development/libraries/libphonenumber/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libphonenumber/default.nix b/pkgs/development/libraries/libphonenumber/default.nix
-index 827153761774..17f0a61bf860 100644
---- a/pkgs/development/libraries/libphonenumber/default.nix
-+++ b/pkgs/development/libraries/libphonenumber/default.nix
-@@ -4,7 +4,7 @@ let
-   version = "8.10.17";
- in
- stdenv.mkDerivation {
--  name = "phonenumber-${version}";
-+  pname = "phonenumber";
-   inherit version;
- 
-   src = fetchFromGitHub {
+GitHub: https://github.com/NixOS/nixpkgs/pull/68068
+base-commit: 29c120c065d03b000224872251bed93932d42412
