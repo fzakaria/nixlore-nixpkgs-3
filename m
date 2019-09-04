@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] palemoon: 28.6.0.1 -> 28.7.0, drop hardeningDisable
-Date: Wed, 04 Sep 2019 11:54:56 +0000
-Message-ID: <66669.c527867888@nixpkgs.nixlore.dev>
-In-Reply-To: <66669@nixpkgs.nixlore.dev>
-References: <66669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tusk: init at v0.23.0
+Date: Wed, 04 Sep 2019 19:51:59 +0000
+Message-ID: <66710.c528058417@nixpkgs.nixlore.dev>
+In-Reply-To: <66710@nixpkgs.nixlore.dev>
+References: <66710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66669#issuecomment-527867888
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66710#issuecomment-528058417
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
+Thanks! I'll give this a look next week or so, away from my NixOS box and on too poor an internet connection right now to test GUI stuff
