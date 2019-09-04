@@ -1,29 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victor-mono: 1.2.1 -> 1.2.5
-Date: Wed, 04 Sep 2019 08:58:39 +0000
-Message-ID: <68036.r283471634@nixpkgs.nixlore.dev>
-In-Reply-To: <68036@nixpkgs.nixlore.dev>
-References: <68036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix CVE-2019-15718
+Date: Wed, 04 Sep 2019 09:09:32 +0000
+Message-ID: <68032.r283477872@nixpkgs.nixlore.dev>
+In-Reply-To: <68032@nixpkgs.nixlore.dev>
+References: <68032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68036#pullrequestreview-283471634
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68032#pullrequestreview-283477872
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nix-review` passes on NixOS
-diff LGTM
-outputs LGTM
-leaf package
+Well, I don't think anyone will be for this going _later_ than the current staging-next iteration, so I merged it there in any case (so hopefully Hydra can save some work).
 
-```
-[2 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/68036
-1 package were build:
-victor-mono
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
