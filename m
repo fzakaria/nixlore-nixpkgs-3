@@ -1,37 +1,46 @@
-From: "emptyflask" <emptyflask@users.noreply.github.com>
+From: "Jon Roberts" <jon@emptyflask.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elasticsearchPlugins: add icu & phonetic analysis
-Date: Wed, 04 Sep 2019 20:22:19 +0000
-Message-ID: <68120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elasticsearchPlugins.analysis-phonetic: add
+Date: Wed, 04 Sep 2019 20:22:20 +0000
+Message-ID: <68120.patch.2dd2b2fdcb1d@nixpkgs.nixlore.dev>
+In-Reply-To: <68120@nixpkgs.nixlore.dev>
+References: <68120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68120/commits/2dd2b2fdcb1dbee91f0dcee32730b3e3f6071ddc
 X-GitHub-Login: emptyflask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I needed both of these plugins for my elasticsearch cluster
-
-###### Things done
-I'm not sure how to test this within the context of a global nixos configuration using `services.elasticsearch.plugins`, but it looks right...
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68120
-base-commit: f2df7cd34f50617612c0225330175a91bce621a3
+ pkgs/servers/search/elasticsearch/plugins.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
+index 8e086ac5e66b..846fb33000bb 100644
+--- a/pkgs/servers/search/elasticsearch/plugins.nix
++++ b/pkgs/servers/search/elasticsearch/plugins.nix
+@@ -64,6 +64,23 @@ in {
+     };
+   };
+ 
++  analysis-phonetic = esPlugin rec {
++    pluginName = "analysis-phonetic";
++    version = esVersion;
++    src = fetchurl {
++      url = "https://artifacts.elastic.co/downloads/elasticsearch-plugins/${pluginName}/${pluginName}-${version}.zip";
++      sha256 =
++        if version == "7.5.1" then "0znmbdf99bli4kvyb3vxr5x48yb6n64nl38gpa63iqsv3nlbi0hp"
++        else if version == "6.8.3" then "0ggdhf7w50bxsffmcznrjy14b578fps0f8arg3v54qvj94v9jc37"
++        else throw "unsupported version ${version} for plugin ${pluginName}";
++    };
++    meta = with lib; {
++      homepage = "https://github.com/elastic/elasticsearch/tree/master/plugins/analysis-phonetic";
++      description = "The Phonetic Analysis plugin integrates phonetic token filter analysis with elasticsearch";
++      license = licenses.asl20;
++    };
++  };
++
+   discovery-ec2 = esPlugin rec {
+     pluginName = "discovery-ec2";
+     version = esVersion;
