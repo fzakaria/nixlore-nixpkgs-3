@@ -1,39 +1,29 @@
-From: "dylex" <dylex@users.noreply.github.com>
+From: "Dylan Simon" <dylan@dylex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphviz: stable_release_2.40.1 tag disappeared
-Date: Wed, 04 Sep 2019 11:23:13 +0000
-Message-ID: <68099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphviz: use git hash for removed release tag
+Date: Wed, 04 Sep 2019 11:23:14 +0000
+Message-ID: <68099.patch.ba78eb37749d@nixpkgs.nixlore.dev>
+In-Reply-To: <68099@nixpkgs.nixlore.dev>
+References: <68099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68099/commits/ba78eb37749d52c367eac4777dc6b2c6b62c185b
 X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream graphviz sources seem to have deleted the release tag for 2.40.1 that we were using for some reason, resulting in a 404 on fetch: https://gitlab.com/graphviz/graphviz/commit/67cd2e5121379a38e0801cc05cce5033f8a2a609
-
-This just switches to the git revision the tag pointed to (or I assume it did -- the hash is the same so seems safe enough).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @yegortimoshenko
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68099
-base-commit: 3dd112c97e242d9ae7910178e1e1c62febfb6819
+ pkgs/tools/graphics/graphviz/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
+index 48b1b0764c51..7249a6cdaad7 100644
+--- a/pkgs/tools/graphics/graphviz/default.nix
++++ b/pkgs/tools/graphics/graphviz/default.nix
+@@ -1,5 +1,5 @@
+ import ./base.nix rec {
+-  rev = "stable_release_${version}";
++  rev = "67cd2e5121379a38e0801cc05cce5033f8a2a609";
+   version = "2.40.1";
+   sha256 = "1xjqq3g2n6jgwp5xzyvibgrxawlskkpam69fjjz9ksrrjas2qwzj";
+  }
