@@ -1,37 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libusb1: 1.0.22 -> 1.0.23
-Date: Wed, 04 Sep 2019 00:46:25 +0000
-Message-ID: <68064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libusb1: pname-ification
+Date: Wed, 04 Sep 2019 00:46:26 +0000
+Message-ID: <68064.patch.e3bc58a70e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <68064@nixpkgs.nixlore.dev>
+References: <68064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68064/commits/e3bc58a70e4a89ff89a14e79e67342926d81d80a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://sourceforge.net/p/libusb/mailman/message/36750813/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68064
-base-commit: 772e2aa94bd4ef72aea9924cebed65059031bb78
+ pkgs/development/libraries/libusb1/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+index 0620163bb320..bc5ac43d55db 100644
+--- a/pkgs/development/libraries/libusb1/default.nix
++++ b/pkgs/development/libraries/libusb1/default.nix
+@@ -1,10 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, systemd ? null, libobjc, IOKit, withStatic ? false }:
+ 
+ stdenv.mkDerivation (rec {
+-  name = "libusb-1.0.22";
++  pname = "libusb";
++  version = "1.0.22";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/libusb/${name}.tar.bz2";
++    url = "mirror://sourceforge/libusb/${pname}-${version}.tar.bz2";
+     sha256 = "0mw1a5ss4alg37m6bd4k44v35xwrcwp5qm4s686q1nsgkbavkbkm";
+   };
+ 
