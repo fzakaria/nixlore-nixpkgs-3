@@ -1,27 +1,27 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sympa: init at 6.2.52 + NixOS module
-Date: Wed, 04 Sep 2019 01:01:47 +0000
-Message-ID: <65397.rc320535834@nixpkgs.nixlore.dev>
-In-Reply-To: <65397.rc309921415@nixpkgs.nixlore.dev>
-References: <65397@nixpkgs.nixlore.dev> <65397.rc309921415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-chromecast: init at 0.0.11
+Date: Wed, 04 Sep 2019 03:42:02 +0000
+Message-ID: <65447.rc320560998@nixpkgs.nixlore.dev>
+In-Reply-To: <65447.rc307970829@nixpkgs.nixlore.dev>
+References: <65447@nixpkgs.nixlore.dev> <65447.rc307970829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65397#discussion_r320535834
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65447#discussion_r320560998
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/sympa/default.nix b/pkgs/servers/mail/sympa/default.nix
-> @@ -0,0 +1,120 @@
+> diff --git a/pkgs/applications/video/go-chromecast/default.nix b/pkgs/applications/video/go-chromecast/default.nix
+> @@ -0,0 +1,21 @@
 > [...]
-> +    "--with-confdir=${dataDir}/etc"
-> +    "--sysconfdir=${dataDir}/etc"
-> +    "--with-spooldir=${dataDir}/spool"
-> +    "--with-expldir=${dataDir}/list_data"
-> +  ];
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +  buildInputs = [ perlPackages.perl makeWrapper ];
-> +  propagatedBuildInputs = with perlPackages; [
+> +buildGoModule rec {
+> +  pname = "go-chromecast";
+> +  version = "0.0.11";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "vishen";
+> +    repo = pname;
+> +    rev = "refs/tags/v${version}";
 
-Modified the package to use `perl.withPackages`, please take a look if this is what you meant.
+Oh I see, good point! Never mind the suggested change then.
