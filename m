@@ -1,35 +1,36 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python updates: parso, jedi, python-language-server
-Date: Wed, 04 Sep 2019 17:07:35 +0000
-Message-ID: <68112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.parso: 0.3.4 -> 0.5.1
+Date: Wed, 04 Sep 2019 17:07:36 +0000
+Message-ID: <68112.patch.5a1bfd63f07d@nixpkgs.nixlore.dev>
+In-Reply-To: <68112@nixpkgs.nixlore.dev>
+References: <68112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68112/commits/5a1bfd63f07da880798f88fdfd96f525e06b26ed
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68112
-base-commit: f0f3bd8d9637eef48f64ee7ae965914b812aae2c
+ pkgs/development/python-modules/parso/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/parso/default.nix b/pkgs/development/python-modules/parso/default.nix
+index f5ecb64d2321..da42b279c75d 100644
+--- a/pkgs/development/python-modules/parso/default.nix
++++ b/pkgs/development/python-modules/parso/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "parso";
+-  version = "0.3.4";
++  version = "0.5.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "68406ebd7eafe17f8e40e15a84b56848eccbf27d7c1feb89e93d8fca395706db";
++    sha256 = "171a9ivhxwsd52h1cgsz40zgzpgzscn7yqb7sdjhy8m1lzj0wsv6";
+   };
+ 
+   checkInputs = [ pytest ];
