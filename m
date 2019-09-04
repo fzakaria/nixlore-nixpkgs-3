@@ -1,17 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Setup hook to make Exec= paths absolute in desktop files
-Date: Wed, 04 Sep 2019 06:15:18 +0000
-Message-ID: <68035.r283394992@nixpkgs.nixlore.dev>
-In-Reply-To: <68035@nixpkgs.nixlore.dev>
-References: <68035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sayonara: 1.1.1 -> 1.5.1
+Date: Wed, 04 Sep 2019 06:37:55 +0000
+Message-ID: <67603.c527764196@nixpkgs.nixlore.dev>
+In-Reply-To: <67603@nixpkgs.nixlore.dev>
+References: <67603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035#pullrequestreview-283394992
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67603#issuecomment-527764196
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: exi <exi@users.noreply.github.com>
+I shifted the taglib change to a separate PR that targets staging.
