@@ -1,39 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix: 36.0.0 -> 37.0.0
-Date: Wed, 04 Sep 2019 00:28:29 +0000
-Message-ID: <68058.patch.6d1b2761d06f@nixpkgs.nixlore.dev>
-In-Reply-To: <68058@nixpkgs.nixlore.dev>
-References: <68058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] links: 2.19 -> 2.20
+Date: Wed, 04 Sep 2019 00:29:26 +0000
+Message-ID: <68059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68058/commits/6d1b2761d06f84b84a4046945b9e9e778290b34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68059
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.bunkus.org/blog/2019/08/mkvtoolnix-v37-0-0-released/
----
- pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index 42b40ade271f..04ddbbb8c06a 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -13,13 +13,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mkvtoolnix";
--  version = "36.0.0";
-+  version = "37.0.0";
- 
-   src = fetchFromGitLab {
-     owner  = "mbunkus";
-     repo   = "mkvtoolnix";
-     rev    = "release-${version}";
--    sha256 = "114j9n2m6dkh7vqzyhcsjzzffadr0lzyjmh31cbl4mvvkg9j5z6r";
-+    sha256 = "0r1qzvqc6xx7rmv4v4fjc70cqy832h8v0fjf6c5ljbg1c6pgkl0l";
-   };
- 
-   nativeBuildInputs = [
+http://links.twibright.com/download/ChangeLog
+
+(search for '2.20' if newer entries exist)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68059
+base-commit: 9dbda3eddf0be1e9c83877ae3929ab496a6688c6
