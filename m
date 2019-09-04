@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option fails if configuration has trace output
-Date: Wed, 04 Sep 2019 21:33:49 +0000
-Message-ID: <67659.c528096370@nixpkgs.nixlore.dev>
-In-Reply-To: <67659@nixpkgs.nixlore.dev>
-References: <67659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Setup hook to make Exec= paths absolute in desktop files
+Date: Wed, 04 Sep 2019 21:41:39 +0000
+Message-ID: <68035.rc320988352@nixpkgs.nixlore.dev>
+In-Reply-To: <68035.rc320694011@nixpkgs.nixlore.dev>
+References: <68035@nixpkgs.nixlore.dev> <68035.rc320694011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67659#issuecomment-528096370
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035#discussion_r320988352
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deliciouslytyped would you mind having a look at #68121
+> diff --git a/pkgs/build-support/setup-hooks/desktop-files.sh b/pkgs/build-support/setup-hooks/desktop-files.sh
+> @@ -0,0 +1,56 @@
+> [...]
+> +                            echo "Fixing Exec=$execname to Exec=$absolute in $desktopFile"
+> +                            substituteInPlace "$desktopFile" --replace "$line" "${line/$execname/$absolute}"
+> +                            success=1;
+> +                            break;
+> +                        fi;
+> +                    done
+> +                    if [[ -z $success ]]; then
+> +                        echo "Warning: $desktopFile has Exec=$execname which is not found in $dirs or is not executable.";
+
+done
