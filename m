@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.8.0 -> 68.0
-Date: Wed, 04 Sep 2019 15:15:39 +0000
-Message-ID: <67754.c527947918@nixpkgs.nixlore.dev>
-In-Reply-To: <67754@nixpkgs.nixlore.dev>
-References: <67754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes: 1.14.3 -> 1.15.3 (with revert of module systemd dependencies)
+Date: Wed, 04 Sep 2019 15:55:21 +0000
+Message-ID: <67563.c527965601@nixpkgs.nixlore.dev>
+In-Reply-To: <67563@nixpkgs.nixlore.dev>
+References: <67563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67754#issuecomment-527947918
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67563#issuecomment-527965601
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this changeset, I started Thunderbird via `./thunderbird -P` and I can still up/downgrade to/from 60.8.0. All in all it seem to work well.
+Rebased to fix the pname conflict.
