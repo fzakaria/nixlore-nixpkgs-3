@@ -1,27 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-chromecast: init at 0.0.11
-Date: Tue, 03 Sep 2019 23:27:28 +0000
-Message-ID: <65447.rc320518335@nixpkgs.nixlore.dev>
-In-Reply-To: <65447.rc307970829@nixpkgs.nixlore.dev>
-References: <65447@nixpkgs.nixlore.dev> <65447.rc307970829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sympa: init at 6.2.52 + NixOS module
+Date: Wed, 04 Sep 2019 00:53:22 +0000
+Message-ID: <65397.rc320534535@nixpkgs.nixlore.dev>
+In-Reply-To: <65397.rc309770985@nixpkgs.nixlore.dev>
+References: <65397@nixpkgs.nixlore.dev> <65397.rc309770985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65447#discussion_r320518335
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65397#discussion_r320534535
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/go-chromecast/default.nix b/pkgs/applications/video/go-chromecast/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/nixos/modules/services/mail/sympa.nix b/nixos/modules/services/mail/sympa.nix
+> @@ -0,0 +1,524 @@
 > [...]
-> +buildGoModule rec {
-> +  pname = "go-chromecast";
-> +  version = "0.0.11";
+> +  robotConfig = fqdn: domain: pkgs.writeText "${fqdn}-robot.conf" (configGenerator domain.settings);
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "vishen";
-> +    repo = pname;
-> +    rev = "refs/tags/v${version}";
+> +  transport = pkgs.writeText "transport.sympa" (concatStringsSep "\n" (flip map fqdns (domain: ''
+> +    ${domain}                        error:User unknown in recipient table
+> +    sympa@${domain}                  sympa:sympa@${domain}
+> +    listmaster@${domain}             sympa:listmaster@${domain}
+> +    bounce@${domain}                 sympabounce:sympa@${domain}
+> +    abuse-feedback-report@${domain}  sympabounce:sympa@${domain}
 
-FWIW if upstream has a /branch/ by this name ("v0.0.11") this may do the wrong thing.  Not very likely here, but I've seen this cause breakage elsewhere which is why I started specifying `refs/tags/TAG` explicitly.  I'm happy with the change, but they're not quite the same :3.
+Should be customizable now using `settingsFile`.
