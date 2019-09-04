@@ -1,19 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textacy: 0.6.3 -> 0.9.1
-Date: Wed, 04 Sep 2019 21:57:53 +0000
-Message-ID: <68093.r283918987@nixpkgs.nixlore.dev>
-In-Reply-To: <68093@nixpkgs.nixlore.dev>
-References: <68093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] FOSS FPGA toolchain: bump versions and enable tests
+Date: Wed, 04 Sep 2019 23:50:20 +0000
+Message-ID: <68107.c528136661@nixpkgs.nixlore.dev>
+In-Reply-To: <68107@nixpkgs.nixlore.dev>
+References: <68107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68093#pullrequestreview-283918987
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68107#issuecomment-528136661
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, thanks!
-
-Reviewed-by: rvl <rvl@users.noreply.github.com>
+Not sure if the `make: command: Command not found` is the cause of the Darwin timeout or just a red herring, but I'm considering giving up on computers and moving into the woods after diagnosing https://github.com/YosysHQ/yosys/pull/1356.
