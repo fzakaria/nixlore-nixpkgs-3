@@ -1,37 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Do Not Merge [yet]] Update jupyterlab
-Date: Wed, 04 Sep 2019 23:55:07 +0000
-Message-ID: <67423.c528137652@nixpkgs.nixlore.dev>
-In-Reply-To: <67423@nixpkgs.nixlore.dev>
-References: <67423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postman: 7.0.7 -> 7.6.0
+Date: Wed, 04 Sep 2019 23:58:44 +0000
+Message-ID: <67115.rc321025592@nixpkgs.nixlore.dev>
+In-Reply-To: <67115.patch.e4c243d6a0cc@nixpkgs.nixlore.dev>
+References: <67115@nixpkgs.nixlore.dev> <67115.patch.e4c243d6a0cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67423#issuecomment-528137652
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67115#discussion_r321025592
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I've updated this PR to put `jupyterlab` and `jupyterlab_server` in the top-level `pkgs.*` set, while replacing the ones in `pythonPackages.*` with a `throw` mentioning they've been moved.
+> diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+> @@ -1,20 +1,22 @@
+> [...]
+> +  version = "7.6.0";
+>  
+>    src = fetchurl {
+>      url = "https://dl.pstmn.io/download/version/${version}/linux64";
+> -    sha256 = "47be1b955759520f3a2c7dcdecb85b4c52c38df717da294ba184f46f2058014a";
+> -    name = "${pname}-${version}.tar.gz";
+> +    sha256 = "sha256:03y82ydkj46l7dn35y944gnghbrrhc75y3yxdyidbh8fl3xvmlfv";
+> +    name = "${name}.tar.gz";
 
-I opted to still use `overrideScope'` in `all-packages.nix` however, because it's just less boilerplate. This is what I'm using to override the package set:
-```nix
-python3.pkgs.overrideScope' (self: super: {
-  jsonschema = self.jsonschema3;
-})
+Should be irrelevant
+```suggestion
 ```
-
-vs. what you'd need to write to achieve the same with `.override`:
-```nix
-(python3.override (old: {
-  packageOverrides = lib.composeExtensions
-    (old.packageOverrides or (self: super: {}))
-    (self: super: {
-      jsonschema = self.jsonschema3;
-    });
-})).pkgs
-```
-
-(if I leave out the `composeExtension` part, the previous `packageOverrides` of `python3` would be ignored)
-
-So I think it's a good idea to merge https://github.com/NixOS/nixpkgs/pull/67422 because it simplifies this kind of thing a lot.
