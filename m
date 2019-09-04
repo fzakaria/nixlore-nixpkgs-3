@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: add zsh completion
-Date: Wed, 04 Sep 2019 10:21:28 +0000
-Message-ID: <66635.c527840053@nixpkgs.nixlore.dev>
-In-Reply-To: <66635@nixpkgs.nixlore.dev>
-References: <66635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] palemoon: 28.6.0.1 -> 28.7.0, drop hardeningDisable
+Date: Wed, 04 Sep 2019 11:54:56 +0000
+Message-ID: <66669.c527867888@nixpkgs.nixlore.dev>
+In-Reply-To: <66669@nixpkgs.nixlore.dev>
+References: <66669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66635#issuecomment-527840053
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66669#issuecomment-527867888
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you Gerschtli!
+Thank you.
