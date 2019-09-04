@@ -1,20 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postman: 7.0.7 -> 7.6.0
-Date: Wed, 04 Sep 2019 21:32:37 +0000
-Message-ID: <67115.r283908529@nixpkgs.nixlore.dev>
-In-Reply-To: <67115@nixpkgs.nixlore.dev>
-References: <67115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Do Not Merge [yet]] Update jupyterlab
+Date: Wed, 04 Sep 2019 23:55:07 +0000
+Message-ID: <67423.c528137652@nixpkgs.nixlore.dev>
+In-Reply-To: <67423@nixpkgs.nixlore.dev>
+References: <67423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67115#pullrequestreview-283908529
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67423#issuecomment-528137652
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@FRidh I've updated this PR to put `jupyterlab` and `jupyterlab_server` in the top-level `pkgs.*` set, while replacing the ones in `pythonPackages.*` with a `throw` mentioning they've been moved.
 
-You need to add various libs to `buildInputs` for the application to be properly wrapped.
-Else, when you launch a file chooser within the app, it will crash with " No GSettings schemas are installed on the system". Note that's in pure environments.
+I opted to still use `overrideScope'` in `all-packages.nix` however, because it's just less boilerplate. This is what I'm using to override the package set:
+```nix
+python3.pkgs.overrideScope' (self: super: {
+  jsonschema = self.jsonschema3;
+})
+```
 
-Perhaps add `libPath` to `buildInputs`.
+vs. what you'd need to write to achieve the same with `.override`:
+```nix
+(python3.override (old: {
+  packageOverrides = lib.composeExtensions
+    (old.packageOverrides or (self: super: {}))
+    (self: super: {
+      jsonschema = self.jsonschema3;
+    });
+})).pkgs
+```
+
+(if I leave out the `composeExtension` part, the previous `packageOverrides` of `python3` would be ignored)
+
+So I think it's a good idea to merge https://github.com/NixOS/nixpkgs/pull/67422 because it simplifies this kind of thing a lot.
