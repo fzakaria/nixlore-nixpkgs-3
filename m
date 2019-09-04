@@ -1,40 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] iwd: revert commit introducing attempt to create /var
-Date: Wed, 04 Sep 2019 00:44:00 +0000
-Message-ID: <68063.patch.208fa6be8e92@nixpkgs.nixlore.dev>
-In-Reply-To: <68063@nixpkgs.nixlore.dev>
-References: <68063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libusb1: 1.0.22 -> 1.0.23
+Date: Wed, 04 Sep 2019 00:46:25 +0000
+Message-ID: <68064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68063/commits/208fa6be8e92a7e7fb427a28e0afb92cf7af7c7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68064
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: worldofpeace <worldofpeace@protonmail.ch>
----
- pkgs/os-specific/linux/iwd/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index dcca5864b526..59d41412f55e 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -19,6 +19,16 @@ stdenv.mkDerivation rec {
-     sha256 = "03ca47d4hn28vkf5fr6ck1gz5py4lm1pw3nw9s1ckw7cqxw961sf";
-   };
- 
-+  patches = [
-+    # Undo creating ReadWritePaths as instalation target.
-+    (fetchpatch {
-+      name = "revert-create-dirs-on-install.patch";
-+      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git/patch/?id=5a96c11664eb553bc28a2142af382b190254edbb";
-+      sha256 = "08gkz3ia1l5xsh3pbx4abimgf7m88wygfpfyg77yi6dwavjqm6cx";
-+      revert = true;
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkgconfig
+https://sourceforge.net/p/libusb/mailman/message/36750813/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68064
+base-commit: 772e2aa94bd4ef72aea9924cebed65059031bb78
