@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lib.makeOverridable: Propagate function arguments
-Date: Wed, 04 Sep 2019 23:02:26 +0000
-Message-ID: <67809.c528125145@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2019 23:05:39 +0000
+Message-ID: <67809.c528125818@nixpkgs.nixlore.dev>
 In-Reply-To: <67809@nixpkgs.nixlore.dev>
 References: <67809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67809#issuecomment-528125145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67809#issuecomment-528125818
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch Yeah good point, did that, now best reviewable by commit
+@jonringer Got any concerns about this change?
