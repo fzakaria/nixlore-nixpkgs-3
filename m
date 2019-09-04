@@ -1,57 +1,60 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] trellis: 2019.09.01 -> 2019.09.27
-Date: Wed, 04 Sep 2019 15:07:31 +0000
-Message-ID: <68107.patch.886d7d5e14d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] nextpnr: 2019.08.31 -> 2019.09.28
+Date: Wed, 04 Sep 2019 15:07:32 +0000
+Message-ID: <68107.patch.5674b59162bd@nixpkgs.nixlore.dev>
 In-Reply-To: <68107@nixpkgs.nixlore.dev>
 References: <68107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68107/commits/886d7d5e14d9ca0ca2791f31cfc21235cf09f55a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68107/commits/5674b59162bd0738c321a005207e6fbde30cba34
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/trellis/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/nextpnr/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/trellis/default.nix b/pkgs/development/tools/trellis/default.nix
-index c98529484d51..d9ec787fc477 100644
---- a/pkgs/development/tools/trellis/default.nix
-+++ b/pkgs/development/tools/trellis/default.nix
-@@ -8,16 +8,17 @@ let
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index 357f26cf3141..4713626fbb23 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -14,13 +14,14 @@ let
  in
- stdenv.mkDerivation rec {
-   pname = "trellis";
--  version = "2019.09.01";
-+  version = "2019.09.27";
-+  # git describe --tags
-   realVersion = with stdenv.lib; with builtins;
--    "1.0-53-g${substring 0 7 (elemAt srcs 0).rev}";
-+    "1.0-71-g${substring 0 7 (elemAt srcs 0).rev}";
+ with stdenv; mkDerivation rec {
+   pname = "nextpnr";
+-  version = "2019.08.31";
++  version = "2019.09.28";
  
-   srcs = [
-     (fetchFromGitHub {
-        owner  = "symbiflow";
-        repo   = "prjtrellis";
--       rev    = "98871e0e2959bc8cb4de3c7ebe2b9eddc4efe00c";
--       sha256 = "1yq7ih2xvhfvdpijmbqjq6jcngl6710kiv66hkww5ih8j5dzsq5l";
-+       rev    = "06904938dfe8f52392e73f7c8b1e034327887c27";
-+       sha256 = "1yk13pipj7wp2mma0qcss4sa0wx8h60x0l0x9awh8g2iyk1y8nfw";
-        name   = "trellis";
-      })
-     (fetchFromGitHub {
-@@ -32,11 +33,9 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner  = "yosyshq";
+     repo   = "nextpnr";
+-    rev    = "c0b7379e8672b6263152d5e340e62f22179fdc8b";
+-    sha256 = "174n962xiwyzy53cn192h9rq95h951k3xy6bs43p5ya592ai5mjh";
++    rev    = "7cd1e0495122847611b17a8d1f007d97a05b288c";
++    sha256 = "13y739l92plb22g73jf35pyh3y94b2vq0i65r9c31r2rb7fw4bbl";
++    fetchSubmodules = true;
+   };
  
-   buildInputs = [ boostWithPython3 ];
-   nativeBuildInputs = [ cmake python3 ];
-+  cmakeFlags = [ "-DCURRENT_GIT_VERSION=${realVersion}" ];
+   nativeBuildInputs
+@@ -40,8 +41,6 @@ with stdenv; mkDerivation rec {
+       "-DUSE_OPENMP=ON"
+       # warning: high RAM usage
+       "-DSERIALIZE_CHIPDB=OFF"
+-      # use PyPy for icestorm if enabled
+-      "-DPYTHON_EXECUTABLE=${icestorm.pythonInterp}"
+     ]
+     ++ (lib.optional (!enableGui) "-DBUILD_GUI=OFF")
+     ++ (lib.optional (enableGui && stdenv.isDarwin)
+@@ -52,6 +51,10 @@ with stdenv; mkDerivation rec {
+   patchPhase = with builtins; ''
+     substituteInPlace ./CMakeLists.txt \
+       --replace 'git log -1 --format=%h' 'echo ${substring 0 11 src.rev}'
++
++    # use PyPy for icestorm if enabled
++    substituteInPlace ./ice40/family.cmake \
++      --replace ''\'''${PYTHON_EXECUTABLE}' '${icestorm.pythonInterp}'
+   '';
  
-   preConfigure = with builtins; ''
--    substituteInPlace libtrellis/CMakeLists.txt \
--      --replace "git describe --tags" "echo ${realVersion}"
--
-     rmdir database && ln -sfv ${elemAt srcs 1} ./database
  
-     source environment.sh
