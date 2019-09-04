@@ -1,19 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "multun" <multun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deluge: 1.1.11 -> 2.0.3
-Date: Wed, 04 Sep 2019 08:22:43 +0000
-Message-ID: <64542.c527797206@nixpkgs.nixlore.dev>
-In-Reply-To: <64542@nixpkgs.nixlore.dev>
-References: <64542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pyrsistent: 0.14.11 -> 0.15.2
+Date: Wed, 04 Sep 2019 10:47:09 +0000
+Message-ID: <64145.c527847845@nixpkgs.nixlore.dev>
+In-Reply-To: <64145@nixpkgs.nixlore.dev>
+References: <64145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64542#issuecomment-527797206
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64145#issuecomment-527847845
+X-GitHub-Login: multun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Quite a few of the trackers I'm using haven't whitelisted the new version yet
-> 
-> This might be off-topic, but do you know how that happens @petabyteboy? Is it similar to the user-agent in a browser or is there something else going on?
+https://github.com/NixOS/nixpkgs/commit/9e6693954aef5515233ee2c8c07cacf19c25aaf0
 
-Yes, the client sends a 20 byte peer id containing implementation and version information: http://www.bittorrent.org/beps/bep_0020.html
+Hu isn't this already on master ?
