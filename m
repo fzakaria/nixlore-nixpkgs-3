@@ -1,52 +1,42 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] yosys: enable tests
-Date: Wed, 04 Sep 2019 15:07:29 +0000
-Message-ID: <68107.patch.2f318882a6c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] icestorm: 2019.08.31 -> 2019.09.13
+Date: Wed, 04 Sep 2019 15:07:30 +0000
+Message-ID: <68107.patch.5b0301d5ea46@nixpkgs.nixlore.dev>
 In-Reply-To: <68107@nixpkgs.nixlore.dev>
 References: <68107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68107/commits/2f318882a6c854dd5a84597490390dfe9215983b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68107/commits/5b0301d5ea461780f34a5f5e64d0aa8be2cc76f3
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/yosys/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/tools/icestorm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 47c3259099cb..79c8f67b9e06 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -2,6 +2,7 @@
- , pkgconfig, bison, flex
- , tcl, readline, libffi, python3
- , protobuf, zlib
-+, verilog
- }:
+diff --git a/pkgs/development/tools/icestorm/default.nix b/pkgs/development/tools/icestorm/default.nix
+index b3ce4f8f6a71..a7af74a8dc8f 100644
+--- a/pkgs/development/tools/icestorm/default.nix
++++ b/pkgs/development/tools/icestorm/default.nix
+@@ -11,7 +11,7 @@
  
- with builtins;
-@@ -49,6 +50,7 @@ stdenv.mkDerivation rec {
-       --replace 'LD = gcc' 'LD = $(CXX)' \
-       --replace 'ABCMKARGS = CC="$(CXX)" CXX="$(CXX)"' 'ABCMKARGS =' \
-       --replace 'echo UNKNOWN' 'echo ${substring 0 10 (elemAt srcs 0).rev}'
-+    patchShebangs tests
-   '';
+ stdenv.mkDerivation rec {
+   pname = "icestorm";
+-  version = "2019.08.31";
++  version = "2019.09.13";
  
-   preBuild = ''
-@@ -62,6 +64,13 @@ stdenv.mkDerivation rec {
-     (cd misc && ${protobuf}/bin/protoc --cpp_out ../backends/protobuf/ ./yosys.proto)
-   '';
+   pythonPkg = if usePyPy then pypy3 else python3;
+   pythonInterp = pythonPkg.interpreter;
+@@ -19,8 +19,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner  = "cliffordwolf";
+     repo   = "icestorm";
+-    rev    = "04f1eb78ed8fd50516aee50102675041a8fd40cd";
+-    sha256 = "10jdiw4mw0afcjq7xl3xs8z733mlrx927x620vs2yz91p757jxbd";
++    rev    = "0ec00d892a91cc68e45479b46161f649caea2933";
++    sha256 = "1qlh99fafb7xga702k64fmc9m700nsddrfgcq4x8qn8fplsb64f1";
+   };
  
-+  doCheck = true;
-+  checkInputs = [ verilog ];
-+  # checkPhase defaults to VERBOSE=y, which gets passed down to abc,
-+  # which then does $(VERBOSE)gcc, which then complains about not
-+  # being able to find ygcc. Life is pain.
-+  checkFlags = [ " " ];
-+
-   meta = {
-     description = "Framework for RTL synthesis tools";
-     longDescription = ''
+   nativeBuildInputs = [ pkgconfig ];
