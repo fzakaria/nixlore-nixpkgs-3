@@ -1,40 +1,37 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-rotate-key: 1.0.4 -> 1.0.6
-Date: Wed, 04 Sep 2019 07:40:36 +0000
-Message-ID: <68090.patch.3b32921a0552@nixpkgs.nixlore.dev>
-In-Reply-To: <68090@nixpkgs.nixlore.dev>
-References: <68090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Quote homepage URLs to follow RFC 0045
+Date: Wed, 04 Sep 2019 08:00:39 +0000
+Message-ID: <68091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68090/commits/3b32921a0552e9bcf1123464879669af5adcadcf
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68091
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/aws-rotate-key/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Unquoted URLs will probably be deprecated with [RFC 0045](https://github.com/NixOS/rfcs/pull/45).
+This change updates meta.homepage URLs in the documentation to set a better example for nixpkgs contributors.
 
-diff --git a/pkgs/tools/admin/aws-rotate-key/default.nix b/pkgs/tools/admin/aws-rotate-key/default.nix
-index 70f1c64c7f27..830dcee26e43 100644
---- a/pkgs/tools/admin/aws-rotate-key/default.nix
-+++ b/pkgs/tools/admin/aws-rotate-key/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "aws-rotate-key";
--  version = "1.0.4";
-+  version = "1.0.6";
- 
-   goPackagePath = "github.com/Fullscreen/aws-rotate-key";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "Fullscreen";
-     repo = "aws-rotate-key";
--    sha256 = "14bcs434646qdywws55r1a1v8ncwz8n0yljaa8zb5796pv4445wf";
-+    sha256 = "sha256:1w9704g1l2b0y6g6mk79g28kk0yaswpgljkk85d0i10wyxq4icby";
-   };
- 
-   goDeps = ./deps.nix;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68091
+base-commit: afa6c910a9bae89064d8de3e734b61b78a61f97f
