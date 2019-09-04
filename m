@@ -1,17 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sympa: init at 6.2.52 + NixOS module
-Date: Wed, 04 Sep 2019 09:50:02 +0000
-Message-ID: <65397.r283496798@nixpkgs.nixlore.dev>
-In-Reply-To: <65397@nixpkgs.nixlore.dev>
-References: <65397@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Wed, 04 Sep 2019 10:59:23 +0000
+Message-ID: <65399.c527851422@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65397#pullrequestreview-283496798
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-527851422
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I think this should be removed.
 
-Looking pretty good!
+So do I, that was the primary motivation introducing `wrapQtAppsHook`.
