@@ -1,27 +1,36 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go 1.12 -> 1.13
-Date: Wed, 04 Sep 2019 13:17:33 +0000
-Message-ID: <68101.rc320752437@nixpkgs.nixlore.dev>
-In-Reply-To: <68101.patch.afa22eff5757@nixpkgs.nixlore.dev>
-References: <68101@nixpkgs.nixlore.dev> <68101.patch.afa22eff5757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aucdtect: pname was wrong
+Date: Wed, 04 Sep 2019 13:22:08 +0000
+Message-ID: <68104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68101#discussion_r320752437
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68104
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
-> @@ -0,0 +1,234 @@
-> [...]
-> +    sed -i 's/TestLookup/testLookup/g' src/os/user/user_test.go
-> +
-> +    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
-> +  '';
-> +
-> +  patches = [
-> +    ./remove-tools-1.11.patch
-> +    # ./ssl-cert-file-1.12.1.patch
+##### Motivation for this change
+```pname``` was wrong.
 
-SSL cert patch missing (https://github.com/rvolosatovs/nixpkgs/commit/ebf5d94eaaf2adb5c9794f1dc6fce65cf39cf4f3#diff-1f31e43c115a4b5fac34382fd3cbe504)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68104
+base-commit: 29e4048d0af7fe9abf4dced19fc66082a69aa3a7
