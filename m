@@ -1,37 +1,49 @@
-From: "rkoe" <rkoe@users.noreply.github.com>
+From: "Roland Freikamp" <rk@simple-is-better.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mkdocs: update meta-information, set myself as maintainer
-Date: Wed, 04 Sep 2019 17:27:26 +0000
-Message-ID: <68113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mkdocs: update meta-information, set myself as maintainer
+Date: Wed, 04 Sep 2019 17:27:27 +0000
+Message-ID: <68113.patch.2be1defafdd6@nixpkgs.nixlore.dev>
+In-Reply-To: <68113@nixpkgs.nixlore.dev>
+References: <68113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68113/commits/2be1defafdd6b33dd00e50e73631db69eff6e9ed
 X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Improve meta-information and set myself as maintainer (since there was no maintainer, an
-I was the only one who updated the package some time ago).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68113
-base-commit: 2245bc0618b898953ba99939583292b77303872f
+ .../tools/documentation/mkdocs/default.nix        | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/documentation/mkdocs/default.nix b/pkgs/development/tools/documentation/mkdocs/default.nix
+index 5f3dff95e358..2329074378ea 100644
+--- a/pkgs/development/tools/documentation/mkdocs/default.nix
++++ b/pkgs/development/tools/documentation/mkdocs/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python, fetchFromGitHub }:
++{ stdenv, lib, python, fetchFromGitHub }:
+ 
+ with python.pkgs;
+ 
+@@ -35,9 +35,18 @@ buildPythonApplication rec {
+     backports_tempfile
+   ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
++    description = "Project documentation with Markdown / static website generator.";
++    longDescription = ''
++      MkDocs is a fast, simple and downright gorgeous static site generator that's
++      geared towards building project documentation. Documentation source files
++      are written in Markdown, and configured with a single YAML configuration file.
++      
++      MkDocs can also be used to generate general-purpose Websites.
++    '';
+     homepage = http://mkdocs.org/;
+-    description = "Project documentation with Markdown";
+     license = lib.licenses.bsd2;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.rkoe ];
+   };
+ }
