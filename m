@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate `networking.defaultGateway{,6}`
-Date: Tue, 03 Sep 2019 23:51:12 +0000
-Message-ID: <61629.c527683170@nixpkgs.nixlore.dev>
-In-Reply-To: <61629@nixpkgs.nixlore.dev>
-References: <61629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Amazon Images for Aarch64
+Date: Wed, 04 Sep 2019 15:33:31 +0000
+Message-ID: <62042.c527955661@nixpkgs.nixlore.dev>
+In-Reply-To: <62042@nixpkgs.nixlore.dev>
+References: <62042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61629#issuecomment-527683170
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62042#issuecomment-527955661
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz WIll you manage to get this into 19.09? :-)
+@thefloweringash Can you resolve the merge conflict? Then I'll merge this. Thanks!
