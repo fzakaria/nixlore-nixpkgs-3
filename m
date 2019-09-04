@@ -1,42 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libnl: drop musl patch, optimistically.
-Date: Wed, 04 Sep 2019 00:17:35 +0000
-Message-ID: <68051.patch.04689181701f@nixpkgs.nixlore.dev>
-In-Reply-To: <68051@nixpkgs.nixlore.dev>
-References: <68051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: 2.60.6 -> 2.60.7
+Date: Wed, 04 Sep 2019 00:19:38 +0000
+Message-ID: <68052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68051/commits/04689181701f0877bfc64248001e006ba53e0646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68052
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds, at least, without it :).
----
- pkgs/os-specific/linux/libnl/default.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
-index 2d42714403a7..b3ccda3b50d8 100644
---- a/pkgs/os-specific/linux/libnl/default.nix
-+++ b/pkgs/os-specific/linux/libnl/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, file, lib, fetchFromGitHub, fetchpatch, autoreconfHook, bison, flex, pkgconfig
-+{ stdenv, file, lib, fetchFromGitHub, autoreconfHook, bison, flex, pkgconfig
- , pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform, swig ? null, python}:
- 
- stdenv.mkDerivation rec {
-@@ -14,12 +14,6 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "bin" "dev" "out" "man" ] ++ lib.optional pythonSupport "py";
- 
--  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/gentoo/musl/48d2a28710ae40877fd3e178ead1fb1bb0baa62c/dev-libs/libnl/files/libnl-3.3.0_rc1-musl.patch";
--      sha256 = "0dd7xxikib201i99k2if066hh7gwf2i4ffckrjplq6lr206jn00r";
--    });
--
-   enableParallelBuilding = true;
- 
-   nativeBuildInputs = [ autoreconfHook bison flex pkgconfig file ]
+https://gitlab.gnome.org/GNOME/glib/-/tags/2.60.7
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68052
+base-commit: 29c120c065d03b000224872251bed93932d42412
