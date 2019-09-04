@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.60.6 -> 2.60.7
-Date: Wed, 04 Sep 2019 05:05:39 +0000
-Message-ID: <68052.r283377952@nixpkgs.nixlore.dev>
-In-Reply-To: <68052@nixpkgs.nixlore.dev>
-References: <68052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php73: 7.3.8 -> 7.3.9 (security)
+Date: Wed, 04 Sep 2019 05:24:33 +0000
+Message-ID: <68038.c527745312@nixpkgs.nixlore.dev>
+In-Reply-To: <68038@nixpkgs.nixlore.dev>
+References: <68038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68052#pullrequestreview-283377952
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68038#issuecomment-527745312
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine, I guess we can only find out if some rev-dependencies are affected by building all of them (Changelog looks like nothing should break)
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Yes, we should update the older minor-versions as well to their respective patch updates as well as backporting it all to stable
