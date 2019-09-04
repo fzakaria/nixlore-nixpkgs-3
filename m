@@ -1,55 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorgproto: 2018.4 -> 2019.1
-Date: Wed, 04 Sep 2019 00:56:32 +0000
-Message-ID: <68071.patch.1bbceb88fe72@nixpkgs.nixlore.dev>
-In-Reply-To: <68071@nixpkgs.nixlore.dev>
-References: <68071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libX11: 1.6.7 -> 1.6.8
+Date: Wed, 04 Sep 2019 00:59:29 +0000
+Message-ID: <68072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68071/commits/1bbceb88fe72b1f60c0deb5bd568857533b0aed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68072
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2019-June/003000.html
+###### Motivation for this change
 
-> This release boasts a bunch of cleanup work and a few new keysyms. No
-functional changes to any of the protocols.
+https://lists.x.org/archives/xorg-announce/2019-June/002997.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 38d175d04bcf..1965e5703e4d 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2679,11 +2679,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   xorgproto = callPackage ({ stdenv, pkgconfig, fetchurl, libXt }: stdenv.mkDerivation {
--    name = "xorgproto-2018.4";
-+    name = "xorgproto-2019.1";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = mirror://xorg/individual/proto/xorgproto-2018.4.tar.bz2;
--      sha256 = "180mqkp70i44rkmj430pmn9idssvffrgv4y5h19fm698a7h8bs7y";
-+      url = mirror://xorg/individual/proto/xorgproto-2019.1.tar.bz2;
-+      sha256 = "16yll1kaffnslik5sizlw3qrigj1gpsgfgyq6903g3mwdixamnm6";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 50c87b4dda04..adca6e581936 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -211,7 +211,7 @@ mirror://xorg/individual/lib/libXxf86dga-1.1.5.tar.bz2
- mirror://xorg/individual/lib/libXxf86misc-1.0.4.tar.bz2
- mirror://xorg/individual/lib/libXxf86vm-1.1.4.tar.bz2
- mirror://xorg/individual/lib/xtrans-1.4.0.tar.bz2
--mirror://xorg/individual/proto/xorgproto-2018.4.tar.bz2
-+mirror://xorg/individual/proto/xorgproto-2019.1.tar.bz2
- mirror://xorg/individual/util/gccmakedep-1.0.3.tar.bz2
- mirror://xorg/individual/util/imake-1.0.8.tar.bz2
- mirror://xorg/individual/util/lndir-1.0.3.tar.bz2
+GitHub: https://github.com/NixOS/nixpkgs/pull/68072
+base-commit: 29c120c065d03b000224872251bed93932d42412
