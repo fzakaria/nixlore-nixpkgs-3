@@ -1,37 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwts: 19.07.00 -> 19.08.00
-Date: Wed, 04 Sep 2019 00:36:21 +0000
-Message-ID: <68062.patch.0998d084c338@nixpkgs.nixlore.dev>
-In-Reply-To: <68062@nixpkgs.nixlore.dev>
-References: <68062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ell: 0.21 -> 0.22, iwd: 0.19 -> 0.20, add myself to maintainers
+Date: Wed, 04 Sep 2019 00:43:57 +0000
+Message-ID: <68063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68062/commits/0998d084c338a0407391f2eaaab03d1f42d9be31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68063
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fwts/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
-index 07252b8bc31f..b5df553a97c3 100644
---- a/pkgs/os-specific/linux/fwts/default.nix
-+++ b/pkgs/os-specific/linux/fwts/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fwts";
--  version = "19.07.00";
-+  version = "19.08.00";
- 
-   src = fetchzip {
--    url = "http://fwts.ubuntu.com/release/fwts-V${version}.tar.gz";
--    sha256 = "04h99ri3nzhxr2js2a04bcj6zm17zlybqzv528j6hr6v0pv5wn4p";
-+    url = "http://fwts.ubuntu.com/release/${pname}-V${version}.tar.gz";
-+    sha256 = "14v4vxvfsl008xalsmlhl9wh89xlrfffh3pky9m90flaizdzwyp4";
-     stripRoot = false;
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mic92 @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68063
+base-commit: 700cc56a0e7e1daf7410420ac66978ae3225fbb2
