@@ -1,37 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libusb1: 1.0.22 -> 1.0.23
-Date: Wed, 04 Sep 2019 00:46:27 +0000
-Message-ID: <68064.patch.12870938f0ef@nixpkgs.nixlore.dev>
-In-Reply-To: <68064@nixpkgs.nixlore.dev>
-References: <68064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acpid: 2.0.31 -> 2.0.32
+Date: Wed, 04 Sep 2019 00:47:15 +0000
+Message-ID: <68065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68064/commits/12870938f0eff87d9e480fb2d343e302d02e1b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68065
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libusb1/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index bc5ac43d55db..19a8025359a0 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (rec {
-   pname = "libusb";
--  version = "1.0.22";
-+  version = "1.0.23";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/libusb/${pname}-${version}.tar.bz2";
--    sha256 = "0mw1a5ss4alg37m6bd4k44v35xwrcwp5qm4s686q1nsgkbavkbkm";
-+    url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
-+    sha256 = "13dd2a9x290d1q8nb1lqiaf36grcvns5ripk5k2xm0lajmpc04fv";
-   };
- 
-   outputs = [ "out" "dev" ]; # get rid of propagating systemd closure
+https://sourceforge.net/p/acpid2/code/ci/36c92da71ea407a87f1d0321f7d7cc49421bfb75/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68065
+base-commit: 39d343929d0c64b2a68dd0f5e06cc81c4c220808
