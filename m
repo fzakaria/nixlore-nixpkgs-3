@@ -1,40 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] txr: 220 -> 224
-Date: Tue, 03 Sep 2019 23:53:35 +0000
-Message-ID: <68047.patch.93f7a4f8c110@nixpkgs.nixlore.dev>
-In-Reply-To: <68047@nixpkgs.nixlore.dev>
-References: <68047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netdata: 1.16.0 -> 1.17.0
+Date: Wed, 04 Sep 2019 00:06:40 +0000
+Message-ID: <68048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68047/commits/93f7a4f8c110dfbbae2c07b1272f4f93fafe517f
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68048
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.kylheku.com/cgit/txr/tree/RELNOTES?id=txr-224
-http://www.kylheku.com/cgit/txr/tree/RELNOTES?id=txr-223
-http://www.kylheku.com/cgit/txr/tree/RELNOTES?id=txr-222
-http://www.kylheku.com/cgit/txr/tree/RELNOTES?id=txr-221
----
- pkgs/tools/misc/txr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/txr/default.nix b/pkgs/tools/misc/txr/default.nix
-index f679131381f1..a71666b7acd5 100644
---- a/pkgs/tools/misc/txr/default.nix
-+++ b/pkgs/tools/misc/txr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "txr";
--  version = "220";
-+  version = "224";
- 
-   src = fetchurl {
-     url = "http://www.kylheku.com/cgit/txr/snapshot/${pname}-${version}.tar.bz2";
--    sha256 = "00jg1zhsqhi146xrh0bfb2czfgfw9i2xbpqwk3yh0n766wcm4ryd";
-+    sha256 = "10xz140i4sam9r7r8rz5mz5jbwal7xvaimzrb7lmisqsvby2qcw7";
-   };
- 
-   nativeBuildInputs = [ bison flex ];
+###### Motivation for this change
+Changelog: https://github.com/netdata/netdata/releases/tag/v1.17.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68048
+base-commit: 9dbda3eddf0be1e9c83877ae3929ab496a6688c6
