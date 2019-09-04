@@ -1,88 +1,37 @@
-From: "Andrei Lapshin" <alapshin@fastmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktorrent: 5.1.0 -> 5.1.2
-Date: Wed, 04 Sep 2019 05:16:42 +0000
-Message-ID: <68086.patch.3f0f7d505469@nixpkgs.nixlore.dev>
-In-Reply-To: <68086@nixpkgs.nixlore.dev>
-References: <68086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] platformio: 3.6.6 -> 4.0.3
+Date: Wed, 04 Sep 2019 06:20:17 +0000
+Message-ID: <68087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68086/commits/3f0f7d505469576d03bcf1800d98138b00811410
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68087
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update ktorrent from 5.1.0 to 5.1.2 and libktorrent from 2.1 to 2.1.1,
-remove already included patches
----
- .../networking/p2p/ktorrent/default.nix       | 22 ++-----------------
- .../libraries/libktorrent/default.nix         |  9 ++++----
- 2 files changed, 7 insertions(+), 24 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/p2p/ktorrent/default.nix b/pkgs/applications/networking/p2p/ktorrent/default.nix
-index 6dd2fc343550..535991312f1d 100644
---- a/pkgs/applications/networking/p2p/ktorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/ktorrent/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ktorrent";
--  version = "${libktorrent.mainVersion}.0";
-+  version = "${libktorrent.mainVersion}";
- 
-   src = fetchurl {
-     url    = "mirror://kde/stable/ktorrent/${libktorrent.mainVersion}/${pname}-${version}.tar.xz";
--    sha256 = "18w6qh09k84qpzaxxb76a4g59k4mx5wk897vqp1wwv80g0pqhmrw";
-+    sha256 = "0kwd0npxfg4mdh7f3xadd2zjlqalpb1jxk61505qpcgcssijf534";
-   };
- 
-   nativeBuildInputs = [ cmake kdoctools extra-cmake-modules ];
-@@ -22,24 +22,6 @@ stdenv.mkDerivation rec {
-     libktorrent taglib libgcrypt kplotting
-   ];
- 
--  patches = [
--    # Fix build with CMake 3.11
--    (fetchpatch {
--      url = "https://cgit.kde.org/ktorrent.git/patch/?id=672c5076de7e3a526d9bdbb484a69e9386bc49f8";
--      sha256 = "1cn4rnbhadrsxqx50fawpd747azskavbjraygr6s11rh1wbfrxid";
--    })
--
--    # Fix build against Qt 5.11
--    (fetchpatch {
--      url = "https://cgit.kde.org/ktorrent.git/patch/?id=7876857d204188016a135a25938d9f8530fba4e8";
--      sha256 = "1wnmfzkhf6y7fd0z2djwphs6i9lsg7fcrj8fqmbyi0j57dvl9gxl";
--    })
--    (fetchpatch {
--      url = "https://cgit.kde.org/ktorrent.git/patch/?id=36d112e56e56541d439326a267eb906da8b3ee60";
--      sha256 = "1d41pqniljhwqs6awa644s6ks0zwm9sr0hpfygc63wyxnpcrsw2y";
--    })
--  ];
--
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/libraries/libktorrent/default.nix b/pkgs/development/libraries/libktorrent/default.nix
-index 8b5f189a9e1e..04dabf14100c 100644
---- a/pkgs/development/libraries/libktorrent/default.nix
-+++ b/pkgs/development/libraries/libktorrent/default.nix
-@@ -4,14 +4,15 @@
- }:
- 
- let
--    mainVersion = "5.1";
-+  mainVersion = "5.1.2";
- 
- in stdenv.mkDerivation rec {
--  name = "libktorrent-2.1";
-+  pname = "libktorrent";
-+  version = "2.1.1";
- 
-   src = fetchurl {
--    url    = "mirror://kde/stable/ktorrent/${mainVersion}/${name}.tar.xz";
--    sha256 = "0vz2dwc4xd80q56g6r5bx5wqdl9fxcibxmw2irahqhbkxk7drvry";
-+    url    = "mirror://kde/stable/ktorrent/${mainVersion}/${pname}-${version}.tar.xz";
-+    sha256 = "0051zh8bb4p9wmcfn5ql987brhsaiw9880xdck7b5dm1a05mri2w";
-   };
- 
-   outputs = [ "out" "dev" ];
+Also move to py3. We have provisioning for overriding python packages which was needed for pio3, which is no longer the case as upstream fixed support for click v6, but I am leaving it in, in case we need another override again (likely).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mog @makefu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68087
+base-commit: 6df37c9aab85fb1494e2a106b5491a3fc1f7f278
