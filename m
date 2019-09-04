@@ -1,15 +1,16 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes: 1.14.3 -> 1.15.3 (with revert of module systemd dependencies)
-Date: Wed, 04 Sep 2019 15:55:21 +0000
-Message-ID: <67563.c527965601@nixpkgs.nixlore.dev>
-In-Reply-To: <67563@nixpkgs.nixlore.dev>
-References: <67563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix CVE-2019-15718
+Date: Wed, 04 Sep 2019 15:57:39 +0000
+Message-ID: <68032.c527966713@nixpkgs.nixlore.dev>
+In-Reply-To: <68032@nixpkgs.nixlore.dev>
+References: <68032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67563#issuecomment-527965601
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68032#issuecomment-527966713
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix the pname conflict.
+@NeQuissimus: that's not hijacking, it's perfectly on topic.  [The RFC](https://github.com/NixOS/rfcs/blob/master/rfcs/0026-staging-workflow.md#detailed-design) says:
+> `staging-next` is branched from `staging` and only fixes to stabilize **and security fixes** shall be delivered to this branch. This branch shall be merged into master when deemed of sufficiently high quality.
