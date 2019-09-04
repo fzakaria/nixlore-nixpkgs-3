@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PowerDNS builds broken
-Date: Wed, 04 Sep 2019 08:48:35 +0000
-Message-ID: <67601.c527806452@nixpkgs.nixlore.dev>
-In-Reply-To: <67601@nixpkgs.nixlore.dev>
-References: <67601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 2.4.1 -> 2.4.2
+Date: Wed, 04 Sep 2019 08:55:05 +0000
+Message-ID: <68055.r283469525@nixpkgs.nixlore.dev>
+In-Reply-To: <68055@nixpkgs.nixlore.dev>
+References: <68055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67601#issuecomment-527806452
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68055#pullrequestreview-283469525
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think @andir was changing it from `openssl` to `libressl` because some crypto algorithm where not implemented in `openssl`.
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
+leaf package
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/68055
+1 package were build:
+bear
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
