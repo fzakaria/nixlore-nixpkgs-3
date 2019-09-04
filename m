@@ -1,53 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadow: 4.6 -> 4.7
-Date: Wed, 04 Sep 2019 01:08:56 +0000
-Message-ID: <68078.patch.ea04f6a71896@nixpkgs.nixlore.dev>
-In-Reply-To: <68078@nixpkgs.nixlore.dev>
-References: <68078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nsd: 4.2.1 -> 4.2.2
+Date: Wed, 04 Sep 2019 01:12:21 +0000
+Message-ID: <68079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68078/commits/ea04f6a71896facc185ddca72e6960a6eb4f425f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68079
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shadow-maint/shadow/releases/tag/4.7
----
- pkgs/os-specific/linux/shadow/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-index b4c5c0bac841..1a38b804888a 100644
---- a/pkgs/os-specific/linux/shadow/default.nix
-+++ b/pkgs/os-specific/linux/shadow/default.nix
-@@ -19,13 +19,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "shadow";
--  version = "4.6";
-+  version = "4.7";
- 
-   src = fetchFromGitHub {
-     owner = "shadow-maint";
-     repo = "shadow";
-     rev = version;
--    sha256 = "1llcv77lvpc4h3rgww9ms736kbdisiylcr2z02863f41afxbwl82";
-+    sha256 = "0a7g9k83igfid8pybqpk6fracmz2q021isn2by3994p4hhh3s327";
-   };
- 
-   buildInputs = stdenv.lib.optional (pam != null && stdenv.isLinux) pam;
-@@ -38,13 +38,6 @@ stdenv.mkDerivation rec {
-       # Obtain XML resources from XML catalog (patch adapted from gtk-doc)
-       ./respect-xml-catalog-files-var.patch
-       dots_in_usernames
--
--      # Check for correct DocBook version during configure
--      # https://github.com/shadow-maint/shadow/pull/162
--      (fetchpatch {
--        url = "https://github.com/shadow-maint/shadow/commit/47797ca6654f79e3de854a6c69db2bdb0516db08.patch";
--        sha256 = "1zn8f6fd26gj5sh60099xqc7mjwgbbkkic5xfigvxa4b90vm8fd7";
--      })
-     ];
- 
-   # The nix daemon often forbids even creating set[ug]id files.
+https://www.nlnetlabs.nl/news/2019/Aug/19/nsd-4.2.2-released/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @hrdinka
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68079
+base-commit: 29c120c065d03b000224872251bed93932d42412
