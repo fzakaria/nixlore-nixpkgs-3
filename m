@@ -1,17 +1,21 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for wrapQtAppsHook
-Date: Wed, 04 Sep 2019 10:59:23 +0000
-Message-ID: <65399.c527851422@nixpkgs.nixlore.dev>
-In-Reply-To: <65399@nixpkgs.nixlore.dev>
-References: <65399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sympa: init at 6.2.52 + NixOS module
+Date: Wed, 04 Sep 2019 14:24:59 +0000
+Message-ID: <65397.c527924648@nixpkgs.nixlore.dev>
+In-Reply-To: <65397@nixpkgs.nixlore.dev>
+References: <65397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-527851422
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65397#issuecomment-527924648
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this should be removed.
-
-So do I, that was the primary motivation introducing `wrapQtAppsHook`.
+Changes:
+* added `githubId`
+* replace nested `types.either` with `types.oneOf`
+* revert `passwordFile` to `types.path`
+* use tmpfiles for creating `dataDir`
+* use tmpfiles for static web content (database password is still handled in `preStart`)
+* for `settingsFile`, make tmpfiles do copies instead of symlinks since Sympa doesn't seem to handle symlinks well
