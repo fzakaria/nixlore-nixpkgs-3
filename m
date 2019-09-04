@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.matplotlib: unmark as broken
-Date: Wed, 04 Sep 2019 19:03:53 +0000
-Message-ID: <68102.merged.1567623833@nixpkgs.nixlore.dev>
-In-Reply-To: <68102@nixpkgs.nixlore.dev>
-References: <68102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-rotate-key: 1.0.4 -> 1.0.6
+Date: Wed, 04 Sep 2019 19:23:15 +0000
+Message-ID: <68090.c528047078@nixpkgs.nixlore.dev>
+In-Reply-To: <68090@nixpkgs.nixlore.dev>
+References: <68090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68102
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68090#issuecomment-528047078
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as dd7d209e04ed318e9642d1dead34f27e91a44434.
+@GrahamcOfBorg build aws-rotate-key
