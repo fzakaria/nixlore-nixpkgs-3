@@ -1,31 +1,37 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mkdocs: don't end description with a dot
-Date: Wed, 04 Sep 2019 17:27:28 +0000
-Message-ID: <68113.patch.fb9af148ec65@nixpkgs.nixlore.dev>
-In-Reply-To: <68113@nixpkgs.nixlore.dev>
-References: <68113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/manual: Fix build after broken Ceph release note
+Date: Wed, 04 Sep 2019 17:34:11 +0000
+Message-ID: <68114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68113/commits/fb9af148ec65b4918035963467a57dd89ad84087
-X-GitHub-Login: rkoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68114
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/documentation/mkdocs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/documentation/mkdocs/default.nix b/pkgs/development/tools/documentation/mkdocs/default.nix
-index 2329074378ea..e9e116280a03 100644
---- a/pkgs/development/tools/documentation/mkdocs/default.nix
-+++ b/pkgs/development/tools/documentation/mkdocs/default.nix
-@@ -36,7 +36,7 @@ buildPythonApplication rec {
-   ];
- 
-   meta = with stdenv.lib; {
--    description = "Project documentation with Markdown / static website generator.";
-+    description = "Project documentation with Markdown / static website generator";
-     longDescription = ''
-       MkDocs is a fast, simple and downright gorgeous static site generator that's
-       geared towards building project documentation. Documentation source files
+You break it, you fix it -- manual builds again now.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68114
+base-commit: 7ff619f4408ffeabacab2f8913299663a69726c1
