@@ -1,15 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terranix: init at 2.1.1
-Date: Wed, 04 Sep 2019 03:51:20 +0000
-Message-ID: <68019.c527728069@nixpkgs.nixlore.dev>
-In-Reply-To: <68019@nixpkgs.nixlore.dev>
-References: <68019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] README.md: improve content
+Date: Wed, 04 Sep 2019 04:11:57 +0000
+Message-ID: <67962.rc320565425@nixpkgs.nixlore.dev>
+In-Reply-To: <67962.rc320348090@nixpkgs.nixlore.dev>
+References: <67962@nixpkgs.nixlore.dev> <67962.rc320348090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68019#issuecomment-527728069
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67962#discussion_r320565425
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrVanDalo I'm afraid so, yes. Basically, Hydra will refuse to do any IFD. Fetching your repo requires making a derivation (ie. fetchFrom...) so there is no way around it. The Nix must live in nixpkgs.
+> diff --git a/README.md b/README.md
+> @@ -1,48 +1,115 @@
+> [...]
+> +by over 300 people.
+> +
+> +Community contributions are always welcome through GitHub Issues and
+> +Pull Requests. When pull requests are made, our tooling automation bot,
+> +[OfBorg](https://github.com/NixOS/ofborg) will perform various checks
+> +to help ensure expression quality.
+> +
+> +The *Nixpkgs manintainers* are people who have assigned themselves to
+
+Thanks; fixed.
