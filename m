@@ -1,42 +1,22 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk: 2.24.3 -> 2.24.4 (security!)
-Date: Wed, 04 Sep 2019 00:23:51 +0000
-Message-ID: <68054.patch.04ddfc59b488@nixpkgs.nixlore.dev>
-In-Reply-To: <68054@nixpkgs.nixlore.dev>
-References: <68054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.2.11 -> 2.2.12 (security!)
+Date: Wed, 04 Sep 2019 00:25:24 +0000
+Message-ID: <68040.rc320529644@nixpkgs.nixlore.dev>
+In-Reply-To: <68040.patch.370b3cc34f1f@nixpkgs.nixlore.dev>
+References: <68040@nixpkgs.nixlore.dev> <68040.patch.370b3cc34f1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68054/commits/04ddfc59b488e7897202f082bade861e52f11d12
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68040#discussion_r320529644
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2019/08/28/webkitgtk2.24.4-released.html
-https://webkitgtk.org/security/WSA-2019-0004.html
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+> @@ -12,15 +12,15 @@ stdenv.mkDerivation rec {
+>    pname = "cups";
+>  
+>    # After 2.2.6, CUPS requires headers only available in macOS 10.12+
+> -  version = if stdenv.isDarwin then "2.2.6" else "2.2.11";
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 71b30960bacd..55acbee69e9f 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -15,7 +15,7 @@ assert stdenv.isDarwin -> !enableGtk2Plugins;
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.24.3";
-+  version = "2.24.4";
- 
-   meta = {
-     description = "Web content rendering engine, GTK+ port";
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "0lbcrw5axwrbrajxq7fqywfyh0djqi23ynzb5wi5ghw2grnp83cl";
-+    sha256 = "1n3x5g1z6rg9n1ssna7wi0z6zlprjm4wzk544v14wqi6q0lv2s46";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+Shouldn't we start marking cups as insecure on darwin?
