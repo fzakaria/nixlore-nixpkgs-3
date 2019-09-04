@@ -1,49 +1,31 @@
-From: "Roland Freikamp" <rk@simple-is-better.org>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mkdocs: update meta-information, set myself as maintainer
-Date: Wed, 04 Sep 2019 17:27:27 +0000
-Message-ID: <68113.patch.2be1defafdd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mkdocs: don't end description with a dot
+Date: Wed, 04 Sep 2019 17:27:28 +0000
+Message-ID: <68113.patch.fb9af148ec65@nixpkgs.nixlore.dev>
 In-Reply-To: <68113@nixpkgs.nixlore.dev>
 References: <68113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68113/commits/2be1defafdd6b33dd00e50e73631db69eff6e9ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68113/commits/fb9af148ec65b4918035963467a57dd89ad84087
 X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/documentation/mkdocs/default.nix        | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/development/tools/documentation/mkdocs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/documentation/mkdocs/default.nix b/pkgs/development/tools/documentation/mkdocs/default.nix
-index 5f3dff95e358..2329074378ea 100644
+index 2329074378ea..e9e116280a03 100644
 --- a/pkgs/development/tools/documentation/mkdocs/default.nix
 +++ b/pkgs/development/tools/documentation/mkdocs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python, fetchFromGitHub }:
-+{ stdenv, lib, python, fetchFromGitHub }:
- 
- with python.pkgs;
- 
-@@ -35,9 +35,18 @@ buildPythonApplication rec {
-     backports_tempfile
+@@ -36,7 +36,7 @@ buildPythonApplication rec {
    ];
  
--  meta = {
-+  meta = with stdenv.lib; {
-+    description = "Project documentation with Markdown / static website generator.";
-+    longDescription = ''
-+      MkDocs is a fast, simple and downright gorgeous static site generator that's
-+      geared towards building project documentation. Documentation source files
-+      are written in Markdown, and configured with a single YAML configuration file.
-+      
-+      MkDocs can also be used to generate general-purpose Websites.
-+    '';
-     homepage = http://mkdocs.org/;
--    description = "Project documentation with Markdown";
-     license = lib.licenses.bsd2;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.rkoe ];
-   };
- }
+   meta = with stdenv.lib; {
+-    description = "Project documentation with Markdown / static website generator.";
++    description = "Project documentation with Markdown / static website generator";
+     longDescription = ''
+       MkDocs is a fast, simple and downright gorgeous static site generator that's
+       geared towards building project documentation. Documentation source files
