@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evtest: 1.33 -> 1.34
-Date: Wed, 04 Sep 2019 06:00:45 +0000
-Message-ID: <68039.c527754070@nixpkgs.nixlore.dev>
-In-Reply-To: <68039@nixpkgs.nixlore.dev>
-References: <68039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Setup hook to make Exec= paths absolute in desktop files
+Date: Wed, 04 Sep 2019 06:15:18 +0000
+Message-ID: <68035.r283394992@nixpkgs.nixlore.dev>
+In-Reply-To: <68035@nixpkgs.nixlore.dev>
+References: <68035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68039#issuecomment-527754070
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035#pullrequestreview-283394992
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: exi <exi@users.noreply.github.com>
