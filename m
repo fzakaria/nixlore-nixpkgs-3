@@ -1,37 +1,52 @@
-From: "rkoe" <rkoe@users.noreply.github.com>
+From: "Roland Freikamp" <rk@simple-is-better.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] litmus: init at 0.13
-Date: Wed, 04 Sep 2019 18:48:24 +0000
-Message-ID: <68118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] litmus: init at 0.13
+Date: Wed, 04 Sep 2019 18:48:25 +0000
+Message-ID: <68118.patch.9bd1ad095ecc@nixpkgs.nixlore.dev>
+In-Reply-To: <68118@nixpkgs.nixlore.dev>
+References: <68118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68118/commits/9bd1ad095ecc45bde85c06413a354b67586333e5
 X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add litmus (a WebDAV server comliance tester) to Nix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rkoe
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68118
-base-commit: 2245bc0618b898953ba99939583292b77303872f
+ pkgs/tools/networking/litmus/default.nix | 27 ++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/networking/litmus/default.nix
+
+diff --git a/pkgs/tools/networking/litmus/default.nix b/pkgs/tools/networking/litmus/default.nix
+new file mode 100644
+index 000000000000..f1b8a2c1ce49
+--- /dev/null
++++ b/pkgs/tools/networking/litmus/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchurl, openssl }:
++
++stdenv.mkDerivation rec {
++  version = "0.13";
++  name = "litmus-${version}";
++
++  src = fetchurl {
++    url = "http://webdav.org/neon/litmus/${name}.tar.gz";
++    sha256 = "09d615958121706444db67e09c40df5f753ccf1fa14846fdeb439298aa9ac3ff";
++  };
++
++  buildInputs = [ openssl ];
++  configureFlags = [ "--with-ssl" ];
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    description = "WebDAV server protocol compliance test suite";
++    long_description = ''
++      litmus is a WebDAV server test suite, which aims to test whether a server
++      is compliant with the WebDAV protocol as specified in RFC2518.
++    '';
++    homepage = "http://webdav.org/neon/litmus/";
++    license = [ lib.licenses.gpl2 lib.licenses.lgpl2 ];
++    platforms = platforms.unix;
++    maintainers = [ maintainers.rkoe ];
++  };
++}
