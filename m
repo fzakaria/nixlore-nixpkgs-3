@@ -1,13 +1,13 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.trezor_agent: adding buildInputs required for GPG
-Date: Wed, 04 Sep 2019 07:22:07 +0000
-Message-ID: <67988.rc320607431@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2019 07:23:37 +0000
+Message-ID: <67988.rc320607942@nixpkgs.nixlore.dev>
 In-Reply-To: <67988.rc320492463@nixpkgs.nixlore.dev>
 References: <67988@nixpkgs.nixlore.dev> <67988.rc320492463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67988#discussion_r320607431
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67988#discussion_r320607942
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedBuildInputs = [ trezor libagent ecdsa ed25519 mnemonic keepkey semver ];
 > +  propagatedBuildInputs = [ trezor libagent ecdsa ed25519 mnemonic keepkey semver wheel pinentry ];
 
-For some reason, this one fails at run time.
+interesting to need to use it at runtime.... but if that's the case, then disregard :)
