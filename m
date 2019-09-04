@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: pname, 4.17 -> 4.17.1
-Date: Wed, 04 Sep 2019 10:19:50 +0000
-Message-ID: <68043.merged.1567592390@nixpkgs.nixlore.dev>
-In-Reply-To: <68043@nixpkgs.nixlore.dev>
-References: <68043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixfmt: init at 0.3.0 from haskellPackages
+Date: Wed, 04 Sep 2019 10:36:04 +0000
+Message-ID: <68013.merged.1567593364@nixpkgs.nixlore.dev>
+In-Reply-To: <68013@nixpkgs.nixlore.dev>
+References: <68013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68043
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68013
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29fedc99d24ee4998615a28f6f9630c1b676c0ec.
+Merged into master as 3dd112c97e242d9ae7910178e1e1c62febfb6819.
