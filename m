@@ -1,37 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pngquant: 2.12.1 -> 2.12.5
-Date: Wed, 04 Sep 2019 01:30:32 +0000
-Message-ID: <68082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pngquant: 2.12.1 -> 2.12.5
+Date: Wed, 04 Sep 2019 01:30:33 +0000
+Message-ID: <68082.patch.21c0acbd802f@nixpkgs.nixlore.dev>
+In-Reply-To: <68082@nixpkgs.nixlore.dev>
+References: <68082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68082/commits/21c0acbd802f7bc054bc9a4fa341b82df7e5689a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Looks like libimagequant is already at 2.12.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68082
-base-commit: 65000c0ff8f31b982c59fd65ab5421251239df4c
+ pkgs/tools/graphics/pngquant/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/pngquant/default.nix b/pkgs/tools/graphics/pngquant/default.nix
+index b519733f964d..51be6afd102e 100644
+--- a/pkgs/tools/graphics/pngquant/default.nix
++++ b/pkgs/tools/graphics/pngquant/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pngquant";
+-  version = "2.12.1";
++  version = "2.12.5";
+ 
+   src = fetchFromGitHub {
+     owner = "pornel";
+     repo = "pngquant";
+     rev = version;
+-    sha256 = "0jdvry3kvmmxcgwf5a3zbfz0idl6yl3700ag7pf8sk4lg4qp0llp";
++    sha256 = "0sq398iv5cacblz6pb4j2hn16cnszsbkahikdpfq84rb9bj0ya40";
+     fetchSubmodules = true;
+   };
+ 
