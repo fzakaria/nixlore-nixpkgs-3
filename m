@@ -1,30 +1,15 @@
-From: "ihnorton" <ihnorton@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
-Date: Wed, 04 Sep 2019 16:53:48 +0000
-Message-ID: <67187.c527989584@nixpkgs.nixlore.dev>
-In-Reply-To: <67187@nixpkgs.nixlore.dev>
-References: <67187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2: update create-amis script
+Date: Wed, 04 Sep 2019 16:54:34 +0000
+Message-ID: <67088.c527989842@nixpkgs.nixlore.dev>
+In-Reply-To: <67088@nixpkgs.nixlore.dev>
+References: <67088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-527989584
-X-GitHub-Login: ihnorton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67088#issuecomment-527989842
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, just to note, the following patch allows the package build to complete successfully for me:
-```
-diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
-index 3c0a4d02c9e..0cb4108486e 100644
---- a/pkgs/development/libraries/tiledb/default.nix
-+++ b/pkgs/development/libraries/tiledb/default.nix
-@@ -36,6 +36,8 @@ stdenv.mkDerivation {
- 
-   makeTarget = "tiledb";
- 
-+  installTargets = "install-tiledb";
-+
-   nativeBuildInputs = [clang-tools cmake doxygen  gtest];
- 
-   buildInputs = [ catch2 zlib lz4 bzip2 zstd spdlog_0 tbb openssl boost libpqxx python ];
-```
+Closing as #62042 is merged already.
