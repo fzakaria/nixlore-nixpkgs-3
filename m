@@ -1,23 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruby_2_3: remove
-Date: Wed, 04 Sep 2019 16:09:48 +0000
-Message-ID: <68030.rc320847298@nixpkgs.nixlore.dev>
-In-Reply-To: <68030.patch.fc9601bb009b@nixpkgs.nixlore.dev>
-References: <68030@nixpkgs.nixlore.dev> <68030.patch.fc9601bb009b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
+Date: Wed, 04 Sep 2019 16:40:30 +0000
+Message-ID: <68020.c527984671@nixpkgs.nixlore.dev>
+In-Reply-To: <68020@nixpkgs.nixlore.dev>
+References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68030#discussion_r320847298
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#issuecomment-527984671
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -303,8 +303,8 @@ mapAliases ({
->    rssglx = rss-glx; #added 2015-03-25
->    ruby_2_0_0 = throw "deprecated 2018-0213: use a newer version of ruby";
->    ruby_2_1_0 = throw "deprecated 2018-0213: use a newer version of ruby";
-> -  ruby_2_2_9 = throw "deprecated 2018-0213: use ruby_2_2 instead";
-> -  ruby_2_3_6 = throw "deprecated 2018-0213: use ruby_2_3 instead";
+Great work!
 
-can you also add ruby_2_3 in there?
+Can we have the search box in the header like this?
+
+![Screenshot from 2019-09-04 18-38-28](https://user-images.githubusercontent.com/91113/64274321-6ec9fb00-cf43-11e9-9820-49228d2c9296.png)
