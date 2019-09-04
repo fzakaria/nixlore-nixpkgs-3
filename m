@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercollider: 3.10.2 -> 3.10.3
-Date: Wed, 04 Sep 2019 00:35:40 +0000
-Message-ID: <68002.merged.1567557340@nixpkgs.nixlore.dev>
-In-Reply-To: <68002@nixpkgs.nixlore.dev>
-References: <68002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] systemd: fix CVE-2019-15718
+Date: Wed, 04 Sep 2019 00:41:15 +0000
+Message-ID: <68033.c527692574@nixpkgs.nixlore.dev>
+In-Reply-To: <68033@nixpkgs.nixlore.dev>
+References: <68033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68002
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68033#issuecomment-527692574
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39d343929d0c64b2a68dd0f5e06cc81c4c220808.
+I updated the staging-19.03 branch and merged this in there already. We can either go ahead and close this PR or at some point just merge it into 19.03 if we decide this has to land faster/earlier.
