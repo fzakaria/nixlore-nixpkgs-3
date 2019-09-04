@@ -1,19 +1,37 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go 1.12 -> 1.13
-Date: Wed, 04 Sep 2019 15:22:52 +0000
-Message-ID: <68101.c527951051@nixpkgs.nixlore.dev>
-In-Reply-To: <68101@nixpkgs.nixlore.dev>
-References: <68101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fflas-ffpack: 2.4.0 -> 2.4.3
+Date: Wed, 04 Sep 2019 15:35:10 +0000
+Message-ID: <68108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68101#issuecomment-527951051
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68108
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was working on getting this update in this morning but I have a build failure that I haven't had time to look into yet.
+###### Motivation for this change
 
-I suggest we incorporate some of the stylistic changes (namely the `skipTest` function), the SSL patch and the changelog entry from my branch: https://github.com/adisbladis/nixpkgs/tree/go_1_13.
+Required by the next sage version.
 
-edit: My build failure seems hardware dependent. I cannot reproduce it on my Intel i7-7500U based laptop but can on the AMD Epyc 7401p I attempted the build on first. :S
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68108
+base-commit: e3fbbb1d108988069383a78f424463e6be087707
