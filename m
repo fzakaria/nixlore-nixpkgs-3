@@ -1,19 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskell: 1.6.0 -> 1.6.1
-Date: Wed, 04 Sep 2019 08:36:41 +0000
-Message-ID: <68053.r283458506@nixpkgs.nixlore.dev>
-In-Reply-To: <68053@nixpkgs.nixlore.dev>
-References: <68053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.trezor_agent: adding buildInputs required for GPG
+Date: Wed, 04 Sep 2019 08:44:27 +0000
+Message-ID: <67988.rc320641053@nixpkgs.nixlore.dev>
+In-Reply-To: <67988.rc320492463@nixpkgs.nixlore.dev>
+References: <67988@nixpkgs.nixlore.dev> <67988.rc320492463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68053#pullrequestreview-283458506
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67988#discussion_r320641053
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/trezor_agent/default.nix b/pkgs/development/python-modules/trezor_agent/default.nix
+> @@ -19,13 +21,13 @@ buildPythonPackage rec{
+>      sha256 = "e82bf000c1178b1a7612f2a90487eb34c6234d2edb15dc8e310ad875d8298690";
+>    };
+>  
+> -  propagatedBuildInputs = [ trezor libagent ecdsa ed25519 mnemonic keepkey semver ];
+> +  propagatedBuildInputs = [ trezor libagent ecdsa ed25519 mnemonic keepkey semver wheel pinentry ];
 
-LGTM
+Indeed, pretty odd.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+/cc @romanz as upstream.
