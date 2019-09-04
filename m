@@ -1,35 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 1.16.0 -> 1.17.0
-Date: Wed, 04 Sep 2019 01:14:30 +0000
-Message-ID: <68048.r283334267@nixpkgs.nixlore.dev>
-In-Reply-To: <68048@nixpkgs.nixlore.dev>
-References: <68048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: Fix #65564
+Date: Wed, 04 Sep 2019 01:14:35 +0000
+Message-ID: <67968.rc320537731@nixpkgs.nixlore.dev>
+In-Reply-To: <67968.patch.b52dfd300709@nixpkgs.nixlore.dev>
+References: <67968@nixpkgs.nixlore.dev> <67968.patch.b52dfd300709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68048#pullrequestreview-283334267
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67968#discussion_r320537731
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+> @@ -79,6 +79,17 @@ in stdenv.mkDerivation {
+>  
+>    patches =
+>       optional enableHardening ./hardened.patch
+> +     # When hardering is enabled, we cannot use wrapQtApp to ensure that VirtualBoxVM sees
 
-`nix-review` passes on NixOS
-diff LGTM
-executable seems to work
-leaf package
-
-Outside the scope of this PR, but the default behavior seems odd
+```suggestion
+     # When hardening is enabled, we cannot use wrapQtApp to ensure that VirtualBoxVM sees
 ```
-$ ./results/netdata/bin/netdata
-2019-09-03 18:12:16: netdata INFO  : MAIN : CONFIG: cannot load user config '/etc/netdata/netdata.conf'. Will try the stock version.
-2019-09-03 18:12:16: netdata INFO  : MAIN : CONFIG: cannot load stock config '/nix/store/ill6s9gjjj817vnvvna9c6x6csjpd3kc-netdata-1.17.0/lib/netdata/conf.d/netdata.conf'. Running with internal defaults.
-2019-09-03 18:12:16: netdata FATAL : MAIN :Cannot cd to directory '/etc/netdata' # : No such file or directory
-
-2019-09-03 18:12:16: netdata INFO  : MAIN : EXIT: netdata prepares to exit with code 1...
-2019-09-03 18:12:16: netdata INFO  : MAIN : EXIT: cleaning up the database...
-2019-09-03 18:12:16: netdata INFO  : MAIN : Cleaning up database [0 hosts(s)]...
-2019-09-03 18:12:16: netdata INFO  : MAIN : EXIT: all done - netdata is now exiting - bye bye...
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
