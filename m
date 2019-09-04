@@ -1,32 +1,35 @@
-From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elan: does not keep interpreter alive through nix gc
-Date: Mon, 14 Dec 2026 07:58:11 +0000
-Message-ID: <323961.c7691642166@nixpkgs.nixlore.dev>
-In-Reply-To: <323961@nixpkgs.nixlore.dev>
-References: <323961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vnstat: 2.3 -> 2.4
+Date: Wed, 04 Sep 2019 00:26:14 +0000
+Message-ID: <68056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323961#issuecomment-7691642166
-X-GitHub-Login: Coda-Coda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68056
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I believe this is still an issue. I recently garbage-collected and then noticed `lake build` wasn't working.
+###### Motivation for this change
 
-As a temporary fix (per toolchain version), uninstalling that version of the toolchain fixes the issue, with `lake build` then triggering a reinstall of the toolchain (and presumably `patchelf`ing the downloaded binary again).
+###### Things done
 
-This is what I observed shortly after deleting old generations and garbage-collecting:
-```
-$ lake build
-error: command failed: 'lake'
-info: caused by: No such file or directory (os error 2)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-$ elan toolchain uninstall leanprover/lean4:v4.28.0
-info: uninstalling toolchain 'leanprover/lean4:v4.28.0'
-info: toolchain 'leanprover/lean4:v4.28.0' uninstalled
+###### Notify maintainers
 
-$ lake build
-info: downloading https://releases.lean-lang.org/lean4/v4.28.0/lean-4.28.0-linux.tar.zst
-... # The build succeeds
-```
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68056
+base-commit: 9dbda3eddf0be1e9c83877ae3929ab496a6688c6
