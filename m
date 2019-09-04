@@ -1,35 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bear: 2.4.1 -> 2.4.2
-Date: Wed, 04 Sep 2019 00:25:27 +0000
-Message-ID: <68055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bear: 2.4.1 -> 2.4.2
+Date: Wed, 04 Sep 2019 00:25:28 +0000
+Message-ID: <68055.patch.c194eac244d4@nixpkgs.nixlore.dev>
+In-Reply-To: <68055@nixpkgs.nixlore.dev>
+References: <68055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68055/commits/c194eac244d45c01a17aa97921185a9b9e37cabf
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68055
-base-commit: 9dbda3eddf0be1e9c83877ae3929ab496a6688c6
+ pkgs/development/tools/build-managers/bear/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/bear/default.nix b/pkgs/development/tools/build-managers/bear/default.nix
+index c095f8c695c4..ec1577c51079 100644
+--- a/pkgs/development/tools/build-managers/bear/default.nix
++++ b/pkgs/development/tools/build-managers/bear/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bear";
+-  version = "2.4.1";
++  version = "2.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "rizsotto";
+-    repo = "Bear";
++    repo = pname;
+     rev = version;
+-    sha256 = "0fqhhavyz9ddjc3wgb2ng47bfgk1q4w5bwah74nsa02k8r22pbch";
++    sha256 = "1w1kyjzvvy5lj16kn3yyf7iil2cqlfkszi8kvagql7f5h5l6w9b1";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
