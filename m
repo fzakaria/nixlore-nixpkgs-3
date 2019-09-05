@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: don't break if `builtins.trace` is used in `<nixos-config>`
-Date: Thu, 05 Sep 2019 07:41:07 +0000
-Message-ID: <68121.c528241332@nixpkgs.nixlore.dev>
-In-Reply-To: <68121@nixpkgs.nixlore.dev>
-References: <68121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.4.3 -> 0.5.0
+Date: Thu, 05 Sep 2019 08:01:35 +0000
+Message-ID: <68124.c528248489@nixpkgs.nixlore.dev>
+In-Reply-To: <68124@nixpkgs.nixlore.dev>
+References: <68124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68121#issuecomment-528241332
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68124#issuecomment-528248489
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To provide a meaningful output if one of the evaluations fail (e.g. due to an evaluation error).
+@mmahut  Thanks for the review!
+It built on aarch64-linux and I could build it successfully on my local NixOS (x86_64).
+
+Let's try to build it again on x86_64-linux.
+@GrahamcOfBorg build eksctl
