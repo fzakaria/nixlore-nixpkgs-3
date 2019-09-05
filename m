@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Support socket activated session dbus
-Date: Thu, 05 Sep 2019 21:45:36 +0000
-Message-ID: <67942.r284559718@nixpkgs.nixlore.dev>
-In-Reply-To: <67942@nixpkgs.nixlore.dev>
-References: <67942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes: 1.14.3 -> 1.15.3 (with revert of module systemd dependencies)
+Date: Thu, 05 Sep 2019 21:54:08 +0000
+Message-ID: <67563.c528604910@nixpkgs.nixlore.dev>
+In-Reply-To: <67563@nixpkgs.nixlore.dev>
+References: <67563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942#pullrequestreview-284559718
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67563#issuecomment-528604910
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+https://discourse.nixos.org/t/kubernetes-using-multiple-nodes-with-latest-unstable/3936/3
