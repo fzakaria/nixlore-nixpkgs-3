@@ -1,38 +1,66 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.requests-mock: 1.5.2 -> 1.7.0
-Date: Thu, 05 Sep 2019 20:01:33 +0000
-Message-ID: <68167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.purl: init at 1.5
+Date: Thu, 05 Sep 2019 20:01:34 +0000
+Message-ID: <68167.patch.04c2622d0713@nixpkgs.nixlore.dev>
+In-Reply-To: <68167@nixpkgs.nixlore.dev>
+References: <68167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68167/commits/04c2622d07139a26fcbbb33df64683838796ab2b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was out-of-date on repology.
-
-Added a meta portion to it while i was at it
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68167
-base-commit: 0213ccf6243a63c34b72e6a2ef4d9140a4d86540
+ .../python-modules/purl/default.nix           | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/purl/default.nix
+
+diff --git a/pkgs/development/python-modules/purl/default.nix b/pkgs/development/python-modules/purl/default.nix
+new file mode 100644
+index 000000000000..43fd5b71ca6c
+--- /dev/null
++++ b/pkgs/development/python-modules/purl/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, nose
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "purl";
++  version = "1.5";
++
++  src = fetchFromGitHub {
++    owner = "codeinthehole";
++    repo = "purl";
++    rev = version;
++    sha256 = "0vi7xdm2xc1rbqrz5jwpr7x7dnkcrbjf1mb4w1q2c2f8jca0kk0g";
++  };
++
++  propagatedBuildInputs = [ six ];
++
++  checkInputs = [ nose ];
++
++  meta = with lib; {
++    description = "Immutable URL class for easy URL-building and manipulation";
++    homepage = "https://github.com/codeinthehole/purl";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5064efa558b0..1c40313f70ba 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -839,6 +839,8 @@ in {
+ 
+   pure-python-adb-homeassistant = callPackage ../development/python-modules/pure-python-adb-homeassistant { };
+ 
++  purl = callPackage ../development/python-modules/purl { };
++
+   pymystem3 = callPackage ../development/python-modules/pymystem3 { };
+ 
+   pymysql = callPackage ../development/python-modules/pymysql { };
