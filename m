@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.60.6 -> 2.60.7
-Date: Thu, 05 Sep 2019 01:55:09 +0000
-Message-ID: <68052.merged.1567648509@nixpkgs.nixlore.dev>
-In-Reply-To: <68052@nixpkgs.nixlore.dev>
-References: <68052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txr: 220 -> 224
+Date: Thu, 05 Sep 2019 01:55:33 +0000
+Message-ID: <68047.merged.1567648533@nixpkgs.nixlore.dev>
+In-Reply-To: <68047@nixpkgs.nixlore.dev>
+References: <68047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68047
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8fdb4c283630aebf8ed32759787718147bacbe99.
+Merged into master as 222307978c554bd81d0a60f96cbd55fb4b5689af.
