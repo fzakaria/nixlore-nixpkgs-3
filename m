@@ -1,39 +1,47 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: 1.10.1 -> 1.11.0
-Date: Thu, 05 Sep 2019 15:07:46 +0000
-Message-ID: <68142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: 1.10.1 -> 1.11.0
+Date: Thu, 05 Sep 2019 15:07:47 +0000
+Message-ID: <68142.patch.6574c6769efa@nixpkgs.nixlore.dev>
+In-Reply-To: <68142@nixpkgs.nixlore.dev>
+References: <68142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68142/commits/6574c6769efa024158fdf156a3943b23f6171516
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sascha Grunert <sgrunert@suse.com>
-
-###### Motivation for this change
-
-Update buildah to the latest version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Profpatsch @vdemeester
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68142
-base-commit: a7c12f59f8a4e4589cb3657b86f7221deb41cb58
+ pkgs/development/tools/buildah/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 317186ea3e0e..41ff7d3552ba 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -3,13 +3,13 @@
+ }:
+ 
+ let
+-  version = "1.10.1";
++  version = "1.11.0";
+ 
+   src = fetchFromGitHub {
+     rev    = "v${version}";
+     owner  = "containers";
+     repo   = "buildah";
+-    sha256 = "0dki2v8j2jzbw49sdzcyjqbalbh70m0lgzrldgj6cc92mj896pxk";
++    sha256 = "114dmjqacz5hairl1s8qhndzr52lcvh99g565cq5ydscblnzpw1b";
+   };
+ 
+   goPackagePath = "github.com/containers/buildah";
+@@ -32,7 +32,6 @@ in buildGoPackage rec {
+ 
+   buildPhase = ''
+     pushd go/src/${goPackagePath}
+-    patchShebangs .
+     make GIT_COMMIT="unknown"
+     install -Dm755 buildah $bin/bin/buildah
+   '';
