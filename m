@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes: 1.14.3 -> 1.15.3 (with revert of module systemd dependencies)
-Date: Thu, 05 Sep 2019 05:34:12 +0000
-Message-ID: <67563.merged.1567661652@nixpkgs.nixlore.dev>
-In-Reply-To: <67563@nixpkgs.nixlore.dev>
-References: <67563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l-utils: 1.16.6 -> 1.16.7
+Date: Thu, 05 Sep 2019 07:00:18 +0000
+Message-ID: <68042.merged.1567666818@nixpkgs.nixlore.dev>
+In-Reply-To: <68042@nixpkgs.nixlore.dev>
+References: <68042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67563
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68042
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11e72e547d013894dfce88e68d0ec80a8bf0b545.
+Merged into master as 3a7f89fdb4357f139ee3b1b374c723e0d832d9b5.
