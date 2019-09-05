@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go 1.12 -> 1.13
-Date: Thu, 05 Sep 2019 15:17:35 +0000
-Message-ID: <68101.closed.1567696655@nixpkgs.nixlore.dev>
-In-Reply-To: <68101@nixpkgs.nixlore.dev>
-References: <68101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.4.3 -> 0.5.0
+Date: Thu, 05 Sep 2019 15:26:00 +0000
+Message-ID: <68124.c528423614@nixpkgs.nixlore.dev>
+In-Reply-To: <68124@nixpkgs.nixlore.dev>
+References: <68124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68101
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68124#issuecomment-528423614
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@mmahut @ryantm Thank you!
