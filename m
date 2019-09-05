@@ -1,36 +1,27 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.15 -> 0.0.16
-Date: Thu, 05 Sep 2019 08:58:04 +0000
-Message-ID: <68132.patch.0fac3da87032@nixpkgs.nixlore.dev>
-In-Reply-To: <68132@nixpkgs.nixlore.dev>
-References: <68132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litmus: init at 0.13
+Date: Thu, 05 Sep 2019 09:51:00 +0000
+Message-ID: <68118.rc321170832@nixpkgs.nixlore.dev>
+In-Reply-To: <68118.rc320933132@nixpkgs.nixlore.dev>
+References: <68118@nixpkgs.nixlore.dev> <68118.rc320933132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68132/commits/0fac3da87032d4bc99e8456b375c5ced2fe0d4e6
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68118#discussion_r321170832
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/networking/litmus/default.nix b/pkgs/tools/networking/litmus/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "http://webdav.org/neon/litmus/${name}.tar.gz";
+> +    sha256 = "09d615958121706444db67e09c40df5f753ccf1fa14846fdeb439298aa9ac3ff";
+> +  };
+> +
+> +  buildInputs = [ openssl ];
+> +  configureFlags = [ "--with-ssl" ];
+> +  installFlags = [ "PREFIX=$(out)" ];
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 1d9d645b0ed5..8bc17da5697c 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -17,10 +17,10 @@ in {
-     pname = "discord-ptb";
-     binaryName = "DiscordPTB";
-     desktopName = "Discord PTB";
--    version = "0.0.15";
-+    version = "0.0.16";
-     src = fetchurl {
--      url = "https://dl-ptb.discordapp.net/apps/linux/0.0.15/discord-ptb-0.0.15.tar.gz";
--      sha256 = "0znqb0a3yglgx7a9ypkb81jcm8kqgc6559zi7vfqn02zh15gqv6a";
-+      url = "https://dl-ptb.discordapp.net/apps/linux/0.0.16/discord-ptb-0.0.16.tar.gz";
-+      sha256 = "1ia94xvzygim9rx1sjnnss518ggw0i20mhp9pby33q70ha35n0aq";
-     };
-   };
-   canary = callPackage ./base.nix {
+Yes, I was refering to line 14, ``installFlags``.
