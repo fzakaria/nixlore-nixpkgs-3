@@ -1,12 +1,12 @@
 From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] litmus: init at 0.13
-Date: Thu, 05 Sep 2019 08:21:21 +0000
-Message-ID: <68118.rc321131433@nixpkgs.nixlore.dev>
-In-Reply-To: <68118.rc320933132@nixpkgs.nixlore.dev>
-References: <68118@nixpkgs.nixlore.dev> <68118.rc320933132@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2019 08:21:41 +0000
+Message-ID: <68118.rc321131543@nixpkgs.nixlore.dev>
+In-Reply-To: <68118.rc321060597@nixpkgs.nixlore.dev>
+References: <68118@nixpkgs.nixlore.dev> <68118.rc321060597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68118#discussion_r321131433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68118#discussion_r321131543
 X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  configureFlags = [ "--with-ssl" ];
 > +  installFlags = [ "PREFIX=$(out)" ];
 
-Yes, installFlags may be dropped, I think.
+Why?
