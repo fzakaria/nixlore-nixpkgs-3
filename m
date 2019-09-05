@@ -1,19 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jailbreak-cabal: updated package needs updated Cabal library
-Date: Thu, 05 Sep 2019 18:04:49 +0000
-Message-ID: <68157.r284443170@nixpkgs.nixlore.dev>
-In-Reply-To: <68157@nixpkgs.nixlore.dev>
-References: <68157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: build with python3 by default
+Date: Thu, 05 Sep 2019 18:05:48 +0000
+Message-ID: <68110.merged.1567706748@nixpkgs.nixlore.dev>
+In-Reply-To: <68110@nixpkgs.nixlore.dev>
+References: <68110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68157#pullrequestreview-284443170
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68110
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Good catch, thank you! 
-
-I have one minor objection: could you please copy that override into the config files for ghc 8.2.x, 8.4.x, and 8.6.x rather than putting it into the common one? I'd prefer that because ghc 8.8.x and beyond have Cabal 3.x included and therefore don't need that override.
+Merged into master as 734da72661204f5a871db47f5513fdcd681690db.
