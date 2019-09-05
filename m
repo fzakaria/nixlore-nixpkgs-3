@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] README.md: improve content
-Date: Thu, 05 Sep 2019 13:02:03 +0000
-Message-ID: <67962.rc321244261@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2019 13:06:39 +0000
+Message-ID: <67962.rc321246417@nixpkgs.nixlore.dev>
 In-Reply-To: <67962.rc320571383@nixpkgs.nixlore.dev>
 References: <67962@nixpkgs.nixlore.dev> <67962.rc320571383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67962#discussion_r321244261
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67962#discussion_r321246417
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +* `staging` is branched from master, and mass-rebuilds (changes
 > +  affecting over 100 packages) and other large contributions go to this
 
-I would prefer if staging was targeted whenever ofborg is not able to build the PR. That way master could always be green.
+On second thought, I'm probably being too rigid about this and can write in in a more flexible way. I'll take another stab at it.
