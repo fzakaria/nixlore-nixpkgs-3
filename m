@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] systemd: fix CVE-2019-15718
-Date: Thu, 05 Sep 2019 07:18:41 +0000
-Message-ID: <68033.merged.1567667921@nixpkgs.nixlore.dev>
-In-Reply-To: <68033@nixpkgs.nixlore.dev>
-References: <68033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes: 1.14.3 -> 1.15.3 (with revert of module systemd dependencies)
+Date: Thu, 05 Sep 2019 08:04:39 +0000
+Message-ID: <67563.c528249648@nixpkgs.nixlore.dev>
+In-Reply-To: <67563@nixpkgs.nixlore.dev>
+References: <67563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68033
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67563#issuecomment-528249648
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 7c9e643c1558e1985df2c8e331e10ec604717c39.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/kubernetes-the-nixos-module-of-the-future/3922/1
