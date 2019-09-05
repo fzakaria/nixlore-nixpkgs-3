@@ -1,49 +1,68 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "Judson" <nyarly@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: expose pepperFlash version option
-Date: Thu, 05 Sep 2019 15:47:24 +0000
-Message-ID: <68148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: expose pepperFlash version option
+Date: Thu, 05 Sep 2019 15:47:25 +0000
+Message-ID: <68148.patch.45209b1ab23e@nixpkgs.nixlore.dev>
+In-Reply-To: <68148@nixpkgs.nixlore.dev>
+References: <68148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68148/commits/45209b1ab23efe58c760a57c9db138a2c9c09da9
 X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to get pepperFlash working with Chromium, but the version in 19.03 is no longer available - old versions are removed very quickly upstream. I pulled the Chromium package into an overlay and set it up this way so that I could update the flash version easily in the face of future upstream updates. With this change applied, it's possible to:
-
-```
-  nixpkgs.config.chromium = {
-    enablePepperFlash = true;
-    pepperFlashVersion = "...";
-    pepperFlashSHA = "...";
-  };
-```
-
-in order to update flash.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [?] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Chromium from 19.03 works with this change, but I have not tried it from master.
-
-###### Notify maintainers
-
-cc @bendlas @ivan
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68148
-base-commit: a7c12f59f8a4e4589cb3657b86f7221deb41cb58
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 +++-
+ pkgs/applications/networking/browsers/chromium/plugins.nix | 6 ++++--
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 3178e2595fc5..76f2c77df2b2 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -10,6 +10,8 @@
+ , gnomeKeyringSupport ? false
+ , proprietaryCodecs ? true
+ , enablePepperFlash ? false
++, pepperFlashVersion ? "32.0.0.238"
++, pepperFlashSHA ? "0jqx68lfqjpy6wbxdi0giclvh9mc9rha92hqdj1nx42v95k3gc65"
+ , enableWideVine ? false
+ , useVaapi ? false # test video on radeon, before enabling this
+ , cupsSupport ? true
+@@ -41,7 +43,7 @@ in let
+     browser = callPackage ./browser.nix { inherit channel; };
+ 
+     plugins = callPackage ./plugins.nix {
+-      inherit enablePepperFlash enableWideVine;
++      inherit enablePepperFlash enableWideVine pepperFlashVersion;
+     };
+   };
+ 
+diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
+index a0ea67133c6f..e8a8c08e4775 100644
+--- a/pkgs/applications/networking/browsers/chromium/plugins.nix
++++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
+@@ -6,6 +6,8 @@
+ , fetchzip
+ , patchelfUnstable
+ , enablePepperFlash ? false
++, pepperFlashVersion ? "32.0.0.238"
++, pepperFlashSHA ? "0jqx68lfqjpy6wbxdi0giclvh9mc9rha92hqdj1nx42v95k3gc65"
+ , enableWideVine ? false
+ 
+ , upstream-info
+@@ -100,11 +102,11 @@ let
+ 
+   flash = stdenv.mkDerivation rec {
+     pname = "flashplayer-ppapi";
+-    version = "32.0.0.238";
++    version = pepperFlashVersion;
+ 
+     src = fetchzip {
+       url = "https://fpdownload.adobe.com/pub/flashplayer/pdc/${version}/flash_player_ppapi_linux.x86_64.tar.gz";
+-      sha256 = "0jqx68lfqjpy6wbxdi0giclvh9mc9rha92hqdj1nx42v95k3gc65";
++      sha256 = pepperFlashSHA;
+       stripRoot = false;
+     };
+ 
