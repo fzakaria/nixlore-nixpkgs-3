@@ -1,23 +1,17 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Do Not Merge [yet]] Update jupyterlab
-Date: Thu, 05 Sep 2019 17:04:03 +0000
-Message-ID: <67423.c528469594@nixpkgs.nixlore.dev>
-In-Reply-To: <67423@nixpkgs.nixlore.dev>
-References: <67423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: Add system.copySystemConfiguration = true
+Date: Thu, 05 Sep 2019 17:37:36 +0000
+Message-ID: <67475.c528491109@nixpkgs.nixlore.dev>
+In-Reply-To: <67475@nixpkgs.nixlore.dev>
+References: <67475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67423#issuecomment-528469594
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67475#issuecomment-528491109
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the link I posted may have gotten lost in the noise. @costrouc posted a detailed description over here:
+@disassembler in my beginner times, I've lost `configuration.nix` once.
 
-* https://discourse.nixos.org/t/allowing-multiple-versions-of-python-package-in-pythonpath-nixpkgs/3849 
-* An example here: https://github.com/costrouc/python-multiple-versions
-* The code I posted above uses `python-rewrite-imports` which is the main technique he proposes.
-
-As a proof point, I did manage to get jupyterlab 1.1.1 working using `python-rewrite-imports`, though I think it's a little unfortunate you have to use it in both the package as well as packages that depend on it to make this work... (I ended up abandoning my attempt because of difficulties with extensions in jupyterlab > 1.0.0, it worked otherwise)
-
-I suppose a detailed discussion probably wants to go to discourse or an rfc though. I feel as though both approaches have merit, but I'm not a regular contributor.
+TBH I'd better prefer that `/etc/nixos` would be git-controlled (`git add . && git commit` on rebuild switch). It actually isn't something complicated to do - just a custom activationScript.
