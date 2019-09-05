@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ruby 2.3 is EOL
-Date: Thu, 05 Sep 2019 13:45:32 +0000
-Message-ID: <67977.closed.1567691132@nixpkgs.nixlore.dev>
-In-Reply-To: <67977@nixpkgs.nixlore.dev>
-References: <67977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.24.3 -> 2.24.4 (security!)
+Date: Thu, 05 Sep 2019 15:03:04 +0000
+Message-ID: <68054.c528413822@nixpkgs.nixlore.dev>
+In-Reply-To: <68054@nixpkgs.nixlore.dev>
+References: <68054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67977
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68054#issuecomment-528413822
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+609fe21661d3998a6d6aff5a2e51609d4fb19d05
+
+Not enough rebuilds to warrant a staging push for stable.
+
+* * *
+
+I did build locally, and check that epiphany worked.
