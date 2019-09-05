@@ -1,25 +1,33 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
-Date: Thu, 05 Sep 2019 08:00:04 +0000
-Message-ID: <67232.rc321122867@nixpkgs.nixlore.dev>
-In-Reply-To: <67232.patch.930ac600d2b3@nixpkgs.nixlore.dev>
-References: <67232@nixpkgs.nixlore.dev> <67232.patch.930ac600d2b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
+Date: Thu, 05 Sep 2019 12:38:58 +0000
+Message-ID: <67187.c528343869@nixpkgs.nixlore.dev>
+In-Reply-To: <67187@nixpkgs.nixlore.dev>
+References: <67187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#discussion_r321122867
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-528343869
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -132,8 +132,9 @@ if [[ -z $noBootLoader ]]; then
->      echo "installing the boot loader..."
->      # Grub needs an mtab.
->      ln -sfn /proc/mounts $mountPoint/etc/mtab
-> -    NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
-> +    export NIXOS_INSTALL_BOOTLOADER=1
->  fi
-> +nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
+> Also, just to note, the following patch allows the package build to complete successfully for me:
+> 
+> ```
+> diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
+> index 3c0a4d02c9e..0cb4108486e 100644
+> --- a/pkgs/development/libraries/tiledb/default.nix
+> +++ b/pkgs/development/libraries/tiledb/default.nix
+> @@ -36,6 +36,8 @@ stdenv.mkDerivation {
+>  
+>    makeTarget = "tiledb";
+>  
+> +  installTargets = "install-tiledb";
+> +
+>    nativeBuildInputs = [clang-tools cmake doxygen  gtest];
+>  
+>    buildInputs = [ catch2 zlib lz4 bzip2 zstd spdlog_0 tbb openssl boost libpqxx python ];
+> ```
 
-Why was this moved out of the `if` ? Why do we need to run `switch-to-configuration boot` ?
+Thanks @ihnorton . I will update this change.
