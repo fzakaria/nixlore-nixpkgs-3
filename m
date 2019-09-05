@@ -1,29 +1,29 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
-Date: Thu, 05 Sep 2019 20:12:53 +0000
-Message-ID: <67232.rc321459954@nixpkgs.nixlore.dev>
-In-Reply-To: <67232.rc321122867@nixpkgs.nixlore.dev>
-References: <67232@nixpkgs.nixlore.dev> <67232.rc321122867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postman: 7.0.7 -> 7.6.0
+Date: Thu, 05 Sep 2019 20:42:48 +0000
+Message-ID: <67115.rc321472148@nixpkgs.nixlore.dev>
+In-Reply-To: <67115.patch.e4c243d6a0cc@nixpkgs.nixlore.dev>
+References: <67115@nixpkgs.nixlore.dev> <67115.patch.e4c243d6a0cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#discussion_r321459954
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67115#discussion_r321472148
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -132,8 +132,9 @@ if [[ -z $noBootLoader ]]; then
->      echo "installing the boot loader..."
->      # Grub needs an mtab.
->      ln -sfn /proc/mounts $mountPoint/etc/mtab
-> -    NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
-> +    export NIXOS_INSTALL_BOOTLOADER=1
->  fi
-> +nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
+> diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+> @@ -43,55 +82,21 @@ stdenv.mkDerivation rec {
+> [...]
+> -
+> -    wrapProgram $out/share/postman/Postman --prefix LD_LIBRARY_PATH : ${libPath}
+> +  postFixup = ''
+> +    pushd $out/share/postman
+> +    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" _Postman
+> +    for file in $(find . -type f \( -name \*.node -o -name _Postman -o -name \*.so\* \) ); do
+> +      ORIGIN=$(patchelf --print-rpath $file); \
+> +      patchelf --set-rpath "${libPath}:$ORIGIN" $file
 
-We have to ensure that _/sbin/init_ is available, otherwise _machinectl_ do not know per default what to start.
-The NixOS option _boot.loader.initScript.enable_ setups _system.build.installBootLoader_, which creates /sbin/init.
-I called _switch-to-configuration_ to get the script executed.
-
-Do you see a better way to solve this issue?
+```suggestion
+      patchelf --set-rpath "${stdenv.lib.makeLibraryPath buildInputs}:$ORIGIN" $file
+```
