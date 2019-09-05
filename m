@@ -1,85 +1,49 @@
-From: "Elias Probst" <mail@eliasprobst.eu>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkmanager: allow iwd as Wi-Fi backend
-Date: Thu, 05 Sep 2019 15:47:01 +0000
-Message-ID: <68147.patch.86dea5559fca@nixpkgs.nixlore.dev>
-In-Reply-To: <68147@nixpkgs.nixlore.dev>
-References: <68147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: expose pepperFlash version option
+Date: Thu, 05 Sep 2019 15:47:24 +0000
+Message-ID: <68148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68147/commits/86dea5559fca96d9d4d96a485027b7f4cd253e77
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68148
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This introduces an option wifi.backend to the networkmanager module.
+###### Motivation for this change
 
-Co-authored-by: Cole Mickens <cole.mickens@gmail.com>
-Co-authored-by: worldofpeace <worldofpeace@protonmail.ch>
+I wanted to get pepperFlash working with Chromium, but the version in 19.03 is no longer available - old versions are removed very quickly upstream. I pulled the Chromium package into an overlay and set it up this way so that I could update the flash version easily in the face of future upstream updates. With this change applied, it's possible to:
+
+```
+  nixpkgs.config.chromium = {
+    enablePepperFlash = true;
+    pepperFlashVersion = "...";
+    pepperFlashSHA = "...";
+  };
+```
+
+in order to update flash.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [?] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Chromium from 19.03 works with this change, but I have not tried it from master.
+
+###### Notify maintainers
+
+cc @bendlas @ivan
+
 ---
- .../services/networking/networkmanager.nix     | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 09f36aaf8b32..176d26e07b04 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -15,13 +15,15 @@ let
-     networkmanager-openconnect
-     networkmanager-openvpn
-     networkmanager-vpnc
--   ] ++ optional (!delegateWireless) wpa_supplicant;
-+   ] ++ optional (!delegateWireless && !enableIwd) wpa_supplicant;
- 
-   dynamicHostsEnabled =
-     cfg.dynamicHosts.enable && cfg.dynamicHosts.hostsDirs != {};
- 
-   delegateWireless = config.networking.wireless.enable == true && cfg.unmanaged != [];
- 
-+  enableIwd = cfg.wifi.backend == "iwd";
-+
-   # /var/lib/misc is for dnsmasq.leases.
-   stateDirs = "/var/lib/NetworkManager /var/lib/dhclient /var/lib/misc";
- 
-@@ -50,6 +52,7 @@ let
- 
-     [device]
-     wifi.scan-rand-mac-address=${if cfg.wifi.scanRandMacAddress then "yes" else "no"}
-+    wifi.backend=${cfg.wifi.backend}
- 
-     ${cfg.extraConfig}
-   '';
-@@ -236,6 +239,15 @@ in {
-       wifi = {
-         macAddress = macAddressOpt;
- 
-+        backend = mkOption {
-+          type = types.enum [ "wpa_supplicant" "iwd" ];
-+          default = "wpa_supplicant";
-+          description = ''
-+            Specify the Wi-Fi backend used for the device.
-+            Currently supported are <option>wpa_supplicant</option> or <option>iwd</option> (experimental).
-+          '';
-+        };
-+
-         powersave = mkOption {
-           type = types.nullOr types.bool;
-           default = null;
-@@ -390,7 +402,7 @@ in {
-       { assertion = !dynamicHostsEnabled || (dynamicHostsEnabled && cfg.dns == "dnsmasq");
-         message = ''
-           To use networking.networkmanager.dynamicHosts you also need to set
--          networking.networkmanager.dns = "dnsmasq"
-+          `networking.networkmanager.dns = "dnsmasq"`
-         '';
-       }
-     ];
-@@ -510,6 +522,8 @@ in {
-       wireless.enable = mkDefault false;
-     }) // (mkIf cfg.enableStrongSwan {
-       networkmanager.packages = [ pkgs.networkmanager_strongswan ];
-+    }) // (mkIf enableIwd {
-+      wireless.iwd.enable = true;
-     });
- 
-     security.polkit.extraConfig = polkitConf;
+GitHub: https://github.com/NixOS/nixpkgs/pull/68148
+base-commit: a7c12f59f8a4e4589cb3657b86f7221deb41cb58
