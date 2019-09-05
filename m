@@ -1,42 +1,39 @@
-From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: google-auth: make tests compatible with pytest 5
-Date: Thu, 05 Sep 2019 19:13:17 +0000
-Message-ID: <68163.patch.ce4befab87d3@nixpkgs.nixlore.dev>
-In-Reply-To: <68163@nixpkgs.nixlore.dev>
-References: <68163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: beancount: 2.2.1 -> 2.2.3
+Date: Thu, 05 Sep 2019 19:19:25 +0000
+Message-ID: <68164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68163/commits/ce4befab87d3ee473da9261de3b462f3b395dc23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68164
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google_auth/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Depends on #68163 to build.
 
-diff --git a/pkgs/development/python-modules/google_auth/default.nix b/pkgs/development/python-modules/google_auth/default.nix
-index b0b6bfaa5ef9..315d4756e0db 100644
---- a/pkgs/development/python-modules/google_auth/default.nix
-+++ b/pkgs/development/python-modules/google_auth/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi
-+{ stdenv, buildPythonPackage, fetchpatch, fetchPypi
- , pytest, mock, oauth2client, flask, requests, urllib3, pytest-localserver, six, pyasn1-modules, cachetools, rsa }:
- 
- buildPythonPackage rec {
-@@ -9,6 +9,13 @@ buildPythonPackage rec {
-     inherit pname version;
-     sha256 = "0f7c6a64927d34c1a474da92cfc59e552a5d3b940d3266606c6a28b72888b9e4";
-   };
-+  patches = [
-+    (fetchpatch {
-+      name = "use-new-pytest-api-to-keep-building-with-pytest5.patch";
-+      url = "https://github.com/googleapis/google-auth-library-python/commit/b482417a04dbbc207fcd6baa7a67e16b1a9ffc77.patch";
-+      sha256 = "07jpa7pa6sffbcwlsg5fgcv2vvngil5qpmv6fhjqp7fnvx0674s0";
-+    })
-+  ];
- 
-   checkInputs = [ pytest mock oauth2client flask requests urllib3 pytest-localserver ];
-   propagatedBuildInputs = [ six pyasn1-modules cachetools rsa ];
+###### Motivation for this change
+
+Added missing dependency on oauth2client and noted that tests are now included, but are still missing a bunch of data files to run.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @matthiasbeyer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68164
+base-commit: 5aa576026179cc54cdc9d53a47b3eb0b1ef483d2
