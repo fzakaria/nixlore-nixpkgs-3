@@ -1,19 +1,38 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep: 0.5.1 -> 0.5.4
-Date: Thu, 05 Sep 2019 19:57:37 +0000
-Message-ID: <68162.r284503820@nixpkgs.nixlore.dev>
-In-Reply-To: <68162@nixpkgs.nixlore.dev>
-References: <68162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.requests-mock: 1.5.2 -> 1.7.0
+Date: Thu, 05 Sep 2019 20:01:33 +0000
+Message-ID: <68167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68162#pullrequestreview-284503820
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68167
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+noticed it was out-of-date on repology.
 
-Builds and works fine for me on NixOS
+Added a meta portion to it while i was at it
 
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68167
+base-commit: 0213ccf6243a63c34b72e6a2ef4d9140a4d86540
