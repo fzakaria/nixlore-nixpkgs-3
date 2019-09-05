@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-fancy: Bugfix, make scrot overwrite file
-Date: Thu, 05 Sep 2019 20:30:29 +0000
-Message-ID: <67825.c528568668@nixpkgs.nixlore.dev>
-In-Reply-To: <67825@nixpkgs.nixlore.dev>
-References: <67825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Setup hook to make Exec= paths absolute in desktop files
+Date: Thu, 05 Sep 2019 20:55:58 +0000
+Message-ID: <68035.rc321477270@nixpkgs.nixlore.dev>
+In-Reply-To: <68035.patch.9c70182a6887@nixpkgs.nixlore.dev>
+References: <68035@nixpkgs.nixlore.dev> <68035.patch.9c70182a6887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67825#issuecomment-528568668
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035#discussion_r321477270
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, I had wanted to try it out first.
+> diff --git a/pkgs/build-support/setup-hooks/desktop-files.sh b/pkgs/build-support/setup-hooks/desktop-files.sh
+> @@ -0,0 +1,57 @@
+> [...]
+> +                    echo "Quoted Exec= clause in $desktopFile, skipping";
+> +                    continue;;
+> +                *\\*)
+> +                    echo "Quoted Exec= clause in $desktopFile, skipping";
+> +                    continue;;
+> +                *)
+> +                    # we look in $out/bin and buildInputs
+> +                    dirs="${!outputBin}/bin:$HOST_PATH";
+
+:+1:
