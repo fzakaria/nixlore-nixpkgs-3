@@ -1,27 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat: build with python3 by default
-Date: Thu, 05 Sep 2019 03:17:30 +0000
-Message-ID: <68110.rc321059232@nixpkgs.nixlore.dev>
-In-Reply-To: <68110.rc321058731@nixpkgs.nixlore.dev>
-References: <68110@nixpkgs.nixlore.dev> <68110.rc321058731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] FOSS FPGA toolchain: bump versions and enable tests
+Date: Thu, 05 Sep 2019 03:22:59 +0000
+Message-ID: <68107.rc321060057@nixpkgs.nixlore.dev>
+In-Reply-To: <68107.patch.1fbbda59708e@nixpkgs.nixlore.dev>
+References: <68107@nixpkgs.nixlore.dev> <68107.patch.1fbbda59708e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68110#discussion_r321059232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68107#discussion_r321060057
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21205,11 +21205,14 @@ in
-> [...]
->      guile = guile_2_0;
-> +    pythonPackages = python3Packages;
->    };
+> diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+> @@ -54,6 +56,8 @@ with stdenv; mkDerivation rec {
+>        --replace 'git log -1 --format=%h' 'echo ${substring 0 11 src.rev}'
+>    '';
 >  
->    weechat = wrapWeechat weechat-unwrapped { };
->  
-> -  weechatScripts = dontRecurseIntoAttrs (callPackage ../applications/networking/irc/weechat/scripts { });
-> +  weechatScripts = dontRecurseIntoAttrs (callPackage ../applications/networking/irc/weechat/scripts {
+> +  doCheck = true;
+> +  checkTarget = "test";
 
-yep, had to check https://github.com/NixOS/nixpkgs/blob/5e86891baa57ba4e8aace81c0f24399df3082d37/pkgs/top-level/all-packages.nix#L75
+this is the default, shouldn't be needed
+```suggestion
+```
