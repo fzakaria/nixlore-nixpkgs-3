@@ -1,50 +1,36 @@
-From: "Jason Miller" <jasom@fastmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lilypond: fix segfault
-Date: Thu, 05 Sep 2019 04:07:23 +0000
-Message-ID: <68127.patch.7b96fdf2c687@nixpkgs.nixlore.dev>
-In-Reply-To: <68127@nixpkgs.nixlore.dev>
-References: <68127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.106.0 -> 0.107.0
+Date: Thu, 05 Sep 2019 04:22:03 +0000
+Message-ID: <68128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68127/commits/7b96fdf2c68731c4ac426e0557f19e7573a5b928
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68128
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When built with GCC>=6.0 current stable lilypond requires
--fno-delete-null-pointer or it may segfault.
 
-Unstable lilypond no longer relies on "this" being allowed to be null, so does
-not need this change.
+###### Motivation for this change
+Changelog: https://github.com/facebook/flow/releases/tag/v0.107.0
+###### Things done
 
-Upstream bug: https://sourceforge.net/p/testlilyissues/issues/4814/
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Sample input to reproduce issue:
+###### Notify maintainers
 
-```
-\version "2.18.2"
+cc @
 
-\new Staff {
-    f8( e~ e2.) |
-}
-```
 ---
- pkgs/misc/lilypond/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index f312cce19d74..a1936d972caf 100644
---- a/pkgs/misc/lilypond/default.nix
-+++ b/pkgs/misc/lilypond/default.nix
-@@ -31,6 +31,10 @@ stdenv.mkDerivation rec{
-     sed -re 's%("[$]exe" --version .*)([|\\] *$)%\1 | sed -re "s@/nix/store/[a-z0-9]{32}-@@" \2%' \
-       -i configure
- 
-+    # This next line disables a GCC optimization and can be removed once 2.19 is stable
-+    # See https://sourceforge.net/p/testlilyissues/issues/4814/ for more details
-+    export CFLAGS="$CFLAGS -fno-delete-null-pointer-checks"
-+
-     export HOME=$TMPDIR/home
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/68128
+base-commit: 5e86891baa57ba4e8aace81c0f24399df3082d37
