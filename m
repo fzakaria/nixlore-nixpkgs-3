@@ -1,22 +1,25 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.2.11 -> 2.2.12 (security!)
-Date: Thu, 05 Sep 2019 01:13:31 +0000
-Message-ID: <68040.rc321038704@nixpkgs.nixlore.dev>
-In-Reply-To: <68040.rc320529644@nixpkgs.nixlore.dev>
-References: <68040@nixpkgs.nixlore.dev> <68040.rc320529644@nixpkgs.nixlore.dev>
+Subject: Re: sway: gsettings executed from sway/config fails
+Date: Thu, 05 Sep 2019 01:25:22 +0000
+Message-ID: <67704.c528155928@nixpkgs.nixlore.dev>
+In-Reply-To: <67704@nixpkgs.nixlore.dev>
+References: <67704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68040#discussion_r321038704
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67704#issuecomment-528155928
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-> @@ -12,15 +12,15 @@ stdenv.mkDerivation rec {
->    pname = "cups";
->  
->    # After 2.2.6, CUPS requires headers only available in macOS 10.12+
-> -  version = if stdenv.isDarwin then "2.2.6" else "2.2.11";
+I made the missing gsettings schemas available from sway by computing the missing path like this:
+```
+schema = pkgs.gsettings-desktop-schemas;
+datadir = "${schema}/share/gsettings-schemas/${schema.name}";
+```
 
-That seems reasonable to me, @NixOS/darwin-maintainers ?
+And then exporting it to sway's environment by adding the following to sway's ```extraSessionCommands```:
+```
+XDG_DATA_DIRS=${datadir}:$XDG_DATA_DIRS
+```
+Now the ```org.gnome.desktop.interface``` schema can be accessed from sway.
