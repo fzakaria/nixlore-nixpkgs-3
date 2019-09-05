@@ -1,37 +1,53 @@
-From: "AluisioASG" <AluisioASG@users.noreply.github.com>
+From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fava: 1.10 -> 1.11
-Date: Thu, 05 Sep 2019 19:23:57 +0000
-Message-ID: <68165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fava: 1.10 -> 1.11
+Date: Thu, 05 Sep 2019 19:23:58 +0000
+Message-ID: <68165.patch.5e8b2668e721@nixpkgs.nixlore.dev>
+In-Reply-To: <68165@nixpkgs.nixlore.dev>
+References: <68165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68165/commits/5e8b2668e7215ce20cc1fcb38dcbb07214832c08
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #68163 to build.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @matthiasbeyer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68165
-base-commit: 5aa576026179cc54cdc9d53a47b3eb0b1ef483d2
+ pkgs/applications/office/fava/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index e33a0b202da0..a5de74a6f165 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -5,15 +5,14 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "fava";
+-  version = "1.10";
++  version = "1.11";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "145995nzgr06qsn619zap0xqa8ckfrp5azga41smyszq97pd01sj";
++    sha256 = "0gyrxqmfr8igfjnp9lcsl4km17yakj556xns3jp4m9l2407b5zhc";
+   };
+ 
+-  doCheck = false;
+-
++  checkInputs = [ python3.pkgs.pytest ];
+   propagatedBuildInputs = with python3.pkgs;
+     [ 
+       Babel
+@@ -28,6 +27,11 @@ buildPythonApplication rec {
+       simplejson
+     ];
+ 
++  # CLI test expects fava on $PATH.  Not sure why static_url fails.
++  checkPhase = ''
++    py.test tests -k 'not cli and not static_url'
++  '';
++
+   meta = {
+     homepage = https://beancount.github.io/fava;
+     description = "Web interface for beancount";
