@@ -1,27 +1,15 @@
-From: "marzipankaiser" <marzipankaiser@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] caffeine-ng: use python3 and some other improvements
-Date: Thu, 05 Sep 2019 15:44:07 +0000
-Message-ID: <67894.rc321342486@nixpkgs.nixlore.dev>
-In-Reply-To: <67894.rc319788927@nixpkgs.nixlore.dev>
-References: <67894@nixpkgs.nixlore.dev> <67894.rc319788927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sfepy: init at 2019.2
+Date: Thu, 05 Sep 2019 15:54:40 +0000
+Message-ID: <67788.c528436319@nixpkgs.nixlore.dev>
+In-Reply-To: <67788@nixpkgs.nixlore.dev>
+References: <67788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67894#discussion_r321342486
-X-GitHub-Login: marzipankaiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67788#issuecomment-528436319
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
-> @@ -1,23 +1,25 @@
-> [...]
->      inherit pname version;
->      sha256="05k8smjlfjcccgmp8qi04l7106k46fs4p8fl5bdqqjwv6pwl7y4w";
->    };
->  
->    nativeBuildInputs = [ wrapGAppsHook glib ];
->    buildInputs = [ gdk-pixbuf gobject-introspection libnotify gtk3 ];
-> -  pythonPath = with pythonPackages; [
-> +  pythonPath = with python3Packages; [
-
-You are right, this should be possible. Will change that. Thanks.
+@risicle, all your suggested changes have been included now.
