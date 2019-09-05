@@ -1,15 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib.makeOverridable: Propagate function arguments
-Date: Thu, 05 Sep 2019 00:31:39 +0000
-Message-ID: <67809.c528145172@nixpkgs.nixlore.dev>
-In-Reply-To: <67809@nixpkgs.nixlore.dev>
-References: <67809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.2.11 -> 2.2.12 (security!)
+Date: Thu, 05 Sep 2019 01:13:31 +0000
+Message-ID: <68040.rc321038704@nixpkgs.nixlore.dev>
+In-Reply-To: <68040.rc320529644@nixpkgs.nixlore.dev>
+References: <68040@nixpkgs.nixlore.dev> <68040.rc320529644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67809#issuecomment-528145172
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68040#discussion_r321038704
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, I think i meant to comment about how I couldnt make heads or tails of what magic you were doing. Sorry for the confusion :)
+> diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+> @@ -12,15 +12,15 @@ stdenv.mkDerivation rec {
+>    pname = "cups";
+>  
+>    # After 2.2.6, CUPS requires headers only available in macOS 10.12+
+> -  version = if stdenv.isDarwin then "2.2.6" else "2.2.11";
+
+That seems reasonable to me, @NixOS/darwin-maintainers ?
