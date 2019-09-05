@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox: Virtual machines fail to start.
-Date: Wed, 04 Sep 2019 13:38:39 +0000
-Message-ID: <65564.closed.1567604319@nixpkgs.nixlore.dev>
-In-Reply-To: <65564@nixpkgs.nixlore.dev>
-References: <65564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Increase the system user id range
+Date: Thu, 05 Sep 2019 02:16:46 +0000
+Message-ID: <65698.c528166491@nixpkgs.nixlore.dev>
+In-Reply-To: <65698@nixpkgs.nixlore.dev>
+References: <65698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65564
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#issuecomment-528166491
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I made this a full RFC, see above
