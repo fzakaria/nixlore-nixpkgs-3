@@ -1,25 +1,15 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway: gsettings executed from sway/config fails
-Date: Thu, 05 Sep 2019 01:25:22 +0000
-Message-ID: <67704.c528155928@nixpkgs.nixlore.dev>
-In-Reply-To: <67704@nixpkgs.nixlore.dev>
-References: <67704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskell: 1.6.0 -> 1.6.1
+Date: Thu, 05 Sep 2019 01:54:10 +0000
+Message-ID: <68053.merged.1567648450@nixpkgs.nixlore.dev>
+In-Reply-To: <68053@nixpkgs.nixlore.dev>
+References: <68053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67704#issuecomment-528155928
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68053
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made the missing gsettings schemas available from sway by computing the missing path like this:
-```
-schema = pkgs.gsettings-desktop-schemas;
-datadir = "${schema}/share/gsettings-schemas/${schema.name}";
-```
-
-And then exporting it to sway's environment by adding the following to sway's ```extraSessionCommands```:
-```
-XDG_DATA_DIRS=${datadir}:$XDG_DATA_DIRS
-```
-Now the ```org.gnome.desktop.interface``` schema can be accessed from sway.
+Merged into master as d043c9e3fcda895ecd1b4869358b521ed5e03173.
