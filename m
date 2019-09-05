@@ -1,25 +1,23 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postman: 7.0.7 -> 7.6.0
-Date: Thu, 05 Sep 2019 16:46:18 +0000
-Message-ID: <67115.c528456573@nixpkgs.nixlore.dev>
-In-Reply-To: <67115@nixpkgs.nixlore.dev>
-References: <67115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Do Not Merge [yet]] Update jupyterlab
+Date: Thu, 05 Sep 2019 17:04:03 +0000
+Message-ID: <67423.c528469594@nixpkgs.nixlore.dev>
+In-Reply-To: <67423@nixpkgs.nixlore.dev>
+References: <67423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67115#issuecomment-528456573
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67423#issuecomment-528469594
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You need to add various libs to `buildInputs` for the application to be properly wrapped.
-> Else, when you launch a file chooser within the app, it will crash with " No GSettings schemas are installed on the system". Note that's in pure environments.
-> 
-> Perhaps add `libPath` to `buildInputs`.
+I think the link I posted may have gotten lost in the noise. @costrouc posted a detailed description over here:
 
-Moving everything into `buildInputs` and constructing `libPath` off of that was one method I found worked well.
-I wasn't sure how to otherwise add `libPath` to `buildInputs` without duplicating dependency references.
+* https://discourse.nixos.org/t/allowing-multiple-versions-of-python-package-in-pythonpath-nixpkgs/3849 
+* An example here: https://github.com/costrouc/python-multiple-versions
+* The code I posted above uses `python-rewrite-imports` which is the main technique he proposes.
 
-When attempting to remove `libPath` and utilize `autoPatchelfHook`, I get no abnormal build output, but the application dumps core before launching.
+As a proof point, I did manage to get jupyterlab 1.1.1 working using `python-rewrite-imports`, though I think it's a little unfortunate you have to use it in both the package as well as packages that depend on it to make this work... (I ended up abandoning my attempt because of difficulties with extensions in jupyterlab > 1.0.0, it worked otherwise)
 
-@worldofpeace Given the strange behavior when I try to use `autoPatchelfHook` and so on, do you have any thoughts on how the expression looks right now?
+I suppose a detailed discussion probably wants to go to discourse or an rfc though. I feel as though both approaches have merit, but I'm not a regular contributor.
