@@ -1,66 +1,63 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.purl: init at 1.5
-Date: Thu, 05 Sep 2019 20:01:34 +0000
-Message-ID: <68167.patch.04c2622d0713@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.requests-mock: 1.5.2 -> 1.7.0
+Date: Thu, 05 Sep 2019 20:01:35 +0000
+Message-ID: <68167.patch.341f65e60f81@nixpkgs.nixlore.dev>
 In-Reply-To: <68167@nixpkgs.nixlore.dev>
 References: <68167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68167/commits/04c2622d07139a26fcbbb33df64683838796ab2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68167/commits/341f65e60f8107b0435ad2b406f7f4b9e6255f11
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/purl/default.nix           | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/purl/default.nix
+ .../python-modules/requests-mock/default.nix  | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/purl/default.nix b/pkgs/development/python-modules/purl/default.nix
-new file mode 100644
-index 000000000000..43fd5b71ca6c
---- /dev/null
-+++ b/pkgs/development/python-modules/purl/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, nose
+diff --git a/pkgs/development/python-modules/requests-mock/default.nix b/pkgs/development/python-modules/requests-mock/default.nix
+index 3ea1bf58d8af..9728639e0ef7 100644
+--- a/pkgs/development/python-modules/requests-mock/default.nix
++++ b/pkgs/development/python-modules/requests-mock/default.nix
+@@ -1,21 +1,33 @@
+-{ buildPythonPackage, fetchPypi, python
+-, mock, testrepository, testtools
+-, requests, six }:
++{ lib, buildPythonPackage, fetchPypi, python
++, mock
++, purl
++, requests
 +, six
++, testrepository
++, testtools
 +}:
+ 
+ buildPythonPackage rec {
+   pname = "requests-mock";
+-  version = "1.5.2";
++  version = "1.7.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7a5fa99db5e3a2a961b6f20ed40ee6baeff73503cf0a553cc4d679409e6170fb";
++    sha256 = "0ij6ir5cy0gpy5xw4sykxz320ndi26np6flx9yg9mimkv0nl1lw8";
+   };
+ 
+   patchPhase = ''
+     sed -i 's@python@${python.interpreter}@' .testr.conf
+   '';
+ 
+-  checkInputs = [ mock testrepository testtools ];
+-
+   propagatedBuildInputs = [ requests six ];
 +
-+buildPythonPackage rec {
-+  pname = "purl";
-+  version = "1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "codeinthehole";
-+    repo = "purl";
-+    rev = version;
-+    sha256 = "0vi7xdm2xc1rbqrz5jwpr7x7dnkcrbjf1mb4w1q2c2f8jca0kk0g";
-+  };
-+
-+  propagatedBuildInputs = [ six ];
-+
-+  checkInputs = [ nose ];
++  checkInputs = [ mock purl testrepository testtools ];
 +
 +  meta = with lib; {
-+    description = "Immutable URL class for easy URL-building and manipulation";
-+    homepage = "https://github.com/codeinthehole/purl";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonringer ];
++    description = "Mock out responses from the requests package";
++    homepage = "https://requests-mock.readthedocs.io";
++    license = licenses.asl20;
++    maintainers = [ ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5064efa558b0..1c40313f70ba 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -839,6 +839,8 @@ in {
- 
-   pure-python-adb-homeassistant = callPackage ../development/python-modules/pure-python-adb-homeassistant { };
- 
-+  purl = callPackage ../development/python-modules/purl { };
-+
-   pymystem3 = callPackage ../development/python-modules/pymystem3 { };
- 
-   pymysql = callPackage ../development/python-modules/pymysql { };
+ }
