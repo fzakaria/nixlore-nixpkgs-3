@@ -1,27 +1,35 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-process-exporter: init at 0.5.0
-Date: Thu, 05 Sep 2019 12:02:49 +0000
-Message-ID: <68131.rc321219536@nixpkgs.nixlore.dev>
-In-Reply-To: <68131.rc321172494@nixpkgs.nixlore.dev>
-References: <68131@nixpkgs.nixlore.dev> <68131.rc321172494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 0.25.0 -> 0.25.1
+Date: Thu, 05 Sep 2019 12:09:54 +0000
+Message-ID: <68136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68131#discussion_r321219536
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68136
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/process-exporter.nix b/pkgs/servers/monitoring/prometheus/process-exporter.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  goPackagePath = "github.com/ncabatoff/process-exporter";
-> +
-> +  goDeps = ./process-exporter_deps.nix;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ncabatoff";
-> +    repo = "process-exporter";
+###### Motivation for this change
 
-Thanks, fixed.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68136
+base-commit: 52de09ce84a9a54662d3dc860711ed2b820dfb2e
