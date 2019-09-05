@@ -1,23 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: Add `infocmp` to PATH, fixes #68103
-Date: Thu, 05 Sep 2019 15:15:54 +0000
-Message-ID: <68134.rc321328107@nixpkgs.nixlore.dev>
-In-Reply-To: <68134.patch.b17019318520@nixpkgs.nixlore.dev>
-References: <68134@nixpkgs.nixlore.dev> <68134.patch.b17019318520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go 1.12 -> 1.13
+Date: Thu, 05 Sep 2019 15:17:35 +0000
+Message-ID: <68101.c528419884@nixpkgs.nixlore.dev>
+In-Reply-To: <68101@nixpkgs.nixlore.dev>
+References: <68101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68134#discussion_r321328107
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68101#issuecomment-528419884
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-> @@ -27,6 +31,10 @@ buildGoModule rec {
->      runHook postBuild
->    '';
->  
-> +  postInstall = ''
-> +    wrapProgram "$out/bin/wtf" --prefix PATH : "${ncurses.dev}/bin"
-
-Is this good style or should one better use `stdenv.lib.makeBinPath`?
+Superseded by #68135
