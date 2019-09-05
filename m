@@ -1,63 +1,31 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jeroendehaas" <jeroendehaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.requests-mock: 1.5.2 -> 1.7.0
-Date: Thu, 05 Sep 2019 20:01:35 +0000
-Message-ID: <68167.patch.341f65e60f81@nixpkgs.nixlore.dev>
-In-Reply-To: <68167@nixpkgs.nixlore.dev>
-References: <68167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fmt: 5.3.0 -> 6.0.0
+Date: Thu, 05 Sep 2019 20:02:31 +0000
+Message-ID: <68168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68167/commits/341f65e60f8107b0435ad2b406f7f4b9e6255f11
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68168
+X-GitHub-Login: jeroendehaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/requests-mock/default.nix  | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Updating package to latest upstream release
 
-diff --git a/pkgs/development/python-modules/requests-mock/default.nix b/pkgs/development/python-modules/requests-mock/default.nix
-index 3ea1bf58d8af..9728639e0ef7 100644
---- a/pkgs/development/python-modules/requests-mock/default.nix
-+++ b/pkgs/development/python-modules/requests-mock/default.nix
-@@ -1,21 +1,33 @@
--{ buildPythonPackage, fetchPypi, python
--, mock, testrepository, testtools
--, requests, six }:
-+{ lib, buildPythonPackage, fetchPypi, python
-+, mock
-+, purl
-+, requests
-+, six
-+, testrepository
-+, testtools
-+}:
- 
- buildPythonPackage rec {
-   pname = "requests-mock";
--  version = "1.5.2";
-+  version = "1.7.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7a5fa99db5e3a2a961b6f20ed40ee6baeff73503cf0a553cc4d679409e6170fb";
-+    sha256 = "0ij6ir5cy0gpy5xw4sykxz320ndi26np6flx9yg9mimkv0nl1lw8";
-   };
- 
-   patchPhase = ''
-     sed -i 's@python@${python.interpreter}@' .testr.conf
-   '';
- 
--  checkInputs = [ mock testrepository testtools ];
--
-   propagatedBuildInputs = [ requests six ];
-+
-+  checkInputs = [ mock purl testrepository testtools ];
-+
-+  meta = with lib; {
-+    description = "Mock out responses from the requests package";
-+    homepage = "https://requests-mock.readthedocs.io";
-+    license = licenses.asl20;
-+    maintainers = [ ];
-+  };
- }
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68168
+base-commit: 37dac3d2409b980c4ea21b8f83476d69b4324674
