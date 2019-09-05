@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libphonenumber: 8.9.9 -> 8.10.17
-Date: Thu, 05 Sep 2019 03:03:07 +0000
-Message-ID: <68067.r283996087@nixpkgs.nixlore.dev>
-In-Reply-To: <68067@nixpkgs.nixlore.dev>
-References: <68067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbguard: 0.7.4 -> 0.7.5
+Date: Thu, 05 Sep 2019 03:05:16 +0000
+Message-ID: <68080.r283997414@nixpkgs.nixlore.dev>
+In-Reply-To: <68080@nixpkgs.nixlore.dev>
+References: <68080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68067#pullrequestreview-283996087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68080#pullrequestreview-283997414
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,15 @@ Content-Transfer-Encoding: 8bit
 Approved.
 
 `nix-review` passes on NixOS
-diff LGTM (some suggestions)
+diff LGTM
+binaries seem to work
 leaf package
 
 ```
-[3 built, 15 copied (226.5 MiB), 27.2 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/68067
+[3 built, 86 copied (264.0 MiB), 51.9 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/68080
 1 package were build:
-libphonenumber
+usbguard
 ```
-
-I think the darwin build might work if you did something like:
-```
-buildInputs = [...]
-++ stdenv.lib.optionals stdenv.isDarwin [ libiconv CoreFoundation ];
-```
-seems to not be able to link against corefoundation
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
