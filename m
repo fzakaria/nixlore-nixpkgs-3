@@ -1,23 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktorrent: 5.1.0 -> 5.1.2
-Date: Fri, 06 Sep 2019 07:40:21 +0000
-Message-ID: <68086.rc321611535@nixpkgs.nixlore.dev>
-In-Reply-To: <68086.rc320594886@nixpkgs.nixlore.dev>
-References: <68086@nixpkgs.nixlore.dev> <68086.rc320594886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft: 2015-07-24 -> 2.1.5965 (closes #68123)
+Date: Fri, 06 Sep 2019 07:41:21 +0000
+Message-ID: <68175.c528748772@nixpkgs.nixlore.dev>
+In-Reply-To: <68175@nixpkgs.nixlore.dev>
+References: <68175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68086#discussion_r321611535
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68175#issuecomment-528748772
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libktorrent/default.nix b/pkgs/development/libraries/libktorrent/default.nix
-> @@ -4,14 +4,14 @@
->  }:
->  
->  let
-> -    mainVersion = "5.1";
-> +  mainVersion = "5.1.2";
-
-That's messy. I agree, let's keep it.
+Thank you for the review!
+As you may have noticed the .tar.gz package doesn't include icons; and I wanted to avoid depending on some third party repository for our build, but we may have to if we don't get a permalink to the .deb.
