@@ -1,15 +1,22 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: stable_release_2.40.1 tag disappeared
-Date: Fri, 06 Sep 2019 19:55:54 +0000
-Message-ID: <68099.merged.1567799754@nixpkgs.nixlore.dev>
-In-Reply-To: <68099@nixpkgs.nixlore.dev>
-References: <68099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond: fix segfault
+Date: Fri, 06 Sep 2019 19:56:54 +0000
+Message-ID: <68127.rc321887988@nixpkgs.nixlore.dev>
+In-Reply-To: <68127.rc321278998@nixpkgs.nixlore.dev>
+References: <68127@nixpkgs.nixlore.dev> <68127.rc321278998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68127#discussion_r321887988
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d42ed9b401666e905f797a5f994264a0942fad97.
+> diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
+> @@ -31,6 +31,7 @@ stdenv.mkDerivation rec{
+>      sed -re 's%("[$]exe" --version .*)([|\\] *$)%\1 | sed -re "s@/nix/store/[a-z0-9]{32}-@@" \2%' \
+>        -i configure
+>  
+> +    export CFLAGS="$CFLAGS -fno-delete-null-pointer-checks"
+
+@jasom please add the comment in the code
