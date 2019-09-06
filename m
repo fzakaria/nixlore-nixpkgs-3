@@ -1,13 +1,13 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "jflanglois" <jflanglois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] chromium: fix widevine
-Date: Fri, 06 Sep 2019 18:48:32 +0000
-Message-ID: <60833.rc321865324@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2019 19:20:27 +0000
+Message-ID: <60833.rc321876290@nixpkgs.nixlore.dev>
 In-Reply-To: <60833.rc321496345@nixpkgs.nixlore.dev>
 References: <60833@nixpkgs.nixlore.dev> <60833.rc321496345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60833#discussion_r321865324
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60833#discussion_r321876290
+X-GitHub-Login: jflanglois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  chromiumWV = let browser = chromium.browser; in if enableWideVine then
 
-@jflanglois that makes sense, can you add a comment to that effect so that someone doesn't refactor it later?
+@ivan done!
