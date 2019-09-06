@@ -1,22 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat: build with python3 by default
-Date: Fri, 06 Sep 2019 20:48:06 +0000
-Message-ID: <68110.rc321904705@nixpkgs.nixlore.dev>
-In-Reply-To: <68110.rc321630281@nixpkgs.nixlore.dev>
-References: <68110@nixpkgs.nixlore.dev> <68110.rc321630281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [security] exim: 4.92.1 -> 4.92.2
+Date: Fri, 06 Sep 2019 20:52:22 +0000
+Message-ID: <68204.merged.1567803142@nixpkgs.nixlore.dev>
+In-Reply-To: <68204@nixpkgs.nixlore.dev>
+References: <68204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68110#discussion_r321904705
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68204
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -380,7 +380,6 @@ mapAliases ({
->    virtviewer = virt-viewer; # added 2015-12-24
->    vorbisTools = vorbis-tools; # added 2016-01-26
->    webkit = webkitgtk; # added 2019-03-05
-> -  weechat-xmpp = weechatScripts.weechat-xmpp; # added 2018-09-06
-
-Not in favour. Removal already throws an error, and the reason for removal is documented in the release notes.
+Merged into master as 3387a16c2f938f825a4ca29e350b1a21cacc10d7.
