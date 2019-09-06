@@ -1,27 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Drop unsupported go version 1.11
-Date: Fri, 06 Sep 2019 12:35:25 +0000
-Message-ID: <68195.rc321712889@nixpkgs.nixlore.dev>
-In-Reply-To: <68195.rc321670600@nixpkgs.nixlore.dev>
-References: <68195@nixpkgs.nixlore.dev> <68195.rc321670600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waf: 2.0.15 -> 2.0.18
+Date: Fri, 06 Sep 2019 12:36:00 +0000
+Message-ID: <68184.merged.1567773360@nixpkgs.nixlore.dev>
+In-Reply-To: <68184@nixpkgs.nixlore.dev>
+References: <68184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68195#discussion_r321712889
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68184
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2011,11 +2011,7 @@ in
-> [...]
->    mongodb-compass = callPackage ../tools/misc/mongodb-compass { };
->  
-> -  mongodb-tools = callPackage ../tools/misc/mongodb-tools {
-> -    # XXX: this is failing with Go 1.12. Error is related to cgo, an
-> -    # update to this package might fix it.
-> -    buildGoPackage = buildGo111Package;
-> -  };
-> +  mongodb-tools = callPackage ../tools/misc/mongodb-tools { };
-
-No, because `buildGo110Package` is being removed in https://github.com/NixOS/nixpkgs/pull/68194.
+Merged into staging as 7d3b44c9be008a34a3f36a0303fd8d3f20191244.
