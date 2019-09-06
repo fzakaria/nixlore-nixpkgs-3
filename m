@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] Add background option to dhcpcd
-Date: Fri, 06 Sep 2019 09:31:10 +0000
-Message-ID: <58526.rc321653509@nixpkgs.nixlore.dev>
-In-Reply-To: <58526@nixpkgs.nixlore.dev>
-References: <58526@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2019 12:54:58 +0000
+Message-ID: <58526.rc321720355@nixpkgs.nixlore.dev>
+In-Reply-To: <58526.rc321653509@nixpkgs.nixlore.dev>
+References: <58526@nixpkgs.nixlore.dev> <58526.rc321653509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#discussion_r321653509
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#discussion_r321720355
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ${optionalString (cfg.wait == "IPv6") "waitip 6" }
 > +      ${optionalString (cfg.wait == "both") "waitip 4\nwaitip 6" }
 
-You can do this instead:
-```nix
-''
-  ${{
-    background = "background";
-    any = "waitip";
-    IPv4 = "waitip 4";
-    IPv6 = "waitip 6";
-    both = "waitip 4\nwaitip 6";
-  }.${cfg.wait}}
-''
-```
+A Nix jump table, nice!
