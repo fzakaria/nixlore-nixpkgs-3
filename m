@@ -1,44 +1,46 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] man-db: correct man_db.conf defaults
-Date: Fri, 06 Sep 2019 12:47:50 +0000
-Message-ID: <68203.patch.4327a965a25c@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] setup.sh introduce isELFExec, isELFDyn
+Date: Fri, 06 Sep 2019 12:47:51 +0000
+Message-ID: <68203.patch.e1b80a5a99a3@nixpkgs.nixlore.dev>
 In-Reply-To: <68203@nixpkgs.nixlore.dev>
 References: <68203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/4327a965a25c917c158558554566e8381c0ce084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/e1b80a5a99a3013c6556ec2e2e73ef6ca8e8b80b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/man-db/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+These can be used to determine whether a ELF file with ELF header is an
+executable or shared library.
 
-diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
-index b17008d665db..9a0164cf7949 100644
---- a/pkgs/tools/misc/man-db/default.nix
-+++ b/pkgs/tools/misc/man-db/default.nix
-@@ -16,9 +16,18 @@ stdenv.mkDerivation rec {
-   checkInputs = [ libiconv /* for 'iconv' binary */ ];
+We can't implement it in pure bash, as bash has problems with null
+bytes.
+---
+ pkgs/stdenv/generic/setup.sh | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index ebcedce60b87..311292169ecd 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -212,6 +212,18 @@ isELF() {
+     if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
+ }
  
-   postPatch = ''
--    substituteInPlace src/man_db.conf.in \
--      --replace "/usr/local/share" "/run/current-system/sw/share" \
--      --replace "/usr/share" "/run/current-system/sw/share"
-+    # Remove all mandatory manpaths. Nixpkgs makes no requirements on
-+    # these directories existing.
-+    sed -i 's/^MANDATORY_MANPATH/# &/' src/man_db.conf.in
++# Return success if the specified file is an ELF object
++# and its e_type is ET_EXEC (executable file)
++isELFExec() {
++    grep -ao -P '^\177ELF.{11}\x00\x02' "$1" >/dev/null
++}
 +
-+    # Add Nixpkgs and NixOS-related manpaths
-+    echo "MANPATH_MAP	/run/current-system/sw/bin		/run/current-system/sw/share/man" >> src/man_db.conf.in
-+    echo "MANPATH_MAP	/run/wrappers/bin			/run/current-system/sw/share/man" >> src/man_db.conf.in
-+    echo "MANPATH_MAP	/nix/var/nix/profiles/default/bin	/nix/var/nix/profiles/default/share/man" >> src/man_db.conf.in
++# Return success if the specified file is an ELF object
++# and its e_type is ET_DYN (shared object file)
++isELFDyn() {
++    grep -ao -P '^\177ELF.{11}\x00\x03' "$1" >/dev/null
++}
 +
-+    # Add mandb locations for the above
-+    echo "MANDB_MAP	/run/current-system/sw/share/man	/var/cache/man/nixos" >> src/man_db.conf.in
-+    echo "MANDB_MAP	/nix/var/nix/profiles/default/share/man	/var/cache/man/nixpkgs" >> src/man_db.conf.in
-   '';
- 
-   configureFlags = [
+ # Return success if the specified file is a script (i.e. starts with
+ # "#!").
+ isScript() {
