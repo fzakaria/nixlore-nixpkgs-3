@@ -1,19 +1,36 @@
-From: "jammerful" <jammerful@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit: 2.14.6 -> 3.0.2
-Date: Fri, 06 Sep 2019 03:04:18 +0000
-Message-ID: <68150.r284635635@nixpkgs.nixlore.dev>
-In-Reply-To: <68150@nixpkgs.nixlore.dev>
-References: <68150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/gnome3: enable chrome-gnome-shelll
+Date: Fri, 06 Sep 2019 03:11:50 +0000
+Message-ID: <68182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68150#pullrequestreview-284635635
-X-GitHub-Login: jammerful
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68182
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+We should this for good integration. (though I prefer to manage these things decoratively)
 
-Looks good to me, thanks for the update.
+###### Things done
 
-Reviewed-by: jammerful <jammerful@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68182
+base-commit: ce67c2ef59241e6dc6cdce781ad7adcbd0918fd9
