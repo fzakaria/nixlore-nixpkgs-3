@@ -1,70 +1,15 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] libdrm: don't depend on valgrind when it is not available (armv6l)
-Date: Fri, 06 Sep 2019 12:48:20 +0000
-Message-ID: <68203.patch.18e0f9d39fee@nixpkgs.nixlore.dev>
-In-Reply-To: <68203@nixpkgs.nixlore.dev>
-References: <68203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.15 -> 0.0.16
+Date: Fri, 06 Sep 2019 12:48:21 +0000
+Message-ID: <68132.c528841077@nixpkgs.nixlore.dev>
+In-Reply-To: <68132@nixpkgs.nixlore.dev>
+References: <68132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/18e0f9d39feef3391fac1261b85d4d840eda756c
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68132#issuecomment-528841077
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdrm/default.nix | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 29d59659f90d..257248f20a4a 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, pkgconfig, meson, ninja, libpthreadstubs, libpciaccess, valgrind-light }:
-+{ stdenv, lib, fetchurl, pkgconfig, meson, ninja, libpthreadstubs, libpciaccess
-+, withValgrind ? valgrind-light.meta.available, valgrind-light
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libdrm";
-@@ -12,7 +14,8 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" "bin" ];
- 
-   nativeBuildInputs = [ pkgconfig meson ninja ];
--  buildInputs = [ libpthreadstubs libpciaccess valgrind-light ];
-+  buildInputs = [ libpthreadstubs libpciaccess ]
-+    ++ lib.optional withValgrind valgrind-light;
- 
-   patches = [ ./cross-build-nm-path.patch ];
- 
-@@ -22,14 +25,13 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  mesonFlags =
--    [
--      "-Dnm-path=${stdenv.cc.targetPrefix}nm"
--      "-Dinstall-test-programs=true" ]
--    ++ stdenv.lib.optionals (stdenv.isAarch32 || stdenv.isAarch64)
--      [ "-Dtegra=true" "-Detnaviv=true" ]
--    ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "-Dintel=false"
--    ;
-+  mesonFlags = [
-+    "-Dnm-path=${stdenv.cc.targetPrefix}nm"
-+    "-Dinstall-test-programs=true"
-+  ] ++ lib.optionals (stdenv.isAarch32 || stdenv.isAarch64) [
-+    "-Dtegra=true"
-+    "-Detnaviv=true"
-+  ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "-Dintel=false";
- 
-   enableParallelBuilding = true;
- 
-@@ -37,6 +39,6 @@ stdenv.mkDerivation rec {
-     homepage = https://dri.freedesktop.org/libdrm/;
-     description = "Library for accessing the kernel's Direct Rendering Manager";
-     license = "bsd";
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = lib.platforms.unix;
-   };
- }
+Thank you!
