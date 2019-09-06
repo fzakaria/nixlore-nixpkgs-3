@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifiStable: 5.10.26 -> 5.11.39
-Date: Fri, 06 Sep 2019 10:19:19 +0000
-Message-ID: <67335.c528799750@nixpkgs.nixlore.dev>
-In-Reply-To: <67335@nixpkgs.nixlore.dev>
-References: <67335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: Switch to lib.makeScope for `overrideScope` support
+Date: Fri, 06 Sep 2019 12:43:22 +0000
+Message-ID: <67422.c528839625@nixpkgs.nixlore.dev>
+In-Reply-To: <67422@nixpkgs.nixlore.dev>
+References: <67422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67335#issuecomment-528799750
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67422#issuecomment-528839625
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did this update address a security issue? If not I'd say no.
+The section `How to override a Python package?` in the Nixpkgs manual could be extended with an example using this and a warning it should not be used from within the Python packages set.
