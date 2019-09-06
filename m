@@ -1,37 +1,42 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eksctl: 0.5.0 -> 0.5.1
-Date: Fri, 06 Sep 2019 06:54:16 +0000
-Message-ID: <68188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eksctl: 0.5.0 -> 0.5.1
+Date: Fri, 06 Sep 2019 06:54:17 +0000
+Message-ID: <68188.patch.76064c57b9a8@nixpkgs.nixlore.dev>
+In-Reply-To: <68188@nixpkgs.nixlore.dev>
+References: <68188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68188/commits/76064c57b9a836871967a27f599451ddb7c374ec
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `eksctl` to the latest release.
-- https://github.com/weaveworks/eksctl/releases/tag/0.5.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68188
-base-commit: 57b66eb3f2a0e824c48759f2729370b1b9fd7660
+ pkgs/tools/admin/eksctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
+index 5671cd096f83..71573356ee80 100644
+--- a/pkgs/tools/admin/eksctl/default.nix
++++ b/pkgs/tools/admin/eksctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "eksctl";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "weaveworks";
+     repo = pname;
+     rev = version;
+-    sha256 = "1aifdrxasg7d6gpy7s6kdjz9ky2kddpigh8z0f3zckw7hd68jk0g";
++    sha256 = "0lfg7im43bslbg23xajdh0nhy4lj3y70gncxgqzfklb1ax0953r2";
+   };
+ 
+-  modSha256 = "18vsi1hrv3z36w7vwl2bg8b2p5dwzw7dsw434adw9l1k7yv5x4vv";
++  modSha256 = "0c8hbb73w1922qh895lsk0m9i7lk9kzrvxjc4crwsfpn9pv0qgd3";
+ 
+   subPackages = [ "cmd/eksctl" ];
+ 
