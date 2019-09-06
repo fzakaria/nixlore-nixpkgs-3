@@ -1,37 +1,30 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinc: 1.0.35 -> 1.0.36
-Date: Fri, 06 Sep 2019 11:08:31 +0000
-Message-ID: <68198.patch.be09ef166829@nixpkgs.nixlore.dev>
-In-Reply-To: <68198@nixpkgs.nixlore.dev>
-References: <68198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava: 1.10 -> 1.11
+Date: Fri, 06 Sep 2019 11:09:02 +0000
+Message-ID: <68165.rc321686219@nixpkgs.nixlore.dev>
+In-Reply-To: <68165.patch.5e8b2668e721@nixpkgs.nixlore.dev>
+References: <68165@nixpkgs.nixlore.dev> <68165.patch.5e8b2668e721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68198/commits/be09ef1668294f16798a7fc2cdd19ab36db77655
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68165#discussion_r321686219
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tinc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+> @@ -28,6 +27,11 @@ buildPythonApplication rec {
+>        simplejson
+>      ];
+>  
+> +  # CLI test expects fava on $PATH.  Not sure why static_url fails.
+> +  checkPhase = ''
+> +    py.test tests -k 'not cli and not static_url'
 
-diff --git a/pkgs/tools/networking/tinc/default.nix b/pkgs/tools/networking/tinc/default.nix
-index cf4a2bad78b9..e331916626e3 100644
---- a/pkgs/tools/networking/tinc/default.nix
-+++ b/pkgs/tools/networking/tinc/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchurl, lzo, openssl, zlib}:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.35";
-+  version = "1.0.36";
-   pname = "tinc";
- 
-   src = fetchurl {
-     url = "https://www.tinc-vpn.org/packages/tinc-${version}.tar.gz";
--    sha256 = "0pl92sdwrkiwgll78x0ww06hfljd07mkwm62g8x17qn3gha3pj0q";
-+    sha256 = "021i2sl2mjscbm8g59d7vs74iw3gf0m48wg7w3zhwj6czarkpxs0";
-   };
- 
-   buildInputs = [ lzo openssl zlib ];
+Fava seems to serve its static content (application data) with `mtime` in the query parameter. This is derived from the modification time of these files. Nix sets these times to `1970-01-01 01:00:01.000000000 +0100` to reduce entropy in the store. Hence, fava will serve static file urls with a broken cache busting parameter.
+
+This feature should be patched to use the store hash instead of mtime for cache busting.
+
+[`static_url` definition](https://github.com/beancount/fava/blob/433137d948fddf8f818311b602fd895a737bf897/fava/application.py#L144)
+
+The cli test can be skipped if you can manually confirm that the cli starts.
