@@ -1,49 +1,54 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] amarok: 2.9.0-20180618 -> 2.9.0-20190731
-Date: Fri, 06 Sep 2019 12:48:12 +0000
-Message-ID: <68203.patch.9554ffe05197@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] kolf: init at 19.08.0
+Date: Fri, 06 Sep 2019 12:48:13 +0000
+Message-ID: <68203.patch.d3fd2c4128dc@nixpkgs.nixlore.dev>
 In-Reply-To: <68203@nixpkgs.nixlore.dev>
 References: <68203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/9554ffe05197d7b276966093184137c39b4be6a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/d3fd2c4128dcd7dba46ab4c9115537896d826b52
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/amarok/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/applications/kde/default.nix |  1 +
+ pkgs/applications/kde/kolf.nix    | 16 ++++++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/applications/kde/kolf.nix
 
-diff --git a/pkgs/applications/audio/amarok/default.nix b/pkgs/applications/audio/amarok/default.nix
-index a4aa64280975..ff3c456c3644 100644
---- a/pkgs/applications/audio/amarok/default.nix
-+++ b/pkgs/applications/audio/amarok/default.nix
-@@ -6,21 +6,18 @@
- , curl, ffmpeg, gdk-pixbuf, libaio, libmtp, loudmouth, lzo, lz4, mysql57, pcre, snappy, taglib, taglib_extras
- }:
- 
--let
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 6027d8daa9d4..f046b07ad348 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -129,6 +129,7 @@ let
+       kmix = callPackage ./kmix.nix {};
+       kmplot = callPackage ./kmplot.nix {};
+       knotes = callPackage ./knotes.nix {};
++      kolf = callPackage ./kolf.nix {};
+       kolourpaint = callPackage ./kolourpaint.nix {};
+       kompare = callPackage ./kompare.nix {};
+       konsole = callPackage ./konsole.nix {};
+diff --git a/pkgs/applications/kde/kolf.nix b/pkgs/applications/kde/kolf.nix
+new file mode 100644
+index 000000000000..f9fa31b665b2
+--- /dev/null
++++ b/pkgs/applications/kde/kolf.nix
+@@ -0,0 +1,16 @@
++{ lib
++, mkDerivation
++, extra-cmake-modules
++, kdoctools
++, libkdegames, kconfig, kio, ktextwidgets
++}:
++
 +mkDerivation {
-   pname = "amarok";
--  version = "2.9.0-20180618";
--
--in mkDerivation {
--  name = "${pname}-${version}";
-+  version = "2.9.0-20190731";
- 
-   src = fetchgit {
-     # master has the Qt5 version as of April 2018 but a formal release has not
-     # yet been made so change this back to the proper upstream when such a
-     # release is out
-     url    = git://anongit.kde.org/amarok.git;
--    # url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.xz";
--    rev    = "5d43efa454b6a6c9c833a6f3d7f8ff3cae738c96";
--    sha256 = "0fyrbgldg4wbb2darm4aav5fpzbacxzfjrdqwkhv9xr13j7zsvm3";
-+    # url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.CZ";
-+    rev    = "783da6d8e93737f5e41a3bc017906dc1f94bb94f";
-+    sha256 = "08bypxk5kaay98hbwz9pj3hwgiyk3qmn9qw99bnjkkkw9wzsxiy6";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  name = "kolf";
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  buildInputs = [ libkdegames kio ktextwidgets ];
++  meta = {
++    license = with lib.licenses; [ gpl2 ];
++    maintainers = with lib.maintainers; [ peterhoeg ];
++  };
++}
