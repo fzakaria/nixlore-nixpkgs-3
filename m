@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] nixos-option C++ rewrite with --all
-Date: Fri, 06 Sep 2019 09:34:41 +0000
-Message-ID: <68193.c528785593@nixpkgs.nixlore.dev>
-In-Reply-To: <68193@nixpkgs.nixlore.dev>
-References: <68193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mudlet: 3.0.0-delta -> 4.0.3 (fixes broken package)
+Date: Fri, 06 Sep 2019 09:35:45 +0000
+Message-ID: <68158.c528785924@nixpkgs.nixlore.dev>
+In-Reply-To: <68158@nixpkgs.nixlore.dev>
+References: <68158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193#issuecomment-528785593
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68158#issuecomment-528785924
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be supported by the @NixOS/nix-core team as we would need to keep `nixos-option` compatible with the nix API.
+Removed a few dependencies that became unneeded but I forgot to clean up.
