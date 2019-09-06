@@ -1,15 +1,36 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No icons display in Inkscape, causes crash on opening dialogs
-Date: Fri, 06 Sep 2019 22:01:46 +0000
-Message-ID: <68185.c529029011@nixpkgs.nixlore.dev>
-In-Reply-To: <68185@nixpkgs.nixlore.dev>
-References: <68185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] source-serif-pro: 2.010 -> 3.000
+Date: Fri, 06 Sep 2019 22:06:17 +0000
+Message-ID: <68229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68185#issuecomment-529029011
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68229
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe `wrapGAppsHook` does not work because of `strictDeps`: https://github.com/NixOS/nixpkgs/blob/8d1510abfb592339e13ce8f6db6f29c1f8b72924/pkgs/applications/graphics/inkscape/default.nix#L25
+###### Motivation for this change
+https://github.com/adobe-fonts/source-serif-pro/releases/tag/3.000R
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68229
+base-commit: 1d6c542b221d330a16f100fa9bbb42bc6d69c5d2
