@@ -1,15 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.elpy: drop package
-Date: Fri, 06 Sep 2019 21:44:10 +0000
-Message-ID: <68217.merged.1567806250@nixpkgs.nixlore.dev>
-In-Reply-To: <68217@nixpkgs.nixlore.dev>
-References: <68217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-adfs: 1.12.3 -> 1.17.0
+Date: Fri, 06 Sep 2019 21:48:15 +0000
+Message-ID: <68183.rc321921697@nixpkgs.nixlore.dev>
+In-Reply-To: <68183.rc321589735@nixpkgs.nixlore.dev>
+References: <68183@nixpkgs.nixlore.dev> <68183.rc321589735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68217
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68183#discussion_r321921697
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bd7e963b349d4f98e8047509e3fd9b6d4b009cf.
+> diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+> @@ -2,12 +2,12 @@
+>  , pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, boto3, requests, click, configparser }:
+>  
+>  buildPythonPackage rec {
+> -  version = "1.12.3";
+>    pname = "aws-adfs";
+> +  version = "1.17.0";
+
+Hmm well I guess this is the difference between `buildPythonApplication` and `buildPythonPackage`.
