@@ -1,19 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvpn: user, forwarding and local state dir
-Date: Fri, 06 Sep 2019 16:01:21 +0000
-Message-ID: <65878.c528913346@nixpkgs.nixlore.dev>
-In-Reply-To: <65878@nixpkgs.nixlore.dev>
-References: <65878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kexectools: 2.0.19 -> 2.0.20
+Date: Fri, 06 Sep 2019 17:40:16 +0000
+Message-ID: <65953.c528946920@nixpkgs.nixlore.dev>
+In-Reply-To: <65953@nixpkgs.nixlore.dev>
+References: <65953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65878#issuecomment-528913346
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65953#issuecomment-528946920
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the author, reviewers, and committers: this PR was scanned and appears to add a use of the deprecated `types.string`, which emits a warning as of #66346. Before merging, please change this to another type, possibly:
-
-- `types.str` for a single string where merging does not make sense, or cannot work
-- `types.lines` for multi-line configuration or scripts where merging is possible
-- `types.listOf types.str` for a mergeable list of strings
+pushed to staging
