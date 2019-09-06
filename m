@@ -1,15 +1,19 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakounePlugins.kak-ansi: init at 0.2.1
-Date: Fri, 06 Sep 2019 15:36:20 +0000
-Message-ID: <64310.c528903832@nixpkgs.nixlore.dev>
-In-Reply-To: <64310@nixpkgs.nixlore.dev>
-References: <64310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: set secure_path with root-installed software only
+Date: Fri, 06 Sep 2019 16:01:07 +0000
+Message-ID: <64209.c528913254@nixpkgs.nixlore.dev>
+In-Reply-To: <64209@nixpkgs.nixlore.dev>
+References: <64209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64310#issuecomment-528903832
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-528913254
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased to fix merge conflict.  @alyssais Can you merge?
+For the author, reviewers, and committers: this PR was scanned and appears to add a use of the deprecated `types.string`, which emits a warning as of #66346. Before merging, please change this to another type, possibly:
+
+- `types.str` for a single string where merging does not make sense, or cannot work
+- `types.lines` for multi-line configuration or scripts where merging is possible
+- `types.listOf types.str` for a mergeable list of strings
