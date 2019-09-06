@@ -1,27 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Drop unsupported go version 1.11
-Date: Fri, 06 Sep 2019 10:19:38 +0000
-Message-ID: <68195.rc321671318@nixpkgs.nixlore.dev>
-In-Reply-To: <68195.rc321670600@nixpkgs.nixlore.dev>
-References: <68195@nixpkgs.nixlore.dev> <68195.rc321670600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos-option C++ rewrite with --all
+Date: Fri, 06 Sep 2019 10:26:40 +0000
+Message-ID: <68193.rc321673467@nixpkgs.nixlore.dev>
+In-Reply-To: <68193.patch.57a5752300c3@nixpkgs.nixlore.dev>
+References: <68193@nixpkgs.nixlore.dev> <68193.patch.57a5752300c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68195#discussion_r321671318
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193#discussion_r321673467
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2011,11 +2011,7 @@ in
-> [...]
->    mongodb-compass = callPackage ../tools/misc/mongodb-compass { };
->  
-> -  mongodb-tools = callPackage ../tools/misc/mongodb-tools {
-> -    # XXX: this is failing with Go 1.12. Error is related to cgo, an
-> -    # update to this package might fix it.
-> -    buildGoPackage = buildGo111Package;
-> -  };
-> +  mongodb-tools = callPackage ../tools/misc/mongodb-tools { };
+> diff --git a/nixos/modules/installer/tools/nixos-option/default.nix b/nixos/modules/installer/tools/nixos-option/default.nix
+> @@ -0,0 +1,8 @@
+> +{stdenv, boost, cmake, pkgconfig, nix, ... }:
+> +stdenv.mkDerivation rec {
+> +  name = "nixos-option";
+> +  src = ./.;
+> +  nativeBuildInputs = [ cmake pkgconfig ];
+> +  buildInputs = [ boost nix ];
+> +  enableParallelBuilding = true;
 
-Ok you mentioned that in your PR description already.
+CMake should build in parallel by default.
