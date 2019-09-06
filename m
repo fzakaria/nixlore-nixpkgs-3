@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "outergod" <outergod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.2.11 -> 2.2.12 (security!)
-Date: Fri, 06 Sep 2019 17:33:44 +0000
-Message-ID: <68040.merged.1567791224@nixpkgs.nixlore.dev>
-In-Reply-To: <68040@nixpkgs.nixlore.dev>
-References: <68040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lightdm: fix pam rules
+Date: Fri, 06 Sep 2019 18:43:48 +0000
+Message-ID: <67917.r285037084@nixpkgs.nixlore.dev>
+In-Reply-To: <67917@nixpkgs.nixlore.dev>
+References: <67917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68040
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67917#pullrequestreview-285037084
+X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 772e2aa94bd4ef72aea9924cebed65059031bb78.
+Approved.
+
+I can't test it right now, but looks about right. Everything works for you, doesn't it?
+
+Reviewed-by: outergod <outergod@users.noreply.github.com>
