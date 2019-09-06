@@ -1,10 +1,12 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grub: enable copyKernels by default
-Date: Fri, 06 Sep 2019 06:32:57 +0000
-Message-ID: <68187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grub: enable copyKernels by default
+Date: Fri, 06 Sep 2019 06:32:58 +0000
+Message-ID: <68187.patch.0f3523694065@nixpkgs.nixlore.dev>
+In-Reply-To: <68187@nixpkgs.nixlore.dev>
+References: <68187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68187/commits/0f35236940654d745b032b7be6b80f8558bffd46
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,31 +23,20 @@ To avoid this issue, copy the kernel to /boot by default. This is how
 it's done in gummiboot and probably other bootloaders.
 
 Signed-off-by: William Casarin <jb55@jb55.com>
-
-###### Motivation for this change
-
-My system broke, I want to prevent that from happening to other people.
-
-Fixes #60902
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @spinus @CMCDragonkai @alyssais @spacekookie @fadenb @caadar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68187
-base-commit: 57b66eb3f2a0e824c48759f2729370b1b9fd7660
+ nixos/modules/system/boot/loader/grub/grub.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index d8f347a54d6c..b7e2d792f85f 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -423,7 +423,7 @@ in
+       };
+ 
+       copyKernels = mkOption {
+-        default = false;
++        default = true;
+         type = types.bool;
+         description = ''
+           Whether the GRUB menu builder should copy kernels and initial
