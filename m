@@ -1,12 +1,12 @@
 From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP nixos/nix-daemon: Organize buildMachine options with a submodule
-Date: Fri, 06 Sep 2019 15:54:27 +0000
-Message-ID: <47636.c528910873@nixpkgs.nixlore.dev>
-In-Reply-To: <47636@nixpkgs.nixlore.dev>
-References: <47636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Trezor GPG agent
+Date: Fri, 06 Sep 2019 15:54:48 +0000
+Message-ID: <47891.c528910997@nixpkgs.nixlore.dev>
+In-Reply-To: <47891@nixpkgs.nixlore.dev>
+References: <47891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47636#issuecomment-528910873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47891#issuecomment-528910997
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
