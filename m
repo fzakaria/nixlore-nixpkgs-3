@@ -1,15 +1,16 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: 14.2.1 -> 14.2.3
-Date: Fri, 06 Sep 2019 05:31:45 +0000
-Message-ID: <68138.merged.1567747905@nixpkgs.nixlore.dev>
-In-Reply-To: <68138@nixpkgs.nixlore.dev>
-References: <68138@nixpkgs.nixlore.dev>
+Subject: Re: Dolphin "Unable to create io-slave. klauncher said: Unknown protocol 'baloosearch'."
+Date: Fri, 06 Sep 2019 05:56:52 +0000
+Message-ID: <68174.c528720670@nixpkgs.nixlore.dev>
+In-Reply-To: <68174@nixpkgs.nixlore.dev>
+References: <68174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68138
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68174#issuecomment-528720670
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57b66eb3f2a0e824c48759f2729370b1b9fd7660.
+There is also a similar bug with Kmail if you don't include Akonadi in system path.
+Something must have changed in the way binaries are found.
