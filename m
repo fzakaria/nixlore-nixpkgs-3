@@ -1,27 +1,19 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mudlet: 3.0.0-delta -> 4.0.3 (fixes broken package)
-Date: Fri, 06 Sep 2019 11:45:45 +0000
-Message-ID: <68158.rc321697122@nixpkgs.nixlore.dev>
-In-Reply-To: <68158.rc321688795@nixpkgs.nixlore.dev>
-References: <68158@nixpkgs.nixlore.dev> <68158.rc321688795@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2019 11:53:15 +0000
+Message-ID: <68158.r284816323@nixpkgs.nixlore.dev>
+In-Reply-To: <68158@nixpkgs.nixlore.dev>
+References: <68158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68158#discussion_r321697122
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68158#pullrequestreview-284816323
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
-> @@ -1,46 +1,68 @@
-> [...]
-> +    pcre pugixml qtbase qtmultimedia luaEnv libzip libGLU yajl boost hunspell
->    ];
->  
-> -  preConfigure = "cd src";
-> +  WITH_FONTS = false;
-> +  WITH_UPDATER = "NO";
-> +
-> +  preConfigure = ''
+Approved.
 
-`preConfigure` removed.
+@teto, can you check Lua stuff once more just in case before we merge?
+
+Reviewed-by: abbradar <abbradar@users.noreply.github.com>
