@@ -1,15 +1,19 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jailbreak-cabal: updated package needs updated Cabal library
-Date: Fri, 06 Sep 2019 04:27:09 +0000
-Message-ID: <68157.c528702788@nixpkgs.nixlore.dev>
-In-Reply-To: <68157@nixpkgs.nixlore.dev>
-References: <68157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.labelbox: init at 2.1
+Date: Fri, 06 Sep 2019 05:02:55 +0000
+Message-ID: <68097.c528709318@nixpkgs.nixlore.dev>
+In-Reply-To: <68097@nixpkgs.nixlore.dev>
+References: <68097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68157#issuecomment-528702788
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68097#issuecomment-528709318
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I split it out, and it seemed appropriate (when possible) to just drop the override next to `cabal-install`, since they would almost certainly have to be updated simultaneously.
+> you need to be whitelisted for ofborg to pick up commands
+> 
+> @GrahamcOfBorg build pythonPackages.labelbox python3Packages.labelbox
+
+OK @jonringer , Thanks.
