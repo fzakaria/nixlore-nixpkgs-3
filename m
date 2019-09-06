@@ -1,15 +1,15 @@
-From: "AluisioASG" <AluisioASG@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: google-auth: fix usage of pytest.warns in tests
-Date: Fri, 06 Sep 2019 15:39:50 +0000
-Message-ID: <68163.c528905214@nixpkgs.nixlore.dev>
-In-Reply-To: <68163@nixpkgs.nixlore.dev>
-References: <68163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/railcar: remove use of the deprecated string type
+Date: Fri, 06 Sep 2019 15:42:50 +0000
+Message-ID: <68210.merged.1567784570@nixpkgs.nixlore.dev>
+In-Reply-To: <68210@nixpkgs.nixlore.dev>
+References: <68210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68163#issuecomment-528905214
-X-GitHub-Login: AluisioASG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68210
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, done. Also changed the commit message to reflect the intent of the patch.
+Merged into master as cd9f199c2b408e0f1078dfca84df6f4ab77ff627.
