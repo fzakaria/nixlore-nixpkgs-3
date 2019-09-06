@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Drop unsupported go version 1.11
-Date: Fri, 06 Sep 2019 10:17:16 +0000
-Message-ID: <68195.rc321670600@nixpkgs.nixlore.dev>
-In-Reply-To: <68195.patch.3e501fe16811@nixpkgs.nixlore.dev>
-References: <68195@nixpkgs.nixlore.dev> <68195.patch.3e501fe16811@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2019 10:18:27 +0000
+Message-ID: <68195.rc321670971@nixpkgs.nixlore.dev>
+In-Reply-To: <68195.rc321670600@nixpkgs.nixlore.dev>
+References: <68195@nixpkgs.nixlore.dev> <68195.rc321670600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68195#discussion_r321670600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68195#discussion_r321670971
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  mongodb-tools = callPackage ../tools/misc/mongodb-tools { };
 
-Would `buildGo110Package` be an option?
+Otherwise if the some of the tools are that unmaintained, we could also think about removing them completely from nixpkgs.
