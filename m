@@ -1,22 +1,37 @@
-From: "jasom" <jasom@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond: fix segfault
-Date: Thu, 05 Sep 2019 23:43:38 +0000
-Message-ID: <68127.rc321528290@nixpkgs.nixlore.dev>
-In-Reply-To: <68127.rc321278998@nixpkgs.nixlore.dev>
-References: <68127@nixpkgs.nixlore.dev> <68127.rc321278998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shunit2: init at 2019-08-10
+Date: Fri, 06 Sep 2019 00:20:23 +0000
+Message-ID: <68178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68127#discussion_r321528290
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68178
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-> @@ -31,6 +31,7 @@ stdenv.mkDerivation rec{
->      sed -re 's%("[$]exe" --version .*)([|\\] *$)%\1 | sed -re "s@/nix/store/[a-z0-9]{32}-@@" \2%' \
->        -i configure
->  
-> +    export CFLAGS="$CFLAGS -fno-delete-null-pointer-checks"
+###### Motivation for this change
 
-done.
+shunit2 is a small shell script for unit testing command line applications.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @cdepillabout
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68178
+base-commit: 4b16b7e9a00b4a6b7e350a8711312e0fe83930db
