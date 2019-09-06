@@ -1,108 +1,23 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mumble: use different zeroc-ice versions
-Date: Fri, 06 Sep 2019 16:19:00 +0000
-Message-ID: <68215.patch.094a399fca54@nixpkgs.nixlore.dev>
-In-Reply-To: <68215@nixpkgs.nixlore.dev>
-References: <68215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: allow iwd as Wi-Fi backend
+Date: Fri, 06 Sep 2019 16:19:22 +0000
+Message-ID: <68147.c528919519@nixpkgs.nixlore.dev>
+In-Reply-To: <68147@nixpkgs.nixlore.dev>
+References: <68147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68215/commits/094a399fca5436a986f63702f454937c8d20f0bb
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68147#issuecomment-528919519
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to unbreak ICE support in murmur RC version.
----
- .../networking/mumble/default.nix             | 19 ++++++++-----------
- pkgs/top-level/all-packages.nix               | 10 +---------
- 2 files changed, 9 insertions(+), 20 deletions(-)
+> Hm, I thought the assert that's in this change was specifically because NM controls the IWD lifecycle when IWD is used with NM. I may have had the /var/lib/iwd directory because I had briefly directly enabled iwd, but my setup is working fine without the extra wantedBy you have suggested, again (I thought), due to NM controlling the IWD lifecycle in this scenario.
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 9f641061bd86..6439991920d9 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -4,13 +4,13 @@
- , jackSupport ? false, libjack2 ? null
- , speechdSupport ? false, speechd ? null
- , pulseSupport ? false, libpulseaudio ? null
--, iceSupport ? false, zeroc_ice ? null
-+, iceSupport ? false, zeroc-ice ? null, zeroc-ice-36 ? null
- }:
- 
- assert jackSupport -> libjack2 != null;
- assert speechdSupport -> speechd != null;
- assert pulseSupport -> libpulseaudio != null;
--assert iceSupport -> zeroc_ice != null;
-+assert iceSupport -> zeroc-ice != null && zeroc-ice-36 != null;
- 
- with stdenv.lib;
- let
-@@ -41,7 +41,6 @@ let
-       "CONFIG+=no-bundled-speex"
-     ] ++ optional (!speechdSupport) "CONFIG+=no-speechd"
-       ++ optional jackSupport "CONFIG+=no-oss CONFIG+=no-alsa CONFIG+=jackaudio"
--      ++ optional (!iceSupport) "CONFIG+=no-ice"
-       ++ (overrides.configureFlags or [ ]);
- 
-     preConfigure = ''
-@@ -108,24 +107,24 @@ let
-     '';
-   } source;
- 
--  server = generic {
-+  server = source: let ice = if source.qtVersion == 4 then zeroc-ice-36 else zeroc-ice; in generic {
-     type = "murmur";
- 
-     postPatch = optional iceSupport ''
--      grep -Rl '/usr/share/Ice' . | xargs sed -i 's,/usr/share/Ice/,${zeroc_ice}/,g'
-+      grep -Rl '/usr/share/Ice' . | xargs sed -i 's,/usr/share/Ice/,${ice.dev}/share/ice/,g'
-     '';
- 
-     configureFlags = [
-       "CONFIG+=no-client"
--    ];
-+    ] ++ optional (!iceSupport) "CONFIG+=no-ice";
- 
--    buildInputs = [ libcap ] ++ optional iceSupport zeroc_ice;
-+    buildInputs = [ libcap ] ++ optional iceSupport ice;
- 
-     installPhase = ''
-       # bin stuff
-       install -Dm755 release/murmurd $out/bin/murmurd
-     '';
--  };
-+  } source;
- 
-   stableSource = rec {
-     version = "1.2.19";
-@@ -170,7 +169,5 @@ in {
-   mumble     = client stableSource;
-   mumble_rc  = client rcSource;
-   murmur     = server stableSource;
--  murmur_rc  = (server rcSource).overrideAttrs (old: {
--    meta = old.meta // { broken = iceSupport; };
--  });
-+  murmur_rc  = server rcSource;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ea560e899ba0..f5389eda5983 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19573,15 +19573,7 @@ in
-       speechdSupport = config.mumble.speechdSupport or false;
-       pulseSupport = config.pulseaudio or false;
-       iceSupport = config.murmur.iceSupport or true;
--    }) mumble mumble_rc murmur;
--
--  inherit (callPackages ../applications/networking/mumble {
--      avahi = avahi-compat;
--      jackSupport = config.mumble.jackSupport or false;
--      speechdSupport = config.mumble.speechdSupport or false;
--      pulseSupport = config.pulseaudio or false;
--      iceSupport = false;
--    }) murmur_rc;
-+    }) mumble mumble_rc murmur murmur_rc;
- 
-   mumble_overlay = callPackage ../applications/networking/mumble/overlay.nix {
-     mumble_i686 = if stdenv.hostPlatform.system == "x86_64-linux"
+Yeah, I think because of that the state directories would already have been ready.
+The wantedBy is already in the iwd module so that's why it's there.
+
+> Do you want me to pull the commit from #68213 in here, or just review it and make this PR depend on merging it first?
+
+I'm not sure if we're going the route of enabling the `iwd` module conditionally within the networkmanager module (I think it could be possible) or duplicating it.
+Looking at the code here, using `cfg.packages` actually adds the packages to the same options as the iwd module does already. So I think it would be fine to just enable iwd within the networkmanager module.
