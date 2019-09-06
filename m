@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fortune: 2.6.2 -> 2.10.0, use official tarball
-Date: Fri, 06 Sep 2019 09:29:04 +0000
-Message-ID: <67280.merged.1567762144@nixpkgs.nixlore.dev>
-In-Reply-To: <67280@nixpkgs.nixlore.dev>
-References: <67280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifiStable: 5.10.26 -> 5.11.39
+Date: Fri, 06 Sep 2019 10:19:19 +0000
+Message-ID: <67335.c528799750@nixpkgs.nixlore.dev>
+In-Reply-To: <67335@nixpkgs.nixlore.dev>
+References: <67335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67280
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67335#issuecomment-528799750
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b8b4abd55fbbfa05959250e03d6d1fa091afc6d.
+Did this update address a security issue? If not I'd say no.
