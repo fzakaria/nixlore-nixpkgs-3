@@ -1,46 +1,52 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Drop unsupported go version 1.11
-Date: Fri, 06 Sep 2019 09:21:23 +0000
-Message-ID: <68195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mirrorbits: Fix build with go 1.12
+Date: Fri, 06 Sep 2019 09:21:24 +0000
+Message-ID: <68195.patch.b0326145da96@nixpkgs.nixlore.dev>
+In-Reply-To: <68195@nixpkgs.nixlore.dev>
+References: <68195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68195/commits/b0326145da9697821bc16bf0d8c758f2699ad66a
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Go 1.11 is unsupported by upstream.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-Can maintainers of packages marked as broken fix your respective packages in a separate PR and reference this PR so I can drop those commits setting broken = true?
-cc @fpletz @nlewo
-
-Also CCing the contributors who latest updated those packages:
-@volth @kamilchm
-
-~I'd like a solution to all filebeats version using pinned old compiler versions, they are currently the only thing left in the tree referencing buildGo111Package.~
-Beats have been fixed to build with Go 1.12.
-CC beats maintainers @fadenb @basvandijk
-
-CCing Go maintainers
-@cstrahan @orivej @velovix @Mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68195
-base-commit: 0fda5eff8e85054ea03448103dd3d33ff95d833f
+ pkgs/servers/mirrorbits/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix     | 6 +-----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/mirrorbits/default.nix b/pkgs/servers/mirrorbits/default.nix
+index 48817f76bdae..0761468bd1ff 100644
+--- a/pkgs/servers/mirrorbits/default.nix
++++ b/pkgs/servers/mirrorbits/default.nix
+@@ -24,6 +24,11 @@ buildGoPackage rec {
+     rm -rf testing
+   '';
+ 
++  # Fix build with go >=1.12
++  preBuild = ''
++    sed -i s/"_Ctype_struct_GeoIPRecordTag"/"C.struct_GeoIPRecordTag"/ ./go/src/github.com/etix/geoip/geoip.go
++  '';
++
+   goPackagePath = "github.com/etix/mirrorbits";
+   goDeps = ./deps.nix;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c9af01e631ae..827b185adec0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4798,11 +4798,7 @@ in
+ 
+   miredo = callPackage ../tools/networking/miredo { };
+ 
+-  mirrorbits = callPackage ../servers/mirrorbits {
+-    # XXX: this is failing with Go 1.12. Error is related to cgo, an
+-    # update to this package might fix it.
+-    buildGoPackage = buildGo111Package;
+-  };
++  mirrorbits = callPackage ../servers/mirrorbits { };
+ 
+   mitmproxy = callPackage ../tools/networking/mitmproxy { };
+ 
