@@ -1,46 +1,31 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bayescan: minor formatting fixes
-Date: Fri, 06 Sep 2019 08:35:57 +0000
-Message-ID: <68191.patch.982ae89f08af@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bayscan: set meta.license to gpl3
+Date: Fri, 06 Sep 2019 08:35:58 +0000
+Message-ID: <68191.patch.41011fb49961@nixpkgs.nixlore.dev>
 In-Reply-To: <68191@nixpkgs.nixlore.dev>
 References: <68191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68191/commits/982ae89f08af371680f79c21658238bd81605920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68191/commits/41011fb49961505f64d79a81e1ac884b1a7cd203
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/bayescan/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/science/biology/bayescan/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/biology/bayescan/default.nix b/pkgs/applications/science/biology/bayescan/default.nix
-index da408167ed7f..cbccc8fe3f10 100644
+index cbccc8fe3f10..4e216fbdbe63 100644
 --- a/pkgs/applications/science/biology/bayescan/default.nix
 +++ b/pkgs/applications/science/biology/bayescan/default.nix
-@@ -1,9 +1,9 @@
--{stdenv, fetchurl, unzip, llvmPackages}:
-+{ stdenv, fetchurl, unzip, llvmPackages }:
- 
- stdenv.mkDerivation rec {
--
-   pname = "bayescan";
-   version = "2.1";
-+
-   src = fetchurl {
-     url = "http://cmpg.unibe.ch/software/BayeScan/files/BayeScan${version}.zip";
-     sha256 = "0ismima8j8z0zj9yc267rpf7z90w57b2pbqzjnayhc3ab8mcbfy6";
-@@ -31,9 +31,9 @@ stdenv.mkDerivation rec {
- 
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
    meta = with stdenv.lib; {
      description = "Detecting natural selection from population-based genetic data";
--    homepage    = "http://cmpg.unibe.ch/software/BayeScan";
-+    homepage = "http://cmpg.unibe.ch/software/BayeScan";
-     license = licenses.gpl2;
+     homepage = "http://cmpg.unibe.ch/software/BayeScan";
+-    license = licenses.gpl2;
++    license = licenses.gpl3;
      maintainers = [ maintainers.bzizou ];
--    platforms   = stdenv.lib.platforms.all;
-+    platforms = stdenv.lib.platforms.all;
+     platforms = stdenv.lib.platforms.all;
    };
- }
