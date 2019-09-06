@@ -1,21 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: Improve usage on macOS and Windows
-Date: Fri, 06 Sep 2019 19:55:59 +0000
-Message-ID: <67870.c528992978@nixpkgs.nixlore.dev>
-In-Reply-To: <67870@nixpkgs.nixlore.dev>
-References: <67870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Support socket activated session dbus
+Date: Fri, 06 Sep 2019 19:58:05 +0000
+Message-ID: <67942.rc321888426@nixpkgs.nixlore.dev>
+In-Reply-To: <67942.rc319937679@nixpkgs.nixlore.dev>
+References: <67942@nixpkgs.nixlore.dev> <67942.rc319937679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67870#issuecomment-528992978
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942#discussion_r321888426
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-macports has a patch for it here:
+> diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
+> @@ -8,6 +8,28 @@ let
+> [...]
+>  
+> +  pamVariables =
+> +    let
+> +      absoluteVariables = mapAttrs (const toList) cfg.sessionVariables;
+> +
+> +      pamProfiles =
+> +        map
+> +          (replaceStrings ["$HOME" "$USER"] ["@{HOME}" "@{PAM_USER}"])
 
-https://github.com/macports/macports-ports/blob/master/textproc/remind/files/patch-remove-apple-nag.patch
-
-Might be better to just use that if it still applies.
-
-Also make sure to update ```platforms``` to include macOS as well.
+I ended up adding `profileRelativeSessionVariables` which is PAM specific, but I still have the above `replaceStrings` since I wanted to avoid duplicating `environment.profiles`.
