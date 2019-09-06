@@ -1,44 +1,39 @@
-From: "Daniel Bergey" <bergey@teallabs.org>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teensyduino: 1.45 -> 1.47
-Date: Fri, 06 Sep 2019 15:01:12 +0000
-Message-ID: <68211.patch.1f27e8508eb5@nixpkgs.nixlore.dev>
-In-Reply-To: <68211@nixpkgs.nixlore.dev>
-References: <68211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makemkv: 1.14.4 -> 1.14.5
+Date: Fri, 06 Sep 2019 15:07:51 +0000
+Message-ID: <68212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68211/commits/1f27e8508eb50fcf6374c68ae18e6e6308f027bc
-X-GitHub-Login: bergey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68212
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to support arduino-1.8.9
----
- pkgs/development/arduino/arduino-core/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/arduino/arduino-core/default.nix b/pkgs/development/arduino/arduino-core/default.nix
-index c07df333b825..efc8446b1a10 100644
---- a/pkgs/development/arduino/arduino-core/default.nix
-+++ b/pkgs/development/arduino/arduino-core/default.nix
-@@ -68,16 +68,16 @@ stdenv.mkDerivation rec {
-     sha256 = "0kblq0bqap2zzkflrj6rmdi8dvqxa28fcwwrc3lfmbz2893ni3w4";
-   };
- 
--  teensyduino_version = "145";
-+  teensyduino_version = "147";
-   teensyduino_src = fetchurl {
-     url = "https://www.pjrc.com/teensy/td_${teensyduino_version}/TeensyduinoInstall.${teensy_architecture}";
-     sha256 =
-       lib.optionalString ("${teensy_architecture}" == "linux64")
--        "0n8812znwdyvy7d1321p4r6j5pixg1sr31z5pfr7i0ikw0jxfrxb"
-+        "09ysanip5d2f5axzd81z2l74ayng60zqhjxmxs7xa5098fff46il"
-       + lib.optionalString ("${teensy_architecture}" == "linux32")
--        "1p74rb8g4v6kd09a0af1yra8xjzy3iyv5w5b6h6ljfhb022v3l57"
-+        "1zw3cfv2p62dwg8838vh0gd1934b18cyx7c13azvwmrpj601l0xx"
-       + lib.optionalString ("${teensy_architecture}" == "linuxarm")
--        "0jd9dvr8zx9hlyn6j979d66qdvzgv3dmx5x9yviqvrn1f3w4hfbf";
-+        "12421z26ksx84aldw1pq0cakh8jhs33mwafgvfij0zfgn9x0i877";
-     };
-   # Used because teensyduino requires jars be a specific size
-   arduino_dist_src = fetchurl {
+Changelog:
+
+- Some small miscellaneous improvements
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @titanous
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68212
+base-commit: 0b0fddea20822c042d220945fd86f5c64135dadf
