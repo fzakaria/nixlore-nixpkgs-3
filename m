@@ -1,23 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cupsd: passwordless admin for wheel with polkit
-Date: Fri, 06 Sep 2019 22:17:14 +0000
-Message-ID: <68218.c529032404@nixpkgs.nixlore.dev>
-In-Reply-To: <68218@nixpkgs.nixlore.dev>
-References: <68218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pygam: init at 0.8.0
+Date: Fri, 06 Sep 2019 22:24:22 +0000
+Message-ID: <68222.rc321929658@nixpkgs.nixlore.dev>
+In-Reply-To: <68222.patch.ad5f497bf552@nixpkgs.nixlore.dev>
+References: <68222@nixpkgs.nixlore.dev> <68222.patch.ad5f497bf552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68218#issuecomment-529032404
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68222#discussion_r321929658
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks alright, definitely annoying to do this everytime!
->
-> I think almost everyone wants this on, but there may be some cases where you don't. Maybe we need a polkit.passwordlessWheel option or something similar.
+> diff --git a/pkgs/development/python-modules/pygam/default.nix b/pkgs/development/python-modules/pygam/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0rli8w0fgfr6mxk5cx3n6i5zafi1j0abl2nslrrdxzmjm2p03bjw";
+> +  };
+> +
+> +  propagatedBuildInputs = [ future numpy pandas progressbar2 scipy ];
+> +  checkInputs = [ pytest ];
 
-Glad we share this :smile: I think it would be in line with the nixos style things for there to be an option for this. Will add.
+Note that the check phase doesn't actually succeed in finding/running any tests. To get these working you have to add a custom `checkPhase` too:
 
-> I bet there are more polkit rules out there for other things as well.
+```
+  checkPhase = ''
+    cd pygam/tests
+    pytest
+  '';
+```
 
-I did some scraping in vms (opensuse, ubuntu, fedora.) and package sources. I was mostly trying to figure what ubuntu has done to get this because they're most known for it. Couldn't figure it out though, it seems they have separate users for cups with the help of some patches.
+This passes successfully for me on non-nixos linux x86_64 & macos 10.13.
