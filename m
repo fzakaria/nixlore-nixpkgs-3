@@ -1,22 +1,30 @@
-From: "jasom" <jasom@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond: fix segfault
-Date: Fri, 06 Sep 2019 21:28:41 +0000
-Message-ID: <68127.rc321916771@nixpkgs.nixlore.dev>
-In-Reply-To: <68127.rc321278998@nixpkgs.nixlore.dev>
-References: <68127@nixpkgs.nixlore.dev> <68127.rc321278998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pygam: init at 0.8.0
+Date: Fri, 06 Sep 2019 21:32:58 +0000
+Message-ID: <68222.rc321917993@nixpkgs.nixlore.dev>
+In-Reply-To: <68222.patch.ad5f497bf552@nixpkgs.nixlore.dev>
+References: <68222@nixpkgs.nixlore.dev> <68222.patch.ad5f497bf552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68127#discussion_r321916771
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68222#discussion_r321917993
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-> @@ -31,6 +31,7 @@ stdenv.mkDerivation rec{
->      sed -re 's%("[$]exe" --version .*)([|\\] *$)%\1 | sed -re "s@/nix/store/[a-z0-9]{32}-@@" \2%' \
->        -i configure
->  
-> +    export CFLAGS="$CFLAGS -fno-delete-null-pointer-checks"
+> diff --git a/pkgs/development/python-modules/pygam/default.nix b/pkgs/development/python-modules/pygam/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  version = "0.8.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0rli8w0fgfr6mxk5cx3n6i5zafi1j0abl2nslrrdxzmjm2p03bjw";
+> +  };
+> +
+> +  propagatedBuildInputs = [ future numpy pandas progressbar2 scipy ];
 
-@FRidh @ryantm sorry, I neglected to add the change to the commit.  Fixed now.
+future package is only needed for python2
+```suggestion
+  propagatedBuildInputs = [ numpy pandas progressbar2 scipy ] ++ lib.optional isPy27 future;
+```
