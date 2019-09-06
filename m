@@ -1,24 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Switch my qt packages to qt-specific mkDerivation
-Date: Fri, 06 Sep 2019 07:41:37 +0000
-Message-ID: <68144.rc321611972@nixpkgs.nixlore.dev>
-In-Reply-To: <68144.rc321527784@nixpkgs.nixlore.dev>
-References: <68144@nixpkgs.nixlore.dev> <68144.rc321527784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlroff: 0.6.2 -> 0.6.3
+Date: Fri, 06 Sep 2019 07:45:31 +0000
+Message-ID: <68172.c528749982@nixpkgs.nixlore.dev>
+In-Reply-To: <68172@nixpkgs.nixlore.dev>
+References: <68172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68144#discussion_r321611972
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68172#issuecomment-528749982
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sfxr-qt/default.nix b/pkgs/applications/audio/sfxr-qt/default.nix
-> @@ -1,11 +1,13 @@
-> -{ stdenv, fetchFromGitHub
-> +{ lib
-> +, mkDerivation
-> +, fetchFromGitHub
->  , cmake
->  , qtbase, qtquickcontrols2
-
-Done
+all good ;)
