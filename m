@@ -1,44 +1,43 @@
 From: "Chuck" <chuck@intelligence.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/31] (clang-format for has_example)
-Date: Fri, 06 Sep 2019 09:14:17 +0000
-Message-ID: <68193.patch.a3e31df4d779@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/31] Support aggregate types attrsOf and listOf
+Date: Fri, 06 Sep 2019 09:14:18 +0000
+Message-ID: <68193.patch.445145d5b9a3@nixpkgs.nixlore.dev>
 In-Reply-To: <68193@nixpkgs.nixlore.dev>
 References: <68193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193/commits/a3e31df4d779943cd462a36d63bb88cc4c3c66ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193/commits/445145d5b9a33a9ded5a6928c52ddaeb862a8a8e
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../installer/tools/nixos-option/nixos-option.cc  | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ nixos/modules/installer/tools/nixos-option/nixos-option.cc | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/installer/tools/nixos-option/nixos-option.cc b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-index 3261b263c2f2..778b7e326170 100644
+index 778b7e326170..c0c9ec0e5b4c 100644
 --- a/nixos/modules/installer/tools/nixos-option/nixos-option.cc
 +++ b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-@@ -402,13 +402,14 @@ void printAttr(Context & ctx, Out & out, const std::string & path, Value & root)
+@@ -475,6 +475,11 @@ bool optionTypeIs(Context & ctx, Value & v, const std::string & soughtType)
      }
  }
  
--bool has_example(Context & ctx, Value & option) {
--  try {
--      findAlongAttrPath(ctx.state, "example", ctx.autoArgs, option);
--      return true;
--  } catch (Error &) {
--      return false;
--  }
-+bool has_example(Context & ctx, Value & option)
++bool isAggregateOptionType(Context & ctx, Value & v)
 +{
-+    try {
-+        findAlongAttrPath(ctx.state, "example", ctx.autoArgs, option);
-+        return true;
-+    } catch (Error &) {
-+        return false;
-+    }
- }
++    return optionTypeIs(ctx, v, "attrsOf") || optionTypeIs(ctx, v, "listOf") || optionTypeIs(ctx, v, "loaOf");
++}
++
+ MakeError(OptionPathError, EvalError);
  
- void printOption(Context & ctx, Out & out, const std::string & path, Value & option)
+ Value getSubOptions(Context & ctx, Value & option)
+@@ -507,7 +512,7 @@ Value findAlongOptionPath(Context & ctx, const std::string & path)
+             if (isOption(ctx, v) && optionTypeIs(ctx, v, "submodule")) {
+                 v = getSubOptions(ctx, v);
+             }
+-            if (isOption(ctx, v) && optionTypeIs(ctx, v, "loaOf") && !lastAttribute) {
++            if (isOption(ctx, v) && isAggregateOptionType(ctx, v) && !lastAttribute) {
+                 v = getSubOptions(ctx, v);
+                 // Note that we've consumed attr, but didn't actually use it.  This is the path component that's looked
+                 // up in the list or attribute set that doesn't name an option -- the "root" in "users.users.root.name".
