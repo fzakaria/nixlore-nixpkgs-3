@@ -1,31 +1,42 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfcpu: 0.2.3 -> 0.2.4
-Date: Fri, 06 Sep 2019 11:15:08 +0000
-Message-ID: <68200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfcpu: 0.2.3 -> 0.2.4
+Date: Fri, 06 Sep 2019 11:15:09 +0000
+Message-ID: <68200.patch.29a2c42486a2@nixpkgs.nixlore.dev>
+In-Reply-To: <68200@nixpkgs.nixlore.dev>
+References: <68200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68200/commits/29a2c42486a2d266e31370a0042a03f3b803d143
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68200
-base-commit: 79303d40650c52e32f8a8b5ff2e21e0a08a96926
+ pkgs/applications/graphics/pdfcpu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
+index c1b2beadcd53..7b1077d18a9d 100644
+--- a/pkgs/applications/graphics/pdfcpu/default.nix
++++ b/pkgs/applications/graphics/pdfcpu/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "pdfcpu";
+-  version = "0.2.3";
++  version = "0.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "pdfcpu";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "11q57j3wzmy2glkv53i9n7jkp14x4bqm20f3rqs3gkm4j9bcas4y";
++    sha256 = "0inlwrpv5zkcv48g5gq1xdrvd7w1zkhf8p57fpr2cpd7hd3am7n8";
+   };
+ 
+-  modSha256 = "0cz4gs88s9z2yv1gc9ap92vv2j93ab6kr25zjgl2r7z6clbl5fzp";
++  modSha256 = "1nagb3k2ghfw27g4vcmn7v8s5flg387jpf1l18gw6c44a1xjcivs";
+ 
+   subPackages = [ "cmd/pdfcpu" ];
+ 
