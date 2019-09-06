@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bene1618" <bene1618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] Add background option to dhcpcd
-Date: Fri, 06 Sep 2019 12:54:58 +0000
-Message-ID: <58526.rc321720355@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2019 13:34:39 +0000
+Message-ID: <58526.rc321737022@nixpkgs.nixlore.dev>
 In-Reply-To: <58526.rc321653509@nixpkgs.nixlore.dev>
 References: <58526@nixpkgs.nixlore.dev> <58526.rc321653509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#discussion_r321720355
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#discussion_r321737022
+X-GitHub-Login: bene1618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ${optionalString (cfg.wait == "IPv6") "waitip 6" }
 > +      ${optionalString (cfg.wait == "both") "waitip 4\nwaitip 6" }
 
-A Nix jump table, nice!
+I included your code. Thank you for the idea.
