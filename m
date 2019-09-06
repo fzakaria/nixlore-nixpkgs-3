@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.5.1 -> 0.5.2
-Date: Fri, 06 Sep 2019 17:40:40 +0000
-Message-ID: <68216.c528947063@nixpkgs.nixlore.dev>
-In-Reply-To: <68216@nixpkgs.nixlore.dev>
-References: <68216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ZeroC Ice - update, add Python module, fix Murmur RC
+Date: Fri, 06 Sep 2019 17:41:47 +0000
+Message-ID: <68215.merged.1567791707@nixpkgs.nixlore.dev>
+In-Reply-To: <68215@nixpkgs.nixlore.dev>
+References: <68215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68216#issuecomment-528947063
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68215
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build eksctl
+Merged into master as 194b732bf6ec9dd23b03afda1f7108e77042ca4b.
