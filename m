@@ -1,38 +1,66 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] gsl: 2.5 -> 2.6
-Date: Fri, 06 Sep 2019 12:48:36 +0000
-Message-ID: <68203.patch.cb02fcafb81d@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] libheif: 1.4.0 -> 1.5.0
+Date: Fri, 06 Sep 2019 12:48:37 +0000
+Message-ID: <68203.patch.ccebe4291104@nixpkgs.nixlore.dev>
 In-Reply-To: <68203@nixpkgs.nixlore.dev>
 References: <68203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/cb02fcafb81dfbaf31e29b640a414bb342b1cd77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/ccebe4291104ec223fa0f43400831d61747d6e79
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2019-08/msg00004.html
-for release announcement
 ---
- pkgs/development/libraries/gsl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libheif/1.4.0-CVE-2019-11471.patch  | 15 ---------------
+ pkgs/development/libraries/libheif/default.nix    |  6 ++----
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch
 
-diff --git a/pkgs/development/libraries/gsl/default.nix b/pkgs/development/libraries/gsl/default.nix
-index c8846509d004..1fd086ca23c7 100644
---- a/pkgs/development/libraries/gsl/default.nix
-+++ b/pkgs/development/libraries/gsl/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv }:
+diff --git a/pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch b/pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch
+deleted file mode 100644
+index 2ea1b124ce7b..000000000000
+--- a/pkgs/development/libraries/libheif/1.4.0-CVE-2019-11471.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-Adapted from upstream commit 995a4283d8ed2d0d2c1ceb1a577b993df2f0e014
+---- a/libheif/heif_context.cc
+-+++ b/libheif/heif_context.cc
+-@@ -571,6 +571,11 @@
+-             image->set_is_alpha_channel_of(refs[0]);
+- 
+-             auto master_iter = m_all_images.find(refs[0]);
+-+            if (master_iter == m_all_images.end()) {
+-+              return Error(heif_error_Invalid_input,
+-+                           heif_suberror_Nonexisting_item_referenced,
+-+                           "Non-existing alpha image referenced");
+-+            }
+-             master_iter->second->set_alpha_channel(image);
+-           }
+-
+diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
+index 7e1bb2daa9e1..02c4dd334813 100644
+--- a/pkgs/development/libraries/libheif/default.nix
++++ b/pkgs/development/libraries/libheif/default.nix
+@@ -1,18 +1,16 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libde265, x265, libpng, libjpeg }:
  
  stdenv.mkDerivation rec {
--  name = "gsl-2.5";
-+  name = "gsl-2.6";
+-  version = "1.4.0";
+   pname = "libheif";
++  version = "1.5.0";
  
-   src = fetchurl {
-     url = "mirror://gnu/gsl/${name}.tar.gz";
--    sha256 = "1395y9hlhqadn5g9j8q22224fds5sd92jxi9czfavjj24myasq04";
-+    sha256 = "1a460zj9xmbgvcymkdhqh313c4l29mn9cffbi5vf33x3qygk70mp";
+   src = fetchFromGitHub {
+     owner = "strukturag";
+     repo = "libheif";
+     rev = "v${version}";
+-    sha256 = "0vbjknkb2ccmw3xh2j8ljz5sj9i8wv92iw7zghcc5wn64sk1xkk2";
++    sha256 = "1nvfjmnha06689imm8v24nlc011814gc9xq3x54cnmqvh5gn98ah";
    };
  
-   # do not let -march=skylake to enable FMA (https://lists.gnu.org/archive/html/bug-gsl/2011-11/msg00019.html)
+-  patches = [ ./1.4.0-CVE-2019-11471.patch ];
+-
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   buildInputs = [ libde265 x265 libpng libjpeg ];
+ 
