@@ -1,67 +1,99 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] journalbeat5: Remove EOL package
-Date: Fri, 06 Sep 2019 13:23:42 +0000
-Message-ID: <68207.patch.1b64fd7f53bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] logstash5: Remove EOL package
+Date: Fri, 06 Sep 2019 13:23:43 +0000
+Message-ID: <68207.patch.4e30b30a6540@nixpkgs.nixlore.dev>
 In-Reply-To: <68207@nixpkgs.nixlore.dev>
 References: <68207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68207/commits/1b64fd7f53bd655651b5c1ad881f5392b1b49073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68207/commits/4e30b30a6540e7d8a324b6d5a172520ff5f6f2ba
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/journalbeat/default.nix | 28 -----------------------
- pkgs/top-level/all-packages.nix           |  2 --
- 2 files changed, 30 deletions(-)
- delete mode 100644 pkgs/tools/system/journalbeat/default.nix
+ nixos/modules/services/logging/logstash.nix |  2 +-
+ pkgs/tools/misc/logstash/5.x.nix            | 39 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/tools/misc/logstash/5.x.nix
 
-diff --git a/pkgs/tools/system/journalbeat/default.nix b/pkgs/tools/system/journalbeat/default.nix
+diff --git a/nixos/modules/services/logging/logstash.nix b/nixos/modules/services/logging/logstash.nix
+index 9b707e9deb58..4943e8d7db3a 100644
+--- a/nixos/modules/services/logging/logstash.nix
++++ b/nixos/modules/services/logging/logstash.nix
+@@ -53,7 +53,7 @@ in
+         type = types.package;
+         default = pkgs.logstash;
+         defaultText = "pkgs.logstash";
+-        example = literalExample "pkgs.logstash5";
++        example = literalExample "pkgs.logstash";
+         description = "Logstash package to use.";
+       };
+ 
+diff --git a/pkgs/tools/misc/logstash/5.x.nix b/pkgs/tools/misc/logstash/5.x.nix
 deleted file mode 100644
-index 0a04581264e0..000000000000
---- a/pkgs/tools/system/journalbeat/default.nix
+index 2545dd1e6bc0..000000000000
+--- a/pkgs/tools/misc/logstash/5.x.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, systemd, buildGoPackage, fetchFromGitHub }:
+@@ -1,39 +0,0 @@
+-{ stdenv, fetchurl, elk5Version, makeWrapper, jre  }:
 -
--buildGoPackage rec {
--  pname = "journalbeat";
--  version = "5.6.8";
+-stdenv.mkDerivation rec {
+-  version = elk5Version;
+-  pname = "logstash";
 -
--  src = fetchFromGitHub {
--    owner = "mheese";
--    repo = "journalbeat";
--    rev = "v${version}";
--    sha256 = "1vgpwnwqjc93nvdpcd52748bwl3r371jb55l17bsgdzrmlcyfm8a";
+-  src = fetchurl {
+-    url = "https://artifacts.elastic.co/downloads/logstash/${pname}-${version}.tar.gz";
+-    sha256 = "0sax9p2bwjdrcvkm1mgvljdjn2qkyjd5i8rzajdn3n98gqin1la0";
 -  };
 -
--  goPackagePath = "github.com/mheese/journalbeat";
+-  dontBuild         = true;
+-  dontPatchELF      = true;
+-  dontStrip         = true;
+-  dontPatchShebangs = true;
 -
--  buildInputs = [ systemd.dev ];
+-  buildInputs = [
+-    makeWrapper jre
+-  ];
 -
--  postFixup = let libPath = lib.makeLibraryPath [ systemd.lib ]; in ''
--    patchelf --set-rpath ${libPath} "$bin/bin/journalbeat"
+-  installPhase = ''
+-    mkdir -p $out
+-    cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api} $out
+-
+-    wrapProgram $out/bin/logstash \
+-       --set JAVA_HOME "${jre}"
+-
+-    wrapProgram $out/bin/logstash-plugin \
+-       --set JAVA_HOME "${jre}"
 -  '';
 -
--  meta = with lib; {
--    homepage = https://github.com/mheese/journalbeat;
--    description = "Journalbeat is a log shipper from systemd/journald to Logstash/Elasticsearch";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ mbrgm ];
+-  meta = with stdenv.lib; {
+-    description = "Logstash is a data pipeline that helps you process logs and other event data from a variety of systems";
+-    homepage    = https://www.elastic.co/products/logstash;
+-    license     = licenses.asl20;
+-    platforms   = platforms.unix;
+-    maintainers = [ maintainers.wjlroe maintainers.offline ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4afd1054b525..0d7366865cba 100644
+index 0d7366865cba..d2610687d2c2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1076,8 +1076,6 @@ in
-     metricbeat5
-     packetbeat5;
+@@ -4207,7 +4207,6 @@ in
  
--  journalbeat5 = callPackage ../tools/system/journalbeat { };
--
-   inherit (callPackages ../misc/logging/beats/6.x.nix {
-     # XXX: this is failing with Go 1.12. Error is related to cgo, an
-     # update to this package might fix it.
+   keyfuzz = callPackage ../tools/inputmethods/keyfuzz { };
+ 
+-  kibana5 = callPackage ../development/tools/misc/kibana/5.x.nix { };
+   kibana6 = callPackage ../development/tools/misc/kibana/6.x.nix { };
+   kibana6-oss = callPackage ../development/tools/misc/kibana/6.x.nix {
+     enableUnfree = false;
+@@ -4309,7 +4308,6 @@ in
+ 
+   lockfileProgs = callPackage ../tools/misc/lockfile-progs { };
+ 
+-  logstash5 = callPackage ../tools/misc/logstash/5.x.nix { };
+   logstash6 = callPackage ../tools/misc/logstash/6.x.nix { };
+   logstash6-oss = callPackage ../tools/misc/logstash/6.x.nix {
+     enableUnfree = false;
