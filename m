@@ -1,36 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmlroff: remove old patch
-Date: Fri, 06 Sep 2019 09:09:06 +0000
-Message-ID: <68192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmlroff: remove old patch
+Date: Fri, 06 Sep 2019 09:09:07 +0000
+Message-ID: <68192.patch.385567858f9f@nixpkgs.nixlore.dev>
+In-Reply-To: <68192@nixpkgs.nixlore.dev>
+References: <68192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68192/commits/385567858f9fad01e77c4e611114638b6ed16444
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While doing #68172 i forgot to remove the patch
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68192
-base-commit: 151dcce6d17f0724de7e2f9172317984faf56e7a
+ pkgs/tools/typesetting/xmlroff/xmlroff.patch | 11 -----------
+ 1 file changed, 11 deletions(-)
+ delete mode 100644 pkgs/tools/typesetting/xmlroff/xmlroff.patch
+
+diff --git a/pkgs/tools/typesetting/xmlroff/xmlroff.patch b/pkgs/tools/typesetting/xmlroff/xmlroff.patch
+deleted file mode 100644
+index 6f0246e96796..000000000000
+--- a/pkgs/tools/typesetting/xmlroff/xmlroff.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- xmlroff-0.6.2.orig/libfo/fo-libfo-basic.h
+-+++ xmlroff-0.6.2/libfo/fo-libfo-basic.h
+-@@ -11,8 +11,7 @@
+- #define __FO_LIBFO_BASIC_H__
+- 
+- #include <stdio.h>
+--#include <glib/gtypes.h>
+--#include <glib/gerror.h>
+-+#include <glib.h>
+- 
+- G_BEGIN_DECLS
