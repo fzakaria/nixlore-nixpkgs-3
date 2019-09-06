@@ -1,17 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: 2015-07-24 -> 2.1.5965 (closes #68123)
-Date: Fri, 06 Sep 2019 16:15:56 +0000
-Message-ID: <68175.c528918370@nixpkgs.nixlore.dev>
-In-Reply-To: <68175@nixpkgs.nixlore.dev>
-References: <68175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ZeroC Ice - update, add Python module, fix Murmur RC
+Date: Fri, 06 Sep 2019 16:18:56 +0000
+Message-ID: <68215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68175#issuecomment-528918370
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68215
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If it's the same as the website
+###### Motivation for this change
 
-Unfortunately not, we need the transparency. But it looks like we'll get a fixed path to the icon or something that includes it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Still building previous version to test stable murmur; build times are awful.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68215
+base-commit: 05a0bf99c93036682726a14653346644964a695c
