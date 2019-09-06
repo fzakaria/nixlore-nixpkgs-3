@@ -1,15 +1,18 @@
 From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpv, ffmpeg: use addOpenGLRunpath to fix CUDA-accelerated playback
-Date: Fri, 06 Sep 2019 23:42:11 +0000
-Message-ID: <67790.c529047970@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2019 23:42:24 +0000
+Message-ID: <67790.c529048008@nixpkgs.nixlore.dev>
 In-Reply-To: <67790@nixpkgs.nixlore.dev>
 References: <67790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67790#issuecomment-529047970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67790#issuecomment-529048008
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to sort the nativeBuildInputs.
+@GrahamcOfBorg build mpv
+@GrahamcOfBorg build ffmpeg_2
+@GrahamcOfBorg build ffmpeg_3
+@GrahamcOfBorg build ffmpeg_4
