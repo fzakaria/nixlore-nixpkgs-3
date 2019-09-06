@@ -1,32 +1,59 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Okinan" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update: Zeronet, Init: pythonPackages: merkletools
-Date: Fri, 06 Sep 2019 22:43:34 +0000
-Message-ID: <68231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages: merkletools: init at 1.0.3
+Date: Fri, 06 Sep 2019 22:43:35 +0000
+Message-ID: <68231.patch.733f3d28c203@nixpkgs.nixlore.dev>
+In-Reply-To: <68231@nixpkgs.nixlore.dev>
+References: <68231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68231/commits/733f3d28c203251397c22b4e960b9b7f13b7bc99
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Zeronet.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68231
-base-commit: 8752ff225446422b902d9f88d6f75f9928d4eb34
+ .../python-modules/merkletools/default.nix    | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/merkletools/default.nix
+
+diff --git a/pkgs/development/python-modules/merkletools/default.nix b/pkgs/development/python-modules/merkletools/default.nix
+new file mode 100644
+index 000000000000..92acdaf58ed4
+--- /dev/null
++++ b/pkgs/development/python-modules/merkletools/default.nix
+@@ -0,0 +1,20 @@
++{ lib, buildPythonPackage, fetchPypi, pysha3 }:
++
++buildPythonPackage rec {
++  pname = "merkletools";
++  version = "1.0.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0pdik5sil0xcrwdcgdfy86c5qcfrz24r0gfc8m8bxa0i7h7x2v9l";
++  };
++
++  propagatedBuildInputs = [ pysha3 ];
++
++  meta = with lib; {
++    description = "Python tools for creating Merkle trees, generating Merkle proofs, and verification of Merkle proofs";
++    homepage = "https://github.com/Tierion/pymerkletools";
++    license = licenses.mit;
++    maintainers = with maintainers; [ chiiruno ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa4d6521c005..df7e1cc40248 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3875,6 +3875,8 @@ in {
+ 
+   pymysqlsa = callPackage ../development/python-modules/pymysqlsa { };
+ 
++  merkletools = callPackage ../development/python-modules/merkletools { };
++
+   monosat = disabledIf (!isPy3k) (pkgs.monosat.python { inherit buildPythonPackage; inherit (self) cython; });
+ 
+   monotonic = callPackage ../development/python-modules/monotonic { };
