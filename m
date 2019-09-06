@@ -1,18 +1,31 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] nixos-option C++ rewrite with --all
-Date: Fri, 06 Sep 2019 11:12:48 +0000
-Message-ID: <68193.c528813901@nixpkgs.nixlore.dev>
-In-Reply-To: <68193@nixpkgs.nixlore.dev>
-References: <68193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfcpu: 0.2.3 -> 0.2.4
+Date: Fri, 06 Sep 2019 11:15:08 +0000
+Message-ID: <68200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193#issuecomment-528813901
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68200
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chkno The canonical way to build NixOS-specific tools is like this:
-```
-nix-build '<nixpkgs/nixos>' -A config.system.build.nixos-install
-```
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68200
+base-commit: 79303d40650c52e32f8a8b5ff2e21e0a08a96926
