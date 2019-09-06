@@ -1,17 +1,25 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: 242 -> 243
-Date: Fri, 06 Sep 2019 23:43:53 +0000
-Message-ID: <68096.c529048181@nixpkgs.nixlore.dev>
-In-Reply-To: <68096@nixpkgs.nixlore.dev>
-References: <68096@nixpkgs.nixlore.dev>
+Subject: Re: No icons display in Inkscape, causes crash on opening dialogs
+Date: Fri, 06 Sep 2019 23:44:29 +0000
+Message-ID: <68185.c529048263@nixpkgs.nixlore.dev>
+In-Reply-To: <68185@nixpkgs.nixlore.dev>
+References: <68185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68096#issuecomment-529048181
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68185#issuecomment-529048263
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I am done here. Rebased onto master and restart my private hydra to test all the NixOS VM tests.
+IIRC, it might also affect hook’s `deps` not being picked up correctly. Does the following work with `strictDeps` enabled?
 
-My laptop is running on this PR now and so far it looks fine. Looking for testers with more advanced use cases: @arianvp @fpletz @flokli @Mic92 etc…
+```nix
+self: super:
+{
+  inkscape = super.inkscape.overrideAttrs(old: rec {
+    nativeBuildInputs = old.nativeBuildInputs ++ [ super.wrapGAppsHook ];
+    buildInputs = old.buildInputs ++ [ super.gdk_pixbuf super.librsvg ];
+  });
+}
+```
