@@ -1,15 +1,22 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "sorbits" <sorbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opengl: set LD_LIBRARY_PATH everywhere
-Date: Fri, 06 Sep 2019 20:58:34 +0000
-Message-ID: <67791.c529012154@nixpkgs.nixlore.dev>
-In-Reply-To: <67791@nixpkgs.nixlore.dev>
-References: <67791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: Improve usage on macOS and Windows
+Date: Fri, 06 Sep 2019 21:01:02 +0000
+Message-ID: <67870.rc321908688@nixpkgs.nixlore.dev>
+In-Reply-To: <67870.rc321905809@nixpkgs.nixlore.dev>
+References: <67870@nixpkgs.nixlore.dev> <67870.rc321905809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67791#issuecomment-529012154
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67870#discussion_r321908688
+X-GitHub-Login: sorbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll cherry-pick this to 19.09 after the branch-off (or anyone else is welcome to), so it doesn't need to land in master at all.
+> diff --git a/pkgs/tools/misc/remind/default.nix b/pkgs/tools/misc/remind/default.nix
+> @@ -21,6 +21,14 @@ in stdenv.mkDerivation {
+>    nativeBuildInputs = optional tkremind makeWrapper;
+>    propagatedBuildInputs = tclLibraries;
+>  
+> +  patchPhase = ''
+
+Fixed in latest push (and tested that it still works as expected).
