@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xinput: 1.6.2 -> 1.6.3
-Date: Fri, 06 Sep 2019 20:00:34 +0000
-Message-ID: <68076.merged.1567800034@nixpkgs.nixlore.dev>
-In-Reply-To: <68076@nixpkgs.nixlore.dev>
-References: <68076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb: 1.19.1 -> 1.19.4
+Date: Fri, 06 Sep 2019 20:03:53 +0000
+Message-ID: <68156.c528995497@nixpkgs.nixlore.dev>
+In-Reply-To: <68156@nixpkgs.nixlore.dev>
+References: <68156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68076
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68156#issuecomment-528995497
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3263254cfb3163ec5b036d135b7d516f175014da.
+Builds and binary appears to work on macos 10.13 FWIW
