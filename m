@@ -1,27 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bayescan: init at 2.1
-Date: Fri, 06 Sep 2019 18:35:27 +0000
-Message-ID: <68191.rc321860645@nixpkgs.nixlore.dev>
-In-Reply-To: <68191.patch.41011fb49961@nixpkgs.nixlore.dev>
-References: <68191@nixpkgs.nixlore.dev> <68191.patch.41011fb49961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos-option C++ rewrite with --all
+Date: Fri, 06 Sep 2019 18:41:18 +0000
+Message-ID: <68193.rc321862768@nixpkgs.nixlore.dev>
+In-Reply-To: <68193.rc321685460@nixpkgs.nixlore.dev>
+References: <68193@nixpkgs.nixlore.dev> <68193.rc321685460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68191#discussion_r321860645
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193#discussion_r321862768
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bayescan/default.nix b/pkgs/applications/science/biology/bayescan/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/nixos/modules/installer/tools/nixos-option/nixos-option.cc b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
+> @@ -0,0 +1,588 @@
 > [...]
-> +  nativeBuildInputs = [ unzip ];
-> +
-> +  # Disable FORTIFY_SOURCE or the binary fails with "buffer overflow"
-> +  hardeningDisable = [ "fortify" ];
-> +
-> +  sourceRoot = "BayeScan${version}/source";
-> +
-> +  preBuild = ''
+> +               std::string(v.string.s).find('\n') != std::string::npos) {
+> +      printMultiLineString(out, v);
+> +    } else {
+> +      ctx->state->forceValueDeep(v);
+> +      out << v;
+> +    }
+> +  } catch (Error &e) {
+> +    if (e.msg() == "The option `" + path + "' is used but not defined.") {
 
-We tend to do such things as `postPatch` rather than `preBuild` :man_shrugging:
+I refined this from Error to ThrownError, but I don't know how to refine it further. This is an error thrown from nix code (devel/nixpkgs/lib/modules.nix:329) not a place inside the nix interpreter where it would be straightforward to add another error type.
