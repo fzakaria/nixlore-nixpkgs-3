@@ -1,71 +1,36 @@
-From: "Utku Demir" <me@utdemir.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shunit2: init at 2019-08-10
-Date: Fri, 06 Sep 2019 00:20:24 +0000
-Message-ID: <68178.patch.8376cd42a4d5@nixpkgs.nixlore.dev>
-In-Reply-To: <68178@nixpkgs.nixlore.dev>
-References: <68178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdevelop, kdev-php, kdev-python: 5.4.1 -> 5.4.2
+Date: Fri, 06 Sep 2019 01:16:42 +0000
+Message-ID: <68179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68178/commits/8376cd42a4d5ad1a0c569da174564e9554678773
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68179
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/shunit2/default.nix | 32 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/misc/shunit2/default.nix
+###### Motivation for this change
+https://www.kdevelop.org/news/kdevelop-542-released
 
-diff --git a/pkgs/tools/misc/shunit2/default.nix b/pkgs/tools/misc/shunit2/default.nix
-new file mode 100644
-index 000000000000..acfbd48c606f
---- /dev/null
-+++ b/pkgs/tools/misc/shunit2/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation {
-+  pname = "shunit2";
-+  version = "2019-08-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "kward";
-+    repo = "shunit2";
-+    rev = "ba130d69bbff304c0c6a9c5e8ab549ae140d6225";
-+    sha256 = "1bsn8dhxbjfmh01lq80yhnld3w3fw1flh7nwx12csrp58zsvlmgk";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin/
-+    cp ./shunit2 $out/bin/shunit2
-+    chmod +x $out/bin/shunit2
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    $out/bin/shunit2
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/kward/shunit2;
-+    description = "A xUnit based unit test framework for Bourne based shell scripts.";
-+    maintainers = with maintainers; [ cdepillabout utdemir ];
-+    license = licenses.asl20;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d290cb592e16..bbb7bc95cdba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6088,6 +6088,8 @@ in
- 
-   shrikhand = callPackage ../data/fonts/shrikhand { };
- 
-+  shunit2 = callPackage ../tools/misc/shunit2 { };
-+
-   sic = callPackage ../applications/networking/irc/sic { };
- 
-   siege = callPackage ../tools/networking/siege {};
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68179
+base-commit: 9b924964295004fa05e22da991fa92bf20dbfaff
