@@ -1,15 +1,16 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] signal-desktop: 1.26.2 -> 1.27.1 (backport)
-Date: Fri, 06 Sep 2019 23:15:35 +0000
-Message-ID: <68232.c529043309@nixpkgs.nixlore.dev>
-In-Reply-To: <68232@nixpkgs.nixlore.dev>
-References: <68232@nixpkgs.nixlore.dev>
+Subject: Re: No icons display in Inkscape, causes crash on opening dialogs
+Date: Fri, 06 Sep 2019 23:16:05 +0000
+Message-ID: <68185.c529043409@nixpkgs.nixlore.dev>
+In-Reply-To: <68185@nixpkgs.nixlore.dev>
+References: <68185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68232#issuecomment-529043309
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68185#issuecomment-529043409
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ixmatus Regarding your last comment: Feel free to merge this PR if you want and if the test `tests.signal-desktop on x86_64-linux` passes ;)
+:confused: I thought the issue with strictDeps only touched gobject-introspection
+* https://github.com/NixOS/nixpkgs/issues/56943
