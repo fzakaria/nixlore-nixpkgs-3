@@ -1,39 +1,49 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] zanshin: 2017-11-25 -> 2019-07-28
-Date: Fri, 06 Sep 2019 12:48:11 +0000
-Message-ID: <68203.patch.ab93b22808e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] amarok: 2.9.0-20180618 -> 2.9.0-20190731
+Date: Fri, 06 Sep 2019 12:48:12 +0000
+Message-ID: <68203.patch.9554ffe05197@nixpkgs.nixlore.dev>
 In-Reply-To: <68203@nixpkgs.nixlore.dev>
 References: <68203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/ab93b22808e0bb3f2000c802c5e10fcb06771053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/9554ffe05197d7b276966093184137c39b4be6a6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/zanshin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/amarok/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/office/zanshin/default.nix b/pkgs/applications/office/zanshin/default.nix
-index 6f4f9c43b0ff..70b38d273b72 100644
---- a/pkgs/applications/office/zanshin/default.nix
-+++ b/pkgs/applications/office/zanshin/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/applications/audio/amarok/default.nix b/pkgs/applications/audio/amarok/default.nix
+index a4aa64280975..ff3c456c3644 100644
+--- a/pkgs/applications/audio/amarok/default.nix
++++ b/pkgs/applications/audio/amarok/default.nix
+@@ -6,21 +6,18 @@
+ , curl, ffmpeg, gdk-pixbuf, libaio, libmtp, loudmouth, lzo, lz4, mysql57, pcre, snappy, taglib, taglib_extras
+ }:
  
- mkDerivation rec {
-   pname = "zanshin";
--  version = "2017-11-25";
-+  version = "2019-07-28";
+-let
++mkDerivation {
+   pname = "amarok";
+-  version = "2.9.0-20180618";
+-
+-in mkDerivation {
+-  name = "${pname}-${version}";
++  version = "2.9.0-20190731";
  
-   src = fetchFromGitHub {
-     owner = "KDE";
-     repo = "zanshin";
--    rev = "3df91dd81682d2ccfe542c4582dc1d5f98537c89";
--    sha256 = "18wx7bdqzp81xmwi266gphh2lfbcp5s0fzyp654gki40yhkqph6m";
-+    rev = "a8c223e745ed7e6aa3dd3cb0786a625a5c54e378";
-+    sha256 = "0jglwh30x7qrl41n3dhawn4c25dmrzscpvcajhgb6fwcl4w8cgfm";
+   src = fetchgit {
+     # master has the Qt5 version as of April 2018 but a formal release has not
+     # yet been made so change this back to the proper upstream when such a
+     # release is out
+     url    = git://anongit.kde.org/amarok.git;
+-    # url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.xz";
+-    rev    = "5d43efa454b6a6c9c833a6f3d7f8ff3cae738c96";
+-    sha256 = "0fyrbgldg4wbb2darm4aav5fpzbacxzfjrdqwkhv9xr13j7zsvm3";
++    # url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.CZ";
++    rev    = "783da6d8e93737f5e41a3bc017906dc1f94bb94f";
++    sha256 = "08bypxk5kaay98hbwz9pj3hwgiyk3qmn9qw99bnjkkkw9wzsxiy6";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
