@@ -1,40 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] at-spi2-core: provide fallback dbus_daemon manually
-Date: Fri, 06 Sep 2019 12:47:47 +0000
-Message-ID: <68203.patch.f6260a3fe5b2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_004/100]_man-db:_don=E2=80=99t_list_checkInputs_twice?=
+Date: Fri, 06 Sep 2019 12:47:48 +0000
+Message-ID: <68203.patch.3c39b47a62ec@nixpkgs.nixlore.dev>
 In-Reply-To: <68203@nixpkgs.nixlore.dev>
 References: <68203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/f6260a3fe5b2844671eb5dc3ff9f010009c116d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/3c39b47a62ec21d526514956ad1561a57047b51d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This point directly to the NixOS current-system. This is necessary to
-avoid creating a direct dependency on DBUS and increasing every app’s
-runtime closure. Luckily, dbus_daemon is only used for the case when
-dbus is not running and users can always run the dbus-daemon
-themselves if it cannot be found.
 ---
- pkgs/development/libraries/at-spi2-core/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/misc/man-db/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index e5d5313eeb10..50513acb7e12 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+index ced4a156137d..ccb76650382c 100644
+--- a/pkgs/tools/misc/man-db/default.nix
++++ b/pkgs/tools/misc/man-db/default.nix
+@@ -11,8 +11,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "doc" ];
+   outputMan = "out"; # users will want `man man` to work
  
-   doCheck = false; # fails with "AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?"
+-  nativeBuildInputs = [ pkgconfig makeWrapper groff ]
+-    ++ stdenv.lib.optionals doCheck checkInputs;
++  nativeBuildInputs = [ pkgconfig makeWrapper groff ];
+   buildInputs = [ libpipeline db groff ]; # (Yes, 'groff' is both native and build input)
+   checkInputs = [ libiconv /* for 'iconv' binary */ ];
  
-+  # Provide dbus-daemon fallback when it is not already running when
-+  # at-spi2-bus-launcher is executed. This allows us to avoid
-+  # including the entire dbus closure in libraries linked with
-+  # the at-spi2-core libraries.
-+  mesonFlags = [ "-Ddbus_daemon=/run/current-system/sw/bin/dbus-daemon" ];
-+
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
