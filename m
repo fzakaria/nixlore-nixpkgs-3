@@ -1,38 +1,23 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] morph: 1.2.0 -> 1.3.0
-Date: Fri, 06 Sep 2019 22:16:46 +0000
-Message-ID: <68230.patch.a932f966c3a7@nixpkgs.nixlore.dev>
-In-Reply-To: <68230@nixpkgs.nixlore.dev>
-References: <68230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: passwordless admin for wheel with polkit
+Date: Fri, 06 Sep 2019 22:17:14 +0000
+Message-ID: <68218.c529032404@nixpkgs.nixlore.dev>
+In-Reply-To: <68218@nixpkgs.nixlore.dev>
+References: <68218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68230/commits/a932f966c3a7225637ad64ac846b22d4c7f2a153
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68218#issuecomment-529032404
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/morph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Looks alright, definitely annoying to do this everytime!
+>
+> I think almost everyone wants this on, but there may be some cases where you don't. Maybe we need a polkit.passwordlessWheel option or something similar.
 
-diff --git a/pkgs/tools/package-management/morph/default.nix b/pkgs/tools/package-management/morph/default.nix
-index 9804c0fa1851..0daba5fadf3a 100644
---- a/pkgs/tools/package-management/morph/default.nix
-+++ b/pkgs/tools/package-management/morph/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "morph";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "dbcdk";
-     repo = "morph";
-     rev = "v${version}";
--    sha256 = "0jhypvj45yjg4cn4rvb2j9091pl6z5j541vcfaln5sb3ds14fkwf";
-+    sha256 = "1lp5nsril9pnqllkpmvj8wd2f7p4xzwc2z3f5j6yfakd2sg41kgc";
-   };
- 
-   goPackagePath = "github.com/dbcdk/morph";
+Glad we share this :smile: I think it would be in line with the nixos style things for there to be an option for this. Will add.
+
+> I bet there are more polkit rules out there for other things as well.
+
+I did some scraping in vms (opensuse, ubuntu, fedora.) and package sources. I was mostly trying to figure what ubuntu has done to get this because they're most known for it. Couldn't figure it out though, it seems they have separate users for cups with the help of some patches.
