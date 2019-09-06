@@ -1,27 +1,15 @@
-From: "bene1618" <bene1618@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Add background option to dhcpcd
-Date: Fri, 06 Sep 2019 13:34:39 +0000
-Message-ID: <58526.rc321737022@nixpkgs.nixlore.dev>
-In-Reply-To: <58526.rc321653509@nixpkgs.nixlore.dev>
-References: <58526@nixpkgs.nixlore.dev> <58526.rc321653509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/refind: init
+Date: Fri, 06 Sep 2019 13:54:22 +0000
+Message-ID: <58121.c528864069@nixpkgs.nixlore.dev>
+In-Reply-To: <58121@nixpkgs.nixlore.dev>
+References: <58121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#discussion_r321737022
-X-GitHub-Login: bene1618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58121#issuecomment-528864069
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-> @@ -59,6 +59,13 @@ let
-> [...]
->        ${optionalString (allowInterfaces != null) "allowinterfaces ${toString allowInterfaces}"}
->  
-> +      # Immediately fork to background if specified, otherwise wait for IP address to be assigned
-> +      ${optionalString (cfg.wait == "background") "background" }
-> +      ${optionalString (cfg.wait == "any") "waitip" }
-> +      ${optionalString (cfg.wait == "IPv4") "waitip 4" }
-> +      ${optionalString (cfg.wait == "IPv6") "waitip 6" }
-> +      ${optionalString (cfg.wait == "both") "waitip 4\nwaitip 6" }
-
-I included your code. Thank you for the idea.
+@lheckemann so i played around some more but i just get it to work in the virtualmachine that is used for the tests.
