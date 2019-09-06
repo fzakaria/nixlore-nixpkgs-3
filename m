@@ -1,17 +1,25 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/desktop-managers/xterm: Disable by default
-Date: Fri, 06 Sep 2019 21:05:09 +0000
-Message-ID: <67355.c529014056@nixpkgs.nixlore.dev>
-In-Reply-To: <67355@nixpkgs.nixlore.dev>
-References: <67355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Change ISO image defaults
+Date: Fri, 06 Sep 2019 23:23:41 +0000
+Message-ID: <67305.rc321939350@nixpkgs.nixlore.dev>
+In-Reply-To: <67305.rc316932701@nixpkgs.nixlore.dev>
+References: <67305@nixpkgs.nixlore.dev> <67305.rc316932701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67355#issuecomment-529014056
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67305#discussion_r321939350
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We may want to open an issue (I can do that) but I definitely consider this a blocker for 19.09. :)
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
+> @@ -13,9 +13,7 @@ with lib;
+>        enable = true;
+>        enableQt4Support = false;
+>      };
+> -
+> -    # Enable touchpad support for many laptops.
+> -    synaptics.enable = true;
+> +    libinput.enable = true;
 
-I definitely think that falling back to something like an xsession if nothing else is selected is the right behavior for now. Xterm definitely is a poor name for it, but that's about the only thing wrong with it.
+did this #68233
