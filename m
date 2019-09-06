@@ -1,49 +1,23 @@
-From: "Dmitriy Volkov" <wldhx@wldhx.me>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/airsonic: Fix user configuration
-Date: Fri, 06 Sep 2019 18:10:56 +0000
-Message-ID: <68219.patch.b88f807e5405@nixpkgs.nixlore.dev>
-In-Reply-To: <68219@nixpkgs.nixlore.dev>
-References: <68219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: passwordless admin for wheel with polkit
+Date: Fri, 06 Sep 2019 18:15:30 +0000
+Message-ID: <68218.r285022876@nixpkgs.nixlore.dev>
+In-Reply-To: <68218@nixpkgs.nixlore.dev>
+References: <68218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68219/commits/b88f807e540514cc10f434f4c82037bec35c09ce
-X-GitHub-Login: wldhx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68218#pullrequestreview-285022876
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/airsonic.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/misc/airsonic.nix b/nixos/modules/services/misc/airsonic.nix
-index f449ccaa8d2c..601fc5e2d68a 100644
---- a/nixos/modules/services/misc/airsonic.nix
-+++ b/nixos/modules/services/misc/airsonic.nix
-@@ -131,7 +131,7 @@ in {
-           -jar ${pkgs.airsonic}/webapps/airsonic.war
-         '';
-         Restart = "always";
--        User = "airsonic";
-+        User = cfg.user;
-         UMask = "0022";
-       };
-     };
-@@ -143,11 +143,12 @@ in {
-       };
-     };
- 
--    users.users.airsonic = {
--      description = "Airsonic service user";
--      name = cfg.user;
--      home = cfg.home;
--      createHome = true;
-+    users.users = optionalAttrs (cfg.user == "airsonic") {
-+      airsonic = {
-+        description = "Airsonic service user";
-+        home = cfg.home;
-+        createHome = true;
-+      };
-     };
-   };
- }
+Looks alright, definitely annoying to do this everytime!
+
+I think almost everyone wants this on, but there may be some cases where you don't. Maybe we need a ```polkit.passwordlessWheel``` option or something similar. I bet there are more polkit rules out there for other things as well. Might want to scrape them from some other distro to get more comprehensive
+
+Anyway, this one looks good for now!
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
