@@ -1,36 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pygam: init at 0.8.0
-Date: Fri, 06 Sep 2019 22:24:22 +0000
-Message-ID: <68222.rc321929658@nixpkgs.nixlore.dev>
-In-Reply-To: <68222.patch.ad5f497bf552@nixpkgs.nixlore.dev>
-References: <68222@nixpkgs.nixlore.dev> <68222.patch.ad5f497bf552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-adfs: 1.12.3 -> 1.17.0
+Date: Fri, 06 Sep 2019 22:41:35 +0000
+Message-ID: <68183.rc321932746@nixpkgs.nixlore.dev>
+In-Reply-To: <68183.rc321589735@nixpkgs.nixlore.dev>
+References: <68183@nixpkgs.nixlore.dev> <68183.rc321589735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68222#discussion_r321929658
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68183#discussion_r321932746
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygam/default.nix b/pkgs/development/python-modules/pygam/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0rli8w0fgfr6mxk5cx3n6i5zafi1j0abl2nslrrdxzmjm2p03bjw";
-> +  };
-> +
-> +  propagatedBuildInputs = [ future numpy pandas progressbar2 scipy ];
-> +  checkInputs = [ pytest ];
+> diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+> @@ -2,12 +2,12 @@
+>  , pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, boto3, requests, click, configparser }:
+>  
+>  buildPythonPackage rec {
+> -  version = "1.12.3";
+>    pname = "aws-adfs";
+> +  version = "1.17.0";
 
-Note that the check phase doesn't actually succeed in finding/running any tests. To get these working you have to add a custom `checkPhase` too:
-
-```
-  checkPhase = ''
-    cd pygam/tests
-    pytest
-  '';
-```
-
-This passes successfully for me on non-nixos linux x86_64 & macos 10.13.
+I think i ran into an issue where even a `toPythonApplication` cli tool had this issue
