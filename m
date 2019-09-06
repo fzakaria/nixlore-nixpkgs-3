@@ -1,15 +1,19 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 support
-Date: Fri, 06 Sep 2019 15:50:02 +0000
-Message-ID: <63720.c528909270@nixpkgs.nixlore.dev>
-In-Reply-To: <63720@nixpkgs.nixlore.dev>
-References: <63720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openhab: init at 2.5.9 and NixOS module [WIP]
+Date: Fri, 06 Sep 2019 16:00:11 +0000
+Message-ID: <63814.c528912934@nixpkgs.nixlore.dev>
+In-Reply-To: <63814@nixpkgs.nixlore.dev>
+References: <63814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-528909270
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63814#issuecomment-528912934
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also just noticed that the `nixos/modules/installer/cd-dvd/sd-image-aarch64.nix` file in the nixpkgs repo also has the `cma=32M` parameter (in both `master` and `release-19.03` branches), which most likely will result in the problem I mentioned in my previous comment...
+For the author, reviewers, and committers: this PR was scanned and appears to add a use of the deprecated `types.string`, which emits a warning as of #66346. Before merging, please change this to another type, possibly:
+
+- `types.str` for a single string where merging does not make sense, or cannot work
+- `types.lines` for multi-line configuration or scripts where merging is possible
+- `types.listOf types.str` for a mergeable list of strings
