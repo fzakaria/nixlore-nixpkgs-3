@@ -1,37 +1,32 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Louis Tim Larsen" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] apacheHttpd: 2.4.39 -> 2.4.41
-Date: Fri, 06 Sep 2019 12:48:07 +0000
-Message-ID: <68203.patch.23abcd5ee338@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] nano: fix hash
+Date: Fri, 06 Sep 2019 12:48:08 +0000
+Message-ID: <68203.patch.6141829b4da3@nixpkgs.nixlore.dev>
 In-Reply-To: <68203@nixpkgs.nixlore.dev>
 References: <68203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/23abcd5ee3381045bd46ce3234b1b728f0d4ec68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/6141829b4da38792e8d8e03e79d033b1151d5163
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This broke in f65aa21bb2b0a45ac671e8c9d656b1dfc88cda33.
 ---
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/nano/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 4ffbb0100167..638617141457 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
- assert http2Support -> nghttp2 != null;
+diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
+index f24fbb65e551..0ce0e011ae6f 100644
+--- a/pkgs/applications/editors/nano/default.nix
++++ b/pkgs/applications/editors/nano/default.nix
+@@ -20,7 +20,7 @@ let
  
- stdenv.mkDerivation rec {
--  version = "2.4.39";
-+  version = "2.4.41";
-   pname = "apache-httpd";
+ in stdenv.mkDerivation rec {
+   pname = "nano";
+-  version = "3.2";
++  version = "4.3";
  
    src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "18ngvsjq65qxk3biggnkhkq8jlll9dsg9n3csra9p99sfw2rvjml";
-+    sha256 = "0h7a31yxwyh7h521frnmlppl0h7sh9icc3ka6vlmlcg5iwllhg8k";
-   };
- 
-   # FIXME: -dev depends on -doc
+     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
