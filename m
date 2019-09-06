@@ -1,84 +1,89 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rct: init at unstable-2019-07-21
-Date: Fri, 06 Sep 2019 23:38:49 +0000
-Message-ID: <68234.patch.4dfe204e5640@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtags: 2.16 -> 2.33
+Date: Fri, 06 Sep 2019 23:38:50 +0000
+Message-ID: <68234.patch.4620c949ad14@nixpkgs.nixlore.dev>
 In-Reply-To: <68234@nixpkgs.nixlore.dev>
 References: <68234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68234/commits/4dfe204e56409fe50b105ab04db493008c83a802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68234/commits/4620c949ad14980fe41e56201c4fd4adf8866f58
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rct/default.nix | 45 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/libraries/rct/default.nix
+ pkgs/development/tools/rtags/default.nix | 46 +++++++++++++++---------
+ 1 file changed, 29 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/rct/default.nix b/pkgs/development/libraries/rct/default.nix
-new file mode 100644
-index 000000000000..6b7cba45ca89
---- /dev/null
-+++ b/pkgs/development/libraries/rct/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv, fetchFromGitHub
+diff --git a/pkgs/development/tools/rtags/default.nix b/pkgs/development/tools/rtags/default.nix
+index 3a9ecb7697ab..c0ae366bb017 100644
+--- a/pkgs/development/tools/rtags/default.nix
++++ b/pkgs/development/tools/rtags/default.nix
+@@ -1,37 +1,49 @@
+-{ stdenv, lib, fetchgit, cmake, llvmPackages, openssl, apple_sdk, emacs, pkgconfig }:
++{ stdenv, lib, fetchFromGitHub
++, apple_sdk
 +, cmake
-+, cppunit
++, emacs
++, llvmPackages
 +, openssl
 +, pkgconfig
-+, zlib
-+
-+, withTests ? true
++, rct
 +}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rct";
-+  version = "unstable-2019-07-21";
+ 
+ stdenv.mkDerivation rec {
+   pname = "rtags";
+-  version = "2.16";
++  version = "2.33";
 +
 +  src = fetchFromGitHub {
 +    owner = "andersbakken";
-+    repo = "rct";
-+    rev = "7bd3732c232a1843990f67f41f1d86cb2c16f341";
-+    sha256 = "13lb6hsgys257a1ry0ngwl0gm979947x8fbrl6idjzdjbzq8jh4n";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "14whz3l2595vm0hj67hl3i1yw0mslhz3c5j4r6c1j9z3jwf93xim";
 +  };
-+
-+  outputs = [ "out" "dev" ];
-+
-+  cmakeFlags = [ "-DRCT_WITH_TESTS=${if withTests then "ON" else "OFF"}" ];
-+
-+  nativeBuildInputs = [ cmake cppunit pkgconfig ];
-+  buildInputs = [ openssl zlib ];
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = withTests;
-+  # put librct.{so,dylib} on path
-+  preCheck = ''
-+    export LD_LIBRARY_PATH=$PWD:$LD_LIBRARY_PATH
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [ llvmPackages.llvm openssl emacs ]
+     ++ lib.optionals stdenv.cc.isGNU [ llvmPackages.clang-unwrapped ]
+     ++ lib.optionals stdenv.isDarwin [ apple_sdk.libs.xpc apple_sdk.frameworks.CoreServices ];
+ 
+-  src = fetchgit {
+-    rev = "refs/tags/v${version}";
+-    fetchSubmodules = true;
+-    url = "https://github.com/andersbakken/rtags.git";
+-    sha256 = "15qmwkajw2zzfnw9hnv08p0asa6prg88nvqlxmv56c0dyhldjpkm";
+-    # unicode file names lead to different checksums on HFS+ vs. other
+-    # filesystems because of unicode normalisation
+-    postFetch = ''
+-      rm $out/src/rct/tests/testfile_*.txt
+-    '';
+-  };
++  # emulate `git submodule update --init`, they only support rct as source
++  prePatch = ''
++    rm -r src/rct
++    ln -sfv ${rct.src} src/rct
 +  '';
-+
+ 
+   preConfigure = ''
+     export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags) -fexceptions" \
+            LIBCLANG_LIBDIR="${llvmPackages.clang.cc}/lib"
+   '';
+ 
++  # seems to need rdm running as a daemon and additional setup
++  doCheck = false;
+   enableParallelBuilding = true;
+ 
+-  meta = {
 +  meta = with stdenv.lib; {
-+    description= "A set of c++ tools that provide nicer (more Qt-like) APIs on top of stl classes with a friendly license";
-+    homepage = https://github.com/Andersbakken/rct;
-+    license = licenses.bsdOriginal;
-+    platforms = platforms.unix;
+     description = "C/C++ client-server indexer based on clang";
+-    homepage = https://github.com/andersbakken/rtags;
+-    license = stdenv.lib.licenses.gpl3;
+-    platforms = with stdenv.lib.platforms; x86_64 ++ aarch64;
++    homepage = "https://github.com/andersbakken/rtags";
++    license = licenses.gpl3;
++    platforms = with platforms; x86_64 ++ aarch64;
 +    maintainers = with maintainers; [ jonringer ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a602d6d4bb5..b2eb58c91ccb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5808,6 +5808,8 @@ in
- 
-   rc = callPackage ../shells/rc { };
- 
-+  rct = callPackage ../development/libraries/rct { };
-+
-   rdma-core = callPackage ../os-specific/linux/rdma-core { };
- 
-   react-native-debugger = callPackage ../development/tools/react-native-debugger { };
+   };
+ }
