@@ -1,19 +1,27 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: set secure_path with root-installed software only
-Date: Fri, 06 Sep 2019 16:01:07 +0000
-Message-ID: <64209.c528913254@nixpkgs.nixlore.dev>
-In-Reply-To: <64209@nixpkgs.nixlore.dev>
-References: <64209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakounePlugins.kak-ansi: init at 0.2.1
+Date: Fri, 06 Sep 2019 19:29:12 +0000
+Message-ID: <64310.rc321879187@nixpkgs.nixlore.dev>
+In-Reply-To: <64310.patch.eb824c144e81@nixpkgs.nixlore.dev>
+References: <64310@nixpkgs.nixlore.dev> <64310.patch.eb824c144e81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64209#issuecomment-528913254
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64310#discussion_r321879187
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the author, reviewers, and committers: this PR was scanned and appears to add a use of the deprecated `types.string`, which emits a warning as of #66346. Before merging, please change this to another type, possibly:
+> diff --git a/pkgs/applications/editors/kakoune/plugins/kak-ansi.nix b/pkgs/applications/editors/kakoune/plugins/kak-ansi.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "eraserhd";
+> +    repo = "kak-ansi";
+> +    rev = "v${version}";
+> +    sha256 = "15bw3rhwmary50j850akm766ig6klflgkily60m5zvic0rsvlk2p";
+> +  };
+> +  buildPhase = ''
+> +    $CC -O2 -std=c99 -o kak-ansi-filter kak-ansi-filter.c
 
-- `types.str` for a single string where merging does not make sense, or cannot work
-- `types.lines` for multi-line configuration or scripts where merging is possible
-- `types.listOf types.str` for a mergeable list of strings
+Still sceptical of this. Suppose guix wants to also have kak-ansi. They have to copy this? Why not just let people who want to precompile run make?
