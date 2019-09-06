@@ -1,15 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/desktop-managers/xterm: Disable by default
-Date: Fri, 06 Sep 2019 08:55:12 +0000
-Message-ID: <67355.c528772456@nixpkgs.nixlore.dev>
-In-Reply-To: <67355@nixpkgs.nixlore.dev>
-References: <67355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Harmonize Gnome3 Defaults
+Date: Fri, 06 Sep 2019 09:27:06 +0000
+Message-ID: <67522.rc321652003@nixpkgs.nixlore.dev>
+In-Reply-To: <67522.rc319736617@nixpkgs.nixlore.dev>
+References: <67522@nixpkgs.nixlore.dev> <67522.rc319736617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67355#issuecomment-528772456
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67522#discussion_r321652003
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the release note. I don't think I would have realized the consequences of this change just by reading the current text. :)
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -57,6 +57,64 @@
+> [...]
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +      The GNOME 3 desktop manager module sports an interface to enable/disable core services, applications, and optional GNOME packages
+> +      like games.
+> +      <itemizedlist>
+> +      <para>This can be achieved with the following options which the desktop manager default enables</para>
+> +      <listitem><para><link linkend="opt-services.gnome3.core-os-services.enable"><literal>services.gnome3.core-os-services.enable</literal></link></para></listitem>
+
+https://github.com/NixOS/nixpkgs/pull/68196
