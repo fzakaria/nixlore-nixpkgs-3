@@ -1,79 +1,39 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] tora: 3.1 -> 3.2.176
-Date: Fri, 06 Sep 2019 12:48:10 +0000
-Message-ID: <68203.patch.156e9b417a96@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] zanshin: 2017-11-25 -> 2019-07-28
+Date: Fri, 06 Sep 2019 12:48:11 +0000
+Message-ID: <68203.patch.ab93b22808e0@nixpkgs.nixlore.dev>
 In-Reply-To: <68203@nixpkgs.nixlore.dev>
 References: <68203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/156e9b417a967c8237d400752d10f431f33ed2b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/ab93b22808e0bb3f2000c802c5e10fcb06771053
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/tora/default.nix | 34 +++++++++++--------------
- 1 file changed, 15 insertions(+), 19 deletions(-)
+ pkgs/applications/office/zanshin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/tora/default.nix b/pkgs/development/tools/tora/default.nix
-index 7f35d3c438d1..3a7221e99ebe 100644
---- a/pkgs/development/tools/tora/default.nix
-+++ b/pkgs/development/tools/tora/default.nix
-@@ -1,41 +1,37 @@
- { mkDerivation, lib, fetchFromGitHub, cmake, extra-cmake-modules, makeWrapper
--, boost, doxygen, openssl, mysql, postgresql, graphviz, loki, qscintilla, qtbase }:
-+, boost, doxygen, openssl, mysql, postgresql, graphviz, loki
-+, qscintilla, qtbase, qttools }:
+diff --git a/pkgs/applications/office/zanshin/default.nix b/pkgs/applications/office/zanshin/default.nix
+index 6f4f9c43b0ff..70b38d273b72 100644
+--- a/pkgs/applications/office/zanshin/default.nix
++++ b/pkgs/applications/office/zanshin/default.nix
+@@ -9,13 +9,13 @@
  
--let
--  qscintillaLib = (qscintilla.override { withQt5 = true; });
--
--in mkDerivation rec {
-+mkDerivation rec {
-   pname = "tora";
--  version = "3.1";
-+  version = "3.2.176";
+ mkDerivation rec {
+   pname = "zanshin";
+-  version = "2017-11-25";
++  version = "2019-07-28";
  
    src = fetchFromGitHub {
-     owner  = "tora-tool";
-     repo   = "tora";
--    rev    = "v${version}";
--    sha256 = "0wninl10bcgiljf6wnhn2rv8kmzryw78x5qvbw8s2zfjlnxjsbn7";
-+    rev    = "39bf2837779bf458fc72a9f0e49271152e57829f";
-+    sha256 = "0fr9b542i8r6shgnz33lc3cz333fnxgmac033yxfrdjfglzk0j2k";
+     owner = "KDE";
+     repo = "zanshin";
+-    rev = "3df91dd81682d2ccfe542c4582dc1d5f98537c89";
+-    sha256 = "18wx7bdqzp81xmwi266gphh2lfbcp5s0fzyp654gki40yhkqph6m";
++    rev = "a8c223e745ed7e6aa3dd3cb0786a625a5c54e378";
++    sha256 = "0jglwh30x7qrl41n3dhawn4c25dmrzscpvcajhgb6fwcl4w8cgfm";
    };
  
--  nativeBuildInputs = [ cmake extra-cmake-modules makeWrapper ];
-+  nativeBuildInputs = [ cmake extra-cmake-modules makeWrapper qttools ];
-+
-   buildInputs = [
--    boost doxygen graphviz loki mysql.connector-c openssl postgresql qscintillaLib qtbase
-+    boost doxygen graphviz loki mysql.connector-c openssl postgresql qscintilla qtbase
-   ];
- 
-   preConfigure = ''
--    sed -i \
--      's|defaultGvHome = "/usr/bin"|defaultGvHome = "${lib.getBin graphviz}/bin"|' \
--      src/widgets/toglobalsetting.cpp
--
--    sed -i \
--      's|/usr/bin/dot|${lib.getBin graphviz}/bin/dot|' \
--      extlibs/libermodel/dotgraph.cpp
-+    substituteInPlace src/widgets/toglobalsetting.cpp \
-+      --replace 'defaultGvHome = "/usr/bin"' 'defaultGvHome = "${lib.getBin graphviz}/bin"'
-+    substituteInPlace extlibs/libermodel/dotgraph.cpp \
-+      --replace /usr/bin/dot ${lib.getBin graphviz}/bin/dot
-   '';
- 
-   cmakeFlags = [
-     "-DWANT_INTERNAL_LOKI=0"
-     "-DWANT_INTERNAL_QSCINTILLA=0"
-     # cmake/modules/FindQScintilla.cmake looks in qtbase and for the wrong library name
--    "-DQSCINTILLA_INCLUDE_DIR=${qscintillaLib}/include"
--    "-DQSCINTILLA_LIBRARY=${qscintillaLib}/lib/libqscintilla2.so"
-+    "-DQSCINTILLA_INCLUDE_DIR=${qscintilla}/include"
-+    "-DQSCINTILLA_LIBRARY=${qscintilla}/lib/libqscintilla2.so"
-     "-DENABLE_DB2=0"
-     "-DENABLE_ORACLE=0"
-     "-DENABLE_TERADATA=0"
+   nativeBuildInputs = [
