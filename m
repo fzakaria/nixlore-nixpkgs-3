@@ -1,33 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages.js_of_ocaml*: 3.3.0 -> 3.4.0
-Date: Fri, 06 Sep 2019 16:13:06 +0000
-Message-ID: <68214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.mtime: disable jsoo support for OCaml < 4.03
+Date: Fri, 06 Sep 2019 16:13:07 +0000
+Message-ID: <68214.patch.d1d161a40189@nixpkgs.nixlore.dev>
+In-Reply-To: <68214@nixpkgs.nixlore.dev>
+References: <68214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68214/commits/d1d161a401892a736fb4b29359bf5d58c3d00004
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.08
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68214
-base-commit: 5d4890b58dcbe0a099cda233a259284a6e5ec9d4
+ pkgs/development/ocaml-modules/mtime/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/mtime/default.nix b/pkgs/development/ocaml-modules/mtime/default.nix
+index f4e3586b43c1..f86909cc10b5 100644
+--- a/pkgs/development/ocaml-modules/mtime/default.nix
++++ b/pkgs/development/ocaml-modules/mtime/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, ocaml, findlib, ocamlbuild, topkg, js_of_ocaml
+-, jsooSupport ? true
++, jsooSupport ? lib.versionAtLeast ocaml.version "4.03"
+ }:
+ 
+ with lib;
