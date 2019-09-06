@@ -1,20 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cxandru" <cxandru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Creating a wifi hotspot doesn't work
-Date: Fri, 06 Sep 2019 22:26:13 +0000
-Message-ID: <67956.c529034376@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2019 22:34:36 +0000
+Message-ID: <67956.c529036023@nixpkgs.nixlore.dev>
 In-Reply-To: <67956@nixpkgs.nixlore.dev>
 References: <67956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67956#issuecomment-529034376
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67956#issuecomment-529036023
+X-GitHub-Login: cxandru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing and verifying this @gregor-alexandru. There is a good amount of info here that someone could figure this out.
-
-Though could you get the package versions that worked in Arch?
-(wpa_supplicant, networkmanager, kernel version)
-
-And have you tried a newer kernel version?
+@worldofpeace yes, I originally and again afterwards tried it with kernel version 4.19. I also changed my package source to `unstable` and it didn't help.  Arch versions are:
+wpa_supplicant: v2.9
+networkmanager: 1.20.2-1
+kernel: 5.2.11-arch-1-ARCH
