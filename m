@@ -1,27 +1,54 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mudlet: 3.0.0-delta -> 4.0.3 (fixes broken package)
-Date: Fri, 06 Sep 2019 05:03:11 +0000
-Message-ID: <68158.rc321576860@nixpkgs.nixlore.dev>
-In-Reply-To: <68158.patch.776d735f28b9@nixpkgs.nixlore.dev>
-References: <68158@nixpkgs.nixlore.dev> <68158.patch.776d735f28b9@nixpkgs.nixlore.dev>
+Subject: No icons display in Inkscape, causes crash on opening dialogs
+Date: Fri, 06 Sep 2019 05:25:50 +0000
+Message-ID: <68185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68158#discussion_r321576860
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68185
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
-> @@ -1,46 +1,72 @@
-> [...]
-> -    makeWrapper $out/mudlet $out/bin/mudlet \
-> -      --set LUA_CPATH "${luaFileSystemPath};${luaZipPath};${lrexlibPath};${luasqlitePath}" \
-> +    mkdir -pv $out/share/pixmaps
-> +    cp -r ../mudlet.png $out/share/pixmaps/
-> +
-> +    makeQtWrapper $out/mudlet $out/bin/mudlet \
-> +      --set LUA_CPATH "${luaFileSystemPath};${luaZipPath};${lrexlibPath};${luasqlitePath};${luayajlPath};${luaUtf8Path}" \
-> +      --prefix LUA_PATH : "$NIX_LUA_PATH" \
+**Describe the bug**
+After installing inkscape either in the user or system profile, no icons are found. When opening dialogs such as "Fill and stroke" or "Layers" the program crashes. I've confirmed this on two of my machines.
 
-have you tried using an environment  instead? `luaEnv = lua.withPackages(p: [luaFileSystemPath ...])`. Will make the path simpler and indenpendant of the lua version, like one could override with lua52 and still have the paths valid instead of `luaUtf8Path = "${luautf8}/lib/lua/5.1/?.so";`
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p inkscape`
+2. Run inkscape
+3. Note that all icons display incorrectly
+4. Navigate to Object -> Fill and Stroke
+5. Observe crash
+
+**Expected behavior**
+Inkscape should have the full set of icons and dialogs should be accessible.
+
+**Screenshots**
+![2019-09-06-01:19:08](https://user-images.githubusercontent.com/37246692/64402905-7c1ade80-d044-11e9-92ea-cc76005bba79.png)
+
+**Additional Context**
+
+Console log
+```
+[~] inkscape
+terminate called after throwing an instance of 'Gtk::IconThemeError'
+
+Emergency save activated!
+Emergency save completed. Inkscape will close now.
+If you can reproduce this crash, please file a bug at www.inkscape.org
+with a detailed description of the steps leading to the crash, so we can fix it.
+zsh: abort      inkscape
+```
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.69, NixOS, 19.03.173408.bd6ba87381e (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173408.bd6ba87381e"`
+ - channels(riley): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68185
