@@ -1,36 +1,30 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/gnome3: enable chrome-gnome-shelll
-Date: Fri, 06 Sep 2019 03:11:50 +0000
-Message-ID: <68182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/chrome-gnome-shell: enable in firefox
+Date: Fri, 06 Sep 2019 03:11:51 +0000
+Message-ID: <68182.patch.2f14615ddc04@nixpkgs.nixlore.dev>
+In-Reply-To: <68182@nixpkgs.nixlore.dev>
+References: <68182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68182/commits/2f14615ddc041f726d4f09cc7a6638adf55a289a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-We should this for good integration. (though I prefer to manage these things decoratively)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68182
-base-commit: ce67c2ef59241e6dc6cdce781ad7adcbd0918fd9
+ nixos/modules/services/desktops/gnome3/chrome-gnome-shell.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/desktops/gnome3/chrome-gnome-shell.nix b/nixos/modules/services/desktops/gnome3/chrome-gnome-shell.nix
+index 2740a22c7ca0..3d2b3ed85e3a 100644
+--- a/nixos/modules/services/desktops/gnome3/chrome-gnome-shell.nix
++++ b/nixos/modules/services/desktops/gnome3/chrome-gnome-shell.nix
+@@ -23,5 +23,7 @@ with lib;
+     environment.systemPackages = [ pkgs.chrome-gnome-shell ];
+ 
+     services.dbus.packages = [ pkgs.chrome-gnome-shell ];
++
++    nixpkgs.config.firefox.enableGnomeExtensions = true;
+   };
+ }
