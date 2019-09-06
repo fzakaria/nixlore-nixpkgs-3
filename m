@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 74: wavpack-5.1.0: 2 advisories
-Date: Fri, 06 Sep 2019 20:47:28 +0000
-Message-ID: <67201.closed.1567802848@nixpkgs.nixlore.dev>
-In-Reply-To: <67201@nixpkgs.nixlore.dev>
-References: <67201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/desktop-managers/xterm: Disable by default
+Date: Fri, 06 Sep 2019 21:05:09 +0000
+Message-ID: <67355.c529014056@nixpkgs.nixlore.dev>
+In-Reply-To: <67355@nixpkgs.nixlore.dev>
+References: <67355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67201
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67355#issuecomment-529014056
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We may want to open an issue (I can do that) but I definitely consider this a blocker for 19.09. :)
+
+I definitely think that falling back to something like an xsession if nothing else is selected is the right behavior for now. Xterm definitely is a poor name for it, but that's about the only thing wrong with it.
