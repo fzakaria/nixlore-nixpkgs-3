@@ -1,19 +1,27 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] [security] exim: 4.92 -> 4.92.2
-Date: Fri, 06 Sep 2019 18:18:56 +0000
-Message-ID: <68205.r285024589@nixpkgs.nixlore.dev>
-In-Reply-To: <68205@nixpkgs.nixlore.dev>
-References: <68205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bayescan: init at 2.1
+Date: Fri, 06 Sep 2019 18:35:27 +0000
+Message-ID: <68191.rc321860645@nixpkgs.nixlore.dev>
+In-Reply-To: <68191.patch.41011fb49961@nixpkgs.nixlore.dev>
+References: <68191@nixpkgs.nixlore.dev> <68191.patch.41011fb49961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68205#pullrequestreview-285024589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68191#discussion_r321860645
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/biology/bayescan/default.nix b/pkgs/applications/science/biology/bayescan/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  nativeBuildInputs = [ unzip ];
+> +
+> +  # Disable FORTIFY_SOURCE or the binary fails with "buffer overflow"
+> +  hardeningDisable = [ "fortify" ];
+> +
+> +  sourceRoot = "BayeScan${version}/source";
+> +
+> +  preBuild = ''
 
-`nix-review` checks out for me non-nixos linux x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+We tend to do such things as `postPatch` rather than `preBuild` :man_shrugging:
