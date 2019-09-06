@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openshot-qt: Title generator don't work
-Date: Tue, 03 Sep 2019 15:50:08 +0000
-Message-ID: <32898.closed.1567525808@nixpkgs.nixlore.dev>
-In-Reply-To: <32898@nixpkgs.nixlore.dev>
-References: <32898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuntox: init at 0.0.8
+Date: Fri, 06 Sep 2019 15:53:49 +0000
+Message-ID: <32823.c528910624@nixpkgs.nixlore.dev>
+In-Reply-To: <32823@nixpkgs.nixlore.dev>
+References: <32823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32898
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32823#issuecomment-528910624
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+For the author, reviewers, and committers: this PR was scanned and appears to add a use of the deprecated `types.string`, which emits a warning as of #66346. Before merging, please change this to another type, possibly:
+
+- `types.str` for a single string where merging does not make sense, or cannot work
+- `types.lines` for multi-line configuration or scripts where merging is possible
+- `types.listOf types.str` for a mergeable list of strings
