@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
-Date: Fri, 06 Sep 2019 23:32:16 +0000
-Message-ID: <68014.r285136735@nixpkgs.nixlore.dev>
-In-Reply-To: <68014@nixpkgs.nixlore.dev>
-References: <68014@nixpkgs.nixlore.dev>
+Subject: Re: Creating a wifi hotspot doesn't work
+Date: Fri, 06 Sep 2019 23:32:48 +0000
+Message-ID: <67956.c529046277@nixpkgs.nixlore.dev>
+In-Reply-To: <67956@nixpkgs.nixlore.dev>
+References: <67956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#pullrequestreview-285136735
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67956#issuecomment-529046277
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Which kernel?
