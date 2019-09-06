@@ -1,54 +1,48 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] kolf: init at 19.08.0
-Date: Fri, 06 Sep 2019 12:48:13 +0000
-Message-ID: <68203.patch.d3fd2c4128dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] kronometer: name -> pname, version
+Date: Fri, 06 Sep 2019 12:48:14 +0000
+Message-ID: <68203.patch.136585abd049@nixpkgs.nixlore.dev>
 In-Reply-To: <68203@nixpkgs.nixlore.dev>
 References: <68203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/d3fd2c4128dcd7dba46ab4c9115537896d826b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203/commits/136585abd0496a0344765331a2b80a372e9312ea
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix |  1 +
- pkgs/applications/kde/kolf.nix    | 16 ++++++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/applications/kde/kolf.nix
+ pkgs/tools/misc/kronometer/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 6027d8daa9d4..f046b07ad348 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -129,6 +129,7 @@ let
-       kmix = callPackage ./kmix.nix {};
-       kmplot = callPackage ./kmplot.nix {};
-       knotes = callPackage ./knotes.nix {};
-+      kolf = callPackage ./kolf.nix {};
-       kolourpaint = callPackage ./kolourpaint.nix {};
-       kompare = callPackage ./kompare.nix {};
-       konsole = callPackage ./konsole.nix {};
-diff --git a/pkgs/applications/kde/kolf.nix b/pkgs/applications/kde/kolf.nix
-new file mode 100644
-index 000000000000..f9fa31b665b2
---- /dev/null
-+++ b/pkgs/applications/kde/kolf.nix
-@@ -0,0 +1,16 @@
-+{ lib
-+, mkDerivation
-+, extra-cmake-modules
-+, kdoctools
-+, libkdegames, kconfig, kio, ktextwidgets
-+}:
-+
-+mkDerivation {
-+  name = "kolf";
+diff --git a/pkgs/tools/misc/kronometer/default.nix b/pkgs/tools/misc/kronometer/default.nix
+index 4e83c2479f1d..632001f6329a 100644
+--- a/pkgs/tools/misc/kronometer/default.nix
++++ b/pkgs/tools/misc/kronometer/default.nix
+@@ -4,15 +4,12 @@
+   kconfig, kcrash, kinit
+ }:
+ 
+-let
++mkDerivation rec {
+   pname = "kronometer";
+   version = "2.2.3";
+-in
+-mkDerivation rec {
+-  name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.xz";
++    url = "mirror://kde/stable/${pname}/${version}/src/${pname}-${version}.tar.xz";
+     sha256 = "05hs8729a3aqjpwmn2xdf2sriacrll4sj4ax3lm4s1ravj09n9bm";
+   };
+ 
+@@ -22,6 +19,6 @@ mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ peterhoeg ];
+   };
+-  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
 +  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [ libkdegames kio ktextwidgets ];
-+  meta = {
-+    license = with lib.licenses; [ gpl2 ];
-+    maintainers = with lib.maintainers; [ peterhoeg ];
-+  };
-+}
+   propagatedBuildInputs = [ kconfig kcrash kinit ];
+ }
