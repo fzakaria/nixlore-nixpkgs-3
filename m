@@ -1,52 +1,114 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mirrorbits: Fix build with go 1.12
-Date: Fri, 06 Sep 2019 09:21:24 +0000
-Message-ID: <68195.patch.b0326145da96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mongodb-tools: 3.7.2 -> 4.2.0
+Date: Fri, 06 Sep 2019 09:21:25 +0000
+Message-ID: <68195.patch.a26a274a681d@nixpkgs.nixlore.dev>
 In-Reply-To: <68195@nixpkgs.nixlore.dev>
 References: <68195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68195/commits/b0326145da9697821bc16bf0d8c758f2699ad66a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68195/commits/a26a274a681dd32927926365f316a2d06d599ccf
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix build with latest Go
 ---
- pkgs/servers/mirrorbits/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix     | 6 +-----
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/tools/misc/mongodb-tools/default.nix | 41 ++++++++++++++---------
+ pkgs/top-level/all-packages.nix           |  6 +---
+ 2 files changed, 27 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/servers/mirrorbits/default.nix b/pkgs/servers/mirrorbits/default.nix
-index 48817f76bdae..0761468bd1ff 100644
---- a/pkgs/servers/mirrorbits/default.nix
-+++ b/pkgs/servers/mirrorbits/default.nix
-@@ -24,6 +24,11 @@ buildGoPackage rec {
-     rm -rf testing
+diff --git a/pkgs/tools/misc/mongodb-tools/default.nix b/pkgs/tools/misc/mongodb-tools/default.nix
+index dc7a64bdcf7e..fd95faa40e15 100644
+--- a/pkgs/tools/misc/mongodb-tools/default.nix
++++ b/pkgs/tools/misc/mongodb-tools/default.nix
+@@ -1,27 +1,38 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub, openssl_1_0_2, pkgconfig, libpcap }:
++{ stdenv
++, lib
++, buildGoPackage
++, fetchFromGitHub
++, openssl_1_0_2
++, pkgconfig
++, libpcap
++}:
+ 
+ let
+   tools = [
+-    "bsondump" "mongodump" "mongoexport" "mongofiles" "mongoimport"
+-    "mongoreplay" "mongorestore" "mongostat" "mongotop"
++    "bsondump"
++    "mongoimport"
++    "mongoexport"
++    "mongodump"
++    "mongorestore"
++    "mongostat"
++    "mongofiles"
++    "mongotop"
++    "mongoreplay"
+   ];
+-in
++  version = "4.2.0";
+ 
+-with stdenv.lib;
+-
+-buildGoPackage rec {
++in buildGoPackage {
+   pname = "mongo-tools";
+-  version = "3.7.2";
+-  rev = "r${version}";
++  inherit version;
+ 
+   goPackagePath = "github.com/mongodb/mongo-tools";
+-  subPackages = map (t: t + "/main") tools;
++  subPackages = tools;
+ 
+   src = fetchFromGitHub {
+-    inherit rev;
++    rev = "r${version}";
+     owner = "mongodb";
+     repo = "mongo-tools";
+-    sha256 = "1y5hd4qw7422sqkj8vmy4agscvin3ck54r515bjrzn69iw73nhfl";
++    sha256 = "0mjwvx0cxvb6zam6jyr3753xjnwcygxcjzqhhlsq0b3xnwws9yh7";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -31,18 +42,18 @@ buildGoPackage rec {
+   # Let's work around this with our own installer
+   buildPhase = ''
+     # move vendored codes so nixpkgs go builder could find it
+-    mv go/src/github.com/mongodb/mongo-tools/vendor/src/* go/src/github.com/mongodb/mongo-tools/vendor/
+-
+     runHook preBuild
++
+     ${stdenv.lib.concatMapStrings (t: ''
+       go build -o "$bin/bin/${t}" -tags ssl -ldflags "-s -w" $goPackagePath/${t}/main
+     '') tools}
++
+     runHook postBuild
    '';
  
-+  # Fix build with go >=1.12
-+  preBuild = ''
-+    sed -i s/"_Ctype_struct_GeoIPRecordTag"/"C.struct_GeoIPRecordTag"/ ./go/src/github.com/etix/geoip/geoip.go
-+  '';
-+
-   goPackagePath = "github.com/etix/mirrorbits";
-   goDeps = ./deps.nix;
- 
+   meta = {
+     homepage = https://github.com/mongodb/mongo-tools;
+     description = "Tools for the MongoDB";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9af01e631ae..827b185adec0 100644
+index 827b185adec0..ca62b5705f40 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4798,11 +4798,7 @@ in
+@@ -1993,11 +1993,7 @@ in
  
-   miredo = callPackage ../tools/networking/miredo { };
+   mongodb-compass = callPackage ../tools/misc/mongodb-compass { };
  
--  mirrorbits = callPackage ../servers/mirrorbits {
+-  mongodb-tools = callPackage ../tools/misc/mongodb-tools {
 -    # XXX: this is failing with Go 1.12. Error is related to cgo, an
 -    # update to this package might fix it.
 -    buildGoPackage = buildGo111Package;
 -  };
-+  mirrorbits = callPackage ../servers/mirrorbits { };
++  mongodb-tools = callPackage ../tools/misc/mongodb-tools { };
  
-   mitmproxy = callPackage ../tools/networking/mitmproxy { };
+   moosefs = callPackage ../tools/filesystems/moosefs { };
  
