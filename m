@@ -1,27 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/gitlab: Add support for secure secrets and more
-Date: Fri, 06 Sep 2019 15:32:19 +0000
-Message-ID: <66274.rc321791289@nixpkgs.nixlore.dev>
-In-Reply-To: <66274.rc321506583@nixpkgs.nixlore.dev>
-References: <66274@nixpkgs.nixlore.dev> <66274.rc321506583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replay Qt 5.12.3 version bump
+Date: Fri, 06 Sep 2019 15:32:52 +0000
+Message-ID: <66266.c528902542@nixpkgs.nixlore.dev>
+In-Reply-To: <66266@nixpkgs.nixlore.dev>
+References: <66266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66274#discussion_r321791289
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66266#issuecomment-528902542
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -180,15 +171,67 @@ let
-> [...]
-> +                 _secret = "/path/to/secret";
-> +               };
-> +             };
-> +           }
-> +         ];
-> +       } "_secret" -> { ".example[1].relevant.secret" = "/path/to/secret"; }
-> +  */
-> +  recursiveGetAttrWithJqPrefix = item: attr:
-
-@flokli I simplified the usage a bit, so that the pattern of using the functions together and outputting the JSON to a file for input is no longer necessary. Does it look okay?
+I switched Darwin back to 5.11 for now: 2a7910655 :woman_shrugging:
