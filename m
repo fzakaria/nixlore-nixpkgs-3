@@ -1,15 +1,15 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-fancy: Bugfix, make scrot overwrite file
-Date: Fri, 06 Sep 2019 08:09:27 +0000
-Message-ID: <67825.c528757315@nixpkgs.nixlore.dev>
-In-Reply-To: <67825@nixpkgs.nixlore.dev>
-References: <67825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: Remove some pack file non-determinism
+Date: Fri, 06 Sep 2019 08:24:45 +0000
+Message-ID: <67805.merged.1567758285@nixpkgs.nixlore.dev>
+In-Reply-To: <67805@nixpkgs.nixlore.dev>
+References: <67805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67825#issuecomment-528757315
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67805
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yay, thank you for merging this. @NeQuissimus
+Merged into master as da727650419989f9f87d5885a2241df87428edd7.
