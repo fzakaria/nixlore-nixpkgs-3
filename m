@@ -1,15 +1,23 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: No longer use vendored dependencies
-Date: Fri, 06 Sep 2019 07:36:31 +0000
-Message-ID: <68189.c528747388@nixpkgs.nixlore.dev>
-In-Reply-To: <68189@nixpkgs.nixlore.dev>
-References: <68189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktorrent: 5.1.0 -> 5.1.2
+Date: Fri, 06 Sep 2019 07:40:21 +0000
+Message-ID: <68086.rc321611535@nixpkgs.nixlore.dev>
+In-Reply-To: <68086.rc320594886@nixpkgs.nixlore.dev>
+References: <68086@nixpkgs.nixlore.dev> <68086.rc320594886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68189#issuecomment-528747388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68086#discussion_r321611535
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How will it work with the proxy and building in a sandbox?
+> diff --git a/pkgs/development/libraries/libktorrent/default.nix b/pkgs/development/libraries/libktorrent/default.nix
+> @@ -4,14 +4,14 @@
+>  }:
+>  
+>  let
+> -    mainVersion = "5.1";
+> +  mainVersion = "5.1.2";
+
+That's messy. I agree, let's keep it.
