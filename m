@@ -1,17 +1,43 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: don't break if `builtins.trace` is used in `<nixos-config>`
-Date: Fri, 06 Sep 2019 14:40:23 +0000
-Message-ID: <68121.c528881609@nixpkgs.nixlore.dev>
-In-Reply-To: <68121@nixpkgs.nixlore.dev>
-References: <68121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/railcar: remove use of the deprecated string type
+Date: Fri, 06 Sep 2019 14:57:22 +0000
+Message-ID: <68210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68121#issuecomment-528881609
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68210
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without having read any of the stuff here (which I admittedly should have) - it's probably not ergonomic to separate the streams for outputting to the user, because related lines should be located in their appropriate location.
+###### Motivation for this change
 
-So maybe display to the user should have merged output and the code should use separated streams for processing. This is starting to feel like "should not be written in bash" territory though?
+This fixes the warning being emitted by nixos-rebuild switch:
+```
+building Nix...
+building the system configuration...
+trace: warning: types.string is deprecated because it quietly concatenates strings
+```
+The type started emitting a warning in #66346.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @alyssais @edef1c @spacekookie @Infinisil
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68210
+base-commit: 4a1189e0abdbe26e34fc05555cf49c25583dfe3d
