@@ -1,19 +1,21 @@
-From: "emmanuelthome" <emmanuelthome@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gf2x: disable hardware-specific code
-Date: Thu, 05 Sep 2019 10:39:40 +0000
-Message-ID: <45299.c528305601@nixpkgs.nixlore.dev>
-In-Reply-To: <45299@nixpkgs.nixlore.dev>
-References: <45299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] sage: Add darwin support
+Date: Fri, 06 Sep 2019 16:10:56 +0000
+Message-ID: <45364.c528916763@nixpkgs.nixlore.dev>
+In-Reply-To: <45364@nixpkgs.nixlore.dev>
+References: <45364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45299#issuecomment-528305601
-X-GitHub-Login: emmanuelthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45364#issuecomment-528916763
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Then yes, it's a bug in 1.2 ; fixed by later commits (58beff3 -- unfortunately no further release ever happened), and also in the master branch.
+I did a rebase and now it's stuck building `gap` because `libtool` is using an absolute path:
+```
+/usr/bin/libtool -o libz.a adler32.o crc32.o deflate.o infback.o inffast.o inflate.o inftrees.o trees.o zutil.o compress.o uncompr.o gzclose.o gzlib.o gzread.o gzwrite.o
+xcode-select: error: no developer tools were found at '/Applications/Xcode.app', and no install could be requested (perhaps no UI is present), please install manually from 'developer.apple.com'.
+```
 
-I'm going to release the master branch (9c3a76f passes all tests), pending maybe a few last-minute fixes if something pops up (nothing comes to mind, but I've got a few further integration tests to make).
-
-If you could give a go to git version 9c3a76f and confirms that things work well, that would be great,
+This particular issue seems to have a straightforward fix, but I can't say if I'll have time to work on this for a bit. I feel like this isn't the issue I was stuck on last time, but to be honest I don't remember that well.
