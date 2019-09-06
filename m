@@ -1,15 +1,19 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] [security] exim: 4.92 -> 4.92.2
-Date: Fri, 06 Sep 2019 12:51:10 +0000
-Message-ID: <68205.c528841957@nixpkgs.nixlore.dev>
-In-Reply-To: <68205@nixpkgs.nixlore.dev>
-References: <68205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imv: 3.1.2 -> 4.0.1
+Date: Fri, 06 Sep 2019 12:52:10 +0000
+Message-ID: <68190.r284843221@nixpkgs.nixlore.dev>
+In-Reply-To: <68190@nixpkgs.nixlore.dev>
+References: <68190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68205#issuecomment-528841957
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68190#pullrequestreview-284843221
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build exim
+Approved.
+
+Thank you! Looks good.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
