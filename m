@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlroff: 0.6.2 -> 0.6.3
-Date: Fri, 06 Sep 2019 07:00:25 +0000
-Message-ID: <68172.c528737014@nixpkgs.nixlore.dev>
-In-Reply-To: <68172@nixpkgs.nixlore.dev>
-References: <68172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jailbreak-cabal: updated package needs updated Cabal library
+Date: Fri, 06 Sep 2019 07:11:22 +0000
+Message-ID: <68157.c528740110@nixpkgs.nixlore.dev>
+In-Reply-To: <68157@nixpkgs.nixlore.dev>
+References: <68157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68172#issuecomment-528737014
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68157#issuecomment-528740110
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry @mmahut, did some additional clean up.
-
-@GrahamcOfBorg build xmlroff
+Merged in 0320ac7e3e5b3f4d1f64d19647d30d74856f9339. Thank you very much!
