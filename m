@@ -1,15 +1,15 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] signal-desktop: 1.26.2 -> 1.27.1 (backport)
-Date: Fri, 06 Sep 2019 13:40:23 +0000
-Message-ID: <68177.c528858884@nixpkgs.nixlore.dev>
-In-Reply-To: <68177@nixpkgs.nixlore.dev>
-References: <68177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.5.0 -> 0.5.1
+Date: Fri, 06 Sep 2019 14:03:21 +0000
+Message-ID: <68188.merged.1567778601@nixpkgs.nixlore.dev>
+In-Reply-To: <68188@nixpkgs.nixlore.dev>
+References: <68188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68177#issuecomment-528858884
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68188
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh oops, I forgot I now have privileges to merge 😜
+Merged into master as 35f0ffb7049ce7522b157807f02b9835441c8041.
