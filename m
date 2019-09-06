@@ -1,12 +1,12 @@
 From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openhab: init at 2.5.9 and NixOS module [WIP]
-Date: Fri, 06 Sep 2019 16:00:11 +0000
-Message-ID: <63814.c528912934@nixpkgs.nixlore.dev>
-In-Reply-To: <63814@nixpkgs.nixlore.dev>
-References: <63814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: add command line options
+Date: Fri, 06 Sep 2019 16:00:40 +0000
+Message-ID: <64045.c528913096@nixpkgs.nixlore.dev>
+In-Reply-To: <64045@nixpkgs.nixlore.dev>
+References: <64045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63814#issuecomment-528912934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64045#issuecomment-528913096
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
