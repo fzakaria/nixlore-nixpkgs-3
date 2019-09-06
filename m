@@ -1,23 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: allow iwd as Wi-Fi backend
-Date: Fri, 06 Sep 2019 16:19:22 +0000
-Message-ID: <68147.c528919519@nixpkgs.nixlore.dev>
-In-Reply-To: <68147@nixpkgs.nixlore.dev>
-References: <68147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eksctl: 0.5.1 -> 0.5.2
+Date: Fri, 06 Sep 2019 16:33:47 +0000
+Message-ID: <68216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68147#issuecomment-528919519
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68216
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, I thought the assert that's in this change was specifically because NM controls the IWD lifecycle when IWD is used with NM. I may have had the /var/lib/iwd directory because I had briefly directly enabled iwd, but my setup is working fine without the extra wantedBy you have suggested, again (I thought), due to NM controlling the IWD lifecycle in this scenario.
+###### Motivation for this change
+Update `eksctl` to the latest release.
+- https://github.com/weaveworks/eksctl/releases/tag/0.5.2
+###### Things done
 
-Yeah, I think because of that the state directories would already have been ready.
-The wantedBy is already in the iwd module so that's why it's there.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Do you want me to pull the commit from #68213 in here, or just review it and make this PR depend on merging it first?
+###### Notify maintainers
 
-I'm not sure if we're going the route of enabling the `iwd` module conditionally within the networkmanager module (I think it could be possible) or duplicating it.
-Looking at the code here, using `cfg.packages` actually adds the packages to the same options as the iwd module does already. So I think it would be fine to just enable iwd within the networkmanager module.
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68216
+base-commit: 5d4890b58dcbe0a099cda233a259284a6e5ec9d4
