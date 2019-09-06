@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Fri, 06 Sep 2019 20:47:24 +0000
-Message-ID: <68203.merged.1567802844@nixpkgs.nixlore.dev>
-In-Reply-To: <68203@nixpkgs.nixlore.dev>
-References: <68203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: build with python3 by default
+Date: Fri, 06 Sep 2019 20:48:06 +0000
+Message-ID: <68110.rc321904705@nixpkgs.nixlore.dev>
+In-Reply-To: <68110.rc321630281@nixpkgs.nixlore.dev>
+References: <68110@nixpkgs.nixlore.dev> <68110.rc321630281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68203
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68110#discussion_r321904705
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 076860e0340a5e4a909b9a710e186508b14d1c90.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -380,7 +380,6 @@ mapAliases ({
+>    virtviewer = virt-viewer; # added 2015-12-24
+>    vorbisTools = vorbis-tools; # added 2016-01-26
+>    webkit = webkitgtk; # added 2019-03-05
+> -  weechat-xmpp = weechatScripts.weechat-xmpp; # added 2018-09-06
+
+Not in favour. Removal already throws an error, and the reason for removal is documented in the release notes.
