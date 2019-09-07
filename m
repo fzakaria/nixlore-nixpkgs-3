@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: 242 -> 243
-Date: Sat, 07 Sep 2019 15:39:09 +0000
-Message-ID: <68096.c529118680@nixpkgs.nixlore.dev>
-In-Reply-To: <68096@nixpkgs.nixlore.dev>
-References: <68096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] signal-desktop: 1.26.2 -> 1.27.1 (backport)
+Date: Sat, 07 Sep 2019 15:40:45 +0000
+Message-ID: <68232.c529118795@nixpkgs.nixlore.dev>
+In-Reply-To: <68232@nixpkgs.nixlore.dev>
+References: <68232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68096#issuecomment-529118680
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68232#issuecomment-529118795
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir my laptop is still rebuilding... Just from looking at the changes, it seems fine to me.
+@blitz awesome, thanks! :)
 
-**Update** probably when I come later back this evening, it should be ready...
+@worldofpeace I've added the comment in 5d1abc68e7b1025e90f993711319aa3058ac70d6.
