@@ -1,27 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rappel: init at unstable-2019-07-08
-Date: Sat, 07 Sep 2019 23:42:41 +0000
-Message-ID: <68282.rc321986590@nixpkgs.nixlore.dev>
-In-Reply-To: <68282.rc321982357@nixpkgs.nixlore.dev>
-References: <68282@nixpkgs.nixlore.dev> <68282.rc321982357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hydra: 2019-05-06 -> 2019-08-30
+Date: Sat, 07 Sep 2019 23:45:31 +0000
+Message-ID: <68291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68282#discussion_r321986590
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68291
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/rappel/default.nix b/pkgs/development/misc/rappel/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    owner = "yrp604";
-> +    repo = "rappel";
-> +    rev = "95a776f850cf6a7c21923a2100b605408ef038de";
-> +    sha256 = "0fmd15xa6hswh3x48av4g1sf6rncbiinbj7gbw1ffvqsbcfnsgcr";
-> +  };
-> +
-> +  buildInputs = [ libedit ];
-> +  nativeBuildInputs = [ clang ];
+###### Motivation for this change
 
-I made a PR to clean up some of the errors printed out by -Wpedantic: https://github.com/yrp604/rappel/pull/19
+Bump to latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68291
+base-commit: 03deb7cd50cd85181adb18a9f47e9ce40874fd8a
