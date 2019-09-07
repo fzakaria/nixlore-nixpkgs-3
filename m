@@ -1,34 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build 32-bit json-glib on machine with large XFS filesystem
-Date: Sat, 07 Sep 2019 20:28:11 +0000
-Message-ID: <68241.c529144439@nixpkgs.nixlore.dev>
-In-Reply-To: <68241@nixpkgs.nixlore.dev>
-References: <68241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.9.2 -> 1.9.3
+Date: Sat, 07 Sep 2019 20:28:39 +0000
+Message-ID: <68283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68241#issuecomment-529144439
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68283
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does the fix suggested in the issue work? Something like the following:
+###### Motivation for this change
+Changelog: https://github.com/go-gitea/gitea/releases/tag/v1.9.3
 
-```patch
---- a/pkgs/development/tools/build-managers/ninja/default.nix
-+++ b/pkgs/development/tools/build-managers/ninja/default.nix
-@@ -49,6 +49,13 @@
- 
-   setupHook = ./setup-hook.sh;
- 
-+  # fix builds on x86_32 with LFS
-+  # https://github.com/NixOS/nixpkgs/issues/68241
-+  NIX_CFLAGS_COMPILE = optionals (stdenv.hostPlatform.system == "i686-linux") [
-+    "-D_LARGEFILE_SOURCE"
-+    "-D_FILE_OFFSET_BITS=64"
-+  ];
-+
-   meta = {
-     description = "Small build system with a focus on speed";
-     longDescription = ''
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68283
+base-commit: 2f3b9cd52cf501c81bc92d2ea5c65547198defa9
