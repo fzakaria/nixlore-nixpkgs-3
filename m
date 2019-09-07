@@ -1,61 +1,42 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pvlib: 0.6.1 -> 0.6.3
-Date: Sat, 07 Sep 2019 11:35:22 +0000
-Message-ID: <68253.patch.7f282a715ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <68253@nixpkgs.nixlore.dev>
-References: <68253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mill: 0.5.0->0.5.1
+Date: Sat, 07 Sep 2019 11:38:21 +0000
+Message-ID: <68254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68253/commits/7f282a715ecd67c4b8aab77aea9325b92948a8a0
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68254
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pvlib/default.nix          | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pvlib/default.nix b/pkgs/development/python-modules/pvlib/default.nix
-index 91af07b49be3..cdd6011aba2e 100644
---- a/pkgs/development/python-modules/pvlib/default.nix
-+++ b/pkgs/development/python-modules/pvlib/default.nix
-@@ -1,27 +1,26 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, numpy, pandas, pytz, six
--, pytest, mock, pytest-mock }:
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, numpy, pandas, pytz, six
-+, pytest, mock, pytest-mock, requests }:
- 
- buildPythonPackage rec {
-   pname = "pvlib";
--  version = "0.6.1";
-+  version = "0.6.3";
- 
--  # Use GitHub because PyPI release tarball doesn't contain the tests. See:
--  # https://github.com/pvlib/pvlib-python/issues/473
--  src = fetchFromGitHub{
--    owner = "pvlib";
--    repo = "pvlib-python";
--    rev = "v${version}";
--    sha256 = "17h7vz9s829qxnl4byr8458gzgiismrbrn5gl0klhfhwvc5kkdfh";
-+  # Support for Python <3.5 dropped in 0.6.3 on June 1, 2019.
-+  disabled = pythonOlder "3.5";
-+
-+  src = fetchPypi{
-+    inherit pname version;
-+    sha256 = "03nvgpmnscd7rh9jwm2h579zvriq5lva6rsdhb6jckpra5wjkn69";
-   };
- 
-   checkInputs = [ pytest mock pytest-mock ];
--  propagatedBuildInputs = [ numpy pandas pytz six ];
-+  propagatedBuildInputs = [ numpy pandas pytz six requests ];
- 
-   # Skip a few tests that try to access some URLs
-   checkPhase = ''
-     runHook preCheck
-     pushd pvlib/test
--    pytest . -k "not test_read_srml_dt_index and not test_read_srml_month_from_solardata"
-+    pytest . -k "not test_read_srml_dt_index and not test_read_srml_month_from_solardata and not test_get_psm3"
-     popd
-     runHook postCheck
-   '';
+Update to new version, see changes here:
+https://github.com/lihaoyi/mill#051---2019-09-05
+
+###### Things done
+
+As a note, why is the sha256 much shorter than the previous one?
+
+I have tested it on two machines, on a small project. It worked nicely.
+
+- [ x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68254
+base-commit: 4149a662a7864c24c705dcd2b0bbd7ad95950d3d
