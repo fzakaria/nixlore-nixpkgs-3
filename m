@@ -1,38 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] mmc-utils: 2018-03-27 -> 2018-12-14
-Date: Sat, 07 Sep 2019 07:05:31 +0000
-Message-ID: <68244.patch.5acbd2f6d88b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] chez: fix build with gcc8
+Date: Sat, 07 Sep 2019 07:05:32 +0000
+Message-ID: <68244.patch.e4f3f9ae1092@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/5acbd2f6d88bb30e2108b27df8459695d4188d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/e4f3f9ae10925a1f73352c6d79c0fa111d7de2d5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/mmc-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/chez/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/mmc-utils/default.nix b/pkgs/os-specific/linux/mmc-utils/default.nix
-index 533cd90a2d3c..772f04b27f54 100644
---- a/pkgs/os-specific/linux/mmc-utils/default.nix
-+++ b/pkgs/os-specific/linux/mmc-utils/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/compilers/chez/default.nix b/pkgs/development/compilers/chez/default.nix
+index 9216c7791433..9321c8b2de41 100644
+--- a/pkgs/development/compilers/chez/default.nix
++++ b/pkgs/development/compilers/chez/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   name = "mmc-utils-${version}";
--  version = "2018-03-27";
-+  version = "2018-12-14";
+   enableParallelBuilding = true;
  
-   src = fetchgit {
-     url = "git://git.kernel.org/pub/scm/linux/kernel/git/cjb/mmc-utils.git";
--    rev = "b4fe0c8c0e57a74c01755fa9362703b60d7ee49d";
--    sha256 = "01llwan5j40mv5p867f31lm87qh0hcyhy892say60y5pxc0mzpyn";
-+    rev = "aef913e31b659462fe6b9320d241676cba97f67b";
-+    sha256 = "1mak9rqjp6yvqk2h5hfil5a9gfx138h62n3cryckfbhr6fmaylm7";
-   };
- 
-   makeFlags = "CC=${stdenv.cc.targetPrefix}cc";
++  NIX_CFLAGS_COMPILE = "-Wno-error=format-truncation";
++
+   /*
+   ** We patch out a very annoying 'feature' in ./configure, which
+   ** tries to use 'git' to update submodules.
