@@ -1,19 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pixiecore: initial commit
-Date: Fri, 06 Sep 2019 15:59:07 +0000
-Message-ID: <62113.c528912557@nixpkgs.nixlore.dev>
-In-Reply-To: <62113@nixpkgs.nixlore.dev>
-References: <62113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simp_le: 0.9.0 -> 0.14.0
+Date: Sat, 07 Sep 2019 06:58:28 +0000
+Message-ID: <62283.c529080556@nixpkgs.nixlore.dev>
+In-Reply-To: <62283@nixpkgs.nixlore.dev>
+References: <62283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62113#issuecomment-528912557
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62283#issuecomment-529080556
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the author, reviewers, and committers: this PR was scanned and appears to add a use of the deprecated `types.string`, which emits a warning as of #66346. Before merging, please change this to another type, possibly:
-
-- `types.str` for a single string where merging does not make sense, or cannot work
-- `types.lines` for multi-line configuration or scripts where merging is possible
-- `types.listOf types.str` for a mergeable list of strings
+I think I was concerned about the NixOS test failure (`tests.acme`), but I haven't investigated at all.
