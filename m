@@ -1,37 +1,31 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] mediastreamer2: fix build with gcc8
-Date: Sat, 07 Sep 2019 07:05:45 +0000
-Message-ID: <68244.patch.10798b71525f@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] papi: fix build with gcc8
+Date: Sat, 07 Sep 2019 07:05:46 +0000
+Message-ID: <68244.patch.146f9fda2bee@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/10798b71525fb608811bd311d27dd76edab126b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/146f9fda2beeb6c2877ba98ce59da91dc768f7c7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mediastreamer/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/science/benchmark/papi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/mediastreamer/default.nix b/pkgs/development/libraries/mediastreamer/default.nix
-index 4b69d5d0aafe..05494d1ad1a7 100644
---- a/pkgs/development/libraries/mediastreamer/default.nix
-+++ b/pkgs/development/libraries/mediastreamer/default.nix
-@@ -34,8 +34,12 @@ stdenv.mkDerivation rec {
-     openssl
-   ];
+diff --git a/pkgs/development/libraries/science/benchmark/papi/default.nix b/pkgs/development/libraries/science/benchmark/papi/default.nix
+index f727728943bd..e4e556ab4d6f 100644
+--- a/pkgs/development/libraries/science/benchmark/papi/default.nix
++++ b/pkgs/development/libraries/science/benchmark/papi/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "13mngf9kl0y2wfxqvkad0smdaag7k8fvw82b4312gx62nwhc1i6r";
+   };
  
--  NIX_CFLAGS_COMPILE = " -DGIT_VERSION=\"v2.14.0\" -Wno-error=deprecated-declarations ";
--  NIX_LDFLAGS = " -lXext -lssl ";
-+  NIX_CFLAGS_COMPILE = [
-+    "-DGIT_VERSION=\"v2.14.0\""
-+    "-Wno-error=deprecated-declarations"
-+    "-Wno-error=cast-function-type"
-+  ];
-+  NIX_LDFLAGS = "-lXext -lssl";
+-  buildInputs = [ stdenv ];
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=format-truncation" ];
  
-   meta = with stdenv.lib; {
-     description = "A powerful and lightweight streaming engine specialized for voice/video telephony applications";
+   preConfigure = ''
+     cd src
