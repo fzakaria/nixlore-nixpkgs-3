@@ -1,40 +1,73 @@
 From: "LightDiscord" <root@arnaud.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] protonmail-bridge: 1.1.6-1 -> 1.2.2-1
-Date: Sat, 07 Sep 2019 17:21:29 +0000
-Message-ID: <68274.patch.c4ae600ae370@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] protonmail-bridge: use archive desktop file
+Date: Sat, 07 Sep 2019 17:21:30 +0000
+Message-ID: <68274.patch.56625d224f36@nixpkgs.nixlore.dev>
 In-Reply-To: <68274@nixpkgs.nixlore.dev>
 References: <68274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68274/commits/c4ae600ae370dfe8bc08b2467cc648dd0ac10fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68274/commits/56625d224f366ea76b279162f46404b7ec5a9f50
 X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/protonmail-bridge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/protonmail-bridge/default.nix  | 23 ++++++-------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-index 60ea01ae4512..861cff3fbfdc 100644
+index 861cff3fbfdc..a585e7f948bb 100644
 --- a/pkgs/applications/networking/protonmail-bridge/default.nix
 +++ b/pkgs/applications/networking/protonmail-bridge/default.nix
-@@ -2,7 +2,7 @@
- , libsecret, libGL, libpulseaudio, glib, wrapQtAppsHook, makeDesktopItem, mkDerivation }:
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, lib, qtbase, qtmultimedia, qtsvg, qtdeclarative, qttools, qtgraphicaleffects, qtquickcontrols2, full
+-, libsecret, libGL, libpulseaudio, glib, wrapQtAppsHook, makeDesktopItem, mkDerivation }:
++, libsecret, libGL, libpulseaudio, glib, wrapQtAppsHook, mkDerivation }:
  
  let
--  version = "1.1.6-1";
-+  version = "1.2.2-1";
+   version = "1.2.2-1";
+@@ -10,17 +10,6 @@ let
  
-   description = ''
-     An application that runs on your computer in the background and seamlessly encrypts
-@@ -27,7 +27,7 @@ in mkDerivation {
+     To work, gnome-keyring service must be enabled.
+   '';
+-
+-  desktopItem = makeDesktopItem {
+-    name = "protonmail-bridge";
+-    exec = "protonmail-bridge";
+-    icon = "protonmail-bridge";
+-    comment = stdenv.lib.replaceStrings ["\n"] [" "] description;
+-    desktopName = "ProtonMail Bridge";
+-    genericName = "ProtonMail Bridge for Linux";
+-    categories = "Utility;Security;Network;Email";
+-  };
+-
+ in mkDerivation {
+   pname = "protonmail-bridge";
+   inherit version;
+@@ -37,12 +26,10 @@ in mkDerivation {
+   '';
  
-   src = fetchurl {
-     url = "https://protonmail.com/download/protonmail-bridge_${version}_amd64.deb";
--    sha256 = "108dql9q5znsqjkrs41pc6psjbg5bz09rdmjl036xxbvsdvq4a8r";
-+    sha256 = "16hfa07wdqcns79395wjdglg2cjyblqgz1hx8rl15qm7n5f24ckl";
-   };
+   installPhase = ''
+-    mkdir -p $out/{bin,lib,share/applications}
+-    mkdir -p $out/share/{applications,icons/hicolor/scalable/apps}
++    mkdir -p $out/{bin,lib,share}
  
-   sourceRoot = ".";
+     cp -r usr/lib/protonmail/bridge/protonmail-bridge $out/lib
+-    cp usr/share/icons/protonmail/ProtonMail_Bridge.svg $out/share/icons/hicolor/scalable/apps/protonmail-bridge.svg
+-    cp ${desktopItem}/share/applications/* $out/share/applications
++    cp -r usr/share $out
+ 
+     ln -s $out/lib/protonmail-bridge $out/bin/protonmail-bridge
+   '';
+@@ -67,6 +54,10 @@ in mkDerivation {
+       --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+       --set-rpath "${rpath}" \
+       $out/lib/protonmail-bridge
++
++    substituteInPlace $out/share/applications/ProtonMail_Bridge.desktop \
++      --replace "/usr/" "$out/" \
++      --replace "Exec=protonmail-bridge" "Exec=$out/bin/protonmail-bridge"
+   '';
+ 
+   buildInputs = [ qtbase qtquickcontrols2 qtmultimedia qtgraphicaleffects qtdeclarative ];
