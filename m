@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: init at 0.2.0
-Date: Sat, 07 Sep 2019 21:39:29 +0000
-Message-ID: <68279.c529148926@nixpkgs.nixlore.dev>
-In-Reply-To: <68279@nixpkgs.nixlore.dev>
-References: <68279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-kernel: HID_BATTERY_STRENGTH=yes
+Date: Sat, 07 Sep 2019 21:48:20 +0000
+Message-ID: <68149.c529149497@nixpkgs.nixlore.dev>
+In-Reply-To: <68149@nixpkgs.nixlore.dev>
+References: <68149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68279#issuecomment-529148926
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68149#issuecomment-529149497
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, there should be an entry in top-level/all-packages
+BTW, I merged it, leaving the target branch to staging, but this was a bit on the cusp of what should be going into staging, and what shouldn't. In my opinion this would have been fine on master. Why is this important now? Because of the 19.09 fork.
+
+What I propose is to backport the change in 19.09 as soon as convenient, @lheckemann, @disassembler do you see any reason not to?
