@@ -1,45 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] telegram-purple: 1.3.0 -> 1.3.1, fix gcc8 build
-Date: Sat, 07 Sep 2019 07:05:41 +0000
-Message-ID: <68244.patch.e7556c8d1f2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] libmaa: fix build with gcc8
+Date: Sat, 07 Sep 2019 07:05:42 +0000
+Message-ID: <68244.patch.0cd9da1295ee@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/e7556c8d1f2a5b0cad4b45a5e30be8a7cde02728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/0cd9da1295eedb4ce10ec98dadc1bec1d6322c14
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pidgin-plugins/telegram-purple/default.nix            | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/servers/dict/libmaa.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix
-index 8527593c1a20..d71c36aaaf91 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix
-@@ -1,17 +1,19 @@
- { stdenv, fetchgit, pkgconfig, pidgin, libwebp, libgcrypt, gettext } :
+diff --git a/pkgs/servers/dict/libmaa.nix b/pkgs/servers/dict/libmaa.nix
+index f5c0cf230af3..36702fda65f5 100644
+--- a/pkgs/servers/dict/libmaa.nix
++++ b/pkgs/servers/dict/libmaa.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libtool ];
+   # configureFlags = [ "--datadir=/run/current-system/share/dictd" ];
  
- let
--  version = "1.3.0";
-+  version = "1.3.1";
- in
- stdenv.mkDerivation rec {
-   name = "telegram-purple-${version}";
- 
-   src = fetchgit {
-     url = "https://github.com/majn/telegram-purple";
--    rev = "0340e4f14b2480782db4e5b9242103810227c522";
--    sha256 = "1xb7hrgisbpx00dsrm5yz934bdd7nfzicd7k855iynk3hjzqj7k5";
-+    rev = "v${version}";
-+    sha256 = "0p93jpjpx7hszwffzgixw04zkrpsiyzz4za3gfr4j07krc4771fp";
-   };
- 
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=cast-function-type" ];
++  NIX_CFLAGS_COMPILE = "-Wno-error=format-truncation";
 +
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ pidgin libwebp libgcrypt gettext ];
- 
+   meta = with stdenv.lib; {
+     description = "Dict protocol server and client";
+     maintainers = [ ];
