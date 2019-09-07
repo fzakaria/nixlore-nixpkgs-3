@@ -1,55 +1,52 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] linuxPackages.usbip: fix build with gcc8
-Date: Sat, 07 Sep 2019 07:05:58 +0000
-Message-ID: <68244.patch.45d6ccea3357@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] xauth: 1.0.10 -> 1.1
+Date: Sat, 07 Sep 2019 07:05:59 +0000
+Message-ID: <68244.patch.edd3e17785b0@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/45d6ccea3357c65135b985f2eebf88020ca6461e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/edd3e17785b080615bbd7bf23e3e6f3f43facda0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://lists.x.org/archives/xorg-announce/2019-July/003005.html
 ---
- pkgs/os-specific/linux/usbip/default.nix            |  5 +++++
- .../linux/usbip/fix-snprintf-truncation.patch       | 13 +++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/os-specific/linux/usbip/fix-snprintf-truncation.patch
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/usbip/default.nix b/pkgs/os-specific/linux/usbip/default.nix
-index 497b5c191669..9f8b02c7537d 100644
---- a/pkgs/os-specific/linux/usbip/default.nix
-+++ b/pkgs/os-specific/linux/usbip/default.nix
-@@ -5,6 +5,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 3be672c29f17..40eb8c7b8f9b 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -1379,11 +1379,11 @@ lib.makeScope newScope (self: with self; {
+   }) {};
  
-   src = kernel.src;
- 
-+  patches = [
-+    # fixes build with gcc8
-+    ./fix-snprintf-truncation.patch
-+  ];
-+
-   nativeBuildInputs = [ autoconf automake libtool ];
-   buildInputs = [ udev ];
- 
-diff --git a/pkgs/os-specific/linux/usbip/fix-snprintf-truncation.patch b/pkgs/os-specific/linux/usbip/fix-snprintf-truncation.patch
-new file mode 100644
-index 000000000000..63fca9ddbfe5
---- /dev/null
-+++ b/pkgs/os-specific/linux/usbip/fix-snprintf-truncation.patch
-@@ -0,0 +1,13 @@
-+diff --git a/tools/usb/usbip/libsrc/vhci_driver.c b/tools/usb/usbip/libsrc/vhci_driver.c
-+index 8159fd98680b..7d6eb3e3fe1e 100644
-+--- a/tools/usb/usbip/libsrc/vhci_driver.c
-++++ b/tools/usb/usbip/libsrc/vhci_driver.c
-+@@ -111,7 +111,7 @@ static int parse_status(const char *value)
-+ static int refresh_imported_device_list(void)
-+ {
-+ 	const char *attr_status;
-+-	char status[MAX_STATUS_NAME+1] = "status";
-++	char status[MAX_STATUS_NAME+2] = "status";
-+ 	int i, ret;
-+ 
-+ 	for (i = 0; i < vhci_driver->ncontrollers; i++) {
+   xauth = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, libXau, libXext, libXmu, xorgproto }: stdenv.mkDerivation {
+-    name = "xauth-1.0.10";
++    name = "xauth-1.1";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = mirror://xorg/individual/app/xauth-1.0.10.tar.bz2;
+-      sha256 = "0kgwz9rmxjfdvi2syf8g0ms5rr5cgyqx4n0n1m960kyz7k745zjs";
++      url = mirror://xorg/individual/app/xauth-1.1.tar.bz2;
++      sha256 = "032klzzw8r09z36x1272ssd79bcisz8j5p8gbdy111fiknvx27bd";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     nativeBuildInputs = [ pkgconfig ];
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 426b848a138d..42af2e205920 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -26,7 +26,7 @@ mirror://xorg/individual/app/transset-1.0.2.tar.bz2
+ mirror://xorg/individual/app/twm-1.0.10.tar.bz2
+ mirror://xorg/individual/app/viewres-1.0.5.tar.bz2
+ mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2
+-mirror://xorg/individual/app/xauth-1.0.10.tar.bz2
++mirror://xorg/individual/app/xauth-1.1.tar.bz2
+ mirror://xorg/individual/app/xbacklight-1.2.2.tar.bz2
+ mirror://xorg/individual/app/xcalc-1.1.0.tar.bz2
+ mirror://xorg/individual/app/xclock-1.0.8.tar.bz2
