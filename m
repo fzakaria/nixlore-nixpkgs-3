@@ -1,61 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] libproxy: wrap GSetings helper
-Date: Sat, 07 Sep 2019 07:06:15 +0000
-Message-ID: <68244.patch.0aa934aa2daa@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] Merge pull request #67957 from jtojnar/glib-networking-cleanup
+Date: Sat, 07 Sep 2019 07:06:16 +0000
+Message-ID: <68244.patch.42f63ff5a8d4@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/0aa934aa2daaae81f2f1e6073c92ee0582687a46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/42f63ff5a8d4376a81791863f2b88fd88a450a67
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add GSettings schemas required for GNOME helper.
----
- pkgs/development/libraries/libproxy/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
-index 16c90d0a1501..844d626f49e3 100644
---- a/pkgs/development/libraries/libproxy/default.nix
-+++ b/pkgs/development/libraries/libproxy/default.nix
-@@ -8,6 +8,9 @@
- , networkmanager
- , spidermonkey_38
- , pcre
-+, gsettings-desktop-schemas
-+, glib
-+, makeWrapper
- , python2
- , python3
- , SystemConfiguration
-@@ -31,6 +34,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     pkgconfig
-     cmake
-+    makeWrapper
-   ];
- 
-   buildInputs = [
-@@ -43,6 +47,7 @@ stdenv.mkDerivation rec {
-     CoreFoundation
-     JavaScriptCore
-   ] else [
-+    glib
-     spidermonkey_38
-     dbus
-     networkmanager
-@@ -61,6 +66,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  postFixup = ''
-+    # config_gnome3 uses the helper to find GNOME proxy settings
-+    wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
-+  '';
-+
-   doCheck = false; # fails 1 out of 10 tests
- 
-   meta = with stdenv.lib; {
+[nixlore: commit 42f63ff5a8d4376a81791863f2b88fd88a450a67 is a merge and has no patch of its own.]
