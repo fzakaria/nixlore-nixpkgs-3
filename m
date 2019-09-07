@@ -1,26 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gmic & gmic-qt: update & clean-up
-Date: Sat, 07 Sep 2019 12:41:23 +0000
-Message-ID: <68257.c529104865@nixpkgs.nixlore.dev>
-In-Reply-To: <68257@nixpkgs.nixlore.dev>
-References: <68257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.{colorcet,pytest-mpl}: fix & re-enable all tests on darwin
+Date: Sat, 07 Sep 2019 12:44:06 +0000
+Message-ID: <68260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68257#issuecomment-529104865
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68260
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting the following crash
+###### Motivation for this change
+The `matplotlib` `backend: ps` trick does indeed work for macos too, but `matplotlib` just looks for the the dotfile under `~/.matplotlib` instead. So add a symlink.
 
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+###### Things done
 
-/nix/store/3hjsnk4k4mjhbimiq5nk828fnr9v5jxn-gimp-with-plugins-2.10.12/lib/gimp/2.0/plug-ins/gmic_gimp_qt: fatal error: Aborted
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-when I try click “G'Mic-Qt…” in GIMP’s (`gimp-with-plugins` package) “Filters” menu, even though we use `mkDerivation` provided by `libsForQt5.callPackage`.
+###### Notify maintainers
 
-**Edit:** it is installed into lib directory so it had to be wrapped manually.
+cc @marsam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68260
+base-commit: 7f523f4d7e1f6eea06094e59ab6f55730ec0eb2e
