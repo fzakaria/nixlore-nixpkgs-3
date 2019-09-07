@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluentd: add cloudwatchlogs plugin
-Date: Sat, 07 Sep 2019 16:52:47 +0000
-Message-ID: <68028.c529125344@nixpkgs.nixlore.dev>
-In-Reply-To: <68028@nixpkgs.nixlore.dev>
-References: <68028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss2email: 3.9 -> 3.10
+Date: Sat, 07 Sep 2019 17:01:13 +0000
+Message-ID: <67889.c529126013@nixpkgs.nixlore.dev>
+In-Reply-To: <67889@nixpkgs.nixlore.dev>
+References: <67889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68028#issuecomment-529125344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67889#issuecomment-529126013
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-review` builds for me macos 10.13, all binaries can give me `--help`.
+`nix-review` checks out for me, macos 10.13.
