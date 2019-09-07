@@ -1,27 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/orangefs: init at 2.9.7, add modules and test
-Date: Sat, 07 Sep 2019 16:47:58 +0000
-Message-ID: <67591.rc321975811@nixpkgs.nixlore.dev>
-In-Reply-To: <67591.rc321975450@nixpkgs.nixlore.dev>
-References: <67591@nixpkgs.nixlore.dev> <67591.rc321975450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluentd: add cloudwatchlogs plugin
+Date: Sat, 07 Sep 2019 16:52:47 +0000
+Message-ID: <68028.c529125344@nixpkgs.nixlore.dev>
+In-Reply-To: <68028@nixpkgs.nixlore.dev>
+References: <68028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#discussion_r321975811
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68028#issuecomment-529125344
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/orangefs/server.nix b/nixos/modules/services/network-filesystems/orangefs/server.nix
-> @@ -0,0 +1,222 @@
-> [...]
-> +        example = "bmi_tcp,bmi_ib";
-> +        description = "List of BMI modules to load.";
-> +      };
-> +
-> +      extraConfDefaults = mkOption {
-> +        type = types.str;
-> +        default = "";
-> +        description = "Extra config for <Defaults> section.";
-
-Looks like 49e1fbcabbf86893e649a951293228b65a4895a2 might do the trick?
+`nix-review` builds for me macos 10.13, all binaries can give me `--help`.
