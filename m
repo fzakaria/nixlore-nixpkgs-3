@@ -1,33 +1,40 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eth-typing: 2.0.0 -> 2.1.0 and eth-utils: 1.4.1 -> 1.7.0
-Date: Sat, 07 Sep 2019 11:16:33 +0000
-Message-ID: <68252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.eth-typing: 2.0.0 -> 2.1.0
+Date: Sat, 07 Sep 2019 11:16:34 +0000
+Message-ID: <68252.patch.d90455ed18ec@nixpkgs.nixlore.dev>
+In-Reply-To: <68252@nixpkgs.nixlore.dev>
+References: <68252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68252/commits/d90455ed18ec851231ced00d66b9b978964d5caf
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update eth-utils and eth-typing packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68252
-base-commit: 4149a662a7864c24c705dcd2b0bbd7ad95950d3d
+ pkgs/development/python-modules/eth-typing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/eth-typing/default.nix b/pkgs/development/python-modules/eth-typing/default.nix
+index fee2156e67db..0fcf7731ee02 100644
+--- a/pkgs/development/python-modules/eth-typing/default.nix
++++ b/pkgs/development/python-modules/eth-typing/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "eth-typing";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   # Tests are missing from the PyPI source tarball so let's use GitHub
+   # https://github.com/ethereum/eth-typing/issues/8
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
+     owner = "ethereum";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "017rshrz9kzax851hdbd3924jmr06h2sx3xdq7m4dwhgz3pgqfcy";
++    sha256 = "0chrrfw3kdaihgr2ryhljf56bflipzmfxai688xrc2yk7yiqnll5";
+   };
+ 
+   # setuptools-markdown uses pypandoc which is broken at the moment
