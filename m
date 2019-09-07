@@ -1,18 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Change ISO image defaults
-Date: Fri, 06 Sep 2019 23:31:41 +0000
-Message-ID: <67305.c529046068@nixpkgs.nixlore.dev>
-In-Reply-To: <67305@nixpkgs.nixlore.dev>
-References: <67305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtmidi: add PulseAudio support
+Date: Sat, 07 Sep 2019 07:31:18 +0000
+Message-ID: <67553.c529082636@nixpkgs.nixlore.dev>
+In-Reply-To: <67553@nixpkgs.nixlore.dev>
+References: <67553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67305#issuecomment-529046068
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67553#issuecomment-529082636
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hijacked your PR a bit here @adisbladis. Hope you don't mind :smile: 
+> Can you change platforms to `unix` and use `with stdenv.lib;`?
 
-The only commit I'm concerned about here is https://github.com/NixOS/nixpkgs/pull/67305/commits/119579f2e18741bd2156aa0f20609c9225d71c6e.
-I've seen some un-fun moments with nouveau in #nixos.
+rtmidi should work on Darwin and compiles on the 19.03 branch atm just fine, e.g. https://hydra.nixos.org/build/98258688
+
+It also doesn't look like we need to check the platform when adding to buildInputs, as `alsaLib` is linux only and rtaudio builds on Hydra. Or am I'm missing something?
+
+I've refactored usage of `std.lib`  though.
