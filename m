@@ -1,24 +1,42 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: locatingRules for DocBook on emacs
-Date: Sat, 07 Sep 2019 00:31:32 +0000
-Message-ID: <68236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/installer: use libinput over synaptics
+Date: Sat, 07 Sep 2019 00:36:57 +0000
+Message-ID: <68237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68236
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68237
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [emacs DocBook config from Nix Pills](https://github.com/NixOS/nix-pills#development), which was copied to [the wiki](https://nixos.wiki/wiki/Docbook_Editor_Configuration) match the schema based on elements, not the namespace. That is suspicious, given that we use DocBook 5 which is namespace aware. Should not we use something like this instead:
-```xml
-<locatingRules xmlns="http://thaiopensource.com/ns/locating-rules/1.0">
-  <namespace ns="http://docbook.org/ns/docbook" uri="${docbook5}/xml/rng/docbook/docbookxi.rnc"/>
-</locatingRules>
-```
-cc @grahamc
+###### Motivation for this change
+noticed ofborg not being able to eval because of an assertion, this is to help remedy it
 
-**Edit:** We even have this https://nixos.org/nixos/manual/index.html#sec-emacs-docbook-xml in the manual, which looks more correct. Though, it relies on profile paths, which is not a good idea: https://github.com/NixOS/nixpkgs/issues/24959
+[example failure](https://gist.github.com/GrahamcOfBorg/30b9e566e079a9d73a849cf22f4c6ca8)
+
+I believe this bug was introduced in #68233
+
+cc @worldofpeace
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/68236
+GitHub: https://github.com/NixOS/nixpkgs/pull/68237
+base-commit: 5db81b646a0d7e5f65e76793368415aac91aacaa
