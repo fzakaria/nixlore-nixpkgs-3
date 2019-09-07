@@ -1,63 +1,34 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] smpeg: fix build with gcc8
-Date: Sat, 07 Sep 2019 07:05:50 +0000
-Message-ID: <68244.patch.9b99fa86c163@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] agg: fix build with gcc8
+Date: Sat, 07 Sep 2019 07:05:51 +0000
+Message-ID: <68244.patch.a5e803c14b6e@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/9b99fa86c1631081764375712b33fadfc100457e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/a5e803c14b6eb6e7f4169531c6b4c9b17fabac0d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/smpeg/default.nix  |  1 +
- pkgs/development/libraries/smpeg/libx11.patch | 25 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/smpeg/libx11.patch
+ pkgs/development/libraries/agg/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/smpeg/default.nix b/pkgs/development/libraries/smpeg/default.nix
-index 35d5075a949a..e28667883020 100644
---- a/pkgs/development/libraries/smpeg/default.nix
-+++ b/pkgs/development/libraries/smpeg/default.nix
-@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./format.patch
-     ./gcc6.patch
-+    ./libx11.patch
-   ];
+diff --git a/pkgs/development/libraries/agg/default.nix b/pkgs/development/libraries/agg/default.nix
+index c0539aeed476..69517817b596 100644
+--- a/pkgs/development/libraries/agg/default.nix
++++ b/pkgs/development/libraries/agg/default.nix
+@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ autoconf automake libtool freetype SDL libX11 ];
  
-   enableParallelBuilding = true;
-diff --git a/pkgs/development/libraries/smpeg/libx11.patch b/pkgs/development/libraries/smpeg/libx11.patch
-new file mode 100644
-index 000000000000..8611073780f3
---- /dev/null
-+++ b/pkgs/development/libraries/smpeg/libx11.patch
-@@ -0,0 +1,25 @@
-+Index: smpeg-0.4.5+cvs20030824/Makefile.am
-+===================================================================
-+--- smpeg-0.4.5+cvs20030824.orig/Makefile.am
-++++ smpeg-0.4.5+cvs20030824/Makefile.am
-+@@ -74,7 +74,7 @@
-+ 
-+ # Sources for gtv
-+ gtv_SOURCES = gtv.c gtv.h
-+-gtv_LDADD = @GTK_LIBS@ libsmpeg.la
-++gtv_LDADD = @GTK_LIBS@ @X11_LIBS@ libsmpeg.la
-+ 
-+ # Sources for glmovie
-+ glmovie_SOURCES = glmovie-tile.c glmovie.c glmovie.h
-+Index: smpeg-0.4.5+cvs20030824/configure.in
-+===================================================================
-+--- smpeg-0.4.5+cvs20030824.orig/configure.in
-++++ smpeg-0.4.5+cvs20030824/configure.in
-+@@ -215,6 +215,7 @@
-+         CFLAGS="$CFLAGS $GTK_CFLAGS"
-+     fi
-+     AC_SUBST(GTK_LIBS)
-++    PKG_CHECK_MODULES([X11], [x11])
-+ fi
-+ AM_CONDITIONAL(HAVE_GTK, test x$have_gtk = xyes)
-+ 
++  postPatch = ''
++    substituteInPlace include/agg_renderer_outline_aa.h \
++      --replace 'line_profile_aa& profile() {' 'const line_profile_aa& profile() {'
++  '';
++
+   # fix build with new automake, from Gentoo ebuild
+   preConfigure = ''
+     sed -i '/^AM_C_PROTOTYPES/d' configure.in
