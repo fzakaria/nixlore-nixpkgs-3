@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding railcar container module
-Date: Wed, 04 Sep 2019 22:46:43 +0000
-Message-ID: <56411.merged.1567637203@nixpkgs.nixlore.dev>
-In-Reply-To: <56411@nixpkgs.nixlore.dev>
-References: <56411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coc: init at 19.02.2019
+Date: Sat, 07 Sep 2019 15:50:22 +0000
+Message-ID: <56091.c529119611@nixpkgs.nixlore.dev>
+In-Reply-To: <56091@nixpkgs.nixlore.dev>
+References: <56091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56411
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56091#issuecomment-529119611
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 589c156869c237c3f8f537277f026bff9369cb82.
+@ivegotasthma do you have by any chance coc-python working ? you seem to be one with the best coc understanding out there :)
