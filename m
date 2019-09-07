@@ -1,37 +1,41 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] chaps: fix build with gcc8
-Date: Sat, 07 Sep 2019 07:05:52 +0000
-Message-ID: <68244.patch.059bbd041ae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] libselinux: use PYTHONLIBDIR instead of manual copy
+Date: Sat, 07 Sep 2019 07:05:53 +0000
+Message-ID: <68244.patch.d5cd7dd29c79@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/059bbd041ae3429e616a1ace7a31ed7bb571884b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/d5cd7dd29c7980b26177ba0d63e9d8a98f52c72d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/chaps/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/libselinux/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/chaps/default.nix b/pkgs/tools/security/chaps/default.nix
-index 3c6f52a4c7f6..4fbb0b5d948c 100644
---- a/pkgs/tools/security/chaps/default.nix
-+++ b/pkgs/tools/security/chaps/default.nix
-@@ -31,8 +31,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0chk6pnn365d5kcz6vfqx1d0383ksk97icc0lzg0vvb0kvyj0ff1";
+diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
+index 9a19fcb067ad..a836d6baec11 100644
+--- a/pkgs/os-specific/linux/libselinux/default.nix
++++ b/pkgs/os-specific/linux/libselinux/default.nix
+@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
+     "MAN3DIR=$(man)/share/man/man3"
+     "MAN5DIR=$(man)/share/man/man5"
+     "MAN8DIR=$(man)/share/man/man8"
++    "PYTHONLIBDIR=$(py)/${python.sitePackages}"
+     "SBINDIR=$(bin)/sbin"
+     "SHLIBDIR=$(out)/lib"
+ 
+@@ -43,10 +44,6 @@ stdenv.mkDerivation rec {
+ 
+   installTargets = [ "install" ] ++ optional enablePython "install-pywrap";
+ 
+-  postInstall = ''
+-    moveToOutput "${python.sitePackages}" "$py"
+-  '';
+-
+   meta = removeAttrs libsepol.meta ["outputsToInstall"] // {
+     description = "SELinux core library";
    };
- 
--  # readdir_r(3) is deprecated in glibc >= 2.24
--  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+  NIX_CFLAGS_COMPILE = [
-+    # readdir_r(3) is deprecated in glibc >= 2.24
-+    "-Wno-error=deprecated-declarations"
-+    # gcc8 catching polymorphic type error
-+    "-Wno-error=catch-value"
-+  ];
- 
-   patches = [ ./fix_absolute_path.patch  ./fix_environment_variables.patch  ./fix_scons.patch  ./insert_prefetches.patch ];
- 
