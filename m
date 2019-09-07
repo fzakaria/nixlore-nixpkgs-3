@@ -1,27 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/orangefs: init at 2.9.7, add modules and test
-Date: Sat, 07 Sep 2019 19:17:22 +0000
-Message-ID: <67591.rc321980510@nixpkgs.nixlore.dev>
-In-Reply-To: <67591.rc321975450@nixpkgs.nixlore.dev>
-References: <67591@nixpkgs.nixlore.dev> <67591.rc321975450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] upower: 0.99.10 -> 0.99.11
+Date: Sat, 07 Sep 2019 20:06:41 +0000
+Message-ID: <68037.c529143020@nixpkgs.nixlore.dev>
+In-Reply-To: <68037@nixpkgs.nixlore.dev>
+References: <68037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#discussion_r321980510
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68037#issuecomment-529143020
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/orangefs/server.nix b/nixos/modules/services/network-filesystems/orangefs/server.nix
-> @@ -0,0 +1,222 @@
-> [...]
-> +        example = "bmi_tcp,bmi_ib";
-> +        description = "List of BMI modules to load.";
-> +      };
-> +
-> +      extraConfDefaults = mkOption {
-> +        type = types.str;
-> +        default = "";
-> +        description = "Extra config for <Defaults> section.";
+Could you move the following to `nativeBuildInputs`:
 
-Thanks for picking this PR up. These docbook things get me every time. Your proposed fix seems to get job done (looks good now in the manual).
+    intltool
+    libxslt
+    docbook_xsl
+    gobject-introspection
+
+and replace `intltool` by `gettext` as suggested in the news?
