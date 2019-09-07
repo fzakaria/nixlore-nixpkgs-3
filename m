@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rappel: init at unstable-2019-07-08
-Date: Sat, 07 Sep 2019 19:57:52 +0000
-Message-ID: <68282.r285185755@nixpkgs.nixlore.dev>
-In-Reply-To: <68282@nixpkgs.nixlore.dev>
-References: <68282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: don't break if `builtins.trace` is used in `<nixos-config>`
+Date: Sat, 07 Sep 2019 20:01:47 +0000
+Message-ID: <68121.c529142620@nixpkgs.nixlore.dev>
+In-Reply-To: <68121@nixpkgs.nixlore.dev>
+References: <68121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68282#pullrequestreview-285185755
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68121#issuecomment-529142620
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Yeah, seen it. But as this is a bigger change, I'm not sure if this will make it into the upcoming release and is this is mainly a bugfix, that should be good to go, right? :)
