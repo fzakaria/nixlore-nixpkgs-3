@@ -1,50 +1,21 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nc` doesnt' find system certificate store anymore
-Date: Sat, 07 Sep 2019 21:24:34 +0000
-Message-ID: <68286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos-option C++ rewrite with --all
+Date: Sat, 07 Sep 2019 21:28:54 +0000
+Message-ID: <68193.r285188521@nixpkgs.nixlore.dev>
+In-Reply-To: <68193@nixpkgs.nixlore.dev>
+References: <68193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68286
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193#pullrequestreview-285188521
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The `nc` attribute (provided by LibreSSL) is no longer able to find the system certificates on NixOS. It seems like with the change to the CMake build system / with the switch to libressl 2.9 the feature broke.
+First of all thanks a lot for working on this! The current implementation of `nixos-option` is indeed rather fragile and should be replaced entirely IMHO.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell --pure -p nc` with a current master / recent unstable channel.
-2. `nc -cvz google.com 443`
-3. See `nc: failed to open CA file '/etc/ssl/cert.pem': No such file or directory`
+However I'd like to express a few concerns about the current approach:
 
-**Expected behavior**
-`nc` should have been able to connect to find the local system certificates and connect successfully.
+* When we work on `nixos-option` we should also take a refactoring of [`nixops show-option`](https://nixos.org/nixops/manual/#command-nixops-show-option) into account: this command [uses strict evaluation](https://github.com/NixOS/nixops/blob/b5b805215b5071bfe7a1e256e660d977faf329be/nixops/deployment.py#L320-L334) to introspect attributes of the current deployment which happens to cause evaluation failures in several cases and doesn't provide a human-friendly output e.g. when querying an attribute set. So I guess that it would make sense to build a solution that can be easily used with `nixops show-option`.
 
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.2.11, NixOS, 19.09.git.920dd87 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3pre6895_84de821`
- - channels(root): `"nixos-19.09pre190978.8d1510abfb5"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - nc
-  - libressl_2_9.nc
-  - libressl_3_0.nc
-# a list of nixos modules affected by the problem
-module: []
-```
-cc libressl maintainers @fpletz @thoughtpolice
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/68286
+* Not sure if evaluating the entire system config every time is worth the overhead since it needs to be re-implemented by several other tools (e.g. I built a wrapper for `evalModules` in [`nix-zsh-completions`](https://github.com/spwhitt/nix-zsh-completions/blob/master/_nixos-option)). Some months ago I discussed that with @fpletz and @elseym and we had the idea that a config activation should dump the current config (including details about where a value was declared) as JSON in `/run/current-system`, in that case tools like `nixops show-option`, `nixos-option`, their autocompletions and any other arbitrary tool would simply need to parse the JSON. Unfortunately I lacked time to build a proper implementation for that, but mostly out of interest, what would you think of that? :)
