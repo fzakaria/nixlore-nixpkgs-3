@@ -1,27 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mudlet: 3.0.0-delta -> 4.0.3 (fixes broken package)
-Date: Sat, 07 Sep 2019 06:46:06 +0000
-Message-ID: <68158.rc321958367@nixpkgs.nixlore.dev>
-In-Reply-To: <68158.patch.776d735f28b9@nixpkgs.nixlore.dev>
-References: <68158@nixpkgs.nixlore.dev> <68158.patch.776d735f28b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks: 3.1.3 -> 3.2.1
+Date: Sat, 07 Sep 2019 06:51:59 +0000
+Message-ID: <68201.c529080169@nixpkgs.nixlore.dev>
+In-Reply-To: <68201@nixpkgs.nixlore.dev>
+References: <68201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68158#discussion_r321958367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68201#issuecomment-529080169
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
-> @@ -1,46 +1,62 @@
-> [...]
-> +    fetchSubmodules = true;
-> +    sha256 = "18bl4k0qgh47d9k5ipfvypfj1il678c0ws64a8adn8k21jajzkik";
->    };
->  
-> -  nativeBuildInputs = [ makeWrapper qmake ];
-> +  patches = [
-> +    ( fetchpatch {
-> +      url = "https://github.com/abbradar/Mudlet/commit/4f9450e9f66ac72f502e52951ff04b8ac8d123b3.patch";
-
-may be best for the patch to live in nixpkgs ?
+What's your motivation for bumping it ? I've asked luarocks on gitter for a changelog. waiting :)
