@@ -1,30 +1,31 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] edk2: fix build with gcc8
-Date: Sat, 07 Sep 2019 07:05:29 +0000
-Message-ID: <68244.patch.5ef32577e6da@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] aerospike: fix build with gcc8
+Date: Sat, 07 Sep 2019 07:05:30 +0000
+Message-ID: <68244.patch.aca2c7729be1@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/5ef32577e6da7fe08627a7941cf9bfe063cfcb8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/aca2c7729be18130d00b4f0661a1ece7b0972203
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/edk2/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/nosql/aerospike/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-index 809fc6a4cf1a..58c4ff568add 100644
---- a/pkgs/development/compilers/edk2/default.nix
-+++ b/pkgs/development/compilers/edk2/default.nix
-@@ -33,6 +33,7 @@ edk2 = stdenv.mkDerivation {
-   buildInputs = [ libuuid pythonEnv ];
+diff --git a/pkgs/servers/nosql/aerospike/default.nix b/pkgs/servers/nosql/aerospike/default.nix
+index c5290709b625..36be1479efa3 100644
+--- a/pkgs/servers/nosql/aerospike/default.nix
++++ b/pkgs/servers/nosql/aerospike/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoconf automake libtool ];
+   buildInputs = [ openssl zlib ];
  
-   makeFlags = "-C BaseTools";
-+  NIX_CFLAGS_COMPILE = "-Wno-return-type -Wno-error=stringop-truncation";
- 
-   hardeningDisable = [ "format" "fortify" ];
- 
++  NIX_CFLAGS_COMPILE = "-Wno-error=format-truncation";
++
+   preBuild = ''
+     patchShebangs build/gen_version
+     substituteInPlace build/gen_version --replace 'git describe' 'echo ${version}'
