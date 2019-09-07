@@ -1,75 +1,50 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_2_6: patch use-after-free
-Date: Sat, 07 Sep 2019 13:07:47 +0000
-Message-ID: <68264.patch.9cbd7dd8a2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <68264@nixpkgs.nixlore.dev>
-References: <68264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Various: Add support for raspberry pi 4.
+Date: Sat, 07 Sep 2019 13:09:16 +0000
+Message-ID: <68265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68264/commits/9cbd7dd8a2fca6c4d3d082c05e8b4f274ef5fea1
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68265
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://bugs.ruby-lang.org/issues/16136.
+###### Motivation for this change
 
-This patch is on Ruby trunk, but hasn't been backported (yet?).
+Run NixOS on the Raspberry Pi 4B #63720. I'm reopening as the WiFi / 4G issues are resolved in the rpi kernel branch now.
+
+**This pull request has breaking changes that need feedback!**
+
+Changes Mage:
+
+- Bumped WiFi and boot firmware for the raspberry pi.
+- Updated the default raspberry pi bootloader to work with the rpi4.
+- Bumped the kernel. This encountered an interesting issue: The raspberry pi currently has a single kernel image: `linux_rpi`, which uses different `defconfig` settings depending on architecture. The rpi4 has the same architecture as the rpi3, but should use a different `defconfig` setting. I cannot see how to modify the current kernel package backwards-compatibly to do this. As a result, I've split it into several. Feedback on this would be good. It will break any existing builds using this kernel.
+
+Outstanding issues:
+
+- Uboot support is not available upstream, as far as I can tell.
+- The raspberry pi sdcard build is broken, both due to the lack of uboot, and because the issue of selecting the correct kernel.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @lopsided98 @dezgeg @tavyc
+
 ---
- pkgs/development/interpreters/ruby/default.nix   | 6 +++---
- pkgs/development/interpreters/ruby/patchsets.nix | 9 +++++++--
- 2 files changed, 10 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 9ddd2028d910..aff8fb307924 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, buildPackages, lib
--, fetchurl, fetchFromSavannah, fetchFromGitHub
-+, fetchurl, fetchpatch, fetchFromSavannah, fetchFromGitHub
- , zlib, openssl, gdbm, ncurses, readline, groff, libyaml, libffi, autoreconfHook, bison
- , autoconf, libiconv, libobjc, libunwind, Foundation
- , buildEnv, bundler, bundix
-@@ -34,7 +34,7 @@ let
-     };
-     self = lib.makeOverridable (
-       { stdenv, buildPackages, lib
--      , fetchurl, fetchFromSavannah, fetchFromGitHub
-+      , fetchurl, fetchpatch, fetchFromSavannah, fetchFromGitHub
-       , useRailsExpress ? true
-       , rubygemsSupport ? true
-       , zlib, zlibSupport ? true
-@@ -90,7 +90,7 @@ let
- 
-         patches =
-           (import ./patchsets.nix {
--            inherit patchSet useRailsExpress ops;
-+            inherit patchSet useRailsExpress ops fetchpatch;
-             patchLevel = ver.patchLevel;
-           }).${ver.majMinTiny};
- 
-diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
-index 62d8f53b3d3b..56164de5b5f2 100644
---- a/pkgs/development/interpreters/ruby/patchsets.nix
-+++ b/pkgs/development/interpreters/ruby/patchsets.nix
-@@ -1,4 +1,4 @@
--{ patchSet, useRailsExpress, ops, patchLevel }:
-+{ patchSet, useRailsExpress, ops, patchLevel, fetchpatch }:
- 
- {
-   "2.3.8" = ops useRailsExpress [
-@@ -16,7 +16,12 @@
-     "${patchSet}/patches/ruby/2.5/head/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.5/head/railsexpress/03-more-detailed-stacktrace.patch"
-   ];
--  "2.6.4" = ops useRailsExpress [
-+  "2.6.4" = [
-+    (fetchpatch {
-+      url = "https://git.ruby-lang.org/ruby.git/patch/?id=ade1283ca276f7d589ffd3539fbc7b9817f682d5";
-+      sha256 = "1vgrckmzz0ykyxgzyp8fcifa93xz2hvyfil79bw1gc3xx94wnnxd";
-+    })
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.6/head/railsexpress/01-fix-broken-tests-caused-by-ad.patch"
-     "${patchSet}/patches/ruby/2.6/head/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.6/head/railsexpress/03-more-detailed-stacktrace.patch"
+GitHub: https://github.com/NixOS/nixpkgs/pull/68265
+base-commit: fbd23c6f1af0cf9539d1a56af939769b0f7aab91
