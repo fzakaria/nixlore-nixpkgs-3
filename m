@@ -1,43 +1,15 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] systemd: suppress certain warnings to compile under gcc8
-Date: Sat, 07 Sep 2019 07:04:41 +0000
-Message-ID: <68244.patch.3a395ccb57f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] Merge pull request #40246 from Synthetica9/gcc8-systemd-fix
+Date: Sat, 07 Sep 2019 07:04:42 +0000
+Message-ID: <68244.patch.1ac644592c3c@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/3a395ccb57f3d918a361c646f0d7765be63f90a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/1ac644592c3ce0cf138ce6eee712e4283971024f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 58a1c7ca7147..593dbfe181e1 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -17,6 +17,7 @@ let
-   pythonLxmlEnv = buildPackages.python3Packages.python.withPackages ( ps: with ps; [ python3Packages.lxml ]);
- 
- in stdenv.mkDerivation rec {
-+  # To whoever updates this to 239: check the todo on line 173.
-   version = "238";
-   name = "systemd-${version}";
- 
-@@ -166,6 +167,12 @@ in stdenv.mkDerivation rec {
-       "-USYSTEMD_CGROUP_AGENT_PATH" "-DSYSTEMD_CGROUP_AGENT_PATH=\"/run/current-system/systemd/lib/systemd/systemd-cgroups-agent\""
- 
-       "-USYSTEMD_BINARY_PATH" "-DSYSTEMD_BINARY_PATH=\"/run/current-system/systemd/lib/systemd/systemd\""
-+
-+
-+      # Temporary flags to get this to compile under GCC8.
-+      # TODO when updating (to systemd 239): remove this.
-+      "-Wno-maybe-uninitialized"
-+      "-Wno-error=format-truncation"
-     ];
- 
-   postInstall = ''
+[nixlore: commit 1ac644592c3ce0cf138ce6eee712e4283971024f is a merge and has no patch of its own.]
