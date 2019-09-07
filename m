@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Luarocks nix bump
-Date: Sat, 07 Sep 2019 16:11:13 +0000
-Message-ID: <68258.c529121714@nixpkgs.nixlore.dev>
-In-Reply-To: <68258@nixpkgs.nixlore.dev>
-References: <68258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_9_4: Remove package
+Date: Sat, 07 Sep 2019 16:12:00 +0000
+Message-ID: <68268.merged.1567872720@nixpkgs.nixlore.dev>
+In-Reply-To: <68268@nixpkgs.nixlore.dev>
+References: <68268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68258#issuecomment-529121714
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68268
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @doronbehar since you are a lua user :)
+Merged into master as 84f7c6f98c8964f8997e0d2aa326d92f6642a7ce.
