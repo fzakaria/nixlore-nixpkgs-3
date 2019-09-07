@@ -1,35 +1,40 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.can: 3.1.0 -> 3.3.1
-Date: Sat, 07 Sep 2019 12:16:18 +0000
-Message-ID: <68259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackage.XlsxWriter: 1.1.8 -> 1.2.0
+Date: Sat, 07 Sep 2019 12:16:19 +0000
+Message-ID: <68259.patch.180b8621c2d9@nixpkgs.nixlore.dev>
+In-Reply-To: <68259@nixpkgs.nixlore.dev>
+References: <68259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68259/commits/180b8621c2d98915afc5d20117a56670daffdd44
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Python package `can`. Python 2.7 doesn't seem to work anymore and the support is being dropped upstream anyway, so I dropped support here already. More info: https://github.com/hardbyte/python-can/issues/699
-
-I also added a new dependency and switched from GitHub source to PyPI source now that tests were added to the PyPI tarball.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68259
-base-commit: 362c2f67f9e24771f6634cec90111ab7992b5cfa
+ pkgs/development/python-modules/XlsxWriter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/XlsxWriter/default.nix b/pkgs/development/python-modules/XlsxWriter/default.nix
+index 678141f394f9..b524cb0c6b3c 100644
+--- a/pkgs/development/python-modules/XlsxWriter/default.nix
++++ b/pkgs/development/python-modules/XlsxWriter/default.nix
+@@ -3,7 +3,7 @@
+ buildPythonPackage rec {
+ 
+   pname = "XlsxWriter";
+-  version = "1.1.8";
++  version = "1.2.0";
+ 
+   # PyPI release tarball doesn't contain tests so let's use GitHub. See:
+   # https://github.com/jmcnamara/XlsxWriter/issues/327
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     owner = "jmcnamara";
+     repo = pname;
+     rev = "RELEASE_${version}";
+-    sha256 = "19qhdcycaiamd3bp8v2z9rpirxsr4c29fgs219k2766fpmfrgx40";
++    sha256 = "0w9ggzi887w4z6i5mz24kcy7qbkd4d7gycqi0dhqgaj9lzxh7jjh";
+   };
+ 
+   meta = {
