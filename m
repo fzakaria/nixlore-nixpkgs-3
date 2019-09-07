@@ -1,30 +1,19 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.hnix-store-remote: unmark as broken
-Date: Sat, 07 Sep 2019 16:01:50 +0000
-Message-ID: <68272.patch.2d027972ac33@nixpkgs.nixlore.dev>
-In-Reply-To: <68272@nixpkgs.nixlore.dev>
-References: <68272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP nixos/sks: init script: build from .{gpg=>pgp} files
+Date: Sat, 07 Sep 2019 16:03:53 +0000
+Message-ID: <68238.r285177219@nixpkgs.nixlore.dev>
+In-Reply-To: <68238@nixpkgs.nixlore.dev>
+References: <68238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68272/commits/2d027972ac332dfc2e930f375ad28e339377dfc7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68238#pullrequestreview-285177219
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index f22c04ffcc65..d6f25ce5451c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5934,7 +5934,6 @@ broken-packages:
-   - hmt-diagrams
-   - hmumps
-   - hnetcdf
--  - hnix-store-remote
-   - HNM
-   - hnormalise
-   - ho-rewriting
+Thanks for the fixes :)
+
+Unfortunately this module most likely only works well for small standalone keyservers atm. #24516 might also be interesting if you're trying to setup a synchronizing keyserver.
