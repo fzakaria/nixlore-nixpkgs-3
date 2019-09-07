@@ -1,24 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arx-libertatis: 2019-02-16 -> 2019-07-22
-Date: Sat, 07 Sep 2019 16:40:26 +0000
-Message-ID: <67806.rc321975553@nixpkgs.nixlore.dev>
-In-Reply-To: <67806.rc319709998@nixpkgs.nixlore.dev>
-References: <67806@nixpkgs.nixlore.dev> <67806.rc319709998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/orangefs: init at 2.9.7, add modules and test
+Date: Sat, 07 Sep 2019 16:47:58 +0000
+Message-ID: <67591.rc321975811@nixpkgs.nixlore.dev>
+In-Reply-To: <67591.rc321975450@nixpkgs.nixlore.dev>
+References: <67591@nixpkgs.nixlore.dev> <67591.rc321975450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67806#discussion_r321975553
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#discussion_r321975811
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/arx-libertatis/default.nix b/pkgs/games/arx-libertatis/default.nix
-> @@ -51,10 +53,10 @@ stdenv.mkDerivation rec {
->        first-person role-playing game / dungeon crawler
->        developed by Arkane Studios.
->      '';
-> -    homepage = http://arx-libertatis.org/;
-> -    license = licenses.gpl3;
-> +    homepage    = http://arx-libertatis.org/;
+> diff --git a/nixos/modules/services/network-filesystems/orangefs/server.nix b/nixos/modules/services/network-filesystems/orangefs/server.nix
+> @@ -0,0 +1,222 @@
+> [...]
+> +        example = "bmi_tcp,bmi_ib";
+> +        description = "List of BMI modules to load.";
+> +      };
+> +
+> +      extraConfDefaults = mkOption {
+> +        type = types.str;
+> +        default = "";
+> +        description = "Extra config for <Defaults> section.";
 
-Actually the nixpkg [manual](https://nixos.org/nixpkgs/manual/#chap-conventions) says attribute names should be aligned.
+Looks like 49e1fbcabbf86893e649a951293228b65a4895a2 might do the trick?
