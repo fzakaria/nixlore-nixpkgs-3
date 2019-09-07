@@ -1,36 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.{colorcet,pytest-mpl}: fix & re-enable all tests on darwin
-Date: Sat, 07 Sep 2019 12:44:06 +0000
-Message-ID: <68260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.colorcet: fix & enable all tests on darwin
+Date: Sat, 07 Sep 2019 12:44:07 +0000
+Message-ID: <68260.patch.daebef59d6a2@nixpkgs.nixlore.dev>
+In-Reply-To: <68260@nixpkgs.nixlore.dev>
+References: <68260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68260/commits/daebef59d6a232e813eadb59bbd26a74a1221c23
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `matplotlib` `backend: ps` trick does indeed work for macos too, but `matplotlib` just looks for the the dotfile under `~/.matplotlib` instead. So add a symlink.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @marsam
-
+dotfile is simply in a different place on macos
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68260
-base-commit: 7f523f4d7e1f6eea06094e59ab6f55730ec0eb2e
+ pkgs/development/python-modules/colorcet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/colorcet/default.nix b/pkgs/development/python-modules/colorcet/default.nix
+index f92f8004ac00..b877c4cabd5f 100644
+--- a/pkgs/development/python-modules/colorcet/default.nix
++++ b/pkgs/development/python-modules/colorcet/default.nix
+@@ -34,9 +34,9 @@ buildPythonPackage rec {
+     export HOME=$(mktemp -d)
+     mkdir -p $HOME/.config/matplotlib
+     echo "backend: ps" > $HOME/.config/matplotlib/matplotlibrc
++    ln -s $HOME/.config/matplotlib $HOME/.matplotlib
+ 
+-    # disable matplotlib tests on darwin, because it requires a framework build of Python
+-    pytest ${stdenv.lib.optionalString stdenv.isDarwin "--ignore=colorcet/tests/test_matplotlib.py"} colorcet
++    pytest colorcet
+   '';
+ 
+   meta = with stdenv.lib; {
