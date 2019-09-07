@@ -1,33 +1,32 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] gcc: bump default to version 8
-Date: Sat, 07 Sep 2019 07:05:03 +0000
-Message-ID: <68244.patch.63de09eec3ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] libglvnd: fix build with gcc8
+Date: Sat, 07 Sep 2019 07:05:04 +0000
+Message-ID: <68244.patch.4fb9a8d3038f@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/63de09eec3acc5d9d9985f3d2c01aebb3a525be5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/4fb9a8d3038f0c6309016f5a866b6d43c20b1884
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libglvnd/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ab395f091b4..37cbc6169a1f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7221,8 +7221,8 @@ in
-   gerbil = callPackage ../development/compilers/gerbil { stdenv = gccStdenv; };
-   gerbil-unstable = callPackage ../development/compilers/gerbil/unstable.nix { stdenv = gccStdenv; };
+diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
+index 62c6b45c5d45..ba340752826e 100644
+--- a/pkgs/development/libraries/libglvnd/default.nix
++++ b/pkgs/development/libraries/libglvnd/default.nix
+@@ -25,7 +25,8 @@ stdenv.mkDerivation rec {
+     "-UDEFAULT_EGL_VENDOR_CONFIG_DIRS"
+     # FHS paths are added so that non-NixOS applications can find vendor files.
+     "-DDEFAULT_EGL_VENDOR_CONFIG_DIRS=\"${addOpenGLRunpath.driverLink}/share/glvnd/egl_vendor.d:/etc/glvnd/egl_vendor.d:/usr/share/glvnd/egl_vendor.d\""
+-  ] ++ lib.optional stdenv.cc.isClang "-Wno-error";
++    "-Wno-error"
++  ];
  
--  gccFun = callPackage ../development/compilers/gcc/7;
--  gcc = gcc7;
-+  gccFun = callPackage ../development/compilers/gcc/8;
-+  gcc = gcc8;
-   gcc-unwrapped = gcc.cc;
- 
-   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
+   # Indirectly: https://bugs.freedesktop.org/show_bug.cgi?id=35268
+   configureFlags  = stdenv.lib.optional stdenv.hostPlatform.isMusl "--disable-tls";
