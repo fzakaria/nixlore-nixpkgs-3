@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jormungandr: adding RUST_BACKTRACE until service is stable
-Date: Sat, 07 Sep 2019 07:32:27 +0000
-Message-ID: <68243.c529082720@nixpkgs.nixlore.dev>
-In-Reply-To: <68243@nixpkgs.nixlore.dev>
-References: <68243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iwd: add tmpfiles rule for ead service
+Date: Sat, 07 Sep 2019 07:35:54 +0000
+Message-ID: <68213.r285161362@nixpkgs.nixlore.dev>
+In-Reply-To: <68213@nixpkgs.nixlore.dev>
+References: <68213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68243#issuecomment-529082720
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68213#pullrequestreview-285161362
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Approved.
+
+LGTM, but haven't tested.
+
+Reviewed-by: dtzWill <dtzWill@users.noreply.github.com>
