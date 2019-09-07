@@ -1,45 +1,43 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Luarocks nix bump
-Date: Sat, 07 Sep 2019 12:10:48 +0000
-Message-ID: <68258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] update-luarocks-packages: reference only 1 server
+Date: Sat, 07 Sep 2019 12:10:49 +0000
+Message-ID: <68258.patch.89c3c1cb4284@nixpkgs.nixlore.dev>
+In-Reply-To: <68258@nixpkgs.nixlore.dev>
+References: <68258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68258/commits/89c3c1cb4284e4712b8509349620a0cd07c39bce
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-According to https://github.com/NixOS/nixpkgs/pull/68158, it seems like update-luarocks-packages will return different urls depending on the mirror hit.
-I've thus proceeded to rebase luarocks-nix on top of the new luarocks-release 3.2.1 https://github.com/NixOS/nixpkgs/pull/68201 and added support for the generation of
-mirror://luarocks/<PACKAGE_NAME> when possible.
-The updater will also now look into a specific LUAROCKS_CONFIG to prevent outside impurities.
-It allows to set some settings to let it perform better.
-
-I've successfully regenerated a pkgs/development/lua-modules/generated-packages.nix with this.
-Seems like package installation works with the new mirror://luarocks uris. (except for penlight).
-I haven't submitted the pkgs/development/lua-modules/generated-packages.nix changes, I prefer to let it update itself little by little :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+we now pass a configuration file when calling luarocks to prevent
+impurities.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68258
-base-commit: 84f7c6f98c8964f8997e0d2aa326d92f6642a7ce
+ maintainers/scripts/luarocks-config.lua      | 3 +++
+ maintainers/scripts/update-luarocks-packages | 1 +
+ 2 files changed, 4 insertions(+)
+ create mode 100644 maintainers/scripts/luarocks-config.lua
+
+diff --git a/maintainers/scripts/luarocks-config.lua b/maintainers/scripts/luarocks-config.lua
+new file mode 100644
+index 000000000000..40b2d611c322
+--- /dev/null
++++ b/maintainers/scripts/luarocks-config.lua
+@@ -0,0 +1,3 @@
++rocks_servers = {
++	"https://luarocks.org"
++}
+diff --git a/maintainers/scripts/update-luarocks-packages b/maintainers/scripts/update-luarocks-packages
+index a8d67d208e38..1a31d71086fa 100755
+--- a/maintainers/scripts/update-luarocks-packages
++++ b/maintainers/scripts/update-luarocks-packages
+@@ -15,6 +15,7 @@ CSV_FILE="maintainers/scripts/luarocks-packages.csv"
+ TMP_FILE="$(mktemp)"
+ # Set in the update-luarocks-shell.nix
+ NIXPKGS_PATH="$LUAROCKS_NIXPKGS_PATH"
++export LUAROCKS_CONFIG="$NIXPKGS_PATH/maintainers/scripts/luarocks-config.lua"
+ 
+ # 10 is a pretty arbitrary number of simultaneous jobs, but it is generally
+ # impolite to hit a webserver with *too* many simultaneous connections :)
