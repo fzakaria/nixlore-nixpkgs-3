@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "praduca" <praduca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/printers: declarative configuration
-Date: Tue, 03 Sep 2019 15:46:54 +0000
-Message-ID: <55510.merged.1567525614@nixpkgs.nixlore.dev>
-In-Reply-To: <55510@nixpkgs.nixlore.dev>
-References: <55510@nixpkgs.nixlore.dev>
+Subject: Re: Provide Blender 2.8 beta as an option
+Date: Sat, 07 Sep 2019 23:30:48 +0000
+Message-ID: <55240.c529154907@nixpkgs.nixlore.dev>
+In-Reply-To: <55240@nixpkgs.nixlore.dev>
+References: <55240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55510
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55240#issuecomment-529154907
+X-GitHub-Login: praduca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad13ebe029695f51cae4ca318bb39b11e33bb3a3.
+sorry for comenting here, but blender 2.8 is out for some time now, and no version on nixos (at least on stable)... anyone know any reason for this?
