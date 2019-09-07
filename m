@@ -1,31 +1,34 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] netsurf.libwapcaplet: fix build with gcc8
-Date: Sat, 07 Sep 2019 07:05:22 +0000
-Message-ID: <68244.patch.f27378460dd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] nginx: fix build with gcc8
+Date: Sat, 07 Sep 2019 07:05:23 +0000
+Message-ID: <68244.patch.c051374da27e@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/f27378460dd6d8969a60c49f1a180fbc82ef53b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/c051374da27e2b0f9c5bee1322207ae023266de6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/netsurf/libwapcaplet/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/http/nginx/generic.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/netsurf/libwapcaplet/default.nix b/pkgs/applications/misc/netsurf/libwapcaplet/default.nix
-index 509cbeb4503f..b2d1f1b67392 100644
---- a/pkgs/applications/misc/netsurf/libwapcaplet/default.nix
-+++ b/pkgs/applications/misc/netsurf/libwapcaplet/default.nix
-@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
-     "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
-   ];
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index 12b873df6a40..9dd5ae70283d 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -69,7 +69,10 @@ stdenv.mkDerivation {
+     ++ optional (with stdenv.hostPlatform; isLinux || isFreeBSD) "--with-file-aio"
+     ++ map (mod: "--add-module=${mod.src}") modules;
  
-+  NIX_CFLAGS_COMPILE = "-Wno-error=cast-function-type";
-+
-   meta = with stdenv.lib; {
-     homepage = http://www.netsurf-browser.org/;
-     description = "String internment library for netsurf browser";
+-  NIX_CFLAGS_COMPILE = [ "-I${libxml2.dev}/include/libxml2" ] ++ optional stdenv.isDarwin "-Wno-error=deprecated-declarations";
++  NIX_CFLAGS_COMPILE = [
++    "-I${libxml2.dev}/include/libxml2"
++    "-Wno-error=implicit-fallthrough"
++  ] ++ optional stdenv.isDarwin "-Wno-error=deprecated-declarations";
+ 
+   configurePlatforms = [];
+ 
