@@ -1,43 +1,45 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] xbps: fix build with gcc8
-Date: Sat, 07 Sep 2019 07:05:36 +0000
-Message-ID: <68244.patch.f0a1f7e02627@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] uri: 2017-07-16 -> 1.1.0, fix build with gcc8
+Date: Sat, 07 Sep 2019 07:05:37 +0000
+Message-ID: <68244.patch.bc87c138d02b@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/f0a1f7e02627e0e3f402ac55a7f6e112aba24df7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/bc87c138d02b87625500f764b0d27696b73a0b9e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/xbps/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/uri/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/package-management/xbps/default.nix b/pkgs/tools/package-management/xbps/default.nix
-index d29b46b87bed..d7b085f4b74e 100644
---- a/pkgs/tools/package-management/xbps/default.nix
-+++ b/pkgs/tools/package-management/xbps/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pkgconfig, which, zlib, openssl, libarchive }:
-+{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, which, zlib, openssl, libarchive }:
+diff --git a/pkgs/development/libraries/uri/default.nix b/pkgs/development/libraries/uri/default.nix
+index 46eac0fb88bb..61246748ac73 100644
+--- a/pkgs/development/libraries/uri/default.nix
++++ b/pkgs/development/libraries/uri/default.nix
+@@ -1,15 +1,18 @@
+ { stdenv, fetchFromGitHub, cmake, doxygen }:
  
- stdenv.mkDerivation rec {
-   name = "xbps-${version}";
-@@ -15,7 +15,13 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation {
+-  name = "uri-2017-07-16";
++stdenv.mkDerivation rec {
++  name = "uri-${version}";
++  version = "1.1.0";
  
-   buildInputs = [ zlib openssl libarchive ];
+   src = fetchFromGitHub {
+     owner = "cpp-netlib";
+     repo = "uri";
+-    rev = "ac30f19cc7a4745667a8ebd3eac68d5e70b9a4a6";
+-    sha256 = "0ys295ij071rilwkk3xq1p3sdzgb0gyybvd3f0cahh67kh8hyk6n";
++    rev = "v${version}";
++    sha256 = "148361pixrm94q6v04k13s1msa04bx9yc3djb0lxpa7dlw19vhcd";
+   };
  
--  patches = [ ./cert-paths.patch ];
-+  patches = [
-+    ./cert-paths.patch
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/void-linux/xbps/pull/38.patch";
-+      sha256 = "050a9chw0cxy67nm2phz67mgndarrxrv50d54m3l1s5sx83axww3";
-+    })
-+  ];
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=parentheses" ];
++
+   nativeBuildInputs = [ cmake doxygen ];
  
-   postPatch = ''
-     # fix unprefixed ranlib (needed on cross)
+   cmakeFlags = [
