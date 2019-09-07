@@ -1,39 +1,34 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rappel: init at unstable-2019-07-08
-Date: Sat, 07 Sep 2019 20:28:08 +0000
-Message-ID: <68282.rc321982410@nixpkgs.nixlore.dev>
-In-Reply-To: <68282.rc321981927@nixpkgs.nixlore.dev>
-References: <68282@nixpkgs.nixlore.dev> <68282.rc321981927@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build 32-bit json-glib on machine with large XFS filesystem
+Date: Sat, 07 Sep 2019 20:28:11 +0000
+Message-ID: <68241.c529144439@nixpkgs.nixlore.dev>
+In-Reply-To: <68241@nixpkgs.nixlore.dev>
+References: <68241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68282#discussion_r321982410
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68241#issuecomment-529144439
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/rappel/default.nix b/pkgs/development/misc/rappel/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  buildInputs = [ libedit ];
-> +  nativeBuildInputs = [ clang ];
-> +
-> +  makeFlags = "CC=clang";
-> +
-> +  installPhase = ''
-> +    make
-> +    cp -r bin $out/
+Does the fix suggested in the issue work? Something like the following:
 
-the executable also needs `nasm`, so you could write it as:
-```
-  nativeBuildInputs = [ makeWrapper ];
-
-  installPhase = ''
-    runHook preInstall
-
-    install -Dm755 -t $out/bin bin/rappel
-    wrapProgram $out/bin/rappel --prefix PATH : "${nasm}/bin"
-
-    runHook postInstall
-  '';
+```patch
+--- a/pkgs/development/tools/build-managers/ninja/default.nix
++++ b/pkgs/development/tools/build-managers/ninja/default.nix
+@@ -49,6 +49,13 @@
+ 
+   setupHook = ./setup-hook.sh;
+ 
++  # fix builds on x86_32 with LFS
++  # https://github.com/NixOS/nixpkgs/issues/68241
++  NIX_CFLAGS_COMPILE = optionals (stdenv.hostPlatform.system == "i686-linux") [
++    "-D_LARGEFILE_SOURCE"
++    "-D_FILE_OFFSET_BITS=64"
++  ];
++
+   meta = {
+     description = "Small build system with a focus on speed";
+     longDescription = ''
 ```
