@@ -1,34 +1,43 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libomxil-bellagio: fix build on gcc8
-Date: Sat, 07 Sep 2019 07:04:40 +0000
-Message-ID: <68244.patch.c10842fe0b27@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] systemd: suppress certain warnings to compile under gcc8
+Date: Sat, 07 Sep 2019 07:04:41 +0000
+Message-ID: <68244.patch.3a395ccb57f3@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/c10842fe0b27acb8809181a5eaa2da97ee5d3ce3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/3a395ccb57f3d918a361c646f0d7765be63f90a6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the `-Wno-error=array-bounds` flag. Fixes #40213.
 ---
- pkgs/development/libraries/libomxil-bellagio/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/systemd/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/libomxil-bellagio/default.nix b/pkgs/development/libraries/libomxil-bellagio/default.nix
-index 28c8a915c635..c640d8a8cd2f 100644
---- a/pkgs/development/libraries/libomxil-bellagio/default.nix
-+++ b/pkgs/development/libraries/libomxil-bellagio/default.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 58a1c7ca7147..593dbfe181e1 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -17,6 +17,7 @@ let
+   pythonLxmlEnv = buildPackages.python3Packages.python.withPackages ( ps: with ps; [ python3Packages.lxml ]);
  
-   patches = [ ./fedora-fixes.patch ];
+ in stdenv.mkDerivation rec {
++  # To whoever updates this to 239: check the todo on line 173.
+   version = "238";
+   name = "systemd-${version}";
  
-+  # Fix for #40213, probably permanent, because upstream doesn't seem to be
-+  # developed anymore. Alternatively, gcc7Stdenv could be used.
-+  NIX_CFLAGS_COMPILE = "-Wno-error=array-bounds";
+@@ -166,6 +167,12 @@ in stdenv.mkDerivation rec {
+       "-USYSTEMD_CGROUP_AGENT_PATH" "-DSYSTEMD_CGROUP_AGENT_PATH=\"/run/current-system/systemd/lib/systemd/systemd-cgroups-agent\""
+ 
+       "-USYSTEMD_BINARY_PATH" "-DSYSTEMD_BINARY_PATH=\"/run/current-system/systemd/lib/systemd/systemd\""
 +
-   meta = with stdenv.lib; {
-     homepage = https://sourceforge.net/projects/omxil/;
-     description = "An opensource implementation of the Khronos OpenMAX Integration Layer API to access multimedia components";
++
++      # Temporary flags to get this to compile under GCC8.
++      # TODO when updating (to systemd 239): remove this.
++      "-Wno-maybe-uninitialized"
++      "-Wno-error=format-truncation"
+     ];
+ 
+   postInstall = ''
