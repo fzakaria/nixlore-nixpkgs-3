@@ -1,238 +1,283 @@
 From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] squashfsTools: make alignment patch apply to 4.4
-Date: Sat, 07 Sep 2019 17:49:52 +0000
-Message-ID: <68275.patch.a60ee9a74c8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] squashfsTools: make Darwin patch apply to 4.4
+Date: Sat, 07 Sep 2019 17:49:53 +0000
+Message-ID: <68275.patch.14d2c3669faa@nixpkgs.nixlore.dev>
 In-Reply-To: <68275@nixpkgs.nixlore.dev>
 References: <68275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68275/commits/a60ee9a74c8f9305469e2b8962aef05f33f64afc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68275/commits/14d2c3669faa5d0703610b8fc3d6f5d5bfbc6332
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I took the patch, and applied it on top of the previous squashfs-tools
-commit that we packaged (which required editing one line in the patch,
-as it assumed to be applied on top of the reproducibility patches). Then
-I rebased that on top of master, resolved one conflict, and I formatted
-a new patch for this.
+commit that we packaged. It applied cleanly. Then I rebased that on top
+of master, and resolved the conflicts. I'm not sure I resolved them
+correctly though, I don't have access to Darwin. Somebody needs to
+review this.
 ---
- .../tools/filesystems/squashfs/4k-align.patch | 98 +++++++++++++++++++
- pkgs/tools/filesystems/squashfs/default.nix   |  3 +-
- .../squashfs-tools-4.4-4k-align.patch         | 87 ----------------
- 3 files changed, 99 insertions(+), 89 deletions(-)
- create mode 100644 pkgs/tools/filesystems/squashfs/4k-align.patch
- delete mode 100644 pkgs/tools/filesystems/squashfs/squashfs-tools-4.4-4k-align.patch
+ pkgs/tools/filesystems/squashfs/darwin.patch | 141 ++++---------------
+ 1 file changed, 31 insertions(+), 110 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/squashfs/4k-align.patch b/pkgs/tools/filesystems/squashfs/4k-align.patch
-new file mode 100644
-index 000000000000..e73c06788756
---- /dev/null
-+++ b/pkgs/tools/filesystems/squashfs/4k-align.patch
-@@ -0,0 +1,98 @@
-+This patch has been edited to apply to squashfs 4.4, commit
-+52eb4c279cd283ed9802dd1ceb686560b22ffb67. Below is the original
-+message body of the patch.
-+
-+From 7bda7c75748f36b0a50f93e46144d5a4de4974ad Mon Sep 17 00:00:00 2001
-+From: Amin Hassani <ahassani@google.com>
-+Date: Thu, 15 Dec 2016 10:43:15 -0800
-+Subject: [PATCH] mksquashfs 4K aligns the files inside the squashfs image
-+
-+Files inside a squashfs image are not necessarily 4k (4096)
-+aligned. This patch starts each file in a 4k aligned address and pads
-+zero to the end of the file until it reaches the next 4k aligned
-+address. This will not change the size of the compressed
-+blocks (especially the last one) and hence it will not change how the
-+files are being loaded in kernel or unsquashfs. However on average this
-+increases the size of the squashfs image which can be calculated by the
-+following formula:
-+
-+increased_size = (number_of_unfragmented_files_in_image + number of fragments) * 2048
-+
-+The 4k alignment can be enabled by flag '-4k-align'
-+---
-+ squashfs-tools/mksquashfs.c | 16 ++++++++++++++++
-+ 1 file changed, 16 insertions(+)
-+
-+diff --git a/squashfs-tools/mksquashfs.c b/squashfs-tools/mksquashfs.c
-+index a45b77f..07b1c06 100644
-+--- a/squashfs-tools/mksquashfs.c
-++++ b/squashfs-tools/mksquashfs.c
-+@@ -102,7 +102,9 @@ int old_exclude = TRUE;
-+ int use_regex = FALSE;
-+ int nopad = FALSE;
-+ int exit_on_error = FALSE;
-++int do_4k_align = FALSE;
-+ long long start_offset = 0;
-++#define ALIGN_UP(bytes, size) (bytes = (bytes + size - 1) & ~(size - 1))
+diff --git a/pkgs/tools/filesystems/squashfs/darwin.patch b/pkgs/tools/filesystems/squashfs/darwin.patch
+index 6022e65be479..28d70cdf03d1 100644
+--- a/pkgs/tools/filesystems/squashfs/darwin.patch
++++ b/pkgs/tools/filesystems/squashfs/darwin.patch
+@@ -28,10 +28,10 @@ index 4b06ccb..26365e7 100644
+  
+  /*
+ diff --git a/squashfs-tools/info.c b/squashfs-tools/info.c
+-index 7968c77..c8e4c52 100644
++index fe23d78..8efefe6 100644
+ --- a/squashfs-tools/info.c
+ +++ b/squashfs-tools/info.c
+-@@ -134,31 +134,22 @@ void dump_state()
++@@ -144,31 +144,22 @@ void dump_state()
+  void *info_thrd(void *arg)
+  {
+  	sigset_t sigmask;
+@@ -68,7 +68,7 @@ index 7968c77..c8e4c52 100644
+  					"because %s\n", strerror(errno));
+  			}
+  		}
+-@@ -169,8 +160,12 @@ void *info_thrd(void *arg)
++@@ -179,8 +170,12 @@ void *info_thrd(void *arg)
+  			/* set one second interval period, if ^\ received
+  			   within then, dump queue and cache status */
+  			waiting = 1;
+@@ -83,12 +83,12 @@ index 7968c77..c8e4c52 100644
+  }
+  
+ diff --git a/squashfs-tools/mksquashfs.c b/squashfs-tools/mksquashfs.c
+-index d696a51..c86d1b3 100644
++index a45b77f..6d186ea 100644
+ --- a/squashfs-tools/mksquashfs.c
+ +++ b/squashfs-tools/mksquashfs.c
+-@@ -50,6 +50,10 @@
+- #include <limits.h>
++@@ -52,6 +52,10 @@
+  #include <ctype.h>
++ #include <sys/sysinfo.h>
+  
+ +#ifndef FNM_EXTMATCH /* glibc extension */
+ +    #define FNM_EXTMATCH 0
+@@ -97,101 +97,15 @@ index d696a51..c86d1b3 100644
+  #ifndef linux
+  #define __BYTE_ORDER BYTE_ORDER
+  #define __BIG_ENDIAN BIG_ENDIAN
+-@@ -831,13 +835,13 @@ char *subpathname(struct dir_ent *dir_ent)
+- }
+- 
+- 
+--inline unsigned int get_inode_no(struct inode_info *inode)
+-+static inline unsigned int get_inode_no(struct inode_info *inode)
+- {
+- 	return inode->inode_number;
+- }
+- 
+- 
+--inline unsigned int get_parent_no(struct dir_info *dir)
+-+static inline unsigned int get_parent_no(struct dir_info *dir)
+- {
+- 	return dir->depth ? get_inode_no(dir->dir_ent->inode) : inode_no;
+- }
+-@@ -2030,7 +2034,7 @@ struct file_info *duplicate(long long file_size, long long bytes,
+- }
+- 
+- 
+--inline int is_fragment(struct inode_info *inode)
+-+static inline int is_fragment(struct inode_info *inode)
+- {
+- 	off_t file_size = inode->buf.st_size;
+- 
+-@@ -2999,13 +3003,13 @@ struct inode_info *lookup_inode2(struct stat *buf, int pseudo, int id)
+- }
+- 
+- 
+--inline struct inode_info *lookup_inode(struct stat *buf)
+-+static inline struct inode_info *lookup_inode(struct stat *buf)
+- {
+- 	return lookup_inode2(buf, 0, 0);
+- }
+- 
+- 
+--inline void alloc_inode_no(struct inode_info *inode, unsigned int use_this)
+-+static inline void alloc_inode_no(struct inode_info *inode, unsigned int use_this)
+- {
+- 	if (inode->inode_number == 0) {
+- 		inode->inode_number = use_this ? : inode_no ++;
+-@@ -3016,7 +3020,7 @@ inline void alloc_inode_no(struct inode_info *inode, unsigned int use_this)
+- }
+- 
+- 
+--inline struct dir_ent *create_dir_entry(char *name, char *source_name,
+-+static inline struct dir_ent *create_dir_entry(char *name, char *source_name,
+- 	char *nonstandard_pathname, struct dir_info *dir)
+- {
+- 	struct dir_ent *dir_ent = malloc(sizeof(struct dir_ent));
+-@@ -3034,7 +3038,7 @@ inline struct dir_ent *create_dir_entry(char *name, char *source_name,
+- }
+- 
+- 
+--inline void add_dir_entry(struct dir_ent *dir_ent, struct dir_info *sub_dir,
+-+static inline void add_dir_entry(struct dir_ent *dir_ent, struct dir_info *sub_dir,
+- 	struct inode_info *inode_info)
+- {
+- 	struct dir_info *dir = dir_ent->our_dir;
+-@@ -3050,7 +3054,7 @@ inline void add_dir_entry(struct dir_ent *dir_ent, struct dir_info *sub_dir,
+- }
+- 
+- 
+--inline void add_dir_entry2(char *name, char *source_name,
+-+static inline void add_dir_entry2(char *name, char *source_name,
+- 	char *nonstandard_pathname, struct dir_info *sub_dir,
+- 	struct inode_info *inode_info, struct dir_info *dir)
+- {
+-@@ -3062,7 +3066,7 @@ inline void add_dir_entry2(char *name, char *source_name,
+- }
+- 
+- 
+--inline void free_dir_entry(struct dir_ent *dir_ent)
+-+static inline void free_dir_entry(struct dir_ent *dir_ent)
+- {
+- 	if(dir_ent->name)
+- 		free(dir_ent->name);
+-@@ -3083,7 +3087,7 @@ inline void free_dir_entry(struct dir_ent *dir_ent)
+- }
+- 
+- 
+--inline void add_excluded(struct dir_info *dir)
+-+static inline void add_excluded(struct dir_info *dir)
+- {
+- 	dir->excluded ++;
+- }
+-@@ -4200,6 +4204,7 @@ void initialise_threads(int readq, int fragq, int bwriteq, int fwriteq,
++@@ -4348,6 +4352,7 @@ void initialise_threads(int readq, int fragq, int bwriteq, int fwriteq,
+  	sigemptyset(&sigmask);
+  	sigaddset(&sigmask, SIGQUIT);
+  	sigaddset(&sigmask, SIGHUP);
+ +	sigaddset(&sigmask, SIGALRM);
+- 	if(pthread_sigmask(SIG_BLOCK, &sigmask, NULL) == -1)
++ 	if(pthread_sigmask(SIG_BLOCK, &sigmask, NULL) != 0)
+  		BAD_ERROR("Failed to set signal mask in intialise_threads\n");
+  
+-@@ -4987,6 +4992,36 @@ int parse_num(char *arg, int *res)
++@@ -5184,6 +5189,36 @@ int parse_mode(char *arg, mode_t *res)
+  
+  int get_physical_memory()
+  {
+@@ -228,21 +142,24 @@ index d696a51..c86d1b3 100644
+  	/*
+  	 * Long longs are used here because with PAE, a 32-bit
+  	 * machine can have more than 4GB of physical memory
+-@@ -4996,10 +5031,11 @@ int get_physical_memory()
++@@ -5193,7 +5228,6 @@ int get_physical_memory()
+  	 */
+  	long long num_pages = sysconf(_SC_PHYS_PAGES);
+  	long long page_size = sysconf(_SC_PAGESIZE);
+--	int phys_mem = num_pages * page_size >> 20;
+-+	phys_mem = num_pages * page_size >> 20;
++-	int phys_mem;
 + 
-+ long long global_uid = -1, global_gid = -1;
-+ 
-+@@ -1546,6 +1548,9 @@ void unlock_fragments()
-+ 	 * queue at this time.
-+ 	 */
-+ 	while(!queue_empty(locked_fragment)) {
-++		// 4k align the start of remaining queued fragments.
-++		if(do_4k_align)
-++			ALIGN_UP(bytes, 4096);
-+ 		write_buffer = queue_get(locked_fragment);
-+ 		frg = write_buffer->block;	
-+ 		size = SQUASHFS_COMPRESSED_SIZE_BLOCK(fragment_table[frg].size);
-+@@ -2478,6 +2483,9 @@ void *frag_deflator(void *arg)
-+ 		write_buffer->size = compressed_size;
-+ 		pthread_mutex_lock(&fragment_mutex);
-+ 		if(fragments_locked == FALSE) {
-++			// 4k align the start of each fragment.
-++			if(do_4k_align)
-++				ALIGN_UP(bytes, 4096);
-+ 			fragment_table[file_buffer->block].size = c_byte;
-+ 			fragment_table[file_buffer->block].start_block = bytes;
-+ 			write_buffer->block = bytes;
-+@@ -2877,6 +2885,10 @@ int write_file_blocks(squashfs_inode *inode, struct dir_ent *dir_ent,
-+ 	long long sparse = 0;
-+ 	struct file_buffer *fragment_buffer = NULL;
-+ 
-++	// 4k align the start of each file.
-++	if(do_4k_align)
-++		ALIGN_UP(bytes, 4096);
-++
-+ 	if(pre_duplicate(read_size))
-+ 		return write_file_blocks_dup(inode, dir_ent, read_buffer, dup);
-+ 
-+@@ -4972,6 +4984,7 @@ void write_filesystem_tables(struct squashfs_super_block *sBlk, int nopad)
-+ 		"compressed", no_fragments ? "no" : noF ? "uncompressed" :
-+ 		"compressed", no_xattrs ? "no" : noX ? "uncompressed" :
-+ 		"compressed", noI || noId ? "uncompressed" : "compressed");
-++	printf("\t4k %saligned\n", do_4k_align ? "" : "un");
-+ 	printf("\tduplicates are %sremoved\n", duplicate_checking ? "" :
-+ 		"not ");
-+ 	printf("Filesystem size %.2f Kbytes (%.2f Mbytes)\n", bytes / 1024.0,
-+@@ -5853,6 +5866,8 @@ print_compressor_options:
-+ 			root_name = argv[i];
-+ 		} else if(strcmp(argv[i], "-version") == 0) {
-+ 			VERSION();
-++		} else if(strcmp(argv[i], "-4k-align") == 0) {
-++			do_4k_align = TRUE;
-+ 		} else {
-+ 			ERROR("%s: invalid option\n\n", argv[0]);
-+ printOptions:
-+@@ -5904,6 +5919,7 @@ printOptions:
-+ 			ERROR("\t\t\tdirectory containing that directory, "
-+ 				"rather than the\n");
-+ 			ERROR("\t\t\tcontents of the directory\n");
-++			ERROR("-4k-align\t\tenables 4k alignment of all files\n");
-+ 			ERROR("\nFilesystem filter options:\n");
-+ 			ERROR("-p <pseudo-definition>\tAdd pseudo file "
-+ 				"definition\n");
++ 	if(num_pages == -1 || page_size == -1) {
++ 		struct sysinfo sys;
++@@ -5207,6 +5241,7 @@ int get_physical_memory()
++ 	}
+  
+- 	if(num_pages == -1 || page_size == -1)
+- 		return 0;
++ 	phys_mem = num_pages * page_size >> 20;
+ +#endif
+  
+  	if(phys_mem < SQUASHFS_LOWMEM)
+  		BAD_ERROR("Mksquashfs requires more physical memory than is "
+ diff --git a/squashfs-tools/mksquashfs.h b/squashfs-tools/mksquashfs.h
+-index 55708a3..d44d1fd 100644
++index 1beefef..88d0b5c 100644
+ --- a/squashfs-tools/mksquashfs.h
+ +++ b/squashfs-tools/mksquashfs.h
+ @@ -24,6 +24,7 @@
+@@ -254,7 +171,7 @@ index 55708a3..d44d1fd 100644
+  struct dir_info {
+  	char			*pathname;
+ diff --git a/squashfs-tools/pseudo.c b/squashfs-tools/pseudo.c
+-index cb74cf6..fe2b4bc 100644
++index 48e6b27..f8fd529 100644
+ --- a/squashfs-tools/pseudo.c
+ +++ b/squashfs-tools/pseudo.c
+ @@ -30,6 +30,7 @@
+@@ -266,7 +183,7 @@ index cb74cf6..fe2b4bc 100644
+  #include <sys/wait.h>
+  #include <sys/stat.h>
+ diff --git a/squashfs-tools/read_xattrs.c b/squashfs-tools/read_xattrs.c
+-index 42106f5..837d3fb 100644
++index 4debedf..3257c30 100644
+ --- a/squashfs-tools/read_xattrs.c
+ +++ b/squashfs-tools/read_xattrs.c
+ @@ -39,13 +39,13 @@
+@@ -286,10 +203,10 @@ index 42106f5..837d3fb 100644
+  extern int read_block(int, long long, long long *, int, void *);
+  
+ diff --git a/squashfs-tools/unsquashfs.c b/squashfs-tools/unsquashfs.c
+-index f190e96..927e441 100644
++index 727f1d5..00615ce 100644
+ --- a/squashfs-tools/unsquashfs.c
+ +++ b/squashfs-tools/unsquashfs.c
+-@@ -32,7 +32,12 @@
++@@ -32,8 +32,13 @@
+  #include "stdarg.h"
+  #include "fnmatch_compat.h"
+  
+@@ -297,21 +214,22 @@ index f190e96..927e441 100644
+ +#include <sys/sysctl.h>
+ +#else
+  #include <sys/sysinfo.h>
++ #include <sys/sysmacros.h>
+ +#endif
+ +
+  #include <sys/types.h>
+  #include <sys/time.h>
+  #include <sys/resource.h>
+-@@ -2185,6 +2190,7 @@ void initialise_threads(int fragment_buffer_size, int data_buffer_size)
++@@ -2235,6 +2240,7 @@ void initialise_threads(int fragment_buffer_size, int data_buffer_size)
+  	sigemptyset(&sigmask);
+  	sigaddset(&sigmask, SIGQUIT);
+  	sigaddset(&sigmask, SIGHUP);
+ +	sigaddset(&sigmask, SIGALRM);
+- 	if(pthread_sigmask(SIG_BLOCK, &sigmask, NULL) == -1)
++ 	if(pthread_sigmask(SIG_BLOCK, &sigmask, NULL) != 0)
+  		EXIT_UNSQUASH("Failed to set signal mask in initialise_threads"
+  			"\n");
+ diff --git a/squashfs-tools/unsquashfs.h b/squashfs-tools/unsquashfs.h
+-index 0edbd25..cea9caa 100644
++index 934618b..329eb9e 100644
+ --- a/squashfs-tools/unsquashfs.h
+ +++ b/squashfs-tools/unsquashfs.h
+ @@ -46,6 +46,10 @@
+@@ -381,7 +299,7 @@ index c8e2b9b..7d4f7af 100644
+  }
+  
+ diff --git a/squashfs-tools/unsquashfs_xattr.c b/squashfs-tools/unsquashfs_xattr.c
+-index 59f4aae..13f0e35 100644
++index 7742dfe..26ccd39 100644
+ --- a/squashfs-tools/unsquashfs_xattr.c
+ +++ b/squashfs-tools/unsquashfs_xattr.c
+ @@ -27,6 +27,11 @@
+@@ -397,7 +315,7 @@ index 59f4aae..13f0e35 100644
+  
+  extern int root_process;
+ diff --git a/squashfs-tools/xattr.c b/squashfs-tools/xattr.c
+-index b46550c..5b32eca 100644
++index 64dfd82..9c4532d 100644
+ --- a/squashfs-tools/xattr.c
+ +++ b/squashfs-tools/xattr.c
+ @@ -22,6 +22,14 @@
+@@ -429,3 +347,6 @@ index b46550c..5b32eca 100644
+  #include "squashfs_fs.h"
+  #include "squashfs_swap.h"
+  #include "mksquashfs.h"
 +-- 
 +2.23.0
 +
-diff --git a/pkgs/tools/filesystems/squashfs/default.nix b/pkgs/tools/filesystems/squashfs/default.nix
-index 19a56a9466fc..15a535eed3ba 100644
---- a/pkgs/tools/filesystems/squashfs/default.nix
-+++ b/pkgs/tools/filesystems/squashfs/default.nix
-@@ -21,8 +21,7 @@ stdenv.mkDerivation {
-   patches = [
-     # This patch adds an option to pad filesystems (increasing size) in
-     # exchange for better chunking / binary diff calculation.
--    # TODO(ruuda): make this patch apply to the proper 4.4 release.
--    # ./squashfs-tools-4.4-4k-align.patch
-+    ./4k-align.patch
-   ] ++ stdenv.lib.optional stdenv.isDarwin ./darwin.patch;
- 
-   buildInputs = [ zlib xz zstd ]
-diff --git a/pkgs/tools/filesystems/squashfs/squashfs-tools-4.4-4k-align.patch b/pkgs/tools/filesystems/squashfs/squashfs-tools-4.4-4k-align.patch
-deleted file mode 100644
-index c9c3dd3d7604..000000000000
---- a/pkgs/tools/filesystems/squashfs/squashfs-tools-4.4-4k-align.patch
-+++ /dev/null
-@@ -1,87 +0,0 @@
--From 7bda7c75748f36b0a50f93e46144d5a4de4974ad Mon Sep 17 00:00:00 2001
--From: Amin Hassani <ahassani@google.com>
--Date: Thu, 15 Dec 2016 10:43:15 -0800
--Subject: [PATCH] mksquashfs 4K aligns the files inside the squashfs image
--
--Files inside a squashfs image are not necessarily 4k (4096)
--aligned. This patch starts each file in a 4k aligned address and pads
--zero to the end of the file until it reaches the next 4k aligned
--address. This will not change the size of the compressed
--blocks (especially the last one) and hence it will not change how the
--files are being loaded in kernel or unsquashfs. However on average this
--increases the size of the squashfs image which can be calculated by the
--following formula:
--
--increased_size = (number_of_unfragmented_files_in_image + number of fragments) * 2048
--
--The 4k alignment can be enabled by flag '-4k-align'
-----
--diff -u a/squashfs-tools/mksquashfs.c b/squashfs-tools/mksquashfs.c
----- a/squashfs-tools/mksquashfs.c	2019-07-06 15:50:22.214873176 +0000
--+++ b/squashfs-tools/mksquashfs.c	2019-07-06 15:51:22.244802582 +0000
--@@ -100,7 +100,9 @@
-- int use_regex = FALSE;
-- int nopad = FALSE;
-- int exit_on_error = FALSE;
--+int do_4k_align = FALSE;
-- static off_t squashfs_start_offset = 0;
--+#define ALIGN_UP(bytes, size) (bytes = (bytes + size - 1) & ~(size - 1))
-- 
-- long long global_uid = -1, global_gid = -1;
-- 
--@@ -1495,6 +1497,9 @@
-- 	 * queue at this time.
-- 	 */
-- 	while(!queue_empty(locked_fragment)) {
--+		// 4k align the start of remaining queued fragments.
--+		if(do_4k_align)
--+			ALIGN_UP(bytes, 4096);
-- 		write_buffer = queue_get(locked_fragment);
-- 		frg = write_buffer->block;	
-- 		size = SQUASHFS_COMPRESSED_SIZE_BLOCK(fragment_table[frg].size);
--@@ -2414,6 +2419,9 @@
-- 	compressed_size = SQUASHFS_COMPRESSED_SIZE_BLOCK(c_byte);
-- 	write_buffer->size = compressed_size;
-- 	if(fragments_locked == FALSE) {
--+		// 4k align the start of each fragment.
--+		if(do_4k_align)
--+			ALIGN_UP(bytes, 4096);
-- 		fragment_table[file_buffer->block].size = c_byte;
-- 		fragment_table[file_buffer->block].start_block = bytes;
-- 		write_buffer->block = bytes;
--@@ -2728,6 +2736,10 @@
-- 	long long sparse = 0;
-- 	struct file_buffer *fragment_buffer = NULL;
-- 
--+	// 4k align the start of each file.
--+	if(do_4k_align)
--+		ALIGN_UP(bytes, 4096);
--+
-- 	if(pre_duplicate(read_size))
-- 		return write_file_blocks_dup(inode, dir_ent, read_buffer, dup);
-- 
--@@ -4808,6 +4820,7 @@
-- 		"compressed", no_fragments ? "no" : noF ? "uncompressed" :
-- 		"compressed", no_xattrs ? "no" : noX ? "uncompressed" :
-- 		"compressed", noI || noId ? "uncompressed" : "compressed");
--+	printf("\t4k %saligned\n", do_4k_align ? "" : "un");
-- 	printf("\tduplicates are %sremoved\n", duplicate_checking ? "" :
-- 		"not ");
-- 	printf("Filesystem size %.2f Kbytes (%.2f Mbytes)\n", bytes / 1024.0,
--@@ -5570,6 +5583,8 @@
-- 			root_name = argv[i];
-- 		} else if(strcmp(argv[i], "-version") == 0) {
-- 			VERSION();
--+		} else if(strcmp(argv[i], "-4k-align") == 0) {
--+			do_4k_align = TRUE;
-- 		} else {
-- 			ERROR("%s: invalid option\n\n", argv[0]);
-- printOptions:
--@@ -5613,6 +5628,7 @@
-- 			ERROR("\t\t\tdirectory containing that directory, "
-- 				"rather than the\n");
-- 			ERROR("\t\t\tcontents of the directory\n");
--+			ERROR("-4k-align\t\tenables 4k alignment of all files\n");
-- 			ERROR("\nFilesystem filter options:\n");
-- 			ERROR("-p <pseudo-definition>\tAdd pseudo file "
-- 				"definition\n");
