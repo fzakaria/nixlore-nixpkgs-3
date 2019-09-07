@@ -1,16 +1,18 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: love_0_8/0_9 fails to build
-Date: Sat, 07 Sep 2019 08:01:09 +0000
-Message-ID: <68209.c529084537@nixpkgs.nixlore.dev>
-In-Reply-To: <68209@nixpkgs.nixlore.dev>
-References: <68209@nixpkgs.nixlore.dev>
+Subject: Hydra broken and blocking channels -- aborted tested jobs on Packet hosts
+Date: Sat, 07 Sep 2019 08:01:44 +0000
+Message-ID: <68247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68209#issuecomment-529084537
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68247
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ow that looks like fun :(
-I guess it would make sense to play with different versions of `libGLU` to fix the build errors, but afaict wo don't maintain any other versions, so this would be a lot of effort.
+The most common issue affecting the tested jobs appears to be this:
+
+> Aborted: cannot connect to ‘root@67c9c299.packethost.net’: Warning: Permanently added the ED25519 host key for IP address '147.75.33.175' to the list of known hosts. error: could not set permissions on '/nix/var/nix/profiles/per-user' to 1777: No space left on device
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68247
