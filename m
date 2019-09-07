@@ -1,50 +1,17 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `su` doesn't set NIX_PATH to correct channel
-Date: Sat, 07 Sep 2019 04:00:23 +0000
-Message-ID: <68242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: lib: Add utility to define help-annotated attrsets
+Date: Sat, 07 Sep 2019 05:00:04 +0000
+Message-ID: <68126.c529073240@nixpkgs.nixlore.dev>
+In-Reply-To: <68126@nixpkgs.nixlore.dev>
+References: <68126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68242
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68126#issuecomment-529073240
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I've convinced myself that this feature set is non-trivial enough that it either a) justifies a real package in nixpkgs or b) doesn't justify one because there are many ways to implement it.
 
-
-
-
-
-
-
-
-
-Sorry if this is noise but I figured I should mention this since this may be a real issue.
-
-`su` doesn't set `/home/testuser1/.nix-defexpr/channels` as the first component of NIX_PATH. Logging in as an actual user does. Here's a session:
-
-```
-$nix --version                                                                                                          [testuser4@NixOnVaio 9:29:40 ]
-nix (Nix) 2.2.2
-
-$echo $NIX_PATH                                                                                                                [testuser1@NixOnVaio 9:25:51 ]
-/home/testuser1/.nix-defexpr/channels:nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:/nix/var/nix/profiles/per-user/root/channels
-[~]
-$su testuser4                                                                                                                  [testuser1@NixOnVaio 9:25:56 ]
-Password:
-[/home/testuser1]
-$echo $NIX_PATH                                                                                                         [testuser4@NixOnVaio 9:26:04 ]
-nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:/nix/var/nix/profiles/per-user/root/channels
-[/home/testuser1]
-$zsh -                                                                                                                  [testuser4@NixOnVaio 9:26:07 ]
-[/home/testuser1]
-$echo $NIX_PATH                                                                                                         [testuser4@NixOnVaio 9:26:12 ]
-nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:/nix/var/nix/profiles/per-user/root/channels
-
-
-```
-
-Please let me know if some other info is needed
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/68242
+For now I've started a repo which expands a great deal on this PR with more features: https://github.com/3noch/help.nix
