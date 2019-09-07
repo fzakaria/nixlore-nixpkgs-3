@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mudlet: 3.0.0-delta -> 4.0.3 (fixes broken package)
-Date: Sat, 07 Sep 2019 14:05:41 +0000
-Message-ID: <68158.c529111303@nixpkgs.nixlore.dev>
-In-Reply-To: <68158@nixpkgs.nixlore.dev>
-References: <68158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.can: 3.1.0 -> 3.3.1
+Date: Sat, 07 Sep 2019 14:05:49 +0000
+Message-ID: <68259.c529111315@nixpkgs.nixlore.dev>
+In-Reply-To: <68259@nixpkgs.nixlore.dev>
+References: <68259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68158#issuecomment-529111303
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68259#issuecomment-529111315
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure why it's stuck, I ran a nix-review on x86-64 and it worked. Merging. Thanks to all those involved.
+hypothesis goes to staging and needs to be tested in a separate job
