@@ -1,49 +1,33 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] iasl: integrate upstream patch for acpica/acpica#387 (#41481)
-Date: Sat, 07 Sep 2019 07:05:02 +0000
-Message-ID: <68244.patch.8a999d15ebfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] gcc: bump default to version 8
+Date: Sat, 07 Sep 2019 07:05:03 +0000
+Message-ID: <68244.patch.63de09eec3ac@nixpkgs.nixlore.dev>
 In-Reply-To: <68244@nixpkgs.nixlore.dev>
 References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/8a999d15ebfb929a5f5fc5b08be6a23848f29710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244/commits/63de09eec3acc5d9d9985f3d2c01aebb3a525be5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/iasl/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
-index 535b1a33d13e..b923f7f65192 100644
---- a/pkgs/development/compilers/iasl/default.nix
-+++ b/pkgs/development/compilers/iasl/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, bison, flex}:
-+{stdenv, fetchurl, fetchpatch, bison, flex}:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ab395f091b4..37cbc6169a1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7221,8 +7221,8 @@ in
+   gerbil = callPackage ../development/compilers/gerbil { stdenv = gccStdenv; };
+   gerbil-unstable = callPackage ../development/compilers/gerbil/unstable.nix { stdenv = gccStdenv; };
  
- stdenv.mkDerivation rec {
-   name = "iasl-${version}";
-@@ -11,14 +11,18 @@ stdenv.mkDerivation rec {
+-  gccFun = callPackage ../development/compilers/gcc/7;
+-  gcc = gcc7;
++  gccFun = callPackage ../development/compilers/gcc/8;
++  gcc = gcc8;
+   gcc-unwrapped = gcc.cc;
  
-   NIX_CFLAGS_COMPILE = [
-     "-O3"
--    # See: https://github.com/acpica/acpica/issues/387:
--    "-Wno-error=format-overflow"
-   ];
- 
-   buildFlags = "iasl";
- 
-   buildInputs = [ bison flex ];
- 
-+  patches = fetchpatch {
-+    /* https://github.com/acpica/acpica/pull/389 */
-+    url = "https://github.com/acpica/acpica/commit/935ca65f7806a3ef9bd02a947e50f3a1f586ac67.patch";
-+    sha256 = "0jz4bakifphm425shbd1j99hldgy71m7scl8mwibm441d56l3ydf";
-+  };
-+
-   installPhase =
-     ''
-       install -d $out/bin
+   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
