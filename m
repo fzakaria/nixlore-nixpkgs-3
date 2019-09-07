@@ -1,31 +1,35 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rappel: init at unstable-2019-07-08
-Date: Sat, 07 Sep 2019 19:28:30 +0000
-Message-ID: <68282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add Pamplemousse to the maintainers list
+Date: Sat, 07 Sep 2019 19:28:31 +0000
+Message-ID: <68282.patch.fb325604861e@nixpkgs.nixlore.dev>
+In-Reply-To: <68282@nixpkgs.nixlore.dev>
+References: <68282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68282/commits/fb325604861e1598ede0d73f4f5fcbc721ae98ad
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-[`rappel`](https://github.com/yrp604/rappel) is an assembly REPL.
-Useful to help learning assembly.
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68282
-base-commit: 98d9589819218971a95fd64c172fe5996a9734f5
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7b8a7701d004..81ec29ff27db 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4772,6 +4772,12 @@
+     githubId = 11016164;
+     name = "Fedor Pakhomov";
+   };
++  pamplemousse = {
++    email = "xav.maso@gmail.com";
++    github = "Pamplemousse";
++    githubId = 2647236;
++    name = "Xavier Maso";
++  };
+   panaeon = {
+     email = "vitalii.voloshyn@gmail.com";
+     github = "panaeon";
