@@ -1,66 +1,57 @@
 From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] prusa-slicer: 2.0.0 -> 2.1.0
-Date: Sat, 07 Sep 2019 08:06:38 +0000
-Message-ID: <68248.patch.5c95ab00ce2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] prusa-slicer: add Eigen as dependency
+Date: Sat, 07 Sep 2019 08:06:39 +0000
+Message-ID: <68248.patch.dda8e4747319@nixpkgs.nixlore.dev>
 In-Reply-To: <68248@nixpkgs.nixlore.dev>
 References: <68248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68248/commits/5c95ab00ce2e2307465374a745ae26f68a205a39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68248/commits/dda8e474731947e333c9b95fe80e2c5c1d354c13
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Previously compilation failed when using our version of Eigen. Now it
+works again.
 ---
- pkgs/applications/misc/prusa-slicer/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/prusa-slicer/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index a795c4485160..f1920637ba25 100644
+index f1920637ba25..f3cd6fdb0f62 100644
 --- a/pkgs/applications/misc/prusa-slicer/default.nix
 +++ b/pkgs/applications/misc/prusa-slicer/default.nix
 @@ -1,5 +1,5 @@
  { stdenv, lib, fetchFromGitHub, makeWrapper, cmake, pkgconfig
--, boost, curl, expat, glew, libpng, tbb, wxGTK30
-+, boost, cereal, curl, expat, glew, libpng, tbb, wxGTK30
+-, boost, cereal, curl, expat, glew, libpng, tbb, wxGTK30
++, boost, cereal, curl, eigen, expat, glew, libpng, tbb, wxGTK30
  , gtest, nlopt, xorg, makeDesktopItem
  }:
  let
-@@ -9,7 +9,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "prusa-slicer";
--  version = "2.0.0";
-+  version = "2.1.0";
+@@ -19,12 +19,11 @@ stdenv.mkDerivation rec {
+     pkgconfig
+   ];
  
-   enableParallelBuilding = true;
- 
-@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
-   # nixpkgs.
+-  # We could add Eigen, but it doesn't currently compile with the version in
+-  # nixpkgs.
    buildInputs = [
      boost
-+    cereal
+     cereal
      curl
++    eigen
      expat
      glew
-@@ -42,8 +43,8 @@ stdenv.mkDerivation rec {
+     libpng
+@@ -41,6 +40,11 @@ stdenv.mkDerivation rec {
+   # We need to set the path via the NLOPT environment variable instead.
+   NLOPT = nlopt;
  
++  # Disable compiler warnings that clutter the build log
++  # It seems to be a known issue for Eigen:
++  # http://eigen.tuxfamily.org/bz/show_bug.cgi?id=1221
++  NIX_CFLAGS_COMPILE = "-Wno-ignored-attributes";
++
    prePatch = ''
      # In nix ioctls.h isn't available from the standard kernel-headers package
--    # on other distributions. As the copy in glibc seems to be identical to the
--    # one in the kernel, we use that one instead.
-+    # like in other distributions. The copy in glibc seems to be identical to the
-+    # one in the kernel though, so we use that one instead.
-     sed -i 's|"/usr/include/asm-generic/ioctls.h"|<asm-generic/ioctls.h>|g' src/libslic3r/GCodeSender.cpp
-   '' + lib.optionalString (lib.versionOlder "2.5" nloptVersion) ''
-     # Since version 2.5.0 of nlopt we need to link to libnlopt, as libnlopt_cxx
-@@ -54,7 +55,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "prusa3d";
-     repo = "PrusaSlicer";
--    sha256 = "135wn2sza2f2kvbja1haxil5kx1b74lc1i7dsa35i1y3phabykhz";
-+    sha256 = "172nz01iiqfjzkpcbl78j6almq6av70l71jgrzrcdw6ham1wqnpr";
-     rev = "version_${version}";
-   };
- 
+     # like in other distributions. The copy in glibc seems to be identical to the
