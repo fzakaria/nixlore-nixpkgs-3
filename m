@@ -1,33 +1,38 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rclone: 1.49.1 -> 1.49.2
-Date: Sun, 08 Sep 2019 23:39:35 +0000
-Message-ID: <68331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rclone: 1.49.1 -> 1.49.2
+Date: Sun, 08 Sep 2019 23:39:36 +0000
+Message-ID: <68331.patch.fe2b80c2d371@nixpkgs.nixlore.dev>
+In-Reply-To: <68331@nixpkgs.nixlore.dev>
+References: <68331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68331/commits/fe2b80c2d3710ec0ed75f90865249a3d10a91f0d
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See: https://rclone.org/changelog/
-Tested with my google drive.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68331
-base-commit: a77fba2ef9011d11ddb11f834a01e50c6236060a
+ pkgs/applications/networking/sync/rclone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+index 52527f79303f..3e93dcc44405 100644
+--- a/pkgs/applications/networking/sync/rclone/default.nix
++++ b/pkgs/applications/networking/sync/rclone/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "rclone";
+-  version = "1.49.1";
++  version = "1.49.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0mjwp1j70dqa8k3zxhcnw85ddhagkpr7c59mv8kradv6mqqzmq9c";
++    sha256 = "1a90fr7cw78qhwdgkjwshap345jk1ipm3nnk7xf3nayiyibvk5dg";
+   };
+ 
+   modSha256 = "158mpmy8q67dk1ks9p926n1670gsk7rhd0vpjh44f4g64ddnhk03";
