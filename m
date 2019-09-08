@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nc` doesnt' find system certificate store anymore
-Date: Sun, 08 Sep 2019 18:49:19 +0000
-Message-ID: <68286.c529231131@nixpkgs.nixlore.dev>
-In-Reply-To: <68286@nixpkgs.nixlore.dev>
-References: <68286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next that includes gcc8
+Date: Sun, 08 Sep 2019 18:49:23 +0000
+Message-ID: <68244.c529231135@nixpkgs.nixlore.dev>
+In-Reply-To: <68244@nixpkgs.nixlore.dev>
+References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68286#issuecomment-529231131
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244#issuecomment-529231135
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir: you're right, that doesn't fix it. Must have accidentally invoked some non broken version. I'll give it another look, out of curiosity.
+Would you consider picking #68096 for this iteration of staging next as well? It seems to be fairly low impact on the overall systems besides the extra rebuilds. Having this through staging would help us having it accepted for 19.09.
