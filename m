@@ -1,17 +1,21 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexus: 3.16.1-02 -> 3.18.1-01
-Date: Sun, 08 Sep 2019 09:10:05 +0000
-Message-ID: <68288.r285205098@nixpkgs.nixlore.dev>
-In-Reply-To: <68288@nixpkgs.nixlore.dev>
-References: <68288@nixpkgs.nixlore.dev>
+Subject: Re: Request: Update v8 to 7.6.48+
+Date: Sun, 08 Sep 2019 09:27:07 +0000
+Message-ID: <68290.c529185805@nixpkgs.nixlore.dev>
+In-Reply-To: <68290@nixpkgs.nixlore.dev>
+References: <68290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68288#pullrequestreview-285205098
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68290#issuecomment-529185805
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I found frida quite hard to package in a pure way.
 
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+Currently, I'm building each of submodules separately (not using main repo Makefile). In this way, there will be (at least, there's no right now) no purity issues.
+
+> I ended up with this: https://nixos.wiki/wiki/Frida
+
+Thanks, it'll be helpful till I'll get Frida to nixpkgs.
