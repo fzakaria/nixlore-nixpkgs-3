@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rappel: init at unstable-2019-07-08
-Date: Sun, 08 Sep 2019 17:45:48 +0000
-Message-ID: <68282.merged.1567964748@nixpkgs.nixlore.dev>
-In-Reply-To: <68282@nixpkgs.nixlore.dev>
-References: <68282@nixpkgs.nixlore.dev>
+Subject: Re: `nc` doesnt' find system certificate store anymore
+Date: Sun, 08 Sep 2019 17:50:08 +0000
+Message-ID: <68286.c529226203@nixpkgs.nixlore.dev>
+In-Reply-To: <68286@nixpkgs.nixlore.dev>
+References: <68286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68282
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68286#issuecomment-529226203
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec27f6ff3c90c617e9fd4c7d761da4079eef598f.
+I ran a bisect and it seems like dc193761a8ce3cb44aacffad76d47159d505429b broke it. I tested it with libressl_2_8 and libressl_3_0 additionally and those seems to be fine.
+
+~~I toyed around a little bit and a patch like below seems to fix the issue for this particular version (they changed parts of this mechanism between 2.8 and 2.9).~~
+
+Edit: dropped patch, to reduce confusion, as it didn't do nothing.
