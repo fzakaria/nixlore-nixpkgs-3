@@ -1,27 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC too big for Hydra (aarch64 ATM)
-Date: Sun, 08 Sep 2019 21:04:08 +0000
-Message-ID: <66277.c529241478@nixpkgs.nixlore.dev>
-In-Reply-To: <66277@nixpkgs.nixlore.dev>
-References: <66277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] LTS Haskell 14.0
+Date: Sun, 08 Sep 2019 21:53:27 +0000
+Message-ID: <66468.c529245165@nixpkgs.nixlore.dev>
+In-Reply-To: <66468@nixpkgs.nixlore.dev>
+References: <66468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66277#issuecomment-529241478
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66468#issuecomment-529245165
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it easy to avoid building docs instead?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Could not be easier. :-) This line is your friend:
-
-  https://github.com/NixOS/nixpkgs/blob/4179ba049cf1a35bad5e9ae43c01b5c7bffa724e/pkgs/development/compilers/ghc/8.6.5.nix#L62
-
-If that conditional is `true` then both the Haddock documentation and the user manual builds are disabled. Ought to save some compilation time, too.
-
-It might be worthwhile passing `sphinx = null` an aarch64, too, so that the build doesn't depend on the entire documentation generation system (that we don't want to use anyway).
-
-EDIT: Um, it's probably obvious in any case, but just to be sure ... the conditional for cross-compilation does more than just disable the documentation, of course. The part of that snippet that's relevant for our purposes is this one:
-
-https://github.com/NixOS/nixpkgs/blob/4179ba049cf1a35bad5e9ae43c01b5c7bffa724e/pkgs/development/compilers/ghc/8.6.5.nix#L65-L67
+https://discourse.nixos.org/t/why-were-thousands-of-hackage-packages-marked-as-broken/3958/5
