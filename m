@@ -1,25 +1,90 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Various: Add support for raspberry pi 4.
-Date: Sun, 08 Sep 2019 04:12:07 +0000
-Message-ID: <68265.c529167953@nixpkgs.nixlore.dev>
-In-Reply-To: <68265@nixpkgs.nixlore.dev>
-References: <68265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: init at 0.2.0
+Date: Sun, 08 Sep 2019 04:16:02 +0000
+Message-ID: <68279.c529168115@nixpkgs.nixlore.dev>
+In-Reply-To: <68279@nixpkgs.nixlore.dev>
+References: <68279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68265#issuecomment-529167953
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68279#issuecomment-529168115
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uboot support is not available upstream, as far as I can tell.
+thanks for the feedback, I've pusehd the recommandation.
+Seems like it fails on
+```
+   Compiling prettyprint v0.7.0
+   Compiling nu v0.2.0 (/build/source)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/object/types.rs:17:20
+   |
+17 |         let name = std::intrinsics::type_name::<T>();
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
 
-The last time I checked (a couple weeks ago) u-boot were waiting on the mainline kernel to produce a device tree file, so that u-boot could sync theirs from the mainline kernel. [I'm not sure this is the latest patch set](https://patchwork.ozlabs.org/cover/1136356/). AFAIK it means it's mostly a question of time, and that mainline and u-boot support should coincide nicely.
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/object/types.rs:35:20
+   |
+35 |         let name = std::intrinsics::type_name::<T>();
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
 
-> The raspberry pi sdcard build is broken, both due to the lack of uboot, and because the issue of selecting the correct kernel.
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/object/types.rs:72:22
+   |
+72 |         let t_name = std::intrinsics::type_name::<T>();
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
 
-This is a hard situation. The `sd_image` is *not* a raspberry pi image. It is a generic AArch64 image, which for convenience has the raspberry pi firmware pre-baked into. It should and always will use the mainline kernel. This means that for as long as the raspberry pi 4 is not supported in the aarch64 defconfig, it will not work with the Rapsberry Pi 4. Though, we should be able to add the right firmware files so that its firmware partition works on both the 3 family and 4 when that happens in u-boot.
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/object/types.rs:73:22
+   |
+73 |         let u_name = std::intrinsics::type_name::<U>();
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
 
-Though with that said, we shouldn't make it harder than necessary to build an image for the Raspberry Pi 4. What I was considering, in the past few weeks, is to have a raspberry-pi specific image builder, that doesn't rely on u-boot, but rather on the specific raspberry pi boot chain. The main drawback would be the loss of generation selection at boot, but if we're careful, it may produce images that are easier to deal with the raspberry pi-isms compared to u-boot and its generic handling of things.
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/object/types.rs:101:20
+    |
+101 |         let name = std::intrinsics::type_name::<T>();
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
 
-Thoughts?
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/object/types.rs:126:20
+    |
+126 |         let name = std::intrinsics::type_name::<T>();
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/parser/deserializer.rs:73:20
+   |
+73 |         let name = std::intrinsics::type_name::<V::Value>();
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/parser/deserializer.rs:240:24
+    |
+240 |             let name = std::intrinsics::type_name::<V::Value>();
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error: aborting due to 8 previous errors
+
+For more information about this error, try `rustc --explain E0133`.
+error: Could not compile `nu`.
+
+```
+so it does seem I should try master as @evanjs did. Compiling this took way too long, is there some work to install rust dependencies as derivations ? compiling from scratch everytime takes a toll on the machine and my mind. If master doesn't compile, maybe it's just easier to wait a bit for the ecosystem to catch up.
