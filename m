@@ -1,17 +1,17 @@
-From: "ldelelis" <ldelelis@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.defx-nvim: init at 2019-08-19
-Date: Sun, 08 Sep 2019 16:56:04 +0000
-Message-ID: <67160.c529221209@nixpkgs.nixlore.dev>
-In-Reply-To: <67160@nixpkgs.nixlore.dev>
-References: <67160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/modules/services/x11/hardware/: add cmt module
+Date: Sun, 08 Sep 2019 20:32:53 +0000
+Message-ID: <67241.r285233964@nixpkgs.nixlore.dev>
+In-Reply-To: <67241@nixpkgs.nixlore.dev>
+References: <67241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67160#issuecomment-529221209
-X-GitHub-Login: ldelelis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67241#pullrequestreview-285233964
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau 
+Approved.
 
-I've tried getting in contact with Shougo multiple times through email now, but I can't get ahold of them. However, after confirming in a different distro how plugin managers handle it, they all pull from master, rather than one of the releases. What should I do here regarding the commit message?
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
