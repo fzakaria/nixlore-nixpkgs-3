@@ -1,37 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: use gcc7 for darwin
-Date: Sun, 08 Sep 2019 20:15:17 +0000
-Message-ID: <68324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: use gcc7 for darwin
+Date: Sun, 08 Sep 2019 20:15:18 +0000
+Message-ID: <68324.patch.53e01bef0585@nixpkgs.nixlore.dev>
+In-Reply-To: <68324@nixpkgs.nixlore.dev>
+References: <68324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68324/commits/53e01bef05855d858c721868e2ea4932fa3815e4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This was present in the gcc-8 branch but got removed in the merge.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68324
-base-commit: ee1b8e4c7b9134dd8ae18d3476dff1691de20d0f
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 177928a17d81..85a342bf6b25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7507,7 +7507,7 @@ in
+   gerbil-unstable = callPackage ../development/compilers/gerbil/unstable.nix { stdenv = gccStdenv; };
+ 
+   gccFun = callPackage ../development/compilers/gcc/8;
+-  gcc = gcc8;
++  gcc = if stdenv.isDarwin then gcc7 else gcc8;
+   gcc-unwrapped = gcc.cc;
+ 
+   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
