@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grabserial: 1.9.3 -> 1.9.8
-Date: Sun, 08 Sep 2019 19:36:37 +0000
-Message-ID: <68245.c529234599@nixpkgs.nixlore.dev>
-In-Reply-To: <68245@nixpkgs.nixlore.dev>
-References: <68245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.sanic: 19.3.1 -> 19.6.3 (and fix websockets and other issues)
+Date: Sun, 08 Sep 2019 19:37:09 +0000
+Message-ID: <68321.c529234634@nixpkgs.nixlore.dev>
+In-Reply-To: <68321@nixpkgs.nixlore.dev>
+References: <68321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68245#issuecomment-529234599
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68321#issuecomment-529234634
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build grabserial
+Maybe bumping the version of sanic is a solution.
