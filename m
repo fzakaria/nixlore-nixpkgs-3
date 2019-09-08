@@ -1,33 +1,62 @@
-From: "vyorkin" <vyorkin@users.noreply.github.com>
+From: "Vasiliy Yorkin" <vasiliy.yorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ppx_deriving_protobuf: init at 2.7
-Date: Sun, 08 Sep 2019 10:30:48 +0000
-Message-ID: <68304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ppx_deriving_protobuf: init at 2.7
+Date: Sun, 08 Sep 2019 10:30:49 +0000
+Message-ID: <68304.patch.07f030790169@nixpkgs.nixlore.dev>
+In-Reply-To: <68304@nixpkgs.nixlore.dev>
+References: <68304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68304/commits/07f030790169e580d65784b103429027f87d6741
 X-GitHub-Login: vyorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [ppx_deriving_protobuf](https://github.com/ocaml-ppx/ppx_deriving_protobuf): A Protocol Buffers codec generator for OCaml.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68304
-base-commit: e0b945b166638d65f6ba660c6eb8ec98da47e3ae
+ .../ppx_deriving_protobuf/default.nix         | 23 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
+new file mode 100644
+index 000000000000..4af711ce3950
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, buildDunePackage, cppo, ppx_tools, ppx_deriving
++, ppxfind }:
++
++buildDunePackage rec {
++  pname = "ppx_deriving_protobuf";
++  version = "2.7";
++
++  src = fetchFromGitHub {
++    owner = "ocaml-ppx";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0aq4f3gbkhhai0c8i5mcw2kpqy8l610f4dknwkrxh0nsizwbwryn";
++  };
++
++  buildInputs = [ cppo ppx_tools ppxfind ppx_deriving ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/ocaml-ppx/ppx_deriving_protobuf";
++    description = "A Protocol Buffers codec generator for OCaml";
++    license = licenses.mit;
++    maintainers = [ maintainers.vyorkin ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 372036147443..be7e2c325d94 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -692,6 +692,8 @@ let
+       then callPackage ../development/ocaml-modules/ppx_deriving {}
+       else null;
+ 
++    ppx_deriving_protobuf = callPackage ../development/ocaml-modules/ppx_deriving_protobuf {};
++
+     ppx_deriving_yojson = callPackage ../development/ocaml-modules/ppx_deriving_yojson {};
+ 
+     ppx_gen_rec = callPackage ../development/ocaml-modules/ppx_gen_rec {};
