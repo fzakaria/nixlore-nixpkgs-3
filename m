@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano-wallet: 18.0 -> 19.0
-Date: Sun, 08 Sep 2019 19:32:35 +0000
-Message-ID: <68315.c529234342@nixpkgs.nixlore.dev>
-In-Reply-To: <68315@nixpkgs.nixlore.dev>
-References: <68315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.sanic: 19.3.1 -> 19.6.3 (and fix websockets and other issues)
+Date: Sun, 08 Sep 2019 19:33:14 +0000
+Message-ID: <68321.r285231600@nixpkgs.nixlore.dev>
+In-Reply-To: <68321@nixpkgs.nixlore.dev>
+References: <68321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68315#issuecomment-529234342
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68321#pullrequestreview-285231600
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nano-wallet
+Changes requested.
+
+Multiple versions of a Python package in the Python packages set is not allowed.
