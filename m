@@ -1,43 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint: 0.10.3 -> 0.11.0
-Date: Sun, 08 Sep 2019 10:01:39 +0000
-Message-ID: <68300.patch.92549551519b@nixpkgs.nixlore.dev>
-In-Reply-To: <68300@nixpkgs.nixlore.dev>
-References: <68300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdesktopenv: init at 2019-11-30
+Date: Sun, 08 Sep 2019 10:07:42 +0000
+Message-ID: <68301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68300/commits/92549551519b2b82d07f6d14b4d16394b6ff64df
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68301
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wata727/tflint/releases/tag/v0.11.0
----
- pkgs/development/tools/analysis/tflint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
-index 5099505cc5b0..7dca029d557e 100644
---- a/pkgs/development/tools/analysis/tflint/default.nix
-+++ b/pkgs/development/tools/analysis/tflint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tflint";
--  version = "0.10.3";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "wata727";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1p4w1ddgb4nqibbrvix0p0gdlj6ann5lkyvlcsbkn25z8ha3qa39";
-+    sha256 = "0aff7ckl245cyjs2rbgczkqlp2x6g4g458p4li0k1agk3m9bbq35";
-   };
- 
--  modSha256 = "1snanz4cpqkfgxp8k52w3x4i49k6d5jffcffrcx8xya8yvx2wxy3";
-+  modSha256 = "1facqppgpmmz2j7j77fa3mnjv2nzjxz4ya6xvyvyy92ma0ybclgh";
- 
-   subPackages = [ "." ];
- 
+The Common Desktop Environment was created by a collaboration of Sun, HP, IBM, DEC, SCO, Fujitsu and Hitachi. Used on a selection of commercial UNIXs, it is now available as open-source software for the first time.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @joachifm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68301
+base-commit: 5425557214cd59a1ddd42a8195b076717802a485
