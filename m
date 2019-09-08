@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylightning: init at 0.0.7.3
-Date: Sun, 08 Sep 2019 16:42:39 +0000
-Message-ID: <68311.c529219732@nixpkgs.nixlore.dev>
-In-Reply-To: <68311@nixpkgs.nixlore.dev>
-References: <68311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nano-wallet: 18.0 -> 19.0
+Date: Sun, 08 Sep 2019 16:47:23 +0000
+Message-ID: <68315.r285225089@nixpkgs.nixlore.dev>
+In-Reply-To: <68315@nixpkgs.nixlore.dev>
+References: <68315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68311#issuecomment-529219732
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68315#pullrequestreview-285225089
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you'll need to disable this for py2.
+Looks like these commits are signed with an expired key, just a heads up.
