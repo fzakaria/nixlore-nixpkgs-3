@@ -1,38 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: locatingRules for DocBook on emacs
-Date: Sun, 08 Sep 2019 21:22:13 +0000
-Message-ID: <68236.c529242917@nixpkgs.nixlore.dev>
-In-Reply-To: <68236@nixpkgs.nixlore.dev>
-References: <68236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/moinmoin: init module
+Date: Sun, 08 Sep 2019 21:27:36 +0000
+Message-ID: <68327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68236#issuecomment-529242917
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68327
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I verified that the following works.
-```nix
-let
- pkgs = import <nixpkgs> {};
- inherit (pkgs) emacsPackages docbook5 writeText;
+##### Motivation for this change
 
- schemas = writeText "schemas.xml" ''
-   <locatingRules xmlns="http://thaiopensource.com/ns/locating-rules/1.0">
-     <namespace ns="http://docbook.org/ns/docbook" uri="${docbook5}/share/xml/docbook-5.0/rng/docbookxi.rnc"/>
-   </locatingRules>
- '';
+Migrating my wiki instance from CentOS->NixOS.
 
-in emacsPackages.emacsWithPackages (epkgs: [
- (emacsPackages.trivialBuild {
-   pname = "nix-docbook-mode";
-   version = "1970-01-01";
-   src = writeText "default.el" ''
-     (eval-after-load 'rng-loc
-       '(add-to-list 'rng-schema-locating-files "${schemas}"))
-     (global-set-key (kbd "<C-return>") 'nxml-complete)
-   '';
- })
-])
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @abbradar @danieldk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68327
+base-commit: 1d7e21905cdd786e083bb47c1ed7dece94d2c746
