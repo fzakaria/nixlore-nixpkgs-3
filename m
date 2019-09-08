@@ -1,36 +1,26 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate.engrampa: 1.22.1 -> 1.22.2
-Date: Sun, 08 Sep 2019 20:00:33 +0000
-Message-ID: <68323.patch.c5050d0ed737@nixpkgs.nixlore.dev>
-In-Reply-To: <68323@nixpkgs.nixlore.dev>
-References: <68323@nixpkgs.nixlore.dev>
+Subject: Re: `nc` doesnt' find system certificate store anymore
+Date: Sun, 08 Sep 2019 20:03:21 +0000
+Message-ID: <68286.c529236618@nixpkgs.nixlore.dev>
+In-Reply-To: <68286@nixpkgs.nixlore.dev>
+References: <68286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68323/commits/c5050d0ed737bc9b05b83be612fbe21acc322b5d
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68286#issuecomment-529236618
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/mate/engrampa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+So, having given it a closer look again - `2.9` and `3.0` are both equally broken.
+There was a change made, where formerly there was the following in `apps/nc/netcat.c`:
 
-diff --git a/pkgs/desktops/mate/engrampa/default.nix b/pkgs/desktops/mate/engrampa/default.nix
-index 675648363f52..0278fd7fec83 100644
---- a/pkgs/desktops/mate/engrampa/default.nix
-+++ b/pkgs/desktops/mate/engrampa/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "engrampa";
--  version = "1.22.1";
-+  version = "1.22.2";
- 
-   src = fetchurl {
-     url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "06z38vfs15f5crrrgvcsqfb557fhpq1mqkj5fd9wb0hvi77hasrk";
-+    sha256 = "0ph7ngk32nnzc3psqjs5zy52zbjilk30spr2r4sixqxvmz7d28gd";
-   };
- 
-   nativeBuildInputs = [
+```
+[...]
+12 #ifndef DEFAULT_CA_FILE
+13 #define DEFAULT_CA_FILE "/etc/ssl/cert.pem"
+14 #endif
+[...]
+```
+
+Now, in `2.9` and `3.0` it was changed to simply pre-initialize using `tls_default_ca_cert_file()` from `tls/tls_config.c` which just returns a constant location of `/etc/ssl/cert.pem` so seems like there is no way override it through build config or macros anymore. That would likely mean we'd have to patch the default location from `tls_config.c`.
