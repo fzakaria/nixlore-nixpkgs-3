@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptpad: 3.0.0 -> 3.0.1
-Date: Sat, 07 Sep 2019 22:49:46 +0000
-Message-ID: <67975.merged.1567896586@nixpkgs.nixlore.dev>
-In-Reply-To: <67975@nixpkgs.nixlore.dev>
-References: <67975@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fwupd:_1.2.8_=E2=86=92_1.2.10?=
+Date: Sun, 08 Sep 2019 01:42:44 +0000
+Message-ID: <67625.c529161138@nixpkgs.nixlore.dev>
+In-Reply-To: <67625@nixpkgs.nixlore.dev>
+References: <67625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67975
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67625#issuecomment-529161138
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03deb7cd50cd85181adb18a9f47e9ce40874fd8a.
+Merging as the release still did not happen.
