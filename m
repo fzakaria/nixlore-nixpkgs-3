@@ -1,36 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] services.xserver.extraLayouts fixes
-Date: Sun, 08 Sep 2019 13:19:27 +0000
-Message-ID: <68310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/xserver: export configuration with startx and extra layouts
+Date: Sun, 08 Sep 2019 13:19:28 +0000
+Message-ID: <68310.patch.e57c0f3bf962@nixpkgs.nixlore.dev>
+In-Reply-To: <68310@nixpkgs.nixlore.dev>
+References: <68310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68310/commits/e57c0f3bf9625d0cf6f4b0c3cf65aa086d3f8a50
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions 
-- [x] Tested in a NixOS VM
-- [x] Tested compilation of all pkgs that depend on this change (nixos manual)
-- [x] Tested execution of all binary files (none)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dasj19 @infinisil
-
+If the X server is run manually it must be started with an `-xkbdir` argument
+pointing to the custom xkb directory. So we export it to /etc/X11/xkb.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68310
-base-commit: 362c2f67f9e24771f6634cec90111ab7992b5cfa
+ nixos/modules/services/x11/extra-layouts.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/extra-layouts.nix b/nixos/modules/services/x11/extra-layouts.nix
+index 5523dd2bf023..1af98a1318bb 100644
+--- a/nixos/modules/services/x11/extra-layouts.nix
++++ b/nixos/modules/services/x11/extra-layouts.nix
+@@ -158,7 +158,10 @@ in
+ 
+     });
+ 
+-    services.xserver.xkbDir = "${pkgs.xkb_patched}/etc/X11/xkb";
++    services.xserver = {
++      xkbDir = "${pkgs.xkb_patched}/etc/X11/xkb";
++      exportConfiguration = config.services.xserver.displayManager.startx.enable;
++    };
+ 
+   };
+ 
