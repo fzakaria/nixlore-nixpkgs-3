@@ -1,34 +1,49 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffsend: adopt installShellFiles
-Date: Sun, 08 Sep 2019 22:11:34 +0000
-Message-ID: <68330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffsend: adopt installShellFiles
+Date: Sun, 08 Sep 2019 22:11:35 +0000
+Message-ID: <68330.patch.ed620603d406@nixpkgs.nixlore.dev>
+In-Reply-To: <68330@nixpkgs.nixlore.dev>
+References: <68330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68330/commits/ed620603d40691fd29b1c1ba66a19f65c8174734
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is mostly to demonstrate usage of `installShellFiles`, and so I don't have to remember to do this the next time the package actually updates.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-The old and new file trees are identical.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68330
-base-commit: 462cdb9aacb60a1105b7eacf34422d8d493f3394
+ pkgs/tools/misc/ffsend/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/ffsend/default.nix b/pkgs/tools/misc/ffsend/default.nix
+index 90092c9b0c0c..316420008065 100644
+--- a/pkgs/tools/misc/ffsend/default.nix
++++ b/pkgs/tools/misc/ffsend/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitLab, rustPlatform, cmake, pkgconfig, openssl
+-, darwin
++, darwin, installShellFiles
+ 
+ , x11Support ? stdenv.isLinux || stdenv.hostPlatform.isBSD
+ , xclip ? null, xsel ? null
+@@ -27,7 +27,7 @@ buildRustPackage rec {
+ 
+   cargoSha256 = "1x4hxar60lwimldpsi0frdlssgsb72qahn3dmb980sj6cmbq3f0b";
+ 
+-  nativeBuildInputs = [ cmake pkgconfig ];
++  nativeBuildInputs = [ cmake pkgconfig installShellFiles ];
+   buildInputs = [ openssl ]
+   ++ stdenv.lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ CoreFoundation CoreServices Security AppKit ])
+   ;
+@@ -41,9 +41,7 @@ buildRustPackage rec {
+   );
+ 
+   postInstall = ''
+-    install -Dm644 contrib/completions/_ffsend "$out/share/zsh/site-functions/_ffsend"
+-    install -Dm644 contrib/completions/ffsend.bash "$out/share/bash-completion/completions/ffsend.bash"
+-    install -Dm644 contrib/completions/ffsend.fish "$out/share/fish/vendor_completions.d/ffsend.fish"
++    installShellCompletion contrib/completions/ffsend.{bash,fish} --zsh contrib/completions/_ffsend
+   '';
+   # There's also .elv and .ps1 completion files but I don't know where to install those
+ 
