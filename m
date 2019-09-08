@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next that includes gcc8
-Date: Sun, 08 Sep 2019 16:34:51 +0000
-Message-ID: <68244.c529219058@nixpkgs.nixlore.dev>
-In-Reply-To: <68244@nixpkgs.nixlore.dev>
-References: <68244@nixpkgs.nixlore.dev>
+Subject: Update to gnome-3.34
+Date: Sun, 08 Sep 2019 16:35:40 +0000
+Message-ID: <68318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244#issuecomment-529219058
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68318
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That change was merged into gcc8 branch but I can't see it in staging-next :-/
+Thought I'd give a heads up that I've started work on 3.34 to avoid any unnecessary overlap: https://github.com/hedning/nixpkgs/tree/gnome-3.34
+
+cc @jtojnar @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68318
