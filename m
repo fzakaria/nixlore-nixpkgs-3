@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: use gcc7 for darwin
-Date: Sun, 08 Sep 2019 20:31:02 +0000
-Message-ID: <68324.merged.1567974662@nixpkgs.nixlore.dev>
-In-Reply-To: <68324@nixpkgs.nixlore.dev>
-References: <68324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nano-wallet: 18.0 -> 19.0
+Date: Sun, 08 Sep 2019 20:35:08 +0000
+Message-ID: <68315.merged.1567974908@nixpkgs.nixlore.dev>
+In-Reply-To: <68315@nixpkgs.nixlore.dev>
+References: <68315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68324
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68315
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 5c2c505a2fc4ecc4ff7ef6c61c0280ac6d577fe3.
+Merged into master as df3b84ac04bc5dce571ff0dc29d0c3c17260d368.
