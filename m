@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.engrampa: 1.22.1 -> 1.22.2
-Date: Sun, 08 Sep 2019 20:00:32 +0000
-Message-ID: <68323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.engrampa: 1.22.1 -> 1.22.2
+Date: Sun, 08 Sep 2019 20:00:33 +0000
+Message-ID: <68323.patch.c5050d0ed737@nixpkgs.nixlore.dev>
+In-Reply-To: <68323@nixpkgs.nixlore.dev>
+References: <68323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68323/commits/c5050d0ed737bc9b05b83be612fbe21acc322b5d
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.22.2](https://github.com/mate-desktop/engrampa/releases/tag/v1.22.2)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68323
-base-commit: 8977ae2d900d6fe4c750a48994ee8857ebc4ddf0
+ pkgs/desktops/mate/engrampa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/engrampa/default.nix b/pkgs/desktops/mate/engrampa/default.nix
+index 675648363f52..0278fd7fec83 100644
+--- a/pkgs/desktops/mate/engrampa/default.nix
++++ b/pkgs/desktops/mate/engrampa/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "engrampa";
+-  version = "1.22.1";
++  version = "1.22.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "06z38vfs15f5crrrgvcsqfb557fhpq1mqkj5fd9wb0hvi77hasrk";
++    sha256 = "0ph7ngk32nnzc3psqjs5zy52zbjilk30spr2r4sixqxvmz7d28gd";
+   };
+ 
+   nativeBuildInputs = [
