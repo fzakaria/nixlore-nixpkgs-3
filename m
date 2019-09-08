@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbstripout: 0.3.1 -> 0.3.6
-Date: Sun, 08 Sep 2019 20:38:14 +0000
-Message-ID: <68255.merged.1567975094@nixpkgs.nixlore.dev>
-In-Reply-To: <68255@nixpkgs.nixlore.dev>
-References: <68255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.engrampa: 1.22.1 -> 1.22.2
+Date: Sun, 08 Sep 2019 20:59:36 +0000
+Message-ID: <68323.r285234988@nixpkgs.nixlore.dev>
+In-Reply-To: <68323@nixpkgs.nixlore.dev>
+References: <68323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68255
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68323#pullrequestreview-285234988
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 462cdb9aacb60a1105b7eacf34422d8d493f3394.
+Approved.
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
