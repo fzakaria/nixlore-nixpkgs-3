@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next that includes gcc8
-Date: Sun, 08 Sep 2019 14:29:50 +0000
-Message-ID: <68244.c529207797@nixpkgs.nixlore.dev>
-In-Reply-To: <68244@nixpkgs.nixlore.dev>
-References: <68244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: 242 -> 243
+Date: Sun, 08 Sep 2019 14:32:41 +0000
+Message-ID: <68096.c529207988@nixpkgs.nixlore.dev>
+In-Reply-To: <68096@nixpkgs.nixlore.dev>
+References: <68096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244#issuecomment-529207797
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68096#issuecomment-529207988
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a regression from f7e28bf5d8181926e600a222cb70180519d09726. Looking at the changeset `setuptools` is no longer propagated and thus no longer added to the wrapper/injected. While this is desirable long-term, I did not intend to do this right now because this will cause more run-time issues. I can push a fix directly but this will cause a whole new rebuild again.
+If this should still target 19.09, merging into staging probably won't get it into the `release-19.09` branch, wouldn't it? Or do we branch-off `staging` to staging-`19.09` as well?
