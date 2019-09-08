@@ -1,19 +1,20 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: testdisk/photorec packaged twice
-Date: Sun, 08 Sep 2019 18:01:36 +0000
-Message-ID: <67953.c529227472@nixpkgs.nixlore.dev>
-In-Reply-To: <67953@nixpkgs.nixlore.dev>
-References: <67953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Maintainers: handle renamed accounts, add more IDs
+Date: Sun, 08 Sep 2019 18:43:21 +0000
+Message-ID: <67774.c529230712@nixpkgs.nixlore.dev>
+In-Reply-To: <67774@nixpkgs.nixlore.dev>
+References: <67774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67953#issuecomment-529227472
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67774#issuecomment-529230712
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fgaz: my two cents: I'm not sure it's worth pointing the "less desirable" one (which-ever that is) and maybe instead throw a deprecation warning on that one pointing to the correct one, which could convince people to migrate away quicker, so the old attribute could be ditched sooner. 
+So sorry by the delay.
+I was completely out of NixOs for long time (almost two years) because first I moved to another city and the next year to another country and and until now only with Internet at work
 
-I am not aware if there is any proper deprecation process, but for the packages in question, which are not likely to be super-core components, a more lightweight approach could be just fine. 
+I think I have to update the username in all packages I maintain and the email too but I don't know if  it's better in this pull request or in a new one
 
-Are you planning to tackle this, or should I give it a shot?
+Thanks so much in advance
