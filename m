@@ -1,23 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update: Zeronet, Init: pythonPackages: merkletools
-Date: Sun, 08 Sep 2019 18:42:48 +0000
-Message-ID: <68231.rc322023396@nixpkgs.nixlore.dev>
-In-Reply-To: <68231@nixpkgs.nixlore.dev>
-References: <68231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next that includes gcc8
+Date: Sun, 08 Sep 2019 18:46:06 +0000
+Message-ID: <68244.c529230904@nixpkgs.nixlore.dev>
+In-Reply-To: <68244@nixpkgs.nixlore.dev>
+References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68231#discussion_r322023396
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244#issuecomment-529230904
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21610,7 +21610,7 @@ in
->      inherit (darwin.apple_sdk.frameworks) Security;
->    };
->  
-> -  zeronet = callPackage ../applications/networking/p2p/zeronet { };
-> +  zeronet = python3Packages.callPackage ../applications/networking/p2p/zeronet { };
-
-Shouldn't it be simply `callPackage` since this is a python application? (nixpkgs manual section 9.14.2.2.2)
+OK. Now gcc-8 is in (5f4734b1dd8410d5287fe0f22b9c0f30850a2fc3).
