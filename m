@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano-wallet: 18.0 -> 19.0
-Date: Sun, 08 Sep 2019 16:47:23 +0000
-Message-ID: <68315.r285225089@nixpkgs.nixlore.dev>
-In-Reply-To: <68315@nixpkgs.nixlore.dev>
-References: <68315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylightning: init at 0.0.7.3
+Date: Sun, 08 Sep 2019 16:49:16 +0000
+Message-ID: <68311.c529220403@nixpkgs.nixlore.dev>
+In-Reply-To: <68311@nixpkgs.nixlore.dev>
+References: <68311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68315#pullrequestreview-285225089
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68311#issuecomment-529220403
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like these commits are signed with an expired key, just a heads up.
+Otherwise builds for me on both macos 10.13 and non-nixos linux x86_64. Pity there don't appear to be any tests.
