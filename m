@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next that includes gcc8
-Date: Sun, 08 Sep 2019 18:10:54 +0000
-Message-ID: <68244.c529228213@nixpkgs.nixlore.dev>
-In-Reply-To: <68244@nixpkgs.nixlore.dev>
-References: <68244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-adfs: 1.12.3 -> 1.17.0
+Date: Sun, 08 Sep 2019 18:20:00 +0000
+Message-ID: <68183.rc322022444@nixpkgs.nixlore.dev>
+In-Reply-To: <68183.rc321589735@nixpkgs.nixlore.dev>
+References: <68183@nixpkgs.nixlore.dev> <68183.rc321589735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244#issuecomment-529228213
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68183#discussion_r322022444
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't make it today.
+> diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+> @@ -2,12 +2,12 @@
+>  , pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, boto3, requests, click, configparser }:
+>  
+>  buildPythonPackage rec {
+> -  version = "1.12.3";
+>    pname = "aws-adfs";
+> +  version = "1.17.0";
+
+i would rather have it in python-modules, and just make an entry in top-level/all-packages that uses the `toPythonApplication` function to wrap it
