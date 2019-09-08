@@ -1,42 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matcha: 2019-06-22 -> 2019-07
-Date: Sun, 08 Sep 2019 20:24:27 +0000
-Message-ID: <68325.patch.3518248b49b7@nixpkgs.nixlore.dev>
-In-Reply-To: <68325@nixpkgs.nixlore.dev>
-References: <68325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: 242 -> 243
+Date: Sun, 08 Sep 2019 20:30:25 +0000
+Message-ID: <68096.c529238810@nixpkgs.nixlore.dev>
+In-Reply-To: <68096@nixpkgs.nixlore.dev>
+References: <68096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68325/commits/3518248b49b7869b2707c365816302f2e20d6d83
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68096#issuecomment-529238810
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/matcha/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
-index db0b4ec66104..bfbf98b508e5 100644
---- a/pkgs/data/themes/matcha/default.nix
-+++ b/pkgs/data/themes/matcha/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, gdk-pixbuf, librsvg, gtk-engine-murrine }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "matcha";
--  version = "2019-06-22";
-+  version = "2019-07";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
--    repo = "matcha";
--    rev = "f42df7a3219d7fbacb7be1b2e0e416d74339865e";
--    sha256 = "1x954rmxv14xndn4ybhbr4pmzccnwqp462bpvzd2hak5wsqs4wxc";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1jv7qq4lsjpz40wchrqlzc8w4ggrmwjavy4ipzz11jal99skpv7i";
-   };
- 
-   buildInputs = [ gdk-pixbuf librsvg ];
+Half a day from now the current staging-next cycle (https://github.com/NixOS/nixpkgs/pull/68244) should be finished building. I suggest merging that and branching-off. We will then have a staging-19.09 again and the systemd change could be cherry-picked in.
