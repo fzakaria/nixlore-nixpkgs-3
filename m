@@ -1,29 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.rpclib: init at 5.9.0
-Date: Mon, 09 Sep 2019 13:20:43 +0000
-Message-ID: <68305.rc322237630@nixpkgs.nixlore.dev>
-In-Reply-To: <68305.rc322019862@nixpkgs.nixlore.dev>
-References: <68305@nixpkgs.nixlore.dev> <68305.rc322019862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moinmoin: init module
+Date: Mon, 09 Sep 2019 13:21:29 +0000
+Message-ID: <68327.c529471255@nixpkgs.nixlore.dev>
+In-Reply-To: <68327@nixpkgs.nixlore.dev>
+References: <68327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68305#discussion_r322237630
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68327#issuecomment-529471255
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/rpclib/default.nix b/pkgs/development/ocaml-modules/rpclib/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "mirage";
-> +    repo = "ocaml-rpc";
-> +    rev = "v${version}";
-> +    sha256 = "108cw68kqzqbdbspdbdw8xrj186hrp0qz9kzslbsn0ls945641sy";
-> +  };
-> +
-> +  buildInputs = [ alcotest cmdliner rresult xmlm yojson ];
+Thanks for the quick feedback guys!
 
-Can you use package A without depending on package B? If the answer is “no”, then package A should propagate package B.
+Regarding the farmconfig, I currently only run single wiki instance so I don't need it, though easy way of running multiple instances seemed like a nice thing to have. I see several possibilities here:
+* switching to vassal-per-instance if @danieldk wants to use or even help maintain this module
+* switching to private uWSGI instance, or some other application server, to take advantage of systemd sandboxing
+* forcing single instance, as that's what most users want and it's still quite easy to run multiple instances using NixOS containers
 
-Regarding OCaml, the META files usually give precise information about link-time dependencies (look for “requires” lines in these files).
+What do you think?
+
+Changes:
+* fix `all-tests.nix`
+* wrapped `services.uwsgi.plugins` in `mkDefault`, removed setting `services.uwsgi.moin.instance.vassals.moin.pythonpath` as it had no effect
