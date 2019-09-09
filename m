@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_gthree:_unstable-2019-08-21_=E2=86=92_0.2.0?=
-Date: Mon, 09 Sep 2019 12:25:01 +0000
-Message-ID: <68352.merged.1568031901@nixpkgs.nixlore.dev>
-In-Reply-To: <68352@nixpkgs.nixlore.dev>
-References: <68352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.MySQL_python: remove
+Date: Mon, 09 Sep 2019 12:39:46 +0000
+Message-ID: <68354.merged.1568032786@nixpkgs.nixlore.dev>
+In-Reply-To: <68354@nixpkgs.nixlore.dev>
+References: <68354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68352
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68354
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7f1f19f2c00c24176453eb949e5acfc08afad58.
+Merged into master as 779cde20bdedd88ccc5caf9dbfe13b434b09ac5a.
