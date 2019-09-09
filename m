@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] funkwhale: init at 0.20.0
-Date: Mon, 09 Sep 2019 00:41:57 +0000
-Message-ID: <53416.rc322037974@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2019 00:45:54 +0000
+Message-ID: <53416.rc322038218@nixpkgs.nixlore.dev>
 In-Reply-To: <53416.patch.66e784b794b9@nixpkgs.nixlore.dev>
 References: <53416@nixpkgs.nixlore.dev> <53416.patch.66e784b794b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416#discussion_r322037974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416#discussion_r322038218
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/funkwhale.nix b/nixos/modules/services/web-apps/funkwhale.nix
 > @@ -0,0 +1,565 @@
 > [...]
-> +      createHome = false;
-> +      home = cfg.dataDir;
-> +      group = "funkwhale";
-> +    };
-> +
 > +    users.groups.funkwhale = {};
 > +
-> +    services.ntp.enable = true;
+> +    services.ntp.enable = true; 
+> +    services.redis.enable =  true;
+> +    services.postgresql = {
+> +      enable = true;
+> +      authentication = pkgs.lib.mkOverride 10 ''
+> +        local all all trust
 
-Why enable this? Could use a comment
+This disables authentication completely for all local connections! And the `mkOverride` is clearing all other values of this option too. Very bad. Whatever this service needs, this can't stay.
