@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xterm: Replace by nixos/xsession
-Date: Mon, 09 Sep 2019 18:49:48 +0000
-Message-ID: <68371.rc322398784@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2019 18:52:54 +0000
+Message-ID: <68371.rc322400084@nixpkgs.nixlore.dev>
 In-Reply-To: <68371.rc322393912@nixpkgs.nixlore.dev>
 References: <68371@nixpkgs.nixlore.dev> <68371.rc322393912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68371#discussion_r322398784
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68371#discussion_r322400084
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        start = ''
 > +          ${pkgs.gnome3.zenity}/bin/zenity --error --text 'The user must provide a ~/.xsession file containing session startup commands.' --no-wrap
 
-Seems xdialog also uses gtk so I'm not sure it matters much.
+Looks like I was thinking about `xmessage` when I said `xdialog`. I do agree this require a change to not bring gnome3 into scope.
