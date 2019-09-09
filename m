@@ -1,35 +1,38 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron-cash: 4.0.7 -> 4.0.10
-Date: Mon, 09 Sep 2019 21:56:36 +0000
-Message-ID: <68385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron-cash: 4.0.7 -> 4.0.10
+Date: Mon, 09 Sep 2019 21:56:37 +0000
+Message-ID: <68385.patch.2338a5e6c349@nixpkgs.nixlore.dev>
+In-Reply-To: <68385@nixpkgs.nixlore.dev>
+References: <68385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68385/commits/2338a5e6c349ff1181d4f5d57c60026f221a78e1
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68385
-base-commit: 78879ae0e99a00d5abadb16c6bc1d20c517dffcf
+ pkgs/applications/misc/electron-cash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
+index 9607f428ab9e..913afd766d3d 100644
+--- a/pkgs/applications/misc/electron-cash/default.nix
++++ b/pkgs/applications/misc/electron-cash/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "electron-cash";
+-  version = "4.0.7";
++  version = "4.0.10";
+ 
+   src = fetchurl {
+     url = "https://electroncash.org/downloads/${version}/win-linux/Electron-Cash-${version}.tar.gz";
+     # Verified using official SHA-1 and signature from
+     # https://github.com/fyookball/keys-n-hashes
+-    sha256 = "d63ef2d52cff0b821b745067d752fd0c7f2902fa23eaf8e9392c54864cae5c77";
++    sha256 = "48270e12956a2f4ef4d2b0cb60611e47f136b734a3741dab176542a32ae59ee5";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
