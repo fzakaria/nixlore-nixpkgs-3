@@ -1,50 +1,23 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/xterm: Disable by default
-Date: Mon, 09 Sep 2019 18:29:45 +0000
-Message-ID: <68371.patch.e2f95043e625@nixpkgs.nixlore.dev>
-In-Reply-To: <68371@nixpkgs.nixlore.dev>
-References: <68371@nixpkgs.nixlore.dev>
+Subject: Re: qtwebkit build is aborted because of log size
+Date: Mon, 09 Sep 2019 18:30:43 +0000
+Message-ID: <68341.c529608405@nixpkgs.nixlore.dev>
+In-Reply-To: <68341@nixpkgs.nixlore.dev>
+References: <68341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68371/commits/e2f95043e625362ca2a8ca29e5c93e4fa7c41c22
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68341#issuecomment-529608405
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And add notice explaining how it's replaced by `xsession`.
----
- nixos/doc/manual/release-notes/rl-1909.xml            | 6 +++---
- nixos/modules/services/x11/desktop-managers/xterm.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+After some investigation @ the NixOS meetup we've noticed that Hydra seems the be building the wrong package as the logs are referring to building `qtwebkit` but it should actually be building `messagelib`.
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index f9cea242c153..d4f349466148 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -449,9 +449,9 @@
-    </listitem>
-    <listitem>
-      <para>
--       <option>services.xserver.desktopManager.xterm</option> is now disabled by default if <literal>stateVersion</literal> is 19.09 or higher.
--       Previously the xterm desktopManager was enabled when xserver was enabled, but it isn't useful for all people so it didn't make sense to
--       have any desktopManager enabled default.
-+       <option>services.xserver.desktopManager.xterm</option> is now replaced by <option>services.xserver.desktopManager.xsession</option>.
-+       Previously the xterm desktopManager was enabled when xserver was enabled, but it isn't useful for everyone and was confusing to new users.
-+       <option>services.xserver.desktopManager.xsession</option> defaults to showing the user an error message describing how to configure a working X session.
-      </para>
-    </listitem>
-    <listitem>
-diff --git a/nixos/modules/services/x11/desktop-managers/xterm.nix b/nixos/modules/services/x11/desktop-managers/xterm.nix
-index 1408df312950..62eefd6e0914 100644
---- a/nixos/modules/services/x11/desktop-managers/xterm.nix
-+++ b/nixos/modules/services/x11/desktop-managers/xterm.nix
-@@ -13,7 +13,7 @@ in
- 
-     services.xserver.desktopManager.xterm.enable = mkOption {
-       type = types.bool;
--      default = (versionOlder config.system.stateVersion "19.09");
-+      default = false;
-       description = "Enable a xterm terminal as a desktop manager.";
-     };
- 
+One idea is that the mirror for `messagelib` has the wrong source. The other is that Hydra is messed up.
+
+The changes between `.0` & `.1` for `messagelib` (between it working and it breaking) are very minor and don't seem to reference `qtwebkit` in the changes.
+
+I've tried taking the release build for `messagelib` (re-archiving `.tar.gz` -> `.tar.xz`) and comparing the sha256 to the one in the KDE folder's `srcs.nix` and they do not match however my sha doesn't match anything in `srcs.nix` and it's easy for my release from the KDE GH to be different to the mirror anyway.
+My SHA: `f6bbe0726ac821bb9bd352e1ac0e68f14d78b0e5dab2f03cff55adc92613fd5f`
+Nixpkgs SHA: `ec43d913028124a49eaa440e4b55dba23b6ab503728b897a3ad8e1fc5e446802`
