@@ -1,17 +1,31 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xxdiff: drop the old qt4 version in favour of qt5
-Date: Mon, 09 Sep 2019 06:35:56 +0000
-Message-ID: <67498.r285301246@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2019 06:38:11 +0000
+Message-ID: <67498.c529320968@nixpkgs.nixlore.dev>
 In-Reply-To: <67498@nixpkgs.nixlore.dev>
 References: <67498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67498#pullrequestreview-285301246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67498#issuecomment-529320968
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > This is not what is defined in `setup.sh`
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+> Which `setup.sh`?
+
+`pkgs/stdenv/generic/setup.sh`
+ 
+> > and not what happens in practice if I set `sourceRoot` to be `source/src`
+
+> The README file is outside the source directory after it has been unpacked/copied over, but we can still get to it via `${src}/README`.
+
+Actually, `../README` also works, but whatever you consider cleaner.
+
+Unpack phase copies entire `${src}`, but then only `./${sourceRoot}` is made writeable.
+
+> I've cleaned it up. Let me know what you think.
+
+Nice, thanks.
