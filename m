@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oracle-instantclient: 18.1.0.0.0 -> 19.3.0.0.0 (x86_64-darwin)
-Date: Mon, 09 Sep 2019 20:47:19 +0000
-Message-ID: <68381.c529660139@nixpkgs.nixlore.dev>
-In-Reply-To: <68381@nixpkgs.nixlore.dev>
-References: <68381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rappel: unstable-2019-07-08 -> unstable-2019-09-09
+Date: Mon, 09 Sep 2019 20:54:32 +0000
+Message-ID: <68379.r285778070@nixpkgs.nixlore.dev>
+In-Reply-To: <68379@nixpkgs.nixlore.dev>
+References: <68379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68381#issuecomment-529660139
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68379#pullrequestreview-285778070
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't built this yet, as I don't have any hardware to test this on.
+Approved.
+
+Reviewed-by: Pamplemousse <Pamplemousse@users.noreply.github.com>
