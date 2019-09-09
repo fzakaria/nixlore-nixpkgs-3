@@ -1,42 +1,52 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] nixos/buildkite-agents: prefix buildkite- to usernames
-Date: Mon, 09 Sep 2019 20:31:32 +0000
-Message-ID: <68378.patch.729a9684366a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] nixos/buildkite-agents: move toString to apply attribute of sshKeyPath
+Date: Mon, 09 Sep 2019 20:31:33 +0000
+Message-ID: <68378.patch.1b999118d233@nixpkgs.nixlore.dev>
 In-Reply-To: <68378@nixpkgs.nixlore.dev>
 References: <68378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378/commits/729a9684366a836b10cb6928605e9affc9a4d0c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378/commits/1b999118d233d1065205b06d0e5a2932e6de88f0
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be weird for it to e.g. allocate a user named foo just because
-one uses foo as the attribute name.
 ---
- .../services/continuous-integration/buildkite-agents.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../services/continuous-integration/buildkite-agents.nix  | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-index 683f04e37a99..21d80395f843 100644
+index 21d80395f843..50e68f430e7a 100644
 --- a/nixos/modules/services/continuous-integration/buildkite-agents.nix
 +++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-@@ -46,7 +46,7 @@ let
+@@ -115,6 +115,9 @@ let
  
-       userName = mkOption {
-         readOnly = true;
--        default = name;
-+        default = "buildkite-${name}";
+       sshKeyPath = mkOption {
+         type = types.nullOr types.path;
++        ## NB: maximum care is taken so that secrets (ssh keys and the CI token)
++        ## don't end up in the Nix store.
++        apply = final: if final == null then null else toString final;
+         default = null;
          description = ''
-           Username of the systemd service this will run as.
-         '';
-@@ -273,7 +273,7 @@ in {
-             # set a long timeout to give buildkite-agent a chance to finish current builds
-             TimeoutStopSec = "2 min";
-             KillMode = "mixed";
--            StateDirectory = "buildkite-${cfg.userName}";
-+            StateDirectory = cfg.userName;
-           };
-       };
-   });
+           Private agent SSH key.
+@@ -238,18 +241,15 @@ in {
+           BUILDKITE_SHELL = cfg.shell;
+         };
+ 
+-        ## NB: maximum care is taken so that secrets (ssh keys and the CI token)
+-        ## don't end up in the Nix store.
+         preStart = let
+           sshDir = "${cfg.statePath}/.ssh";
+-          sshKeyPath = toString cfg.sshKeyPath;
+           tagStr = lib.concatStringsSep "," (lib.mapAttrsToList (k: v: "${k}=${v}") cfg.tags);
+         in
+           ''
+             ${optionalString (cfg.sshKeyPath != null) ''
+               mkdir -p "${sshDir}"
+               chmod 700 "${sshDir}"
+-              cp -f "${sshKeyPath}" "${sshDir}/id_rsa"
++              cp -f "${cfg.sshKeyPath}" "${sshDir}/id_rsa"
+               chmod 600 "${sshDir}/id_rsa"
+             ''}
+ 
