@@ -1,27 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update: Zeronet, Init: pythonPackages: merkletools
-Date: Mon, 09 Sep 2019 08:35:14 +0000
-Message-ID: <68231.rc322121879@nixpkgs.nixlore.dev>
-In-Reply-To: <68231.patch.c4451da8f884@nixpkgs.nixlore.dev>
-References: <68231@nixpkgs.nixlore.dev> <68231.patch.c4451da8f884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] services.xserver.extraLayouts fixes
+Date: Mon, 09 Sep 2019 08:39:45 +0000
+Message-ID: <68310.c529360230@nixpkgs.nixlore.dev>
+In-Reply-To: <68310@nixpkgs.nixlore.dev>
+References: <68310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68231#discussion_r322121879
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68310#issuecomment-529360230
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
-> @@ -1,19 +1,25 @@
-> [...]
-> +    sha256 = "04prgicm0yjh2klcxdgwx1mvlsxxi2bdkzfcvysvixbgq20wjvdk";
->    };
->  
-> -  propagatedBuildInputs = with python2Packages; [ msgpack gevent ];
-> -  buildPhase = "${python2Packages.python.interpreter} -O -m compileall .";
-> +  propagatedBuildInputs = with python3Packages; [
-> +    gevent msgpack base58 merkletools rsa pysocks pyasn1 websocket_client
-> +    gevent-websocket rencode bitcoinlib maxminddb pyopenssl
-
-While we're at it and since there are so many now, could you put each input on a separate line?
+Thank you all!
