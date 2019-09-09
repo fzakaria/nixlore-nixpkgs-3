@@ -1,59 +1,79 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] v4l-utils: split to multiple outputs
-Date: Mon, 09 Sep 2019 23:20:15 +0000
-Message-ID: <68389.patch.e1d57791548d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] zbar: drop pygtk support
+Date: Mon, 09 Sep 2019 23:20:16 +0000
+Message-ID: <68389.patch.da135c2704e4@nixpkgs.nixlore.dev>
 In-Reply-To: <68389@nixpkgs.nixlore.dev>
 References: <68389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68389/commits/e1d57791548dc5330d20420ffa57461f1a612ed8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68389/commits/da135c2704e405e7e576a4e394027043d9781529
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That required setting localedir to fix cycle.
-
-Also do not patch shebangs globally.
+It is deprecated and we do not actually use it anywhere
 ---
- pkgs/os-specific/linux/v4l-utils/default.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/tools/graphics/zbar/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/v4l-utils/default.nix b/pkgs/os-specific/linux/v4l-utils/default.nix
-index a688f60492a8..73db222d390c 100644
---- a/pkgs/os-specific/linux/v4l-utils/default.nix
-+++ b/pkgs/os-specific/linux/v4l-utils/default.nix
-@@ -19,14 +19,14 @@ in stdenv.mkDerivation rec {
-     sha256 = "1ng0x3wj3a1ckfd00yxa4za43xms92gdp7rdag060b7p39z7m4gf";
-   };
+diff --git a/pkgs/tools/graphics/zbar/default.nix b/pkgs/tools/graphics/zbar/default.nix
+index 116f32a701b3..74503862785f 100644
+--- a/pkgs/tools/graphics/zbar/default.nix
++++ b/pkgs/tools/graphics/zbar/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , imagemagickBig
+ , pkgconfig
+-, python2Packages
+ , perl
+ , libX11
+ , libv4l
+@@ -17,14 +16,11 @@
+ , enableDbus ? stdenv.isLinux
+ }:
  
--  outputs = [ "out" "dev" ];
-+  outputs = [ "out" ] ++ lib.optional withUtils "lib" ++ [ "dev" ];
+-let
+-  inherit (python2Packages) pygtk python;
+-in
+ stdenv.mkDerivation rec {
+   pname = "zbar";
+   version = "0.23";
  
--  configureFlags =
--    if withUtils then [
--      "--with-udevdir=${placeholder "out"}/lib/udev"
--    ] else [
--      "--disable-v4l-utils"
--    ];
-+  configureFlags = (if withUtils then [
-+    "--with-localedir=${placeholder "lib"}/share/locale"
-+    "--with-udevdir=${placeholder "out"}/lib/udev"
-+  ] else [
-+    "--disable-v4l-utils"
-+  ]);
+-  outputs = [ "out" "py" "lib" "dev" "doc" "man" ];
++  outputs = [ "out" "lib" "dev" "doc" "man" ];
  
-   postFixup = ''
-     # Create symlink for V4l1 compatibility
-@@ -39,10 +39,8 @@ in stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "mchehab";
+@@ -42,8 +38,6 @@ stdenv.mkDerivation rec {
  
-   propagatedBuildInputs = [ libjpeg ];
+   buildInputs = [
+     imagemagickBig
+-    python
+-    pygtk
+     perl
+     libX11
+   ] ++ lib.optionals enableDbus [
+@@ -55,7 +49,9 @@ stdenv.mkDerivation rec {
+     qt5.qtx11extras
+   ];
  
--  NIX_CFLAGS_COMPILE = lib.optional withQt "-std=c++11";
+-  configureFlags = (if enableDbus then [
++  configureFlags = [
++    "--without-python"
++  ] ++ (if enableDbus then [
+     "--with-dbusconfdir=${placeholder "out"}/etc"
+   ] else [
+     "--without-dbus"
+@@ -65,11 +61,6 @@ stdenv.mkDerivation rec {
+     "--without-qt"
+   ];
+ 
+-  makeFlags = [
+-    "pyexecdir=${placeholder "py"}/${python.sitePackages}"
+-    "pythondir=${placeholder "py"}/${python.sitePackages}"
+-  ];
 -
-   postPatch = ''
--    patchShebangs .
-+    patchShebangs utils/cec-ctl/msg2ctl.pl
-   '';
- 
-   meta = with stdenv.lib; {
+   meta = with lib; {
+     description = "Bar code reader";
+     longDescription = ''
