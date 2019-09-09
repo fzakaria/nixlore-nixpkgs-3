@@ -1,47 +1,34 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] nixos/networkd: continue supporting 99-main with wildcard interface match
-Date: Mon, 09 Sep 2019 06:15:33 +0000
-Message-ID: <68339.patch.2b605e96c289@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] nixos/tests/login: fix the seat test by loading sound drivers
+Date: Mon, 09 Sep 2019 06:15:34 +0000
+Message-ID: <68339.patch.f59b4cb8d545@nixpkgs.nixlore.dev>
 In-Reply-To: <68339@nixpkgs.nixlore.dev>
 References: <68339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68339/commits/2b605e96c289b5f43fc31f3c177d6622a2767142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68339/commits/f59b4cb8d545d3bb1bd954f9e3267cb7ebec3557
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With systemd version 243 network units with empty match block will
-generate warnigs. The reasoning seems to be that the intended behaviour
-is hard to infere. Being explicit about really meaning any interface is
-the reasonable thing here.
-
-We want to get rid of this mechanism in the long run but as long as we
-do not have a replacement we should stick with it and keep it in
-reasonable good shape.
+It turned out that /dev/snd/* always exists even if there are no sound
+drivers loaded at all. Loading `snd` and `snd_timer` fixes that
+situation. It is probably fair to assume someone that wants to use sound
+also enables that in the NixOS configuration.
 ---
- nixos/modules/tasks/network-interfaces-systemd.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ nixos/tests/login.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index f5a593211efc..34e270667151 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -72,7 +72,15 @@ in
-           };
-       in mkMerge [ {
-         enable = true;
--        networks."99-main" = genericNetwork mkDefault;
-+        networks."99-main" = (genericNetwork mkDefault) // {
-+          # We keep the "broken" behaviour of applying this to all interfaces.
-+          # In general we want to get rid of this workaround but there hasn't
-+          # been any work on that.
-+          # See the following issues for details:
-+          # - https://github.com/NixOS/nixpkgs/issues/18962
-+          # - https://github.com/NixOS/nixpkgs/issues/61629
-+          matchConfig = mkDefault { Name = "*"; };
-+        };
-       }
-       (mkMerge (forEach interfaces (i: {
-         netdevs = mkIf i.virtual ({
+diff --git a/nixos/tests/login.nix b/nixos/tests/login.nix
+index 9844ad492e88..2a7c063d3033 100644
+--- a/nixos/tests/login.nix
++++ b/nixos/tests/login.nix
+@@ -9,6 +9,7 @@ import ./make-test.nix ({ pkgs, latestKernel ? false, ... }:
+   machine =
+     { pkgs, lib, ... }:
+     { boot.kernelPackages = lib.mkIf latestKernel pkgs.linuxPackages_latest;
++      sound.enable = true; # needed for the factl test, /dev/snd/* exists without them but udev doesn't care then
+     };
+ 
+   testScript =
