@@ -1,15 +1,24 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 4.0.0 -> 4.1.0
-Date: Mon, 09 Sep 2019 15:36:37 +0000
-Message-ID: <66775.merged.1568043397@nixpkgs.nixlore.dev>
-In-Reply-To: <66775@nixpkgs.nixlore.dev>
-References: <66775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Enable work variant firewall with iptables-compat
+Date: Mon, 09 Sep 2019 16:50:18 +0000
+Message-ID: <66953.rc322346351@nixpkgs.nixlore.dev>
+In-Reply-To: <66953.patch.88c5b206066d@nixpkgs.nixlore.dev>
+References: <66953@nixpkgs.nixlore.dev> <66953.patch.88c5b206066d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66775
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953#discussion_r322346351
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 404caba16b7a5da716a133f00f7432a83c5804bc.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15629,7 +15629,9 @@ in
+>  
+>    iputils = callPackage ../os-specific/linux/iputils { };
+>  
+> -  iptables = callPackage ../os-specific/linux/iptables { };
+> +  iptables = iptables-legacy;
+> +  iptables-legacy = callPackage ../os-specific/linux/iptables { };
+
+I would not call it `legacy` because the current iptables seems no where near deprecation at the moment.
