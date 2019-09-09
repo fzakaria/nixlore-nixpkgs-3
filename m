@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bukubrow: 2.4.0 -> 5.0.0
-Date: Mon, 09 Sep 2019 00:21:19 +0000
-Message-ID: <65489.c529260689@nixpkgs.nixlore.dev>
-In-Reply-To: <65489@nixpkgs.nixlore.dev>
-References: <65489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: update packages
+Date: Mon, 09 Sep 2019 07:03:21 +0000
+Message-ID: <65222.c529327819@nixpkgs.nixlore.dev>
+In-Reply-To: <65222@nixpkgs.nixlore.dev>
+References: <65222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65489#issuecomment-529260689
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65222#issuecomment-529327819
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+Rebased PR
