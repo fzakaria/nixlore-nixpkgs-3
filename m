@@ -1,49 +1,39 @@
-From: "toonn" <toonn@toonn.io>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] toxvpn: 2018-04-07 -> 2019-09-09
-Date: Mon, 09 Sep 2019 17:27:25 +0000
-Message-ID: <68367.patch.5acfae828534@nixpkgs.nixlore.dev>
-In-Reply-To: <68367@nixpkgs.nixlore.dev>
-References: <68367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/toxvpn: Fix typo in option description
+Date: Mon, 09 Sep 2019 17:33:43 +0000
+Message-ID: <68368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68367/commits/5acfae828534cacd217306df0c1cc4f46e0d3795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68368
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added myself as maintainer for problems related to mac OS.
----
- pkgs/tools/networking/toxvpn/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/toxvpn/default.nix b/pkgs/tools/networking/toxvpn/default.nix
-index fed7eccdf481..e4faa5e30f4a 100644
---- a/pkgs/tools/networking/toxvpn/default.nix
-+++ b/pkgs/tools/networking/toxvpn/default.nix
-@@ -5,13 +5,13 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation {
--  name = "toxvpn-2018-04-17";
-+  name = "toxvpn-2019-09-09";
- 
-   src = fetchFromGitHub {
-     owner  = "cleverca22";
-     repo   = "toxvpn";
--    rev    = "dc766f98888f500ea51f002f59007eac3f3a0a06";
--    sha256 = "19br3fmrdm45fvymj9kvwikkn8m657yd5fkhx6grv35ckrj83mxz";
-+    rev    = "45083dec172ce167f7ed84d571ec2822ebe4d51a";
-+    sha256 = "193crarrx6q0zd2p6dn67pzv8kngwi440zm1y54njgcz0v3fpxmb";
-   };
- 
-   buildInputs = [ libtoxcore nlohmann_json libsodium zeromq ]
-@@ -27,7 +27,7 @@ stdenv.mkDerivation {
-     description = "A powerful tool that allows one to make tunneled point to point connections over Tox";
-     homepage    = https://github.com/cleverca22/toxvpn;
-     license     = licenses.gpl3;
--    maintainers = with maintainers; [ cleverca22 obadz ];
-+    maintainers = with maintainers; [ cleverca22 obadz toonn ];
-     platforms   = platforms.linux ++ platforms.darwin;
-   };
- }
+Small typo in option description.
+
+###### Things done
+
+Changed "automacally" to "automatically".
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68368
+base-commit: 2c70240e843a2572693e6d9b9ebba9f34c6af56c
