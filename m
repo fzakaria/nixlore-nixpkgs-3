@@ -1,16 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] services.xserver.extraLayouts fixes
-Date: Mon, 09 Sep 2019 08:21:09 +0000
-Message-ID: <68310.c529352898@nixpkgs.nixlore.dev>
-In-Reply-To: <68310@nixpkgs.nixlore.dev>
-References: <68310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ociTools: fixing outdated documentation
+Date: Mon, 09 Sep 2019 08:25:31 +0000
+Message-ID: <68345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68310#issuecomment-529352898
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68345
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like only one x86_64-linux worker is available?
-https://monitoring.nix.ci/d/000000002/ofborg?orgId=1&from=1568013635984&to=1568017235984&panelId=8&fullscreen
+The documentation was out of date because of last-minute changes to
+the `ociTools` API. This should probably be backported to stable to
+not confuse everybody ;)
+
+(I guess that means I also PR to `staging-next`?)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @alyssais @edef1c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68345
+base-commit: c8c04bc96ce799f0ef10239e521f52c749c1a70a
