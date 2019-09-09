@@ -1,24 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-pi: fix qt wrapper
-Date: Mon, 09 Sep 2019 14:14:12 +0000
-Message-ID: <68309.rc322265598@nixpkgs.nixlore.dev>
-In-Reply-To: <68309.rc322014033@nixpkgs.nixlore.dev>
-References: <68309@nixpkgs.nixlore.dev> <68309.rc322014033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving_protobuf: init at 2.7
+Date: Mon, 09 Sep 2019 14:18:41 +0000
+Message-ID: <68304.rc322268138@nixpkgs.nixlore.dev>
+In-Reply-To: <68304.patch.07f030790169@nixpkgs.nixlore.dev>
+References: <68304@nixpkgs.nixlore.dev> <68304.patch.07f030790169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68309#discussion_r322265598
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68304#discussion_r322268138
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sonic-pi/default.nix b/pkgs/applications/audio/sonic-pi/default.nix
-> @@ -30,6 +30,8 @@ in stdenv.mkDerivation rec {
->      sha256 = "0gi4a73szaa8iz5q1gxgpsnyvhhghcfqm6bfwwxbix4m5csbfgh9";
->    };
->  
-> +  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+> diff --git a/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, fetchFromGitHub, buildDunePackage, cppo, ppx_tools, ppx_deriving
+> +, ppxfind, opaline }:
 
-> Unfortunately the wrapQtAppsHook only wraps ELF files and $out/bin/sonic-pi is a shell script. So I still had to manually wrap the "binary" with in fixup.
-
-Correct, and I actually updated the docs to mention this.https://github.com/NixOS/nixpkgs/commit/d10639517127cee2c9bf96f899b3db77edbfd9c3. Think the link I gave was an old build of the unstable manual.
+The `opaline` argument is never used.
