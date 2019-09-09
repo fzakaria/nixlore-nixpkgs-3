@@ -1,15 +1,19 @@
-From: "red-hood" <red-hood@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Google cloud sdk pythonenv
-Date: Mon, 09 Sep 2019 11:06:35 +0000
-Message-ID: <68348.c529419831@nixpkgs.nixlore.dev>
-In-Reply-To: <68348@nixpkgs.nixlore.dev>
-References: <68348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parity, parity-beta: update cargoSha256 hashes
+Date: Mon, 09 Sep 2019 11:08:37 +0000
+Message-ID: <68336.r285432600@nixpkgs.nixlore.dev>
+In-Reply-To: <68336@nixpkgs.nixlore.dev>
+References: <68336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68348#issuecomment-529419831
-X-GitHub-Login: red-hood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68336#pullrequestreview-285432600
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Creating signed URLs with gsutil works for me now with the changes in this PR. Thank you! I did not observer any regressions so far.
+Approved.
+
+Builds fine on NixOS.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
