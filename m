@@ -1,30 +1,15 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gixy: fix error - no module named pkg_resources
-Date: Mon, 09 Sep 2019 08:01:40 +0000
-Message-ID: <68344.patch.8af0412e9094@nixpkgs.nixlore.dev>
-In-Reply-To: <68344@nixpkgs.nixlore.dev>
-References: <68344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Staging next with systemd 243
+Date: Mon, 09 Sep 2019 08:02:21 +0000
+Message-ID: <68339.merged.1568016141@nixpkgs.nixlore.dev>
+In-Reply-To: <68339@nixpkgs.nixlore.dev>
+References: <68339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68344/commits/8af0412e9094acf7d7501175821b40743732f0f9
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68339
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/gixy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/admin/gixy/default.nix b/pkgs/tools/admin/gixy/default.nix
-index ab5aad6d68cd..bbec64c0aee9 100644
---- a/pkgs/tools/admin/gixy/default.nix
-+++ b/pkgs/tools/admin/gixy/default.nix
-@@ -25,6 +25,7 @@ python.pkgs.buildPythonApplication rec {
-     pyparsing
-     jinja2
-     nose
-+    setuptools
-     six
-   ];
- 
+Merged into master as 0107ee8c322e57cdb2ebcc1c9c4286ff7db53d5c.
