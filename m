@@ -1,47 +1,38 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kexectools: fix build on i686
-Date: Mon, 09 Sep 2019 20:45:28 +0000
-Message-ID: <68380.patch.fdc15bb40c87@nixpkgs.nixlore.dev>
-In-Reply-To: <68380@nixpkgs.nixlore.dev>
-References: <68380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oracle-instantclient: 18.1.0.0.0 -> 19.3.0.0.0 (x86_64-darwin)
+Date: Mon, 09 Sep 2019 20:46:57 +0000
+Message-ID: <68381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68380/commits/fdc15bb40c87600bc1812b753d5cbe682cd65936
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68381
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/99957229
-See: https://src.fedoraproject.org/rpms/kexec-tools/c/cb1e5463b5298b064e9b6c86ad6fe3505fec9298
----
- pkgs/os-specific/linux/kexectools/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+macos binaries are available without having to login, so we can also
+remove the `requireFile` fetcher.
 
-diff --git a/pkgs/os-specific/linux/kexectools/default.nix b/pkgs/os-specific/linux/kexectools/default.nix
-index 3d3215e6b4bf..4e9007c73625 100644
---- a/pkgs/os-specific/linux/kexectools/default.nix
-+++ b/pkgs/os-specific/linux/kexectools/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPackages, fetchurl, zlib }:
-+{ stdenv, buildPackages, fetchurl, zlib, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "kexec-tools";
-@@ -18,6 +18,16 @@ stdenv.mkDerivation rec {
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   buildInputs = [ zlib ];
- 
-+  patches = [
-+    # fix build on i686
-+    # See: https://src.fedoraproject.org/rpms/kexec-tools/c/cb1e5463b5298b064e9b6c86ad6fe3505fec9298
-+    (fetchpatch {
-+      name = "kexec-tools-2.0.20-fix-broken-multiboot2-buliding-for-i386.patch";
-+      url = "https://src.fedoraproject.org/rpms/kexec-tools/raw/cb1e5463b5298b064e9b6c86ad6fe3505fec9298/f/kexec-tools-2.0.20-fix-broken-multiboot2-buliding-for-i386.patch";
-+      sha256 = "1kzmcsbhwfdgxlc5s88ir0n494phww1j16yk0z42x09qlkxxkg0l";
-+    })
-+  ];
-+
-   meta = with stdenv.lib; {
-     homepage = http://horms.net/projects/kexec/kexec-tools;
-     description = "Tools related to the kexec Linux feature";
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @cjbj
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68381
+base-commit: 471ba8e2e635995b3445e61895f3b78638e7ffbd
