@@ -1,23 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: 5.2-rc7 -> 5.3-rc8
-Date: Mon, 09 Sep 2019 14:14:19 +0000
-Message-ID: <67111.c529495283@nixpkgs.nixlore.dev>
-In-Reply-To: <67111@nixpkgs.nixlore.dev>
-References: <67111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/desktop-managers/xterm: Disable by default
+Date: Mon, 09 Sep 2019 15:31:02 +0000
+Message-ID: <67355.c529534110@nixpkgs.nixlore.dev>
+In-Reply-To: <67355@nixpkgs.nixlore.dev>
+References: <67355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67111#issuecomment-529495283
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67355#issuecomment-529534110
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW 5.3-rc8 was released yesterday: https://lwn.net/Articles/798743/
-
-On Mon, 09 Sep 2019 06:24:37 -0700, Tim Steinbach <notifications@github.com> wrote:
-> I am going to merge this once the tests pass
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/67111#issuecomment-529472618Non-text part: text/html
+It appears that this PR has broken my laptop in the sense that I can no longer log in at all (https://github.com/NixOS/nixpkgs/issues/68360). Since I use neither Gnome nor KDE, xterm is my only session type!
