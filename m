@@ -1,39 +1,52 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] pythonPackages.lmdb: fix build
-Date: Mon, 09 Sep 2019 15:10:14 +0000
-Message-ID: <68359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.lmdb: fix build
+Date: Mon, 09 Sep 2019 15:10:15 +0000
+Message-ID: <68359.patch.fe40168bc0ac@nixpkgs.nixlore.dev>
+In-Reply-To: <68359@nixpkgs.nixlore.dev>
+References: <68359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68359/commits/fe40168bc0ac563ed044505c7b6b455b5fe8f717
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This fixes:
 
-Backport #68358
+pythonCatchConflictsPhase
+Found duplicated packages in closure for dependency 'lmdb':
+  lmdb 0.97 (/build/lmdb-0.97)
+  lmdb 0.97 (/nix/store/js0iimri6y9yqgfc111jzp3mrv5ic9cj-python3.7-lmdb-0.97/lib/python3.7/site-packages)
 
-###### Things done
+Package duplicates found in closure, see above. Usually this happens if two packages depend on different version of the same dependency.
+builder for '/nix/store/9bcn2m3r5v8slmpj31hxw05j906qgl5l-python3.7-lmdb-0.97.drv' failed with exit code 1
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+This was probably broken by https://github.com/NixOS/nixpkgs/commit/f7e28bf5d8181926e600a222cb70180519d09726
 
-###### Notify maintainers
-
-cc @
-
-committer @worldofpeace
-
+(cherry picked from commit 39d0c9693eeade81d11c6219741668df4930ba5b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68359
-base-commit: 10e61bf5be57736035ec7a804cb0bf3d083bf2cf
+ pkgs/development/python-modules/lmdb/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lmdb/default.nix b/pkgs/development/python-modules/lmdb/default.nix
+index 4f090d73e60f..13adad603d10 100644
+--- a/pkgs/development/python-modules/lmdb/default.nix
++++ b/pkgs/development/python-modules/lmdb/default.nix
+@@ -16,7 +16,6 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ pytest cffi ];
+   checkPhase = ''
+-    export PYTHONPATH=.:$PYTHONPATH
+     py.test
+   '';
+ 
+@@ -24,7 +23,7 @@ buildPythonPackage rec {
+     description = "Universal Python binding for the LMDB 'Lightning' Database";
+     homepage = "https://github.com/dw/py-lmdb";
+     license = licenses.openldap;
+-    maintainers = with maintainers; [ copumpkin ];
++    maintainers = with maintainers; [ copumpkin ivan ];
+   };
+ 
+ }
