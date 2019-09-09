@@ -1,54 +1,44 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qscintilla: Use both .so and _qt5.so suffix
-Date: Mon, 09 Sep 2019 20:02:33 +0000
-Message-ID: <68375.patch.4bf49d94179a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.qscintilla-qt5: fix build
+Date: Mon, 09 Sep 2019 20:02:34 +0000
+Message-ID: <68375.patch.edc638c4b77d@nixpkgs.nixlore.dev>
 In-Reply-To: <68375@nixpkgs.nixlore.dev>
 References: <68375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68375/commits/4bf49d94179ad2378f50ba54138343fecb75e446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68375/commits/edc638c4b77d946900c39aedce6b633ad56ca60e
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure that the both libqscintilla2_qt5.so and libqscintilla2.so are
-present in `$out/lib` so all the dependant packages can find the most
-appropriate library (some except the empty suffix, such as
-sqlitebrowser, other expect the _qt5 suffix such as
-python3Packages.qscintilla-qt5).
-
-The mechanism would also work work for qt4 build, but it is broken at
-the moment.
-
-Also make sure python*Packages.qscintilla* are up to date
 ---
- pkgs/development/libraries/qscintilla/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../development/python-modules/qscintilla-qt5/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/qscintilla/default.nix b/pkgs/development/libraries/qscintilla/default.nix
-index c75f324bf26e..33e57a682b97 100644
---- a/pkgs/development/libraries/qscintilla/default.nix
-+++ b/pkgs/development/libraries/qscintilla/default.nix
-@@ -34,15 +34,16 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/qscintilla-qt5/default.nix b/pkgs/development/python-modules/qscintilla-qt5/default.nix
+index e8076db60534..06475c09ca8b 100644
+--- a/pkgs/development/python-modules/qscintilla-qt5/default.nix
++++ b/pkgs/development/python-modules/qscintilla-qt5/default.nix
+@@ -15,6 +15,13 @@ buildPythonPackage {
+   buildInputs = [ qscintilla ];
+   propagatedBuildInputs = [ pyqt5 ];
  
-   patches = lib.optional (stdenv.isDarwin && withQt5) [ xcodePatch ];
- 
-+  # Make sure that libqscintilla2.so is available in $out/lib since it is expected
-+  # by some packages such as sqlitebrowser
-+  postFixup = ''
-+    ln -s $out/lib/libqscintilla2_qt?.so $out/lib/libqscintilla2.so
++  postPatch = ''
++    substituteInPlace Python/configure.py \
++      --replace \
++      "target_config.py_module_dir" \
++      "'$out/${python.sitePackages}'"
 +  '';
 +
-   enableParallelBuilding = true;
- 
--  # By default qscintilla will name the library with a qt version suffix which
--  # confuses the crap out of sqlitebrowser and possibly others so we simply
--  # strip the suffix as we don't need it and the various FindQScintilla.cmake
--  # files floating around *should* look for the un-suffixed version.
-   postPatch = ''
-     substituteInPlace qscintilla.pro \
--      --replace '_qt$''${QT_MAJOR_VERSION}'   "" \
-       --replace '$$[QT_INSTALL_LIBS]'         $out/lib \
-       --replace '$$[QT_INSTALL_HEADERS]'      $out/include \
-       --replace '$$[QT_INSTALL_TRANSLATIONS]' $out/translations \
+   preConfigure = ''
+     mkdir -p $out
+     lndir ${pyqt5} $out
+@@ -26,6 +33,7 @@ buildPythonPackage {
+       --stubsdir=$out/${python.sitePackages}/PyQt5 \
+       --apidir=$out/api/${python.libPrefix} \
+       --qsci-incdir=${qscintilla}/include \
++      --qsci-featuresdir=${qscintilla}/mkspecs/features \
+       --qsci-libdir=${qscintilla}/lib \
+       --pyqt-sipdir=${pyqt5}/share/sip/PyQt5 \
+       --qsci-sipdir=$out/share/sip/PyQt5 \
