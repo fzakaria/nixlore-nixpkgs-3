@@ -1,36 +1,90 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] Multiple buildkite agent support
-Date: Mon, 09 Sep 2019 20:31:21 +0000
-Message-ID: <68378@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] services/buildkite-agent: update service for buildkite 3
+Date: Mon, 09 Sep 2019 20:31:22 +0000
+Message-ID: <68378.patch.3d2253bdf270@nixpkgs.nixlore.dev>
+In-Reply-To: <68378@nixpkgs.nixlore.dev>
+References: <68378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378/commits/3d2253bdf270708935494739fb921e94d02542e4
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a follow-up of #59358. On top of what's in there, I adressed the requested changes, got rid of `PermissionsStartOnly` and `dataDir`, and added a NixOS VM test testing the ssh key setup (I can't test connecting to buildkite itself, obviously).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @zimbatm @adisbladis @Lucus16 @rvl @kirelagin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68378
-base-commit: 9434030725e01afc4b8043fd5dd345ac7f7acfab
+ .../buildkite-agent.nix                       | 29 ++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+index 12cc3d2b1ccc..5b61f91520d5 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+@@ -93,6 +93,16 @@ in
+         '';
+       };
+ 
++      extraSetup = mkOption {
++        type = types.lines;
++        default = "";
++        example = "touch /var/lib/buildkite-agent/test";
++        description = ''
++          Extra commands to execute (as root) while setting up the buildkite dir and config.
++          The directory ownership will be fixed up afterwards.
++        '';
++      };
++
+       openssh =
+         { privateKeyPath = mkOption {
+             type = types.path;
+@@ -181,6 +191,14 @@ in
+           instead.
+         '';
+       };
++
++      shell = mkOption {
++        type = types.string;
++        default = "${pkgs.bash}/bin/bash -e -c";
++        description = ''
++          Command that buildkite-agent 3 will execute when it spawns a shell.
++        '';
++      };
+     };
+   };
+ 
+@@ -203,10 +221,12 @@ in
+         environment = config.networking.proxy.envVars // {
+           HOME = cfg.dataDir;
+           NIX_REMOTE = "daemon";
++          BUILDKITE_SHELL = cfg.shell;
+         };
+ 
+         ## NB: maximum care is taken so that secrets (ssh keys and the CI token)
+         ##     don't end up in the Nix store.
++        ## This preStart script runs as root
+         preStart = let
+           sshDir = "${cfg.dataDir}/.ssh";
+         in
+@@ -224,14 +244,21 @@ in
+             hooks-path="${cfg.hooksPath}"
+             ${cfg.extraConfig}
+             EOF
++            ${cfg.extraSetup}
++            chown -R buildkite-agent ${cfg.dataDir}
+           '';
+ 
+         serviceConfig =
+-          { ExecStart = "${pkgs.buildkite-agent}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
++          { ExecStart = "${cfg.package}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
+             User = "buildkite-agent";
+             RestartSec = 5;
+             Restart = "on-failure";
+             TimeoutSec = 10;
++            # set a long timeout to give buildkite-agent a chance to finish current builds
++            TimeoutStopSec = "2 min";
++            KillMode = "mixed";
++            # run the preStart script as root
++            PermissionsStartOnly = true;
+           };
+       };
+ 
