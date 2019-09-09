@@ -1,30 +1,25 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wifi-password: init at 0.1.0
-Date: Mon, 09 Sep 2019 19:56:14 +0000
-Message-ID: <68373.rc322425431@nixpkgs.nixlore.dev>
-In-Reply-To: <68373.patch.6d7862505070@nixpkgs.nixlore.dev>
-References: <68373@nixpkgs.nixlore.dev> <68373.patch.6d7862505070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: propagate setuptools
+Date: Mon, 09 Sep 2019 20:01:14 +0000
+Message-ID: <68314.c529641775@nixpkgs.nixlore.dev>
+In-Reply-To: <68314@nixpkgs.nixlore.dev>
+References: <68314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68373#discussion_r322425431
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68314#issuecomment-529641775
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/wifi-password/default.nix b/pkgs/os-specific/darwin/wifi-password/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    homepage = https://github.com/rauchg/wifi-password;
-> +    description = "Get the password of the wifi you're on";
-> +    platforms = stdenv.lib.platforms.darwin;
-> +    license = stdenv.lib.licenses.mit;
-> +    maintainer = stdenv.lib.maintainers.nikitavoloboev;
-
-```suggestion
-    maintainers = [ stdenv.lib.maintainers.nikitavoloboev ];
+Noticed that this broke `fwupd` (which breaks gnome3 tests).
+It runs a script during build and we expected setuptools to be available
 ```
-maintainers should be a list, iirc.
+FAILED: libfwupd/fwupd.map
+/build/fwupd-1.2.10/libfwupd/generate-version-script.py LIBFWUPD libfwupd/Fwupd-2.0.gir libfwupd/fwupd.map
+Traceback (most recent call last):
+  File "/build/fwupd-1.2.10/libfwupd/generate-version-script.py", line 11, in <module>
+    from pkg_resources import parse_version
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+Adding `setuptools` would be proper, but I'm betting this assumption could be made often.
