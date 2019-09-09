@@ -1,19 +1,17 @@
-From: "jonasnick" <jonasnick@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylightning: init at 0.0.7.3
-Date: Mon, 09 Sep 2019 11:37:16 +0000
-Message-ID: <68311.r285445372@nixpkgs.nixlore.dev>
-In-Reply-To: <68311@nixpkgs.nixlore.dev>
-References: <68311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] pulseaudio: build with meson
+Date: Mon, 09 Sep 2019 11:40:52 +0000
+Message-ID: <68313.c529431722@nixpkgs.nixlore.dev>
+In-Reply-To: <68313@nixpkgs.nixlore.dev>
+References: <68313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68311#pullrequestreview-285445372
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68313#issuecomment-529431722
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-0cb04c9b4f93622ebf98b564e5dc1dbd07576d05 works for me. Fwiw, we've been using a very similar package in nix-bitcoin for a while now (https://github.com/fort-nix/nix-bitcoin/blob/master/pkgs/pylightning/default.nix) and having it in the nixpkgs would be preferred.
-
-Reviewed-by: jonasnick <jonasnick@users.noreply.github.com>
+This is what fedora did to fix it
+* https://src.fedoraproject.org/rpms/qt5-qtwebengine/c/4be2cf030b67b001b3fc7b733723ea12143f5c2a?branch=master
+* https://src.fedoraproject.org/rpms/qt5-qtwebengine/c/d26d4f2572e5db0b5462d8cb5feba2221d420f10?branch=master
