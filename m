@@ -1,21 +1,37 @@
-From: "simonchatts" <simonchatts@users.noreply.github.com>
+From: "nikivdev" <nikivdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.sanic: 19.3.1 -> 19.6.3 (and fix websockets and other issues)
+Subject: [PATCH 0/2] wifi-password: init at 0.1.0
 Date: Mon, 09 Sep 2019 19:37:34 +0000
-Message-ID: <68321.c529633084@nixpkgs.nixlore.dev>
-In-Reply-To: <68321@nixpkgs.nixlore.dev>
-References: <68321@nixpkgs.nixlore.dev>
+Message-ID: <68373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68321#issuecomment-529633084
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68373
+X-GitHub-Login: nikivdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I've updated sanic to the latest release. This required several other cascading changes:
+###### Motivation for this change
 
- - The newer version of `sanic` now depends on `requests-async`, which in turn depends on `httpcore`. These aren't in nixpkgs, but they are also marked as deprecated by their author. So rather than introduce an already-dying maintenance burden, I've declared them just as local packages within `sanic`.
- - The `h11` Python package in the dependency graph was already broken for Python 3, so fixed that (by applying a one-line patch from their repo that has yet to be released).
- - The `uvicorn` framework is used for `sanic` testing, and this was pinned to an old version of `uvloop`. I've updated this, and tested with all the other packages that depend on `uvicorn` (edit: this is `fastapi` and `starlette` as well as `sanic`, where I tested a minimal web server for each).
+Package I use.
 
-I've tested the result on both nixos and macOS, and everything looks good so far.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @zimbatm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68373
+base-commit: 43d4d45d85c7ed968228ca285e29af4db77f7834
