@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] LTS Haskell 14.0
-Date: Sun, 08 Sep 2019 21:53:27 +0000
-Message-ID: <66468.c529245165@nixpkgs.nixlore.dev>
-In-Reply-To: <66468@nixpkgs.nixlore.dev>
-References: <66468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.gtimelog: 0.9.1 -> unstable-2020-05-16
+Date: Mon, 09 Sep 2019 08:08:00 +0000
+Message-ID: <66332.c529348309@nixpkgs.nixlore.dev>
+In-Reply-To: <66332@nixpkgs.nixlore.dev>
+References: <66332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66468#issuecomment-529245165
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66332#issuecomment-529348309
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-were-thousands-of-hackage-packages-marked-as-broken/3958/5
+I have updated the PR to the most recent commit of the gtimelog repository. Furthermore, I rebased my PR branch to not conflict with the current master after 72e7d569a7157e6d1a541dc87f07c1843feb3350.
