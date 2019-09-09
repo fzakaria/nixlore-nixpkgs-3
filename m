@@ -1,57 +1,30 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] nixos/buildkite-agents: move mkRemovedOptionModule for old module to imports
-Date: Mon, 09 Sep 2019 20:31:34 +0000
-Message-ID: <68378.patch.8d69a9d425f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] buildkite-agent2: provide `throw` for removed attribute
+Date: Mon, 09 Sep 2019 20:31:35 +0000
+Message-ID: <68378.patch.28e8b235f43a@nixpkgs.nixlore.dev>
 In-Reply-To: <68378@nixpkgs.nixlore.dev>
 References: <68378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378/commits/8d69a9d425f69fdc41ac0c3b2a918d39e46688ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378/commits/28e8b235f43a725fd236b84c60137dee9e70e30f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/rename.nix                                    | 3 ---
- .../services/continuous-integration/buildkite-agents.nix    | 6 +++++-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 701f7c8faab9..d1303f90ad8d 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -273,9 +273,6 @@ with lib;
-     (mkRenamedOptionModule [ "networking" "extraResolvconfConf" ] [ "networking" "resolvconf" "extraConfig" ])
-     (mkRenamedOptionModule [ "networking" "resolvconfOptions" ] [ "networking" "resolvconf" "extraOptions" ])
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9de286369e04..33a707280bd8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9249,6 +9249,7 @@ in
+   buck = callPackage ../development/tools/build-managers/buck { };
  
--    # Buildkite Agent
--    (mkRemovedOptionModule [ "services" "buildkite-agent"] "services.buildkite-agent has been moved to an attribute set at services.buildkite-agents")
--
-     # Redshift
-     (mkChangedOptionModule [ "services" "redshift" "latitude" ] [ "location" "latitude" ]
-       (config:
-diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-index 50e68f430e7a..168e025d1e45 100644
---- a/nixos/modules/services/continuous-integration/buildkite-agents.nix
-+++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-@@ -29,7 +29,7 @@ let
-     ${concatStringsSep "\n" (mapAttrsToList mkHookEntry (filterAttrs (n: v: v != null) cfg.hooks))}
-   '';
+   buildkite-agent = buildkite-agent3;
++  buildkite-agent2 = throw "buildkite-agent2 is not supported anymore, use buildkite-agent instead";
+   buildkite-agent3 = callPackage ../development/tools/continuous-integration/buildkite-agent { };
  
--  buildkiteOptions =  { name ? "", config, ... }:
-+  buildkiteOptions = { name ? "", config, ... }:
-   { options = {
-       enable = mkOption {
-         default = true;
-@@ -208,6 +208,10 @@ let
-   enabledAgents = lib.filterAttrs (n: v: v.enable) cfg;
-   mapAgents = function: lib.mkMerge (lib.mapAttrsToList function enabledAgents);
- in {
-+  imports = [
-+    (mkRemovedOptionModule [ "services" "buildkite-agent"] "services.buildkite-agent has been moved to an attribute set at services.buildkite-agents")
-+  ];
-+
-   options.services.buildkite-agents = mkOption {
-     type = types.attrsOf (types.submodule buildkiteOptions);
-     default = {};
+   libbpf = callPackage ../os-specific/linux/libbpf { };
