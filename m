@@ -1,36 +1,31 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdirsyncer: fix build
-Date: Mon, 09 Sep 2019 16:21:22 +0000
-Message-ID: <68364.patch.e5bbe65516dd@nixpkgs.nixlore.dev>
-In-Reply-To: <68364@nixpkgs.nixlore.dev>
-References: <68364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update: Zeronet, Init: pythonPackages: merkletools
+Date: Mon, 09 Sep 2019 16:21:48 +0000
+Message-ID: <68231.rc322334096@nixpkgs.nixlore.dev>
+In-Reply-To: <68231.rc322121879@nixpkgs.nixlore.dev>
+References: <68231@nixpkgs.nixlore.dev> <68231.rc322121879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68364/commits/e5bbe65516ddb93ee785dd46e9d3296f518c005d
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68231#discussion_r322334096
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vdirsyncer/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
+> @@ -1,19 +1,25 @@
+> [...]
+> +    sha256 = "04prgicm0yjh2klcxdgwx1mvlsxxi2bdkzfcvysvixbgq20wjvdk";
+>    };
+>  
+> -  propagatedBuildInputs = with python2Packages; [ msgpack gevent ];
+> -  buildPhase = "${python2Packages.python.interpreter} -O -m compileall .";
+> +  propagatedBuildInputs = with python3Packages; [
+> +    gevent msgpack base58 merkletools rsa pysocks pyasn1 websocket_client
+> +    gevent-websocket rencode bitcoinlib maxminddb pyopenssl
 
-diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
-index 8f79f5463e30..7ac9542c6b5f 100644
---- a/pkgs/tools/misc/vdirsyncer/default.nix
-+++ b/pkgs/tools/misc/vdirsyncer/default.nix
-@@ -38,11 +38,8 @@ python3Packages.buildPythonApplication rec {
-   checkInputs = with python3Packages; [ hypothesis pytest pytest-localserver pytest-subtesthack ];
- 
-   postPatch = ''
--    # Invalid argument: 'perform_health_check' is not a valid setting
--    substituteInPlace tests/conftest.py \
--      --replace "perform_health_check=False" ""
--    substituteInPlace tests/unit/test_repair.py \
--      --replace $'@settings(perform_health_check=False)  # Using the random module for UIDs\n' ""
-+    # see https://github.com/pimutils/vdirsyncer/pull/805
-+    substituteInPlace setup.cfg --replace --duration --durations
- 
-     # for setuptools_scm:
-     echo 'Version: ${version}' >PKG-INFO
+Well, mostly it makes diffs cleaner. I _think_ it's also the preferred style in nixpkgs, but don't take my word for that.
+
+> Is this required?
+
+nah, it's no big deal
