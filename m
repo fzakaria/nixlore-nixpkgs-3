@@ -1,25 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Enable work variant firewall with iptables-compat
-Date: Mon, 09 Sep 2019 16:51:35 +0000
-Message-ID: <66953.rc322346988@nixpkgs.nixlore.dev>
-In-Reply-To: <66953.rc319722659@nixpkgs.nixlore.dev>
-References: <66953@nixpkgs.nixlore.dev> <66953.rc319722659@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2019 16:52:23 +0000
+Message-ID: <66953.rc322347347@nixpkgs.nixlore.dev>
+In-Reply-To: <66953.patch.ffa80e75b7a9@nixpkgs.nixlore.dev>
+References: <66953@nixpkgs.nixlore.dev> <66953.patch.ffa80e75b7a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953#discussion_r322346988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953#discussion_r322347347
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15485,7 +15485,9 @@ in
+> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+> @@ -331,6 +331,16 @@ in
+>            '';
+>        };
 >  
->    iputils = callPackage ../os-specific/linux/iputils { };
->  
-> -  iptables = callPackage ../os-specific/linux/iptables { };
-> +  iptables = iptables-legacy;
-> +  iptables-legacy = callPackage ../os-specific/linux/iptables { };
-> +  iptables-compat = callPackage ../os-specific/linux/iptables { modeCompat = true; };
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.iptables;
+> +        example = pkgs.iptables-compat;
 
-I would just call this variant `iptables-nft` or `iptables-nftables` for clarity.
+I think we can reconsider using `iptables-nft` by default if `nftables` is enabled.
