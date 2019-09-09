@@ -1,27 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/moinmoin: init module
-Date: Mon, 09 Sep 2019 06:05:25 +0000
-Message-ID: <68327.rc322075142@nixpkgs.nixlore.dev>
-In-Reply-To: <68327.r285290524@nixpkgs.nixlore.dev>
-References: <68327@nixpkgs.nixlore.dev> <68327.r285290524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next that includes gcc8
+Date: Mon, 09 Sep 2019 06:09:37 +0000
+Message-ID: <68244.merged.1568009377@nixpkgs.nixlore.dev>
+In-Reply-To: <68244@nixpkgs.nixlore.dev>
+References: <68244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68327#discussion_r322075142
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/moin.nix b/nixos/modules/services/web-apps/moin.nix
-> @@ -0,0 +1,273 @@
-> [...]
-> +    };
-> +
-> +    users.groups = {
-> +      moin = {};
-> +      "${config.services.uwsgi.group}".members = mkIf isNginxUwsgi [ config.services.nginx.user ];
-> +    };
-> +
-> +    environment.systemPackages = [ moinCliWrapper ];
-
-This overrides `moin` from the `moinmoin` package. I am not sure, but I think in general it is good to avoid such global installs. But you might want to wait for @abbradar 's comments before changing this. (I do see the benefits of a 'moin' command with the right user and configuration set.)
+Merged into master as 731c82a447d916e78f31642ad757a3ce8911f1ea.
