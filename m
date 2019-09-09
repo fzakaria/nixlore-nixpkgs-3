@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/desktop-managers/xterm: Disable by default
-Date: Mon, 09 Sep 2019 15:51:11 +0000
-Message-ID: <67355.c529543824@nixpkgs.nixlore.dev>
-In-Reply-To: <67355@nixpkgs.nixlore.dev>
-References: <67355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: 5.2-rc7 -> 5.3-rc8
+Date: Mon, 09 Sep 2019 17:30:22 +0000
+Message-ID: <67111.c529584936@nixpkgs.nixlore.dev>
+In-Reply-To: <67111@nixpkgs.nixlore.dev>
+References: <67111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67355#issuecomment-529543824
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67111#issuecomment-529584936
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we use stateVersion? So it's still default, but for new people it isn't?
-Ideally we want users to enable xterm and not just rely on it being enabled default.
+@dtzWill Already included in this PR :)
