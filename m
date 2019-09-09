@@ -1,15 +1,32 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kind: 0.3.0 -> 0.5.1
-Date: Mon, 09 Sep 2019 09:53:22 +0000
-Message-ID: <68319.c529392229@nixpkgs.nixlore.dev>
-In-Reply-To: <68319@nixpkgs.nixlore.dev>
-References: <68319@nixpkgs.nixlore.dev>
+Subject: configuration ignored with emacs26
+Date: Mon, 09 Sep 2019 10:06:17 +0000
+Message-ID: <68350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68319#issuecomment-529392229
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68350
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build kind
+**Describe the bug**
+Emacs26 ignores configuration files located in home. (.emacs.d/init.el).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. update channels to last nixos-unstable
+2. install emacs26
+3. run emacs
+
+**Observed behavior**
+Default configuration is loaded.
+
+**Expected behavior**
+Configuration from `.emacs.d/init.el` is loaded.
+
+**Workaround**
+use `emacs25`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68350
