@@ -1,15 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: Enable X86_AMD_PLATFORM_DEVICE
-Date: Mon, 09 Sep 2019 13:33:23 +0000
-Message-ID: <68312.merged.1568036003@nixpkgs.nixlore.dev>
-In-Reply-To: <68312@nixpkgs.nixlore.dev>
-References: <68312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs: 0.4.21 -> 0.4.22, use Go 1.12
+Date: Mon, 09 Sep 2019 13:33:38 +0000
+Message-ID: <68159.c529476736@nixpkgs.nixlore.dev>
+In-Reply-To: <68159@nixpkgs.nixlore.dev>
+References: <68159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68312
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68159#issuecomment-529476736
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 667712abe435470d52f0b59542193fa33c37e976.
+@rvolosatovs Having the issue documented like you did should be sufficient. Thank you.
+
+@GrahamcOfBorg build ipfs
