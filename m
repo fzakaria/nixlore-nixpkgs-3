@@ -1,25 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xterm: Replace by nixos/xsession
-Date: Mon, 09 Sep 2019 21:57:48 +0000
-Message-ID: <68371.c529683386@nixpkgs.nixlore.dev>
-In-Reply-To: <68371@nixpkgs.nixlore.dev>
-References: <68371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmail: add akonadi to propagated user env
+Date: Mon, 09 Sep 2019 22:00:15 +0000
+Message-ID: <68386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68371#issuecomment-529683386
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68386
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that we'll see some users enable `xserver` without enabling a particular WM or DM. In those cases the message will help steer those the right way.
+###### Motivation for this change
 
-Though, I think there's one difference in having a wm+xterm, compared to xterm only: user friendlyness. `xterm` doesn't allow nicely launching graphical tools, as there is no wm to resize the windows. Additionally, writing in the terminal doesn't work unless your mouse hovers it. Even if the session *only* starts a fullscreen-type wm, which has some knowledge about managing windows, it ends up being more user friendly than a raw xterm.
+Kmail will not work if akonadi is not in the PATH
 
-* * *
+###### Things done
 
-```
-~/tmp/nixpkgs/nixpkgs $ nix path-info -hS ./result*
-/nix/store/4l1dm6fm5408gzxxd7jjfil5q7dd4853-twm-1.0.10            34.7M
-/nix/store/lp9hifv43iic2shsrwvg9j7512m1sdpq-matchbox-1.2          36.9M
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68386
+base-commit: 78879ae0e99a00d5abadb16c6bc1d20c517dffcf
