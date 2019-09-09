@@ -1,15 +1,25 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shades-of-gray-theme: 1.1.8 -> 1.1.9
-Date: Mon, 09 Sep 2019 06:57:50 +0000
-Message-ID: <68326.merged.1568012270@nixpkgs.nixlore.dev>
-In-Reply-To: <68326@nixpkgs.nixlore.dev>
-References: <68326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha: 2019-06-22 -> 2019-07
+Date: Mon, 09 Sep 2019 06:58:22 +0000
+Message-ID: <68325.rc322087986@nixpkgs.nixlore.dev>
+In-Reply-To: <68325.patch.3518248b49b7@nixpkgs.nixlore.dev>
+References: <68325@nixpkgs.nixlore.dev> <68325.patch.3518248b49b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68325#discussion_r322087986
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 585f30c958ac076471e42f49898838269520c9db.
+> diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
+> @@ -1,14 +1,14 @@
+>  { stdenv, fetchFromGitHub, gdk-pixbuf, librsvg, gtk-engine-murrine }:
+>  
+> -stdenv.mkDerivation {
+> +stdenv.mkDerivation rec {
+>    pname = "matcha";
+
+```suggestion
+  pname = "matcha-unstable";
+```
