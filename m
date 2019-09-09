@@ -1,24 +1,28 @@
-From: "moaxcp" <moaxcp@users.noreply.github.com>
+From: "reanimus" <reanimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micronaut init at 1.2.1
-Date: Mon, 09 Sep 2019 01:48:40 +0000
-Message-ID: <68263.rc322043061@nixpkgs.nixlore.dev>
-In-Reply-To: <68263.rc322007268@nixpkgs.nixlore.dev>
-References: <68263@nixpkgs.nixlore.dev> <68263.rc322007268@nixpkgs.nixlore.dev>
+Subject: Re: segfault in simpleTpmPk11 during ssh
+Date: Mon, 09 Sep 2019 02:20:12 +0000
+Message-ID: <68320.c529276120@nixpkgs.nixlore.dev>
+In-Reply-To: <68320@nixpkgs.nixlore.dev>
+References: <68320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68263#discussion_r322043061
-X-GitHub-Login: moaxcp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68320#issuecomment-529276120
+X-GitHub-Login: reanimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchzip, jdk, makeWrapper }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "micronaut-${version}";
-> +  version = "1.2.1";
-> +  src = fetchzip {
+I see NixOS is on Trousers 0.3.13.
 
-Ok this will take a little more time for me. Do you know why it is preferred? I have a few other packages I could fix for this issue.
+I looked at the changelog for 0.3.14 (the last release)
+```
+* TROUSERS_0_3_14
+- Changes to support OpenSSL 1.1.0
+- Removed some warnings for proper builds
+- Changes to allow building on OS X
+- Fixed memory leaks
+- Fixed failure to recognize connections from localhost over IPv6
+- Fixed for an exploitable local denial of service in tcsd
+```
+
+I imagine this is the result of using the older release with a newer OpenSSL. Maybe bump the trousers version?
