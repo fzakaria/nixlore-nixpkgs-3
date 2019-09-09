@@ -1,53 +1,37 @@
-From: "digitalsignalperson" <digitalsignalperson@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Creation date not shown in Dolphin file manager
-Date: Mon, 09 Sep 2019 02:58:59 +0000
-Message-ID: <68334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jemalloc450: disable transparent huge pages on ARM
+Date: Mon, 09 Sep 2019 03:03:50 +0000
+Message-ID: <68335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68334
-X-GitHub-Login: digitalsignalperson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68335
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-In Dolphin, adding a column for "Created" date does not show anything in the column.
+The bug I fixed in #33260 has returned now that we have a jemalloc 4 package again. This PR adds back the necessary flags to get jemalloc 4 to compile on 32-bit ARM.
 
-This is supposed to be fixed as of KDE Frameworks 5.58: 
+###### Things done
 
-> With KDE Frameworks 5.58, the Dolphin file manager and other KDE applications will finally begin displaying file creation dates/times as a long sought after feature on Linux systems. 
-(https://www.phoronix.com/scan.php?page=news_item&px=KDE-Finally-File-Creation-Times)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-KInfoCenter indicates KDE Frameworks Version 5.61.0. 
+###### Notify maintainers
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use nixos-unstable channel
-2. Enable plasma5 desktop and sddm
-
-**Expected behavior**
-Creation date should be shown. Can confirm it works as expected on an Arch Linux install since 5.58
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.69, NixOS, 19.09pre191617.4e60699fa72 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.09pre191617.4e60699fa72"`
- - channels(username): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: [ plasma5 dolphin kdeFrameworks ]
-# a list of nixos modules affected by the problem
-module:
-```
+cc @yorickvP because you added jemalloc 4.5.0
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/68334
+GitHub: https://github.com/NixOS/nixpkgs/pull/68335
+base-commit: e19054ab3cd5b7cc9a01d0efc71c8fe310541065
