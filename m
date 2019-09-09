@@ -1,37 +1,54 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qgis: 3.8.0 -> 3.8.3
-Date: Mon, 09 Sep 2019 20:02:32 +0000
-Message-ID: <68375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qscintilla: Use both .so and _qt5.so suffix
+Date: Mon, 09 Sep 2019 20:02:33 +0000
+Message-ID: <68375.patch.4bf49d94179a@nixpkgs.nixlore.dev>
+In-Reply-To: <68375@nixpkgs.nixlore.dev>
+References: <68375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68375/commits/4bf49d94179ad2378f50ba54138343fecb75e446
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Make sure that the both libqscintilla2_qt5.so and libqscintilla2.so are
+present in `$out/lib` so all the dependant packages can find the most
+appropriate library (some except the empty suffix, such as
+sqlitebrowser, other expect the _qt5 suffix such as
+python3Packages.qscintilla-qt5).
 
-This fixes build issues for `qscintilla` (good for #68361) and bumps QGis to last version.
+The mechanism would also work work for qt4 build, but it is broken at
+the moment.
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Also make sure python*Packages.qscintilla* are up to date
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68375
-base-commit: 2416faca00be7360a7009cc1b66d489803a2c523
+ pkgs/development/libraries/qscintilla/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/qscintilla/default.nix b/pkgs/development/libraries/qscintilla/default.nix
+index c75f324bf26e..33e57a682b97 100644
+--- a/pkgs/development/libraries/qscintilla/default.nix
++++ b/pkgs/development/libraries/qscintilla/default.nix
+@@ -34,15 +34,16 @@ in stdenv.mkDerivation rec {
+ 
+   patches = lib.optional (stdenv.isDarwin && withQt5) [ xcodePatch ];
+ 
++  # Make sure that libqscintilla2.so is available in $out/lib since it is expected
++  # by some packages such as sqlitebrowser
++  postFixup = ''
++    ln -s $out/lib/libqscintilla2_qt?.so $out/lib/libqscintilla2.so
++  '';
++
+   enableParallelBuilding = true;
+ 
+-  # By default qscintilla will name the library with a qt version suffix which
+-  # confuses the crap out of sqlitebrowser and possibly others so we simply
+-  # strip the suffix as we don't need it and the various FindQScintilla.cmake
+-  # files floating around *should* look for the un-suffixed version.
+   postPatch = ''
+     substituteInPlace qscintilla.pro \
+-      --replace '_qt$''${QT_MAJOR_VERSION}'   "" \
+       --replace '$$[QT_INSTALL_LIBS]'         $out/lib \
+       --replace '$$[QT_INSTALL_HEADERS]'      $out/include \
+       --replace '$$[QT_INSTALL_TRANSLATIONS]' $out/translations \
