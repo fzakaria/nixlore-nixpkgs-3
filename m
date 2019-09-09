@@ -1,66 +1,51 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] nixos/tests: add buildkite-agents test
-Date: Mon, 09 Sep 2019 20:31:36 +0000
-Message-ID: <68378.patch.384b05a81bbb@nixpkgs.nixlore.dev>
-In-Reply-To: <68378@nixpkgs.nixlore.dev>
-References: <68378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rappel: unstable-2019-07-08 -> unstable-2019-09-09
+Date: Mon, 09 Sep 2019 20:38:31 +0000
+Message-ID: <68379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378/commits/384b05a81bbb83f50d674468867131c11d437d81
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68379
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix        |  1 +
- nixos/tests/buildkite-agents.nix | 28 ++++++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 nixos/tests/buildkite-agents.nix
+###### Motivation for this change
+follow up to #68282
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 60762de76d33..2a04bef1687e 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -35,6 +35,7 @@ in
-   boot-stage1 = handleTest ./boot-stage1.nix {};
-   borgbackup = handleTest ./borgbackup.nix {};
-   buildbot = handleTest ./buildbot.nix {};
-+  buildkite-agents = handleTest ./buildkite-agents.nix {};
-   cadvisor = handleTestOn ["x86_64-linux"] ./cadvisor.nix {};
-   cassandra = handleTest ./cassandra.nix {};
-   ceph = handleTestOn ["x86_64-linux"] ./ceph.nix {};
-diff --git a/nixos/tests/buildkite-agents.nix b/nixos/tests/buildkite-agents.nix
-new file mode 100644
-index 000000000000..83ed29cb68de
---- /dev/null
-+++ b/nixos/tests/buildkite-agents.nix
-@@ -0,0 +1,28 @@
-+import ./make-test.nix ({ lib, ... } : {
-+  name = "buildkite-agents";
-+  meta = with lib.maintainers; {
-+    maintainers = [ earvstedt ];
-+  };
-+
-+  machine = { pkgs, ... }: {
-+    services.buildkite-agents = {
-+      foo = {
-+        extraConfig = "debug=true";
-+        hooks.environment = "export SECRET_VAR=`head -1 /run/keys/secret`";
-+        tokenPath = (pkgs.writeText "my-token" "1234");
-+      };
-+      bar = {
-+        sshKeyPath = (import ./ssh-keys.nix pkgs).snakeOilPrivateKey;
-+        tokenPath = (pkgs.writeText "my-token" "5678");
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    # we can't wait on the unit to start up, as we obviously can't connect to buildkite,
-+    # but we can look whether files are set up correctly
-+    $machine->waitForFile("/var/lib/buildkite-foo/buildkite-agent.cfg");
-+    $machine->waitForFile("/var/lib/buildkite-bar/buildkite-agent.cfg");
-+    $machine->waitForFile("/var/lib/buildkite-bar/.ssh/id_rsa");
-+  '';
-+})
+my linting PR got merged, https://github.com/yrp604/rappel/pull/19
+
+essentially, this just turns down the warnings that gcc7 produces when built with -Wpedantic
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Pamplemousse
+```
+$ nix path-info -Sh ./result
+/nix/store/qg4szna1xqydaxn2vxd7yjl0hggh84hz-rappel-unstable-2019-07-08    33.9M
+$ nix path-info -Sh ./result
+/nix/store/p024r8w4wwhgkzrfy3zl52cg8xm2ak2v-rappel-unstable-2019-09-09    34.0M
+```
+```
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/68379
+1 package were build:
+rappel
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68379
+base-commit: 00d419c3624782e7a0e38440f61d51addbad2ed2
