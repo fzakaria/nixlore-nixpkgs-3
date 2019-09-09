@@ -1,16 +1,16 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk8: replacing jre symlinking with copy
-Date: Mon, 09 Sep 2019 21:28:00 +0000
-Message-ID: <68382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk8: replacing jre symlinking with copy
+Date: Mon, 09 Sep 2019 21:28:01 +0000
+Message-ID: <68382.patch.094f4c1c34da@nixpkgs.nixlore.dev>
+In-Reply-To: <68382@nixpkgs.nixlore.dev>
+References: <68382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68382/commits/094f4c1c34da12c2ff2b73f96db7408583706fb0
 X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 For space optimization reasons, the JRE was linked into the JDK from a
 separate output. While this saves some space, it breaks certain
@@ -28,27 +28,24 @@ This addresses https://github.com/NixOS/nixpkgs/issues/37364
 and might also supersede https://github.com/NixOS/nixpkgs/pull/68370
 
 I tested this building jogl (removing the workaround) and hadoop.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @edwtjo
-cc @NeQuissimus
-cc @volth
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68382
-base-commit: 00d419c3624782e7a0e38440f61d51addbad2ed2
+ pkgs/development/compilers/openjdk/8.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+index e764e9c62cb8..b71c99a73e20 100644
+--- a/pkgs/development/compilers/openjdk/8.nix
++++ b/pkgs/development/compilers/openjdk/8.nix
+@@ -187,10 +187,9 @@ let
+         rm $out/lib/openjdk/bin/{policytool,appletviewer}
+       ''}
+ 
+-      # Move the JRE to a separate output
++      # Additionally copy the JRE to a separate output
+       mkdir -p $jre/lib/openjdk
+-      mv $out/lib/openjdk/jre $jre/lib/openjdk/jre
+-      ln -s $jre/lib/openjdk/jre $out/lib/openjdk/jre
++      cp -r $out/lib/openjdk/jre $jre/lib/openjdk/jre
+ 
+       # Setup fallback fonts
+       ${lib.optionalString (!headless) ''
