@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: konsole is slow to start, stats too many icons
-Date: Mon, 09 Sep 2019 18:40:31 +0000
-Message-ID: <67691.c529612209@nixpkgs.nixlore.dev>
-In-Reply-To: <67691@nixpkgs.nixlore.dev>
-References: <67691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
+Date: Mon, 09 Sep 2019 19:14:35 +0000
+Message-ID: <68020.c529625011@nixpkgs.nixlore.dev>
+In-Reply-To: <68020@nixpkgs.nixlore.dev>
+References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67691#issuecomment-529612209
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#issuecomment-529625011
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think what we need is the capability in `makeWrapper` and similar to add to a list-type variable only if the value is not already inside.
+_materializes from vacation for a few minutes_ hmm not a lot of feedback :heart: . I hope this can get in for 19.09! :) _disappears back to vacation_
