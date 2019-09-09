@@ -1,27 +1,19 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] pulseaudio: build with meson
-Date: Mon, 09 Sep 2019 11:45:58 +0000
-Message-ID: <68313.rc322197593@nixpkgs.nixlore.dev>
-In-Reply-To: <68313.patch.df0397954843@nixpkgs.nixlore.dev>
-References: <68313@nixpkgs.nixlore.dev> <68313.patch.df0397954843@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_gthree:_unstable-2019-08-21_=E2=86=92_0.2.0?=
+Date: Mon, 09 Sep 2019 11:53:13 +0000
+Message-ID: <68352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68313#discussion_r322197593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68352
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -114,38 +163,32 @@ stdenv.mkDerivation rec {
-> [...]
-> +  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-framework CoreServices -framework Cocoa -framework AudioUnit";
->  
->    postInstall = lib.optionalString libOnly ''
->      rm -rf $out/{bin,share,etc,lib/{pulse-*,systemd}}
-> -    sed 's|-lltdl|-L${libtool.lib}/lib -lltdl|' -i $out/lib/pulseaudio/libpulsecore-${version}.la
-> -  ''
-> -    + ''moveToOutput lib/cmake "$dev" '';
-> +    moveToOutput lib/cmake "$dev"
+https://blogs.gnome.org/alexl/2019/09/09/gthree-ready-to-play/
+https://github.com/alexlarsson/gthree/releases/tag/0.2.0
+https://github.com/alexlarsson/gnome-hexgl/releases/tag/0.2.0
 
-Should not this also be done when `!libOnly`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68352
+base-commit: 862e91dc6bc3722438a476d65e710f89ec66b379
