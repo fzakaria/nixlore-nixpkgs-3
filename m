@@ -1,15 +1,22 @@
 From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
-Date: Mon, 09 Sep 2019 14:57:33 +0000
-Message-ID: <65041.c529516784@nixpkgs.nixlore.dev>
-In-Reply-To: <65041@nixpkgs.nixlore.dev>
-References: <65041@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2019 14:59:24 +0000
+Message-ID: <65041.rc322291530@nixpkgs.nixlore.dev>
+In-Reply-To: <65041.rc321850571@nixpkgs.nixlore.dev>
+References: <65041@nixpkgs.nixlore.dev> <65041.rc321850571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#issuecomment-529516784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#discussion_r322291530
 X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is ready for final review.
+> diff --git a/pkgs/development/libraries/science/math/magma/default.nix b/pkgs/development/libraries/science/math/magma/default.nix
+> @@ -1,25 +1,50 @@
+> -{ stdenv, fetchurl, cmake, gfortran, cudatoolkit, libpthreadstubs, liblapack }:
+> +{ stdenv, fetchurl, cmake, gfortran, cudatoolkit, libpthreadstubs, liblapack
+> +, mklSupport ? false, mkl ? null
+> +}:
+
+Followup: I tried both of these things and couldn't get either package to be hooked up correctly on a first pass. My spare time is also getting a bit squeezed, so I'm voting for punting.
