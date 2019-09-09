@@ -1,75 +1,25 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] google-cloud-sdk: remove from python-modules
-Date: Mon, 09 Sep 2019 08:53:20 +0000
-Message-ID: <68348.patch.e023b3b1d935@nixpkgs.nixlore.dev>
-In-Reply-To: <68348@nixpkgs.nixlore.dev>
-References: <68348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Google cloud sdk pythonenv
+Date: Mon, 09 Sep 2019 08:56:17 +0000
+Message-ID: <68348.rc322130858@nixpkgs.nixlore.dev>
+In-Reply-To: <68348.patch.e023b3b1d935@nixpkgs.nixlore.dev>
+References: <68348@nixpkgs.nixlore.dev> <68348.patch.e023b3b1d935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68348/commits/e023b3b1d935270699c91f626c1062abd7832ef7
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68348#discussion_r322130858
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not a python module just an application using/based on python.
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 12 +++++++-----
- pkgs/top-level/all-packages.nix               |  4 ++--
- pkgs/top-level/python-packages.nix            |  3 ---
- 3 files changed, 9 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+> @@ -53,8 +53,8 @@ in stdenv.mkDerivation rec {
+>          programPath="$out/google-cloud-sdk/bin/$program"
+>          binaryPath="$out/bin/$program"
+>          wrapProgram "$programPath" \
+> -            --set CLOUDSDK_PYTHON "${python}/bin/python" \
+> -            --prefix PYTHONPATH : "${pythonPath}"
+> +            --set CLOUDSDK_PYTHON "${pythonEnv}/bin/python" \
+> +            --prefix PYTHONPATH : "${pythonEnv}/${python.sitePackages}"
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index 5b701600dd14..feb0b996b61c 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -7,13 +7,15 @@
- #   3) used by `google-cloud-sdk` only on GCE guests
- #
- 
--{ stdenv, lib, fetchurl, makeWrapper, python, cffi, cryptography, pyopenssl,
--  crcmod, google-compute-engine, with-gce ? false }:
-+{ stdenv, lib, fetchurl, makeWrapper, python, with-gce ? false }:
- 
- let
--  pythonInputs = [ cffi cryptography pyopenssl crcmod ]
--                 ++ lib.optional (with-gce) google-compute-engine;
--  pythonEnv = python.withPackages (_: pythonInputs);
-+  pythonEnv = python.withPackages (p: with p; [
-+    cffi
-+    cryptography
-+    pyopenssl
-+    crcmod
-+  ] ++ lib.optional (with-gce) google-compute-engine);
- 
-   baseUrl = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads";
-   sources = name: system: {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 45acba9fb26d..9c3e76484b5f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3505,8 +3505,8 @@ in
- 
-   google-authenticator = callPackage ../os-specific/linux/google-authenticator { };
- 
--  google-cloud-sdk = python2.pkgs.google-cloud-sdk;
--  google-cloud-sdk-gce = python2.pkgs.google-cloud-sdk-gce;
-+  google-cloud-sdk = callPackage ../tools/admin/google-cloud-sdk { };
-+  google-cloud-sdk-gce = google-cloud-sdk.override { with-gce = true; };
- 
-   google-fonts = callPackage ../data/fonts/google-fonts { };
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e0ff367f9e7..410a3ba9c173 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2376,9 +2376,6 @@ in {
- 
-   python-gitlab = callPackage ../development/python-modules/python-gitlab { };
- 
--  google-cloud-sdk = callPackage ../tools/admin/google-cloud-sdk { };
--  google-cloud-sdk-gce = callPackage ../tools/admin/google-cloud-sdk { with-gce=true; };
--
-   google-compute-engine = callPackage ../tools/virtualization/google-compute-engine { };
- 
-   google-music = callPackage ../development/python-modules/google-music { };
+Does it really need `PYTHONPATH`? We already point the the interpreter, is that not enough?
