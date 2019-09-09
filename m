@@ -1,38 +1,25 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron-cash: 4.0.7 -> 4.0.10
-Date: Mon, 09 Sep 2019 21:56:37 +0000
-Message-ID: <68385.patch.2338a5e6c349@nixpkgs.nixlore.dev>
-In-Reply-To: <68385@nixpkgs.nixlore.dev>
-References: <68385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xterm: Replace by nixos/xsession
+Date: Mon, 09 Sep 2019 21:57:48 +0000
+Message-ID: <68371.c529683386@nixpkgs.nixlore.dev>
+In-Reply-To: <68371@nixpkgs.nixlore.dev>
+References: <68371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68385/commits/2338a5e6c349ff1181d4f5d57c60026f221a78e1
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68371#issuecomment-529683386
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electron-cash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I believe that we'll see some users enable `xserver` without enabling a particular WM or DM. In those cases the message will help steer those the right way.
 
-diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
-index 9607f428ab9e..913afd766d3d 100644
---- a/pkgs/applications/misc/electron-cash/default.nix
-+++ b/pkgs/applications/misc/electron-cash/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "electron-cash";
--  version = "4.0.7";
-+  version = "4.0.10";
- 
-   src = fetchurl {
-     url = "https://electroncash.org/downloads/${version}/win-linux/Electron-Cash-${version}.tar.gz";
-     # Verified using official SHA-1 and signature from
-     # https://github.com/fyookball/keys-n-hashes
--    sha256 = "d63ef2d52cff0b821b745067d752fd0c7f2902fa23eaf8e9392c54864cae5c77";
-+    sha256 = "48270e12956a2f4ef4d2b0cb60611e47f136b734a3741dab176542a32ae59ee5";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Though, I think there's one difference in having a wm+xterm, compared to xterm only: user friendlyness. `xterm` doesn't allow nicely launching graphical tools, as there is no wm to resize the windows. Additionally, writing in the terminal doesn't work unless your mouse hovers it. Even if the session *only* starts a fullscreen-type wm, which has some knowledge about managing windows, it ends up being more user friendly than a raw xterm.
+
+* * *
+
+```
+~/tmp/nixpkgs/nixpkgs $ nix path-info -hS ./result*
+/nix/store/4l1dm6fm5408gzxxd7jjfil5q7dd4853-twm-1.0.10            34.7M
+/nix/store/lp9hifv43iic2shsrwvg9j7512m1sdpq-matchbox-1.2          36.9M
+```
