@@ -1,25 +1,24 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Enable work variant firewall with iptables-compat
-Date: Mon, 09 Sep 2019 17:03:16 +0000
-Message-ID: <66953.rc322352188@nixpkgs.nixlore.dev>
-In-Reply-To: <66953.rc319722659@nixpkgs.nixlore.dev>
-References: <66953@nixpkgs.nixlore.dev> <66953.rc319722659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Bazel test shebangs
+Date: Mon, 09 Sep 2019 17:45:12 +0000
+Message-ID: <66723.c529590629@nixpkgs.nixlore.dev>
+In-Reply-To: <66723@nixpkgs.nixlore.dev>
+References: <66723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66953#discussion_r322352188
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66723#issuecomment-529590629
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15485,7 +15485,9 @@ in
->  
->    iputils = callPackage ../os-specific/linux/iputils { };
->  
-> -  iptables = callPackage ../os-specific/linux/iptables { };
-> +  iptables = iptables-legacy;
-> +  iptables-legacy = callPackage ../os-specific/linux/iptables { };
-> +  iptables-compat = callPackage ../os-specific/linux/iptables { modeCompat = true; };
+Hm, now there’s still one test failing on Darwin:
 
-Need to enable use iptables-compat to default?
+```
+src/main/tools/process-wrapper-legacy.cc:58: "execvp(external/local_config_cc/cc_wrapper.sh, ...)": No such file or directory
+INFO: Elapsed time: 3,476s, Critical Path: 0,06s
+INFO: 0 processes.
+FAILED: Build did NOT complete successfully
+FAILED: Build did NOT complete successfully
+builder for '/nix/store/lzii536cvmaix1bnavmwwn5liha3vjl8-bazel-test-cpp.drv' failed with exit code 1
+```
