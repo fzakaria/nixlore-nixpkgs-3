@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wifi-password: init at 0.1.0
-Date: Mon, 09 Sep 2019 22:40:06 +0000
-Message-ID: <68373.merged.1568068806@nixpkgs.nixlore.dev>
-In-Reply-To: <68373@nixpkgs.nixlore.dev>
-References: <68373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-receiver: decomission in favor of citrix-workspace.
+Date: Mon, 09 Sep 2019 22:46:41 +0000
+Message-ID: <68372.r285824520@nixpkgs.nixlore.dev>
+In-Reply-To: <68372@nixpkgs.nixlore.dev>
+References: <68372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68373
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68372#pullrequestreview-285824520
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b75a0a25f2ec26977255208d87342a48f9b6e64.
+Change itself seems fine :+1: 
+
+But can you please mention this in the changelog for 19.09 and remove the references to `citrix_receiver` in `doc/package-specific-user-notes.xml`? :)
