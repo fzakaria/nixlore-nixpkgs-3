@@ -1,51 +1,49 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddgr: 1.6 -> 1.7
-Date: Mon, 09 Sep 2019 14:36:45 +0000
-Message-ID: <68357.patch.b984c90f48dc@nixpkgs.nixlore.dev>
-In-Reply-To: <68357@nixpkgs.nixlore.dev>
-References: <68357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.lmdb: fix build
+Date: Mon, 09 Sep 2019 14:36:49 +0000
+Message-ID: <68358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68357/commits/b984c90f48dc6ddb1a282b8b68e5fe60b340bade
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68358
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ddgr/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/ddgr/default.nix b/pkgs/applications/misc/ddgr/default.nix
-index 3cbb091a4e21..9b877c2594b3 100644
---- a/pkgs/applications/misc/ddgr/default.nix
-+++ b/pkgs/applications/misc/ddgr/default.nix
-@@ -1,20 +1,26 @@
- {stdenv, fetchFromGitHub, python3}:
- 
- stdenv.mkDerivation rec {
--  version = "1.6";
-+  version = "1.7";
-   pname = "ddgr";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = "ddgr";
-     rev = "v${version}";
--    sha256 = "04ybbjsf9hpn2p5cjjm15cwvv0mwrmdi19iifrym6ps3rmll0p3c";
-+    sha256 = "0kcl8z9w8iwn3pxay1pfahhw6vs2l1dp60yfv3i19in4ac9va7m0";
-   };
- 
-   buildInputs = [ python3 ];
- 
-   makeFlags = "PREFIX=$(out)";
- 
-+  preBuild = ''
-+    # Version 1.7 was released as 1.6
-+    # https://github.com/jarun/ddgr/pull/95
-+    sed -i "s/_VERSION_ = '1.6'/_VERSION_ = '1.7'/" ddgr
-+  '';
-+
-   postInstall = ''
-     mkdir -p "$out/share/bash-completion/completions/"
-     cp "auto-completion/bash/ddgr-completion.bash" "$out/share/bash-completion/completions/"
+This fixes:
+```
+pythonCatchConflictsPhase
+Found duplicated packages in closure for dependency 'lmdb':
+  lmdb 0.97 (/build/lmdb-0.97)
+  lmdb 0.97 (/nix/store/js0iimri6y9yqgfc111jzp3mrv5ic9cj-python3.7-lmdb-0.97/lib/python3.7/site-packages)
+
+Package duplicates found in closure, see above. Usually this happens if two packages depend on different version of the same dependency.
+builder for '/nix/store/9bcn2m3r5v8slmpj31hxw05j906qgl5l-python3.7-lmdb-0.97.drv' failed with exit code 1
+```
+This may have been broken by https://github.com/NixOS/nixpkgs/commit/f7e28bf5d8181926e600a222cb70180519d09726
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I confirmed that `pythonPackages.lmdb` and `python3Packages.lmdb` build on NixOS x86_64 and macOS 10.14.
+
+###### Notify maintainers
+
+cc @copumpkin @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68358
+base-commit: 259202cb8021b6cfeb6ddf49239daf1ea5aeb724
