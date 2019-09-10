@@ -1,37 +1,51 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk8: use lndir instead of single symlink to JRE
-Date: Tue, 10 Sep 2019 18:44:59 +0000
-Message-ID: <68442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk8: use lndir instead of single symlink to JRE
+Date: Tue, 10 Sep 2019 18:45:00 +0000
+Message-ID: <68442.patch.1621cbe270cc@nixpkgs.nixlore.dev>
+In-Reply-To: <68442@nixpkgs.nixlore.dev>
+References: <68442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68442/commits/1621cbe270cc1fb844a0a4ef8b840161686e128e
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes gradle based packages (and others) that were broken by #68382, by reverting to the prior symlinking strategy using `lndir`.
-
-I also think this will supersede #68382, as it fixes jogl and hadoop.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @fgaz @d-goldin
-
+Directly symlinking from the JDK to the JRE confused Gradle and made it try to
+find JDK files inside the JRE.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68442
-base-commit: a0ec91d69f56e14b2285b94f70a0cbee1e1b74fa
+ pkgs/development/compilers/openjdk/8.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+index e764e9c62cb8..1d356945a4f1 100644
+--- a/pkgs/development/compilers/openjdk/8.nix
++++ b/pkgs/development/compilers/openjdk/8.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, lib, fetchurl, bash, cpio, pkgconfig, file, which, unzip, zip, cups, freetype
+-, alsaLib, cacert, perl, liberation_ttf, fontconfig, zlib
++{ stdenv, lib, fetchurl, pkgconfig, lndir, bash, cpio, file, which, unzip, zip
++, cups, freetype, alsaLib, cacert, perl, liberation_ttf, fontconfig, zlib
+ , libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama, libXcursor, libXrandr
+ , libjpeg, giflib
+ , openjdk8-bootstrap
+@@ -85,7 +85,7 @@ let
+ 
+     outputs = [ "out" "jre" ];
+ 
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkgconfig lndir ];
+     buildInputs = [
+       cpio file which unzip zip perl openjdk8-bootstrap zlib cups freetype alsaLib
+       libjpeg giflib libX11 libICE libXext libXrender libXtst libXt libXtst
+@@ -190,7 +190,8 @@ let
+       # Move the JRE to a separate output
+       mkdir -p $jre/lib/openjdk
+       mv $out/lib/openjdk/jre $jre/lib/openjdk/jre
+-      ln -s $jre/lib/openjdk/jre $out/lib/openjdk/jre
++      mkdir $out/lib/openjdk/jre
++      lndir $jre/lib/openjdk/jre $out/lib/openjdk/jre
+ 
+       # Setup fallback fonts
+       ${lib.optionalString (!headless) ''
