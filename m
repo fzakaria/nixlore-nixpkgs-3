@@ -1,19 +1,36 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.itanium_demangler: init at 1.0
-Date: Tue, 10 Sep 2019 19:20:45 +0000
-Message-ID: <68425.c530082221@nixpkgs.nixlore.dev>
-In-Reply-To: <68425@nixpkgs.nixlore.dev>
-References: <68425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-multi-writer: init at 3.32.1
+Date: Tue, 10 Sep 2019 19:24:14 +0000
+Message-ID: <68446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68425#issuecomment-530082221
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68446
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sill, there were no tests executing...
+###### Motivation for this change
+Another branch that I forgot to PR.
 
-So now, the expression:
-  * Uses `fetchFromGitHub`;
-  * Has a `checkPhase` to do `pytest tests/test.py`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68446
+base-commit: 4441befd43713e789edbf721965d9a1639eb451c
