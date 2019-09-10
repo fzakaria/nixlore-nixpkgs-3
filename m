@@ -1,27 +1,29 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlrobs: init at tip
-Date: Tue, 10 Sep 2019 00:47:20 +0000
-Message-ID: <67897.rc322511591@nixpkgs.nixlore.dev>
-In-Reply-To: <67897.rc320167102@nixpkgs.nixlore.dev>
-References: <67897@nixpkgs.nixlore.dev> <67897.rc320167102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
+Date: Tue, 10 Sep 2019 00:51:38 +0000
+Message-ID: <68020.rc322512341@nixpkgs.nixlore.dev>
+In-Reply-To: <68020.patch.a154cf6c3217@nixpkgs.nixlore.dev>
+References: <68020@nixpkgs.nixlore.dev> <68020.patch.a154cf6c3217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67897#discussion_r322511591
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#discussion_r322512341
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/wlrobs.nix b/pkgs/applications/video/obs-studio/wlrobs.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/tools/misc/nix-doc-tools/default.nix b/pkgs/tools/misc/nix-doc-tools/default.nix
+> @@ -0,0 +1,170 @@
 > [...]
-> +  buildPhase = ''
-> +    cd Release
-> +    make
-> +  '';
-> +  installPhase = ''
-> +    PLUGIN_FOLDER="$out/share/obs/obs-plugins/wlrobs/bin/64bit"
-> +    mkdir -p "$PLUGIN_FOLDER"
-> +    cp libwlrobs.so "$PLUGIN_FOLDER"
+> +      --output "$scratch/epub/" \
+> +      ./generated/epub.xsl \
+> +      ${combined-file-name}
+> +
+> +    cp ./generated/web/style.css "$scratch/epub/OEBPS/style.css"
+> +    cp ${doclib.epub-overrides} "$scratch/epub/OEBPS/override.css"
+> +    mkdir -p "$scratch/epub/OEBPS/images/callouts/"
+> +    cp ${docbook_xsl_ns}/xml/xsl/docbook/images/callouts/*.svg "$scratch/epub/OEBPS/images/callouts/"
 
-Admittedly, I am not sure what this does for this particular case, but fixed.
+```suggestion
+    cp ${docbook-xsl-ns}/xml/xsl/docbook/images/callouts/*.svg "$scratch/epub/OEBPS/images/callouts/"
+```
