@@ -1,17 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] significantly reduce size of bootstrap gcc and binutils
-Date: Wed, 21 Aug 2019 18:25:15 +0000
-Message-ID: <36383.c523590621@nixpkgs.nixlore.dev>
-In-Reply-To: <36383@nixpkgs.nixlore.dev>
-References: <36383@nixpkgs.nixlore.dev>
+Subject: Re: Azure version of NixOS blob
+Date: Tue, 10 Sep 2019 08:55:35 +0000
+Message-ID: <36262.c529840878@nixpkgs.nixlore.dev>
+In-Reply-To: <36262@nixpkgs.nixlore.dev>
+References: <36262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36383#issuecomment-523590621
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36262#issuecomment-529840878
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill nobody asked, so let me try: why? If this is only used for bootrstrap, why care then?
-
-If this is for cases, when some new platform has to be boostrapped on an embedded device, then we can use cross tools on a powerful machine for this (and copy closure thereafter), right?
+```
+"message": "The VHD for disk 'osdisk_0fbb5e758f' with blob https://nixosvm.blob.core.windows.net/nixosvm/osdisk_0fbb5e758f.vhd has an unsupported virtual size of 30719.390625 MB. The size must be a whole number in (MBs)."
+```
