@@ -1,37 +1,59 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Multiple buildkite agent support
-Date: Tue, 10 Sep 2019 16:45:14 +0000
-Message-ID: <68378.rc322851100@nixpkgs.nixlore.dev>
-In-Reply-To: <68378.rc322520575@nixpkgs.nixlore.dev>
-References: <68378@nixpkgs.nixlore.dev> <68378.rc322520575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtwebkit: fixing build / reducing build log size
+Date: Tue, 10 Sep 2019 16:46:12 +0000
+Message-ID: <68434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378#discussion_r322851100
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68434
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-> @@ -68,19 +79,23 @@ in
-> [...]
-> -        example = "queue=default,docker=true,ruby2=true";
-> +      tags = mkOption {
-> +        type = let
-> +          commasToAttrs = commas: builtins.foldl'
-> +            (prev: cur: let pair = builtins.split "=" cur; in
-> +                 prev // {"${lib.head pair}" = lib.last pair; })
-> +            {} (lib.remove [] (builtins.split "," commas)); in
-> +          types.coercedTo types.str commasToAttrs (types.attrsOf types.str);
+###### Motivation for this change
 
-The whole module was changed significantly to allow multiple buildkite agents to be deployed -
-
-I'm not that much a fan of tracking every removed suboption in the imports too - I added a
-
+GCC 8 introduced a new type of warning `-Wclass-memaccess` which
+is included in `-Wall`. This warning spits out *a million* of lines
+like the following:
 ```
-imports = [
-    (mkRemovedOptionModule [ "services" "buildkite-agent"] "services.buildkite-agent has been moved to an attribute set at services.buildkite-agents")
-  ];
+[...]
+/build/source/Source/WTF/wtf/Vector.h:128:15: warning: 'void* memcpy(void*, const void*, size_t)' writing to an object of type 'class WTF::RefPtr<WebCore::TransformOperation>' with no trivial copy-assignment; use copy-assignment or copy-initialization instead [-Wclass-memaccess]
+         memcpy(dst, src, reinterpret_cast<const char*>(srcEnd) - reinterpret_cast<const char*>(src));
+[...]
 ```
+Logs demonstrating the issue:
+https://hydra.nixos.org/build/100205478/nixlog/1
 
-do you think that's sufficient?
+While I don't think disabling warnings is the best way to deal with this,
+there is alrady precedent for this package and I don't feel confident enough
+to either patch or bump this package.
+
+Please view this as a low-friction sub-optimal suggestion in case nobody else
+has a better fix.
+
+The build is currently still running on my machine, as it takes a while, but the log is definitely not as spammy anymore.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @abbradar
+cc @periklis
+
+https://github.com/NixOS/nixpkgs/issues/68361
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68434
+base-commit: a9b1f444b5261106b4381a9ce56b44c6250768e6
