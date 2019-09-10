@@ -1,36 +1,34 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openssl: 1.1.1c -> 1.1.1d, openssl_1_0_2: 1.0.2s -> 1.0.2t (low severity security)
-Date: Tue, 10 Sep 2019 19:31:15 +0000
-Message-ID: <68448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssl_1_0_2: 1.0.2s -> 1.0.2t
+Date: Tue, 10 Sep 2019 19:31:16 +0000
+Message-ID: <68448.patch.5d5cd7051600@nixpkgs.nixlore.dev>
+In-Reply-To: <68448@nixpkgs.nixlore.dev>
+References: <68448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68448/commits/5d5cd70516001e79516d2ade8bcf31df208a4ef3
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.mail-archive.com/openssl-announce@openssl.org/msg00305.html
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit aa6327c29c2de41a61db5aef8444385c531d4cc2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68448
-base-commit: a0ec91d69f56e14b2285b94f70a0cbee1e1b74fa
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 03082eab0917..267c0d7e0f3b 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -127,8 +127,8 @@ let
+ in {
+ 
+   openssl_1_0_2 = common {
+-    version = "1.0.2s";
+-    sha256 = "15mbmg8hf7s12vr3v2bdc0pi9y4pdbnsxhzk4fyyap42jaa5rgfa";
++    version = "1.0.2t";
++    sha256 = "15mbmg9hf7s12vr3v2bdc0pi9y4pdbnsxhzk4fyyap42jaa5rgfa";
+     patches = [
+       ./1.0.2/nix-ssl-cert-file.patch
+ 
