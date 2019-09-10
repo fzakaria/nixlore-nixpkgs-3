@@ -1,29 +1,26 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
-Date: Tue, 10 Sep 2019 17:17:28 +0000
-Message-ID: <65247.c530035638@nixpkgs.nixlore.dev>
-In-Reply-To: <65247@nixpkgs.nixlore.dev>
-References: <65247@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Tue, 10 Sep 2019 18:45:19 +0000
+Message-ID: <65399.c530069419@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#issuecomment-530035638
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-530069419
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this PR broke all gradle-based packages, specifically commit de5e65ad8054276a7c43b603ea491ba65db81547 (found by bisecting).
+I am not certain which parts of this report are related to this issue:
+I followed the nixos-unstable channel to e19054ab3cd5b7cc9a01d0efc71c8fe310541065
 
-I am getting this error:
+I have `kdenlive` among my `systemPackages`; after the update, running `kdenlive` from a Konsole window results in hundreds of warnings and "Unknown asset" lines followed by a segfault. I can launch kdenlive from the menu. It starts and seems to work, but rendering a video fails with this error log:
 
 ```
-> Task :PD-classes:compileJava FAILED
+Rendering of /home/acowley/Videos/bloop.mp4 crashed
 
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':PD-classes:compileJava'.
-> Could not find tools.jar. Please check that /nix/store/6l52g0dy4v2wrxjwrphcsl7wzf3brb9w-openjdk-8u212-ga-jre/lib/openjdk/jre contains a valid JDK installation.
+qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found. This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem. Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, minimal, offscreen, vnc, xcb, wayland-org.kde.kwin.qpa.
 ```
 
-For some reason gradle seems to use the jre instead of the jdk regardless of the `java` parameter.
+Usually I start `kdenlive` from the terminal so I see all its gory log output, but I don't know how to reveal that when starting it from the launcher. This latter error looks like a helper executable not being wrapped, but I do not know which executable that might be.
