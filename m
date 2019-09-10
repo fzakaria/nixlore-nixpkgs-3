@@ -1,28 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oracle-instantclient: 18.1.0.0.0 -> 19.3.0.0.0 (x86_64-darwin)
-Date: Tue, 10 Sep 2019 00:31:02 +0000
-Message-ID: <68381.rc322508694@nixpkgs.nixlore.dev>
-In-Reply-To: <68381.patch.93b55c29ec61@nixpkgs.nixlore.dev>
-References: <68381@nixpkgs.nixlore.dev> <68381.patch.93b55c29ec61@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 00:31:08 +0000
+Message-ID: <68381.r285851901@nixpkgs.nixlore.dev>
+In-Reply-To: <68381@nixpkgs.nixlore.dev>
+References: <68381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68381#discussion_r322508694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68381#pullrequestreview-285851901
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
-> @@ -59,25 +55,15 @@ let
-> [...]
-> -    url = "https://www.oracle.com/database/technologies/instant-client/downloads.html";
-> -    sha256 = hash;
-> -  });
-> -
->    # fetcher for the non clickthrough artifacts
-> -  fetchSimple = srcFilename: hash: fetchurl {
-> +  fetcher = srcFilename: hash: fetchurl {
->      url = "https://download.oracle.com/otn_software/linux/instantclient/193000/${srcFilename}";
-
-@flokli just one small thing: `s/linux/mac/`
-Aside from that it builds fine on both platforms :+1:
+Changes requested.
