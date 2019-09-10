@@ -1,15 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk8: use lndir instead of single symlink to JRE
-Date: Tue, 10 Sep 2019 20:21:04 +0000
-Message-ID: <68442.c530103205@nixpkgs.nixlore.dev>
-In-Reply-To: <68442@nixpkgs.nixlore.dev>
-References: <68442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokei: 9.1.1 -> 10.0.1
+Date: Tue, 10 Sep 2019 20:22:17 +0000
+Message-ID: <68403.rc322944026@nixpkgs.nixlore.dev>
+In-Reply-To: <68403.rc322757864@nixpkgs.nixlore.dev>
+References: <68403@nixpkgs.nixlore.dev> <68403.rc322757864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68442#issuecomment-530103205
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68403#discussion_r322944026
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed this to master as 72f76fe856077becf4135acaf6cab385067ddf2e. When it's OK this needs to be backported. Keeping open so we keep track of it.
+> diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
+> @@ -1,27 +1,52 @@
+> -{ stdenv, fetchFromGitHub, rustPlatform, libiconv, darwin }:
+> +{ lib, stdenv, fetchFromGitHub, rustPlatform, libiconv, darwin
+> +
+> +# feature flags
+> +# the nixpkg package set looks up values for these flags from `config.tokei`.
+> +, includeJSONOutput ? false
+
+PR updated to remove these flags and just enable all features.
