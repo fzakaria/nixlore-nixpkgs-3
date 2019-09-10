@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "shatsky" <shatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest: Revert "4.6.5 -> 5.1.0 in case of Python 3"
-Date: Tue, 10 Sep 2019 20:22:39 +0000
-Message-ID: <68436.c530103758@nixpkgs.nixlore.dev>
-In-Reply-To: <68436@nixpkgs.nixlore.dev>
-References: <68436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxray: init at 510
+Date: Tue, 10 Sep 2019 20:23:04 +0000
+Message-ID: <68440.c530103930@nixpkgs.nixlore.dev>
+In-Reply-To: <68440@nixpkgs.nixlore.dev>
+References: <68440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68436#issuecomment-530103758
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68440#issuecomment-530103930
+X-GitHub-Login: shatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reverted the first commit. I had fixed the test suite already in 26771ad0c52265fb13ed86743193f485.
+> Currently game crashes for me disappointed
+
+Builds and runs for me. Maybe you use wrong launch command? Mine is
+`env LD_LIBRARY_PATH="${openxray}/lib:$LD_LIBRARY_PATH" ${openxray}/bin/xr_3da -fsltx /path/to/SCOP/install/fsgame.ltx`
+Otherwise might be some GPU driver specific upstream issue, I have i915.
