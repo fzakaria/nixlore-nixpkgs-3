@@ -1,42 +1,30 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] routinator: 0.5.0 -> 0.6.0
-Date: Tue, 10 Sep 2019 15:42:55 +0000
-Message-ID: <68423.patch.9d5b3c30191c@nixpkgs.nixlore.dev>
-In-Reply-To: <68423@nixpkgs.nixlore.dev>
-References: <68423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pefile: init at 2019.4.18
+Date: Tue, 10 Sep 2019 15:43:16 +0000
+Message-ID: <68424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68423/commits/9d5b3c30191c21b70c480fa4b321f3ab459a9b7f
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68424
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/routinator/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
-index 903f38617fcb..ed1362a0a528 100644
---- a/pkgs/servers/routinator/default.nix
-+++ b/pkgs/servers/routinator/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "routinator";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "075dp092pgwnky96smv5v6sx9vj7hd5bif8rb1q4x6077ci5jixw";
-+    sha256 = "13xfnlaqjisi9fm1p7ydhgrh86ccbfwkxbnrv8abdx80jwb0lm15";
-   };
- 
--  cargoSha256 = "0qxp3pjmrr53n59c2wcdnbqgk259zcj9gd11wpqf7kj3wlzrnwvy";
-+  cargoSha256 = "13sx7mbirhrd0is7gvnk0mir5qizbhrlvsn0v55ibf3bybjsb644";
- 
-   meta = with stdenv.lib; {
-     description = "An RPKI Validator written in Rust";
+I am trying to make [angr](http://angr.io/), the binary analysis framework, available on NixOS.
+This is part of the modules it requires.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68424
+base-commit: 0ac7bb63284cd35e1983f235da269d4ea474849a
