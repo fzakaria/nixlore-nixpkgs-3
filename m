@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: add gnome-shell xdg portal
-Date: Tue, 10 Sep 2019 14:56:37 +0000
-Message-ID: <68390.merged.1568127397@nixpkgs.nixlore.dev>
-In-Reply-To: <68390@nixpkgs.nixlore.dev>
-References: <68390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: fix gpgme
+Date: Tue, 10 Sep 2019 14:57:13 +0000
+Message-ID: <68413.merged.1568127433@nixpkgs.nixlore.dev>
+In-Reply-To: <68413@nixpkgs.nixlore.dev>
+References: <68413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68390
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68413
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e99786076a52d045d7bbf38a291ffd92f1b7b8fb.
+Merged into master as 8d6878c86119ebef0c10346788d5fa74ff40636b.
