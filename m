@@ -1,39 +1,32 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fctix-engines.mozc: fix build
-Date: Tue, 10 Sep 2019 22:03:21 +0000
-Message-ID: <68457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcitx-engines.mozc: use newer protobuf
+Date: Tue, 10 Sep 2019 22:03:22 +0000
+Message-ID: <68457.patch.03c01e418f91@nixpkgs.nixlore.dev>
+In-Reply-To: <68457@nixpkgs.nixlore.dev>
+References: <68457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68457/commits/03c01e418f915a026f387bd8c0778043e4c0ab52
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes the build with the gcc8 STL. Reported in https://github.com/NixOS/nixpkgs/pull/68443#issuecomment-530133993
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ericsagnes
-
-please test @gebner
-
+ibus-engines.mozc builds fine with the newer protobuf, this should as well.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68457
-base-commit: 70a0add412e920e13ca7994938a00906def0ebbd
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37699f9310b5..83a24aef558b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3036,7 +3036,7 @@ in
+     mozc = callPackage ../tools/inputmethods/fcitx-engines/fcitx-mozc {
+       python = python2;
+       inherit (python2Packages) gyp;
+-      protobuf = pkgs.protobuf3_6.overrideDerivation (oldAttrs: { stdenv = clangStdenv; });
++      protobuf = pkgs.protobuf.overrideDerivation (oldAttrs: { stdenv = clangStdenv; });
+     };
+ 
+     table-extra = callPackage ../tools/inputmethods/fcitx-engines/fcitx-table-extra { };
