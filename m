@@ -1,19 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebkit: fixing build / reducing build log size
-Date: Tue, 10 Sep 2019 21:58:15 +0000
-Message-ID: <68434.r286458979@nixpkgs.nixlore.dev>
-In-Reply-To: <68434@nixpkgs.nixlore.dev>
-References: <68434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fctix-engines.mozc: fix build
+Date: Tue, 10 Sep 2019 22:03:21 +0000
+Message-ID: <68457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68434#pullrequestreview-286458979
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68457
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Seems perfectly fine to me. Haven't tested the build, but if you report it's fine I can merge.
+This fixes the build with the gcc8 STL. Reported in https://github.com/NixOS/nixpkgs/pull/68443#issuecomment-530133993
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ericsagnes
+
+please test @gebner
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68457
+base-commit: 70a0add412e920e13ca7994938a00906def0ebbd
