@@ -1,33 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
-Date: Tue, 10 Sep 2019 18:58:31 +0000
-Message-ID: <68014.rc322909771@nixpkgs.nixlore.dev>
-In-Reply-To: <68014.rc322845536@nixpkgs.nixlore.dev>
-References: <68014@nixpkgs.nixlore.dev> <68014.rc322845536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mailman: postorius & hyperkitty support
+Date: Tue, 10 Sep 2019 19:09:12 +0000
+Message-ID: <67951.rc322914158@nixpkgs.nixlore.dev>
+In-Reply-To: <67951.patch.72c7ba5aba1d@nixpkgs.nixlore.dev>
+References: <67951@nixpkgs.nixlore.dev> <67951.patch.72c7ba5aba1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#discussion_r322909771
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67951#discussion_r322914158
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dnnl/default.nix b/pkgs/development/libraries/dnnl/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  # the test executables aren't able to find libmkldnn.so through LD_LIBRARY_PATH, so patch them.
-> +  checkInputs = [ autoPatchelfHook ];
-> +  preCheck = ''
-> +    addAutoPatchelfSearchPath $PWD/src
-> +    autoPatchelf tests examples
-> +  '';
-> +
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -715,6 +715,8 @@ in {
+>  
+>    mailman = disabledIf (!isPy3k) (callPackage ../servers/mail/mailman/core.nix { });
+>  
+> +  mailman-web = disabledIf (!isPy3k) (callPackage ../servers/mail/mailman/web.nix { });
 
-perhaps:
-```
-  checkPhase = ''
-    LD_LIBRARY_PATH=$PWD/src:$LD_LIBRARY_PATH make check
-  '';
-```
-would work best
+This is not the right place. `python-packages.nix` should only contain libraries. This is configuration for the mailman module and should be situated there (it is) and be called from there (which it is not currently).
