@@ -1,35 +1,29 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphinEmu: fix broken build
-Date: Tue, 10 Sep 2019 01:06:01 +0000
-Message-ID: <68391.patch.4ece8498dc36@nixpkgs.nixlore.dev>
-In-Reply-To: <68391@nixpkgs.nixlore.dev>
-References: <68391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oracle-instantclient: 18.1.0.0.0 -> 19.3.0.0.0 (x86_64-darwin)
+Date: Tue, 10 Sep 2019 01:10:42 +0000
+Message-ID: <68381.rc322515653@nixpkgs.nixlore.dev>
+In-Reply-To: <68381.rc322508694@nixpkgs.nixlore.dev>
+References: <68381@nixpkgs.nixlore.dev> <68381.rc322508694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68391/commits/4ece8498dc36499adf4c15d4214d8e3d95041bf4
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68381#discussion_r322515653
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/dolphin-emu/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
+> @@ -59,25 +55,15 @@ let
+> [...]
+> -    url = "https://www.oracle.com/database/technologies/instant-client/downloads.html";
+> -    sha256 = hash;
+> -  });
+> -
+>    # fetcher for the non clickthrough artifacts
+> -  fetchSimple = srcFilename: hash: fetchurl {
+> +  fetcher = srcFilename: hash: fetchurl {
+>      url = "https://download.oracle.com/otn_software/linux/instantclient/193000/${srcFilename}";
 
-diff --git a/pkgs/misc/emulators/dolphin-emu/default.nix b/pkgs/misc/emulators/dolphin-emu/default.nix
-index 813730d435d0..303c2f82d9ef 100644
---- a/pkgs/misc/emulators/dolphin-emu/default.nix
-+++ b/pkgs/misc/emulators/dolphin-emu/default.nix
-@@ -22,6 +22,12 @@ stdenv.mkDerivation rec {
-       name = "dolphin-emu-5.0-soundtouch-exception-fix.patch";
-       sha256 = "0yd3l46nja5qiknnl30ryad98f3v8911jwnr67hn61dzx2kwbbaw";
-     })
-+    # Fix build with gcc 8
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/games-team/dolphin-emu/raw/9b7b4aeac1b60dcf28bdcafbed6bc498b2aeb0ad/debian/patches/03_gcc8.patch";
-+      name = "03_gcc8.patch";
-+      sha256 = "1da95gb8c95kd5cjhdvg19cv2z863lj3va5gx3bqc7g8r36glqxr";
-+    })
-   ];
- 
-   postPatch = ''
+This would break fetching for linux.
+
+I guess we'd need a second "lookup table" called `shortArch`, and use that in `fetcher` as well. Could you update the PR to do that?
