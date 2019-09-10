@@ -1,27 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update: Zeronet, Init: pythonPackages: merkletools
-Date: Tue, 10 Sep 2019 06:28:14 +0000
-Message-ID: <68231.rc322570530@nixpkgs.nixlore.dev>
-In-Reply-To: <68231.rc322335934@nixpkgs.nixlore.dev>
-References: <68231@nixpkgs.nixlore.dev> <68231.rc322335934@nixpkgs.nixlore.dev>
+Subject: wrapQtAppsHook fails to wrap PIEs
+Date: Tue, 10 Sep 2019 06:33:59 +0000
+Message-ID: <68404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68231#discussion_r322570530
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68404
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/merkletools/default.nix b/pkgs/development/python-modules/merkletools/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    sha256 = "0pdik5sil0xcrwdcgdfy86c5qcfrz24r0gfc8m8bxa0i7h7x2v9l";
-> +  };
-> +
-> +  propagatedBuildInputs = [ pysha3 ];
-> +
-> +  meta = with lib; {
-> +    description = "Python tools for creating Merkle trees, generating Merkle proofs, and verification of Merkle proofs";
-> +    homepage = https://github.com/Tierion/pymerkletools;
+**Describe the bug**
+Unfortunately, as I just discovered, some executables are built as PIEs (e.g. keepassxc) and these won't be wrapped after this change: https://github.com/nixos/nixpkgs/commit/88146a095f5040b5beb9612c63604493aefa9fd2. PIEs are technically isELFDyn, not isELFExec. Without wrapping, the programs won't start.
 
-It's unnecessary as a mass PR will probably change it to the quoted anyway, but I'll just make it quoted in this PR.
+Ref. https://github.com/NixOS/nixpkgs/issues/65399.
+
+**To Reproduce**
+```
+$ nix-build -A keepassxc && ./result/bin/keepassxc
+[...]
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+[...]
+Aborted (core dumped)
+```
+
+**Expected behavior**
+PIEs would be wrapped too, and keepassxc would not abort startup.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.71, NixOS, 19.09.git.1a1a7ed (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.03.173426.541d9cce8af"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68404
