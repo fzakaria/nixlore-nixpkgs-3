@@ -1,17 +1,17 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub efi fails on latest nixos-unstable
-Date: Mon, 09 Sep 2019 18:02:12 +0000
-Message-ID: <61718.c529597187@nixpkgs.nixlore.dev>
-In-Reply-To: <61718@nixpkgs.nixlore.dev>
-References: <61718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: fix mysqlReplication test
+Date: Tue, 10 Sep 2019 03:46:11 +0000
+Message-ID: <61671.c529756376@nixpkgs.nixlore.dev>
+In-Reply-To: <61671@nixpkgs.nixlore.dev>
+References: <61671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-529597187
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61671#issuecomment-529756376
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use grub on EFI and can't repro this bug.
+@Izorkin I rebased this PR on top of current master. It seems to pass both with and without `nixos/mysql: add capabilities - enable resource allocation - b11c30b` applied.
 
-My `boot.loader.efi.canTouchEfiVariables` is set to `false`.
+Was it added to fix some warnings, or what was the reasoning behind it?
