@@ -1,17 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sup: remove
-Date: Tue, 10 Sep 2019 17:45:03 +0000
-Message-ID: <68416.c530046467@nixpkgs.nixlore.dev>
-In-Reply-To: <68416@nixpkgs.nixlore.dev>
-References: <68416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pytest: Revert "4.6.5 -> 5.1.0 in case of Python 3"
+Date: Tue, 10 Sep 2019 17:47:25 +0000
+Message-ID: <68436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68416#issuecomment-530046467
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68436
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+This reverts commit b3ddab852a5229331553e07be6055fb015966b42. The update broke
+a number of other packages, like python-blessed and python-django-extentsions,
+which are dependencies of GNU Mailman.
 
-Cherry-picked as 1fed83d3df4.
+Ping @FRidh.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68436
+base-commit: 8ab501545d8ae10e51b4da0ceb3012c3ed41223c
