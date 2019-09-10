@@ -1,40 +1,18 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] static: disable python on macOS
-Date: Tue, 10 Sep 2019 02:44:04 +0000
-Message-ID: <68394@nixpkgs.nixlore.dev>
+Subject: Re: LightDM doesn't get global NixOS environment
+Date: Tue, 10 Sep 2019 02:44:05 +0000
+Message-ID: <68383.c529744877@nixpkgs.nixlore.dev>
+In-Reply-To: <68383@nixpkgs.nixlore.dev>
+References: <68383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68394
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68383#issuecomment-529744877
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We get an infinite recursion otherwise due to some issue in darwin
-bootstrapping.
+Yeah, the services aren't normally run through bash (it's eg. done explicitly in [emacs.service](https://github.com/NixOS/nixpkgs/blob/a10ba70aa22fef699d075f6704b850764b1e8208/nixos/modules/services/editors/emacs.nix#L90)). GDM also has a really bare bones environment which is why we for instance do this in gnome-session:
+https://github.com/NixOS/nixpkgs/blob/a10ba70aa22fef699d075f6704b850764b1e8208/pkgs/desktops/gnome-3/core/gnome-session/fix-paths.patch#L11
 
-Fixes #68393
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/68394
-base-commit: a10ba70aa22fef699d075f6704b850764b1e8208
+Not sure what's the general opinion of adding the basic NixOS paths etc. by default to systemd services.
