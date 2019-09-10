@@ -1,24 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokei: 9.1.1 -> 10.0.1
-Date: Tue, 10 Sep 2019 20:22:17 +0000
-Message-ID: <68403.rc322944026@nixpkgs.nixlore.dev>
-In-Reply-To: <68403.rc322757864@nixpkgs.nixlore.dev>
-References: <68403@nixpkgs.nixlore.dev> <68403.rc322757864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest: Revert "4.6.5 -> 5.1.0 in case of Python 3"
+Date: Tue, 10 Sep 2019 20:22:39 +0000
+Message-ID: <68436.c530103758@nixpkgs.nixlore.dev>
+In-Reply-To: <68436@nixpkgs.nixlore.dev>
+References: <68436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68403#discussion_r322944026
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68436#issuecomment-530103758
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
-> @@ -1,27 +1,52 @@
-> -{ stdenv, fetchFromGitHub, rustPlatform, libiconv, darwin }:
-> +{ lib, stdenv, fetchFromGitHub, rustPlatform, libiconv, darwin
-> +
-> +# feature flags
-> +# the nixpkg package set looks up values for these flags from `config.tokei`.
-> +, includeJSONOutput ? false
-
-PR updated to remove these flags and just enable all features.
+I reverted the first commit. I had fixed the test suite already in 26771ad0c52265fb13ed86743193f485.
