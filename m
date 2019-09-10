@@ -1,37 +1,39 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [19.09] qolibri: 2018-11-14 -> 2019-07-22
-Date: Tue, 10 Sep 2019 22:06:30 +0000
-Message-ID: <68458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qolibri: 2018-11-14 -> 2019-07-22
+Date: Tue, 10 Sep 2019 22:06:31 +0000
+Message-ID: <68458.patch.c31149ae0bce@nixpkgs.nixlore.dev>
+In-Reply-To: <68458@nixpkgs.nixlore.dev>
+References: <68458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68458/commits/c31149ae0bce11d1a103be2b9dde7078c49409ff
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport #67882
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68458
-base-commit: 4a7cf941bb6ca0e6fa61e8bea58d6f998c0c2345
+ pkgs/applications/misc/qolibri/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/qolibri/default.nix b/pkgs/applications/misc/qolibri/default.nix
+index ab15855b910b..4b5ac55c28eb 100644
+--- a/pkgs/applications/misc/qolibri/default.nix
++++ b/pkgs/applications/misc/qolibri/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "qolibri";
+-  version = "2018-11-14";
++  version = "2019-07-22";
+ 
+   src = fetchFromGitHub {
+     owner = "ludios";
+     repo = "qolibri";
+-    rev = "133a1c33e74d931ad54407f70d84a0016d96981f";
+-    sha256 = "16ifix0q8ww4l3xflgxr9j81c0lzlnkjr8fj961x3nxz7288pdg2";
++    rev = "b58f9838d39300cba444eba725a369181c5d746b";
++    sha256 = "0kcc6dvbcmq9y7hk8mp23pydiaqz6f0clg64d1f2y04ppphmah42";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig cmake ];
