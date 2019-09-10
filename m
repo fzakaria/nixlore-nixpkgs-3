@@ -1,27 +1,28 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dynomite: init at 0.6.15
-Date: Tue, 10 Sep 2019 11:54:32 +0000
-Message-ID: <67243.rc322698600@nixpkgs.nixlore.dev>
-In-Reply-To: <67243.rc317353600@nixpkgs.nixlore.dev>
-References: <67243@nixpkgs.nixlore.dev> <67243.rc317353600@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 20:43:32 +0000
+Message-ID: <67243.rc322952708@nixpkgs.nixlore.dev>
+In-Reply-To: <67243.patch.3ae55a270016@nixpkgs.nixlore.dev>
+References: <67243@nixpkgs.nixlore.dev> <67243.patch.3ae55a270016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67243#discussion_r322698600
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67243#discussion_r322952708
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dynomite/default.nix b/pkgs/servers/dynomite/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/nixos/modules/services/cluster/dynomite.nix b/nixos/modules/services/cluster/dynomite.nix
+> @@ -0,0 +1,82 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Netflix";
-> +    repo = "dynomite";
-> +    rev = "67166e3cdc194caa16843c613d2bd9a0e86e86d3";
-> +    sha256 = "1lk6hrkad4zpfjvmn5hskzfr748zp7ccwqbhy46skw5hvsy2fa68";
-> +  };
-> +
-> +  buildInputs = [ autoreconfHook git libressl ];
+> +            max_msgs: 300000
+> +        '';
+> +        type = types.lines;
+> +        description = ''
+> +          Configuration for dynomite, see <link xlink:href="https://github.com/Netflix/dynomite"/>
+> +        '';
+> +      };
+> +      # Enable as soon as dynomite supports YAML 1.2
 
-the configure file of dynomite uses git
+- Is there an upstream issue tracking this?
+- Is there any simple tools that could convert our generated yaml into a format `dynomite` can understand?
