@@ -1,13 +1,13 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Tue, 10 Sep 2019 11:24:33 +0000
-Message-ID: <66978.rc322687616@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 14:30:38 +0000
+Message-ID: <66978.rc322777725@nixpkgs.nixlore.dev>
 In-Reply-To: <66978.rc322649860@nixpkgs.nixlore.dev>
 References: <66978@nixpkgs.nixlore.dev> <66978.rc322649860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r322687616
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r322777725
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        hostName = mkDefault ""; # use Digital Ocean metadata server
 > +        useNetworkd = mkDefault true;
 
-Turns out the answer is: Because I added it there. Which was a stupid mistake on my side! :D. we should remove it
+Hm, it's been working well for me... From initial testing turning it off it causes problems for the metadata init services and neither hostname nor ssh keys are making it to the VM :(
