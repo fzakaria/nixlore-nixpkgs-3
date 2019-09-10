@@ -1,29 +1,39 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazydocker: 0.7 -> 0.7.4
-Date: Tue, 10 Sep 2019 23:16:09 +0000
-Message-ID: <68460.rc323001418@nixpkgs.nixlore.dev>
-In-Reply-To: <68460.patch.8d7f62083ab1@nixpkgs.nixlore.dev>
-References: <68460@nixpkgs.nixlore.dev> <68460.patch.8d7f62083ab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.03] chromium: 76.0.3809.132 -> 77.0.3865.75
+Date: Tue, 10 Sep 2019 23:16:40 +0000
+Message-ID: <68463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68460#discussion_r323001418
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68463
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
->      repo = "lazydocker";
->      rev = "v${version}";
-> -    sha256 = "0vai88g31yf55988paqzs7fqlxgi0ydrsgszzjig9ai3x9c52xim";
-> +    sha256 = "03l6gs4p9p8g0ai6wqg9024rp0pd13m0b9y3sy1ww5afwxb82br6";
->    };
->  
-> -  modSha256 = "1iin1m6s9xxdskvj6jy2jwlqrsrm432ld13cpa28hpx7pylx61ij";
-> +  modSha256 = "16idjsh0mlh2xra434ywvgy1l9wzhgmbc5kx32b8jzx7w7z9i78z";
+###### Motivation for this change
 
-```suggestion
-  modSha256 = "1hzrin8dfsfnxpc37szc1449s235w0dr24albswz06fjnl4bbs5y";
-```
+Backport #68454 to 19.03
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I do not use 19.03, please test @andir @samueldr
+
+###### Notify maintainers
+
+cc @bendlas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68463
+base-commit: 8a30e242181410931bcd0384f7147b6f1ce286a2
