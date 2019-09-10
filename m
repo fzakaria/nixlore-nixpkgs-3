@@ -1,12 +1,12 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Tue, 10 Sep 2019 15:10:52 +0000
-Message-ID: <66978.rc322802029@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 23:37:12 +0000
+Message-ID: <66978.rc323006211@nixpkgs.nixlore.dev>
 In-Reply-To: <66978.rc322649860@nixpkgs.nixlore.dev>
 References: <66978@nixpkgs.nixlore.dev> <66978.rc322649860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r322802029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r323006211
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +        hostName = mkDefault ""; # use Digital Ocean metadata server
 > +        useNetworkd = mkDefault true;
 
-Yeah, currently looking into it a bit... I think the `network-online.target` is fine, the problem is that [I'm aiming to have the services access the link-local metadata address before the network comes online](https://github.com/NixOS/nixpkgs/commit/7a831ae66616dee57f714fe5618dd8802dfb1400) (start after `network.target`), because the hostname in particular gets set too late otherwise. My assumptions there must be wrong in some way, need to look into it while still having access to the machine ><
+I'd like it to work before network-online, because default dhcpcd is very slow so delays boot and settings (the hostname being set late causes some services to just call the machine "localhost", and entropy being set late kind of sucks for sshd keygen), but...
 
-(I guess the tl;dr is that I can't make that assumption without either using networkd and enabling linklocaladdressing, or setting it up via an earlier service like `networking.interfaces.X`)
+1. Any approach that sets the link-local address on the interface before network setup could work but seems fragile?
+2. Though systemd-networkd works much better, it seems to only be happenstance that `network.target` works just because it's so fast.
+3. curl --retry options don't help because it checks for specific errors that curl considers transient. Connection failures happen to not be one of those!
+4. systemd's `Restart=` would help if the services are changed to `Type=simple`, but would have to decide on throttle/interval settings. This seems like the best approach for making it tolerant to failure?
+
+For now, going back to `After=network-online.target` but saving to `/etc/hostname` (if not otherwise set by nixos config) so that at least it will be available on next reboot.
