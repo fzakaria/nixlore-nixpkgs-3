@@ -1,30 +1,60 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.mulpyplexer: init at 0.08
-Date: Tue, 10 Sep 2019 15:50:36 +0000
-Message-ID: <68429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.mulpyplexer: init at 0.08
+Date: Tue, 10 Sep 2019 15:50:37 +0000
+Message-ID: <68429.patch.d396d8e3e4c8@nixpkgs.nixlore.dev>
+In-Reply-To: <68429@nixpkgs.nixlore.dev>
+References: <68429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68429/commits/d396d8e3e4c8f11aa966f65f305c90e30e08e728
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am trying to make [angr](http://angr.io/), the binary analysis framework, available on NixOS.
-This is part of the modules it requires.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68429
-base-commit: a9b1f444b5261106b4381a9ce56b44c6250768e6
+ .../python-modules/mulpyplexer/default.nix    | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mulpyplexer/default.nix
+
+diff --git a/pkgs/development/python-modules/mulpyplexer/default.nix b/pkgs/development/python-modules/mulpyplexer/default.nix
+new file mode 100644
+index 000000000000..cd81b0117ed3
+--- /dev/null
++++ b/pkgs/development/python-modules/mulpyplexer/default.nix
+@@ -0,0 +1,21 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++}:
++
++buildPythonPackage rec {
++  pname = "mulpyplexer";
++  version = "0.08";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "ca930b229e21fe0ed259788e2d871eb13e54d17e29d7f25347573ae87768c5fe";
++  };
++
++  meta = with lib; {
++    description = "Multiplex interactions with lists of python objects";
++    homepage = "https://github.com/zardus/mulpyplexer";
++    license = licenses.bsd2;
++    maintainers = [ maintainers.pamplemousse ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e71d1de3ec8..280e29ece95b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -740,6 +740,8 @@ in {
+   msrestazure = callPackage ../development/python-modules/msrestazure { };
+   msrest = callPackage ../development/python-modules/msrest { };
+ 
++  mulpyplexer = callPackage ../development/python-modules/mulpyplexer { };
++
+   multiset = callPackage ../development/python-modules/multiset { };
+ 
+   mwclient = callPackage ../development/python-modules/mwclient { };
