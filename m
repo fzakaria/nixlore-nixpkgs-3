@@ -1,36 +1,101 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-multi-writer: init at 3.32.1
-Date: Tue, 10 Sep 2019 19:24:14 +0000
-Message-ID: <68446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-multi-writer: init at 3.32.1
+Date: Tue, 10 Sep 2019 19:24:15 +0000
+Message-ID: <68446.patch.42cf3e51784b@nixpkgs.nixlore.dev>
+In-Reply-To: <68446@nixpkgs.nixlore.dev>
+References: <68446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68446/commits/42cf3e51784b9f83c54afa8051d45dc06d59ba9c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another branch that I forgot to PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68446
-base-commit: 4441befd43713e789edbf721965d9a1639eb451c
+ .../misc/gnome-multi-writer/default.nix       | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/applications/misc/gnome-multi-writer/default.nix
+
+diff --git a/pkgs/applications/misc/gnome-multi-writer/default.nix b/pkgs/applications/misc/gnome-multi-writer/default.nix
+new file mode 100644
+index 000000000000..11bfbaaacd07
+--- /dev/null
++++ b/pkgs/applications/misc/gnome-multi-writer/default.nix
+@@ -0,0 +1,62 @@
++{ stdenv
++, fetchurl
++, appstream-glib
++, desktop-file-utils
++, gettext
++, glib
++, gnome3
++, gtk3
++, gusb
++, libcanberra-gtk3
++, libgudev
++, meson
++, ninja
++, pkgconfig
++, wrapGAppsHook
++, polkit
++, udisks
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gnome-multi-writer";
++  version = "3.32.1";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "1apdd8yi12zagf82k376a9wmdm27wzwdxpm2wf2pnwkaf786rmdw";
++  };
++
++  nativeBuildInputs = [
++    appstream-glib
++    desktop-file-utils
++    gettext
++    meson
++    ninja
++    pkgconfig
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    gusb
++    libcanberra-gtk3
++    libgudev
++    polkit
++    udisks
++  ];
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
++
++  meta = with stdenv.lib; {
++    description = "Tool for writing an ISO file to multiple USB devices at once";
++    homepage = https://wiki.gnome.org/Apps/MultiWriter;
++    license = licenses.gpl2Plus;
++    maintainers = gnome3.maintainers;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca37025f7f31..8cb74230b4ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9589,6 +9589,8 @@ in
+ 
+   gnome-latex = callPackage ../applications/editors/gnome-latex/default.nix { };
+ 
++  gnome-multi-writer = callPackage ../applications/misc/gnome-multi-writer {};
++
+   gnome-online-accounts = callPackage ../development/libraries/gnome-online-accounts { };
+ 
+   gnome-video-effects = callPackage ../development/libraries/gnome-video-effects { };
