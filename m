@@ -1,34 +1,34 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssl: 1.0.2r -> 1.0.2t
-Date: Tue, 10 Sep 2019 19:31:19 +0000
-Message-ID: <68449.patch.23d9be680cb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssl_1_1: 1.1.1b -> 1.1.1d
+Date: Tue, 10 Sep 2019 19:31:20 +0000
+Message-ID: <68449.patch.e48b4c042dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <68449@nixpkgs.nixlore.dev>
 References: <68449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68449/commits/23d9be680cb86e78dd11b9ba7c0199081aacb355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68449/commits/e48b4c042dcc019d51dce2a95850910d4d909230
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa6327c29c2de41a61db5aef8444385c531d4cc2)
+(cherry picked from commit 76d54c72acaaa32e2c1f8b13002f0ceac3b7b06f)
 ---
  pkgs/development/libraries/openssl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 1c0d124b5c02..ea3e3a91d5cd 100644
+index ea3e3a91d5cd..0992070f6647 100644
 --- a/pkgs/development/libraries/openssl/default.nix
 +++ b/pkgs/development/libraries/openssl/default.nix
-@@ -120,8 +120,8 @@ let
- in {
+@@ -132,8 +132,8 @@ in {
+   };
  
-   openssl_1_0_2 = common {
--    version = "1.0.2r";
--    sha256 = "1mnh27zf6r1bhm5d9fxqq9slv2gz0d9z2ij9i679b0wapa5x0ldf";
-+    version = "1.0.2t";
-+    sha256 = "15mbmg9hf7s12vr3v2bdc0pi9y4pdbnsxhzk4fyyap42jaa5rgfa";
+   openssl_1_1 = common {
+-    version = "1.1.1b";
+-    sha256 = "0jza8cmznnyiia43056dij1jdmz62dx17wsn0zxksh9h6817nmaw";
++    version = "1.1.1d";
++    sha256 = "1whinyw402z3b9xlb3qaxv4b9sk4w1bgh9k0y8df1z4x3yy92fhy";
      patches = [
-       ./1.0.2/nix-ssl-cert-file.patch
- 
+       ./1.1/nix-ssl-cert-file.patch
+       (fetchurl {
