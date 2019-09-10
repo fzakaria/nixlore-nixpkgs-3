@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone: 0.8.6 -> 1.3.1
-Date: Tue, 10 Sep 2019 17:02:02 +0000
-Message-ID: <68271.r286301336@nixpkgs.nixlore.dev>
-In-Reply-To: <68271@nixpkgs.nixlore.dev>
-References: <68271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hadoop: fixing builds
+Date: Tue, 10 Sep 2019 17:02:26 +0000
+Message-ID: <68370.c530029793@nixpkgs.nixlore.dev>
+In-Reply-To: <68370@nixpkgs.nixlore.dev>
+References: <68370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68271#pullrequestreview-286301336
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68370#issuecomment-530029793
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Closing this one in favour of https://github.com/NixOS/nixpkgs/pull/68382 - if it for some reason doesn't go through or is otherwise problematic, we can still come back to this one.
