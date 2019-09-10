@@ -1,38 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moodle: 3.7.1 -> 3.7.2
-Date: Tue, 10 Sep 2019 13:00:26 +0000
-Message-ID: <68417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moodle: 3.7.1 -> 3.7.2
+Date: Tue, 10 Sep 2019 13:00:27 +0000
+Message-ID: <68417.patch.cb7deb3deba5@nixpkgs.nixlore.dev>
+In-Reply-To: <68417@nixpkgs.nixlore.dev>
+References: <68417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68417/commits/cb7deb3deba5c3195ed55f540f2e9895faf1a049
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://docs.moodle.org/dev/Moodle_3.7.2_release_notes
-
-Needs backport to `19.09` as this is minor release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68417
-base-commit: 1d483896b1b4cf173dcebe3c9818e781f634f155
+ pkgs/servers/web-apps/moodle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
+index 4f47890cc87a..77822365f9c7 100644
+--- a/pkgs/servers/web-apps/moodle/default.nix
++++ b/pkgs/servers/web-apps/moodle/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, writeText }:
+ 
+ let
+-  version = "3.7.1";
++  version = "3.7.2";
+   stableVersion = builtins.substring 0 2 (builtins.replaceStrings ["."] [""] version);
+ in
+ 
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
+-    sha256 = "0xfriw0nfaf9hlcjviwg2acwpd192jf2ahw8sw3s6bj3pr1isxmd";
++    sha256 = "1mvrmpqkcz7m7yplqi0lwgnal79n747f7nwcgd2nfrvz7jv3s8ir";
+   };
+ 
+   phpConfig = writeText "config.php" ''
