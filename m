@@ -1,15 +1,16 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8812au: 5.2.20.2_28373.20180619 -> 5.2.20.2_28373.20190903
-Date: Tue, 10 Sep 2019 14:18:00 +0000
-Message-ID: <68419.c529956994@nixpkgs.nixlore.dev>
-In-Reply-To: <68419@nixpkgs.nixlore.dev>
-References: <68419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wrapGAppsHook: add wrapGApp helper
+Date: Tue, 10 Sep 2019 14:18:41 +0000
+Message-ID: <68402.c529957346@nixpkgs.nixlore.dev>
+In-Reply-To: <68402@nixpkgs.nixlore.dev>
+References: <68402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68419#issuecomment-529956994
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68402#issuecomment-529957346
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe update the `version` attribute of the derivation ?
+Can we have dde-daemon use this?
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/deepin/dde-daemon/default.nix#L118
