@@ -1,29 +1,40 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix binutils on darwin when cross compiling
-Date: Tue, 10 Sep 2019 03:33:35 +0000
-Message-ID: <68399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [win32] fix binutils
+Date: Tue, 10 Sep 2019 03:33:36 +0000
+Message-ID: <68399.patch.5d963d5b98fb@nixpkgs.nixlore.dev>
+In-Reply-To: <68399@nixpkgs.nixlore.dev>
+References: <68399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68399/commits/5d963d5b98fb76ee248c48c0fad22b8610e49cda
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can not compile binutils on darwin when cross compiling,
-as compiling `gold` results in a compilation error like the following:
-```
-gold-threads.cc:288:13: error: expected expression
-    : once_(PTHREAD_ONCE_INIT)
-            ^
-/usr/include/pthread.h:210:27: note: expanded from macro 'PTHREAD_ONCE_INIT'
-#define PTHREAD_ONCE_INIT {_PTHREAD_ONCE_SIG_init, {0}}
-```
-
-This change adds `CXXFLAGS="-std=c++11 -Wno-c++11-narrowing"` when
-cross compiling binutils on darwin to silence the error. For reference see
-the upstream bug report at https://sourceware.org/bugzilla/show_bug.cgi?id=23424
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68399
-base-commit: 0256080d11b53acef115d7547ad3e33e7a879e10
+ pkgs/development/tools/misc/binutils/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 210659289d1e..5dce1c60a47b 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -22,7 +22,7 @@ let
+                   "${stdenv.targetPlatform.config}-";
+ in
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation ({
+   name = targetPrefix + basename;
+ 
+   # HACK to ensure that we preserve source from bootstrap binutils to not rebuild LLVM
+@@ -152,4 +152,7 @@ stdenv.mkDerivation {
+        collision due to the ld/as wrappers/symlinks in the latter. */
+     priority = 10;
+   };
+-}
++} // lib.optionalAttrs (stdenv.targetPlatform != stdenv.hostPlatform && stdenv.buildPlatform.isDarwin) {
++  # See https://sourceware.org/bugzilla/show_bug.cgi?id=23424
++  CXXFLAGS = "-std=c++11 -Wno-c++11-narrowing";
++})
