@@ -1,15 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.7.0 -> 0.12.0
-Date: Tue, 10 Sep 2019 19:27:01 +0000
-Message-ID: <68438.c530084376@nixpkgs.nixlore.dev>
-In-Reply-To: <68438@nixpkgs.nixlore.dev>
-References: <68438@nixpkgs.nixlore.dev>
+Subject: Re: Ammonite "exec" format issue on fish
+Date: Tue, 10 Sep 2019 19:29:12 +0000
+Message-ID: <68151.c530085171@nixpkgs.nixlore.dev>
+In-Reply-To: <68151@nixpkgs.nixlore.dev>
+References: <68151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68438#issuecomment-530084376
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68151#issuecomment-530085171
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build conftest
+`amm` is a shell script without a shebang. The behavior of `exec(3)` in this case if to execute `/bin/sh amm`. Apparently fish does otherwise. Looks like it is a deficiency in fish.
