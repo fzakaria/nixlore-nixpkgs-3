@@ -1,19 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM doesn't get global NixOS environment
-Date: Tue, 10 Sep 2019 02:49:22 +0000
-Message-ID: <68383.c529745891@nixpkgs.nixlore.dev>
-In-Reply-To: <68383@nixpkgs.nixlore.dev>
-References: <68383@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run can't run pennywise
+Date: Tue, 10 Sep 2019 02:51:25 +0000
+Message-ID: <68267.c529746247@nixpkgs.nixlore.dev>
+In-Reply-To: <68267@nixpkgs.nixlore.dev>
+References: <68267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68383#issuecomment-529745891
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68267#issuecomment-529746247
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure what's the general opinion of adding the basic NixOS paths etc. by default to systemd services.
+This is due to missing `at-spi2-core` dependency. I also encountered some AppImage applications which require `at-spi2-core`.
 
-I'd say it's something we need to do because we already expect that environment.
+Should we add `at-spi2-core` to `appimageTools.defaultFhsEnvArgs.multiPkgs`?
 
-And it seems maybe https://github.com/NixOS/nixpkgs/pull/67942 already implemented the option we need for this.
+cc @tilpner
