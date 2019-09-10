@@ -1,34 +1,23 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Multiple buildkite agent support
-Date: Tue, 10 Sep 2019 01:46:48 +0000
-Message-ID: <68378.rc322521825@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 01:49:15 +0000
+Message-ID: <68378.rc322522257@nixpkgs.nixlore.dev>
 In-Reply-To: <68378.patch.8d69a9d425f6@nixpkgs.nixlore.dev>
 References: <68378@nixpkgs.nixlore.dev> <68378.patch.8d69a9d425f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378#discussion_r322521825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378#discussion_r322522257
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-> @@ -93,26 +108,26 @@ in
-> [...]
-> -            '';
-> -          };
-> -        };
-> +      sshKeyPath = mkOption {
-> +        type = types.nullOr types.path;
-> +        default = null;
-> +        description = ''
-> +          Private agent SSH key.
+> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+> @@ -273,6 +273,9 @@ with lib;
+>      (mkRenamedOptionModule [ "networking" "extraResolvconfConf" ] [ "networking" "resolvconf" "extraConfig" ])
+>      (mkRenamedOptionModule [ "networking" "resolvconfOptions" ] [ "networking" "resolvconf" "extraOptions" ])
+>  
+> +    # Buildkite Agent
+> +    (mkRemovedOptionModule [ "services" "buildkite-agent"] "services.buildkite-agent has been moved to an attribute set at services.buildkite-agents")
 
-The best way to prevent this from going into the store is to use `toString` in an `apply` directly like
-```nix
-mkOption {
-  apply = final: if final == null then null else toString final;
-}
-```
-
-Then you don't need to worry about using the result of this option without `toString` (and the `toString` below can be removed).
+See https://github.com/NixOS/nixpkgs/pull/61570, I think these renames should be in the module that needs them
