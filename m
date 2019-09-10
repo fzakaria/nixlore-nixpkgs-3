@@ -1,37 +1,43 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fira-code: 1.207 -> 2
-Date: Tue, 10 Sep 2019 03:12:02 +0000
-Message-ID: <68396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fira-code: 1.207 -> 2
+Date: Tue, 10 Sep 2019 03:12:03 +0000
+Message-ID: <68396.patch.f5e5aa740049@nixpkgs.nixlore.dev>
+In-Reply-To: <68396@nixpkgs.nixlore.dev>
+References: <68396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68396/commits/f5e5aa74004965f180e154524dfd2ca1d01fad97
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade Fira Code to latest release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rycee
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68396
-base-commit: 9434030725e01afc4b8043fd5dd345ac7f7acfab
+ pkgs/data/fonts/fira-code/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/fira-code/default.nix b/pkgs/data/fonts/fira-code/default.nix
+index 09bae8cbea53..46149b0781b5 100644
+--- a/pkgs/data/fonts/fira-code/default.nix
++++ b/pkgs/data/fonts/fira-code/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchzip }:
+ 
+ let
+-  version = "1.207";
++  version = "2";
+ in fetchzip {
+   name = "fira-code-${version}";
+ 
+@@ -10,9 +10,10 @@ in fetchzip {
+   postFetch = ''
+     mkdir -p $out/share/fonts
+     unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
++    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
+   '';
+ 
+-  sha256 = "13w2jklqndria2plgangl5gi56v1cj5ja9vznh9079kqnvq0cffz";
++  sha256 = "0kg9lrrjr6wrd4r96y0rnslnaw2276558a369qdvalwb3q1gi8d2";
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/tonsky/FiraCode;
