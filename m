@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qolibri: 2018-11-14 -> 2019-07-22
-Date: Tue, 10 Sep 2019 21:53:02 +0000
-Message-ID: <67882.merged.1568152382@nixpkgs.nixlore.dev>
-In-Reply-To: <67882@nixpkgs.nixlore.dev>
-References: <67882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
+Date: Tue, 10 Sep 2019 22:31:24 +0000
+Message-ID: <68014.rc322990482@nixpkgs.nixlore.dev>
+In-Reply-To: <68014.rc322845536@nixpkgs.nixlore.dev>
+References: <68014@nixpkgs.nixlore.dev> <68014.rc322845536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67882
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#discussion_r322990482
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70a0add412e920e13ca7994938a00906def0ebbd.
+> diff --git a/pkgs/development/libraries/dnnl/default.nix b/pkgs/development/libraries/dnnl/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  # the test executables aren't able to find libmkldnn.so through LD_LIBRARY_PATH, so patch them.
+> +  checkInputs = [ autoPatchelfHook ];
+> +  preCheck = ''
+> +    addAutoPatchelfSearchPath $PWD/src
+> +    autoPatchelf tests examples
+> +  '';
+> +
+
+I honestly have no idea
