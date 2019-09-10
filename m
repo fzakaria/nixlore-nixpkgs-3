@@ -1,13 +1,13 @@
-From: "Miaourt" <Miaourt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Tue, 10 Sep 2019 11:14:51 +0000
-Message-ID: <60788.rc322683865@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 11:40:53 +0000
+Message-ID: <60788.rc322693593@nixpkgs.nixlore.dev>
 In-Reply-To: <60788.rc318263624@nixpkgs.nixlore.dev>
 References: <60788@nixpkgs.nixlore.dev> <60788.rc318263624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r322683865
-X-GitHub-Login: Miaourt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r322693593
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        cd ${pkgs.mastodon}
 > +        rake db:migrate
 
-I'm really uneasy about doing migrations automatically, even more when no automatic backups is done before.
-
-I wish there could be an option to disable it.
-(Btw, thanks for your work <3 !)
+Sure, I can add an option to opt-out.
