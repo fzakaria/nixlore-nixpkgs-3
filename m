@@ -1,27 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Tue, 10 Sep 2019 11:40:53 +0000
-Message-ID: <60788.rc322693593@nixpkgs.nixlore.dev>
-In-Reply-To: <60788.rc318263624@nixpkgs.nixlore.dev>
-References: <60788@nixpkgs.nixlore.dev> <60788.rc318263624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mikutter: 3.5.13 -> 3.8.7
+Date: Tue, 10 Sep 2019 13:07:27 +0000
+Message-ID: <60808.rc322731111@nixpkgs.nixlore.dev>
+In-Reply-To: <60808.patch.dcfcf6c77adb@nixpkgs.nixlore.dev>
+References: <60808@nixpkgs.nixlore.dev> <60808.patch.dcfcf6c77adb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r322693593
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60808#discussion_r322731111
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -0,0 +1,339 @@
-> [...]
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +    };
-> +
-> +    systemd.services.mastodon-init-db = {
-> +      script = ''
-> +        cd ${pkgs.mastodon}
-> +        rake db:migrate
+> diff --git a/pkgs/applications/networking/instant-messengers/mikutter/default.nix b/pkgs/applications/networking/instant-messengers/mikutter/default.nix
+> @@ -54,7 +69,6 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    meta = with stdenv.lib; {
+> -    broken = true;
 
-Sure, I can add an option to opt-out.
+Should not this still be marked as broken when you cannot log in?
