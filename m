@@ -1,69 +1,148 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.mozc: fix build
-Date: Tue, 10 Sep 2019 19:13:33 +0000
-Message-ID: <68443.patch.b4b332bcad4f@nixpkgs.nixlore.dev>
-In-Reply-To: <68443@nixpkgs.nixlore.dev>
-References: <68443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] squashfsTools: 4.4dev_20180612 -> 4.4
+Date: Tue, 10 Sep 2019 19:13:53 +0000
+Message-ID: <68275.c530079815@nixpkgs.nixlore.dev>
+In-Reply-To: <68275@nixpkgs.nixlore.dev>
+References: <68275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68443/commits/b4b332bcad4f9f79e7fa9fc3115afeb67ead5162
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68275#issuecomment-530079815
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes:
+I took the commits from https://github.com/plougher/squashfs-tools/pull/69 except for the BSD-specific ones, and formatted them together in a single patch. The `git diff --ignore-space-change` between squashfs-tools with the previous patch applied, and with the new patch applied, is as follows:
 
-FAILED: obj/engine/engine.engine.o
-clang++ -MMD -MF obj/engine/engine.engine.o.d -DOS_LINUX -DMOZC_BUILD -DCHANNEL_DEV -DENABLE_GTK_RENDERER -DNDEBUG -DQT_NO_DEBUG -DNO_LOGGING -DIGNORE_HELP_FLAG -DIGNORE_INVALID_FLAG -I/build/source/src -Igen -Igen/proto_out -Wall -Wno-char-subscripts -Wno-sign-compare -Wno-deprecated-declarations -Wwrite-strings -Wno-unknown-warning-option -Wno-inconsistent-missing-override -fPIC -fno-exceptions -fmessage-length=0 -fno-strict-aliasing -funsigned-char -pipe -pthread -fno-omit-frame-pointer -fstack-protector --param=ssp-buffer-size=4 -Wtype-limits -O2 -Wno-deprecated -Wno-covered-switch-default -Wno-unnamed-type-template-args -Wno-c++11-narrowing -std=gnu++0x -std=gnu++0x  -c ../../engine/engine.cc -o obj/engine/engine.engine.o
-In file included from ../../engine/engine.cc:30:
-In file included from /build/source/src/engine/engine.h:33:
-In file included from /nix/store/pcs8pq4a5rkym1hzibqz7da45fxkmig7-gcc-8.3.0/include/c++/8.3.0/memory:62:
-In file included from /nix/store/pcs8pq4a5rkym1hzibqz7da45fxkmig7-gcc-8.3.0/include/c++/8.3.0/bits/stl_algobase.h:66:
-/nix/store/pcs8pq4a5rkym1hzibqz7da45fxkmig7-gcc-8.3.0/include/c++/8.3.0/bits/stl_iterator_base_funcs.h:183:2: error: cannot decrement value of type 'mozc::ZeroQueryDict::iterator'
-        --__i;
-        ^ ~~~
-/nix/store/pcs8pq4a5rkym1hzibqz7da45fxkmig7-gcc-8.3.0/include/c++/8.3.0/bits/stl_iterator_base_funcs.h:206:12: note: in instantiation of function template specialization 'std::__advance<mozc::ZeroQueryDict::iterator, long>' requested here
-      std::__advance(__i, __d, std::__iterator_category(__i));
-           ^
-/nix/store/pcs8pq4a5rkym1hzibqz7da45fxkmig7-gcc-8.3.0/include/c++/8.3.0/bits/stl_algo.h:2137:9: note: in instantiation of function template specialization 'std::advance<mozc::ZeroQueryDict::iterator, long>' requested here
-          std::advance(__middle, __half);
-               ^
-/nix/store/pcs8pq4a5rkym1hzibqz7da45fxkmig7-gcc-8.3.0/include/c++/8.3.0/bits/stl_algo.h:2190:19: note: in instantiation of function template specialization 'std::__equal_range<mozc::ZeroQueryDict::iterator, unsigned long, __gnu_cxx::__ops::_Iter_less_val, __gnu_cxx::__ops::_Val_less_iter>' requested here
-      return std::__equal_range(__first, __last, __val,
-                  ^
-/build/source/src/prediction/zero_query_dict.h:213:17: note: in instantiation of function template specialization 'std::equal_range<mozc::ZeroQueryDict::iterator, unsigned long>' requested here
-    return std::equal_range(begin(), end(), iter.index());
-                ^
-1 error generated.
----
- .../inputmethods/ibus-engines/ibus-mozc/default.nix  | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-index 5699a7931dbc..a33eb277926c 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-@@ -1,5 +1,5 @@
--{ clangStdenv, fetchFromGitHub, which, ninja, python, gyp, pkgconfig, protobuf
--, ibus, gtk2, zinnia, qt5, libxcb }:
-+{ clangStdenv, fetchFromGitHub, fetchpatch, which, ninja, python, gyp, pkgconfig
-+, protobuf, ibus, gtk2, zinnia, qt5, libxcb }:
+Diff
+```diff
+diff --git a/squashfs-tools/info.c b/squashfs-tools/info.c
+index 8efefe6..5c2f835 100644
+--- a/squashfs-tools/info.c
++++ b/squashfs-tools/info.c
+@@ -159,7 +159,7 @@ void *info_thrd(void *arg)
+ 			case EINTR:
+ 				continue;
+ 			default:
+-				BAD_ERROR("sigwaitfailed "
++				BAD_ERROR("sigwait failed "
+ 					"because %s\n", strerror(errno));
+ 			}
+ 		}
+diff --git a/squashfs-tools/mksquashfs.c b/squashfs-tools/mksquashfs.c
+index 6d186ea..3607448 100644
+--- a/squashfs-tools/mksquashfs.c
++++ b/squashfs-tools/mksquashfs.c
+@@ -35,7 +35,12 @@
+ #include <stddef.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
++#ifndef linux
++#include <sys/sysctl.h>
++#else
++#include <sys/sysinfo.h>
+ #include <sys/sysmacros.h>
++#endif
+ #include <fcntl.h>
+ #include <errno.h>
+ #include <dirent.h>
+@@ -50,7 +55,6 @@
+ #include <sys/wait.h>
+ #include <limits.h>
+ #include <ctype.h>
+-#include <sys/sysinfo.h>
  
- let
-   japanese_usage_dictionary = fetchFromGitHub {
-@@ -31,6 +31,14 @@ in clangStdenv.mkDerivation rec {
-     sha256 = "0w2dy2j9x5nc7x3g95j17r3m60vbfyn5j617h7js9xryv33yzpgx";
-   };
+ #ifndef FNM_EXTMATCH /* glibc extension */
+ 	#define FNM_EXTMATCH 0
+@@ -5189,7 +5193,17 @@ int parse_mode(char *arg, mode_t *res)
  
-+  patches = [
-+    # https://github.com/google/mozc/pull/444 - fix for gcc8 STL
-+    (fetchpatch {
-+      url = "https://github.com/google/mozc/commit/82d38f929882a9c62289b179c6fe41efed249987.patch";
-+      sha256 = "07cja1b7qfsd3i76nscf1zwiav74h7d6h2g9g2w4bs3h1mc9jwla";
-+    })
-+  ];
+ int get_physical_memory()
+ {
++	/*
++	 * Long longs are used here because with PAE, a 32-bit
++	 * machine can have more than 4GB of physical memory
++	 *
++	 * sysconf(_SC_PHYS_PAGES) relies on /proc being mounted.
++	 * If it fails use sysinfo, if that fails return 0
++	 */
++	long long num_pages = sysconf(_SC_PHYS_PAGES);
++	long long page_size = sysconf(_SC_PAGESIZE);
+ 	int phys_mem;
 +
-   postUnpack = ''
-     rmdir $sourceRoot/src/third_party/japanese_usage_dictionary/
-     ln -s ${japanese_usage_dictionary} $sourceRoot/src/third_party/japanese_usage_dictionary
+ #ifndef linux
+ 	#ifdef HW_MEMSIZE
+ 		#define SYSCTL_PHYSMEM HW_MEMSIZE
+@@ -5219,16 +5233,6 @@ int get_physical_memory()
+ 	}
+   #undef SYSCTL_PHYSMEM
+ #else
+-	/*
+-	 * Long longs are used here because with PAE, a 32-bit
+-	 * machine can have more than 4GB of physical memory
+-	 *
+-	 * sysconf(_SC_PHYS_PAGES) relies on /proc being mounted.
+-	 * If it fails use sysinfo, if that fails return 0
+-	 */
+-	long long num_pages = sysconf(_SC_PHYS_PAGES);
+-	long long page_size = sysconf(_SC_PAGESIZE);
+-
+ 	if(num_pages == -1 || page_size == -1) {
+ 		struct sysinfo sys;
+ 		int res = sysinfo(&sys);
+diff --git a/squashfs-tools/mksquashfs.h b/squashfs-tools/mksquashfs.h
+index 88d0b5c..1beefef 100644
+--- a/squashfs-tools/mksquashfs.h
++++ b/squashfs-tools/mksquashfs.h
+@@ -24,7 +24,6 @@
+  * mksquashfs.h
+  *
+  */
+-#include <pthread.h>
+ 
+ struct dir_info {
+ 	char			*pathname;
+diff --git a/squashfs-tools/pseudo.c b/squashfs-tools/pseudo.c
+index f8fd529..48e6b27 100644
+--- a/squashfs-tools/pseudo.c
++++ b/squashfs-tools/pseudo.c
+@@ -30,7 +30,6 @@
+ #include <errno.h>
+ #include <string.h>
+ #include <stdlib.h>
+-#include <sys/stat.h>
+ #include <sys/types.h>
+ #include <sys/wait.h>
+ #include <sys/stat.h>
+diff --git a/squashfs-tools/unsquashfs.c b/squashfs-tools/unsquashfs.c
+index 00615ce..c1a6183 100644
+--- a/squashfs-tools/unsquashfs.c
++++ b/squashfs-tools/unsquashfs.c
+@@ -38,7 +38,6 @@
+ #include <sys/sysinfo.h>
+ #include <sys/sysmacros.h>
+ #endif
+-
+ #include <sys/types.h>
+ #include <sys/time.h>
+ #include <sys/resource.h>
+@@ -1085,7 +1084,7 @@ int create_inode(char *pathname, struct inode *i)
+ 			break;
+ 		case SQUASHFS_SYMLINK_TYPE:
+ 		case SQUASHFS_LSYMLINK_TYPE: {
+-			struct timespec times[2] = {
++			struct timeval times[2] = {
+ 				{ i->time, 0 },
+ 				{ i->time, 0 }
+ 			};
+@@ -1104,8 +1103,7 @@ int create_inode(char *pathname, struct inode *i)
+ 				goto failed;
+ 			}
+ 
+-			res = utimensat(AT_FDCWD, pathname, times,
+-					AT_SYMLINK_NOFOLLOW);
++			res = lutimes(pathname, times);
+ 			if(res == -1) {
+ 				EXIT_UNSQUASH_STRICT("create_inode: failed to set time on "
+ 					"%s, because %s\n", pathname,
+```
+The new patch indeed guards the `sysmacros` include. @risicle, could you try again?
