@@ -1,18 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Support socket activated session dbus
-Date: Tue, 10 Sep 2019 03:18:01 +0000
-Message-ID: <67942.c529751282@nixpkgs.nixlore.dev>
-In-Reply-To: <67942@nixpkgs.nixlore.dev>
-References: <67942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
+Date: Tue, 10 Sep 2019 03:21:19 +0000
+Message-ID: <68020.r285854686@nixpkgs.nixlore.dev>
+In-Reply-To: <68020@nixpkgs.nixlore.dev>
+References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942#issuecomment-529751282
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#pullrequestreview-285854686
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rycee https://github.com/NixOS/nixpkgs/pull/67942/commits/96b6ae028b4badf38ca388996b1f55ed5c342a0c should fix https://github.com/NixOS/nixpkgs/issues/68383 if we increase the scope of its use to be pretty much everywhere.
-(thanks for writing it btw :sparkles: )
+Big :+1: for fixing https://github.com/NixOS/nixpkgs/issues/68199 even before I opened it.
 
-Would you mind making a separate PR for it, or perhaps would you mind if I pursued it separately?
+The tools look great, the only pain point is that `docs-build` is somewhat slower than `make out/html/index.html`. Maybe it would make sense to split the HTML and EPUB builds. I dream of fast rebuilds with live reloading the HTML page but I doubt there are free XSLT processors that support incremental builds.
