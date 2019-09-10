@@ -1,63 +1,48 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.ana: init at 0.06
-Date: Tue, 10 Sep 2019 15:47:54 +0000
-Message-ID: <68426.patch.109aa69b3403@nixpkgs.nixlore.dev>
-In-Reply-To: <68426@nixpkgs.nixlore.dev>
-References: <68426@nixpkgs.nixlore.dev>
+Subject: python3Packages.blessed fails its test suite
+Date: Tue, 10 Sep 2019 15:48:30 +0000
+Message-ID: <68427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68426/commits/109aa69b340347271132036734c9c935a65440b3
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68427
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ana/default.nix            | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/ana/default.nix
+I get the following error trying to compile the Python library `blessed`. Unfortunately, this breaks GNU Mailman, which depends on this package. `git blame` identified b3ddab852a5229331553e07be6055fb015966b42 as the commit that caused this error:
 
-diff --git a/pkgs/development/python-modules/ana/default.nix b/pkgs/development/python-modules/ana/default.nix
-new file mode 100644
-index 000000000000..0eb2aa924ca4
---- /dev/null
-+++ b/pkgs/development/python-modules/ana/default.nix
-@@ -0,0 +1,24 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, future
-+, pkgs
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ana";
-+  version = "0.06";
-+
-+  propagatedBuildInputs = [ future ];
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "5fa16e511773a0efc6ac9294f93eee583612ffb580859737eed07e703947d6f8";
-+  };
-+
-+  meta = with pkgs.lib; {
-+    description = "Easy distributed data storage for stuff";
-+    homepage = "https://github.com/zardus/ana";
-+    license = licenses.bsd2;
-+    maintainers = [ maintainers.pamplemousse ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e71d1de3ec8..36adccdd8f8d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -163,6 +163,8 @@ in {
- 
-   aioamqp = callPackage ../development/python-modules/aioamqp { };
- 
-+  ana = callPackage ../development/python-modules/ana { };
-+
-   ansicolor = callPackage ../development/python-modules/ansicolor { };
- 
-   anytree = callPackage ../development/python-modules/anytree {
+~~~
+=================================== FAILURES ===================================
+___________________ test_nested_formattingstring_type_error ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fffee5d0a50>
+
+    def test_nested_formattingstring_type_error(monkeypatch):
+        """Test formatters.FormattingString raising TypeError."""
+        from blessed.formatters import FormattingString
+
+        # given,
+        pstr = FormattingString(u'a-', u'n-')
+        expected_msg = (
+            "Positional argument #1 is {0} expected any of "
+            .format(type(1)))
+
+        # exercise,
+        with pytest.raises(TypeError) as err:
+            pstr('text', 1, '...')
+
+        # verify,
+>       assert expected_msg in '{0}'.format(err)
+E       assert "Positional argument #1 is <class 'int'> expected any of " in '<ExceptionInfo TypeError tblen=2>'
+E        +  where '<ExceptionInfo TypeError tblen=2>' = <built-in method format of str object at 0x7fffee6b3130>(<ExceptionInfo TypeError tblen=2>)
+E        +    where <built-in method format of str object at 0x7fffee6b3130> = '{0}'.format
+
+blessed/tests/test_formatters.py:156: AssertionError
+======================== 1 failed, 283 passed in 11.01s ========================
+~~~
+
+Ping: @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68427
