@@ -1,26 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
-Date: Tue, 10 Sep 2019 00:44:10 +0000
-Message-ID: <68020.rc322511009@nixpkgs.nixlore.dev>
-In-Reply-To: <68020.patch.76dcc0b992d2@nixpkgs.nixlore.dev>
-References: <68020@nixpkgs.nixlore.dev> <68020.patch.76dcc0b992d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlrobs: init at tip
+Date: Tue, 10 Sep 2019 00:44:34 +0000
+Message-ID: <67897.rc322511071@nixpkgs.nixlore.dev>
+In-Reply-To: <67897.rc320035187@nixpkgs.nixlore.dev>
+References: <67897@nixpkgs.nixlore.dev> <67897.rc320035187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#discussion_r322511009
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67897#discussion_r322511071
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/multiple-output.xml b/doc/multiple-output.xml
-> @@ -189,7 +187,7 @@
->      desired outputs or it moves the files during the fixup phase. Each group of
->      file types has an <varname>outputFoo</varname> variable specifying the
->      output name where they should go. If that variable isn't defined by the
-> -    derivation writer, it is guessed &ndash; a default output name is defined,
-> +    derivation writer, it is guessed &#x2013; a default output name is defined,
+> diff --git a/pkgs/applications/video/obs-studio/wlrobs.nix b/pkgs/applications/video/obs-studio/wlrobs.nix
+> @@ -0,0 +1,40 @@
+> +{ stdenv, fetchhg, obs-studio, wayland }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "wlrobs";
+> +  version = "82e2b93c6f662dfd9d69f7826c0096bef585c3ae";
 
-I like to use it too. That’s why I have `Compose` key enabled:
-```suggestion
-    derivation writer, it is guessed – a default output name is defined,
-```
+Sorry, I've fixed this I believe.
