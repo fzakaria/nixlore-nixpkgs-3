@@ -1,28 +1,40 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM doesn't get global NixOS environment
-Date: Tue, 10 Sep 2019 02:43:35 +0000
-Message-ID: <68383.c529744772@nixpkgs.nixlore.dev>
-In-Reply-To: <68383@nixpkgs.nixlore.dev>
-References: <68383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] static: disable python on macOS
+Date: Tue, 10 Sep 2019 02:44:04 +0000
+Message-ID: <68394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68383#issuecomment-529744772
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68394
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
+We get an infinite recursion otherwise due to some issue in darwin
+bootstrapping.
 
-> I'm guessing there's three or four ways of fixing this:
-> 
->     1. Add the necessary profile relative envs to the display-manager.service environment
-> 
->     2. Add it to the greeter wrappers
-> 
->     3. Use pam or systemd to add a basic environment (not sure if  `/etc/environment` is sourced when running the display-manager, ie. if it's considered a user session, so might need to use pam)
-> 
-> 
-> 1. might be the best bet?
+Fixes #68393
 
-I'm thinking 1 would fix it for LightDM, but could this also be an issue we'll have with gnome 3.34's systemd units? And I'm pretty sure in general then, so I guess something like 3 would be best.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68394
+base-commit: a10ba70aa22fef699d075f6704b850764b1e8208
