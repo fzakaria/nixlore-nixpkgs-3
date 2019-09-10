@@ -1,15 +1,15 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: add authentication option
-Date: Tue, 10 Sep 2019 11:53:47 +0000
-Message-ID: <68353.c529900090@nixpkgs.nixlore.dev>
-In-Reply-To: <68353@nixpkgs.nixlore.dev>
-References: <68353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: fix build with new hunspell-dicts
+Date: Tue, 10 Sep 2019 12:04:11 +0000
+Message-ID: <68146.merged.1568117051@nixpkgs.nixlore.dev>
+In-Reply-To: <68146@nixpkgs.nixlore.dev>
+References: <68146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68353#issuecomment-529900090
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68146
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm good point how should we deal with that? I could move the hashes to a file or add a warning. I want this option because I want to be able to add users that do not require a unix account on the host
+Merged into master as f024caa7a8f274a16048e71c30e1bac9e75c0ab4.
