@@ -1,17 +1,37 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest: Revert "4.6.5 -> 5.1.0 in case of Python 3"
-Date: Tue, 10 Sep 2019 18:04:48 +0000
-Message-ID: <68436.c530053997@nixpkgs.nixlore.dev>
-In-Reply-To: <68436@nixpkgs.nixlore.dev>
-References: <68436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conftest: 0.7.0 -> 0.12.0
+Date: Tue, 10 Sep 2019 18:11:52 +0000
+Message-ID: <68438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68436#issuecomment-530053997
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68438
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The better solution be to just disable the tests that aren't compatible.
+###### Motivation for this change
+Upstream update
+Blocks #68135
 
-Well, after we've reverted the update, then we can disable those test suites that turn out to depend on pytest-5.x features.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @yurrriq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68438
+base-commit: 6ea6c9d9f2e1721e4f5d801da0cc1556d9a449d7
