@@ -1,17 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Feature request] Nightly tagging
-Date: Tue, 10 Sep 2019 20:36:40 +0000
-Message-ID: <68437.c530108833@nixpkgs.nixlore.dev>
-In-Reply-To: <68437@nixpkgs.nixlore.dev>
-References: <68437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.itanium_demangler: init at 1.0
+Date: Tue, 10 Sep 2019 20:39:03 +0000
+Message-ID: <68425.r286419347@nixpkgs.nixlore.dev>
+In-Reply-To: <68425@nixpkgs.nixlore.dev>
+References: <68425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68437#issuecomment-530108833
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68425#pullrequestreview-286419347
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also fail to see the value of what you're proposing, especially as you describe a motivating issue but also do not expect any stability guarantees. At that point you can just take an arbitrary commit.
+Approved.
 
-Now, you will probably want to have binary substitutes. In that case, all channel updates are recorded. E.g., see https://channels.nix.gsc.io/nixpkgs-unstable/history
+`nix-review` passes on NixOS
+diff LGTM (1 suggestion/comment)
+leaf package
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
