@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghq: Migrate to buildGoModule, ensure go 1.13 compatibility
-Date: Tue, 10 Sep 2019 13:07:36 +0000
-Message-ID: <68160.merged.1568120856@nixpkgs.nixlore.dev>
-In-Reply-To: <68160@nixpkgs.nixlore.dev>
-References: <68160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnotify: use 3rd party patch to support replacing a notification
+Date: Tue, 10 Sep 2019 13:08:37 +0000
+Message-ID: <68407.c529926257@nixpkgs.nixlore.dev>
+In-Reply-To: <68407@nixpkgs.nixlore.dev>
+References: <68407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68160
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68407#issuecomment-529926257
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df02b1d781af77edff0db6bb2680a3ca80ca05ad.
+Done - pinged you as well.
