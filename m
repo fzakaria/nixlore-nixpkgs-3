@@ -1,25 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Multiple buildkite agent support
-Date: Tue, 10 Sep 2019 03:05:22 +0000
-Message-ID: <68378.rc322534871@nixpkgs.nixlore.dev>
-In-Reply-To: <68378.rc322522257@nixpkgs.nixlore.dev>
-References: <68378@nixpkgs.nixlore.dev> <68378.rc322522257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fira-code: 1.207 -> 2
+Date: Tue, 10 Sep 2019 03:12:02 +0000
+Message-ID: <68396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378#discussion_r322534871
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68396
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-> @@ -273,6 +273,9 @@ with lib;
->      (mkRenamedOptionModule [ "networking" "extraResolvconfConf" ] [ "networking" "resolvconf" "extraConfig" ])
->      (mkRenamedOptionModule [ "networking" "resolvconfOptions" ] [ "networking" "resolvconf" "extraOptions" ])
->  
-> +    # Buildkite Agent
-> +    (mkRemovedOptionModule [ "services" "buildkite-agent"] "services.buildkite-agent has been moved to an attribute set at services.buildkite-agents")
+###### Motivation for this change
 
-I don't understand the "that needs them".
+Upgrade Fira Code to latest release
 
-`services.buildkite-agent` doesn't exist anymore, you mean I should add those as `imports` to `nixos/modules/services/continuous-integration/buildkite-agents.nix`?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @rycee
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68396
+base-commit: 9434030725e01afc4b8043fd5dd345ac7f7acfab
