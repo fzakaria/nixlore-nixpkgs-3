@@ -1,26 +1,27 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlrobs: init at tip
-Date: Tue, 10 Sep 2019 00:46:20 +0000
-Message-ID: <67897.rc322511403@nixpkgs.nixlore.dev>
-In-Reply-To: <67897.rc320166902@nixpkgs.nixlore.dev>
-References: <67897@nixpkgs.nixlore.dev> <67897.rc320166902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
+Date: Tue, 10 Sep 2019 00:47:19 +0000
+Message-ID: <68020.rc322511588@nixpkgs.nixlore.dev>
+In-Reply-To: <68020.patch.72d2e0f0f489@nixpkgs.nixlore.dev>
+References: <68020@nixpkgs.nixlore.dev> <68020.patch.72d2e0f0f489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67897#discussion_r322511403
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#discussion_r322511588
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/wlrobs.nix b/pkgs/applications/video/obs-studio/wlrobs.nix
-> @@ -0,0 +1,40 @@
-> +{ stdenv, fetchhg, obs-studio, wayland }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "wlrobs";
-> +  version = "82e2b93c6f662dfd9d69f7826c0096bef585c3ae";
-> +  src = fetchhg {
-> +    url = "https://hg.sr.ht/~scoopta/wlrobs";
-> +    rev = "${version}";
+> diff --git a/pkgs/tools/misc/nix-doc-tools/parameters.xsl b/pkgs/tools/misc/nix-doc-tools/parameters.xsl
+> @@ -0,0 +1,194 @@
+> +<?xml version='1.0'?>
+> +<xsl:stylesheet
+> + xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+> + xmlns:d="http://docbook.org/ns/docbook"
+> + version="1.0">
+> + <!--
+> +  `ul` option puts the `ul` underneat the parent's `li`, whereas `dd` and `dt` (default)
 
-In order to comply with the unstable package version naming scheme, I changed the underlying code, and this code no longer exists.
+```suggestion
+  `ul` option puts the `ul` underneath the parent’s `li`, whereas `dd` and `dt` (default)
+```
