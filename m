@@ -1,27 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ipv6 privacy extensions
-Date: Fri, 06 Sep 2019 21:00:53 +0000
-Message-ID: <62835.rc321908642@nixpkgs.nixlore.dev>
-In-Reply-To: <62835.patch.1738283e6e53@nixpkgs.nixlore.dev>
-References: <62835@nixpkgs.nixlore.dev> <62835.patch.1738283e6e53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/azure: revamp, make it easy to do ongoing maintenance
+Date: Tue, 10 Sep 2019 09:09:48 +0000
+Message-ID: <62635.c529846302@nixpkgs.nixlore.dev>
+In-Reply-To: <62635@nixpkgs.nixlore.dev>
+References: <62635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62835#discussion_r321908642
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62635#issuecomment-529846302
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -1087,7 +1087,24 @@ in
-> [...]
-> +        '';
-> +      })
-> +      (pkgs.writeTextFile rec {
-> +        name = "ipv6-privacy-extensions.rules";
-> +        destination = "/etc/udev/rules.d/99-${name}";
-> +        text = concatMapStrings (i: ''
-> +          # enable IPv6 privacy addresses but prefer EUI-64 addresses for ${i.name}
-> +          ACTION=="add", SUBSYSTEM=="net", RUN+="${pkgs.procps}/bin/sysctl net.ipv6.conf.${i.name}.use_tempaddr=1"
-
-Maybe by writing to `/proc/sys/net/ipv6/conf/%k/use_tempaddr` instead of using sysctl…
+Are there any images I can try? I wasn't able to follow what was going on from the above conversation.
