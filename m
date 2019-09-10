@@ -1,12 +1,12 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Tue, 10 Sep 2019 14:43:26 +0000
-Message-ID: <66978.rc322785204@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 14:50:17 +0000
+Message-ID: <66978.rc322789724@nixpkgs.nixlore.dev>
 In-Reply-To: <66978.rc322649860@nixpkgs.nixlore.dev>
 References: <66978@nixpkgs.nixlore.dev> <66978.rc322649860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r322785204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r322789724
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        hostName = mkDefault ""; # use Digital Ocean metadata server
 > +        useNetworkd = mkDefault true;
 
-That sounds like a (serious) bug in the NixOS networking module.  By default `networking` module should listen to DHCP requests on all interfaces. investigating...
+New theory `network-online.target` works well on `systemd-networkd` but maybe not with the default networking module.    Workaround: add a `Restart=always` to `digitalocean-init` such that it keeps restarting until the network is available instead of it failing immediately...
+
+This is me purely speculating though; I'll spin up a digitalocean box and do some actual debugging later tonight
