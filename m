@@ -1,40 +1,17 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moodle: 3.7.1 -> 3.7.2
-Date: Tue, 10 Sep 2019 13:00:27 +0000
-Message-ID: <68417.patch.cb7deb3deba5@nixpkgs.nixlore.dev>
-In-Reply-To: <68417@nixpkgs.nixlore.dev>
-References: <68417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-receiver: decomission in favor of citrix-workspace.
+Date: Tue, 10 Sep 2019 13:00:29 +0000
+Message-ID: <68372.c529922955@nixpkgs.nixlore.dev>
+In-Reply-To: <68372@nixpkgs.nixlore.dev>
+References: <68372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68417/commits/cb7deb3deba5c3195ed55f540f2e9895faf1a049
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68372#issuecomment-529922955
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/moodle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yes since citrix-receiver 13.10 for Linux will be EOLed in december 2019: https://www.citrix.de/support/product-lifecycle/milestones/receiver.html
 
-diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
-index 4f47890cc87a..77822365f9c7 100644
---- a/pkgs/servers/web-apps/moodle/default.nix
-+++ b/pkgs/servers/web-apps/moodle/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, writeText }:
- 
- let
--  version = "3.7.1";
-+  version = "3.7.2";
-   stableVersion = builtins.substring 0 2 (builtins.replaceStrings ["."] [""] version);
- in
- 
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
--    sha256 = "0xfriw0nfaf9hlcjviwg2acwpd192jf2ahw8sw3s6bj3pr1isxmd";
-+    sha256 = "1mvrmpqkcz7m7yplqi0lwgnal79n747f7nwcgd2nfrvz7jv3s8ir";
-   };
- 
-   phpConfig = writeText "config.php" ''
+Would've done it anyway as soon as my review is addressed :)
