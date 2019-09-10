@@ -1,37 +1,38 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] morph: 1.3.0 -> 1.3.1
-Date: Tue, 10 Sep 2019 18:29:09 +0000
-Message-ID: <68439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] morph: 1.3.0 -> 1.3.1
+Date: Tue, 10 Sep 2019 18:29:10 +0000
+Message-ID: <68439.patch.2e13a50938ba@nixpkgs.nixlore.dev>
+In-Reply-To: <68439@nixpkgs.nixlore.dev>
+References: <68439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68439/commits/2e13a50938badbcd3e82a8731adf439366dad654
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#68421 into 19.09
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68439
-base-commit: 1fed83d3df43e1135689e8fa14b0913f8eb5f169
+ pkgs/tools/package-management/morph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/morph/default.nix b/pkgs/tools/package-management/morph/default.nix
+index 0daba5fadf3a..9462cbec9c43 100644
+--- a/pkgs/tools/package-management/morph/default.nix
++++ b/pkgs/tools/package-management/morph/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "morph";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dbcdk";
+     repo = "morph";
+     rev = "v${version}";
+-    sha256 = "1lp5nsril9pnqllkpmvj8wd2f7p4xzwc2z3f5j6yfakd2sg41kgc";
++    sha256 = "0nwl9n5b0lnil96573wa3hyr3vyvfiwvmpkla3pmwkpmriac4xrg";
+   };
+ 
+   goPackagePath = "github.com/dbcdk/morph";
