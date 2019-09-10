@@ -1,22 +1,30 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Blink + dependencies: update 3.0.3 -> 3.2.0
-Date: Tue, 10 Sep 2019 23:19:26 +0000
-Message-ID: <68405.c530156584@nixpkgs.nixlore.dev>
-In-Reply-To: <68405@nixpkgs.nixlore.dev>
-References: <68405@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 23:21:39 +0000
+Message-ID: <68405.rc323002648@nixpkgs.nixlore.dev>
+In-Reply-To: <68405.patch.5c62f526d5b3@nixpkgs.nixlore.dev>
+References: <68405@nixpkgs.nixlore.dev> <68405.patch.5c62f526d5b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68405#issuecomment-530156584
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68405#discussion_r323002648
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that works. Took the latter option.
-Note that I also changed the invocation in pkgs/top-level/all-packages.nix from
+> diff --git a/pkgs/applications/networking/instant-messengers/blink/default.nix b/pkgs/applications/networking/instant-messengers/blink/default.nix
+> @@ -1,22 +1,30 @@
+> [...]
+>  
+>    patches = [ ./pythonpath.patch ];
+>    postPatch = ''
+>      sed -i 's|@out@|'"''${out}"'|g' blink/resources.py
+>    '';
+>  
+> -  propagatedBuildInputs = with pythonPackages; [ pyqt5_with_qtwebkit cjson sipsimple twisted google_api_python_client ];
+> +  nativeBuildInputs = with pythonPackages; [ wrapQtAppsHook ];
 
-blink = callPackage ../applications/networking/instant-messengers/blink { };
+```suggestion
+```
 
-to
-
-blink = libsForQt5.callPackage ../applications/networking/instant-messengers/blink { };
+the mkDerivaitonWith automatically brings in the hook
