@@ -1,17 +1,27 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8812au: 5.2.20.2_28373.20180619 -> 5.2.20.2_28373.20190903
-Date: Tue, 10 Sep 2019 14:45:01 +0000
-Message-ID: <68419.c529969886@nixpkgs.nixlore.dev>
-In-Reply-To: <68419@nixpkgs.nixlore.dev>
-References: <68419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dante: add darwin support
+Date: Tue, 10 Sep 2019 14:46:00 +0000
+Message-ID: <68418.rc322786903@nixpkgs.nixlore.dev>
+In-Reply-To: <68418.rc322758572@nixpkgs.nixlore.dev>
+References: <68418@nixpkgs.nixlore.dev> <68418.rc322758572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68419#issuecomment-529969886
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68418#discussion_r322786903
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien The version currently set to the one indicated in https://github.com/zebulon2/rtl8812au-driver-5.2.20/blob/master/Realtek_Changelog.txt
+> diff --git a/pkgs/servers/dante/default.nix b/pkgs/servers/dante/default.nix
+> @@ -11,15 +11,16 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    meta = with stdenv.lib; {
+>      description = "A circuit-level SOCKS client/server that can be used to provide convenient and secure network connectivity.";
+>      homepage    = "https://www.inet.no/dante/";
+>      maintainers = [ maintainers.arobyn ];
+>      license     = licenses.bsdOriginal;
+> -    platforms   = platforms.linux;
+> +    platforms   = platforms.all;
 
-This repo just contains a bunch of fixes on top of the realtek source code. Do you have a suggestion for what you'd prefer the `version` to be? I could append the current date, but the version string is already very long-- even more so when you consider the derivation `linuxPackages.rtl8812au` prepends the kernel version as well.
+My bad :)
