@@ -1,35 +1,38 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] getdns: 1.5.1 -> 1.5.2
-Date: Tue, 10 Sep 2019 08:22:54 +0000
-Message-ID: <68408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] getdns: 1.5.1 -> 1.5.2
+Date: Tue, 10 Sep 2019 08:22:55 +0000
+Message-ID: <68408.patch.a91fe3d57506@nixpkgs.nixlore.dev>
+In-Reply-To: <68408@nixpkgs.nixlore.dev>
+References: <68408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68408/commits/a91fe3d575060d3b4e8f5d614d27707aaa8975e8
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Simple version bump.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68408
-base-commit: 9c171d29117f8b93f9f990938c3a18c42e13579c
+ pkgs/development/libraries/getdns/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/getdns/default.nix b/pkgs/development/libraries/getdns/default.nix
+index 3a6c4ee1dbda..721245ceb6d7 100644
+--- a/pkgs/development/libraries/getdns/default.nix
++++ b/pkgs/development/libraries/getdns/default.nix
+@@ -3,11 +3,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "getdns";
+-  version = "1.5.1";
++  version = "1.5.2";
++  versionRewrite = builtins.splitVersion version;
+ 
+   src = fetchurl {
+-    url = "https://getdnsapi.net/releases/${pname}-1-5-1/${pname}-${version}.tar.gz";
+-    sha256 = "5686e61100599c309ce03535f9899a5a3d94a82cc08d10718e2cd73ad3dc28af";
++    url = "https://getdnsapi.net/releases/${pname}-${builtins.concatStringsSep "-" versionRewrite}/${pname}-${version}.tar.gz";
++    sha256 = "1h4l0sbkpiahpx2pd5lby10yi22mdxgx5xf1y80r77pa46iac9hq";
+   };
+ 
+   nativeBuildInputs = [ libtool m4 autoreconfHook automake file ];
