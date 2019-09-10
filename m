@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
-Date: Tue, 10 Sep 2019 18:50:50 +0000
-Message-ID: <68014.rc322906487@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 18:52:18 +0000
+Message-ID: <68014.rc322907097@nixpkgs.nixlore.dev>
 In-Reply-To: <68014.rc322845536@nixpkgs.nixlore.dev>
 References: <68014@nixpkgs.nixlore.dev> <68014.rc322845536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#discussion_r322906487
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#discussion_r322907097
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-This doesn't seem to work
+The checkPhase runs after build, but before install, so $out should still be empty when this gets called
