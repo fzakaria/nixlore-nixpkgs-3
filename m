@@ -1,15 +1,37 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk8: use lndir instead of single symlink to JRE
-Date: Tue, 10 Sep 2019 19:56:03 +0000
-Message-ID: <68442.c530094413@nixpkgs.nixlore.dev>
-In-Reply-To: <68442@nixpkgs.nixlore.dev>
-References: <68442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cue: 0.0.3 -> 0.0.9
+Date: Tue, 10 Sep 2019 19:58:51 +0000
+Message-ID: <68451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68442#issuecomment-530094413
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68451
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried hadoop 2.7 and 3.1 and they compile fine on NixOS-x86_64. :+1:
+###### Motivation for this change
+Upstream update
+Blocks https://github.com/NixOS/nixpkgs/pull/68135
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @solson
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68451
+base-commit: 4441befd43713e789edbf721965d9a1639eb451c
