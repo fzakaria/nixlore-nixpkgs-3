@@ -1,23 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Blink + dependencies: update 3.0.3 -> 3.2.0
-Date: Tue, 10 Sep 2019 23:24:30 +0000
-Message-ID: <68405.rc323003352@nixpkgs.nixlore.dev>
-In-Reply-To: <68405.patch.5c62f526d5b3@nixpkgs.nixlore.dev>
-References: <68405@nixpkgs.nixlore.dev> <68405.patch.5c62f526d5b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.deoplete-dictionary: init at 2019-04-16
+Date: Tue, 10 Sep 2019 23:52:50 +0000
+Message-ID: <68464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68405#discussion_r323003352
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68464
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/blink/default.nix b/pkgs/applications/networking/instant-messengers/blink/default.nix
-> @@ -1,22 +1,30 @@
->  { stdenv, fetchdarcs, pythonPackages, libvncserver, zlib
-> -, gnutls, libvpx, makeDesktopItem }:
-> +, gnutls, libvpx, makeDesktopItem, mkDerivationWith, wrapQtAppsHook }:
+###### Motivation for this change
 
-```suggestion
-, gnutls, libvpx, makeDesktopItem, mkDerivationWith }:
-```
+Add deoplete-dictionary vim plugin
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Tested vim plugin
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68464
+base-commit: 2bcd4fa96d47f246b1577c59c2561f9b8dc38314
