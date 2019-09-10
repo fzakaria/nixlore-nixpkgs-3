@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pytest: Revert "4.6.5 -> 5.1.0 in case of Python 3"
-Date: Tue, 10 Sep 2019 20:09:04 +0000
-Message-ID: <68436.c530099074@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2019 20:09:12 +0000
+Message-ID: <68436.closed.1568146152@nixpkgs.nixlore.dev>
 In-Reply-To: <68436@nixpkgs.nixlore.dev>
 References: <68436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68436#issuecomment-530099074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68436
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed the two mentioned packages on master and 19.09.
+Closed without merging.
