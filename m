@@ -1,35 +1,46 @@
-From: "sphaugh" <sphaugh@users.noreply.github.com>
+From: "Sean Haugh" <sean@lfo.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dnsmasq: add an option to log DNS queries
-Date: Tue, 10 Sep 2019 16:29:29 +0000
-Message-ID: <68431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dnsmasq: add an option to log DNS queries
+Date: Tue, 10 Sep 2019 16:29:30 +0000
+Message-ID: <68431.patch.7bbecd0e19f1@nixpkgs.nixlore.dev>
+In-Reply-To: <68431@nixpkgs.nixlore.dev>
+References: <68431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68431/commits/7bbecd0e19f1d0db062e92a02ef31030c20c6b9f
 X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68431
-base-commit: a4bf161505be87dfac9759df50852e0f924620fd
+ nixos/modules/services/networking/dnsmasq.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
+index 714a5903bff1..2ccb3d8ffae9 100644
+--- a/nixos/modules/services/networking/dnsmasq.nix
++++ b/nixos/modules/services/networking/dnsmasq.nix
+@@ -72,6 +72,13 @@ in
+         '';
+       };
+ 
++      logQueries = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to log the results of DNS queries handled by dnsmasq.
++        '';
++      };
+     };
+ 
+   };
+@@ -116,7 +123,8 @@ in
+         serviceConfig = {
+           Type = "dbus";
+           BusName = "uk.org.thekelleys.dnsmasq";
+-          ExecStart = "${dnsmasq}/bin/dnsmasq -k --enable-dbus --user=dnsmasq -C ${dnsmasqConf}";
++          ExecStart = "${dnsmasq}/bin/dnsmasq -k --enable-dbus --user=dnsmasq -C ${dnsmasqConf}"
++            + optionalString cfg.logQueries " -q";
+           ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+           PrivateTmp = true;
+           ProtectSystem = true;
