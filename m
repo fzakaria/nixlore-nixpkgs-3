@@ -1,38 +1,90 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nextcloud: fix postgresql/redis test
-Date: Tue, 10 Sep 2019 18:43:49 +0000
-Message-ID: <68441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nextcloud: fix postgresql/redis test
+Date: Tue, 10 Sep 2019 18:43:50 +0000
+Message-ID: <68441.patch.5e8ae589a47a@nixpkgs.nixlore.dev>
+In-Reply-To: <68441@nixpkgs.nixlore.dev>
+References: <68441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68441/commits/5e8ae589a47a6206fc22ca306454cdb6f4d539be
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-While reviewing ##68435, I noticed one of the tests were failing on master.
-
-`redis.user` option was removed  here  #67845
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @flokli @eqyiel @Infinisil
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68441
-base-commit: 018bba85bfc7ea4ac1b3694e0c302faf8cb2a050
+ .../nextcloud/with-postgresql-and-redis.nix   | 37 +------------------
+ 1 file changed, 2 insertions(+), 35 deletions(-)
+
+diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
+index 81c269c23788..25de915c9533 100644
+--- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
++++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
+@@ -27,7 +27,7 @@ in {
+           dbtype = "pgsql";
+           dbname = "nextcloud";
+           dbuser = "nextcloud";
+-          dbhost = "/run/postgresql";
++          dbhost = "localhost:5432";
+           inherit adminuser;
+           adminpassFile = toString (pkgs.writeText "admin-pass-file" ''
+             ${adminpass}
+@@ -36,49 +36,16 @@ in {
+       };
+ 
+       services.redis = {
+-        unixSocket = "/var/run/redis/redis.sock";
+         enable = true;
+-        extraConfig = ''
+-          unixsocketperm 770
+-        '';
+-      };
+-
+-      systemd.services.redis = {
+-        preStart = ''
+-          mkdir -p /var/run/redis
+-          chown ${config.services.redis.user}:${config.services.nginx.group} /var/run/redis
+-        '';
+-        serviceConfig.PermissionsStartOnly = true;
+       };
+ 
+       systemd.services.nextcloud-setup= {
+         requires = ["postgresql.service"];
+         after = [
+           "postgresql.service"
+-          "chown-redis-socket.service"
+         ];
+       };
+ 
+-      # At the time of writing, redis creates its socket with the "nobody"
+-      # group.  I figure this is slightly less bad than making the socket world
+-      # readable.
+-      systemd.services.chown-redis-socket = {
+-        enable = true;
+-        script = ''
+-          until ${pkgs.redis}/bin/redis-cli ping; do
+-            echo "waiting for redis..."
+-            sleep 1
+-          done
+-          chown ${config.services.redis.user}:${config.services.nginx.group} /var/run/redis/redis.sock
+-        '';
+-        after = [ "redis.service" ];
+-        requires = [ "redis.service" ];
+-        wantedBy = [ "redis.service" ];
+-        serviceConfig = {
+-          Type = "oneshot";
+-        };
+-      };
+-
+       services.postgresql = {
+         enable = true;
+         ensureDatabases = [ "nextcloud" ];
+@@ -94,7 +61,7 @@ in {
+   testScript = let
+     configureRedis = pkgs.writeScript "configure-redis" ''
+       #!${pkgs.stdenv.shell}
+-      nextcloud-occ config:system:set redis 'host' --value '/var/run/redis/redis.sock' --type string
++      nextcloud-occ config:system:set redis 'host' --value 'localhost:6379' --type string
+       nextcloud-occ config:system:set redis 'port' --value 0 --type integer
+       nextcloud-occ config:system:set memcache.local --value '\OC\Memcache\Redis' --type string
+       nextcloud-occ config:system:set memcache.locking --value '\OC\Memcache\Redis' --type string
