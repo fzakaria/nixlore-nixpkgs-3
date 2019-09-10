@@ -1,29 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oracle-instantclient: 18.1.0.0.0 -> 19.3.0.0.0 (x86_64-darwin)
-Date: Tue, 10 Sep 2019 01:10:42 +0000
-Message-ID: <68381.rc322515653@nixpkgs.nixlore.dev>
-In-Reply-To: <68381.rc322508694@nixpkgs.nixlore.dev>
-References: <68381@nixpkgs.nixlore.dev> <68381.rc322508694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Multiple buildkite agent support
+Date: Tue, 10 Sep 2019 01:14:46 +0000
+Message-ID: <68378.rc322516330@nixpkgs.nixlore.dev>
+In-Reply-To: <68378.rc322462537@nixpkgs.nixlore.dev>
+References: <68378@nixpkgs.nixlore.dev> <68378.rc322462537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68381#discussion_r322515653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378#discussion_r322516330
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
-> @@ -59,25 +55,15 @@ let
+> diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+> @@ -173,80 +188,106 @@ in
 > [...]
-> -    url = "https://www.oracle.com/database/technologies/instant-client/downloads.html";
-> -    sha256 = hash;
-> -  });
-> -
->    # fetcher for the non clickthrough artifacts
-> -  fetchSimple = srcFilename: hash: fetchurl {
-> +  fetcher = srcFilename: hash: fetchurl {
->      url = "https://download.oracle.com/otn_software/linux/instantclient/193000/${srcFilename}";
+> +  config.systemd.services = mapAgents (name: cfg: {
+> +    "${name}" =
+>        { description = "Buildkite Agent";
+>          wantedBy = [ "multi-user.target" ];
+>          after = [ "network.target" ];
+> -        path = cfg.runtimePackages ++ [ pkgs.coreutils ];
+> +        path = cfg.runtimePackages ++ [ cfg.package pkgs.coreutils ];
+> +        serviceConfig.StateDirectory = "buildkite-${cfg.userName}";
 
-This would break fetching for linux.
-
-I guess we'd need a second "lookup table" called `shortArch`, and use that in `fetcher` as well. Could you update the PR to do that?
+nice catch! I updated the PR to set it there.
