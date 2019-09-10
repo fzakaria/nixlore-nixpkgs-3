@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphinEmu: fix broken build
-Date: Tue, 10 Sep 2019 03:24:57 +0000
-Message-ID: <68391.c529752577@nixpkgs.nixlore.dev>
-In-Reply-To: <68391@nixpkgs.nixlore.dev>
-References: <68391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssl: Fix Windows cross compilation
+Date: Tue, 10 Sep 2019 03:28:31 +0000
+Message-ID: <68398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68391#issuecomment-529752577
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68398
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in  d57d9ba288eb16af92896929c31b1fe2430cad01
+Replacing `buildPackages.perl` with `perl` will require `perl` to be built for the targetPackages, hence cross compile perl when cross compiling openssl. This hopelessly fails when cross compiling to windows.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68398
+base-commit: 0256080d11b53acef115d7547ad3e33e7a879e10
