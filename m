@@ -1,31 +1,23 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixosTests.xfce4-14: bump memorySize
-Date: Tue, 10 Sep 2019 02:21:55 +0000
-Message-ID: <68392.patch.20f8c3b984db@nixpkgs.nixlore.dev>
-In-Reply-To: <68392@nixpkgs.nixlore.dev>
-References: <68392@nixpkgs.nixlore.dev>
+Subject: Re: LightDM doesn't get global NixOS environment
+Date: Tue, 10 Sep 2019 02:23:58 +0000
+Message-ID: <68383.c529740624@nixpkgs.nixlore.dev>
+In-Reply-To: <68383@nixpkgs.nixlore.dev>
+References: <68383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68392/commits/20f8c3b984dbd5b12c17e3f97a9bab5340092102
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68383#issuecomment-529740624
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/xfce4-14.nix | 2 ++
- 1 file changed, 2 insertions(+)
+`/etc/set-environment` isn't sourced when starting display-managers (or any other services for that matter). It's done straight from systemd with a fairly minimal environment:
+https://github.com/NixOS/nixpkgs/blob/b27da0dde7e1ebe3e327c17160d1b03a11f9efe1/nixos/modules/services/x11/xserver.nix#L667-L670
 
-diff --git a/nixos/tests/xfce4-14.nix b/nixos/tests/xfce4-14.nix
-index 9dfedc6fbb97..94378f0c8d34 100644
---- a/nixos/tests/xfce4-14.nix
-+++ b/nixos/tests/xfce4-14.nix
-@@ -14,6 +14,8 @@ import ./make-test.nix ({ pkgs, ...} : {
-       services.xserver.desktopManager.xfce4-14.enable = true;
- 
-       hardware.pulseaudio.enable = true; # needed for the factl test, /dev/snd/* exists without them but udev doesn't care then
-+  
-+      virtualisation.memorySize = 1024;
-     };
- 
-   testScript =
+I'm guessing there's three or four ways of fixing this:
+1. Add the necessary profile relative envs to the display-manager.service environment
+2. Add it to the greeter wrappers
+2. Use pam or systemd to add a basic environment (not sure if  `/etc/environment` is sourced when running the display-manager, ie. if it's considered a user session, so might need to use pam)
+
+1\. might be the best bet?
