@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt5{9,11}.qtscript: fix errors due to gcc8.3 upgrade
-Date: Wed, 11 Sep 2019 12:45:11 +0000
-Message-ID: <68495.c530363569@nixpkgs.nixlore.dev>
-In-Reply-To: <68495@nixpkgs.nixlore.dev>
-References: <68495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix dontRecurseIntoAttrs + add to lib + doc
+Date: Wed, 11 Sep 2019 12:58:42 +0000
+Message-ID: <68491.rc323225379@nixpkgs.nixlore.dev>
+In-Reply-To: <68491.rc323188697@nixpkgs.nixlore.dev>
+References: <68491@nixpkgs.nixlore.dev> <68491.rc323188697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68495#issuecomment-530363569
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68491#discussion_r323225379
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 9b0a4afadd9c2749e05266375b00c6af02a9c267 b4a66c44ef24aae63c6fea1bb676ddd3b82dc1fc
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -62,17 +62,17 @@ in
+> [...]
+> -  # Applying this to an attribute set will cause nix-env to look
+> -  # inside the set for derivations.
+> -  recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
+> +  # Make various Nix tools consider the contents of the resulting
+> +  # attribute set when looking for what to build, find, etc.
+> +  inherit (lib) recurseIntoAttrs;
+>  
+>    # This is intended to be the reverse of recurseIntoAttrs, as it is
+
+I haven't touched the `pkgs.dontRecurseIntoAttrs` doc because it adds meaning that isn't in `lib`.
