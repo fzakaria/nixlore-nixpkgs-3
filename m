@@ -1,37 +1,56 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] love_0_8: fix broken build
-Date: Wed, 11 Sep 2019 00:59:48 +0000
-Message-ID: <68467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] love_0_8: fix broken build
+Date: Wed, 11 Sep 2019 00:59:49 +0000
+Message-ID: <68467.patch.ef114315caed@nixpkgs.nixlore.dev>
+In-Reply-To: <68467@nixpkgs.nixlore.dev>
+References: <68467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68467/commits/ef114315caed81b7a34d193ba6dca7bc878d235b
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/68361
-https://github.com/NixOS/nixpkgs/issues/68209
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68467
-base-commit: 6aea38b976e2f70e510140f0da5d1fcbaa142e41
+ pkgs/development/interpreters/love/0.8.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/interpreters/love/0.8.nix b/pkgs/development/interpreters/love/0.8.nix
+index 5fbb34bf213a..792fe299e4dd 100644
+--- a/pkgs/development/interpreters/love/0.8.nix
++++ b/pkgs/development/interpreters/love/0.8.nix
+@@ -5,9 +5,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "love-0.8.0";
++  pname = "love";
++  version = "0.8.0";
++
+   src = fetchurl {
+-    url = "https://bitbucket.org/rude/love/downloads/${name}-linux-src.tar.gz";
++    url = "https://bitbucket.org/rude/love/downloads/${pname}-${version}-linux-src.tar.gz";
+     sha256 = "1k4fcsa8zzi04ja179bmj24hvqcbm3icfvrvrzyz2gw9qwfclrwi";
+   };
+ 
+@@ -36,13 +38,14 @@ stdenv.mkDerivation rec {
+     } || true
+   '';
+ 
+-  NIX_CFLAGS_COMPILE = ''
+-    -I${SDL.dev}/include/SDL
+-    -I${freetype.dev}include/freetype2
+-  '';
++  NIX_CFLAGS_COMPILE = [
++    "-I${SDL.dev}/include/SDL"
++    "-I${freetype.dev}include/freetype2"
++    "-DGL_GLEXT_PROTOTYPES" # https://community.khronos.org/t/glgenbuffers-was-not-declared-in-this-scope/59283/2
++  ];
+ 
+   meta = {
+-    homepage = http://love2d.org;
++    homepage = "http://love2d.org";
+     description = "A Lua-based 2D game engine/scripting language";
+     license = stdenv.lib.licenses.zlib;
+ 
