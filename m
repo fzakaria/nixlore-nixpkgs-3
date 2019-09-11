@@ -1,48 +1,31 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] nixos/xdg/icons: use profileRelativeSessionVariables
-Date: Wed, 11 Sep 2019 11:37:20 +0000
-Message-ID: <68492.patch.df56adac5342@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] nixos/gdm: don't set XCURSOR_PATH
+Date: Wed, 11 Sep 2019 11:37:21 +0000
+Message-ID: <68492.patch.453036c8a7d4@nixpkgs.nixlore.dev>
 In-Reply-To: <68492@nixpkgs.nixlore.dev>
 References: <68492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68492/commits/df56adac5342004133607a2cf6050e59bbc018c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68492/commits/453036c8a7d4ef76f6e0c28a305622e3ea57cc3b
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/xdg/icons.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/modules/services/x11/display-managers/gdm.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/modules/config/xdg/icons.nix b/nixos/modules/config/xdg/icons.nix
-index 8268a3771a0e..cc82b9e94f9a 100644
---- a/nixos/modules/config/xdg/icons.nix
-+++ b/nixos/modules/config/xdg/icons.nix
-@@ -7,19 +7,19 @@ with lib;
-       type = types.bool;
-       default = true;
-       description = ''
--        Whether to install files to support the 
-+        Whether to install files to support the
-         <link xlink:href="https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html">XDG Icon Theme specification</link>.
-       '';
-     };
-   };
- 
-   config = mkIf config.xdg.icons.enable {
--    environment.pathsToLink = [ 
--      "/share/icons" 
--      "/share/pixmaps" 
-+    environment.pathsToLink = [
-+      "/share/icons"
-+      "/share/pixmaps"
-     ];
--    
--    environment.profileRelativeEnvVars = {
-+
-+    environment.profileRelativeSessionVariables = {
-       XCURSOR_PATH = [ "/share/icons" ];
-     };
-   };
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index a58febb33415..0a5d52e319ec 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -142,8 +142,6 @@ in
+           GDM_X_SERVER_EXTRA_ARGS = toString
+             (filter (arg: arg != "-terminate") cfg.xserverArgs);
+           XDG_DATA_DIRS = "${cfg.session.desktops}/share/";
+-          # Find the mouse
+-          XCURSOR_PATH = "~/.icons:${pkgs.gnome3.adwaita-icon-theme}/share/icons";
+         } // optionalAttrs (xSessionWrapper != null) {
+           # Make GDM use this wrapper before running the session, which runs the
+           # configured setupCommands. This relies on a patched GDM which supports
