@@ -1,15 +1,22 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nut: fix build with openssl 1.1
-Date: Wed, 11 Sep 2019 02:56:15 +0000
-Message-ID: <67906.c530198290@nixpkgs.nixlore.dev>
-In-Reply-To: <67906@nixpkgs.nixlore.dev>
-References: <67906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mailman: postorius & hyperkitty support
+Date: Wed, 11 Sep 2019 06:47:54 +0000
+Message-ID: <67951.rc323082423@nixpkgs.nixlore.dev>
+In-Reply-To: <67951.rc322914158@nixpkgs.nixlore.dev>
+References: <67951@nixpkgs.nixlore.dev> <67951.rc322914158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67906#issuecomment-530198290
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67951#discussion_r323082423
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin i can do that, yes. that would require using autoreconfHook which we don't currently use as this derivation uses a release tarball as src
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -715,6 +715,8 @@ in {
+>  
+>    mailman = disabledIf (!isPy3k) (callPackage ../servers/mail/mailman/core.nix { });
+>  
+> +  mailman-web = disabledIf (!isPy3k) (callPackage ../servers/mail/mailman/web.nix { });
+
+What do you mean by "there" exactly? Where should that definition be in your opinion?
