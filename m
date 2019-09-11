@@ -1,15 +1,37 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "nspin" <nspin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-deps: remove
-Date: Wed, 11 Sep 2019 22:21:55 +0000
-Message-ID: <68469.c530589105@nixpkgs.nixlore.dev>
-In-Reply-To: <68469@nixpkgs.nixlore.dev>
-References: <68469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchRepoProject: add manifestName parameter
+Date: Wed, 11 Sep 2019 22:36:16 +0000
+Message-ID: <68524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68469#issuecomment-530589105
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68524
+X-GitHub-Login: nspin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, do you know an example derivation that does that off the top of your head so I can see how to do that?
+###### Motivation for this change
+
+To expose `repo`'s `--manifest-name` command line argument via `fetchRepoProject`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68524
+base-commit: 9e1cd30e3b4681ba3fbb97c64745b1a4a4a7b610
