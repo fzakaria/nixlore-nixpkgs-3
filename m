@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: danjgo-admin fails with "ModuleNotFoundError: No module named 'pkg_resources'"
-Date: Wed, 11 Sep 2019 09:33:32 +0000
-Message-ID: <68479.c530302239@nixpkgs.nixlore.dev>
-In-Reply-To: <68479@nixpkgs.nixlore.dev>
-References: <68479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: 1.1.1c -> 1.1.1d, openssl_1_0_2: 1.0.2s -> 1.0.2t (low severity security)
+Date: Wed, 11 Sep 2019 09:38:55 +0000
+Message-ID: <68448.merged.1568194735@nixpkgs.nixlore.dev>
+In-Reply-To: <68448@nixpkgs.nixlore.dev>
+References: <68448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68479#issuecomment-530302239
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68448
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. Thank you for the pointer. I suppose more explicit dependencies are a good thing albeit less convenient. I'll test whether that change fixes the issue and push a fix if it does.
+Merged into staging as 4859debf9a05a491950763804f698b9ccc7ef428.
