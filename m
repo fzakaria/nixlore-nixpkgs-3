@@ -1,33 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/mailman: postorius & hyperkitty support
-Date: Wed, 11 Sep 2019 07:55:33 +0000
-Message-ID: <67951.c530266862@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2019 08:07:07 +0000
+Message-ID: <67951.c530270742@nixpkgs.nixlore.dev>
 In-Reply-To: <67951@nixpkgs.nixlore.dev>
 References: <67951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67951#issuecomment-530266862
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67951#issuecomment-530270742
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, then it needs to become a proper package. Modules go in
-site-packages and toPythonModule needs to be used  so it identifies as a
-Python module.
+> Great, then it needs to become a proper package.
 
-On Wed, Sep 11, 2019, 09:49 Peter Simons <notifications@github.com> wrote:
+I am sorry, @FRidh. I am aware of the fact that you dedicate a lot of time and effort into maintaining the Python infrastructure. I also realize that you perform a lot of updates, make sure everything works, and are actively maintaining that part of Nixpkgs here on Github. I totally respect that and I'd like to use the occasion to say *thank you* for all those efforts for all those years, which have benefited me greatly.
 
-> It is not a Python module that is usable otherwise.
->
-> Users of Nixpkgs can use that module to set up the Mailman Web UI outside
-> of NixOS.
->
-> —
-> You are receiving this because your review was requested.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/67951?email_source=notifications&email_token=AAQHZ36ZKP23RCSGFUDDJITQJCPIJA5CNFSM4IS6AZT2YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOD6NTFTI#issuecomment-530264781>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAQHZ3YSXVF3GO44N2U3ZJ3QJCPIJANCNFSM4IS6AZTQ>
-> .
->
+Having said that, the issue we are discussing here is a trivial minutiae that seems totally inconsequential. I don't understand where do you want to go with this. You seem to be pulling all kinds of rules and conventions out of thin air just for the sake of having something to criticize.
