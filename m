@@ -1,19 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morph: 1.3.0 -> 1.3.1
-Date: Wed, 11 Sep 2019 02:16:04 +0000
-Message-ID: <68439.r286524042@nixpkgs.nixlore.dev>
-In-Reply-To: <68439@nixpkgs.nixlore.dev>
-References: <68439@nixpkgs.nixlore.dev>
+Subject: Re: Ammonite "exec" format issue on fish
+Date: Wed, 11 Sep 2019 02:22:56 +0000
+Message-ID: <68151.c530192172@nixpkgs.nixlore.dev>
+In-Reply-To: <68151@nixpkgs.nixlore.dev>
+References: <68151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68439#pullrequestreview-286524042
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68151#issuecomment-530192172
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`exec` depends on the shell being used. (Since it is a built-in of each(?) shell)
 
-I built and tested this on NixOS x86_64 and it is working fine (tested: morph deploy).
+https://fishshell.com/docs/current/commands.html#exec exec(1)
 
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#index-exec
