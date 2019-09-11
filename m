@@ -1,15 +1,17 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: 1.15.1 -> 1.15.2
-Date: Wed, 11 Sep 2019 11:02:08 +0000
-Message-ID: <68490.c530331444@nixpkgs.nixlore.dev>
-In-Reply-To: <68490@nixpkgs.nixlore.dev>
-References: <68490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: remove outdated pyyaml_3 pinning
+Date: Wed, 11 Sep 2019 11:12:05 +0000
+Message-ID: <68481.r286716226@nixpkgs.nixlore.dev>
+In-Reply-To: <68481@nixpkgs.nixlore.dev>
+References: <68481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68490#issuecomment-530331444
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68481#pullrequestreview-286716226
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cri-o
+Approved.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
