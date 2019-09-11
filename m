@@ -1,34 +1,35 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wrapQtAppsHook: skip directories
-Date: Wed, 11 Sep 2019 17:23:00 +0000
-Message-ID: <68513.patch.e55db0759c42@nixpkgs.nixlore.dev>
-In-Reply-To: <68513@nixpkgs.nixlore.dev>
-References: <68513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electrum.ltc: 3.1.3.1 -> 3.3.8.1
+Date: Wed, 11 Sep 2019 17:28:31 +0000
+Message-ID: <68514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68513/commits/e55db0759c42cae9b9b8784dec386ff0b1abbc11
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68514
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevents messages like this in the build log:
+###### Motivation for this change
+Updates the electrum wallet and fixes a remote phishing vulnerability from February 2019. https://electrum-ltc.org/
 
-  grep: <PATH>/bin: Is a directory
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @asymmetric
+
 ---
- pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-index 7c87c1a92344..d7a44cace036 100644
---- a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-@@ -80,7 +80,7 @@ wrapQtAppsHook() {
-     do
-         [ -d "$targetDir" ] || continue
- 
--        find "$targetDir" -executable -print0 | while IFS= read -r -d '' file
-+        find "$targetDir" -type f -executable -print0 | while IFS= read -r -d '' file
-         do
-             patchelf --print-interpreter "$file" >/dev/null 2>&1 || continue
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/68514
+base-commit: 3ec8bc5ef2bfa3c9610e45fbcf678a8de2c4a412
