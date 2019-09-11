@@ -1,17 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2019.09.01 -> 2019.09.12
-Date: Wed, 11 Sep 2019 19:57:19 +0000
-Message-ID: <68520.c530540912@nixpkgs.nixlore.dev>
-In-Reply-To: <68520@nixpkgs.nixlore.dev>
-References: <68520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2019.09.12 -> 2019.09.12.1
+Date: Wed, 11 Sep 2019 20:19:24 +0000
+Message-ID: <68521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68520#issuecomment-530540912
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68521
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in
-- 19.09 5630f0e4a5a47e29d4ae1ad59746f29c46c51146
-- 19.03 f6a38b8d00eaa106d6e8ec6c4bbe1fe39f3c9997
+###### Motivation for this change
+Bugfix release for ytdl-org/youtube-dl#22372.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68521
+base-commit: bcaa3e702f099d5dfc0b04f8b4478119b4549c29
