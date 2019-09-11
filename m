@@ -1,31 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] systemd: 239 -> 242
-Date: Wed, 11 Sep 2019 11:04:09 +0000
-Message-ID: <61321.c530332019@nixpkgs.nixlore.dev>
-In-Reply-To: <61321@nixpkgs.nixlore.dev>
-References: <61321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mupdf: 1.14.0 -> 1.15.0
+Date: Wed, 11 Sep 2019 16:15:50 +0000
+Message-ID: <61196.c530453887@nixpkgs.nixlore.dev>
+In-Reply-To: <61196@nixpkgs.nixlore.dev>
+References: <61196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-530332019
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61196#issuecomment-530453887
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 2019-09-11 at 03:56 -0700, Jörg Thalheim wrote:
-> I still see my systemd user session, both the process as well as the
-> dbus session - systemctl currently does not connect to those...
-
-Ths is indeed odd. I can connect to mine just fine:
-
-```
-$ systemctl --user status timers.target 
-● timers.target - Timers
-   Loaded: loaded (/nix/store/niw0jbw29x0rg85m7z8j5gll16y37g5n-systemd-
-242/example/systemd/user/timers.target; static; vendor preset: enabled)
-   Active: active since Tue 2019-09-10 00:04:14 CEST; 1 day 12h ago
-     Docs: man:systemd.special(7)
-```
-
-Can you check what `strace -s 1500 -e connect,recvmsg,sendmsg --
-systemctl --user status timers.target` produces?
+updated the PR in https://github.com/NixOS/nixpkgs/pull/68506. Wanted to run a nix-review on it but it was trying to fetch/build > 2000 packages for some reason so I ended up cancelling the session.
