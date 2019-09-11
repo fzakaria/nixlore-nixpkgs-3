@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-multi-writer: init at 3.32.1
-Date: Wed, 11 Sep 2019 10:06:00 +0000
-Message-ID: <68446.rc323160309@nixpkgs.nixlore.dev>
-In-Reply-To: <68446.patch.42cf3e51784b@nixpkgs.nixlore.dev>
-References: <68446@nixpkgs.nixlore.dev> <68446.patch.42cf3e51784b@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2019 10:10:06 +0000
+Message-ID: <68446.rc323161850@nixpkgs.nixlore.dev>
+In-Reply-To: <68446.rc323160309@nixpkgs.nixlore.dev>
+References: <68446@nixpkgs.nixlore.dev> <68446.rc323160309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68446#discussion_r323160309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68446#discussion_r323161850
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [
 
-we need to add `hicolor-icon-theme` for the setup hook
-https://gitlab.gnome.org/GNOME/gnome-multi-writer/blob/master/meson_post_install.sh#L11
-
-Do you think it would make sense to actually move the setup hook to gtk?
+also believe if you add `docbook2x` we can build the man pages 
+* https://gitlab.gnome.org/GNOME/gnome-multi-writer/blob/master/man/meson.build#L2
