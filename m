@@ -1,50 +1,41 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mupdf: 1.14.0 -> 1.16.1
-Date: Wed, 11 Sep 2019 15:43:50 +0000
-Message-ID: <68506.patch.737fcfb0e43a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zathura: 0.3.4 -> 0.3.5
+Date: Wed, 11 Sep 2019 15:43:51 +0000
+Message-ID: <68506.patch.5ded5df126a8@nixpkgs.nixlore.dev>
 In-Reply-To: <68506@nixpkgs.nixlore.dev>
 References: <68506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68506/commits/737fcfb0e43a0f1ba892b7a07ccaa1adc1839d4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68506/commits/5ded5df126a8e5b60e754dcd97789c4baea080eb
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+to fix issues with the new mupdf
 ---
- pkgs/applications/misc/mupdf/default.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/zathura/pdf-mupdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index 9219c4e2e423..ddd325214b2f 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -14,24 +14,17 @@ let
+diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+index 2ebc640d683d..d8c1364d3957 100644
+--- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
++++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+@@ -2,7 +2,7 @@
+ , pkgconfig, zathura_core, cairo , gtk-mac-integration, girara, mupdf }:
  
+ stdenv.mkDerivation rec {
+-  version = "0.3.4";
++  version = "0.3.5";
+   pname = "zathura-pdf-mupdf";
  
- in stdenv.mkDerivation rec {
--  version = "1.14.0";
-+  version = "1.16.1";
-   pname = "mupdf";
- 
-   src = fetchurl {
-     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
--    sha256 = "093p7lv6pgyymagn28n58fs0np928r0i5p2az9cc4gwccwx4hhy4";
-+    sha256 = "0iz4ickj52fxjp8crg573kjrl4viq279g589isdpgpckslysf7g7";
+   # pwmt.org server was down at the time of last update
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     owner = "pwmt";
+     repo = "zathura-pdf-mupdf";
+     rev = version;
+-    sha256 = "1m4w4jrybpjmx6pi33a5saxzmfd8rrym2k13jpd1fv543s17d9dy";
++    sha256 = "0wb46hllykbi30ir69s8s23mihivqn13mgfdzawbsn2a21p8y4zl";
    };
  
-   patches =
-     # Use shared libraries to decrease size
--    [( fetchpatch
--      {
--          name = "CVE-2018-18662";
--          url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=164ddc22ee0d5b63a81d5148f44c37dd132a9356";
--          sha256 = "1jkzh20n3b854871h86cy5y7fvy0d5wyqy51b3fg6gj3a0jqpzzd";
--      }
--    )]
--    ++ stdenv.lib.optional (!stdenv.isDarwin) ./mupdf-1.14-shared_libs.patch
-+    stdenv.lib.optional (!stdenv.isDarwin) ./mupdf-1.14-shared_libs.patch
-     ++ stdenv.lib.optional stdenv.isDarwin ./darwin.patch
-   ;
- 
+   nativeBuildInputs = [ meson ninja pkgconfig ];
