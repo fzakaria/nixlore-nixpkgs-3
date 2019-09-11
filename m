@@ -1,47 +1,68 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] django: don't wrap binary files twice
-Date: Wed, 11 Sep 2019 07:57:23 +0000
-Message-ID: <68486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] django: don't wrap binary files twice
+Date: Wed, 11 Sep 2019 07:57:24 +0000
+Message-ID: <68486.patch.7a4644fcb8b6@nixpkgs.nixlore.dev>
+In-Reply-To: <68486@nixpkgs.nixlore.dev>
+References: <68486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68486/commits/7a4644fcb8b6b6c6d248a95726581e8232f5ce78
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The bin directory of Django version `1.8`, `1.11` and `2.1` contains the `django-admin` command wrapped twice:
-
-```
-/nix/store/bhyg18ljfyjvjs9gs3yns0nidlj9ni4f-python3.7-Django-1.11.23/bin
-├── django-admin
-├── django-admin.py
-├── .django-admin.py-wrapped
-├── ..django-admin.py-wrapped-wrapped
-├── .django-admin-wrapped
-└── ..django-admin-wrapped-wrapped
-```
-
-This change removes the second wrapper and only keeps the wrapping done by `buildPythonPackage`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68486
-base-commit: f7571a06af9f14a908dfa433153d59dc1909e675
+ pkgs/development/python-modules/django/1_11.nix | 5 -----
+ pkgs/development/python-modules/django/1_8.nix  | 5 -----
+ pkgs/development/python-modules/django/2_1.nix  | 5 -----
+ 3 files changed, 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
+index 8b60155b50a0..97c477d1c034 100644
+--- a/pkgs/development/python-modules/django/1_11.nix
++++ b/pkgs/development/python-modules/django/1_11.nix
+@@ -21,11 +21,6 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  # patch only $out/bin to avoid problems with starter templates (see #3134)
+-  postFixup = ''
+-    wrapPythonProgramsIn $out/bin "$out $pythonPath"
+-  '';
+-
+   propagatedBuildInputs = [ pytz ];
+ 
+   # too complicated to setup
+diff --git a/pkgs/development/python-modules/django/1_8.nix b/pkgs/development/python-modules/django/1_8.nix
+index 9baafed4b75d..d575599cbe1d 100644
+--- a/pkgs/development/python-modules/django/1_8.nix
++++ b/pkgs/development/python-modules/django/1_8.nix
+@@ -15,11 +15,6 @@ buildPythonPackage rec {
+   # too complicated to setup
+   doCheck = false;
+ 
+-  # patch only $out/bin to avoid problems with starter templates (see #3134)
+-  postFixup = ''
+-    wrapPythonProgramsIn $out/bin "$out $pythonPath"
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "A high-level Python Web framework";
+     homepage = https://www.djangoproject.com/;
+diff --git a/pkgs/development/python-modules/django/2_1.nix b/pkgs/development/python-modules/django/2_1.nix
+index e5d08381055c..78d595082a46 100644
+--- a/pkgs/development/python-modules/django/2_1.nix
++++ b/pkgs/development/python-modules/django/2_1.nix
+@@ -24,11 +24,6 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  # patch only $out/bin to avoid problems with starter templates (see #3134)
+-  postFixup = ''
+-    wrapPythonProgramsIn $out/bin "$out $pythonPath"
+-  '';
+-
+   propagatedBuildInputs = [ pytz ];
+ 
+   # too complicated to setup
