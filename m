@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.7.0 -> 0.12.0
-Date: Wed, 11 Sep 2019 16:26:54 +0000
-Message-ID: <68438.c530458347@nixpkgs.nixlore.dev>
-In-Reply-To: <68438@nixpkgs.nixlore.dev>
-References: <68438@nixpkgs.nixlore.dev>
+Subject: Re: lxc commands completion not available
+Date: Wed, 11 Sep 2019 16:27:34 +0000
+Message-ID: <68508.c530458599@nixpkgs.nixlore.dev>
+In-Reply-To: <68508@nixpkgs.nixlore.dev>
+References: <68508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68438#issuecomment-530458347
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68508#issuecomment-530458599
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get a different checksum for the go modules:
-[conftest.log](https://github.com/NixOS/nixpkgs/files/3601790/conftest.log)
+ping @megheaiulian
