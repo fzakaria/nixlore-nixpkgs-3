@@ -1,57 +1,60 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] lightdm-mini-greeter: use wrapGAppsHook
-Date: Wed, 11 Sep 2019 11:37:25 +0000
-Message-ID: <68492.patch.6d7687871e5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] lightdm-mini-greeter: put xgreeters in passthru
+Date: Wed, 11 Sep 2019 11:37:26 +0000
+Message-ID: <68492.patch.5669b062356b@nixpkgs.nixlore.dev>
 In-Reply-To: <68492@nixpkgs.nixlore.dev>
 References: <68492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68492/commits/6d7687871e5d5efc2cd706ab39e4c86f14842084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68492/commits/5669b062356b5d5b8019ecc706a70d75ec30da0f
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../display-managers/lightdm-mini-greeter/default.nix     | 8 ++++----
- .../applications/display-managers/lightdm/gtk-greeter.nix | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ .../x11/display-managers/lightdm-greeters/mini.nix         | 7 +------
+ .../display-managers/lightdm-mini-greeter/default.nix      | 5 +++++
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
+diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/mini.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/mini.nix
+index ba8151a60f20..fa9445af32e7 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm-greeters/mini.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/mini.nix
+@@ -8,11 +8,6 @@ let
+   ldmcfg = dmcfg.lightdm;
+   cfg = ldmcfg.greeters.mini;
+ 
+-  xgreeters = pkgs.linkFarm "lightdm-mini-greeter-xgreeters" [{
+-    path = "${pkgs.lightdm-mini-greeter}/share/xgreeters/lightdm-mini-greeter.desktop";
+-    name = "lightdm-mini-greeter.desktop";
+-  }];
+-
+   miniGreeterConf = pkgs.writeText "lightdm-mini-greeter.conf"
+     ''
+     [greeter]
+@@ -90,7 +85,7 @@ in
+     services.xserver.displayManager.lightdm.greeters.gtk.enable = false;
+ 
+     services.xserver.displayManager.lightdm.greeter = mkDefault {
+-      package = xgreeters;
++      package = pkgs.lightdm-mini-greeter.xgreeters;
+       name = "lightdm-mini-greeter";
+     };
+ 
 diff --git a/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix b/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
-index 69635718e3ba..ad2ac58a8b6e 100644
+index ad2ac58a8b6e..b5b26d7cc430 100644
 --- a/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
 +++ b/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, lightdm, gtk3 }:
-+{ stdenv, linkFarm, lightdm-mini-greeter, fetchFromGitHub, autoreconfHook, pkgconfig, lightdm, gtk3, glib, gdk-pixbuf, wrapGAppsHook, librsvg }:
- 
- stdenv.mkDerivation rec {
-   pname = "lightdm-mini-greeter";
-@@ -11,11 +11,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1qi0bsqi8z2zv3303ww0kd7bciz6qx8na5bkvgrqlwyvq31czai5";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ lightdm gtk3 ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig wrapGAppsHook ];
-+  buildInputs = [ lightdm gtk3 glib gdk-pixbuf librsvg ];
- 
-   configureFlags = [ "--sysconfdir=/etc" ];
--  makeFlags = [ "configdir=$(out)/etc" ];
-+  makeFlags = [ "configdir=${placeholder "out"}/etc" ];
- 
-   postInstall = ''
-     substituteInPlace "$out/share/xgreeters/lightdm-mini-greeter.desktop" \
-diff --git a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
-index 0a49fa8c739e..5b1490a6b3be 100644
---- a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
-+++ b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     substituteInPlace "$out/share/xgreeters/lightdm-gtk-greeter.desktop" \
--      --replace "Exec=lightdm-gtk-greeter" "Exec=$out/sbin/lightdm-gtk-greeter"
-+      --replace "Exec=lightdm-gtk-greeter" "Exec=$out/bin/lightdm-gtk-greeter"
+@@ -22,6 +22,11 @@ stdenv.mkDerivation rec {
+       --replace "Exec=lightdm-mini-greeter" "Exec=$out/bin/lightdm-mini-greeter"
    '';
  
-   passthru.xgreeters = linkFarm "lightdm-gtk-greeter-xgreeters" [{
++  passthru.xgreeters = linkFarm "lightdm-mini-greeter-xgreeters" [{
++    path = "${lightdm-mini-greeter}/share/xgreeters/lightdm-mini-greeter.desktop";
++    name = "lightdm-mini-greeter.desktop";
++  }];
++
+   meta = with stdenv.lib; {
+     description = "A minimal, configurable, single-user GTK3 LightDM greeter";
+     homepage = https://github.com/prikhi/lightdm-mini-greeter;
