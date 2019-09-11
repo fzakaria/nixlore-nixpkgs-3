@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: Fix Windows cross compilation
-Date: Wed, 11 Sep 2019 12:27:12 +0000
-Message-ID: <68398.c530357424@nixpkgs.nixlore.dev>
-In-Reply-To: <68398@nixpkgs.nixlore.dev>
-References: <68398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt5{9,11}.qtscript: fix errors due to gcc8.3 upgrade
+Date: Wed, 11 Sep 2019 12:34:03 +0000
+Message-ID: <68495.c530359684@nixpkgs.nixlore.dev>
+In-Reply-To: <68495@nixpkgs.nixlore.dev>
+References: <68495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68398#issuecomment-530357424
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68495#issuecomment-530359684
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing to do with 18.09, but this should probably be targeted at master.
+@worldofpeace I've added those comments
