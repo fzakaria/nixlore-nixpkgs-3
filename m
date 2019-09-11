@@ -1,27 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix dontRecurseIntoAttrs + add to lib + doc
-Date: Wed, 11 Sep 2019 11:24:42 +0000
-Message-ID: <68491.rc323188697@nixpkgs.nixlore.dev>
-In-Reply-To: <68491.patch.a96f37db10fb@nixpkgs.nixlore.dev>
-References: <68491@nixpkgs.nixlore.dev> <68491.patch.a96f37db10fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editorconfig-checker: init at 2.0.2
+Date: Wed, 11 Sep 2019 11:25:09 +0000
+Message-ID: <68476.r286721825@nixpkgs.nixlore.dev>
+In-Reply-To: <68476@nixpkgs.nixlore.dev>
+References: <68476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68491#discussion_r323188697
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68476#pullrequestreview-286721825
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -62,17 +62,17 @@ in
-> [...]
-> -  # Applying this to an attribute set will cause nix-env to look
-> -  # inside the set for derivations.
-> -  recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
-> +  # Make various Nix tools consider the contents of the resulting
-> +  # attribute set when looking for what to build, find, etc.
-> +  inherit (lib) recurseIntoAttrs;
->  
->    # This is intended to be the reverse of recurseIntoAttrs, as it is
+Approved.
 
-Shouldn't this comment be moved to `lib/attrsets.nix` (and adjusted) as well?
+`nix-review` passes on NixOS
+diff LGTM (1 minor suggestion)
+binary seems to worok
+leaf package
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
