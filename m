@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/mailman: postorius & hyperkitty support
-Date: Wed, 11 Sep 2019 09:57:45 +0000
-Message-ID: <67951.c530310920@nixpkgs.nixlore.dev>
-In-Reply-To: <67951@nixpkgs.nixlore.dev>
-References: <67951@nixpkgs.nixlore.dev>
+Subject: Re: systemd-timedated can't start because of missing /etc/localtime
+Date: Wed, 11 Sep 2019 10:18:04 +0000
+Message-ID: <67673.closed.1568197084@nixpkgs.nixlore.dev>
+In-Reply-To: <67673@nixpkgs.nixlore.dev>
+References: <67673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67951#issuecomment-530310920
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67673
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. That makes sense. I'll make the necessary changes to `mailman-web`.
+Closed.
