@@ -1,50 +1,55 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mtr: build a -gui option as well
-Date: Wed, 11 Sep 2019 16:08:37 +0000
-Message-ID: <68507.patch.49e61479d4a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mtr: make the package configurable
+Date: Wed, 11 Sep 2019 16:08:38 +0000
+Message-ID: <68507.patch.968d4643b038@nixpkgs.nixlore.dev>
 In-Reply-To: <68507@nixpkgs.nixlore.dev>
 References: <68507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68507/commits/49e61479d4a5b7e091f55af9f63ca79ddf9b0227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68507/commits/968d4643b0380238af6abeac56b794a7f45e7ea7
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/mtr/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix       | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/programs/mtr.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/mtr/default.nix b/pkgs/tools/networking/mtr/default.nix
-index 59242551f929..b83e839d1a71 100644
---- a/pkgs/tools/networking/mtr/default.nix
-+++ b/pkgs/tools/networking/mtr/default.nix
-@@ -1,11 +1,11 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
-+{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig
- , libcap, ncurses
- , withGtk ? false, gtk2 ? null }:
+diff --git a/nixos/modules/programs/mtr.nix b/nixos/modules/programs/mtr.nix
+index 1fdec4c04f68..75b710c1584f 100644
+--- a/nixos/modules/programs/mtr.nix
++++ b/nixos/modules/programs/mtr.nix
+@@ -4,6 +4,7 @@ with lib;
  
- assert withGtk -> gtk2 != null;
- 
- stdenv.mkDerivation rec {
--  pname = "mtr";
-+  pname = "mtr${lib.optionalString withGtk "-gui"}";
-   version = "0.93";
- 
-   src = fetchFromGitHub {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 77563721c587..cd704ce8e9fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4781,6 +4781,8 @@ in
- 
-   mtr = callPackage ../tools/networking/mtr {};
- 
-+  mtr-gui = callPackage ../tools/networking/mtr { withGtk = true; };
+ let
+   cfg = config.programs.mtr;
 +
-   mtx = callPackage ../tools/backup/mtx {};
+ in {
+   options = {
+     programs.mtr = {
+@@ -15,13 +16,22 @@ in {
+           setcap wrapper for it.
+         '';
+       };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.mtr;
++        description = ''
++          The package to use.
++        '';
++      };
+     };
+   };
  
-   mt-st = callPackage ../tools/backup/mt-st {};
+   config = mkIf cfg.enable {
+-    environment.systemPackages = with pkgs; [ mtr ];
++    environment.systemPackages = with pkgs; [ cfg.package ];
++
+     security.wrappers.mtr-packet = {
+-      source = "${pkgs.mtr}/bin/mtr-packet";
++      source = "${cfg.package}/bin/mtr-packet";
+       capabilities = "cap_net_raw+p";
+     };
+   };
