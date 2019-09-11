@@ -1,17 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flashplayer: 32.0.0.238 -> 32.0.0.255 [Critical security fixes]
-Date: Wed, 11 Sep 2019 21:19:26 +0000
-Message-ID: <68503.c530570400@nixpkgs.nixlore.dev>
-In-Reply-To: <68503@nixpkgs.nixlore.dev>
-References: <68503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapQtAppsHook: use `patchelf --print-interpreter` instead of `isELFExec`
+Date: Wed, 11 Sep 2019 21:20:15 +0000
+Message-ID: <68513.c530570651@nixpkgs.nixlore.dev>
+In-Reply-To: <68513@nixpkgs.nixlore.dev>
+References: <68513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68503#issuecomment-530570400
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68513#issuecomment-530570651
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to
-release-19.03: cf018a7c5587c54ac0e1ab363862113205b43ab8
-release-19.09: 85e0a2ea2d15f6151be79fb1e631e4c2adb8ce11 e948252eefb3ddcd1bdb650fff3e30e8ab8ed981
+> Am I correct that scripts won't be patched then? I proposed to patch those as well in #65372.
+
+Right, it doesn't wrap scripts, only ELFs. I didn't know about that PR before.
+
+For me, this PR only fixes a regression introduced when the wrapQtAppsHook switched from using isELF to isELFExec, since at that time it stopped wrapping keepassc (and other PIEs).
