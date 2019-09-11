@@ -1,88 +1,32 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dupd: init at 1.7
-Date: Wed, 11 Sep 2019 16:17:09 +0000
-Message-ID: <68510.patch.4ea9d8390b51@nixpkgs.nixlore.dev>
-In-Reply-To: <68510@nixpkgs.nixlore.dev>
-References: <68510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wt: 3.4.0 -> 3.4.1, 4.1.0 -> 4.1.1
+Date: Wed, 11 Sep 2019 16:23:41 +0000
+Message-ID: <68511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68510/commits/4ea9d8390b5195dcef5eaf567f73f314952bebc2
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68511
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dupd/default.nix | 49 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/tools/misc/dupd/default.nix
+###### Motivation for this change
+Update to [latest release](https://github.com/emweb/wt/releases).
 
-diff --git a/pkgs/tools/misc/dupd/default.nix b/pkgs/tools/misc/dupd/default.nix
-new file mode 100644
-index 000000000000..06b9f3adac92
---- /dev/null
-+++ b/pkgs/tools/misc/dupd/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, fetchFromGitHub, perl, which
-+, openssl, sqlite }:
-+
-+# Instead of writing directly into $HOME, we change the default db location
-+# from $HOME/.dupd_sqlite to $HOME/.cache/dupd.sqlite3
-+
-+stdenv.mkDerivation rec {
-+  pname = "dupd";
-+  version = "1.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "jvirkki";
-+    repo  = "dupd";
-+    rev   = version;
-+    sha256 = "0vg4vbiwjc5p22cisj8970mym4y2r29fcm08ibik92786vsbxcqk";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs tests
-+
-+    # tests need HOME to write the database
-+    export HOME=$TMPDIR
-+
-+    mkdir -p $HOME/.cache
-+
-+    for f in man/dupd man/dupd.1 src/main.c tests/test.56 tests/test.57 ; do
-+      substituteInPlace $f --replace .dupd_sqlite .cache/dupd.sqlite3
-+    done
-+  '';
-+
-+  buildInputs = [ openssl sqlite ];
-+
-+  nativeBuildInputs = [ perl which ];
-+
-+  makeFlags = [
-+    "INSTALL_PREFIX=$(out)"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "CLI utility to find duplicate files";
-+    homepage = http://www.virkki.com/dupd;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ peterhoeg ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1240d373dbbb..acdf8eada437 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17967,6 +17967,8 @@ in
- 
-   japa = callPackage ../applications/audio/japa { };
- 
-+  dupd = callPackage ../tools/misc/dupd { };
-+
-   jdupes = callPackage ../tools/misc/jdupes { };
- 
-   jedit = callPackage ../applications/editors/jedit { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68511
+base-commit: 9d29d179570e2f517962a29c756d4ef8dfc16f82
