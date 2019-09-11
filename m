@@ -1,27 +1,39 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.7.0 -> 0.12.0
-Date: Wed, 11 Sep 2019 10:53:28 +0000
-Message-ID: <68438.rc323177599@nixpkgs.nixlore.dev>
-In-Reply-To: <68438.rc323172369@nixpkgs.nixlore.dev>
-References: <68438@nixpkgs.nixlore.dev> <68438.rc323172369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cri-o: 1.15.1 -> 1.15.2
+Date: Wed, 11 Sep 2019 11:01:38 +0000
+Message-ID: <68490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68438#discussion_r323177599
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68490
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-> @@ -2,21 +2,27 @@
-> [...]
-> -    sha256 = "0qq2kp9h91rirlhml5vyzmi7rd4v3pkqjk2bn7mvdn578jnwww24";
-> +    sha256 = "0blrbbnvnnxyw0idhglqdz16i7g6g86a6kw2iw707bg0yfdl1ncq";
->    };
->  
-> +  patches = [
-> +    # Version 0.12.0 does not build with go 1.13. See https://github.com/instrumenta/conftest/pull/85.
-> +    # TODO: Remove once https://github.com/instrumenta/conftest/pull/85 is merged and lands in a release.
-> +    ./go-1.13-deps.patch
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 
-You can see that the proposed patch keeps dependency hashes intact (apart from `xerrors`, since the version dependent on is incompatible with go 1.13)
+###### Motivation for this change
+
+Updating CRI-O to the latest release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68490
+base-commit: 0d71e6910131e5bf331c2c43967c87ab5ffccf0a
