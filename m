@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Multiple buildkite agent support
-Date: Wed, 11 Sep 2019 14:58:10 +0000
-Message-ID: <68378.r286857033@nixpkgs.nixlore.dev>
-In-Reply-To: <68378@nixpkgs.nixlore.dev>
-References: <68378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-blackbox-exporter: 0.14.0 -> 0.15.0
+Date: Wed, 11 Sep 2019 14:58:30 +0000
+Message-ID: <68502.c530420259@nixpkgs.nixlore.dev>
+In-Reply-To: <68502@nixpkgs.nixlore.dev>
+References: <68502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378#pullrequestreview-286857033
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68502#issuecomment-530420259
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Code looks good to me, haven't tested it myself though
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+@GrahamcOfBorg test prometheus-exporters.blackbox
