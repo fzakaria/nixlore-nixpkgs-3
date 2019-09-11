@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routinator: 0.5.0 -> 0.6.0
-Date: Wed, 11 Sep 2019 02:37:11 +0000
-Message-ID: <68423.merged.1568169431@nixpkgs.nixlore.dev>
-In-Reply-To: <68423@nixpkgs.nixlore.dev>
-References: <68423@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nginx: Don't have restart=always by default, can cause issues with letsencrypt ratelimits
+Date: Wed, 11 Sep 2019 02:41:34 +0000
+Message-ID: <68415.c530195591@nixpkgs.nixlore.dev>
+In-Reply-To: <68415@nixpkgs.nixlore.dev>
+References: <68415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68415#issuecomment-530195591
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c504ffd5dbec45d9035e88162842d78279dfbe8b.
+cc @danbst as he might have some thoughts on `nginx` restarts.
