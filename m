@@ -1,15 +1,16 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "VanCoding" <VanCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for wrapQtAppsHook
-Date: Wed, 11 Sep 2019 03:34:23 +0000
-Message-ID: <65399.c530205251@nixpkgs.nixlore.dev>
-In-Reply-To: <65399@nixpkgs.nixlore.dev>
-References: <65399@nixpkgs.nixlore.dev>
+Subject: Re: podman doesn't work well
+Date: Wed, 11 Sep 2019 15:17:25 +0000
+Message-ID: <65202.c530428619@nixpkgs.nixlore.dev>
+In-Reply-To: <65202@nixpkgs.nixlore.dev>
+References: <65202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-530205251
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65202#issuecomment-530428619
+X-GitHub-Login: VanCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think @bjornfor was correct that the `melt` executable is not properly wrapped, as I was able to follow the suggestion at his link and end up with a better-looking wrapper. However, it turns out this was not the cause of the error I saw. `kdenlive` caches paths for an `MLT profiles folder` and a `Melt path` under `Settings -> Configure Kdenlive -> Environment`. If you clear these out, it will discover the right paths and populate the GUI elements. I'm working on a patch to get us out of that hole.
+Is it possible to use podman inside a nix-shell, without requiring it to be installed globally?
+Together with podman-compose, that would be a awesome and make docker & docker-compose obsolete.
