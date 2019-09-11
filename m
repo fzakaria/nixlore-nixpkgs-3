@@ -1,37 +1,84 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xmlsec: add library path to lt_dladdsearchdir
-Date: Wed, 11 Sep 2019 08:57:21 +0000
-Message-ID: <68488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xmlsec: add library path to lt_dladdsearchdir
+Date: Wed, 11 Sep 2019 08:57:22 +0000
+Message-ID: <68488.patch.be4406edeecf@nixpkgs.nixlore.dev>
+In-Reply-To: <68488@nixpkgs.nixlore.dev>
+References: <68488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68488/commits/be4406edeecf6e2225b6c6d96a24f89ed4b314e1
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When linking to `libxmlsec`, the linking binary/library has to ensure that the `xmlsec` `$out/lib` directory is in the `LD_LIBRARY_PATH`, to esure `libxmlsec` can find and load the crypto libraries. `xmlsec1` uses `wrapProgram` for this, but when an intermediate library is linking `libxmlsec`, it has no control over the `LD_LIBRARY_PATH` (like [python-xmlsec](https://github.com/NixOS/nixpkgs/compare/master...B4dM4n:python-xmlsec) ).
-
-Adding `$out/lib` to `lt_dladdsearchdir` during library initialization works around `LD_LIBRARY_PATH` and ensures the crypto libraries can always be found.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
+This makes it easier to use libxmlsec in other libraries like
+python-xmlsec.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68488
-base-commit: 5c582f35c163e5674bc1fe83099e2e95ef2bee9d
+ pkgs/development/libraries/xmlsec/default.nix    | 15 +++++++++------
+ .../libraries/xmlsec/lt_dladdsearchdir.patch     | 16 ++++++++++++++++
+ 2 files changed, 25 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/libraries/xmlsec/lt_dladdsearchdir.patch
+
+diff --git a/pkgs/development/libraries/xmlsec/default.nix b/pkgs/development/libraries/xmlsec/default.nix
+index 25c5bf458887..86cc6638fa61 100644
+--- a/pkgs/development/libraries/xmlsec/default.nix
++++ b/pkgs/development/libraries/xmlsec/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, libxml2, gnutls, libxslt, pkgconfig, libgcrypt, libtool
+-, openssl, nss, makeWrapper }:
++, openssl, nss }:
+ 
+ let
+   version = "1.2.28";
+@@ -13,9 +13,16 @@ stdenv.mkDerivation {
+     sha256 = "1m12caglhyx08g8lh2sl3nkldlpryzdx2d572q73y3m33s0w9vhk";
+   };
+ 
++  patches = [
++    ./lt_dladdsearchdir.patch
++  ];
++  postPatch = ''
++    substituteAllInPlace src/dl.c
++  '';
++
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ makeWrapper pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ];
+ 
+   buildInputs = [ libxml2 gnutls libxslt libgcrypt libtool openssl nss ];
+ 
+@@ -34,10 +41,6 @@ stdenv.mkDerivation {
+     moveToOutput "lib/xmlsec1Conf.sh" "$dev"
+   '';
+ 
+-  postFixup = ''
+-    wrapProgram "$out/bin/xmlsec1" --prefix LD_LIBRARY_PATH ":" "$out/lib"
+-  '';
+-
+   meta = {
+     homepage = http://www.aleksey.com/xmlsec;
+     downloadPage = https://www.aleksey.com/xmlsec/download.html;
+diff --git a/pkgs/development/libraries/xmlsec/lt_dladdsearchdir.patch b/pkgs/development/libraries/xmlsec/lt_dladdsearchdir.patch
+new file mode 100644
+index 000000000000..17dedb0d6c81
+--- /dev/null
++++ b/pkgs/development/libraries/xmlsec/lt_dladdsearchdir.patch
+@@ -0,0 +1,16 @@
++diff --git a/src/dl.c b/src/dl.c
++index b13f9d46..d761855b 100644
++--- a/src/dl.c
+++++ b/src/dl.c
++@@ -346,6 +346,11 @@ xmlSecCryptoDLInit(void) {
++         xmlSecIOError("lt_dlinit", NULL, NULL);
++         return(-1);
++     }
+++    ret = lt_dladdsearchdir("@out@/lib");
+++    if(ret != 0) {
+++      xmlSecIOError("lt_dladdsearchdir", NULL, NULL);
+++      return(-1);
+++    }
++ #endif /* XMLSEC_DL_LIBLTDL */
++ 
++     return(0);
