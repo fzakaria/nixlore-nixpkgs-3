@@ -1,22 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cri-o: 1.15.1 -> 1.15.2
-Date: Wed, 11 Sep 2019 11:40:56 +0000
-Message-ID: <68490.r286729044@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2019 11:41:36 +0000
+Message-ID: <68490.c530342856@nixpkgs.nixlore.dev>
 In-Reply-To: <68490@nixpkgs.nixlore.dev>
 References: <68490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68490#pullrequestreview-286729044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68490#issuecomment-530342856
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+since there's no darwin build, I guess my level of permission should be fine
 
-`nix-review` passes on NixOS
-diff LGTM
-executable seems to work
-leaf package
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@GrahamcOfBorg build cri-o
