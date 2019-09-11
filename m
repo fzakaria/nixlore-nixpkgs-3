@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: thespian: 3.9.10 -> 3.9.11
-Date: Wed, 11 Sep 2019 08:26:20 +0000
-Message-ID: <68480.c530277414@nixpkgs.nixlore.dev>
-In-Reply-To: <68480@nixpkgs.nixlore.dev>
-References: <68480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django: don't wrap binary files twice
+Date: Wed, 11 Sep 2019 08:30:13 +0000
+Message-ID: <68486.merged.1568190613@nixpkgs.nixlore.dev>
+In-Reply-To: <68486@nixpkgs.nixlore.dev>
+References: <68486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68480#issuecomment-530277414
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68486
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged, thanks.
+Merged into master as c7a84aaca33507406d1763a53ba722152e9256c3.
