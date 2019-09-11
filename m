@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Drop unsupported go version 1.11
-Date: Wed, 11 Sep 2019 14:05:39 +0000
-Message-ID: <68195.merged.1568210739@nixpkgs.nixlore.dev>
-In-Reply-To: <68195@nixpkgs.nixlore.dev>
-References: <68195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-deps: remove
+Date: Wed, 11 Sep 2019 14:07:34 +0000
+Message-ID: <68469.c530397055@nixpkgs.nixlore.dev>
+In-Reply-To: <68469@nixpkgs.nixlore.dev>
+References: <68469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68195
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68469#issuecomment-530397055
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7782fcfffe2ef922df538d7316e96bf2884fa0e1.
+Instead of removing it I would throw an error with basically your description if somebody tries to build the attribute.
