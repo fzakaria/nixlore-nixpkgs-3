@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: danjgo-admin fails with "ModuleNotFoundError: No module named 'pkg_resources'"
-Date: Wed, 11 Sep 2019 08:59:27 +0000
-Message-ID: <68479.c530289643@nixpkgs.nixlore.dev>
-In-Reply-To: <68479@nixpkgs.nixlore.dev>
-References: <68479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add the browser `next`
+Date: Wed, 11 Sep 2019 09:01:52 +0000
+Message-ID: <68453.c530290614@nixpkgs.nixlore.dev>
+In-Reply-To: <68453@nixpkgs.nixlore.dev>
+References: <68453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68479#issuecomment-530289643
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-530290614
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to `git bisect`, the commit that broke this build is f7e28bf5d8181926e600a222cb70180519d09726 by @FRidh.
+@GrahamcOfBorg build next
