@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nginx: Don't have restart=always by default, can cause issues with letsencrypt ratelimits
-Date: Wed, 11 Sep 2019 02:41:34 +0000
-Message-ID: <68415.c530195591@nixpkgs.nixlore.dev>
-In-Reply-To: <68415@nixpkgs.nixlore.dev>
-References: <68415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] love_0_8: fix broken build
+Date: Wed, 11 Sep 2019 03:10:47 +0000
+Message-ID: <68467.c530201125@nixpkgs.nixlore.dev>
+In-Reply-To: <68467@nixpkgs.nixlore.dev>
+References: <68467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68415#issuecomment-530195591
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68467#issuecomment-530201125
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @danbst as he might have some thoughts on `nginx` restarts.
+@GrahamcOfBorg build love_0_8
