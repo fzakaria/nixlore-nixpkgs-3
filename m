@@ -1,37 +1,33 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.brotli: fix build
-Date: Wed, 11 Sep 2019 00:06:43 +0000
-Message-ID: <68465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.brotli: fix build
+Date: Wed, 11 Sep 2019 00:06:44 +0000
+Message-ID: <68465.patch.91b7dd6c9178@nixpkgs.nixlore.dev>
+In-Reply-To: <68465@nixpkgs.nixlore.dev>
+References: <68465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68465/commits/91b7dd6c91786a872b0a99c3617248c8daed9427
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Recent changes to `buildPythonPackage` seem to have enabled a [configure script that doesn't work](https://github.com/google/brotli/blob/master/configure), so disable it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @FRidh
-
+Recent changes to buildPythonPackage seem to have enabled a configure
+script that doesn't work, so disable it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68465
-base-commit: 2bcd4fa96d47f246b1577c59c2561f9b8dc38314
+ pkgs/development/python-modules/brotli/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/brotli/default.nix b/pkgs/development/python-modules/brotli/default.nix
+index 35b40a3adf1c..bec205676bae 100644
+--- a/pkgs/development/python-modules/brotli/default.nix
++++ b/pkgs/development/python-modules/brotli/default.nix
+@@ -12,6 +12,8 @@ buildPythonPackage rec {
+     sha256 = "1811b55wdfg4kbsjcgh1kc938g118jpvif97ilgrmbls25dfpvvw";
+   };
+ 
++  dontConfigure = true;
++
+   checkInputs = [ pytest ];
+ 
+   checkPhase = ''
