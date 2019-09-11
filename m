@@ -1,24 +1,20 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libxml2 and libxslt: build against python3 by default
-Date: Tue, 10 Sep 2019 09:46:43 +0000
-Message-ID: <63174.rc322649355@nixpkgs.nixlore.dev>
-In-Reply-To: <63174.patch.121ede49c606@nixpkgs.nixlore.dev>
-References: <63174@nixpkgs.nixlore.dev> <63174.patch.121ede49c606@nixpkgs.nixlore.dev>
+Subject: Re: Aerc puts store references into the default config
+Date: Wed, 11 Sep 2019 11:17:47 +0000
+Message-ID: <63499.c530335980@nixpkgs.nixlore.dev>
+In-Reply-To: <63499@nixpkgs.nixlore.dev>
+References: <63499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63174#discussion_r322649355
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63499#issuecomment-530335980
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12524,7 +12524,9 @@ in
->  
->    libxmi = callPackage ../development/libraries/libxmi { };
->  
-> -  libxml2 = callPackage ../development/libraries/libxml2 { };
-> +  libxml2 = callPackage ../development/libraries/libxml2 {
-> +    python3 = if stdenv.isDarwin then python2 else python3;
+Currently, `$out/share/aerc/filters` is put in `PATH` for aerc so in the case for text/html you can simply do `text/html=html` (in your `~/.config/aerc/aerc.conf`): https://github.com/NixOS/nixpkgs/blob/8d1510abfb592339e13ce8f6db6f29c1f8b72924/pkgs/applications/networking/mailreaders/aerc/default.nix#L41-L42
 
-Passing `python2` via a function argument named `python3` is super confusing. Better to just call the function argument `python`. Even better is to make it work the same on macOS...
+But as for `subject,~^\[PATCH` and `text/*` the default config now uses `awk -f /nix/store/.../share/aerc/filters/[hldiff,plaintext]` respecively which will need a different solution.
+
+EDIT: I just saw you are the maintainer, so you probably already knew all this.
+The latter two filters can maybe be wrapped in bash scipts that can be executed from path, like in the case of `text/html`.
