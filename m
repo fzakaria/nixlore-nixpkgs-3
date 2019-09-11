@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/mailman: postorius & hyperkitty support
-Date: Wed, 11 Sep 2019 13:35:19 +0000
-Message-ID: <67951.merged.1568208919@nixpkgs.nixlore.dev>
-In-Reply-To: <67951@nixpkgs.nixlore.dev>
-References: <67951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Setup hook to make Exec= paths absolute in desktop files
+Date: Wed, 11 Sep 2019 17:21:30 +0000
+Message-ID: <68035.c530479391@nixpkgs.nixlore.dev>
+In-Reply-To: <68035@nixpkgs.nixlore.dev>
+References: <68035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67951
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035#issuecomment-530479391
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ba6173b474f92134a36c62f43c01c42d4ca24a6.
+Could we get a more specific name than `desktopFileHook`? With that name I can't really tell that it patches all desktop files to have absolute paths for `Exec`.
+
+Could we also document the hook?
