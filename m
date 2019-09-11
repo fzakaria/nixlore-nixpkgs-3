@@ -1,41 +1,36 @@
-From: "nspin" <nspin@users.noreply.github.com>
+From: "Nick Spinale" <nick@nickspinale.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level: exclude all makeScope attributes from splicedPackagesWithXorg
-Date: Wed, 11 Sep 2019 22:50:04 +0000
-Message-ID: <68525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level: exclude all makeScope attributes from splicedPackagesWithXorg
+Date: Wed, 11 Sep 2019 22:50:05 +0000
+Message-ID: <68525.patch.6e31379217b9@nixpkgs.nixlore.dev>
+In-Reply-To: <68525@nixpkgs.nixlore.dev>
+References: <68525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68525/commits/6e31379217b90cc911d4c53306b351f5c67344ec
 X-GitHub-Login: nspin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The list of attributes passed to `builtins.removeAttrs` is missing
-`overrideScope'`. Using the `packages` `makeScope` attribute to isolate the
-scope's packages is robust against further additions to `makeScope`.
-
-###### Motivation for this change
-
-To remove the `xorg` scope's auxiliary attributes from the scope provided by `callPackage`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+The list of attributes passed to builtins.removeAttrs is missing
+overrideScope'. Using the packages makeScope attribute to isolate the
+scope's packages is robust against further additions to makeScope.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68525
-base-commit: 9e1cd30e3b4681ba3fbb97c64745b1a4a4a7b610
+ pkgs/top-level/splice.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index a093442d3698..edcce3fc0cd1 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -113,9 +113,7 @@ let
+     inherit (pkgs.stdenv) buildPlatform targetPlatform hostPlatform;
+   };
+ 
+-  splicedPackagesWithXorg = splicedPackages // builtins.removeAttrs splicedPackages.xorg [
+-    "callPackage" "newScope" "overrideScope" "packages"
+-  ];
++  splicedPackagesWithXorg = splicedPackages // splicedPackages.xorg.packages splicedPackages.xorg;
+ 
+ in
+ 
