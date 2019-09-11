@@ -1,12 +1,12 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] check-mssql-health: 2.6.4.14 -> 2.6.4.15
-Date: Wed, 11 Sep 2019 05:05:32 +0000
-Message-ID: <68474.patch.3ce644e68340@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] check-nwc-health: 7.0.1.3 -> 7.10.0.6
+Date: Wed, 11 Sep 2019 05:05:33 +0000
+Message-ID: <68474.patch.b2fb72dae382@nixpkgs.nixlore.dev>
 In-Reply-To: <68474@nixpkgs.nixlore.dev>
 References: <68474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68474/commits/3ce644e68340ef161a8dee61ed9d6949870e00c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68474/commits/b2fb72dae38297b6b67f30befabe428f285859a5
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/monitoring/plugins/labs_consol_de.nix b/pkgs/servers/monitoring/plugins/labs_consol_de.nix
-index ac07d396383e..de2c25cc17db 100644
+index de2c25cc17db..b1fe0f27ad62 100644
 --- a/pkgs/servers/monitoring/plugins/labs_consol_de.nix
 +++ b/pkgs/servers/monitoring/plugins/labs_consol_de.nix
-@@ -53,8 +53,8 @@ let
- in {
-   check-mssql-health = generic {
-     pname       = "check_mssql_health";
--    version     = "2.6.4.14";
--    sha256      = "0w6gybrs7imx169l8740s0ax3adya867fw0abrampx59mnsj5pm1";
-+    version     = "2.6.4.15";
-+    sha256      = "12z0b3c2p18viy7s93r6bbl8fvgsqh80136d07118qhxshp1pwxg";
-     description = "Check plugin for Microsoft SQL Server.";
-     buildInputs = [ perlPackages.DBDsybase ];
+@@ -61,8 +61,8 @@ in {
+ 
+   check-nwc-health = generic {
+     pname       = "check_nwc_health";
+-    version     = "7.0.1.3";
+-    sha256      = "0rgd6zgd7kplx3z72n8zbzwkh8vnd83361sk9ibh6ng78sds1sl5";
++    version     = "7.10.0.6";
++    sha256      = "092rhaqnk3403z0y60x38vgh65gcia3wrd6gp8mr7wszja38kxv2";
+     description = "Check plugin for network equipment.";
+     buildInputs = [ perlPackages.NetSNMP ];
    };
