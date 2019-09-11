@@ -1,39 +1,36 @@
-From: "Lily Ballard" <lily@sb.org>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macvim: work around ibtool issue
-Date: Wed, 11 Sep 2019 23:48:03 +0000
-Message-ID: <68528.patch.7f481e807f0c@nixpkgs.nixlore.dev>
-In-Reply-To: <68528@nixpkgs.nixlore.dev>
-References: <68528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.dbus: multiple addresses patch
+Date: Wed, 11 Sep 2019 23:48:12 +0000
+Message-ID: <68529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68528/commits/7f481e807f0c6dce9a1869ff6c54101340817d6a
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68529
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that /usr/bin/ibtool marks stdin/stdout/stderr as nonblocking,
-which can cause the subsequent build phase to fail when it tries to
-write to stdout. I don't know why this problem just started happening
-for me, but preventing ibtool from inheriting fds fixes the problem.
----
- pkgs/applications/editors/vim/macvim.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+xmonad breaks for me because of #68498. This reintroduces an old patch removed in 87ec7bb087b7d475c9118dcfff8b35ef62f8ce1a (While multiple addresses was upstreamed as `parseAddresses`, that function is not actually used for the env variables, so the issue remains).
 
-diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-index 6081bbc8b0ca..3df964361cc8 100644
---- a/pkgs/applications/editors/vim/macvim.nix
-+++ b/pkgs/applications/editors/vim/macvim.nix
-@@ -48,7 +48,11 @@ stdenv.mkDerivation {
-   # The sparkle patch modified the nibs, so we have to recompile them
-   postPatch = ''
-     for nib in MainMenu Preferences; do
--      /usr/bin/ibtool --compile src/MacVim/English.lproj/$nib.nib/keyedobjects.nib src/MacVim/English.lproj/$nib.nib
-+      # redirect stdin/stdout/stderr to /dev/null because ibtool marks them nonblocking
-+      # and not redirecting screws with subsequent commands.
-+      # redirecting stderr is unfortunate but I don't know of a reasonable way to remove O_NONBLOCK
-+      # from the fds.
-+      /usr/bin/ibtool --compile src/MacVim/English.lproj/$nib.nib/keyedobjects.nib src/MacVim/English.lproj/$nib.nib >/dev/null 2>/dev/null </dev/null
-     done
-   '';
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68529
+base-commit: 9e1cd30e3b4681ba3fbb97c64745b1a4a4a7b610
