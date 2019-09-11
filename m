@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix dontRecurseIntoAttrs + add to lib + doc
-Date: Wed, 11 Sep 2019 11:28:09 +0000
-Message-ID: <68491.rc323189855@nixpkgs.nixlore.dev>
-In-Reply-To: <68491.rc323188697@nixpkgs.nixlore.dev>
-References: <68491@nixpkgs.nixlore.dev> <68491.rc323188697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] chromium: 76.0.3809.132 -> 77.0.3865.75
+Date: Wed, 11 Sep 2019 11:32:58 +0000
+Message-ID: <68463.merged.1568201578@nixpkgs.nixlore.dev>
+In-Reply-To: <68463@nixpkgs.nixlore.dev>
+References: <68463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68491#discussion_r323189855
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68463
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -62,17 +62,17 @@ in
-> [...]
-> -  # Applying this to an attribute set will cause nix-env to look
-> -  # inside the set for derivations.
-> -  recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
-> +  # Make various Nix tools consider the contents of the resulting
-> +  # attribute set when looking for what to build, find, etc.
-> +  inherit (lib) recurseIntoAttrs;
->  
->    # This is intended to be the reverse of recurseIntoAttrs, as it is
-
-It was already there, but I'll move this to the manual instead.
+Merged into release-19.03 as 8ceecf674fe9c98ddf19bd78d8f643d9eba5a419.
