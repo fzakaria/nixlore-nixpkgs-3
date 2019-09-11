@@ -1,64 +1,100 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] top-level: Fix dontRecurseIntoAttrs and include in lib
-Date: Wed, 11 Sep 2019 11:23:08 +0000
-Message-ID: <68491.patch.fc64cf65abfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Document attrsets.recurseIntoAttrs
+Date: Wed, 11 Sep 2019 11:23:09 +0000
+Message-ID: <68491.patch.a96f37db10fb@nixpkgs.nixlore.dev>
 In-Reply-To: <68491@nixpkgs.nixlore.dev>
 References: <68491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68491/commits/fc64cf65abfd6f42910a639f7ffb996788a95797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68491/commits/a96f37db10fb2892d0420a7ef51c5b157d9e58dd
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dontRecurseIntoAttrs was a noop (x: x), causing the expression
-dontRecurseIntoAttrs (recurseIntoAttrs a) to have the wrong effect.
 ---
- lib/attrsets.nix                | 5 +++++
- lib/default.nix                 | 2 +-
- pkgs/top-level/all-packages.nix | 2 +-
- 3 files changed, 7 insertions(+), 2 deletions(-)
+ doc/functions/library/attrsets.xml | 44 ++++++++++++++++++++++++++++++
+ lib/attrsets.nix                   |  3 ++
+ pkgs/top-level/all-packages.nix    |  2 --
+ 3 files changed, 47 insertions(+), 2 deletions(-)
 
+diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
+index 65d0b40e2e82..8fe2e324b3b2 100644
+--- a/doc/functions/library/attrsets.xml
++++ b/doc/functions/library/attrsets.xml
+@@ -1728,4 +1728,48 @@ recursiveUpdate
+ ]]></programlisting>
+   </example>
+  </section>
++
++ <section xml:id="function-library-lib.attrsets.recurseIntoAttrs">
++  <title><function>lib.attrsets.recurseIntoAttrs</function></title>
++
++  <subtitle><literal>recurseIntoAttrs :: AttrSet -> AttrSet</literal>
++  </subtitle>
++
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.recurseIntoAttrs" />
++
++  <para>
++   Make various Nix tools consider the contents of the resulting
++   attribute set when looking for what to build, find, etc.
++  </para>
++
++  <para>
++   This function only affects a single attribute set; it does not apply itself recursively for nested attribute sets.
++  </para>
++
++  <variablelist>
++   <varlistentry>
++    <term>
++     <varname>attrs</varname>
++    </term>
++    <listitem>
++     <para>
++      An attribute set to scan for derivations.
++     </para>
++    </listitem>
++   </varlistentry>
++  </variablelist>
++
++  <example xml:id="function-library-lib.attrsets.recurseIntoAttrs-example">
++   <title>Making Nix look inside an attribute set</title>
++<programlisting><![CDATA[
++{ pkgs ? import <nixpkgs> {} }:
++{
++  myTools = pkgs.lib.recurseIntoAttrs {
++    inherit (pkgs) hello figlet;
++  };
++}
++]]></programlisting>
++  </example>
++ </section>
++
+ </section>
 diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 4b73735fd850..607a22393f8a 100644
+index 607a22393f8a..ae6e4e7c8518 100644
 --- a/lib/attrsets.nix
 +++ b/lib/attrsets.nix
-@@ -479,6 +479,11 @@ rec {
+@@ -475,6 +475,9 @@ rec {
+ 
+   /* Make various Nix tools consider the contents of the resulting
+      attribute set when looking for what to build, find, etc.
++
++     This function only affects a single attribute set; it does not
++     apply itself recursively for nested attribute sets.
+    */
    recurseIntoAttrs =
      attrs: attrs // { recurseForDerivations = true; };
- 
-+  /* Undo the effect of recurseIntoAttrs.
-+   */
-+  dontRecurseIntoAttrs =
-+    attrs: attrs // { recurseForDerivations = false; };
-+
-   /*** deprecated stuff ***/
- 
-   zipWithNames = zipAttrsWithNames;
-diff --git a/lib/default.nix b/lib/default.nix
-index 34c72a3512ee..88083214a31a 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -71,7 +71,7 @@ let
-       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
-       recursiveUpdate matchAttrs overrideExisting getOutput getBin
-       getLib getDev chooseDevOutputs zipWithNames zip
--      recurseIntoAttrs;
-+      recurseIntoAttrs dontRecurseIntoAttrs;
-     inherit (lists) singleton forEach foldr fold foldl foldl' imap0 imap1
-       concatMap flatten remove findSingle findFirst any all count
-       optional optionals toList range partition zipListsWith zipLists
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c50e8eaca23b..5fa010558ca5 100644
+index 5fa010558ca5..5a1b52938d1c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -72,7 +72,7 @@ in
-   # the Attrs which is useful for testing massive changes. Ideally,
-   # every package subset not marked with recurseIntoAttrs should be
-   # marked with this.
--  dontRecurseIntoAttrs = x: x;
-+  inherit (lib) dontRecurseIntoAttrs;
+@@ -62,8 +62,6 @@ in
  
-   stringsWithDeps = lib.stringsWithDeps;
+   inherit (lib) lowPrio hiPrio appendToName makeOverridable;
  
+-  # Make various Nix tools consider the contents of the resulting
+-  # attribute set when looking for what to build, find, etc.
+   inherit (lib) recurseIntoAttrs;
+ 
+   # This is intended to be the reverse of recurseIntoAttrs, as it is
