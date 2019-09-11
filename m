@@ -1,78 +1,45 @@
 From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nvidia: prime render offload
-Date: Wed, 11 Sep 2019 12:22:51 +0000
-Message-ID: <66601.c530355945@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2019 12:29:23 +0000
+Message-ID: <66601.c530358131@nixpkgs.nixlore.dev>
 In-Reply-To: <66601@nixpkgs.nixlore.dev>
 References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-530355945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-530358131
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't even seem pass the first test of `glmark2`
-
-Intel:
+Working `glmark2` strace from prime sync
 ```
-[nix-shell:~]$ glmark2 --validate
-=======================================================
-    glmark2 2017.07
-=======================================================
-    OpenGL Information
-    GL_VENDOR:     Intel
-    GL_RENDERER:   Mesa Intel(R) UHD Graphics 630 (Coffeelake 3x8 GT2)
-    GL_VERSION:    3.1 Mesa 19.1.5
-=======================================================
-[build] use-vbo=false: Validation: Failure
-[build] use-vbo=true: Validation: Success
-[texture] texture-filter=nearest: Validation: Failure
-[texture] texture-filter=linear: Validation: Success
-[texture] texture-filter=mipmap: Validation: Failure
-[shading] shading=gouraud: Validation: Failure
-[shading] shading=blinn-phong-inf: Validation: Failure
-[shading] shading=phong: Validation: Failure
-[shading] shading=cel: Validation: Unknown
-[bump] bump-render=high-poly: Validation: Failure
-[bump] bump-render=normals: Validation: Failure
-[bump] bump-render=height: Validation: Failure
-libpng warning: iCCP: known incorrect sRGB profile
-[effect2d] kernel=0,1,0;1,-4,1;0,1,0;: Validation: Failure
-libpng warning: iCCP: known incorrect sRGB profile
-[effect2d] kernel=1,1,1,1,1;1,1,1,1,1;1,1,1,1,1;: Validation: Failure
-[pulsar] light=false:quads=5:texture=false: Validation: Failure
-libpng warning: iCCP: known incorrect sRGB profile
-[desktop] blur-radius=5:effect=blur:passes=1:separable=true:windows=4: Validation: Failure
-libpng warning: iCCP: known incorrect sRGB profile
-[desktop] effect=shadow:windows=4: Validation: Failure
-[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=map: Validation: Failure
-[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=subdata: Validation: Success
-[buffer] columns=200:interleave=true:update-dispersion=0.9:update-fraction=0.5:update-method=map: Validation: Success
-[ideas] speed=duration: Validation: Unknown
-[jellyfish] <default>: Validation: Unknown
-[terrain] <default>: Validation: Unknown
-[shadow] <default>: Validation: Unknown
-[refract] <default>: Validation: Unknown
-[conditionals] fragment-steps=0:vertex-steps=0: Validation: Failure
-[conditionals] fragment-steps=5:vertex-steps=0: Validation: Failure
-[conditionals] fragment-steps=0:vertex-steps=5: Validation: Failure
-[function] fragment-complexity=low:fragment-steps=5: Validation: Failure
-[function] fragment-complexity=medium:fragment-steps=5: Validation: Success
-[loop] fragment-loop=false:fragment-steps=5:vertex-steps=5: Validation: Success
-[loop] fragment-steps=5:fragment-uniform=false:vertex-steps=5: Validation: Success
-[loop] fragment-steps=5:fragment-uniform=true:vertex-steps=5: Validation: Success
-```
-Nvidia:
-```
-[nix-shell:~]$ nvidia-offload glmark2 --validate
-=======================================================
-    glmark2 2017.07
-=======================================================
-    OpenGL Information
-    GL_VENDOR:     NVIDIA Corporation
-    GL_RENDERER:   GeForce GTX 1050 Ti with Max-Q Design/PCIe/SSE2
-    GL_VERSION:    4.6.0 NVIDIA 435.21
-=======================================================
-[build] use-vbo=false:Terminated
+write(1, "[build] use-vbo=false:", 22[build] use-vbo=false:)  = 22
+recvmsg(3, {msg_namelen=0}, 0)          = -1 EAGAIN (Resource temporarily unavailable)
+recvmsg(3, {msg_namelen=0}, 0)          = -1 EAGAIN (Resource temporarily unavailable)
+lseek(11, 2048, SEEK_SET)               = 2048
+read(11, "Xt'\22\347\242\n\r@\360\346i9\310\300\36\346a\221\303\24,\370\316\344\n\340D2j\357\362"..., 512) = 512
+lseek(11, 2560, SEEK_SET)               = 2560
+read(11, "\261\236\223\327$5\275r\353\354\274\254\273\10D~Ql\351\204\234\241o\341z\306\345(G\363\242L"..., 512) = 323
+lseek(11, 1536, SEEK_SET)               = 1536
+read(11, "\234r\376\322i\354\345e\235\241F\230\367\325\236\260\204\270\265\240\240\v\257\2527[Z7p\267?\247"..., 512) = 512
+read(11, "Xt'\22\347\242\n\r@\360\346i9\310\300\36\346a\221\303\24,\370\316\344\n\340D2j\357\362"..., 512) = 512
+getpid()                                = 3837
+getpid()                                = 3837
+getpid()                                = 3837
+getpid()                                = 3837
+getpid()                                = 3837
+getpid()                                = 3837
+sched_yield()                           = 0
+sched_yield()                           = 0
+ioctl(4, _IOC(_IOC_READ|_IOC_WRITE, 0x46, 0x34, 0x1c), 0x7fffbd357c60) = 0
+ioctl(4, _IOC(_IOC_READ|_IOC_WRITE, 0x46, 0x57, 0x38), 0x7fffbd357c30) = 0
+sched_yield()                           = 0
+sched_yield()                           = 0
+sched_yield()                           = 0
+poll([{fd=3, events=POLLIN|POLLOUT}], 1, -1) = 1 ([{fd=3, revents=POLLOUT}])
+writev(3, [{iov_base="\233\26\4\0\0\0 \1\227\220\357\276\1\0\0\0", iov_len=16}, {iov_base=NULL, iov_len=0}, {iov_base="", iov_len=0}], 3) = 16
+poll([{fd=3, events=POLLIN}], 1, -1)    = 1 ([{fd=3, revents=POLLIN}])
+recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0E\0\0\0\0\0\0\0\0\0\0\0\0\0000^^\1\0\0\0\0p\277\206\1\0\0\0\0", iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+sched_yield()                           = 0
 ```
