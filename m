@@ -1,25 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: getent, getconf fail to build with musl
-Date: Wed, 11 Sep 2019 06:45:33 +0000
-Message-ID: <68482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix desktop tests
+Date: Wed, 11 Sep 2019 06:46:17 +0000
+Message-ID: <68392.c530245965@nixpkgs.nixlore.dev>
+In-Reply-To: <68392@nixpkgs.nixlore.dev>
+References: <68392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68482
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68392#issuecomment-530245965
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When building with musl, the netbsd getent and getconf fail. It would probably be more elegant to use [the versions that are included with alpine](https://github.com/alpinelinux/aports/tree/master/main/musl).
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix build pkgs.pkgsCross.musl64.getent`
-
-Current attempt: https://gist.github.com/yorickvP/be90114b26384c671c2ce69009f01fed
-
-@dtzWill @domenkozar @shlevy @rasendubi
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/68482
+backported in b0e36731a8b7cd110ae20e3a65321c354c3ea688...c6332a7fbfd01673ed552a9e291e87d6f621427a
