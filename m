@@ -1,19 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: getent, getconf fail to build with musl
-Date: Wed, 11 Sep 2019 12:08:43 +0000
-Message-ID: <68482.c530351401@nixpkgs.nixlore.dev>
-In-Reply-To: <68482@nixpkgs.nixlore.dev>
-References: <68482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qt5{9,11}.qtscript: fix errors due to gcc8.3 upgrade
+Date: Wed, 11 Sep 2019 12:16:50 +0000
+Message-ID: <68495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68482#issuecomment-530351401
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68495
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using the `pkgsMusl` overlay seems to work for me...
-```
-$ nix-build -A pkgsMusl.getent
-/nix/store/bx3cggx7r9dkj3d1dnj2arrd7af69sjf-getent-1003.1-2008
-```
+###### Motivation for this change
+These were broken by the gcc8.3 upgrade, and the fix is relatively simple (they've been fixed upstream so I pull the patch)
+This is wanted for #68361
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @qknight @ttuegel @periklis @bkchr @NixOS/backports
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68495
+base-commit: 0d71e6910131e5bf331c2c43967c87ab5ffccf0a
