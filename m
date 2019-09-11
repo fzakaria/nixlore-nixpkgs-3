@@ -1,15 +1,35 @@
-From: "craigem" <craigem@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.09 edition
-Date: Wed, 11 Sep 2019 05:25:03 +0000
-Message-ID: <68361.c530224797@nixpkgs.nixlore.dev>
-In-Reply-To: <68361@nixpkgs.nixlore.dev>
-References: <68361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] editorconfig-checker: init at 2.0.2
+Date: Wed, 11 Sep 2019 05:34:48 +0000
+Message-ID: <68476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-530224797
-X-GitHub-Login: craigem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68476
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Eval report for 1541808](https://gist.github.com/craigem/18e300d0424fa33b86e3fb5db792f80f)
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dochang @FRidh @costrouc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68476
+base-commit: 0d71e6910131e5bf331c2c43967c87ab5ffccf0a
