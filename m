@@ -1,36 +1,37 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] CODEOWNERS: add myself as owner of ntp packages
-Date: Wed, 11 Sep 2019 18:08:07 +0000
-Message-ID: <68516.patch.2cc51d9011e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/chrony: set iburst for ntp servers
+Date: Wed, 11 Sep 2019 18:08:08 +0000
+Message-ID: <68516.patch.9dbaef57c170@nixpkgs.nixlore.dev>
 In-Reply-To: <68516@nixpkgs.nixlore.dev>
 References: <68516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68516/commits/2cc51d9011e24e8179a6113ee0787866a8553849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68516/commits/9dbaef57c170846f2d47c63babc55f48b395982a
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+'iburst' allows chrony to make very quick adjustments to the clock by
+doing a couple rapid measurements outside of the default 'minpoll'
+option. This helps improve rapid time adjustment at boot, and is enabled
+by default.
+
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- .github/CODEOWNERS | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/networking/ntp/chrony.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 58834f4597e5..612436b31c18 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -130,6 +130,12 @@
- /nixos/tests/hardened.nix @joachifm
- /pkgs/os-specific/linux/kernel/hardened-config.nix @joachifm
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+index 4736069fd37a..08e58873acad 100644
+--- a/nixos/modules/services/networking/ntp/chrony.nix
++++ b/nixos/modules/services/networking/ntp/chrony.nix
+@@ -9,7 +9,7 @@ let
+   keyFile = "${stateDir}/chrony.keys";
  
-+# Network Time Daemons
-+/pkgs/tools/networking/chrony @thoughtpolice
-+/pkgs/tools/networking/ntp @thoughtpolice
-+/pkgs/tools/networking/openntpd @thoughtpolice
-+/nixos/modules/services/networking/ntp @thoughtpolice
-+
- # Dhall
- /pkgs/development/dhall-modules      @Gabriel439 @Profpatsch
- /pkgs/development/interpreters/dhall @Gabriel439 @Profpatsch
+   configFile = pkgs.writeText "chrony.conf" ''
+-    ${concatMapStringsSep "\n" (server: "server " + server) cfg.servers}
++    ${concatMapStringsSep "\n" (server: "server " + server + " iburst") cfg.servers}
+ 
+     ${optionalString
+       (cfg.initstepslew.enabled && (cfg.servers != []))
