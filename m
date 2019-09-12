@@ -1,37 +1,100 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trojita: 0.7 -> 0.7.20190618
-Date: Thu, 12 Sep 2019 09:01:48 +0000
-Message-ID: <68540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trojita: 0.7 -> 0.7.20190618
+Date: Thu, 12 Sep 2019 09:01:49 +0000
+Message-ID: <68540.patch.a3e2ab12dbef@nixpkgs.nixlore.dev>
+In-Reply-To: <68540@nixpkgs.nixlore.dev>
+References: <68540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68540/commits/a3e2ab12dbef93475ce594856f7f6f919ed2b1bd
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A proper release has not been made in a long time.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68540
-base-commit: 5426932f7c664a8765d6904af20ef21310e95d4f
+ .../mailreaders/trojita/default.nix           | 35 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  4 ++-
+ 2 files changed, 27 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/trojita/default.nix b/pkgs/applications/networking/mailreaders/trojita/default.nix
+index 7f7296cd7006..4b4c711042f6 100644
+--- a/pkgs/applications/networking/mailreaders/trojita/default.nix
++++ b/pkgs/applications/networking/mailreaders/trojita/default.nix
+@@ -1,37 +1,50 @@
+-{ mkDerivation
+-, lib
+-, fetchurl
++{ akonadi-contacts
+ , cmake
++, fetchgit
++, gpgme
++, kcontacts
++, lib
++, mimetic
++, mkDerivation
++, pkgconfig
++, qgpgme
+ , qtbase
+-, qtwebkit
++, qtkeychain
+ , qttools
++, qtwebkit
+ }:
+ 
+ mkDerivation rec {
+   pname = "trojita";
+-  version = "0.7";
++  version = "0.7.20190618";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/trojita/trojita/${pname}-${version}.tar.xz";
+-    sha256 = "1n9n07md23ny6asyw0xpih37vlwzp7vawbkprl7a1bqwfa0si3g0";
++  src = fetchgit {
++    url = "https://anongit.kde.org/trojita.git";
++    rev = "90b417b131853553c94ff93aef62abaf301aa8f1";
++    sha256 = "0xpxq5bzqaa68lkz90wima5q2m0mdcn0rvnigb66lylb4n20mnql";
+   };
+ 
+   buildInputs = [
++    akonadi-contacts
++    gpgme
++    kcontacts
++    mimetic
++    qgpgme
+     qtbase
++    qtkeychain
+     qtwebkit
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
++    pkgconfig
+     qttools
+   ];
+ 
+-
+   meta = with lib; {
+     description = "A Qt IMAP e-mail client";
+-    homepage = http://trojita.flaska.net/;
++    homepage = "http://trojita.flaska.net/";
+     license = with licenses; [ gpl2 gpl3 ];
+     platforms = platforms.linux;
+   };
+-
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 69b87aaf383d..1790dc04397c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20899,7 +20899,9 @@ in
+ 
+   tribler = callPackage ../applications/networking/p2p/tribler { };
+ 
+-  trojita = libsForQt5.callPackage ../applications/networking/mailreaders/trojita { };
++  trojita = libsForQt5.callPackage ../applications/networking/mailreaders/trojita {
++    inherit (kdeApplications) akonadi-contacts;
++  };
+ 
+   tudu = callPackage ../applications/office/tudu { };
+ 
