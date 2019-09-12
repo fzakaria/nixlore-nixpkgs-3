@@ -1,36 +1,64 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libzip: 1.3.0 -> 1.5.2
-Date: Thu, 12 Sep 2019 16:23:29 +0000
-Message-ID: <68597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libzip: 1.3.0 -> 1.5.2
+Date: Thu, 12 Sep 2019 16:23:30 +0000
+Message-ID: <68597.patch.1c219f178e47@nixpkgs.nixlore.dev>
+In-Reply-To: <68597@nixpkgs.nixlore.dev>
+References: <68597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68597/commits/1c219f178e4792ebe4c885b5be4ba255e3166b88
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While [fixing `viking`](https://github.com/NixOS/nixpkgs/pull/68595) I noticed `libzip` is out of date. I haven't ran a full `nix-review` on this, but `mysql-workbench` did compile. More to come.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68597
-base-commit: bfecc8d86b707d3b445f607ea9e9d145f285307d
+ pkgs/development/libraries/libzip/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/libzip/default.nix b/pkgs/development/libraries/libzip/default.nix
+index 43a5f7dc8413..b81c9fee2bd4 100644
+--- a/pkgs/development/libraries/libzip/default.nix
++++ b/pkgs/development/libraries/libzip/default.nix
+@@ -1,22 +1,21 @@
+-{ stdenv, fetchurl, perl, zlib }:
++{ stdenv, fetchurl, cmake, perl, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libzip";
+-  version = "1.3.0";
++  version = "1.5.2";
+ 
+   src = fetchurl {
+     url = "https://www.nih.at/libzip/${pname}-${version}.tar.gz";
+-    sha256 = "1633dvjc08zwwhzqhnv62rjf1abx8y5njmm8y16ik9iwd07ka6d9";
++    sha256 = "05ay8cbm882br0ir2cmzrvdq8q5mr1bnf53l4305xzigpd54lsdy";
+   };
+ 
+   postPatch = ''
+-    patchShebangs test-driver
+     patchShebangs man/handle_links
+   '';
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ perl ];
++  nativeBuildInputs = [ cmake perl ];
+   propagatedBuildInputs = [ zlib ];
+ 
+   preCheck = ''
+@@ -24,14 +23,6 @@ stdenv.mkDerivation rec {
+     patchShebangs regress
+   '';
+ 
+-  # At least mysqlWorkbench cannot find zipconf.h; I think also openoffice
+-  # had this same problem.  This links it somewhere that mysqlworkbench looks.
+-  postInstall = ''
+-    mkdir -p $dev/lib
+-    mv $out/lib/libzip $dev/lib/libzip
+-    ( cd $dev/include ; ln -s ../lib/libzip/include/zipconf.h zipconf.h )
+-  '';
+-
+   meta = with stdenv.lib; {
+     homepage = https://www.nih.at/libzip;
+     description = "A C library for reading, creating and modifying zip archives";
