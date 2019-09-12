@@ -1,39 +1,37 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdepim-addons: add missing dependency
-Date: Thu, 12 Sep 2019 09:00:54 +0000
-Message-ID: <68539.patch.428a58ad7f10@nixpkgs.nixlore.dev>
-In-Reply-To: <68539@nixpkgs.nixlore.dev>
-References: <68539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trojita: 0.7 -> 0.7.20190618
+Date: Thu, 12 Sep 2019 09:01:48 +0000
+Message-ID: <68540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68539/commits/428a58ad7f109280356985d84f78c157fecbfd53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68540
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kdepim-addons.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/kde/kdepim-addons.nix b/pkgs/applications/kde/kdepim-addons.nix
-index 75c1bf5be8bf..0fe33ea017da 100644
---- a/pkgs/applications/kde/kdepim-addons.nix
-+++ b/pkgs/applications/kde/kdepim-addons.nix
-@@ -5,7 +5,7 @@
-   incidenceeditor, kcalcore, kcalutils, kconfig, kdbusaddons, kdeclarative,
-   kdepim-apps-libs, kholidays, ki18n, kmime, ktexteditor, ktnef, libgravatar,
-   libksieve, mailcommon, mailimporter, messagelib, poppler, prison, kpkpass,
--  kitinerary
-+  kitinerary, kontactinterface
- }:
- 
- mkDerivation {
-@@ -20,6 +20,6 @@ mkDerivation {
-     incidenceeditor kcalcore kcalutils kconfig kdbusaddons kdeclarative
-     kdepim-apps-libs kholidays ki18n kmime ktexteditor ktnef libgravatar
-     libksieve mailcommon mailimporter messagelib poppler prison kpkpass
--    kitinerary
-+    kitinerary kontactinterface
-   ];
- }
+A proper release has not been made in a long time.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68540
+base-commit: 5426932f7c664a8765d6904af20ef21310e95d4f
