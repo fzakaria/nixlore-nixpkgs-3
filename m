@@ -1,38 +1,50 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_043/100]_gnome3.gnome-desktop:_3.32.2_=E2=86=92_3.34.0?=
-Date: Thu, 12 Sep 2019 19:08:06 +0000
-Message-ID: <68608.patch.e0ee3d745a5c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_044/100]_gnome3.gnome-disk-utility:_3.32.1_=E2=86=92_3.3?= =?utf-8?q?4.0?=
+Date: Thu, 12 Sep 2019 19:08:07 +0000
+Message-ID: <68608.patch.cd0a6e75c7c5@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/e0ee3d745a5c7895caf60478df7875360fbdb446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/cd0a6e75c7c5f0495a609ea983fe5169537ecdb2
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-index 9d798c2811bd..cf76caf9f48b 100644
---- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
+index d6d9f9272528..86739bb0f45a 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, gettext, fetchurl, pkgconfig, udisks2, libsecret, libdvdread
+ , meson, ninja, gtk3, glib, wrapGAppsHook, python3, libnotify
+ , itstool, gnome3, libxml2, gsettings-desktop-schemas
+-, libcanberra-gtk3, libxslt, docbook_xsl, libpwquality }:
++, libcanberra-gtk3, libxslt, docbook_xsl, libpwquality, systemd }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-desktop";
--  version = "3.32.2";
+   pname = "gnome-disk-utility";
+-  version = "3.32.1";
 +  version = "3.34.0";
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0bidx4626x7k2myv6f64qv4fzmxv8v475wibiz19kj8hjfr737q9";
-+    sha256 = "09i4nv3fn8vlx7f1rzqid9qgd3srlz3hfajnjwmnpmf1apk1wcwd";
+     url = "mirror://gnome/sources/gnome-disk-utility/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "08vwbji9m1nhjjdiyhhaqi8cncys7i89b4bpy095f8475v8y05bg";
++    sha256 = "1mb7q90lnlp97dhxhnadhjagcfd12dfqzp0vj9h6b1r61pzhy97y";
    };
  
    nativeBuildInputs = [
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     gtk3 glib libsecret libpwquality libnotify libdvdread libcanberra-gtk3
+-    udisks2 gnome3.adwaita-icon-theme
++    udisks2 gnome3.adwaita-icon-theme systemd
+     gnome3.gnome-settings-daemon gsettings-desktop-schemas
+   ];
+ 
