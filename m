@@ -1,71 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] gnome3.geary: 3.32.2 -> 3.34.0
-Date: Thu, 12 Sep 2019 19:07:53 +0000
-Message-ID: <68608.patch.7dc02aa1852d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_031/100]_gnome3.gedit:_3.32.2_=E2=86=92_3.34.0?=
+Date: Thu, 12 Sep 2019 19:07:54 +0000
+Message-ID: <68608.patch.86c879f46189@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/7dc02aa1852db3530ba22113f0383627f8bb32a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/86c879f4618951689f54d8903b4642a757a10e27
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/misc/geary/default.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/desktops/gnome-3/apps/gedit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
-index 8babe77e4121..870ff56e5705 100644
---- a/pkgs/desktops/gnome-3/misc/geary/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
-@@ -1,28 +1,30 @@
- { stdenv, fetchurl, pkgconfig, gtk3, vala, enchant2, wrapGAppsHook, meson, ninja
- , desktop-file-utils, gnome-online-accounts, gsettings-desktop-schemas, adwaita-icon-theme
--, libnotify, libcanberra-gtk3, libsecret, gmime, isocodes, libxml2, gettext
-+, libcanberra-gtk3, libsecret, gmime, isocodes, libxml2, gettext
- , sqlite, gcr, json-glib, itstool, libgee, gnome3, webkitgtk, python3
--, xvfb_run, dbus, shared-mime-info, libunwind, libunity, folks, glib-networking }:
-+, xvfb_run, dbus, shared-mime-info, libunwind, libunity, folks, glib-networking
-+, gobject-introspection, gspell, appstream-glib, libytnef, libhandy }:
+diff --git a/pkgs/desktops/gnome-3/apps/gedit/default.nix b/pkgs/desktops/gnome-3/apps/gedit/default.nix
+index 35d97a87a86f..5115c2d8fb4f 100644
+--- a/pkgs/desktops/gnome-3/apps/gedit/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gedit/default.nix
+@@ -6,11 +6,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "geary";
+   pname = "gedit";
 -  version = "3.32.2";
 +  version = "3.34.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0sg53zq81v28hdqiy5d048skwfgsa8ck0z7ywsagdh7iaqin68gq";
-+    sha256 = "1cxpyjgfrai423vwqc6jv4aqadxkd3ghh2had71drilyywy5bx64";
+     url = "mirror://gnome/sources/gedit/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1q2rk7fym542c7k3bn2wlnzgy384gxacbifsjny0spbg95gfybvl";
++    sha256 = "0zjh3p3lns7a7kx3g3v7gkgcqdzyx1zyv8ssr6d5ljfb7hfyb59y";
    };
  
    nativeBuildInputs = [
-     desktop-file-utils gettext itstool libxml2 meson ninja
--    pkgconfig vala wrapGAppsHook python3
-+    pkgconfig vala wrapGAppsHook python3 appstream-glib
-+    gobject-introspection
-   ];
- 
-   buildInputs = [
-     adwaita-icon-theme enchant2 gcr gmime gnome-online-accounts
-     gsettings-desktop-schemas gtk3 isocodes json-glib libcanberra-gtk3
--    libgee libnotify libsecret sqlite webkitgtk glib-networking
--    libunwind libunity folks
-+    libgee libsecret sqlite webkitgtk glib-networking
-+    libunwind libunity folks gspell libytnef libhandy
-   ];
- 
-   checkInputs = [ xvfb_run dbus ];
-@@ -32,8 +34,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postPatch = ''
--    chmod +x build-aux/post_install.py
--    patchShebangs build-aux/post_install.py
-+    chmod +x build-aux/post_install.py build-aux/git_version.py
-+    patchShebangs build-aux/post_install.py build-aux/git_version.py
- 
-     chmod +x desktop/geary-attach
-   '';
