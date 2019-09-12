@@ -1,46 +1,32 @@
-From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdbplus: 3.3 -> 3.6
-Date: Thu, 12 Sep 2019 08:34:40 +0000
-Message-ID: <68537.patch.6fda3c7e6cf3@nixpkgs.nixlore.dev>
-In-Reply-To: <68537@nixpkgs.nixlore.dev>
-References: <68537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clj-kondo: 2019.07.31-alpha -> 2019.08.21-alpha
+Date: Thu, 12 Sep 2019 08:35:33 +0000
+Message-ID: <68538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68537/commits/6fda3c7e6cf356554a7b55dbc1811b6b44f40fc0
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68538
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kdbplus/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Update clj-kondo to latest version
 
-diff --git a/pkgs/applications/misc/kdbplus/default.nix b/pkgs/applications/misc/kdbplus/default.nix
-index 2af091b0df38..ce20c2812f0d 100644
---- a/pkgs/applications/misc/kdbplus/default.nix
-+++ b/pkgs/applications/misc/kdbplus/default.nix
-@@ -8,17 +8,17 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "kdbplus";
--  version = "3.3";
-+  version = "3.6";
- 
--  src = requireFile {
-+  src = requireFile rec {
-     message = ''
-       Nix can't download kdb+ for you automatically. Go to
-       http://kx.com and download the free, 32-bit version for
--      Linux. Then run "nix-prefetch-url file://\$PWD/linux.zip" in
--      the directory where you saved it. Note you need version 3.3.
-+      Linux. Then run "nix-prefetch-url file://\$PWD/${name}" in
-+      the directory where you saved it. Note you need version ${version}.
-     '';
--    name   = "linux.zip";
--    sha256 = "5fd0837599e24f0f437a8314510888a86ab0787684120a8fcf592299800aa940";
-+    name   = "linuxx86.zip";
-+    sha256 = "0w6znd9warcqx28vf648n0vgmxyyy9kvsfpsfw37d1kp5finap4p";
-   };
- 
-   dontStrip = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68538
+base-commit: 05764a9694e483a9bd210300c481a7b30fcbe415
