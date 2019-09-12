@@ -1,17 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaru-theme: init at 19.10.2
-Date: Thu, 12 Sep 2019 20:24:11 +0000
-Message-ID: <68302.c530991405@nixpkgs.nixlore.dev>
-In-Reply-To: <68302@nixpkgs.nixlore.dev>
-References: <68302@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run can't run pennywise
+Date: Thu, 12 Sep 2019 20:56:54 +0000
+Message-ID: <68267.c531003455@nixpkgs.nixlore.dev>
+In-Reply-To: <68267@nixpkgs.nixlore.dev>
+References: <68267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68302#issuecomment-530991405
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68267#issuecomment-531003455
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was running @dtzWill's PR with mostly success (had one small issue with oversized cursors in some situations with the Yaru cursor theme, but I'm pretty sure that's an issue with my system/gtk/wayland/etc).
-
-This LGTM. Thanks!
+i don't know where i need to put it, i tried several things but nothing is a valid nix expression (i'm a noob with Nix syntax and Nixos package system)
