@@ -1,60 +1,72 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_002/100]_at-spi2-core:_2.32.1_=E2=86=92_2.34.0?=
-Date: Thu, 12 Sep 2019 19:07:25 +0000
-Message-ID: <68608.patch.ec16cb4276a2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_003/100]_atk:_2.32.0_=E2=86=92_2.34.1?=
+Date: Thu, 12 Sep 2019 19:07:26 +0000
+Message-ID: <68608.patch.0e341a35e508@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/ec16cb4276a2ce2b10fe91b61a6287204b010b7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/0e341a35e508515b98e59718f7ec5c71b0a692b8
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix .pc file requires gobject:
+https://gitlab.gnome.org/GNOME/atk/merge_requests/30
 ---
- pkgs/development/libraries/at-spi2-core/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/atk/default.nix  | 10 ++++++++--
+ pkgs/development/libraries/atk/fix_pc.patch |  9 +++++++++
+ 2 files changed, 17 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/atk/fix_pc.patch
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index e7cea235ceb4..bda809b1a5a9 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -13,25 +13,22 @@
- , libX11
- , libXtst # at-spi2-core can be build without X support, but due it is a client-side library, GUI-less usage is a very rare case
- , libXi
--, fixDarwinDylibNames
+diff --git a/pkgs/development/libraries/atk/default.nix b/pkgs/development/libraries/atk/default.nix
+index 0a076442b42c..9e80d4fc6ca6 100644
+--- a/pkgs/development/libraries/atk/default.nix
++++ b/pkgs/development/libraries/atk/default.nix
+@@ -4,7 +4,7 @@
  
- , gnome3 # To pass updateScript
- }:
+ let
+   pname = "atk";
+-  version = "2.32.0";
++  version = "2.34.1";
+ in
  
  stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.32.1";
-+  version = "2.34.0";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0lqd7gsl471v6538iighkvb21gjglcb9pklvas32rjpsxcvsjaiw";
-+    sha256 = "1ihixwhh3c16q6253qj9gf69741rb2pi51822a4rylsfcyywsafn";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1k4i817bd2w5b9z394f2yyx95591l2746wa40am0vvz4gzdgwhfb";
++    sha256 = "1jwp16r6p5z66k4b2v8zlzhyshhwlmyi27ippkrgqr8jsary7w6l";
    };
  
    outputs = [ "out" "dev" ];
+@@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
+     glib
+   ];
  
--  nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection makeWrapper ]
--    # Fixup rpaths because of meson, remove with meson-0.47
--    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+  nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection makeWrapper ];
-   buildInputs = [ dbus glib libX11 libXtst libXi ];
++  patches = [
++    # meson builds an incorrect .pc file
++    # glib should be Requires not Requires.private
++    ./fix_pc.patch
++  ];
++
+   doCheck = true;
  
-   doCheck = false; # fails with "AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?"
-@@ -58,7 +55,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Assistive Technology Service Provider Interface protocol definitions and daemon for D-Bus";
-     homepage = https://gitlab.gnome.org/GNOME/at-spi2-core;
--    license = licenses.lgpl2Plus; # NOTE: 2018-06-06: Please check the license when upstream sorts-out licensing: https://gitlab.gnome.org/GNOME/at-spi2-core/issues/2
-+    license = licenses.lgpl21Plus;
-     maintainers = gnome3.maintainers;
-     platforms = platforms.unix;
-   };
+   passthru = {
+diff --git a/pkgs/development/libraries/atk/fix_pc.patch b/pkgs/development/libraries/atk/fix_pc.patch
+new file mode 100644
+index 000000000000..3d19d9862cbd
+--- /dev/null
++++ b/pkgs/development/libraries/atk/fix_pc.patch
+@@ -0,0 +1,9 @@
++--- a/atk/meson.build
+++++ b/atk/meson.build
++@@ -162,5 +162,6 @@ pkgconfig.generate(libatk,
++   name: 'Atk',
++   description: 'Accessibility Toolkit',
++   subdirs: atk_api_name,
+++  requires: glib_dep,
++   filebase: 'atk',
++ )
