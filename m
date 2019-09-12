@@ -1,29 +1,22 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Wed, 11 Sep 2019 17:37:09 +0000
-Message-ID: <66978.rc323370150@nixpkgs.nixlore.dev>
-In-Reply-To: <66978.rc322649860@nixpkgs.nixlore.dev>
-References: <66978@nixpkgs.nixlore.dev> <66978.rc322649860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: fix cross-compilation to aarch64-unknown-linux-musl
+Date: Thu, 12 Sep 2019 03:39:44 +0000
+Message-ID: <66617.rc323544125@nixpkgs.nixlore.dev>
+In-Reply-To: <66617.patch.08b73c1d5873@nixpkgs.nixlore.dev>
+References: <66617@nixpkgs.nixlore.dev> <66617.patch.08b73c1d5873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r323370150
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66617#discussion_r323544125
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/digital-ocean-config.nix b/nixos/modules/virtualisation/digital-ocean-config.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +      services.openssh = {
-> +        enable = mkDefault true;
-> +        passwordAuthentication = mkDefault false;
-> +      };
-> +      networking = {
-> +        firewall.allowedTCPPorts = [ 22 ];
-> +        hostName = mkDefault ""; # use Digital Ocean metadata server
-> +        useNetworkd = mkDefault true;
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -86,6 +86,10 @@ in stdenv.mkDerivation (args // {
+>      ${stdenv.lib.optionalString (stdenv.buildPlatform.config != stdenv.hostPlatform.config) ''
+>      [target."${stdenv.hostPlatform.config}"]
+>      "linker" = "${ccForHost}"
+> +    ${stdenv.lib.optionalString (stdenv.hostPlatform.config == "aarch64-unknown-linux-musl") ''
 
-I just discovered this package by coreos called `afterburn` which implements this step of boot up on clouds in a generic way. Perhaps we could use it to unify all our cloud image metadata fetching steps? (Just a thought; and probably for a later PR). Anyhow, their tactic is just to retry  with an exponetnial backoff  until the link local address is there https://github.com/coreos/afterburn/blob/master/src/providers/digitalocean/mod.rs#L70-L81 https://github.com/coreos/afterburn/blob/861fe5b7203c1a9528bfe8d309959eab9bec07c2/src/retry/mod.rs
-
-They seem to be using your idea too. They have a service called `coreos-metadata.service` (Implemented with this afterburn thing) and then units that require metadata have an `Requires=coreos-metadata.service; After=coreos-metadata.service` dependency  https://coreos.com/os/docs/latest/dynamic-data.html#behind-the-scenes
+Can we do `stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isAarch64`? It's just a little more flexible.
