@@ -1,42 +1,50 @@
-From: "nbardiuk" <nbardiuk@users.noreply.github.com>
+From: "Nazarii Bardiuk" <nazarii@bardiuk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keepassxc: use qt's wrapper
-Date: Thu, 12 Sep 2019 20:47:03 +0000
-Message-ID: <68615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keepassxc: use qt's wrapper
+Date: Thu, 12 Sep 2019 20:47:04 +0000
+Message-ID: <68615.patch.8dd6d786c348@nixpkgs.nixlore.dev>
+In-Reply-To: <68615@nixpkgs.nixlore.dev>
+References: <68615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68615/commits/8dd6d786c348835c1f1ae71aadc293886f59d1d9
 X-GitHub-Login: nbardiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-KeepassXC fails to start
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-```
-See https://github.com/NixOS/nixpkgs/issues/65399
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jonafato
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68615
-base-commit: ab0308604b93c3e81a330aa668c33ea9ece0bf5d
+ pkgs/applications/misc/keepassx/community.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+index 22e6cd2f6667..7677fb9a516a 100644
+--- a/pkgs/applications/misc/keepassx/community.nix
++++ b/pkgs/applications/misc/keepassx/community.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, makeWrapper, qttools
++{ stdenv, mkDerivation, fetchFromGitHub, cmake, qttools
+ 
+ , curl
+ , glibcLocales
+@@ -30,7 +30,7 @@
+ 
+ with stdenv.lib;
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "keepassxc";
+   version = "2.4.3";
+ 
+@@ -103,9 +103,10 @@ stdenv.mkDerivation rec {
+   ++ stdenv.lib.optional withKeePassKeeShareSecure quazip
+   ++ stdenv.lib.optional stdenv.isDarwin qtmacextras;
+ 
+-  preFixup = optionalString stdenv.isDarwin ''
+-    # Make it work without Qt in PATH.
++  preFixup = if stdenv.isDarwin then ''
+     wrapQtApp $out/Applications/KeePassXC.app/Contents/MacOS/KeePassXC
++  '' else ''
++    wrapQtApp $out/bin/keepassxc
+   '';
+ 
+   meta = {
