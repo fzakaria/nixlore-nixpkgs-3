@@ -1,34 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ike: fix broken build
-Date: Thu, 12 Sep 2019 22:10:56 +0000
-Message-ID: <68611.rc323969935@nixpkgs.nixlore.dev>
-In-Reply-To: <68611.patch.beeaf5a5b130@nixpkgs.nixlore.dev>
-References: <68611@nixpkgs.nixlore.dev> <68611.patch.beeaf5a5b130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkDerivation: Expose pname & version in meta
+Date: Thu, 12 Sep 2019 22:21:23 +0000
+Message-ID: <68620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68611#discussion_r323969935
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68620
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ike/default.nix b/pkgs/applications/networking/ike/default.nix
-> @@ -8,14 +8,24 @@
-> [...]
->      sha256 = "0fhyr2psd93b0zf7yfb72q3nqnh65mymgq5jpjcsj9jv5kfr6l8y";
->    };
->  
-> -  buildInputs = [ cmake openssl libedit flex bison qt4 makeWrapper nettools iproute ];
-> +  patches = [
-> +    # required for openssl 1.1.x compatibility
-> +    (fetchpatch {
-> +      url = "https://aur.archlinux.org/cgit/aur.git/plain/openssl-1.1.0.patch?h=ike";
+Nix only knows of `name` attribute and considers `pname` what parseDrvName spits out. Unfortunately, that fails to account for many real-life packages that have variants or dashes followed by number in their name. Since many of packages in nixpkgs already have pname corresponding to project name, we will export it here. We will fallback to the parseDrvName algorithm when pname is not present.
+We handle the version similarly.
 
-This isn't a pinned url so it's likely it will 404 in the future
+This will be useful for Repology as well as any other scripted processing of Nixpkgs JSON dump.
 
-```suggestion
-      name = "openssl-1.1.0.patch";
-      url = "https://aur.archlinux.org/cgit/aur.git/plain/openssl-1.1.0.patch?h=ike&id=3a56735ddc26f750df4720f4baba0728bb4cb458";
-```
+See: https://github.com/NixOS/nixos-homepage/issues/306
 
-name is so the derivation name is sensible/understandable
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68620
+base-commit: 2a3aa4d18bc828f8c9e6ff9659a035cda6c2d3da
