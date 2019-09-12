@@ -1,60 +1,63 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_064/100]_gnome3.gnome-shell-extensions:_3.32.1_=E2=86=92?= =?utf-8?q?_3.34.0?=
-Date: Thu, 12 Sep 2019 19:08:27 +0000
-Message-ID: <68608.patch.4845bd046be6@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] gnome3.gnome-shell: 3.32.2 -> 3.34.0
+Date: Thu, 12 Sep 2019 19:08:28 +0000
+Message-ID: <68608.patch.ca97caee7e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/4845bd046be6a8886513d94171e79546ce93797d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/ca97caee7e5bf5457db976d9d07d28c959e0f544
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../core/gnome-shell-extensions/default.nix      | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-shell/default.nix     | 6 ++++--
+ pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch | 5 ++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
-index 3d37040828c5..dd88d4feea11 100644
---- a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
-@@ -1,19 +1,19 @@
--{ stdenv, fetchurl, meson, ninja, gettext, pkgconfig, spidermonkey_52, glib
-+{ stdenv, fetchurl, meson, ninja, gettext, pkgconfig, spidermonkey_60, glib
- , gnome3, gnome-menus, substituteAll }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+index a1d8f2c599a8..92578ef2798f 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+@@ -14,11 +14,11 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extensions";
--  version = "3.32.1";
+ in stdenv.mkDerivation rec {
+   pname = "gnome-shell";
+-  version = "3.32.2";
 +  version = "3.34.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell-extensions/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "07libf6z24n42hpdsq163w0j8xyrav0lxqrwxrvq5kbz8zxv5ch2";
-+    sha256 = "1ayb48l2p3lji7b226027293jfclgcjmdb5dd6xfn67rhxm8zgzm";
+     url = "mirror://gnome/sources/gnome-shell/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0anlkdnqsp5fqvmg95rqjpp1ifcx5xzsvwcrdsvb1cqzbh6inmp5";
++    sha256 = "0vdx4mfj46cpvzn6mhxc1ivg138437f5m4n3k4vb54pk45w4s00x";
    };
  
-   passthru = {
-     updateScript = gnome3.updateScript {
--      packageName = "gnome-shell-extensions";
--      attrPath = "gnome3.gnome-shell-extensions";
-+      packageName = pname;
-+      attrPath = "gnome3.${pname}";
-     };
-   };
- 
-@@ -25,9 +25,9 @@ stdenv.mkDerivation rec {
+   LANG = "en_US.UTF-8";
+@@ -49,6 +49,8 @@ in stdenv.mkDerivation rec {
+     caribou
    ];
  
-   doCheck = true;
--  # 52 is required for tests
--  # https://gitlab.gnome.org/GNOME/gnome-shell-extensions/blob/3.30.1/meson.build#L25
--  checkInputs = [ spidermonkey_52 ];
-+  # 60 is required for tests
-+  # https://gitlab.gnome.org/GNOME/gnome-shell-extensions/blob/3.34.0/meson.build#L23
-+  checkInputs = [ spidermonkey_60 ];
- 
-   nativeBuildInputs = [ meson ninja pkgconfig gettext glib ];
- 
++  mesonFlags = [ "-Dextensions_tool=false" ];
++
+   patches = [
+     (fetchpatch {
+       name = "0001-build-Add-missing-dependency-to-run-js-test.patch";
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch b/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch
+index 3207af110885..9cb9655b72e5 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch
++++ b/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch
+@@ -11,10 +11,9 @@
+                                            null);
+ --- a/js/ui/status/keyboard.js
+ +++ b/js/ui/status/keyboard.js
+-@@ -1059,7 +1059,7 @@ class InputSourceIndicator extends PanelMenu.Button {
+-         let description = xkbLayout;
++@@ -1062,6 +1062,6 @@ class InputSourceIndicator extends PanelMenu.Button {
+          if (xkbVariant.length > 0)
+-             description = description + '\t' + xkbVariant;
++             description = `${description}\t${xkbVariant}`;
+  
+ -        Util.spawn(['gkbd-keyboard-display', '-l', description]);
+ +        Util.spawn(['@libgnomekbd@/bin/gkbd-keyboard-display', '-l', description]);
