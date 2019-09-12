@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ike: fix broken build
-Date: Thu, 12 Sep 2019 22:59:17 +0000
-Message-ID: <68611.rc323982480@nixpkgs.nixlore.dev>
-In-Reply-To: <68611.rc323969935@nixpkgs.nixlore.dev>
-References: <68611@nixpkgs.nixlore.dev> <68611.rc323969935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: Expose pname & version in meta
+Date: Thu, 12 Sep 2019 23:04:48 +0000
+Message-ID: <68620.c531039322@nixpkgs.nixlore.dev>
+In-Reply-To: <68620@nixpkgs.nixlore.dev>
+References: <68620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68611#discussion_r323982480
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68620#issuecomment-531039322
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ike/default.nix b/pkgs/applications/networking/ike/default.nix
-> @@ -8,14 +8,24 @@
-> [...]
->      sha256 = "0fhyr2psd93b0zf7yfb72q3nqnh65mymgq5jpjcsj9jv5kfr6l8y";
->    };
->  
-> -  buildInputs = [ cmake openssl libedit flex bison qt4 makeWrapper nettools iproute ];
-> +  patches = [
-> +    # required for openssl 1.1.x compatibility
-> +    (fetchpatch {
-> +      url = "https://aur.archlinux.org/cgit/aur.git/plain/openssl-1.1.0.patch?h=ike";
+Well, we need to get the project name somehow, even when `pname` attribute is not set. We could promote it to `meta` only when it is in `attrs` as you suggest but then scripts would still need fall back to `parseDrvName` themselves (or use the pname attribute introduced in https://github.com/NixOS/nix/commit/cd933b22d2041b7efc348dcc09ff255967ffc663). This will at least provide an uniform interface.
 
-I believe it's just cgit, not sure where that's documented though.
+On the other hand, going your proposed route route would allow us to consider `meta.pname` vetted, which might be beneficial. Repology could decide to consider packages without `meta.pname` untrusted or drop them altogether. cc @AMDmi3
