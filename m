@@ -1,15 +1,28 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: remove outdated pyyaml_3 pinning
-Date: Thu, 12 Sep 2019 14:46:02 +0000
-Message-ID: <68481.merged.1568299562@nixpkgs.nixlore.dev>
-In-Reply-To: <68481@nixpkgs.nixlore.dev>
-References: <68481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gtk3.setupHook: clear icon-theme.cache in preFixup
+Date: Thu, 12 Sep 2019 14:54:19 +0000
+Message-ID: <68552.rc323787257@nixpkgs.nixlore.dev>
+In-Reply-To: <68552.patch.b3995d40beea@nixpkgs.nixlore.dev>
+References: <68552@nixpkgs.nixlore.dev> <68552.patch.b3995d40beea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68481
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#discussion_r323787257
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ea6c9d9f2e1721e4f5d801da0cc1556d9a449d7.
+> diff --git a/pkgs/development/libraries/gtk/gtk3-setup-hook.sh b/pkgs/development/libraries/gtk/gtk3-setup-hook.sh
+> @@ -1,10 +1,29 @@
+> [...]
+>          sed 's|Created by .*bin/gtk-query-|Created by bin/gtk-query-|' -i "$f"
+>      fi
+>  }
+>  
+> +# Packages often run gtk-update-icon-cache to include their icons in themes’ icon cache.
+> +# However, since each package is installed to its own prefix, the files will only collide.
+> +dropIconThemeCache() {
+> +    if [[ -z "${dontDropIconThemeCache:-}" ]]; then
+
+What if an icon theme also installs hicolor icons and generates a cache for hicolor.
+Should we remove those even if `dontDropIconThemeCache` is true?
