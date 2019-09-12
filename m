@@ -1,17 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "nspin" <nspin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird DBUS_SESSION_BUS_ADDRESS breaks applications that use dbus
-Date: Thu, 12 Sep 2019 08:17:18 +0000
-Message-ID: <68498.c530718638@nixpkgs.nixlore.dev>
-In-Reply-To: <68498@nixpkgs.nixlore.dev>
-References: <68498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: exclude all makeScope attributes from splicedPackagesWithXorg
+Date: Thu, 12 Sep 2019 08:26:03 +0000
+Message-ID: <68525.c530721685@nixpkgs.nixlore.dev>
+In-Reply-To: <68525@nixpkgs.nixlore.dev>
+References: <68525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68498#issuecomment-530718638
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68525#issuecomment-530721685
+X-GitHub-Login: nspin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to [systemd's docs](https://github.com/systemd/systemd/blob/e947830460645ceab5574a55c1f251300dbcdc70/man/sd_bus_default.xml#L161-L167)
-
-> This variable can contain multiple addresses separated by ;. If this variable is not set, a suitable default for the default user D-Bus instance will be used.
+Here: https://github.com/NixOS/nixpkgs/blob/05764a9694e483a9bd210300c481a7b30fcbe415/lib/customisation.nix#L194-L204
