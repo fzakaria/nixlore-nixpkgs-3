@@ -1,36 +1,20 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unbound: fix build with nettle-3.5
-Date: Thu, 12 Sep 2019 15:50:18 +0000
-Message-ID: <68593.patch.96d65875f843@nixpkgs.nixlore.dev>
-In-Reply-To: <68593@nixpkgs.nixlore.dev>
-References: <68593@nixpkgs.nixlore.dev>
+Subject: Re: blueman shows a cryptic warning on startup (xfce)
+Date: Thu, 12 Sep 2019 15:51:53 +0000
+Message-ID: <68591.c530889019@nixpkgs.nixlore.dev>
+In-Reply-To: <68591@nixpkgs.nixlore.dev>
+References: <68591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68593/commits/96d65875f843a304a2f4ae6921b4a55a585ac808
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68591#issuecomment-530889019
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/unbound/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+@gregor-alexandru The module just got added recently 
+* https://github.com/NixOS/nixpkgs/commit/1ced2702584da2f8dc558dea9861c3f75efea818
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index 8a4b6e6650e6..0f51d72322ad 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -9,6 +9,13 @@ stdenv.mkDerivation rec {
-     sha256 = "1ykdy62sgzv33ggkmzwx2h0ifm7hyyxyfkb4zckv7gz4f28xsm8v";
-   };
- 
-+  # https://github.com/NLnetLabs/unbound/pull/90
-+  postPatch = ''
-+    substituteInPlace validator/val_secalgo.c \
-+      --replace '&nettle_secp_256r1' 'nettle_get_secp_256r1()' \
-+      --replace '&nettle_secp_384r1' 'nettle_get_secp_384r1()'
-+  '';
-+
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
- 
-   buildInputs = [ openssl nettle expat libevent ];
+Without using ^ it isn't configured for the systemd services that it has.
+
+It's likely you nixpkgs doesn't have that commit.
