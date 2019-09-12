@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getdns: 1.5.1 -> 1.5.2
-Date: Thu, 12 Sep 2019 14:06:41 +0000
-Message-ID: <68408.merged.1568297201@nixpkgs.nixlore.dev>
-In-Reply-To: <68408@nixpkgs.nixlore.dev>
-References: <68408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.sanic: 19.3.1 -> 19.6.3 (and fix websockets and other issues)
+Date: Thu, 12 Sep 2019 14:10:54 +0000
+Message-ID: <68321.c530844297@nixpkgs.nixlore.dev>
+In-Reply-To: <68321@nixpkgs.nixlore.dev>
+References: <68321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68408
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68321#issuecomment-530844297
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8490d53463a9f2ba4ab6c939d32adb97a0dfda08.
+Also, mitmproxy seems to hang forever during the test stage as well as failing a few. It at least attempts to build now with these changes so is not a regression.
