@@ -1,41 +1,38 @@
-From: "hkjn" <hkjn@users.noreply.github.com>
+From: "Henrik Jonsson" <me@hkjn.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tor-browser-bundle-bin: 8.5.4 -> 8.5.5
-Date: Thu, 12 Sep 2019 11:37:24 +0000
-Message-ID: <68547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add hkjn
+Date: Thu, 12 Sep 2019 11:37:25 +0000
+Message-ID: <68547.patch.ee9e7ef1deea@nixpkgs.nixlore.dev>
+In-Reply-To: <68547@nixpkgs.nixlore.dev>
+References: <68547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68547/commits/ee9e7ef1deead35faf0c4a66fdc984b975bdccec
 X-GitHub-Login: hkjn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Also remove `buildCommand` customizations that fail to find the files they attempt to modify, and which no longer seem necessary since the package builds regardless.~
-
-Fixes #68546.
-
-###### Motivation for this change
-
-To address #68546 and allow installation of tor-browser-bundle-bin, since the current 8.5.4 version no longer is available from mirrors.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @offlinehacker @matejc @doublec @thoughtpolice @joachifm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68547
-base-commit: 8490d53463a9f2ba4ab6c939d32adb97a0dfda08
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fe6b51c0259a..f28161573dd0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2602,6 +2602,15 @@
+     email = "t@larkery.com";
+     name = "Tom Hinton";
+   };
++  hkjn = {
++    email = "me@hkjn.me";
++    name = "Henrik Jonsson";
++    github = "hkjn";
++    keys = [{
++      longkeyid = "rsa4096/0x03EFBF839A5FDC15";
++      fingerprint = "D618 7A03 A40A 3D56 62F5  4B46 03EF BF83 9A5F DC15";
++    }];
++  };
+   hlolli = {
+     email = "hlolli@gmail.com";
+     github = "hlolli";
