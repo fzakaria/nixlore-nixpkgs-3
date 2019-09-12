@@ -1,17 +1,18 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hadoop: fixing builds
-Date: Thu, 12 Sep 2019 10:20:21 +0000
-Message-ID: <68370.c530762423@nixpkgs.nixlore.dev>
-In-Reply-To: <68370@nixpkgs.nixlore.dev>
-References: <68370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CODEOWNERS: add myself for prometheus exporters
+Date: Thu, 12 Sep 2019 10:56:59 +0000
+Message-ID: <68545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68370#issuecomment-530762423
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68545
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Should I do them against release-19.09 directly going forward?
+###### Motivation for this change
+I'd like to receive notifications when changes are made to the prometheus exporters module or the corresponding tests.
 
-No, you've been doing everything right :) the only case where a PR should only go against release-19.09 is if the bug doesn't exist in master.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68545
+base-commit: 1549ffd5988ee8aae6468bde9c0d0ce04f584b9b
