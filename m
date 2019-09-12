@@ -1,37 +1,32 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "ivegotasthma" <ivegotasthma@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum.ltc: 3.1.3.1 -> 3.3.8.1
-Date: Thu, 12 Sep 2019 14:01:17 +0000
-Message-ID: <68555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum.ltc: 3.1.3.1 -> 3.3.8.1
+Date: Thu, 12 Sep 2019 14:01:18 +0000
+Message-ID: <68555.patch.22cb5196ca20@nixpkgs.nixlore.dev>
+In-Reply-To: <68555@nixpkgs.nixlore.dev>
+References: <68555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68555/commits/22cb5196ca20f723fe810cc0f909cc5269a3aa5b
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backporting #68514 into 19.09.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 4c38d83e63c9632e8f5a73c8672146d9efee8991)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68555
-base-commit: bcc9f756e9b056810f4a5549bc3bd78614a2fa0b
+ pkgs/applications/misc/electrum/ltc.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/electrum/ltc.nix b/pkgs/applications/misc/electrum/ltc.nix
+index a5e4bd74a6eb..0a28efbc28cd 100644
+--- a/pkgs/applications/misc/electrum/ltc.nix
++++ b/pkgs/applications/misc/electrum/ltc.nix
+@@ -5,7 +5,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "electrum-ltc";
+-  version = "3.1.3.1";
++  version = "3.3.8.1";
+ 
+   src = fetchurl {
+     url = "https://electrum-ltc.org/download/Electrum-LTC-${version}.tar.gz";
