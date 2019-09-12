@@ -1,18 +1,27 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.z3-solver: init at 4.8.5.0
-Date: Thu, 12 Sep 2019 15:49:51 +0000
-Message-ID: <68430.c530888186@nixpkgs.nixlore.dev>
-In-Reply-To: <68430@nixpkgs.nixlore.dev>
-References: <68430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gtk3.setupHook: clear icon-theme.cache in preFixup
+Date: Thu, 12 Sep 2019 15:53:59 +0000
+Message-ID: <68552.rc323820083@nixpkgs.nixlore.dev>
+In-Reply-To: <68552.rc323787257@nixpkgs.nixlore.dev>
+References: <68552@nixpkgs.nixlore.dev> <68552.rc323787257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68430#issuecomment-530888186
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#discussion_r323820083
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MetaDark Oh right, I missed the fact that the hard work has been already done...
+> diff --git a/pkgs/development/libraries/gtk/gtk3-setup-hook.sh b/pkgs/development/libraries/gtk/gtk3-setup-hook.sh
+> @@ -1,10 +1,29 @@
+> [...]
+>          sed 's|Created by .*bin/gtk-query-|Created by bin/gtk-query-|' -i "$f"
+>      fi
+>  }
+>  
+> +# Packages often run gtk-update-icon-cache to include their icons in themes’ icon cache.
+> +# However, since each package is installed to its own prefix, the files will only collide.
+> +dropIconThemeCache() {
+> +    if [[ -z "${dontDropIconThemeCache:-}" ]]; then
 
-Trying out the existing `z3` with the rest of my `angr` expressions.
-Will close if this is not needed.
+It's a possibility, I guess in that case someone should remove it manually.
