@@ -1,19 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8812au: 5.2.20.2_28373.20180619 -> 5.2.20.2_28373.20190903
-Date: Thu, 12 Sep 2019 16:56:53 +0000
-Message-ID: <68419.r287570475@nixpkgs.nixlore.dev>
-In-Reply-To: <68419@nixpkgs.nixlore.dev>
-References: <68419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdbplus: 3.3 -> 3.6
+Date: Thu, 12 Sep 2019 16:58:10 +0000
+Message-ID: <68537.r287571177@nixpkgs.nixlore.dev>
+In-Reply-To: <68537@nixpkgs.nixlore.dev>
+References: <68537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68419#pullrequestreview-287570475
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68537#pullrequestreview-287571177
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM with ^
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
