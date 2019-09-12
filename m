@@ -1,27 +1,27 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dehydrated: move to pname syntax, handle docs/manpage.
-Date: Thu, 12 Sep 2019 17:56:52 +0000
-Message-ID: <68266.rc323873870@nixpkgs.nixlore.dev>
-In-Reply-To: <68266.rc323863294@nixpkgs.nixlore.dev>
-References: <68266@nixpkgs.nixlore.dev> <68266.rc323863294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Various: Add support for raspberry pi 4.
+Date: Thu, 12 Sep 2019 18:09:37 +0000
+Message-ID: <68265.rc323879288@nixpkgs.nixlore.dev>
+In-Reply-To: <68265.patch.cc5baf2d8671@nixpkgs.nixlore.dev>
+References: <68265@nixpkgs.nixlore.dev> <68265.patch.cc5baf2d8671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68266#discussion_r323873870
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68265#discussion_r323879288
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/dehydrated/default.nix b/pkgs/tools/admin/dehydrated/default.nix
-> @@ -13,9 +10,15 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
+> @@ -0,0 +1,51 @@
 > [...]
->    };
-> 
-> -  buildInputs = [ makeWrapper ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> 
->    installPhase = ''
-> +    mkdir -p "$out/share/man/man1"
-> +    gzip < docs/man/dehydrated.1 > "$out/share/man/man1/dehydrated.1.gz"
+> +    # U-Boot used to need this to work, regardless of whether UART is actually used or not.
+> +    # TODO: check when/if this can be removed.
+> +    enable_uart=1
+> +
+> +    # Prevent the firmware from smashing the framebuffer setup done by the mainline kernel
+> +    # when attempting to show low-voltage or overtemperature warnings.
+> +    avoid_warnings=1
+> +  '';
 
-`mkdir` doesn't seem to be needed with `installManPage`. Thanks for the hint!
+We *probably* want to remove the u-boot specifics from that config.txt. I would look at the minimal requirements for an aarch64 boot and only include those options.
