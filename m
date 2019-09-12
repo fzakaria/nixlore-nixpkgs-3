@@ -1,20 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to gnome-3.34
-Date: Thu, 12 Sep 2019 21:16:50 +0000
-Message-ID: <68318.c531010234@nixpkgs.nixlore.dev>
-In-Reply-To: <68318@nixpkgs.nixlore.dev>
-References: <68318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cide: remove
+Date: Thu, 12 Sep 2019 21:27:17 +0000
+Message-ID: <68505.c531013558@nixpkgs.nixlore.dev>
+In-Reply-To: <68505@nixpkgs.nixlore.dev>
+References: <68505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68318#issuecomment-531010234
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68505#issuecomment-531013558
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [developer notes](https://help.gnome.org/misc/release-notes/3.34/developers.html.en) mention two new apps we might like to package:
-
-* https://gitlab.gnome.org/World/design/icon-library
-* https://gitlab.gnome.org/World/design/icon-tool
-
-We might want to package the other apps from https://gitlab.gnome.org/World/design too. I saw them mentioned in some GUADEC presentation.
+I'm not using it, no.
