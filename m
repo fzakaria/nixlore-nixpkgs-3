@@ -1,36 +1,50 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prayer: fix broken build
-Date: Thu, 12 Sep 2019 15:25:22 +0000
-Message-ID: <68590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prayer: fix broken build
+Date: Thu, 12 Sep 2019 15:25:23 +0000
+Message-ID: <68590.patch.1fca7a89617d@nixpkgs.nixlore.dev>
+In-Reply-To: <68590@nixpkgs.nixlore.dev>
+References: <68590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68590/commits/1fca7a89617dc880ac4274b2a3c6a75257581384
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/68361
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68590
-base-commit: 6b92321f822a08e06074b73cb4fac95ab3860172
+ pkgs/servers/prayer/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/prayer/default.nix b/pkgs/servers/prayer/default.nix
+index 7997d0ebcd8b..d1351afa0b30 100644
+--- a/pkgs/servers/prayer/default.nix
++++ b/pkgs/servers/prayer/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, perl, openssl, db, zlib, uwimap, html-tidy, pam}:
++{ stdenv, fetchurl, fetchpatch, perl, openssl, db, zlib, uwimap, html-tidy, pam}:
+ 
+ let
+   ssl = stdenv.lib.optionals uwimap.withSSL
+@@ -12,7 +12,20 @@ stdenv.mkDerivation rec {
+     sha256 = "135fjbxjn385b6cjys6qhbwfw61mdcl2akkll4jfpdzfvhbxlyda";
+   };
+ 
+-  patches = [ ./install.patch ];
++  patches = [
++    ./install.patch
++
++    # fix build errors which result from openssl changes
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/p/prayer/1.3.5-dfsg1-6/debian/patches/disable_ssl3.patch";
++      sha256 = "1rx4bidc9prh4gffipykp144cyi3zd6qzd990s2aad3knzv5bkdd";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/p/prayer/1.3.5-dfsg1-6/debian/patches/openssl1.1.patch";
++      sha256 = "0zinylvq3bcifdmki867gir49pbjx6qb5h019hawwif2l4jmlxw1";
++    })
++  ];
++
+   postPatch = ''
+     sed -i -e s/gmake/make/ -e 's/LDAP_ENABLE.*= true/LDAP_ENABLE=false/' \
+       ${ssl} \
