@@ -1,39 +1,46 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: remove gzip_disable directive
-Date: Thu, 12 Sep 2019 13:30:07 +0000
-Message-ID: <68553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: remove gzip_disable directive
+Date: Thu, 12 Sep 2019 13:30:08 +0000
+Message-ID: <68553.patch.0c68c60da78b@nixpkgs.nixlore.dev>
+In-Reply-To: <68553@nixpkgs.nixlore.dev>
+References: <68553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68553/commits/0c68c60da78b352a6391b7e9a2ef1bf6dd481c5d
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
 IE6 is long gone and this directive is not useful anymore. We can
 spare a few CPU cycles (and maybe skip some bugs) by not trying to
 disable gzip for MSIE6.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @fpletz @thoughtpolice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68553
-base-commit: 5c8c3d6ce4fb59276e5ed01349a53018881c65bf
+ nixos/modules/services/web-apps/restya-board.nix     | 1 -
+ nixos/modules/services/web-servers/nginx/default.nix | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/restya-board.nix b/nixos/modules/services/web-apps/restya-board.nix
+index f220669c9108..1e7882488ac6 100644
+--- a/nixos/modules/services/web-apps/restya-board.nix
++++ b/nixos/modules/services/web-apps/restya-board.nix
+@@ -216,7 +216,6 @@ in
+         index index.html index.php;
+ 
+         gzip on;
+-        gzip_disable "msie6";
+ 
+         gzip_comp_level 6;
+         gzip_min_length  1100;
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index b94b338fd4a6..e597f34700ae 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -94,7 +94,6 @@ let
+ 
+       ${optionalString (cfg.recommendedGzipSettings) ''
+         gzip on;
+-        gzip_disable "msie6";
+         gzip_proxied any;
+         gzip_comp_level 5;
+         gzip_types
