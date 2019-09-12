@@ -1,64 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_097/100]_libdazzle:_3.32.3_=E2=86=92_3.34.0?=
-Date: Thu, 12 Sep 2019 19:09:00 +0000
-Message-ID: <68608.patch.a8dd352d4468@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_098/100]_libgweather:_3.32.2_=E2=86=92_3.33.92?=
+Date: Thu, 12 Sep 2019 19:09:01 +0000
+Message-ID: <68608.patch.88de388c986b@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/a8dd352d4468dfd9d8bf53d61c1b78623c8a03e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/88de388c986bf2a6080e82a2abe152698bb91843
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libdazzle/default.nix           | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ pkgs/development/libraries/libgweather/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdazzle/default.nix b/pkgs/development/libraries/libdazzle/default.nix
-index 5b6d92d629dc..2c63a3c71db4 100644
---- a/pkgs/development/libraries/libdazzle/default.nix
-+++ b/pkgs/development/libraries/libdazzle/default.nix
-@@ -1,35 +1,28 @@
- { stdenv, fetchurl, ninja, meson, pkgconfig, vala, gobject-introspection, libxml2
--, gtk-doc, docbook_xsl, docbook_xml_dtd_43, glibcLocales, dbus, xvfb_run, glib, gtk3, gnome3 }:
-+, gtk-doc, docbook_xsl, docbook_xml_dtd_43, dbus, xvfb_run, glib, gtk3, gnome3 }:
+diff --git a/pkgs/development/libraries/libgweather/default.nix b/pkgs/development/libraries/libgweather/default.nix
+index 5e35a43fb9d4..65f3592eba0c 100644
+--- a/pkgs/development/libraries/libgweather/default.nix
++++ b/pkgs/development/libraries/libgweather/default.nix
+@@ -3,13 +3,13 @@
  
--let
--  version = "3.32.3";
-+stdenv.mkDerivation rec {
-   pname = "libdazzle";
--in
--stdenv.mkDerivation {
--  name = "${pname}-${version}";
-+  version = "3.34.0";
+ stdenv.mkDerivation rec {
+   pname = "libgweather";
+-  version = "3.32.2";
++  version = "3.33.92";
  
    outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libdazzle/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1s37hv12ikfzhvh86qzgmfcjm3wvp12l2vsr0whl5xmm2harp3bc";
-+    sha256 = "0z3395mpa9qwviazrlgf3356121ypzq9dziyzfhbvmmcnay291cd";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "00iwbllh8dmnqch0ysng9xhkzzs3ir9jl9f4hp41vbvg1pq5zv98";
++    sha256 = "1w9y79lrl0ablbxr3zpgkgad1296z3nxh1573icx26fwaklyakkz";
    };
  
--  nativeBuildInputs = [ ninja meson pkgconfig vala gobject-introspection libxml2 gtk-doc docbook_xsl docbook_xml_dtd_43 glibcLocales dbus xvfb_run ];
-+  nativeBuildInputs = [ ninja meson pkgconfig vala gobject-introspection libxml2 gtk-doc docbook_xsl docbook_xml_dtd_43 dbus xvfb_run ];
-   buildInputs = [ glib gtk3 ];
- 
-   mesonFlags = [
-     "-Denable_gtk_doc=true"
-   ];
- 
--  LC_ALL = "en_US.UTF-8";
--
--  # https://gitlab.gnome.org/GNOME/libdazzle/issues/25
--  doCheck = false;
-+  doCheck = true;
- 
-   checkPhase = ''
--    export NO_AT_BRIDGE=1
-     xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
-       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
-       meson test --print-errorlogs
+   nativeBuildInputs = [ meson ninja pkgconfig gettext vala gtk-doc docbook_xsl docbook_xml_dtd_43 gobject-introspection python3 ];
