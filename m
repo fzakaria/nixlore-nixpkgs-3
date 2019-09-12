@@ -1,39 +1,35 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <cbley@exa-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wtf: 0.21.0 -> 0.22.0 & rename binary
-Date: Thu, 12 Sep 2019 14:23:20 +0000
-Message-ID: <68584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wtf: Rename executable to `wtfutil`
+Date: Thu, 12 Sep 2019 14:23:21 +0000
+Message-ID: <68584.patch.88f4e09fdad0@nixpkgs.nixlore.dev>
+In-Reply-To: <68584@nixpkgs.nixlore.dev>
+References: <68584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68584/commits/88f4e09fdad0a30e3d1fba0de03f361612273e09
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The upstream project changed the name from `wtf` to `wtfutil` some time ago, see [1].
 
-New version released.
-
-And adapt the name of the binary to what upstream uses.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+[1]: https://github.com/wtfutil/wtf/commit/b4e3b7e3a2352d58e255d117d0743253e88cf3f1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68584
-base-commit: 8490d53463a9f2ba4ab6c939d32adb97a0dfda08
+ pkgs/applications/misc/wtf/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
+index 60ff84ffe593..4131a3e2ade1 100644
+--- a/pkgs/applications/misc/wtf/default.nix
++++ b/pkgs/applications/misc/wtf/default.nix
+@@ -27,7 +27,8 @@ buildGoModule rec {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postInstall = ''
+-    wrapProgram "$out/bin/wtf" --prefix PATH : "${ncurses.dev}/bin"
++    mv "$out/bin/wtf" "$out/bin/wtfutil"
++    wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
+   '';
+ 
+   meta = with lib; {
