@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dupd: init at 1.7
-Date: Thu, 12 Sep 2019 00:22:54 +0000
-Message-ID: <68510.merged.1568247774@nixpkgs.nixlore.dev>
-In-Reply-To: <68510@nixpkgs.nixlore.dev>
-References: <68510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.0.3 -> 0.0.9
+Date: Thu, 12 Sep 2019 00:27:43 +0000
+Message-ID: <68451.c530615780@nixpkgs.nixlore.dev>
+In-Reply-To: <68451@nixpkgs.nixlore.dev>
+References: <68451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68510
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68451#issuecomment-530615780
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e47cb88ea081af47df986f17df341ac0265a8a4.
+I'm neutral on it, no need to revert.
