@@ -1,39 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_056/100]_gnome3.gnome-notes:_3.32.2_=E2=86=92_3.34.0?=
-Date: Thu, 12 Sep 2019 19:08:19 +0000
-Message-ID: <68608.patch.fcf160d383a4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_057/100]_gnome3.gnome-online-accounts:_3.32.0_=E2=86=92_?= =?utf-8?q?3.34.0?=
+Date: Thu, 12 Sep 2019 19:08:20 +0000
+Message-ID: <68608.patch.1dce1e58f746@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/fcf160d383a412a91f5ca9e68e887b585f397180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/1dce1e58f746152ca224497e91f70aa41487c0ba
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-notes/default.nix | 4 ++--
+ pkgs/development/libraries/gnome-online-accounts/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-index 920343a60241..a6bc54fd86b1 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-@@ -5,14 +5,14 @@
- , gnome3, libxml2, gsettings-desktop-schemas, tracker }:
+diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
+index 9ae4a572d93b..f97a49e26b86 100644
+--- a/pkgs/development/libraries/gnome-online-accounts/default.nix
++++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
+@@ -6,13 +6,13 @@
  
  let
--  version = "3.32.2";
+   pname = "gnome-online-accounts";
+-  version = "3.32.0";
 +  version = "3.34.0";
- in stdenv.mkDerivation {
-   pname = "gnome-notes";
-   inherit version;
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/bijiben/${stdenv.lib.versions.majorMinor version}/bijiben-${version}.tar.xz";
--    sha256 = "0chm2fks7cpx3mycxzddpj6v9by203c3m1y6zns5ra43bspwafy2";
-+    sha256 = "0wrnsspcg4s0vdfc23cc84xy02k3b19yim9s4k0vv23b69n37n1l";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1anlx0rb2hafg9929pgfms25mdz23sd0vdva06h6zlf8f5byc68w";
++    sha256 = "0mvz6wrw03zyp5sm46znkipncagb257xam29mfi06ixmxvjbqky4";
    };
  
-   doCheck = true;
+   outputs = [ "out" "man" "dev" "devdoc" ];
