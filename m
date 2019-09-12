@@ -1,16 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wildsebastian" <wildsebastian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to gnome-3.34
-Date: Thu, 12 Sep 2019 18:30:21 +0000
-Message-ID: <68318.c530949720@nixpkgs.nixlore.dev>
-In-Reply-To: <68318@nixpkgs.nixlore.dev>
-References: <68318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melpaPackages.elpy: bugfix
+Date: Thu, 12 Sep 2019 19:33:46 +0000
+Message-ID: <68376.c530972848@nixpkgs.nixlore.dev>
+In-Reply-To: <68376@nixpkgs.nixlore.dev>
+References: <68376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68318#issuecomment-530949720
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68376#issuecomment-530972848
+X-GitHub-Login: wildsebastian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement: https://mail.gnome.org/archives/desktop-devel-list/2019-September/msg00012.htm
-Release notes: https://help.gnome.org/misc/release-notes/3.34/
+You are welcome! Thank you, I missed that spot. I fixed it and updated the pull request.
