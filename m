@@ -1,36 +1,74 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: minor cleanups
-Date: Thu, 12 Sep 2019 09:27:07 +0000
-Message-ID: <68544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: minor cleanups
+Date: Thu, 12 Sep 2019 09:27:08 +0000
+Message-ID: <68544.patch.0f95f6922de9@nixpkgs.nixlore.dev>
+In-Reply-To: <68544@nixpkgs.nixlore.dev>
+References: <68544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68544/commits/0f95f6922de9fcc7e8ca055090f410caca6c4cd6
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Had a local 1.10.1 -> 1.11.0 upgrade and this is the leftovers from that as the upgrade is already in master.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Was meant to be a part of 1.10.1 -> 1.11.0 but somebody else beat me to that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68544
-base-commit: 6759d1546534751d65b1e813f3517a9080cf2af5
+ pkgs/development/tools/buildah/default.nix | 25 +++++++---------------
+ 1 file changed, 8 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 4286e37ebef1..9885dce04b20 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -2,31 +2,22 @@
+ , gpgme, libgpgerror, lvm2, btrfs-progs, pkgconfig, ostree, libselinux, libseccomp
+ }:
+ 
+-let
++buildGoPackage rec {
++  pname = "buildah";
+   version = "1.11.0";
+ 
+   src = fetchFromGitHub {
+-    rev    = "v${version}";
+     owner  = "containers";
+     repo   = "buildah";
++    rev    = "v${version}";
+     sha256 = "114dmjqacz5hairl1s8qhndzr52lcvh99g565cq5ydscblnzpw1b";
+   };
+ 
+-  goPackagePath = "github.com/containers/buildah";
+-
+-in buildGoPackage {
+-  pname = "buildah";
+-  inherit version;
+-  inherit src;
+-
+   outputs = [ "bin" "man" "out" ];
+ 
+-  inherit goPackagePath;
++  goPackagePath = "github.com/containers/buildah";
+   excludedPackages = [ "tests" ];
+ 
+-  # Optimizations break compilation of libseccomp c bindings
+-  hardeningDisable = [ "fortify" ];
+-
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ gpgme libgpgerror lvm2 btrfs-progs ostree libselinux libseccomp ];
+ 
+@@ -40,10 +31,10 @@ in buildGoPackage {
+     make -C docs install PREFIX="$man"
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "A tool which facilitates building OCI images";
+-    homepage = https://github.com/containers/buildah;
+-    maintainers = with stdenv.lib.maintainers; [ Profpatsch vdemeester ];
+-    license = stdenv.lib.licenses.asl20;
++    homepage = "https://github.com/containers/buildah";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ Profpatsch vdemeester ];
+   };
+ }
