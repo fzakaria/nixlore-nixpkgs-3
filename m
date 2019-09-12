@@ -1,72 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_003/100]_atk:_2.32.0_=E2=86=92_2.34.1?=
-Date: Thu, 12 Sep 2019 19:07:26 +0000
-Message-ID: <68608.patch.0e341a35e508@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_004/100]_baobab:_3.32.0_=E2=86=92_3.34.0?=
+Date: Thu, 12 Sep 2019 19:07:27 +0000
+Message-ID: <68608.patch.0a826ed11629@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/0e341a35e508515b98e59718f7ec5c71b0a692b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/0a826ed11629f397013414f65605e5e880b19228
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix .pc file requires gobject:
-https://gitlab.gnome.org/GNOME/atk/merge_requests/30
 ---
- pkgs/development/libraries/atk/default.nix  | 10 ++++++++--
- pkgs/development/libraries/atk/fix_pc.patch |  9 +++++++++
- 2 files changed, 17 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/atk/fix_pc.patch
+ pkgs/desktops/gnome-3/core/baobab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/atk/default.nix b/pkgs/development/libraries/atk/default.nix
-index 0a076442b42c..9e80d4fc6ca6 100644
---- a/pkgs/development/libraries/atk/default.nix
-+++ b/pkgs/development/libraries/atk/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/desktops/gnome-3/core/baobab/default.nix b/pkgs/desktops/gnome-3/core/baobab/default.nix
+index 4734a0e96b8c..5817d8ff942a 100644
+--- a/pkgs/desktops/gnome-3/core/baobab/default.nix
++++ b/pkgs/desktops/gnome-3/core/baobab/default.nix
+@@ -4,13 +4,13 @@
  
  let
-   pname = "atk";
--  version = "2.32.0";
-+  version = "2.34.1";
- in
- 
- stdenv.mkDerivation rec {
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   pname = "baobab";
+-  version = "3.32.0";
++  version = "3.34.0";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1k4i817bd2w5b9z394f2yyx95591l2746wa40am0vvz4gzdgwhfb";
-+    sha256 = "1jwp16r6p5z66k4b2v8zlzhyshhwlmyi27ippkrgqr8jsary7w6l";
+-    sha256 = "0b33s9bhpiffv5wl76cq2bbnqhvx3qs2vxyxmil5gcs583llqh9r";
++    sha256 = "01w6m5ylyqs4wslpjn1hg6n6ynwh3rghksak0qs8r9m6dm3dkss6";
    };
  
-   outputs = [ "out" "dev" ];
-@@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
-     glib
-   ];
- 
-+  patches = [
-+    # meson builds an incorrect .pc file
-+    # glib should be Requires not Requires.private
-+    ./fix_pc.patch
-+  ];
-+
-   doCheck = true;
- 
-   passthru = {
-diff --git a/pkgs/development/libraries/atk/fix_pc.patch b/pkgs/development/libraries/atk/fix_pc.patch
-new file mode 100644
-index 000000000000..3d19d9862cbd
---- /dev/null
-+++ b/pkgs/development/libraries/atk/fix_pc.patch
-@@ -0,0 +1,9 @@
-+--- a/atk/meson.build
-++++ b/atk/meson.build
-+@@ -162,5 +162,6 @@ pkgconfig.generate(libatk,
-+   name: 'Atk',
-+   description: 'Accessibility Toolkit',
-+   subdirs: atk_api_name,
-++  requires: glib_dep,
-+   filebase: 'atk',
-+ )
+   nativeBuildInputs = [ meson ninja pkgconfig vala gettext itstool libxml2 desktop-file-utils wrapGAppsHook ];
