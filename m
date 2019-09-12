@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: fix build on aarch64
-Date: Thu, 12 Sep 2019 17:03:24 +0000
-Message-ID: <68550.c530916229@nixpkgs.nixlore.dev>
-In-Reply-To: <68550@nixpkgs.nixlore.dev>
-References: <68550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8812au: 5.2.20.2_28373.20180619 -> 5.2.20.2_28373.20190903
+Date: Thu, 12 Sep 2019 17:06:49 +0000
+Message-ID: <68419.c530917518@nixpkgs.nixlore.dev>
+In-Reply-To: <68419@nixpkgs.nixlore.dev>
+References: <68419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68550#issuecomment-530916229
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68419#issuecomment-530917518
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future reference, we eventually want to make ```${targetPrefix}g++``` available by default: https://github.com/NixOS/nixpkgs/pull/44583 /cc @ericson2314
+ah, the commit msg should be like how it is for updates.
