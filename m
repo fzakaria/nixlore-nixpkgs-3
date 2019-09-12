@@ -1,36 +1,46 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_031/100]_gnome3.gedit:_3.32.2_=E2=86=92_3.34.0?=
-Date: Thu, 12 Sep 2019 19:07:54 +0000
-Message-ID: <68608.patch.86c879f46189@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_032/100]_gnome3.gjs:_1.56.2_=E2=86=92_1.58.0?=
+Date: Thu, 12 Sep 2019 19:07:55 +0000
+Message-ID: <68608.patch.d1cf35e1841f@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/86c879f4618951689f54d8903b4642a757a10e27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/d1cf35e1841f588f608de8c9325c450ab1e7f80d
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- No longer links to gkt3
 ---
- pkgs/desktops/gnome-3/apps/gedit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/gjs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gedit/default.nix b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-index 35d97a87a86f..5115c2d8fb4f 100644
---- a/pkgs/desktops/gnome-3/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/desktops/gnome-3/core/gjs/default.nix b/pkgs/desktops/gnome-3/core/gjs/default.nix
+index 303377b8631a..a7b8e18d73a6 100644
+--- a/pkgs/desktops/gnome-3/core/gjs/default.nix
++++ b/pkgs/desktops/gnome-3/core/gjs/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "3.32.2";
-+  version = "3.34.0";
+   pname = "gjs";
+-  version = "1.56.2";
++  version = "1.58.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gedit/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1q2rk7fym542c7k3bn2wlnzgy384gxacbifsjny0spbg95gfybvl";
-+    sha256 = "0zjh3p3lns7a7kx3g3v7gkgcqdzyx1zyv8ssr6d5ljfb7hfyb59y";
+     url = "mirror://gnome/sources/gjs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1b5321krn89p3f7s2ik6gpfnc61apzljhlnbqky8c88f7n6832ac";
++    sha256 = "1wvywpng27y0264pq9anxdi1xy280x6mcnbgiggn804pql4nml8y";
    };
  
-   nativeBuildInputs = [
+   passthru = {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "installedTests" ];
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
+-  buildInputs = [ libxml2 gobject-introspection gtk3 glib pango readline dbus ];
++  buildInputs = [ libxml2 gobject-introspection glib pango readline dbus ];
+ 
+   propagatedBuildInputs = [ spidermonkey_60 ];
+ 
