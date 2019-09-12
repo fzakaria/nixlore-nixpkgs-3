@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 3.7.1 -> 3.7.2 [19.09 backport]
-Date: Thu, 12 Sep 2019 20:02:59 +0000
-Message-ID: <68466.merged.1568318579@nixpkgs.nixlore.dev>
-In-Reply-To: <68466@nixpkgs.nixlore.dev>
-References: <68466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cide: remove
+Date: Thu, 12 Sep 2019 20:04:01 +0000
+Message-ID: <68505.c530983864@nixpkgs.nixlore.dev>
+In-Reply-To: <68505@nixpkgs.nixlore.dev>
+References: <68505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68466
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68505#issuecomment-530983864
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as c471931a4a457800b79a37cc358d7f1d2b97b55d.
+cherry-picked at 8d1e7693f0d401b0e33d2548a7b47db82541a0b9 in 19.09
