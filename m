@@ -1,15 +1,28 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mudlet: 4.0.3 -> 4.1.2
-Date: Thu, 12 Sep 2019 16:04:06 +0000
-Message-ID: <68586.c530894127@nixpkgs.nixlore.dev>
-In-Reply-To: <68586@nixpkgs.nixlore.dev>
-References: <68586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lyx: use qt5's mkDerivation
+Date: Thu, 12 Sep 2019 16:05:18 +0000
+Message-ID: <68592.c530894577@nixpkgs.nixlore.dev>
+In-Reply-To: <68592@nixpkgs.nixlore.dev>
+References: <68592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68586#issuecomment-530894127
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68592#issuecomment-530894577
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mudlet
+This
+```
+ wrapProgram "$out/bin/lyx" \
+      --prefix PATH : '${python}/bin'
+```
+
+is going to prevent the application from being wrapped, as wrapQtAppsHook only wraps ELF executables.
+
+We can change this to
+```
+qtWrapperArgs = [
+  " --prefix PATH : '${python}/bin'"
+];
+```
