@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macvim: fix compatibility with Xcode 11
-Date: Thu, 12 Sep 2019 03:21:07 +0000
-Message-ID: <68534.c530647846@nixpkgs.nixlore.dev>
-In-Reply-To: <68534@nixpkgs.nixlore.dev>
-References: <68534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: exclude all makeScope attributes from splicedPackagesWithXorg
+Date: Thu, 12 Sep 2019 03:30:47 +0000
+Message-ID: <68525.c530649673@nixpkgs.nixlore.dev>
+In-Reply-To: <68525@nixpkgs.nixlore.dev>
+References: <68525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68534#issuecomment-530647846
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68525#issuecomment-530649673
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also see https://github.com/macvim-dev/macvim/issues/936 which is the tracking issue on the MacVim side for Xcode 11 compatibility.
+Neat! Where is this `packages` function defined?
