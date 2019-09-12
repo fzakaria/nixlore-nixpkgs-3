@@ -1,15 +1,17 @@
-From: "ecoughlan" <ecoughlan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: fix build
-Date: Thu, 12 Sep 2019 11:50:31 +0000
-Message-ID: <67901.c530789581@nixpkgs.nixlore.dev>
-In-Reply-To: <67901@nixpkgs.nixlore.dev>
-References: <67901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/displayManager: slimlock fix (#67350)
+Date: Thu, 12 Sep 2019 17:19:46 +0000
+Message-ID: <67751.c530922265@nixpkgs.nixlore.dev>
+In-Reply-To: <67751@nixpkgs.nixlore.dev>
+References: <67751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67901#issuecomment-530789581
-X-GitHub-Login: ecoughlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67751#issuecomment-530922265
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that is only 1.1.0 support, https://sourceforge.net/p/netatalk/code/ci/master/tree/libevent/ChangeLog (they actually use that as their main repo) indicates they bundle 2.0.18 of libevent, and libevent/libevent#402 shows a newer version that is 1.1.1 incompatible.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/5
