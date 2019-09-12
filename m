@@ -1,17 +1,25 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: angr
-Date: Thu, 12 Sep 2019 04:20:26 +0000
-Message-ID: <67413.c530658147@nixpkgs.nixlore.dev>
-In-Reply-To: <67413@nixpkgs.nixlore.dev>
-References: <67413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
+Date: Thu, 12 Sep 2019 09:09:15 +0000
+Message-ID: <67232.rc323634206@nixpkgs.nixlore.dev>
+In-Reply-To: <67232.rc321122867@nixpkgs.nixlore.dev>
+References: <67232@nixpkgs.nixlore.dev> <67232.rc321122867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67413#issuecomment-530658147
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#discussion_r323634206
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started looking into this, but it's taking some time. There are a lot of dependencies that need to be added in addition to angr.
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -132,8 +132,9 @@ if [[ -z $noBootLoader ]]; then
+>      echo "installing the boot loader..."
+>      # Grub needs an mtab.
+>      ln -sfn /proc/mounts $mountPoint/etc/mtab
+> -    NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
+> +    export NIXOS_INSTALL_BOOTLOADER=1
+>  fi
+> +nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
 
-Edit: It looks like @Pamplemousse already started packaging some dependencies.
+No this seems fine to me.
