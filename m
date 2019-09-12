@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] win-dll-link: Fix to look for DLLs in lib/
-Date: Sat, 03 Aug 2019 14:40:54 +0000
-Message-ID: <38632.c517929369@nixpkgs.nixlore.dev>
-In-Reply-To: <38632@nixpkgs.nixlore.dev>
-References: <38632@nixpkgs.nixlore.dev>
+Subject: Re: Package darling
+Date: Thu, 12 Sep 2019 01:48:45 +0000
+Message-ID: <38628.c530630909@nixpkgs.nixlore.dev>
+In-Reply-To: <38628@nixpkgs.nixlore.dev>
+References: <38628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38632#issuecomment-517929369
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38628#issuecomment-530630909
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the status of this pull request?
+It looks like the project has started using tagged versions: https://github.com/darlinghq/darling/releases/tag/v0.2019.8
