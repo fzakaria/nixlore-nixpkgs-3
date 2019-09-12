@@ -1,28 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gtk3.setupHook: clear icon-theme.cache in preFixup
-Date: Thu, 12 Sep 2019 14:54:19 +0000
-Message-ID: <68552.rc323787257@nixpkgs.nixlore.dev>
-In-Reply-To: <68552.patch.b3995d40beea@nixpkgs.nixlore.dev>
-References: <68552@nixpkgs.nixlore.dev> <68552.patch.b3995d40beea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pefile: init at 2019.4.18
+Date: Thu, 12 Sep 2019 15:05:08 +0000
+Message-ID: <68424.rc323793553@nixpkgs.nixlore.dev>
+In-Reply-To: <68424.rc323554608@nixpkgs.nixlore.dev>
+References: <68424@nixpkgs.nixlore.dev> <68424.rc323554608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#discussion_r323787257
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68424#discussion_r323793553
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/gtk3-setup-hook.sh b/pkgs/development/libraries/gtk/gtk3-setup-hook.sh
-> @@ -1,10 +1,29 @@
+> diff --git a/pkgs/development/python-modules/pefile/default.nix b/pkgs/development/python-modules/pefile/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
->          sed 's|Created by .*bin/gtk-query-|Created by bin/gtk-query-|' -i "$f"
->      fi
->  }
->  
-> +# Packages often run gtk-update-icon-cache to include their icons in themes’ icon cache.
-> +# However, since each package is installed to its own prefix, the files will only collide.
-> +dropIconThemeCache() {
-> +    if [[ -z "${dontDropIconThemeCache:-}" ]]; then
+> +
+> +  # cannot import tests
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Multi-platform Python module to parse and work with Portable Executable (aka PE) files";
+> +    homepage = "https://github.com/erocarrera/pefile";
+> +    license = licenses.bsd2;
 
-What if an icon theme also installs hicolor icons and generates a cache for hicolor.
-Should we remove those even if `dontDropIconThemeCache` is true?
+Good catch!
+Thanks :)
