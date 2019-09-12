@@ -1,17 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapQtAppsHook: use `patchelf --print-interpreter` instead of `isELFExec`
-Date: Thu, 12 Sep 2019 13:25:53 +0000
-Message-ID: <68513.c530824550@nixpkgs.nixlore.dev>
-In-Reply-To: <68513@nixpkgs.nixlore.dev>
-References: <68513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: remove gzip_disable directive
+Date: Thu, 12 Sep 2019 13:30:07 +0000
+Message-ID: <68553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68513#issuecomment-530824550
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68553
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this a bugfix that needs backporting to 19.09?
+##### Motivation for this change
 
-`isELFExec` is used in 19.09 so the aforementioned applications are not wrapped in the release.
+IE6 is long gone and this directive is not useful anymore. We can
+spare a few CPU cycles (and maybe skip some bugs) by not trying to
+disable gzip for MSIE6.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fpletz @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68553
+base-commit: 5c8c3d6ce4fb59276e5ed01349a53018881c65bf
