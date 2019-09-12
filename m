@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquidwar5: fix broken build
-Date: Thu, 12 Sep 2019 16:47:10 +0000
-Message-ID: <68598.merged.1568306830@nixpkgs.nixlore.dev>
-In-Reply-To: <68598@nixpkgs.nixlore.dev>
-References: <68598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lyx: use qt5's mkDerivation
+Date: Thu, 12 Sep 2019 17:07:08 +0000
+Message-ID: <68592.merged.1568308028@nixpkgs.nixlore.dev>
+In-Reply-To: <68592@nixpkgs.nixlore.dev>
+References: <68592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68598
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68592
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aa63cae1ea30cc12515bf587516e4bf535c0ff3.
+Merged into master as 4b31dbba5fb5dc60a63038ba2c13e89546a16af9.
