@@ -1,86 +1,60 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_063/100]_gnome3.gnome-settings-daemon:_3.32.1_=E2=86=92_?= =?utf-8?q?3.34.0?=
-Date: Thu, 12 Sep 2019 19:08:26 +0000
-Message-ID: <68608.patch.b37342222382@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_064/100]_gnome3.gnome-shell-extensions:_3.32.1_=E2=86=92?= =?utf-8?q?_3.34.0?=
+Date: Thu, 12 Sep 2019 19:08:27 +0000
+Message-ID: <68608.patch.4845bd046be6@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/b373422223823b23b8ea2daeaa34b2bf6e8c6761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/4845bd046be6a8886513d94171e79546ce93797d
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fixup build
 ---
- .../gnome-3/core/gnome-settings-daemon/default.nix    |  8 ++++++--
- .../core/gnome-settings-daemon/fix-paths.patch        | 11 -----------
- 2 files changed, 6 insertions(+), 13 deletions(-)
+ .../core/gnome-shell-extensions/default.nix      | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
-index b9f33ce73a8a..aa8a42ceb21b 100644
---- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
-@@ -27,6 +27,7 @@
- , libwacom
- , libxslt
- , libxml2
-+, modemmanager
- , networkmanager
- , gnome-desktop
- , geocode-glib
-@@ -35,15 +36,16 @@
- , python3
- , tzdata
- , nss
-+, gcr
- }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+index 3d37040828c5..dd88d4feea11 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+@@ -1,19 +1,19 @@
+-{ stdenv, fetchurl, meson, ninja, gettext, pkgconfig, spidermonkey_52, glib
++{ stdenv, fetchurl, meson, ninja, gettext, pkgconfig, spidermonkey_60, glib
+ , gnome3, gnome-menus, substituteAll }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-settings-daemon";
+   pname = "gnome-shell-extensions";
 -  version = "3.32.1";
 +  version = "3.34.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-settings-daemon/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "02d0s0g2mmqfib44r3sf0499r08p61s8l2ndsjssbam1bi7x2dks";
-+    sha256 = "0dvkq6pwrvqsm30wa965q0wf15v7nmnv6xfb9sli2sc62yc9gr3w";
+     url = "mirror://gnome/sources/gnome-shell-extensions/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "07libf6z24n42hpdsq163w0j8xyrav0lxqrwxrvq5kbz8zxv5ch2";
++    sha256 = "1ayb48l2p3lji7b226027293jfclgcjmdb5dd6xfn67rhxm8zgzm";
    };
  
-   patches = [
-@@ -71,6 +73,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     glib
-     gsettings-desktop-schemas
-+    modemmanager
-     networkmanager
-     libnotify
-     libgnomekbd # for org.gnome.libgnomekbd.keyboard schema
-@@ -89,6 +92,7 @@ stdenv.mkDerivation rec {
-     systemd
-     libgudev
-     libwacom
-+    gcr
+   passthru = {
+     updateScript = gnome3.updateScript {
+-      packageName = "gnome-shell-extensions";
+-      attrPath = "gnome3.gnome-shell-extensions";
++      packageName = pname;
++      attrPath = "gnome3.${pname}";
+     };
+   };
+ 
+@@ -25,9 +25,9 @@ stdenv.mkDerivation rec {
    ];
  
-   mesonFlags = [
-diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/fix-paths.patch b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/fix-paths.patch
-index 272656fae78c..2229302cab7c 100644
---- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/fix-paths.patch
-+++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/fix-paths.patch
-@@ -13,14 +13,3 @@
-  
-  typedef struct _TzDB TzDB;
-  typedef struct _TzLocation TzLocation;
----- a/plugins/mouse/gsd-mouse-manager.c
--+++ b/plugins/mouse/gsd-mouse-manager.c
--@@ -118,7 +118,7 @@ set_mousetweaks_daemon (GsdMouseManager *manager,
--         gboolean run_daemon = dwell_click_enabled || secondary_click_enabled;
--
--         if (run_daemon || manager->priv->mousetweaks_daemon_running)
---                comm = g_strdup_printf ("mousetweaks %s",
--+                comm = g_strdup_printf ("@mousetweaks@/bin/mousetweaks %s",
--                                         run_daemon ? "" : "-s");
--         else
--                 return;
+   doCheck = true;
+-  # 52 is required for tests
+-  # https://gitlab.gnome.org/GNOME/gnome-shell-extensions/blob/3.30.1/meson.build#L25
+-  checkInputs = [ spidermonkey_52 ];
++  # 60 is required for tests
++  # https://gitlab.gnome.org/GNOME/gnome-shell-extensions/blob/3.34.0/meson.build#L23
++  checkInputs = [ spidermonkey_60 ];
+ 
+   nativeBuildInputs = [ meson ninja pkgconfig gettext glib ];
+ 
