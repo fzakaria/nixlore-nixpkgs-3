@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gtk3.setupHook: clear icon-theme.cache in preFixup
-Date: Thu, 12 Sep 2019 13:35:19 +0000
-Message-ID: <68552.rc323742975@nixpkgs.nixlore.dev>
-In-Reply-To: <68552.patch.b3995d40beea@nixpkgs.nixlore.dev>
-References: <68552@nixpkgs.nixlore.dev> <68552.patch.b3995d40beea@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2019 13:38:46 +0000
+Message-ID: <68552.rc323744891@nixpkgs.nixlore.dev>
+In-Reply-To: <68552.rc323742975@nixpkgs.nixlore.dev>
+References: <68552@nixpkgs.nixlore.dev> <68552.rc323742975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#discussion_r323742975
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#discussion_r323744891
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            # App icons are supposed to go to hicolor theme, since it is a fallback theme as per [icon-theme-spec], but some might still choose to install stylized icons to other themes.
 > +            find "${icondir}" -name 'icon-theme.cache' -print0 \
 
-So we're removing all icon-theme.cache with this, where before it was just the one's that were most frequent to collide.
-We should check for icon themes that have gtk3 in `buildInputs` and be sure to set `dontDropIconThemeCache`.
+Right, I forgot to add this to the to-do list.
