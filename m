@@ -1,24 +1,18 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ralight" <ralight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can we deprecate pyyaml_3?
-Date: Thu, 12 Sep 2019 14:58:18 +0000
-Message-ID: <68587@nixpkgs.nixlore.dev>
+Subject: libwebsockets 3.2.0 breaks Mosquitto
+Date: Thu, 12 Sep 2019 15:04:47 +0000
+Message-ID: <68588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68587
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68588
+X-GitHub-Login: ralight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/68481 the pinned pyyaml_3 was removed since the package works now with the current version.
+libwebsockets 3.2.0 changed its behaviour in a way that breaks all versions of Mosquitto that use websockets, resulting in incoming connections being intermittent and very slow. It is fixed in their repository and will be in the next release presumably, but for now 3.2.0 is no good.
 
-It is still used in other packages. Check if it is still needed.
-
-https://github.com/NixOS/nixpkgs/search?q=pyyaml_3&unscoped_q=pyyaml_3
-
-When no package needs it anymore, wen can deprecate pyyaml_3.
-
-cc maintainers @HaoZeke @muflax
+If Mosquitto is the only other package using libwebsockets, I would suggest downgrading to 3.1.0, which behaves fine. Mosquitto 1.6.5, which should be released today, will refuse to compile with libwebsockets 3.2.0.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/68587
+GitHub: https://github.com/NixOS/nixpkgs/issues/68588
