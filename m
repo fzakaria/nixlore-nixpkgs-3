@@ -1,12 +1,12 @@
 From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] classicube: init at 1.0.7
-Date: Thu, 12 Sep 2019 00:10:23 +0000
-Message-ID: <67569.rc323510477@nixpkgs.nixlore.dev>
-In-Reply-To: <67569.patch.6530842e5612@nixpkgs.nixlore.dev>
-References: <67569@nixpkgs.nixlore.dev> <67569.patch.6530842e5612@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2019 00:36:34 +0000
+Message-ID: <67569.rc323515420@nixpkgs.nixlore.dev>
+In-Reply-To: <67569.rc323510477@nixpkgs.nixlore.dev>
+References: <67569@nixpkgs.nixlore.dev> <67569.rc323510477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67569#discussion_r323510477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67569#discussion_r323515420
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ~/.ClassiCube/ClassiCubeBin
 > +      rm -f ~/.ClassiCube/ClassiCubeBin" > $out/bin/ClassiCube
 
-I ran into the same situation when packaging clonehero: https://github.com/MetaDark/nixpkgs/blob/589715d52395ebb2c2c7813733649bb37b593f14/pkgs/games/clonehero/default.nix#L92-L93.
-
-I discovered that you can fake `argv[0]` so that the binary thinks it was launched from another location. That way you don't need to copy the binary.
-
-I would also recommend following the XDG Base Directory Specification rather storing files directly in the user's home directory: https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html.
+Hmm, actually looking into the source code it looks like it reads the path from `/proc/self/exe` rather than `argv[0]`. I tested it with a sample script and the `exec -a` workaround doesn't seem to work.
