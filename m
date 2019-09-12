@@ -1,38 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nettle: 3.4.1 -> 3.5.1
-Date: Thu, 12 Sep 2019 15:50:16 +0000
-Message-ID: <68593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nettle: 3.4.1 -> 3.5.1
+Date: Thu, 12 Sep 2019 15:50:17 +0000
+Message-ID: <68593.patch.6153f6d89f52@nixpkgs.nixlore.dev>
+In-Reply-To: <68593@nixpkgs.nixlore.dev>
+References: <68593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68593/commits/6153f6d89f5232feb082e84cc5e0978508b9b3bd
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-~~https://github.com/NixOS/nixpkgs/issues/68361~~ :thinking:
-
-So I got confused while fixing `viking` and somehow ended up thinking `nettle` was broken too (hint: it is not). See https://github.com/NixOS/nixpkgs/pull/68595) for *actual* ZHF PR :man_shrugging:
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68593
-base-commit: d3f474e8d05ff7a933ee4683360e312282db49c2
+ pkgs/development/libraries/nettle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nettle/default.nix b/pkgs/development/libraries/nettle/default.nix
+index 900451351c82..36c9f0e6ac75 100644
+--- a/pkgs/development/libraries/nettle/default.nix
++++ b/pkgs/development/libraries/nettle/default.nix
+@@ -1,10 +1,10 @@
+ { callPackage, fetchurl, ... } @ args:
+ 
+ callPackage ./generic.nix (args // rec {
+-  version = "3.4.1";
++  version = "3.5.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/nettle/nettle-${version}.tar.gz";
+-    sha256 = "1bcji95n1iz9p9vsgdgr26v6s7zhpsxfbjjwpqcihpfd6lawyhgr";
++    sha256 = "06clvkdfxhlbagn4afssylmn5vrak59dlmnvy8b2xc31hycs3k3m";
+   };
+ })
