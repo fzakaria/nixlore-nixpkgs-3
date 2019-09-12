@@ -1,100 +1,15 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trojita: 0.7 -> 0.7.20190618
-Date: Thu, 12 Sep 2019 09:01:49 +0000
-Message-ID: <68540.patch.a3e2ab12dbef@nixpkgs.nixlore.dev>
-In-Reply-To: <68540@nixpkgs.nixlore.dev>
-References: <68540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix misspellings of dontPatchELF
+Date: Thu, 12 Sep 2019 09:04:50 +0000
+Message-ID: <68512.merged.1568279090@nixpkgs.nixlore.dev>
+In-Reply-To: <68512@nixpkgs.nixlore.dev>
+References: <68512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68540/commits/a3e2ab12dbef93475ce594856f7f6f919ed2b1bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68512
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mailreaders/trojita/default.nix           | 35 +++++++++++++------
- pkgs/top-level/all-packages.nix               |  4 ++-
- 2 files changed, 27 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/trojita/default.nix b/pkgs/applications/networking/mailreaders/trojita/default.nix
-index 7f7296cd7006..4b4c711042f6 100644
---- a/pkgs/applications/networking/mailreaders/trojita/default.nix
-+++ b/pkgs/applications/networking/mailreaders/trojita/default.nix
-@@ -1,37 +1,50 @@
--{ mkDerivation
--, lib
--, fetchurl
-+{ akonadi-contacts
- , cmake
-+, fetchgit
-+, gpgme
-+, kcontacts
-+, lib
-+, mimetic
-+, mkDerivation
-+, pkgconfig
-+, qgpgme
- , qtbase
--, qtwebkit
-+, qtkeychain
- , qttools
-+, qtwebkit
- }:
- 
- mkDerivation rec {
-   pname = "trojita";
--  version = "0.7";
-+  version = "0.7.20190618";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/trojita/trojita/${pname}-${version}.tar.xz";
--    sha256 = "1n9n07md23ny6asyw0xpih37vlwzp7vawbkprl7a1bqwfa0si3g0";
-+  src = fetchgit {
-+    url = "https://anongit.kde.org/trojita.git";
-+    rev = "90b417b131853553c94ff93aef62abaf301aa8f1";
-+    sha256 = "0xpxq5bzqaa68lkz90wima5q2m0mdcn0rvnigb66lylb4n20mnql";
-   };
- 
-   buildInputs = [
-+    akonadi-contacts
-+    gpgme
-+    kcontacts
-+    mimetic
-+    qgpgme
-     qtbase
-+    qtkeychain
-     qtwebkit
-   ];
- 
-   nativeBuildInputs = [
-     cmake
-+    pkgconfig
-     qttools
-   ];
- 
--
-   meta = with lib; {
-     description = "A Qt IMAP e-mail client";
--    homepage = http://trojita.flaska.net/;
-+    homepage = "http://trojita.flaska.net/";
-     license = with licenses; [ gpl2 gpl3 ];
-     platforms = platforms.linux;
-   };
--
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 69b87aaf383d..1790dc04397c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20899,7 +20899,9 @@ in
- 
-   tribler = callPackage ../applications/networking/p2p/tribler { };
- 
--  trojita = libsForQt5.callPackage ../applications/networking/mailreaders/trojita { };
-+  trojita = libsForQt5.callPackage ../applications/networking/mailreaders/trojita {
-+    inherit (kdeApplications) akonadi-contacts;
-+  };
- 
-   tudu = callPackage ../applications/office/tudu { };
- 
+Merged into master as 6759d1546534751d65b1e813f3517a9080cf2af5.
