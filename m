@@ -1,15 +1,17 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hadoop: fixing builds
-Date: Thu, 12 Sep 2019 11:15:59 +0000
-Message-ID: <68370.c530779361@nixpkgs.nixlore.dev>
-In-Reply-To: <68370@nixpkgs.nixlore.dev>
-References: <68370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: minor cleanups
+Date: Thu, 12 Sep 2019 11:29:25 +0000
+Message-ID: <68544.r287361921@nixpkgs.nixlore.dev>
+In-Reply-To: <68544@nixpkgs.nixlore.dev>
+References: <68544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68370#issuecomment-530779361
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68544#pullrequestreview-287361921
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann: Thanks for explaining :)
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
