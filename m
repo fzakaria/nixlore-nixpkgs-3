@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect packages names or versions according to repology
-Date: Thu, 12 Sep 2019 06:22:11 +0000
-Message-ID: <68531.c530683553@nixpkgs.nixlore.dev>
-In-Reply-To: <68531@nixpkgs.nixlore.dev>
-References: <68531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add the browser `next`
+Date: Thu, 12 Sep 2019 06:23:53 +0000
+Message-ID: <68453.c530684036@nixpkgs.nixlore.dev>
+In-Reply-To: <68453@nixpkgs.nixlore.dev>
+References: <68453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68531#issuecomment-530683553
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-530684036
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as for `luarocks-nix` it's a fork of luarocks, the name doesn't matter much as it's supposed to be used only in nixpkgs. Not sure what to do to solve the issue but let me know.
+@GrahamcOfBorg build next
