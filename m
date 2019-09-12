@@ -1,60 +1,38 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_008/100]_gcr:_3.28.1_=E2=86=92_3.33.4?=
-Date: Thu, 12 Sep 2019 19:07:31 +0000
-Message-ID: <68608.patch.343dec46362d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_009/100]_gdk-pixbuf:_2.38.1_=E2=86=92_2.38.2?=
+Date: Thu, 12 Sep 2019 19:07:32 +0000
+Message-ID: <68608.patch.9baa018e2370@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/343dec46362df3d542d6d3765d010d61f9a03201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/9baa018e2370dbd71e4dafc9d1393b9b0bb17fcb
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gcr/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/gdk-pixbuf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gcr/default.nix b/pkgs/development/libraries/gcr/default.nix
-index dcb4df1419ec..18b568b0f6c6 100644
---- a/pkgs/development/libraries/gcr/default.nix
-+++ b/pkgs/development/libraries/gcr/default.nix
-@@ -1,15 +1,15 @@
--{ stdenv, fetchurl, pkgconfig, intltool, gnupg, p11-kit, glib
-+{ stdenv, fetchurl, pkgconfig, gettext, gnupg, p11-kit, glib
- , libgcrypt, libtasn1, dbus-glib, gtk3, pango, gdk-pixbuf, atk
- , gobject-introspection, makeWrapper, libxslt, vala, gnome3
--, python2 }:
-+, python3 }:
+diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+index 59e7808057f4..86d89d6eef51 100644
+--- a/pkgs/development/libraries/gdk-pixbuf/default.nix
++++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
+@@ -4,13 +4,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "gcr";
--  version = "3.28.1";
-+  version = "3.33.4";
+ let
+   pname = "gdk-pixbuf";
+-  version = "2.38.1";
++  version = "2.38.2";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "12qn7mcmxb45lz1gq3s3b34rimiyrrshkrpvxdw1fc0w26i4l84m";
-+    sha256 = "1hf06p4qfyywnb6334ysnr6aqxik3srb37glclvr4yhb3wzrjqnm";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0fmbjgjcyym3qg46f64qgl7icdm4ii77flyc1mhk244rp8vgi7zi";
++    sha256 = "10875lywkabh6nm2rgf0vxqn39h34b72kcbh63fp77fqq0g6bykk";
    };
  
-   passthru = {
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
--  nativeBuildInputs = [ pkgconfig intltool gobject-introspection libxslt makeWrapper vala ];
-+  nativeBuildInputs = [ pkgconfig gettext gobject-introspection libxslt makeWrapper vala ];
- 
-   buildInputs = let
-     gpg = gnupg.override { guiSupport = false; }; # prevent build cycle with pinentry_gnome
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = [ glib gtk3 p11-kit ];
- 
--  checkInputs = [ python2 ];
-+  checkInputs = [ python3 ];
-   doCheck = false; # fails 21 out of 603 tests, needs dbus daemon
- 
-   #enableParallelBuilding = true; issues on hydra
+   patches = [
