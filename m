@@ -1,48 +1,69 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "atopuzov" <atopuzov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nscd complaining about not finding `/etc/netgroup`
-Date: Thu, 12 Sep 2019 17:59:09 +0000
-Message-ID: <68603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ttyd: init
+Date: Thu, 12 Sep 2019 18:03:56 +0000
+Message-ID: <68604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68603
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68604
+X-GitHub-Login: atopuzov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I'm a little bit unsure if this is a bug or an expected behavior. At least is stumbled over it during my NixOS evaluation. At least it's a little bit disturbing when evaluating `journalctl` logs.
+###### Motivation for this change
+
+I have been using [shellinabox](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/shellinabox.nix) but the terminal implementation leaves something to be desired. And since [ttyd](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/ttyd/default.nix) is already in nixpkgs i decided to give it a go and write a module for it.
+TLDR:
+ttyd enables you (like shellinabox) to expose a shell over a websocket.
+
+Tested out on nixos 19.03 by including this module and adding ttyd to pkgs in override.
+
+Sample service configuration:
 ```
-[demo@nixos:~/dev/nix]$ systemctl status nscd.service 
-● nscd.service - Name Service Cache Daemon
-   Loaded: loaded (/nix/store/n1zxsrw4sx0gjvhwrg6imx41nl2kfh8q-unit-nscd.service/nscd.service; enabled; vendor preset: enabled)
-   Active: active (running) since Thu 2019-09-12 17:52:21 UTC; 40s ago
-  Process: 30228 ExecStartPost=/nix/store/04d3vxdwbmspa0g387n12vfv681knqf6-unit-script-nscd-post-start (code=exited, status=0/SUCCESS)
-  Process: 30216 ExecStart=nscd (code=exited, status=0/SUCCESS)
-  Process: 30212 ExecStartPre=/nix/store/8hl85l1fny0zx29w2q339br947hwfbnp-unit-script-nscd-pre-start (code=exited, status=0/SUCCESS)
- Main PID: 30217 (nscd)
-    Tasks: 11 (limit: 4723)
-   Memory: 2.5M
-   CGroup: /system.slice/nscd.service
-           └─30217 nscd
-
-Sep 12 17:52:21 nixos nscd[30217]: 30217 monitoring file `/etc/hosts` (4)
-Sep 12 17:52:21 nixos nscd[30217]: 30217 monitoring directory `/etc` (2)
-Sep 12 17:52:21 nixos nscd[30217]: 30217 monitoring file `/etc/resolv.conf` (5)
-Sep 12 17:52:21 nixos nscd[30217]: 30217 monitoring directory `/etc` (2)
-Sep 12 17:52:21 nixos nscd[30217]: 30217 monitoring file `/etc/services` (6)
-Sep 12 17:52:21 nixos nscd[30217]: 30217 monitoring directory `/etc` (2)
-Sep 12 17:52:21 nixos nscd[30217]: 30217 disabled inotify-based monitoring for file `/etc/netgroup': No such file or directory
-Sep 12 17:52:21 nixos nscd[30217]: 30217 stat failed for file `/etc/netgroup'; will try again later: No such file or directory
-Sep 12 17:52:21 nixos systemd[1]: Started Name Service Cache Daemon.
+  services.ttyd = {
+    enable = true;
+    clientOptions = {
+      "fontFamily" = "Fira Code";
+      "fontSize" = "16";
+    };
+  };
 ```
+Relevant part of the nginx configuration
+```
+services.nginx = {
+  virtualHosts."mydomain.tld" = {
+    locations = {
+      "/console" = {
+        proxyPass = "http://localhost:7681/";
+        proxyWebsockets = true;
+        extraConfig = ''
+          if ($scheme = 'http') {
+              rewrite ^ https://$http_host$request_uri? permanent;
+          };
+        '';
+      };
+    };
+  };
+};
+```
+###### Things done
 
-**To Reproduce**
-Default installation of NixOS 19.03.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-Option 1) https://nixos.org/nixos/options.html#services.nscd.config should disable `netgroup` caching
-Option 2) If no `/etc/netgroup` file exist an empty one should be created
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/68603
+GitHub: https://github.com/NixOS/nixpkgs/pull/68604
+base-commit: fcb5d7ebf8c3877a78dc9b1633bae25a9a8fb86d
