@@ -1,15 +1,17 @@
-From: "cxandru" <cxandru@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blueman shows a cryptic warning on startup (xfce)
-Date: Thu, 12 Sep 2019 15:36:42 +0000
-Message-ID: <68591.c530882647@nixpkgs.nixlore.dev>
-In-Reply-To: <68591@nixpkgs.nixlore.dev>
-References: <68591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: Enable X86_AMD_PLATFORM_DEVICE (19.09 backport)
+Date: Thu, 12 Sep 2019 15:40:13 +0000
+Message-ID: <68589.r287525393@nixpkgs.nixlore.dev>
+In-Reply-To: <68589@nixpkgs.nixlore.dev>
+References: <68589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68591#issuecomment-530882647
-X-GitHub-Login: cxandru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68589#pullrequestreview-287525393
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: `The option 'services.blueman' defined in '/etc/nixos/desktop.nix' does not exist.`
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
