@@ -1,15 +1,17 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: add pkgconfig file
-Date: Thu, 12 Sep 2019 12:21:03 +0000
-Message-ID: <68292.merged.1568290863@nixpkgs.nixlore.dev>
-In-Reply-To: <68292@nixpkgs.nixlore.dev>
-References: <68292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: fix deprecation warning
+Date: Thu, 12 Sep 2019 12:22:08 +0000
+Message-ID: <68435.c530800064@nixpkgs.nixlore.dev>
+In-Reply-To: <68435@nixpkgs.nixlore.dev>
+References: <68435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68292
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68435#issuecomment-530800064
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a981edb4436ee9c50d65623ec3cefa520e776d22.
+> Does the warning occur on master as well? If so, this should be based on master and backported to 19.09 once merged.
+
+I think so. I rebased it, but labels/reviewers are messed up now.
