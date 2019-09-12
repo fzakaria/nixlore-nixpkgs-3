@@ -1,31 +1,35 @@
-From: "cumber" <cumber@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird DBUS_SESSION_BUS_ADDRESS breaks applications that use dbus
-Date: Thu, 12 Sep 2019 01:49:04 +0000
-Message-ID: <68498.c530630970@nixpkgs.nixlore.dev>
-In-Reply-To: <68498@nixpkgs.nixlore.dev>
-References: <68498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brlaser: 4 -> 5
+Date: Thu, 12 Sep 2019 01:49:39 +0000
+Message-ID: <68532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68498#issuecomment-530630970
-X-GitHub-Login: cumber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68532
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's probably valid to have multiple addresses?
+###### Motivation for this change
 
-According to the [DBUS specification on server addresses](https://dbus.freedesktop.org/doc/dbus-specification.html#addresses):
+###### Things done
 
-> Server addresses consist of a transport name followed by a colon, and then an optional, comma-separated list of keys and values in the form key=value. Each value is escaped.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> When connecting to a server, multiple server addresses can be separated by a semi-colon. The library will then try to connect to the first address and if that fails, it'll try to connect to the next one specified, and so forth.
+###### Notify maintainers
 
-But it's not totally clear to me from the spec whether the environment variable `DBUS_SESSION_BUS_ADDRESS` should contain only a single address. It says:
+cc @StijnDW
 
-> The address of the login session message bus is given in the DBUS_SESSION_BUS_ADDRESS environment variable.
-
-But nothing that I saw really clarifies whether a semi-colon-separated list **is** a kind of address, and so can be stored in `DBUS_SESSION_BUS_ADDRESS`, or whether they mean that an address is only singular so that's all that should be expected in `DBUS_SESSION_BUS_ADDRESS` but you can pass a list of addresses to the library (obtained from somewhere else?).
-
-The haskell `dbus` package seems to take the latter interpretation; it contains separate internal functions for parsing a single address and for parsing a list of addresses, and uses the singular version in its `connectSession` function. I believe that's why taffybar is dying.
-
-The patch @samdoshi linked looks like it gets past the problem by just taking the first address, which raises the question about what's changed that Nixos is now providing 2 of them (I confirmed by launching the old generation prior to taffybar breaking that we used to get only one). Is it actually correct for an application to only connect to the first address and ignore the second? If so, why do we even have the second address?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68532
+base-commit: 2e47cb88ea081af47df986f17df341ac0265a8a4
