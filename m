@@ -1,40 +1,64 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_096/100]_jsonrpc-glib:_3.32.0_=E2=86=92_3.33.3?=
-Date: Thu, 12 Sep 2019 19:08:59 +0000
-Message-ID: <68608.patch.d3779eeb81f5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_097/100]_libdazzle:_3.32.3_=E2=86=92_3.34.0?=
+Date: Thu, 12 Sep 2019 19:09:00 +0000
+Message-ID: <68608.patch.a8dd352d4468@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/d3779eeb81f525e7c4d1748f878744de9fd7cc03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/a8dd352d4468dfd9d8bf53d61c1b78623c8a03e1
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/jsonrpc-glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libdazzle/default.nix           | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/jsonrpc-glib/default.nix b/pkgs/development/libraries/jsonrpc-glib/default.nix
-index 8012c6b3b149..63ccc6200337 100644
---- a/pkgs/development/libraries/jsonrpc-glib/default.nix
-+++ b/pkgs/development/libraries/jsonrpc-glib/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, meson, ninja, glib, json-glib, pkgconfig, gobject-introspection, vala, gtk-doc, docbook_xsl, docbook_xml_dtd_43, gnome3 }:
- stdenv.mkDerivation rec {
-   pname = "jsonrpc-glib";
--  version = "3.32.0";
-+  version = "3.33.3";
+diff --git a/pkgs/development/libraries/libdazzle/default.nix b/pkgs/development/libraries/libdazzle/default.nix
+index 5b6d92d629dc..2c63a3c71db4 100644
+--- a/pkgs/development/libraries/libdazzle/default.nix
++++ b/pkgs/development/libraries/libdazzle/default.nix
+@@ -1,35 +1,28 @@
+ { stdenv, fetchurl, ninja, meson, pkgconfig, vala, gobject-introspection, libxml2
+-, gtk-doc, docbook_xsl, docbook_xml_dtd_43, glibcLocales, dbus, xvfb_run, glib, gtk3, gnome3 }:
++, gtk-doc, docbook_xsl, docbook_xml_dtd_43, dbus, xvfb_run, glib, gtk3, gnome3 }:
+ 
+-let
+-  version = "3.32.3";
++stdenv.mkDerivation rec {
+   pname = "libdazzle";
+-in
+-stdenv.mkDerivation {
+-  name = "${pname}-${version}";
++  version = "3.34.0";
  
    outputs = [ "out" "dev" "devdoc" ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   outputBin = "dev";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1sx6xvzzdm9k0vfmpgg07abz7a9kar20h1a9ml0wgjdxr0valq5w";
-+    sha256 = "03vni35vxhajpgcaz104fzpzgs1yw6lc78d0bz1q1b1yi1b0807q";
+     url = "mirror://gnome/sources/libdazzle/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1s37hv12ikfzhvh86qzgmfcjm3wvp12l2vsr0whl5xmm2harp3bc";
++    sha256 = "0z3395mpa9qwviazrlgf3356121ypzq9dziyzfhbvmmcnay291cd";
    };
  
+-  nativeBuildInputs = [ ninja meson pkgconfig vala gobject-introspection libxml2 gtk-doc docbook_xsl docbook_xml_dtd_43 glibcLocales dbus xvfb_run ];
++  nativeBuildInputs = [ ninja meson pkgconfig vala gobject-introspection libxml2 gtk-doc docbook_xsl docbook_xml_dtd_43 dbus xvfb_run ];
+   buildInputs = [ glib gtk3 ];
+ 
    mesonFlags = [
+     "-Denable_gtk_doc=true"
+   ];
+ 
+-  LC_ALL = "en_US.UTF-8";
+-
+-  # https://gitlab.gnome.org/GNOME/libdazzle/issues/25
+-  doCheck = false;
++  doCheck = true;
+ 
+   checkPhase = ''
+-    export NO_AT_BRIDGE=1
+     xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
+       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
+       meson test --print-errorlogs
