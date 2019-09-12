@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup.sh: rewrite stripHash
-Date: Wed, 11 Sep 2019 18:29:11 +0000
-Message-ID: <66161.c530507081@nixpkgs.nixlore.dev>
-In-Reply-To: <66161@nixpkgs.nixlore.dev>
-References: <66161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
+Date: Thu, 12 Sep 2019 07:55:07 +0000
+Message-ID: <66496.c530711007@nixpkgs.nixlore.dev>
+In-Reply-To: <66496@nixpkgs.nixlore.dev>
+References: <66496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66161#issuecomment-530507081
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-530711007
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything I have to do to move this forward?
+@johanot @yurrriq what is status with this pull request? Can we merge it after resolving conflicts and rebase, now when #67563 has been merged?
