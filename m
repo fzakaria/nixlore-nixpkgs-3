@@ -1,69 +1,234 @@
-From: "atopuzov" <atopuzov@users.noreply.github.com>
+From: =?utf-8?q?Aleksandar_Topuzovi=C4=87?= <aleksandar.topuzovic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ttyd: init
-Date: Thu, 12 Sep 2019 18:03:56 +0000
-Message-ID: <68604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ttyd: init
+Date: Thu, 12 Sep 2019 18:03:57 +0000
+Message-ID: <68604.patch.6b3cc03b4550@nixpkgs.nixlore.dev>
+In-Reply-To: <68604@nixpkgs.nixlore.dev>
+References: <68604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68604/commits/6b3cc03b4550ad14cef430bd79ae07cdb85ace2c
 X-GitHub-Login: atopuzov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I have been using [shellinabox](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/shellinabox.nix) but the terminal implementation leaves something to be desired. And since [ttyd](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/ttyd/default.nix) is already in nixpkgs i decided to give it a go and write a module for it.
-TLDR:
-ttyd enables you (like shellinabox) to expose a shell over a websocket.
-
-Tested out on nixos 19.03 by including this module and adding ttyd to pkgs in override.
-
-Sample service configuration:
-```
-  services.ttyd = {
-    enable = true;
-    clientOptions = {
-      "fontFamily" = "Fira Code";
-      "fontSize" = "16";
-    };
-  };
-```
-Relevant part of the nginx configuration
-```
-services.nginx = {
-  virtualHosts."mydomain.tld" = {
-    locations = {
-      "/console" = {
-        proxyPass = "http://localhost:7681/";
-        proxyWebsockets = true;
-        extraConfig = ''
-          if ($scheme = 'http') {
-              rewrite ^ https://$http_host$request_uri? permanent;
-          };
-        '';
-      };
-    };
-  };
-};
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68604
-base-commit: fcb5d7ebf8c3877a78dc9b1633bae25a9a8fb86d
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/web-servers/ttyd.nix | 196 ++++++++++++++++++++
+ 2 files changed, 197 insertions(+)
+ create mode 100644 nixos/modules/services/web-servers/ttyd.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f7c66166c5c5..b308fe7a8df6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -841,6 +841,7 @@
+   ./services/web-servers/shellinabox.nix
+   ./services/web-servers/tomcat.nix
+   ./services/web-servers/traefik.nix
++  ./services/web-servers/ttyd.nix
+   ./services/web-servers/uwsgi.nix
+   ./services/web-servers/varnish/default.nix
+   ./services/web-servers/zope2.nix
+diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
+new file mode 100644
+index 000000000000..01a01d97a234
+--- /dev/null
++++ b/nixos/modules/services/web-servers/ttyd.nix
+@@ -0,0 +1,196 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.services.ttyd;
++
++  # Command line arguments for the ttyd daemon
++  args = [ "--port" (toString cfg.port) ]
++         ++ optionals (cfg.socket != null) [ "--interface" cfg.socket ]
++         ++ optionals (cfg.interface != null) [ "--interface" cfg.interface ]
++         ++ [ "--signal" (toString cfg.signal) ]
++         ++ (concatLists (mapAttrsToList (_k: _v: [ "--client-option" "${_k}=${_v}" ]) cfg.clientOptions))
++         ++ [ "--terminal-type" cfg.terminalType ]
++         ++ optionals cfg.checkOrigin [ "--check-origin" ]
++         ++ [ "--max-clients" (toString cfg.maxClients) ]
++         ++ optionals (cfg.indexFile != null) [ "--index" cfg.indexFile ]
++         ++ optionals cfg.enableIPv6 [ "--ipv6" ]
++         ++ optionals cfg.enableSSL [ "--ssl-cert" cfg.certFile
++                                      "--ssl-key" cfg.keyFile
++                                      "--ssl-ca" cfg.caFile ]
++         ++ [ "--debug" (toString cfg.logLevel) ];
++
++in
++
++{
++
++  ###### interface
++
++  options = {
++    services.ttyd = {
++      enable = mkEnableOption "ttyd daemon";
++
++      port = mkOption {
++        type = types.int;
++        default = 7681;
++        description = "Port to listen on (use 0 for random port)";
++      };
++
++      socket = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        example = "/var/run/ttyd.sock";
++        description = "UNIX domain socket path to bind.";
++      };
++
++      interface = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "eth0";
++        description = "Network interface to bind.";
++      };
++
++      username = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "Username for basic authentication.";
++      };
++
++      passwordFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        apply = value: if value == null then null else toString value;
++        description = ''
++          File containing the password to use for basic authentication.
++          For insecurely putting the password in the globally readable store use
++          <literal>pkgs.writeText "ttydpw" "MyPassword"</literal>.
++        '';
++      };
++
++      signal = mkOption {
++        type = types.ints.u8;
++        default = 1;
++        description = "Signal to send to the command on session close.";
++      };
++
++      clientOptions = mkOption {
++        type = types.attrsOf types.str;
++        default = {};
++        example = literalExample ''{
++          fontSize = "16";
++          fontFamily = "Fira Code";
++
++        }'';
++        description = ''
++          Attribute set of client options for xtermjs.
++          <link xlink:href="https://xtermjs.org/docs/api/terminal/interfaces/iterminaloptions/"/>
++        '';
++      };
++
++      terminalType = mkOption {
++        type = types.str;
++        default = "xterm-256color";
++        description = "Terminal type to report.";
++      };
++
++      checkOrigin = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether to allow a websocket connection from a different origin.";
++      };
++
++      maxClients = mkOption {
++        type = types.int;
++        default = 0;
++        description = "Maximum clients to support (0, no limit)";
++      };
++
++      indexFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = "Custom index.html path";
++      };
++
++      enableIPv6 = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether or not to enable IPv6 support.";
++      };
++
++      enableSSL = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether or not to enable SSL (https) support.";
++      };
++
++      certFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = "SSL certificate file path.";
++      };
++
++      keyFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        apply = value: if value == null then null else toString value;
++        description = ''
++          SSL key file path.
++          For insecurely putting the keyFile in the globally readable store use
++          <literal>pkgs.writeText "ttydKeyFile" "SSLKEY"</literal>.
++        '';
++      };
++
++      caFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = "SSL CA file path for client certificate verification.";
++      };
++
++      logLevel = mkOption {
++        type = types.int;
++        default = 7;
++        description = "Set log level.";
++      };
++    };
++  };
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++
++    assertions =
++      [ { assertion = cfg.enableSSL
++            -> cfg.certFile != null && cfg.keyFile != null && cfg.caFile != null;
++          message = "SSL is enabled for ttyd, but no certFile, keyFile or caFile has been specefied."; }
++        { assertion = ! (cfg.interface != null && cfg.socket != null);
++          message = "Cannot set both interface and socket for ttyd."; }
++        { assertion = (cfg.username != null) == (cfg.passwordFile != null);
++          message = "Need to set both username and passwordFile for ttyd"; }
++      ];
++
++    systemd.services.ttyd = {
++      description = "ttyd Web Server Daemon";
++
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        # Runs login which needs to be run as root
++        # login: Cannot possibly work without effective root
++        User = "root";
++      };
++
++      script = if cfg.passwordFile != null then ''
++        PASSWORD=$(cat ${escapeShellArg cfg.passwordFile})
++        ${pkgs.ttyd}/bin/ttyd ${lib.escapeShellArgs args} \
++          --credential ${escapeShellArg cfg.username}:"$PASSWORD" \
++          ${pkgs.shadow}/bin/login
++      ''
++      else ''
++        ${pkgs.ttyd}/bin/ttyd ${lib.escapeShellArgs args} \
++          ${pkgs.shadow}/bin/login
++      '';
++    };
++  };
++}
