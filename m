@@ -1,13 +1,13 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.monkeyhex: init at 1.7.1
-Date: Thu, 12 Sep 2019 04:55:35 +0000
-Message-ID: <64998.rc323555478@nixpkgs.nixlore.dev>
-In-Reply-To: <64998.patch.dc73e2dd2498@nixpkgs.nixlore.dev>
-References: <64998@nixpkgs.nixlore.dev> <64998.patch.dc73e2dd2498@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2019 15:06:08 +0000
+Message-ID: <64998.rc323794071@nixpkgs.nixlore.dev>
+In-Reply-To: <64998.rc323555478@nixpkgs.nixlore.dev>
+References: <64998@nixpkgs.nixlore.dev> <64998.rc323555478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64998#discussion_r323555478
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64998#discussion_r323794071
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/rhelmot/monkeyhex";
 > +    license = licenses.bsd2;
 
-This should be the MIT license
+Good catch!
+Thanks :)
