@@ -1,19 +1,15 @@
-From: "retrry" <retrry@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyrsistent: 0.14.11 -> 0.15.2
-Date: Mon, 09 Sep 2019 20:30:21 +0000
-Message-ID: <64145.c529653091@nixpkgs.nixlore.dev>
-In-Reply-To: <64145@nixpkgs.nixlore.dev>
-References: <64145@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin no longer available from mirrors
+Date: Thu, 12 Sep 2019 13:03:28 +0000
+Message-ID: <64361.c530815342@nixpkgs.nixlore.dev>
+In-Reply-To: <64361@nixpkgs.nixlore.dev>
+References: <64361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64145#issuecomment-529653091
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64361#issuecomment-530815342
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I think that update broke the package. I get failure building it.
-
-https://github.com/tobgu/pyrsistent/issues/175
-
-The fix should be included in 0.15.4
+Closing in deference to https://github.com/NixOS/nixpkgs/issues/68546
