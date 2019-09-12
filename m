@@ -1,36 +1,20 @@
-From: "Nick Spinale" <nick@nickspinale.com>
+From: "maxkrieger" <maxkrieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cacert: simplify setupHook
-Date: Thu, 12 Sep 2019 20:16:05 +0000
-Message-ID: <68614.patch.e7ede726ba80@nixpkgs.nixlore.dev>
-In-Reply-To: <68614@nixpkgs.nixlore.dev>
-References: <68614@nixpkgs.nixlore.dev>
+Subject: Re: Anki 2.1.15: pkg_resources missing
+Date: Thu, 12 Sep 2019 20:17:57 +0000
+Message-ID: <68601.c530988884@nixpkgs.nixlore.dev>
+In-Reply-To: <68601@nixpkgs.nixlore.dev>
+References: <68601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68614/commits/e7ede726ba80291acfbc66808d0d06fde3aab42d
-X-GitHub-Login: nspin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68601#issuecomment-530988884
+X-GitHub-Login: maxkrieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Triggering this setupHook for dependencies at targetOffset does not work
-in cross-compilation cases where such a dependency is lacking. This
-simplified setupHook is more robust.
----
- pkgs/data/misc/cacert/setup-hook.sh | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/data/misc/cacert/setup-hook.sh b/pkgs/data/misc/cacert/setup-hook.sh
-index e969596752f3..77b68a5c251c 100644
---- a/pkgs/data/misc/cacert/setup-hook.sh
-+++ b/pkgs/data/misc/cacert/setup-hook.sh
-@@ -1,7 +1,3 @@
--cacertHook() {
--    export NIX_SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
--    # left for compatibility
--    export SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
--}
--
--addEnvHooks "$targetOffset" cacertHook
-+export NIX_SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
-+# left for compatibility
-+export SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
+Intermediate fix: I put this in my `packageOverrides` in `~/.config/nixpkgs/config.nix`:
+```
+anki = pkgs.anki.overrideAttrs (oldAttrs: {
+      propagatedBuildInputs = with python37Packages; [setuptools] ++ oldAttrs.propagatedBuildInputs;
+    });
+```
