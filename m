@@ -1,31 +1,23 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gst_all_1: auto_features already enabled
-Date: Thu, 12 Sep 2019 18:13:25 +0000
-Message-ID: <68605.patch.dc5d1aa4747d@nixpkgs.nixlore.dev>
-In-Reply-To: <68605@nixpkgs.nixlore.dev>
-References: <68605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: Enable X86_AMD_PLATFORM_DEVICE (19.09 backport)
+Date: Thu, 12 Sep 2019 18:17:45 +0000
+Message-ID: <68589.c530944318@nixpkgs.nixlore.dev>
+In-Reply-To: <68589@nixpkgs.nixlore.dev>
+References: <68589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68605/commits/dc5d1aa4747dbc35f733c599154a5591264ddee5
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68589#issuecomment-530944318
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/vaapi/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+I have backported it directly, rather than using the PR. Weird, I thought I looked at it and it was already in, must have been another PR.
 
-diff --git a/pkgs/development/libraries/gstreamer/vaapi/default.nix b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-index bc53597656e7..adb495689e33 100644
---- a/pkgs/development/libraries/gstreamer/vaapi/default.nix
-+++ b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-@@ -37,8 +37,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   mesonFlags = [
--    # Enables all features, so that we know when new dependencies are necessary.
--    "-Dauto_features=enabled"
-     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
-   ];
- 
+[release-19.09 c6437d7e979] kernel: Enable X86_AMD_PLATFORM_DEVICE
+ Date: Mon Sep 9 00:22:27 2019 +1000
+ 1 file changed, 2 insertions(+)
+
+A friendly tip for future contributions, when making a backport, [we cherry-pick with `-xe`](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches).
+
+Thanks!
