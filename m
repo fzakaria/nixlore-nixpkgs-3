@@ -1,40 +1,49 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_059/100]_gnome3.gnome-panel:_3.32.0_=E2=86=92_3.34.0?=
-Date: Thu, 12 Sep 2019 19:08:22 +0000
-Message-ID: <68608.patch.be73d2077d8b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_060/100]_gnome3.gnome-robots:_3.32.0_=E2=86=92_3.34.0?=
+Date: Thu, 12 Sep 2019 19:08:23 +0000
+Message-ID: <68608.patch.e70325ad720a@nixpkgs.nixlore.dev>
 In-Reply-To: <68608@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/be73d2077d8bd10a5b4f167c0094837987ca49f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608/commits/e70325ad720af6a48c669187ffd2478397c26689
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/misc/gnome-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/games/gnome-robots/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-index 3031b2c1d78f..6cb7249b64ea 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/desktops/gnome-3/games/gnome-robots/default.nix b/pkgs/desktops/gnome-3/games/gnome-robots/default.nix
+index 46723867f8ad..09aaae8e1e91 100644
+--- a/pkgs/desktops/gnome-3/games/gnome-robots/default.nix
++++ b/pkgs/desktops/gnome-3/games/gnome-robots/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook
+-, librsvg, libcanberra-gtk3, gettext, itstool, libxml2, libgnome-games-support
++, librsvg, gsound, gettext, itstool, libxml2, libgnome-games-support
+ , libgee, meson, ninja, python3, desktop-file-utils , hicolor-icon-theme, adwaita-icon-theme }:
  
- let
-   pname = "gnome-panel";
+ stdenv.mkDerivation rec {
+   pname = "gnome-robots";
 -  version = "3.32.0";
 +  version = "3.34.0";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-@@ -31,7 +31,7 @@ in stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0a9zi1jb0b42zd6wx3251cnns9v1w0cbwasmrx9hsj1dsb9pjq3a";
-+    sha256 = "11qsmpv0nyrkqc5b9a1532i82jmbxww1nlzdzysid283l9zyy2dn";
+     url = "mirror://gnome/sources/gnome-robots/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1xp1sijl5k7wmnbb0hdgh4ajxgp74k7fcnmd5c6rw6lf51wpinyh";
++    sha256 = "18vnx5096d3mc2i7w4ma9hflsqfnvahl29aifjnvhdm5ji8qi0mb";
    };
  
-   # make .desktop Exec absolute
+   passthru = {
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     hicolor-icon-theme # For setup-hook
+   ];
+   buildInputs = [
+-    gtk3 librsvg libcanberra-gtk3 libgnome-games-support libgee adwaita-icon-theme
++    gtk3 librsvg gsound libgnome-games-support libgee adwaita-icon-theme
+   ];
+ 
+   postPatch = ''
