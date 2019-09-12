@@ -1,37 +1,39 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdepim-addons: add missing dependency
-Date: Thu, 12 Sep 2019 09:00:53 +0000
-Message-ID: <68539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdepim-addons: add missing dependency
+Date: Thu, 12 Sep 2019 09:00:54 +0000
+Message-ID: <68539.patch.428a58ad7f10@nixpkgs.nixlore.dev>
+In-Reply-To: <68539@nixpkgs.nixlore.dev>
+References: <68539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68539/commits/428a58ad7f109280356985d84f78c157fecbfd53
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes the build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68539
-base-commit: c0a02c712a19390fdcd0f1bca308fef679b4e30a
+ pkgs/applications/kde/kdepim-addons.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/kde/kdepim-addons.nix b/pkgs/applications/kde/kdepim-addons.nix
+index 75c1bf5be8bf..0fe33ea017da 100644
+--- a/pkgs/applications/kde/kdepim-addons.nix
++++ b/pkgs/applications/kde/kdepim-addons.nix
+@@ -5,7 +5,7 @@
+   incidenceeditor, kcalcore, kcalutils, kconfig, kdbusaddons, kdeclarative,
+   kdepim-apps-libs, kholidays, ki18n, kmime, ktexteditor, ktnef, libgravatar,
+   libksieve, mailcommon, mailimporter, messagelib, poppler, prison, kpkpass,
+-  kitinerary
++  kitinerary, kontactinterface
+ }:
+ 
+ mkDerivation {
+@@ -20,6 +20,6 @@ mkDerivation {
+     incidenceeditor kcalcore kcalutils kconfig kdbusaddons kdeclarative
+     kdepim-apps-libs kholidays ki18n kmime ktexteditor ktnef libgravatar
+     libksieve mailcommon mailimporter messagelib poppler prison kpkpass
+-    kitinerary
++    kitinerary kontactinterface
+   ];
+ }
