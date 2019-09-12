@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ike: fix broken build
-Date: Thu, 12 Sep 2019 22:51:59 +0000
-Message-ID: <68611.rc323980746@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2019 22:59:17 +0000
+Message-ID: <68611.rc323982480@nixpkgs.nixlore.dev>
 In-Reply-To: <68611.rc323969935@nixpkgs.nixlore.dev>
 References: <68611@nixpkgs.nixlore.dev> <68611.rc323969935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68611#discussion_r323980746
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68611#discussion_r323982480
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://aur.archlinux.org/cgit/aur.git/plain/openssl-1.1.0.patch?h=ike";
 
-Thanks @worldofpeace! I'll have to take a look into arch patch urls as I'm not familiar.
+I believe it's just cgit, not sure where that's documented though.
