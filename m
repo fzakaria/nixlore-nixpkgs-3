@@ -1,46 +1,28 @@
-From: "Vincent Bernat" <vincent@bernat.ch>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: remove gzip_disable directive
-Date: Thu, 12 Sep 2019 13:30:08 +0000
-Message-ID: <68553.patch.0c68c60da78b@nixpkgs.nixlore.dev>
-In-Reply-To: <68553@nixpkgs.nixlore.dev>
-References: <68553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gtk3.setupHook: clear icon-theme.cache in preFixup
+Date: Thu, 12 Sep 2019 13:35:19 +0000
+Message-ID: <68552.rc323742975@nixpkgs.nixlore.dev>
+In-Reply-To: <68552.patch.b3995d40beea@nixpkgs.nixlore.dev>
+References: <68552@nixpkgs.nixlore.dev> <68552.patch.b3995d40beea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68553/commits/0c68c60da78b352a6391b7e9a2ef1bf6dd481c5d
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#discussion_r323742975
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IE6 is long gone and this directive is not useful anymore. We can
-spare a few CPU cycles (and maybe skip some bugs) by not trying to
-disable gzip for MSIE6.
----
- nixos/modules/services/web-apps/restya-board.nix     | 1 -
- nixos/modules/services/web-servers/nginx/default.nix | 1 -
- 2 files changed, 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gtk/gtk3-setup-hook.sh b/pkgs/development/libraries/gtk/gtk3-setup-hook.sh
+> @@ -1,10 +1,29 @@
+> [...]
+> +# Packages often run gtk-update-icon-cache to include their icons in themes’ icon cache.
+> +# However, since each package is installed to its own prefix, the files will only collide.
+> +dropIconThemeCache() {
+> +    if [[ -z "${dontDropIconThemeCache:-}" ]]; then
+> +        local icondir="${out:?}/share/icons"
+> +        if [[ -d "${icondir}" ]]; then
+> +            # App icons are supposed to go to hicolor theme, since it is a fallback theme as per [icon-theme-spec], but some might still choose to install stylized icons to other themes.
+> +            find "${icondir}" -name 'icon-theme.cache' -print0 \
 
-diff --git a/nixos/modules/services/web-apps/restya-board.nix b/nixos/modules/services/web-apps/restya-board.nix
-index f220669c9108..1e7882488ac6 100644
---- a/nixos/modules/services/web-apps/restya-board.nix
-+++ b/nixos/modules/services/web-apps/restya-board.nix
-@@ -216,7 +216,6 @@ in
-         index index.html index.php;
- 
-         gzip on;
--        gzip_disable "msie6";
- 
-         gzip_comp_level 6;
-         gzip_min_length  1100;
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index b94b338fd4a6..e597f34700ae 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -94,7 +94,6 @@ let
- 
-       ${optionalString (cfg.recommendedGzipSettings) ''
-         gzip on;
--        gzip_disable "msie6";
-         gzip_proxied any;
-         gzip_comp_level 5;
-         gzip_types
+So we're removing all icon-theme.cache with this, where before it was just the one's that were most frequent to collide.
+We should check for icon themes that have gtk3 in `buildInputs` and be sure to set `dontDropIconThemeCache`.
