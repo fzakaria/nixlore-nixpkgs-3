@@ -1,40 +1,15 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xen: Ignore GCC8 errors
-Date: Fri, 13 Sep 2019 13:16:42 +0000
-Message-ID: <68661.patch.dc0e697038b2@nixpkgs.nixlore.dev>
-In-Reply-To: <68661@nixpkgs.nixlore.dev>
-References: <68661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: fix zookeeper for gcc-8
+Date: Fri, 13 Sep 2019 13:27:05 +0000
+Message-ID: <68642.c531236237@nixpkgs.nixlore.dev>
+In-Reply-To: <68642@nixpkgs.nixlore.dev>
+References: <68642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68661/commits/dc0e697038b2a26adf5a551c1d479ab39f470db5
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68642#issuecomment-531236237
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/xen/4.8.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/xen/4.8.nix b/pkgs/applications/virtualization/xen/4.8.nix
-index 1608fabf4b29..c7568d990626 100644
---- a/pkgs/applications/virtualization/xen/4.8.nix
-+++ b/pkgs/applications/virtualization/xen/4.8.nix
-@@ -167,8 +167,15 @@ callPackage (import ./generic.nix (rec {
-     xenpmdpatch
-   ];
- 
--  # Fix build on Glibc 2.24.
--  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+  NIX_CFLAGS_COMPILE = [
-+    # Fix build on Glibc 2.24
-+    "-Wno-error=deprecated-declarations"
-+    # Fix build with GCC8
-+    "-Wno-error=maybe-uninitialized"
-+    "-Wno-error=stringop-truncation"
-+    "-Wno-error=format-truncation"
-+    "-Wno-error=array-bounds"
-+  ];
- 
-   postPatch = ''
-     # Avoid a glibc >= 2.25 deprecation warnings that get fatal via -Werror.
+There is a patch at https://salsa.debian.org/java-team/zookeeper/commit/8f12c964bbc1fc1c025d5fc5e7011a5a67d75181 and an open issue at https://github.com/zk-ruby/zookeeper/issues/85 but no reaction yet for almost a year.
