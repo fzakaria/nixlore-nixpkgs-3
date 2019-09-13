@@ -1,13 +1,13 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Fri, 13 Sep 2019 14:14:41 +0000
-Message-ID: <66978.rc324213563@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2019 14:49:02 +0000
+Message-ID: <66978.rc324229763@nixpkgs.nixlore.dev>
 In-Reply-To: <66978.rc322649860@nixpkgs.nixlore.dev>
 References: <66978@nixpkgs.nixlore.dev> <66978.rc322649860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r324213563
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r324229763
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,17 @@ Content-Transfer-Encoding: 8bit
 > +        hostName = mkDefault ""; # use Digital Ocean metadata server
 > +        useNetworkd = mkDefault true;
 
-> I just did this on my digitalocean image and it seems to work fine! curl will then do the retries with exponential backoff and whatnot
+Oh I'm running this on `networkd` I just realised.  That's probably why it works.
 
-Weird, depending on which network target (link a diff if possible)? I tried connrefused but it did not work for me because [curl seems to give up if the error specifically isn't ECONNREFUSED](https://github.com/curl/curl/issues/1603), which is generally the case when the network isn't available or the metadata server isn't reachable/routable.
+If you're wary about the retry-loop, we can also let systemd handle that, which is maybe more elegant:
+```
+[Service]
+Restart=on-failure
+RestartSec=zzz
+StartLimitIntervalSec=yyy
+StartLimitBurst=xxx
+```
 
-> Perhaps we could use it to unify all our cloud image metadata fetching steps? (Just a thought; and probably for a later PR).
+I think either way works. Systemd doesn't do exponential backoff though, but im not sure we require that. the link-local server isn't gonna crash from hammering.  Restarting every 2 seconds for like 10 times is probably sufficient.
 
-Definitely worth looking into! But yeah, not necessarily for this PR.
-
-> They have a service called coreos-metadata.service
-
-Cool, yeah, I think in general that's the way forward here. Whether built on top of afterburn or a bash loop around curl or anything else, it gives us a central point to place the init/detection logic. I'll at least restructure the units around this approach, then even if we kept the network-online dependency for now, it should be easy to make follow-up improvements. I'll also look into writing a retry loop, I'm just slightly wary about making sure that I choose the appropriate retry logic.
+I'll see if I can package afterburner tonight
