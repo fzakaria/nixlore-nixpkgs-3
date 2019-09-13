@@ -1,33 +1,30 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Fri, 13 Sep 2019 15:05:14 +0000
-Message-ID: <66978.rc324237302@nixpkgs.nixlore.dev>
-In-Reply-To: <66978.rc322649860@nixpkgs.nixlore.dev>
-References: <66978@nixpkgs.nixlore.dev> <66978.rc322649860@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2019 15:11:26 +0000
+Message-ID: <66978.rc324240077@nixpkgs.nixlore.dev>
+In-Reply-To: <66978.patch.8bba28260af2@nixpkgs.nixlore.dev>
+References: <66978@nixpkgs.nixlore.dev> <66978.patch.8bba28260af2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r324237302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r324240077
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/virtualisation/digital-ocean-config.nix b/nixos/modules/virtualisation/digital-ocean-config.nix
-> @@ -0,0 +1,163 @@
+> @@ -0,0 +1,165 @@
 > [...]
-> +      services.openssh = {
-> +        enable = mkDefault true;
-> +        passwordAuthentication = mkDefault false;
-> +      };
-> +      networking = {
-> +        firewall.allowedTCPPorts = [ 22 ];
-> +        hostName = mkDefault ""; # use Digital Ocean metadata server
-> +        useNetworkd = mkDefault true;
+> +  imports = [
+> +    (modulesPath + "/profiles/qemu-guest.nix")
+> +    (modulesPath + "/virtualisation/digital-ocean-init.nix")
+> +  ];
+> +  options.virtualisation.digitalOcean = with types; {
+> +    setRootPassword = mkOption {
+> +      type = bool;
+> +      default = true;
 
-> If you're wary about the retry-loop, we can also let systemd handle that, which is maybe more elegant.
-
-Though I wanted to, it requires that the service type be changed to `simple`, which then makes it unusable as a dependency for other units. It does work okay for the individual units, but yeah the lack of backoff is slightly annoying... A loop will work fine.
-
-> the link-local server isn't gonna crash from hammering. Restarting every 2 seconds for like 10 times is probably sufficient
-
-Probably, my concern is more that we don't want it to spam journald forever, but we do want to make sure it doesn't give up too early if the network is slow to start or whatever, because these services are important for making sure you can access the machine! While also being fairly responsive because if you wait 2 seconds, a bunch of services will start in the meantime.
+I'm considering changing this default to `false` because:
+1. It's a pretty insecure option, setting the password to something accessible from the metadata server to any unauthenticated user on the system that can access the network.
+2. It currently resets the root password on every boot rather than first boot. I should maybe add a path condition to make sure it only ever runs once?
+3. DO always tells me my custom images don't support root password setting, so I can't even get it to email me the password to test this. Maybe I'm using the wrong Distribution setting when uploading it?
