@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: use system netatalk
-Date: Fri, 13 Sep 2019 18:46:21 +0000
-Message-ID: <68692.merged.1568400381@nixpkgs.nixlore.dev>
-In-Reply-To: <68692@nixpkgs.nixlore.dev>
-References: <68692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-du: 0.3.0 -> master
+Date: Fri, 13 Sep 2019 18:59:37 +0000
+Message-ID: <68694.c531353714@nixpkgs.nixlore.dev>
+In-Reply-To: <68694@nixpkgs.nixlore.dev>
+References: <68694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68692
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68694#issuecomment-531353714
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 761b3a0640a0dcd1ef62c58d235dafb052605c70.
+When I'm at home, i have a macbook pro, I would say that fixing the darwin build can be done as a separate PR
