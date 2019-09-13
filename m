@@ -1,15 +1,37 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeowners: add cdepillabout to CODEOWNERS for Haskell-related packages
-Date: Fri, 13 Sep 2019 10:21:05 +0000
-Message-ID: <68625.merged.1568370065@nixpkgs.nixlore.dev>
-In-Reply-To: <68625@nixpkgs.nixlore.dev>
-References: <68625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gem-config: fix zookeeper for gcc-8
+Date: Fri, 13 Sep 2019 10:32:18 +0000
+Message-ID: <68642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68625
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68642
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23d7d7c366095246e3bacb6388278c9d041ff6b3.
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/68361
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @zimbatm @alyssais
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68642
+base-commit: 23d7d7c366095246e3bacb6388278c9d041ff6b3
