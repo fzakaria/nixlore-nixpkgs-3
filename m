@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Lookup hunspell dictionaries in XDG_DATA_DIRS
-Date: Fri, 13 Sep 2019 15:04:05 +0000
-Message-ID: <65349.c531273809@nixpkgs.nixlore.dev>
-In-Reply-To: <65349@nixpkgs.nixlore.dev>
-References: <65349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redo-apenwarr: update to release 0.42 and added docs and checks
+Date: Fri, 13 Sep 2019 15:28:27 +0000
+Message-ID: <65457.merged.1568388507@nixpkgs.nixlore.dev>
+In-Reply-To: <65457@nixpkgs.nixlore.dev>
+References: <65457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65349#issuecomment-531273809
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65457
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/atom-editor-cant-find-hunspell-dictionary/4017/2
+Merged into master as ec64d881cb17c25d6238e3ae4145616a9f36840e.
