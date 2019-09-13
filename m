@@ -1,26 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-du: 0.3.0 -> master
-Date: Fri, 13 Sep 2019 18:03:32 +0000
-Message-ID: <68694.rc324305091@nixpkgs.nixlore.dev>
-In-Reply-To: <68694.patch.050646af126f@nixpkgs.nixlore.dev>
-References: <68694@nixpkgs.nixlore.dev> <68694.patch.050646af126f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afterburn: init at 4.6.0
+Date: Fri, 13 Sep 2019 18:07:42 +0000
+Message-ID: <68680.rc324306759@nixpkgs.nixlore.dev>
+In-Reply-To: <68680.patch.4e57aa0ecc6a@nixpkgs.nixlore.dev>
+References: <68680@nixpkgs.nixlore.dev> <68680.patch.4e57aa0ecc6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68694#discussion_r324305091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68680#discussion_r324306759
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
-> @@ -1,13 +1,13 @@
->  { stdenv, fetchFromGitHub, rustPlatform, nix, boost, graphviz, darwin }:
->  rustPlatform.buildRustPackage rec {
->    pname = "nix-du";
-> -  version = "0.3.0";
-> +  version = "0.3.0-git-master";
+> diff --git a/pkgs/tools/admin/afterburn/default.nix b/pkgs/tools/admin/afterburn/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/coreos/cargo";
+> +    description = "This is a small utility, typically used in conjunction with Ignition, which reads metadata from a given cloud-provider and applies it to the system.";
+> +    license = stdenv.lib.licenses.asl20;
 
-Since this no longer follows a release, please use the `unstable-YYYY-MM-DD` format of when the commit was applied
+since you have the `with stdenv.lib;` on line 20, these arent needed
 ```suggestion
-  version = "unstable-2019-07-15";
+    license = licenses.asl20;
 ```
