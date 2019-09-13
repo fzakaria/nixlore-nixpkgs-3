@@ -1,52 +1,22 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackage.cli-helpers: disable python2 tests
-Date: Fri, 13 Sep 2019 21:49:06 +0000
-Message-ID: <68708.patch.b673e40c883f@nixpkgs.nixlore.dev>
-In-Reply-To: <68708@nixpkgs.nixlore.dev>
-References: <68708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.dyndnsc: init at 0.5.1
+Date: Fri, 13 Sep 2019 21:49:55 +0000
+Message-ID: <68663.rc324379825@nixpkgs.nixlore.dev>
+In-Reply-To: <68663.rc324315719@nixpkgs.nixlore.dev>
+References: <68663@nixpkgs.nixlore.dev> <68663.rc324315719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68708/commits/b673e40c883f7ac51e7f3cde85d16cb235eb96df
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68663#discussion_r324379825
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cli-helpers/default.nix       | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2759,6 +2759,8 @@ in
+>  
+>    dvtm-unstable = callPackage ../tools/misc/dvtm/unstable.nix {};
+>  
+> +  dyndnsc = python3Packages.dyndnsc;
 
-diff --git a/pkgs/development/python-modules/cli-helpers/default.nix b/pkgs/development/python-modules/cli-helpers/default.nix
-index 1c209353f0e3..2ebc6f44b44d 100644
---- a/pkgs/development/python-modules/cli-helpers/default.nix
-+++ b/pkgs/development/python-modules/cli-helpers/default.nix
-@@ -1,14 +1,11 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
-+{ lib, buildPythonPackage, fetchPypi, isPy27
-+, backports_csv
- , configobj
--, terminaltables
-+, mock
-+, pytest
- , tabulate
--, backports_csv
-+, terminaltables
- , wcwidth
--, pytest
--, mock
--, isPy27
- }:
- 
- buildPythonPackage rec {
-@@ -27,6 +24,9 @@ buildPythonPackage rec {
-     wcwidth
-   ] ++ (lib.optionals isPy27 [ backports_csv ]);
- 
-+  # namespace collision between backport.csv and backports.configparser
-+  doCheck = !isPy27;
-+
-   checkInputs = [ pytest mock ];
- 
-   checkPhase = ''
+Since it should only be used as an application, I moved it to `pkgs/applications/networking/dyndns/dyndnsc` and removed it from `python-packages.nix`.
