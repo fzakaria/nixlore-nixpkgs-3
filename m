@@ -1,39 +1,39 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mojave-gtk-theme: 2019-05-21 -> 2019-09-09
-Date: Fri, 13 Sep 2019 12:42:02 +0000
-Message-ID: <68658.patch.9dc74f3c44fe@nixpkgs.nixlore.dev>
-In-Reply-To: <68658@nixpkgs.nixlore.dev>
-References: <68658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chipsec: 1.4.0 -> 1.4.1
+Date: Fri, 13 Sep 2019 12:43:39 +0000
+Message-ID: <68659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68658/commits/9dc74f3c44fe6d22430e392629aa0e9473ceede0
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68659
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/mojave/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Still works fine :)
+Still not enough Python3 support for us to switch...
 
-diff --git a/pkgs/data/themes/mojave/default.nix b/pkgs/data/themes/mojave/default.nix
-index 1fc82e8aca2b..714e026d32c1 100644
---- a/pkgs/data/themes/mojave/default.nix
-+++ b/pkgs/data/themes/mojave/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mojave-gtk-theme";
--  version = "2019-05-21";
-+  version = "2019-09-09";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
--    rev = "f6167740b308715b38567ec660aa5241d964af1b";
--    sha256 = "1k57f5vimdrciskjgxqz7k0xybc7b8pwcsii0p6kc8klmyrjrr9c";
-+    rev = version;
-+    sha256 = "1qffh6jsvy61f29ymw1v9hpjnsvhqin19mp05cys1lnwc7y810zr";
-   };
- 
-   buildInputs = [ gtk_engines ];
+https://github.com/chipsec/chipsec/releases/tag/1.4.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ myself
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68659
+base-commit: e0b945b166638d65f6ba660c6eb8ec98da47e3ae
