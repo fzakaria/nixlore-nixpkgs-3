@@ -1,28 +1,16 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocrmypdf: 8.2.3 -> 9.0.3
-Date: Fri, 13 Sep 2019 19:14:49 +0000
-Message-ID: <68697.rc324332369@nixpkgs.nixlore.dev>
-In-Reply-To: <68697.patch.82c4218fe95c@nixpkgs.nixlore.dev>
-References: <68697@nixpkgs.nixlore.dev> <68697.patch.82c4218fe95c@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2019 19:18:00 +0000
+Message-ID: <68697.c531359465@nixpkgs.nixlore.dev>
+In-Reply-To: <68697@nixpkgs.nixlore.dev>
+References: <68697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68697#discussion_r324332369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68697#issuecomment-531359465
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ocrmypdf/default.nix b/pkgs/tools/text/ocrmypdf/default.nix
-> @@ -93,6 +96,8 @@ in buildPythonApplication rec {
->      and not test_old_unpaper'
->    '';
->  
-> +  makeWrapperArgs = [ "--prefix" "PATH" ":" "${stdenv.lib.makeBinPath [ ghostscript jbig2enc pngquant python3Packages.setuptools qpdf tesseract4 unpaper ]}" ];
-
-```suggestion
-  makeWrapperArgs = [ "--prefix PATH ":" ${stdenv.lib.makeBinPath [ ghostscript jbig2enc pngquant qpdf tesseract4 unpaper ]} ];
-```
-
-Quoting and we don't need to add setuptools here.
-Apparently setuptools is no longer propagated so you need to add it to `propagatedBuildInputs`.
-(and drop the propagatedNativeBuildInputs)
+Can you propagate `pillow` also?
+* https://github.com/jbarlow83/OCRmyPDF/blob/a1a7b973e9d92caac78f044117b7a9602cd39bb4/requirements/main.txt#L9
