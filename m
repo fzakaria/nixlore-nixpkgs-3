@@ -1,39 +1,48 @@
-From: "Greg Roodt" <greg@canva.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubecfg: 0.12.0 -> 0.12.5
-Date: Fri, 13 Sep 2019 23:11:04 +0000
-Message-ID: <68715.patch.a7ce39bde90d@nixpkgs.nixlore.dev>
-In-Reply-To: <68715@nixpkgs.nixlore.dev>
-References: <68715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackage.datatable: 0.8.0 -> 0.9.0
+Date: Fri, 13 Sep 2019 23:35:51 +0000
+Message-ID: <68716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68715/commits/a7ce39bde90d567c8574cc7e81ec33f283b321de
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68716
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubecfg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+#68361
 
-diff --git a/pkgs/applications/networking/cluster/kubecfg/default.nix b/pkgs/applications/networking/cluster/kubecfg/default.nix
-index e1b5a4425d51..3d75ef543bcc 100644
---- a/pkgs/applications/networking/cluster/kubecfg/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecfg/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildGoPackage, fetchFromGitHub, ... }:
- 
--let version = "0.12.0"; in
-+let version = "0.12.5"; in
- 
- buildGoPackage {
-   pname = "kubecfg";
-@@ -10,7 +10,7 @@ buildGoPackage {
-     owner = "bitnami";
-     repo = "kubecfg";
-     rev = "v${version}";
--    sha256 = "118p1fy6cihswwz03vp62cz8395hgfqd82nmfkw88fx7av23rfhb";
-+    sha256 = "0pn37qkwn3kdsd0z3qxk95lqjn2zak7gkk0pwlqp26jmrx0vv18l";
-   };
- 
-   goPackagePath = "github.com/bitnami/kubecfg";
+bumped version while fixing build
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+[3 built (1 failed), 43 copied (736.8 MiB), 101.5 MiB DL]
+error: build of '/nix/store/x1594jhpklc5ch3snxqgh6sbr3l9pbw7-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/68716
+1 package failed to build:
+python37Packages.optuna
+
+3 package were build:
+python37Packages.dask-xgboost python37Packages.datatable python37Packages.xgboost
+```
+optuna is broken by lightgbm which is addressed here: #68719
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68716
+base-commit: beb59b76cfc71cc17f35be243f7ff556a30021d6
