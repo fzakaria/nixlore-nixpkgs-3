@@ -1,32 +1,33 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/mumble: update test to use systemd-journal
-Date: Fri, 13 Sep 2019 14:47:59 +0000
-Message-ID: <68666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/mumble: update test to use systemd-journal
+Date: Fri, 13 Sep 2019 14:48:00 +0000
+Message-ID: <68666.patch.ef394409b2d8@nixpkgs.nixlore.dev>
+In-Reply-To: <68666@nixpkgs.nixlore.dev>
+References: <68666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68666/commits/ef394409b2d8bd44c0f78fba62dca884c6ec109e
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#68361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68666
-base-commit: f595f28d5563284b3418ff83e0f8d3fe5b88472e
+ nixos/tests/mumble.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/mumble.nix b/nixos/tests/mumble.nix
+index dadd16fd9a0c..652d49a24b1c 100644
+--- a/nixos/tests/mumble.nix
++++ b/nixos/tests/mumble.nix
+@@ -63,8 +63,8 @@ in
+     $client2->sendChars("y");
+ 
+     # Find clients in logs
+-    $server->waitUntilSucceeds("grep -q 'client1' /var/log/murmur/murmurd.log");
+-    $server->waitUntilSucceeds("grep -q 'client2' /var/log/murmur/murmurd.log");
++    $server->waitUntilSucceeds("journalctl -eu murmur -o cat | grep -q client1");
++    $server->waitUntilSucceeds("journalctl -eu murmur -o cat | grep -q client2");
+ 
+     $server->sleep(5); # wait to get screenshot
+     $client1->screenshot("screen1");
