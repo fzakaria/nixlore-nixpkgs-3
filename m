@@ -1,38 +1,39 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chipsec: 1.4.0 -> 1.4.1
-Date: Fri, 13 Sep 2019 12:43:40 +0000
-Message-ID: <68659.patch.f25e86411c57@nixpkgs.nixlore.dev>
-In-Reply-To: <68659@nixpkgs.nixlore.dev>
-References: <68659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httplz: Fix build with openssl_1_0_2
+Date: Fri, 13 Sep 2019 13:04:50 +0000
+Message-ID: <68660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68659/commits/f25e86411c57d8e364b6b22137224a7a9f4b6616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68660
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/chipsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The rust crate dependency that wraps OpenSSL doesn't support the Openssl
+1.1.
 
-diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
-index f403aaaf687a..7b4c8cf68eb8 100644
---- a/pkgs/tools/security/chipsec/default.nix
-+++ b/pkgs/tools/security/chipsec/default.nix
-@@ -2,13 +2,13 @@
- , kernel ? null, withDriver ? false }:
- pythonPackages.buildPythonApplication rec {
-   name = "chipsec-${version}";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "chipsec";
-     repo = "chipsec";
-     rev = version;
--    sha256 = "09ipr0vls1l2wln4z3dc9vx0zp63ps3dxkwlpm9rqqbpg7qq6lrp";
-+    sha256 = "043gf21zygvrzvvkwv5xxpcv3ryj5m8klkgyhq0lnh6k594qrg77";
-   };
- 
-   nativeBuildInputs = [
+Serves my local directory fine on NixOS unstable with `./result/bin/httplz`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @bbigras
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68660
+base-commit: 08d556c0e8590a2aabd321c3b7b4f40ae6ea1f92
