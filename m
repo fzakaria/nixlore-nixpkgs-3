@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afterburn: init at 4.6.0
-Date: Fri, 13 Sep 2019 18:29:22 +0000
-Message-ID: <68680.r288181748@nixpkgs.nixlore.dev>
-In-Reply-To: <68680@nixpkgs.nixlore.dev>
-References: <68680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.dyndnsc: init at 0.5.1
+Date: Fri, 13 Sep 2019 18:29:48 +0000
+Message-ID: <68663.rc324315480@nixpkgs.nixlore.dev>
+In-Reply-To: <68663.r288181953@nixpkgs.nixlore.dev>
+References: <68663@nixpkgs.nixlore.dev> <68663.r288181953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68680#pullrequestreview-288181748
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68663#discussion_r324315480
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/dyndnsc/default.nix b/pkgs/development/python-modules/dyndnsc/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      --replace "bottle==" "bottle>="
+> +
+> +    # skip test that needs internet
+> +    substituteInPlace dyndnsc/tests/detector/test_dnswanip.py \
+> +      --replace "def test_dnswanip_detector_ipv4" "@pytest.mark.skip"$'\n'"    def test_dnswanip_detector_ipv4"
+> +  '';
+> +
+> +  buildInputs = [ pytestrunner ];
 
-`nix-review` passes on NixOS
-diff LGTM (few suggestions above)
-binary works
-leaf package
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+nativeBuildInputs
