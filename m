@@ -1,17 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubernetes: add generic builder and kops stable versions
-Date: Fri, 13 Sep 2019 08:03:50 +0000
-Message-ID: <66496.c531141569@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2019 08:23:12 +0000
+Message-ID: <66496.c531147431@nixpkgs.nixlore.dev>
 In-Reply-To: <66496@nixpkgs.nixlore.dev>
 References: <66496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-531141569
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66496#issuecomment-531147431
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb agreed, will join the discussion, but it is more related to nixos module as i can see.
+I agree that this PR is at least tangential to the module discussion, but I don't want to accidentally imply that the module supports the versions of kubernetes in nixpkgs proper if we decide to keep on only supporting a single version. It might just require a bit more documentation.
 
-I still think this pull request is unrelated to other developments as it is just improvement to package multiple versions of kubernetes. I'm just unaware if latest version from this pull requests works with fixes that @johanot implemented? I will have time during the weekend to test it out.
+That said, now that I've been sort of forced to think about it, I am opposed to this PR in its entirety and think we should only keep the latest version in nixpkgs. If users have specific needs for older software, they can go ahead and override as needed.
