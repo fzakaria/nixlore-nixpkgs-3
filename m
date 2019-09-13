@@ -1,18 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `No module named 'pkg_resources'` when importing Z3
-Date: Fri, 13 Sep 2019 17:38:36 +0000
-Message-ID: <68606.c531327221@nixpkgs.nixlore.dev>
-In-Reply-To: <68606@nixpkgs.nixlore.dev>
-References: <68606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swipl: 8.1.4 -> 8.1.13
+Date: Fri, 13 Sep 2019 17:39:55 +0000
+Message-ID: <68675.c531327630@nixpkgs.nixlore.dev>
+In-Reply-To: <68675@nixpkgs.nixlore.dev>
+References: <68675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68606#issuecomment-531327221
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68675#issuecomment-531327630
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+nix-review:
 ```
-nix-shell -p python3 python3Packages.z3
+3 package failed to build:
+ape apeClex pakcs
 ```
-This is *not* a supported way of working, and indeed fails often for bindings. Always use `python.withPackages` or `python.buildEnv`.
