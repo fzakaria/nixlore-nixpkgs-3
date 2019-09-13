@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_qarte:_use_qt5=E2=80=99s_mkDerivation_and_an_ot?= =?utf-8?q?her_fix?=
-Date: Thu, 12 Sep 2019 15:31:18 +0000
-Message-ID: <67544.merged.1568302278@nixpkgs.nixlore.dev>
-In-Reply-To: <67544@nixpkgs.nixlore.dev>
-References: <67544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipsec: 1.3.7 -> 1.4.0
+Date: Fri, 13 Sep 2019 11:20:03 +0000
+Message-ID: <67414.merged.1568373603@nixpkgs.nixlore.dev>
+In-Reply-To: <67414@nixpkgs.nixlore.dev>
+References: <67414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67544
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67414
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf759337fa315416fc8304c256243b824954e86f.
+Merged into master as 63b645f3d830a963971accf176a1896e3de68904.
