@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.09 edition
-Date: Fri, 13 Sep 2019 19:18:54 +0000
-Message-ID: <68361.c531359701@nixpkgs.nixlore.dev>
-In-Reply-To: <68361@nixpkgs.nixlore.dev>
-References: <68361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.0.3 -> 0.0.9
+Date: Fri, 13 Sep 2019 19:30:47 +0000
+Message-ID: <68451.c531363310@nixpkgs.nixlore.dev>
+In-Reply-To: <68451@nixpkgs.nixlore.dev>
+References: <68451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-531359701
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68451#issuecomment-531363310
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed xmonad test in 2442103bb79
+Should we close in favor of https://github.com/NixOS/nixpkgs/pull/68668?
