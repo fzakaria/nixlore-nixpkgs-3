@@ -1,32 +1,37 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] parity-beta: 2.6.2 -> 2.6.3
-Date: Fri, 13 Sep 2019 16:48:53 +0000
-Message-ID: <68686.patch.5bb10d56e64a@nixpkgs.nixlore.dev>
-In-Reply-To: <68686@nixpkgs.nixlore.dev>
-References: <68686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.astropy: Disable tests
+Date: Fri, 13 Sep 2019 16:55:39 +0000
+Message-ID: <68687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68686/commits/5bb10d56e64a67a613787e770e275504832cc8ae
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68687
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/parity/beta.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+A ton of tests fail and it's not obvious to me how to fix them.
+Adding bleach to checkInputs fixes a tiny number of them, though.
 
-diff --git a/pkgs/applications/blockchains/parity/beta.nix b/pkgs/applications/blockchains/parity/beta.nix
-index a6d4660dff11..ec4b8c8ef583 100644
---- a/pkgs/applications/blockchains/parity/beta.nix
-+++ b/pkgs/applications/blockchains/parity/beta.nix
-@@ -1,6 +1,6 @@
- let
--  version     = "2.6.2";
--  sha256      = "1j4249m5k3bi7di0wq6fm64zv3nlpgmg4hr5hnn94fyc09nz9n1r";
--  cargoSha256 = "1wr0i54zc3l6n0x6cvlq9zfy3bw9w5fcvdz4vmyym9r1nkvk31s7";
-+  version     = "2.6.3";
-+  sha256      = "1sk2l00si230qrc414drj6gw3sk64ym090xq10qbzzbix8yb8fzq";
-+  cargoSha256 = "1q6cbms7j1h726bvq38npxkjkmz14b5ir9c4z7pb0jcy7gkplyxx";
- in
-   import ./parity.nix { inherit version sha256 cargoSha256; }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @kentjames
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68687
+base-commit: 1e117cf7b1b6873000731b0e69de3701b78f843f
