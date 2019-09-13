@@ -1,60 +1,41 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-sync-readme: init at 1.0
-Date: Fri, 13 Sep 2019 15:26:26 +0000
-Message-ID: <68670.patch.b38f39fc0019@nixpkgs.nixlore.dev>
-In-Reply-To: <68670@nixpkgs.nixlore.dev>
-References: <68670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networking.nix: make /etc/netgroup empty
+Date: Fri, 13 Sep 2019 15:39:46 +0000
+Message-ID: <68671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68670/commits/b38f39fc0019e8180c3e6c3fc93094c789be31f9
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68671
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-sync-readme/default.nix  | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/tools/rust/cargo-sync-readme/default.nix
+nscd complains when we say to cache /etc/netgroup but it doesn’t
+actually exist. To silence these (apparently harmless) warning, just
+make /etc/netgroup empty on activation.
 
-diff --git a/pkgs/development/tools/rust/cargo-sync-readme/default.nix b/pkgs/development/tools/rust/cargo-sync-readme/default.nix
-new file mode 100644
-index 000000000000..f42868826d55
---- /dev/null
-+++ b/pkgs/development/tools/rust/cargo-sync-readme/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-sync-readme";
-+  version = "1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "phaazon";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1c38q87fyfmj6nlwdpavb1xxpi26ncywkgqcwbvblad15c6ydcyc";
-+  };
-+
-+  cargoSha256 = "1x15q6wv5278hm3ns2wmw4i8602g35y1jyv1b8wa5i4dnh52dj83";
-+
-+  meta = with stdenv.lib; {
-+    description = "A cargo plugin that generates a Markdown section in your README based on your Rust documentation";
-+    homepage = "https://github.com/phaazon/cargo-sync-readme";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ b4dm4n ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8344ae403194..1c36ae953e9d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9397,6 +9397,7 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
-   cargo-sweep = callPackage ../development/tools/rust/cargo-sweep { };
-+  cargo-sync-readme = callPackage ../development/tools/rust/cargo-sync-readme {};
-   cargo-udeps = callPackage ../development/tools/rust/cargo-udeps {
-     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
-   };
+Fixes #68603
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68671
+base-commit: a4bea6db8b428309b1e8d33087b778625fac4dfb
