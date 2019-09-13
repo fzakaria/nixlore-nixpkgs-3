@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin 8.5.4 no longer available from mirrors
-Date: Fri, 13 Sep 2019 09:14:19 +0000
-Message-ID: <68546.c531164254@nixpkgs.nixlore.dev>
-In-Reply-To: <68546@nixpkgs.nixlore.dev>
-References: <68546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wmic-bin: add at 0.5.0
+Date: Fri, 13 Sep 2019 09:52:26 +0000
+Message-ID: <68340.merged.1568368346@nixpkgs.nixlore.dev>
+In-Reply-To: <68340@nixpkgs.nixlore.dev>
+References: <68340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68546#issuecomment-531164254
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68340
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem of disappearing source could be alleviated by re-enabling Hydra builds for tor-browser-bundle-bin; then source tarballs should be mirrored to tarballs.nixos.org.
+Merged into master as e6bb0a70b7be4b16cbcc851bbfa0d50b15f72f36.
