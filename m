@@ -1,15 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Fri, 13 Sep 2019 14:46:35 +0000
-Message-ID: <68608.c531266513@nixpkgs.nixlore.dev>
-In-Reply-To: <68608@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/mumble: update test to use systemd-journal
+Date: Fri, 13 Sep 2019 14:47:59 +0000
+Message-ID: <68666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-531266513
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68666
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @domenkozar @vcunat @NixOS/infra as we need the [jobset](https://hydra.nixos.org/jobset/nixpkgs/gnome#tabs-configuration) reconfigured with `gnome-3.34` as the target branch.
+###### Motivation for this change
+#68361
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68666
+base-commit: f595f28d5563284b3418ff83e0f8d3fe5b88472e
