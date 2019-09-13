@@ -1,37 +1,37 @@
-From: "danme" <danme@users.noreply.github.com>
+From: "danme" <daniel@menke-online.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuk: 1.0.4 -> 1.2.14
-Date: Fri, 13 Sep 2019 17:02:26 +0000
-Message-ID: <68688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuk: 1.0.4 -> 1.2.14
+Date: Fri, 13 Sep 2019 17:02:27 +0000
+Message-ID: <68688.patch.5aa5fd4657bc@nixpkgs.nixlore.dev>
+In-Reply-To: <68688@nixpkgs.nixlore.dev>
+References: <68688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68688/commits/5aa5fd4657bc41eea6917e551cddc830f277b09d
 X-GitHub-Login: danme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#68361 build error
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68688
-base-commit: 39ee74629cf552b17f25fc5d21c42e5a2de26b4d
+ pkgs/misc/gnuk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/gnuk/default.nix b/pkgs/misc/gnuk/default.nix
+index 4597fa40390d..afef861c0dc4 100644
+--- a/pkgs/misc/gnuk/default.nix
++++ b/pkgs/misc/gnuk/default.nix
+@@ -1,11 +1,11 @@
+ { callPackage, fetchgit, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+-  version = "1.0.4";
++  version = "1.2.14";
+ 
+   src = fetchgit {
+     url = "git://git.gniibe.org/gnuk/gnuk.git";
+-    rev = "93867d0c8b90c485f9832c0047c3a2e17a029aca";
+-    sha256 = "0ah2gc772kdq7gdwpqwdmfh5nzbx2wgpk5ljnhwc4i3mrkafdiih";
++    rev = "177ef67edfa2306c2a369a037362385c354083e1";
++    sha256 = "16wa3xsaq4r8caw6c24hnv4j78bklacix4in2y66j35h68ggr3j1";
+   };
+ })
