@@ -1,15 +1,33 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: disable LuaJIT support on aarch64 [ZHF 19.93]
-Date: Fri, 13 Sep 2019 12:34:46 +0000
-Message-ID: <68653.c531219664@nixpkgs.nixlore.dev>
-In-Reply-To: <68653@nixpkgs.nixlore.dev>
-References: <68653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mojave-gtk-theme: 2019-05-21 -> 2019-09-09
+Date: Fri, 13 Sep 2019 12:42:01 +0000
+Message-ID: <68658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68653#issuecomment-531219664
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68658
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In theory luajit can be enabled for i686 as well, but I surprising, if someone use rspamd in production on i686
+###### Motivation for this change
+
+Update to version [2019-09-09](https://github.com/vinceliuice/Mojave-gtk-theme/releases/tag/2019-09-09)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68658
+base-commit: e0b945b166638d65f6ba660c6eb8ec98da47e3ae
