@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing LibLUV dependency for most recent neovim versions
-Date: Thu, 12 Sep 2019 16:03:23 +0000
-Message-ID: <64400.c530893833@nixpkgs.nixlore.dev>
-In-Reply-To: <64400@nixpkgs.nixlore.dev>
-References: <64400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow NetworkManager and wireless together
+Date: Fri, 13 Sep 2019 11:18:14 +0000
+Message-ID: <64364.merged.1568373494@nixpkgs.nixlore.dev>
+In-Reply-To: <64364@nixpkgs.nixlore.dev>
+References: <64364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400#issuecomment-530893833
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64364
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2 or 3 days ago, libvterm deps got updated so neovim 0.4 will need that libvterm https://github.com/teto/home/blob/4f4a3bc8a2bdd69bcbd2e3f78bcd72e8addd771d/config/nixpkgs/overlays/neovim.nix#L155 as well
+Merged into master as 7782ffb89a0e6704e7994b877af2d7beb420db7c.
