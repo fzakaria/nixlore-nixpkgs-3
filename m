@@ -1,56 +1,26 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libglvnd: 1.0.0 -> 1.2.0
-Date: Fri, 13 Sep 2019 22:39:14 +0000
-Message-ID: <68712.patch.a9e51fac5dee@nixpkgs.nixlore.dev>
-In-Reply-To: <68712@nixpkgs.nixlore.dev>
-References: <68712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radicale: Fix runtime
+Date: Fri, 13 Sep 2019 23:00:11 +0000
+Message-ID: <68713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68712/commits/a9e51fac5deee270b1ad4c44b01a61f66f5be9da
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68713
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libglvnd/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+Needed pkg_resources module, which apparently comes from setuptools
+according to https://stackoverflow.com/a/10538412/6605742
 
-diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
-index b976c9c36b83..3d8272273a0b 100644
---- a/pkgs/development/libraries/libglvnd/default.nix
-+++ b/pkgs/development/libraries/libglvnd/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libglvnd";
--  version = "1.0.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "libglvnd";
-     rev = "v${version}";
--    sha256 = "1a126lzhd2f04zr3rvdl6814lfl0j077spi5dsf2alghgykn5iif";
-+    sha256 = "1hyywwjsmvsd7di603f7iznjlccqlc7yvz0j59gax7bljm9wb6ni";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig python2 addOpenGLRunpath ];
-@@ -32,17 +32,6 @@ stdenv.mkDerivation rec {
-   # Indirectly: https://bugs.freedesktop.org/show_bug.cgi?id=35268
-   configureFlags  = stdenv.lib.optional stdenv.hostPlatform.isMusl "--disable-tls";
- 
--  # Upstream patch fixing use of libdl, should be in next release.
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/NVIDIA/libglvnd/commit/0177ade40262e31a80608a8e8e52d3da7163dccf.patch";
--      sha256 = "1rnz5jw2gvx4i1lcp0k85jz9xgr3dgzsd583m2dlxkaf2a09j89d";
--    })
--  ] ++ stdenv.lib.optional stdenv.isDarwin
--    (fetchpatch {
--      url = "https://github.com/NVIDIA/libglvnd/commit/294ccb2f49107432567e116e13efac586580a4cc.patch";
--      sha256 = "01339wg27cypv93221rhk3885vxbsg8kvbfyia77jmjdcnwrdwm2";
--    });
-   outputs = [ "out" "dev" ];
- 
-   # Set RUNPATH so that libGLX can find driver libraries in /run/opengl-driver(-32)/lib.
+###### Motivation for this change
+Fixes radicale and therefore the NixOS test as well for #68361 
+
+###### Things done
+
+- [x] Ran the NixOS test successfully
+- [x] Run the radicale binary, which now doesn't throw a `pkg_resourceS` error anymore
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68713
+base-commit: 0c457cb348c66abfc26abbbccc2b42d78f52d458
