@@ -1,15 +1,15 @@
-From: "werner291" <werner291@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 5.2 fails to build with broadcom_sta
-Date: Fri, 13 Sep 2019 12:14:34 +0000
-Message-ID: <68656.c531213571@nixpkgs.nixlore.dev>
-In-Reply-To: <68656@nixpkgs.nixlore.dev>
-References: <68656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manuskript: fix build and use wrapQtApp
+Date: Fri, 13 Sep 2019 12:23:25 +0000
+Message-ID: <68585.c531216411@nixpkgs.nixlore.dev>
+In-Reply-To: <68585@nixpkgs.nixlore.dev>
+References: <68585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68656#issuecomment-531213571
-X-GitHub-Login: werner291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68585#issuecomment-531216411
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related to/duplicate of #35323? I'm on 19.03 though.
+@GrahamcOfBorg build manuskript
