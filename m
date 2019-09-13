@@ -1,53 +1,36 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ants: use itk 4.x
-Date: Fri, 13 Sep 2019 10:38:36 +0000
-Message-ID: <68643.patch.f6182da2c6fb@nixpkgs.nixlore.dev>
-In-Reply-To: <68643@nixpkgs.nixlore.dev>
-References: <68643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netdata: 1.17.0 -> 1.17.1
+Date: Fri, 13 Sep 2019 10:44:25 +0000
+Message-ID: <68644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68643/commits/f6182da2c6fb089cc8723e3f0a1c88be65112db9
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68644
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/ants/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Changelog: https://github.com/netdata/netdata/releases/tag/v1.17.1
 
-diff --git a/pkgs/applications/science/biology/ants/default.nix b/pkgs/applications/science/biology/ants/default.nix
-index 834d2497e8df..6e1a2a3407ee 100644
---- a/pkgs/applications/science/biology/ants/default.nix
-+++ b/pkgs/applications/science/biology/ants/default.nix
-@@ -1,9 +1,8 @@
--{ stdenv, fetchFromGitHub, fetchpatch, cmake, makeWrapper, itk, vtk }:
-+{ stdenv, fetchFromGitHub, fetchpatch, cmake, makeWrapper, itk4, vtk }:
- 
- stdenv.mkDerivation rec {
--  _name    = "ANTs";
--  _version = "2.2.0";
--  name  = "${_name}-${_version}";
-+  pname    = "ANTs";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner  = "ANTsX";
-@@ -21,7 +20,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [ cmake makeWrapper ];
--  buildInputs = [ itk vtk ];
-+  buildInputs = [ itk4 vtk ];
- 
-   cmakeFlags = [ "-DANTS_SUPERBUILD=FALSE" "-DUSE_VTK=TRUE" ];
- 
-@@ -34,7 +33,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/ANTxS/ANTs;
-+    homepage = https://github.com/ANTsX/ANTs;
-     description = "Advanced normalization toolkit for medical image registration and other processing";
-     maintainers = with maintainers; [ bcdarwin ];
-     platforms = platforms.unix;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68644
+base-commit: 23d7d7c366095246e3bacb6388278c9d041ff6b3
