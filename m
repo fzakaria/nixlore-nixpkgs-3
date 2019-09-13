@@ -1,41 +1,37 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] zathura: 0.3.4 -> 0.3.5
-Date: Fri, 13 Sep 2019 21:21:31 +0000
-Message-ID: <68706.patch.f5615df04199@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] llpp: 30 -> 31
+Date: Fri, 13 Sep 2019 21:21:32 +0000
+Message-ID: <68706.patch.edfdea86131e@nixpkgs.nixlore.dev>
 In-Reply-To: <68706@nixpkgs.nixlore.dev>
 References: <68706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68706/commits/f5615df04199f52b45aea768bb6cbb3b37f8c576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68706/commits/edfdea86131ea7bee7d7672205bc54f6067f8a8f
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to fix issues with the new mupdf
 ---
- pkgs/applications/misc/zathura/pdf-mupdf/default.nix | 4 ++--
+ pkgs/applications/misc/llpp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-index 2ebc640d683d..d8c1364d3957 100644
---- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-+++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-@@ -2,7 +2,7 @@
- , pkgconfig, zathura_core, cairo , gtk-mac-integration, girara, mupdf }:
+diff --git a/pkgs/applications/misc/llpp/default.nix b/pkgs/applications/misc/llpp/default.nix
+index c66ef21416be..2c2acb6a7434 100644
+--- a/pkgs/applications/misc/llpp/default.nix
++++ b/pkgs/applications/misc/llpp/default.nix
+@@ -5,12 +5,12 @@ assert lib.versionAtLeast (lib.getVersion ocaml) "4.07";
  
  stdenv.mkDerivation rec {
--  version = "0.3.4";
-+  version = "0.3.5";
-   pname = "zathura-pdf-mupdf";
+   pname = "llpp";
+-  version = "30";
++  version = "31";
  
-   # pwmt.org server was down at the time of last update
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     owner = "pwmt";
-     repo = "zathura-pdf-mupdf";
-     rev = version;
--    sha256 = "1m4w4jrybpjmx6pi33a5saxzmfd8rrym2k13jpd1fv543s17d9dy";
-+    sha256 = "0wb46hllykbi30ir69s8s23mihivqn13mgfdzawbsn2a21p8y4zl";
+   src = fetchgit {
+     url = "git://repo.or.cz/llpp.git";
+     rev = "v${version}";
+-    sha256 = "0iilpzf12hs0zky58j55l4y5dvzv7fc53nsrg324n9vka92mppvd";
++    sha256 = "14ibsm1zzxfidjajcj30b5m9in10q3817izahsjvkmryrvvn6qsg";
+     fetchSubmodules = false;
    };
  
-   nativeBuildInputs = [ meson ninja pkgconfig ];
