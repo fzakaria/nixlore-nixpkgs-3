@@ -1,16 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocrmypdf: 8.2.3 -> 9.0.3
-Date: Fri, 13 Sep 2019 19:18:00 +0000
-Message-ID: <68697.c531359465@nixpkgs.nixlore.dev>
-In-Reply-To: <68697@nixpkgs.nixlore.dev>
-References: <68697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba4Full: fix build
+Date: Fri, 13 Sep 2019 19:20:32 +0000
+Message-ID: <68698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68697#issuecomment-531359465
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68698
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you propagate `pillow` also?
-* https://github.com/jbarlow83/OCRmyPDF/blob/a1a7b973e9d92caac78f044117b7a9602cd39bb4/requirements/main.txt#L9
+
+###### Motivation for this change
+#68361
+
+###### Things done
+
+The pkgconfig requirements for glusterfs-api were not satisfied without
+uuid, resulting in Waf not setting the correct API version for glusterfs
+during the build and consequently incompatible function calls in samba.
+This adds libuuid to satisfy the requirements.
+I also reformatted the file a bit.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68698
+base-commit: c1fae7ccc89cc5c499118f4d3641aad284e36552
