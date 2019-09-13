@@ -1,15 +1,36 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Use openssl 1.1 by default
-Date: Sun, 01 Sep 2019 00:09:36 +0000
-Message-ID: <22357.c526874585@nixpkgs.nixlore.dev>
-In-Reply-To: <22357@nixpkgs.nixlore.dev>
-References: <22357@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell with `jre` pulls `jdk`
+Date: Fri, 13 Sep 2019 10:13:25 +0000
+Message-ID: <22140.c531182232@nixpkgs.nixlore.dev>
+In-Reply-To: <22140@nixpkgs.nixlore.dev>
+References: <22140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357#issuecomment-526874585
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22140#issuecomment-531182232
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes a segfault in `rtmpsink` in `gst-plugins-bad`, because `rtmpdump` depends on 1.0 while `gst-plugins-bad` depends on 1.1. See #67842 for a fix.
+Now on unstable `jre.out != jdk`.
+
+```
+> nix-build -A jre
+/nix/store/i339q77asyabl778krxsn8753b8ka7ch-openjdk-8u222-ga-jre
+> nix-build -A jdk
+/nix/store/slhhdgmb2jnr6wcx9yaf9hw7iw5y4kns-openjdk-8u222-ga
+```
+
+And the JDK has the JRE as a dependency, not the other way around:
+
+```
+> nix-store -q -qR $(nix-build -A jre) | grep jdk
+/nix/store/3wwrn9mrxbnajdknw781c34smxw24z3f-gnome-vfs-2.24.4
+/nix/store/i339q77asyabl778krxsn8753b8ka7ch-openjdk-8u222-ga-jre
+> nix-store -q -qR $(nix-build -A jdk) | grep jdk
+/nix/store/3wwrn9mrxbnajdknw781c34smxw24z3f-gnome-vfs-2.24.4
+/nix/store/i339q77asyabl778krxsn8753b8ka7ch-openjdk-8u222-ga-jre
+/nix/store/slhhdgmb2jnr6wcx9yaf9hw7iw5y4kns-openjdk-8u222-ga
+```
+
+So things seem fine, right?
