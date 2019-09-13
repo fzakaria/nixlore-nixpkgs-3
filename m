@@ -1,19 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to gnome-3.34
-Date: Fri, 13 Sep 2019 14:23:36 +0000
-Message-ID: <68318.c531257000@nixpkgs.nixlore.dev>
-In-Reply-To: <68318@nixpkgs.nixlore.dev>
-References: <68318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: exclude all makeScope attributes from splicedPackagesWithXorg
+Date: Fri, 13 Sep 2019 14:37:47 +0000
+Message-ID: <68525.c531262644@nixpkgs.nixlore.dev>
+In-Reply-To: <68525@nixpkgs.nixlore.dev>
+References: <68525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68318#issuecomment-531257000
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68525#issuecomment-531262644
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwupd 1.3 was [released](https://github.com/fwupd/fwupd/commit/67ad8d0d223978c334cd192a3b4a0a282d22273b) and GNOME Firmware is now considered stable.
+Can we do
 
-Release announcement: https://blogs.gnome.org/hughsie/2019/09/13/gnome-firmware-3-34-0-release/
+```nix
+ makeScope = newScope: f:
+   let rawSet = f self; 
+       self = rawSet // { 
+         newScope = scope: newScope (self // scope); 
+         callPackage = self.newScope {}; 
+         overrideScope = g: lib.warn 
+           "`overrideScope` (from `lib.makeScope`) is deprecated. Do `overrideScope' (self: super: { … })` instead of `overrideScope (super: self: { … })`. All other overrides have the parameters in that order, including other definitions of `overrideScope`. This was the only definition violating the pattern." 
+           (makeScope newScope (lib.fixedPoints.extends (lib.flip g) f)); 
+         overrideScope' = g: makeScope newScope (lib.fixedPoints.extends g f); 
+         packages = f;
+         include rawSet;
+       }; 
+   in self; 
+```
+and then do
+```nix
+splicedPackagesWithXorg = splicedPackages // splicedPackages.xorg.rawSet;
+````
 
-Branch with unstable version: https://github.com/jtojnar/nixpkgs/tree/gnome-firmware-updater
+Yes, `fix f = f (fix f)`, but I am concerned that if the fixed point doesn't exist, then `packages self` will lead to more confusing errors than `rawSet`.
