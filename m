@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ike: fix broken build
-Date: Fri, 13 Sep 2019 18:42:12 +0000
-Message-ID: <68611.c531348091@nixpkgs.nixlore.dev>
-In-Reply-To: <68611@nixpkgs.nixlore.dev>
-References: <68611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-du: 0.3.0 -> master
+Date: Fri, 13 Sep 2019 18:42:35 +0000
+Message-ID: <68694.c531348229@nixpkgs.nixlore.dev>
+In-Reply-To: <68694@nixpkgs.nixlore.dev>
+References: <68694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68611#issuecomment-531348091
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68694#issuecomment-531348229
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in b00a9bfeb59ca3935620ff506ad94ab71e651165
+The problem is that I don't have a way to test darwin build except travis.
