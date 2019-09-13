@@ -1,21 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: Expose pname & version in meta
-Date: Fri, 13 Sep 2019 00:26:09 +0000
-Message-ID: <68620.c531055348@nixpkgs.nixlore.dev>
-In-Reply-To: <68620@nixpkgs.nixlore.dev>
-References: <68620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twister: 0.9.34 -> unstable-2019-08-19
+Date: Fri, 13 Sep 2019 00:42:51 +0000
+Message-ID: <68622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68620#issuecomment-531055348
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68622
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If `pname` is not set then it is not a project (in repology's sense and also with the meaning that `name` does not contain project name and/or version)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/68361
 
-As fair as I know, we do not have formally defined semantics for `pname`.
+###### Things done
 
-> Would it be correct to extract `pname` and `version` from `name`s like "CVE-2017-6827+CVE-2017-6828+CVE-2017-6832+CVE-2017-6835+CVE-2017-6837.patch", "unit-user-.service", "ntfs-3g_ntfsprogs-2017.3.23.tgz" or "daemon.conf" ?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Those derivations would not be listed by `nix-env`. Which makes me wonder how does `nix-env` which attributes are packages and which are not.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68622
+base-commit: 83aa6f5d7f540a088e79941e103bd85a2f0114af
