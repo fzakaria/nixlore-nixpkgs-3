@@ -1,21 +1,15 @@
-From: "lutnos" <lutnos@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot update to vault-1.2.2 on OSX
-Date: Fri, 13 Sep 2019 10:39:14 +0000
-Message-ID: <67995.c531189050@nixpkgs.nixlore.dev>
-In-Reply-To: <67995@nixpkgs.nixlore.dev>
-References: <67995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h11: add pytest5 compatability
+Date: Fri, 13 Sep 2019 13:57:10 +0000
+Message-ID: <67896.c531247355@nixpkgs.nixlore.dev>
+In-Reply-To: <67896@nixpkgs.nixlore.dev>
+References: <67896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67995#issuecomment-531189050
-X-GitHub-Login: lutnos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67896#issuecomment-531247355
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I note from https://blogs.apache.org/infra/entry/subversion-to-git-service-git on the 10th September that:
-
-> There will no longer be a git.apache.org  URL for git mirrors, to lessen the confusion with gitbox.apache.org.  Projects wishing to point to a git copy of their subversion repository should use their respective GitHub URLs. 
-
-So thrift at least must now be https://github.com/apache/thrift , I guess
-
-ATB
+fwiw I've been using this patch locally for the past week, given that it only touches one line of a test I think it should be pretty good to go!
