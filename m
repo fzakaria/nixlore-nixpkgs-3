@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.09 edition
-Date: Fri, 13 Sep 2019 18:43:58 +0000
-Message-ID: <68361.c531348673@nixpkgs.nixlore.dev>
-In-Reply-To: <68361@nixpkgs.nixlore.dev>
-References: <68361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: Add libsnark to stop build failures
+Date: Fri, 13 Sep 2019 18:46:41 +0000
+Message-ID: <68535.c531349575@nixpkgs.nixlore.dev>
+In-Reply-To: <68535@nixpkgs.nixlore.dev>
+References: <68535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-531348673
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68535#issuecomment-531349575
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the broken NixOS tests for the Hydra module: I can reproduce the timeout locally, so this appears to be an actual issue. Currently investigating why.
+> Tagging @worldofpeace for an ofborg build.
+
+ofborg is currently "out of order" so I'll QA this locally.
