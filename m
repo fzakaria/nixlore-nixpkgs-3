@@ -1,15 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "danme" <danme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arc-theme: 20190330 -> 20190910
-Date: Fri, 13 Sep 2019 13:36:28 +0000
-Message-ID: <68662.c531239724@nixpkgs.nixlore.dev>
-In-Reply-To: <68662@nixpkgs.nixlore.dev>
-References: <68662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] csvkit: fix failing test
+Date: Fri, 13 Sep 2019 13:42:31 +0000
+Message-ID: <68664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68662#issuecomment-531239724
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68664
+X-GitHub-Login: danme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/65779
+
+###### Motivation for this change
+
+#68361 fix csvkit build failure
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68664
+base-commit: 08d556c0e8590a2aabd321c3b7b4f40ae6ea1f92
