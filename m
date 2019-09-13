@@ -1,21 +1,25 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove newline in PS1
-Date: Fri, 13 Sep 2019 15:11:34 +0000
-Message-ID: <68599.c531276841@nixpkgs.nixlore.dev>
-In-Reply-To: <68599@nixpkgs.nixlore.dev>
-References: <68599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sambaMaster: remove outdated package
+Date: Fri, 13 Sep 2019 15:19:28 +0000
+Message-ID: <68669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68599#issuecomment-531276841
-X-GitHub-Login: NilsIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68669
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there _is_ a reason to have it, which is that commands that don't terminate their output with a newline don't mess up the prompt.
+###### Motivation for this change
+#68361
 
-While messing up all other commands.
+The package was once used because it included unreleased features, but is now outdated and serves no purpose.
 
-The thing is that this is non standard. NixOS (from what I know) is the only distro that does this. Also I'm pretty sure that in Ubuntu, commands that finish without newlines aren't messed up, how do they do it?
+###### Things done
 
-EDIT: Ubuntu doesn't fix it (and no one has ever complained about it)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68669
+base-commit: cca5cb5a0288352208a4b1f46008aa3ccb7aeccd
