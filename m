@@ -1,29 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.dyndnsc: init at 0.5.1
-Date: Fri, 13 Sep 2019 18:23:50 +0000
-Message-ID: <68663.rc324313033@nixpkgs.nixlore.dev>
-In-Reply-To: <68663.patch.1a91aa819471@nixpkgs.nixlore.dev>
-References: <68663@nixpkgs.nixlore.dev> <68663.patch.1a91aa819471@nixpkgs.nixlore.dev>
+Subject: gitlab module permission denied after upgrade
+Date: Fri, 13 Sep 2019 18:26:52 +0000
+Message-ID: <68696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68663#discussion_r324313033
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68696
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/daemonocle/default.nix b/pkgs/development/python-modules/daemonocle/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ click psutil ];
-> +
-> +  meta = with lib; {
-> +    homepage = "http://github.com/jnrbsn/daemonocle";
-> +    description = "A Python library for creating super fancy Unix daemons";
-> +    license = license.mit;
+**Describe the bug**
+#66274 breaks existing GitLab installations.
+In a 19.03 GitLab installation, in the state directory…
+  * `/gitlab_shell_secret` is owned by root and writable by only root
+  * `/config/secrets.yml` and `/config/database.yml` are linked to the nix store
 
-```suggestion
-    license = licenses.mit;
-```
+The new startup script from #66274 attempts to write all of these files, but has insufficient permissions because it is running as `gitlab` and the two ymls are read only.
+
+In order to upgrade, you have to:
+* `chown gitlab:gitlab /gitlab_shell_secret`
+* `rm /config/database.yml`
+* `rm /config/secrets.yml`
+
+This change should be backwards compatible or the migration path should be documented.
+
+cc @talyz @flokli 
+
+Great work by the way, my store does not have any secrets anymore :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68696
