@@ -1,23 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "danme" <danme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking.nix: make /etc/netgroup empty
-Date: Fri, 13 Sep 2019 15:55:45 +0000
-Message-ID: <68671.rc324258915@nixpkgs.nixlore.dev>
-In-Reply-To: <68671.patch.a3ab66c56ee2@nixpkgs.nixlore.dev>
-References: <68671@nixpkgs.nixlore.dev> <68671.patch.a3ab66c56ee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] giv: removed
+Date: Fri, 13 Sep 2019 15:56:57 +0000
+Message-ID: <68676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68671#discussion_r324258915
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68676
+X-GitHub-Login: danme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
-> @@ -37,6 +37,10 @@ in
->    ###### implementation
->  
->    config = mkIf cfg.enable {
-> +    system.activationScripts.netgroup = ''
-> +      touch /etc/netgroup
 
-`systemd.tmpfiles.rules` is preferred here. If we ever want to manage this file or a user would it not be better to use `environment.etc."netgroup"`?
+###### Motivation for this change
+
+Because of a build error dropped for 19.09 (#68361).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68676
+base-commit: a4bea6db8b428309b1e8d33087b778625fac4dfb
