@@ -1,20 +1,17 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "evelant" <evelant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
-Date: Fri, 13 Sep 2019 14:57:46 +0000
-Message-ID: <30391.c531271197@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2019 15:06:27 +0000
+Message-ID: <30391.c531274772@nixpkgs.nixlore.dev>
 In-Reply-To: <30391@nixpkgs.nixlore.dev>
 References: <30391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-531271197
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-531274772
+X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's just not systemd without genie. Create init.rc scripts and you'll have the same as having systemd. This would be a bit more challenging for several obvious reasons. But it's doable.
+I don't pretend to understand enough about linux, wsl, and systemd to know if this is useful, but there's a long thread about systemd on WSL2 here that might have some useful information
 
-This would be the way to go IMHO, this isn't specific to WSL:
-
-https://github.com/NixOS/nixpkgs/issues/26067
-https://github.com/NixOS/nixpkgs/issues/26850
+https://github.com/microsoft/WSL/issues/994
