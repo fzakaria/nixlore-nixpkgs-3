@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mudlet: 4.0.3 -> 4.1.2
-Date: Fri, 13 Sep 2019 11:41:15 +0000
-Message-ID: <68586.c531204803@nixpkgs.nixlore.dev>
-In-Reply-To: <68586@nixpkgs.nixlore.dev>
-References: <68586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasabiwallet: 1.1.6 -> 1.1.8
+Date: Fri, 13 Sep 2019 11:43:41 +0000
+Message-ID: <68639.c531205374@nixpkgs.nixlore.dev>
+In-Reply-To: <68639@nixpkgs.nixlore.dev>
+References: <68639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68586#issuecomment-531204803
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68639#issuecomment-531205374
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mudlet
-
-EDIT: No dice. Checked locally that it builds instead.
+Thank you, build, tested.
