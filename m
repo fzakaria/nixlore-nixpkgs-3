@@ -1,39 +1,59 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add b4dm4n
-Date: Fri, 13 Sep 2019 13:35:58 +0000
-Message-ID: <68663.patch.615b3a32f81d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.daemonocle: init at 1.0.1
+Date: Fri, 13 Sep 2019 13:35:59 +0000
+Message-ID: <68663.patch.1a91aa819471@nixpkgs.nixlore.dev>
 In-Reply-To: <68663@nixpkgs.nixlore.dev>
 References: <68663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68663/commits/615b3a32f81dde460f83ddecfa3e31f295eeb9ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68663/commits/1a91aa819471faf4b36b7e991b247bb395592f20
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/daemonocle/default.nix     | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/daemonocle/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f28161573dd0..0d30597dcd62 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -692,6 +692,16 @@
-     githubId = 135230;
-     name = "Aycan iRiCAN";
-   };
-+  b4dm4n = {
-+    email = "fabianm88@gmail.com";
-+    github = "B4dM4n";
-+    githubId = 448169;
-+    name = "Fabian Möller";
-+    keys = [{
-+      longkeyid = "rsa4096/0x754B5C0963C42C5";
-+      fingerprint = "6309 E212 29D4 DA30 AF24  BDED 754B 5C09 63C4 2C50";
-+    }];
+diff --git a/pkgs/development/python-modules/daemonocle/default.nix b/pkgs/development/python-modules/daemonocle/default.nix
+new file mode 100644
+index 000000000000..a5b1e105cb7e
+--- /dev/null
++++ b/pkgs/development/python-modules/daemonocle/default.nix
+@@ -0,0 +1,20 @@
++{ lib, buildPythonPackage, fetchPypi, click, psutil }:
++
++buildPythonPackage rec {
++  pname = "daemonocle";
++  version = "1.0.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0s5b9llh3975ix60sxcgjiq0wr5sii4as5hqk8m31433bzaliz58";
 +  };
-   babariviere = {
-     email = "babariviere@protonmail.com";
-     github = "babariviere";
++
++  propagatedBuildInputs = [ click psutil ];
++
++  meta = with lib; {
++    homepage = "http://github.com/jnrbsn/daemonocle";
++    description = "A Python library for creating super fancy Unix daemons";
++    license = licenses.mit;
++    maintainers = with maintainers; [ b4dm4n ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 96885a83ebb4..bed6f3de5122 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -489,6 +489,8 @@ in {
+ 
+   curio = callPackage ../development/python-modules/curio { };
+ 
++  daemonocle = callPackage ../development/python-modules/daemonocle { };
++
+   dendropy = callPackage ../development/python-modules/dendropy { };
+ 
+   dependency-injector = callPackage ../development/python-modules/dependency-injector { };
