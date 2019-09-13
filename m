@@ -1,22 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 6.1.4 -> 6.2.0
-Date: Fri, 13 Sep 2019 06:18:36 +0000
-Message-ID: <68619.r287828582@nixpkgs.nixlore.dev>
-In-Reply-To: <68619@nixpkgs.nixlore.dev>
-References: <68619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: Expose pname & version in meta
+Date: Fri, 13 Sep 2019 06:20:28 +0000
+Message-ID: <68620.c531113716@nixpkgs.nixlore.dev>
+In-Reply-To: <68620@nixpkgs.nixlore.dev>
+References: <68620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68619#pullrequestreview-287828582
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68620#issuecomment-531113716
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>And things like `auto-patchelf-hook` are not filtered out. Weirdly, Repology [ignores it](https://repology.org/projects/?search=auto-patchelf-hook), even though I did not see any relevant ignore rule.
 
-`nix-review` passes on NixOS
-diff LGTM
-executable seems to work
-leaf package
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Given the attention to version availability, a completely unique name without version might be enough to ignore by default.
