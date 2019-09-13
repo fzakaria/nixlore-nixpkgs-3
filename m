@@ -1,37 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icr: compile against openssl 1.0.2
-Date: Fri, 13 Sep 2019 08:44:33 +0000
-Message-ID: <68633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icr: compile against openssl 1.0.2
+Date: Fri, 13 Sep 2019 08:44:34 +0000
+Message-ID: <68633.patch.c7b50f715dbf@nixpkgs.nixlore.dev>
+In-Reply-To: <68633@nixpkgs.nixlore.dev>
+References: <68633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68633/commits/c7b50f715dbfcf07a243f2d46a3844f29adb3e57
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Doesn't support openssl 1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68633
-base-commit: 7858f5add55de2dec5d61faa6ee57834bfba7234
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca37025f7f31..f2706444f379 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7469,7 +7469,9 @@ in
+     crystal
+     crystal2nix;
+ 
+-  icr = callPackage ../development/tools/icr {};
++  icr = callPackage ../development/tools/icr {
++    openssl = openssl_1_0_2;
++  };
+ 
+   scry = callPackage ../development/tools/scry {};
+ 
