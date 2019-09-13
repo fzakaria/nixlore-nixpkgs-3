@@ -1,51 +1,45 @@
-From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: experimental 0.17.52 -> 0.17.68
-Date: Fri, 13 Sep 2019 21:07:36 +0000
-Message-ID: <68704.patch.209733c3d6d5@nixpkgs.nixlore.dev>
-In-Reply-To: <68704@nixpkgs.nixlore.dev>
-References: <68704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k2pdfopt: Fix build and clean up
+Date: Fri, 13 Sep 2019 21:16:46 +0000
+Message-ID: <68705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68704/commits/209733c3d6d506466710cb005f0dadce54ca9423
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68705
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index 40df1b83cbc9..fccd3f623d47 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, makeWrapper
--, alsaLib, libX11, libXcursor, libXinerama, libXrandr, libXi, libGL
-+, alsaLib, libX11, libXcursor, libXinerama, libXrandr, libXi, libGL, libpulseaudio
- , factorio-utils
- , releaseType
- , mods ? []
-@@ -53,11 +53,11 @@ let
-     x86_64-linux = let bdist = bdistForArch { inUrl = "linux64"; inTar = "x64"; }; in {
-       alpha = {
-         stable        = bdist { sha256 = "0b4hbpdcrh5hgip9q5dkmw22p66lcdhnr0kmb0w5dw6yi7fnxxh0"; version = "0.16.51"; withAuth = true; };
--        experimental  = bdist { sha256 = "1q66chnxsdlaz1bj3al62iikyxvknj1vkwh5bcc46favy4wpqpzz"; version = "0.17.52"; withAuth = true; };
-+        experimental  = bdist { sha256 = "02ipf6qhdkix5zh0n6xbr34ixk96cy0gjzr3a4n7niga6adiqqw3"; version = "0.17.68"; withAuth = true; };
-       };
-       headless = {
-         stable        = bdist { sha256 = "0zrnpg2js0ysvx9y50h3gajldk16mv02dvrwnkazh5kzr1d9zc3c"; version = "0.16.51"; };
--        experimental  = bdist { sha256 = "03nv0qagv5pmqqbisf0hq6cb5rg2ih37lzkvcxihnnw72r78li94"; version = "0.17.52"; };
-+        experimental  = bdist { sha256 = "11gf7ii5lg1g8ln7za2jmg8mikjlrf2dprr7mcww8c3r977fmq1v"; version = "0.17.68"; };
-       };
-       demo = {
-         stable        = bdist { sha256 = "0zf61z8937yd8pyrjrqdjgd0rjl7snwrm3xw86vv7s7p835san6a"; version = "0.16.51"; };
-@@ -185,6 +185,7 @@ let
-         libXrandr
-         libXi
-         libGL
-+        libpulseaudio
-       ];
- 
-       installPhase = base.installPhase + ''
+`k2pdfopt` was broken by the upgrade to `tesseract` 4.1.0.
+
+So, `k2pdfopt` is a pain to package. The upstream author included a bunch of directories like `tesseract_mod` which contain `.cpp` and `.h` files that are to be replaced in the source of the `tesseract` used to build `k2pdfopt`.
+
+This commit changes the way we do this by extracting those changes into a few patches we can then apply on top of those dependencies. This should hopefully be more robust to incremental changes in these dependencies--and if there are conflicts it should be easier to resolve. Moreover, packages like `leptonica` and `mupdf` have CVE patches quite often--so it'd be nice if `k2pdfopt` can get those automatically as well.
+
+This has been tested to build. I've also tried out `k2pdfopt` using the `tesseract` OCR engine on one of my example PDFs.
+
+ZHF #68361 (should cherry-pick cleanly onto release-19.09. I've also tested that build as well)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+CC @bosu (and myself)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68705
+base-commit: 51bf5f4b3fa2434cb3df5049340c20c3189c42ec
