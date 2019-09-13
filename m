@@ -1,61 +1,45 @@
-From: "Greg Roodt" <greg@canva.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbec: init at 0.7.5
-Date: Fri, 13 Sep 2019 23:41:41 +0000
-Message-ID: <68717.patch.a0f7cd09977a@nixpkgs.nixlore.dev>
-In-Reply-To: <68717@nixpkgs.nixlore.dev>
-References: <68717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgadmin: fix build
+Date: Fri, 13 Sep 2019 23:42:25 +0000
+Message-ID: <68718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68717/commits/a0f7cd09977a702eea411b411200d5272242ee9f
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68718
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/qbec/default.nix       | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/qbec/default.nix
+###### Motivation for this change
+ #68361
 
-diff --git a/pkgs/applications/networking/cluster/qbec/default.nix b/pkgs/applications/networking/cluster/qbec/default.nix
-new file mode 100644
-index 000000000000..9e578b9b333a
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/qbec/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "qbec";
-+  version = "0.7.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "splunk";
-+    repo = "qbec";
-+    rev = "v${version}";
-+    sha256 = "1q3rbxih4fn0zv8dni5dxb3pq840spplfy08x941najqfgflv9gb";
-+  };
-+
-+  modSha256 = "0s1brqvzm1ghhqb46aqfj0lpnaq76rav0hwwb82ccw8h7052y4jn";
-+
-+  meta = with lib; {
-+    description = "Configure kubernetes objects on multiple clusters using jsonnet https://qbec.io";
-+    homepage = https://github.com/splunk/qbec;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ groodt ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd67fe85526b..3587151c90a6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19601,6 +19601,8 @@ in
- 
-   qtcurve = libsForQt5.callPackage ../misc/themes/qtcurve {};
- 
-+  qbec = callPackage ../applications/networking/cluster/qbec { };
-+
-   rssguard = libsForQt5.callPackage ../applications/networking/feedreaders/rssguard { };
- 
-   scudcloud = callPackage ../applications/networking/instant-messengers/scudcloud { };
+depends on older version of openssl, there was a patch to fix the issue, but it looks like that depended on a series of other patches to get openssl_1_1  to build.
+
+Going to try and get pgadmin4 added
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/68718
+1 package were build:
+pgadmin
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68718
+base-commit: 3ddbe41f7951d4dba5f5c9ff6cbdd9337da2014e
