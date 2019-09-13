@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking.nix: make /etc/netgroup empty
-Date: Fri, 13 Sep 2019 16:13:29 +0000
-Message-ID: <68671.rc324265506@nixpkgs.nixlore.dev>
-In-Reply-To: <68671.rc324258915@nixpkgs.nixlore.dev>
-References: <68671@nixpkgs.nixlore.dev> <68671.rc324258915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfstests: 2018-04-11 -> 2019-09-08
+Date: Fri, 13 Sep 2019 16:13:33 +0000
+Message-ID: <68674.c531299561@nixpkgs.nixlore.dev>
+In-Reply-To: <68674@nixpkgs.nixlore.dev>
+References: <68674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68671#discussion_r324265506
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68674#issuecomment-531299561
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
-> @@ -37,6 +37,10 @@ in
->    ###### implementation
->  
->    config = mkIf cfg.enable {
-> +    system.activationScripts.netgroup = ''
-> +      touch /etc/netgroup
-
-Something like following should work too:
-
-```
-systemd.tmpfiles.rules = [ "f /etc/netgroup" ];
-```
+backported in 3dc028716a1386dd3576e2731dee8bfcdd36e77b
