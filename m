@@ -1,83 +1,58 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valum: 0.3.15 -> 0.3.16
-Date: Fri, 13 Sep 2019 07:18:28 +0000
-Message-ID: <68623.rc324062660@nixpkgs.nixlore.dev>
-In-Reply-To: <68623.patch.41f25ab57589@nixpkgs.nixlore.dev>
-References: <68623@nixpkgs.nixlore.dev> <68623.patch.41f25ab57589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: build some unfree packages locally
+Date: Fri, 13 Sep 2019 07:31:09 +0000
+Message-ID: <68627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68623#discussion_r324062660
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68627
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/valum/default.nix b/pkgs/development/web/valum/default.nix
-> @@ -3,13 +3,13 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "valum-framework";
->      repo = "valum";
->      rev = "v${version}";
-> -    sha256 = "1wk23aq5lxsqns58s4g9jrwx6wrk7k9hq9rg8jcs42rxn2pckaxw";
-> +    sha256 = "15lnk91gykm60rv31x3r1swp2bhzl3gwp12mf39smzi4bmf7h38f";
->    };
+###### Motivation for this change
 
-I would add mutliple outputs to clean up what gets place in the outpaths
-```suggestion
-  outputs = [ "out" "dev" "doc" ];
-```
-original:
-```
-$ tree ./results/valum/
-./results/valum/
-├── lib
-│   ├── libvalum-0.3.so
-│   ├── libvsgi-0.3.so
-│   ├── pkgconfig
-│   │   ├── valum-0.3.pc
-│   │   └── vsgi-0.3.pc
-│   └── vsgi-0.3
-│       └── servers
-│           ├── libvsgi-cgi.so
-│           ├── libvsgi-fastcgi.so
-│           ├── libvsgi-http.so
-│           ├── libvsgi-mock.so
-│           └── libvsgi-scgi.so
-└── share
-    └── doc
-        └── valum-0.3
-            └── api
-...
-10 directories, 462 files
-```
+Unfree packages aren't distributed by our binary cache due to legal
+reasons[1] and are usually a prebuilt binary that requires some patching.
+When using distributed builds[2], those are uploaded to another build
+machine as fixed-output derivations from `fetchurl` are built locally[3]
+which takes a certain amount of time and resources with almost no gain
+as the build process is trivial in contrast to the up/download to a
+remote builder.
 
-after:
-```
-$ tree ./result
-./result
-└── lib
-    ├── libvalum-0.3.so
-    ├── libvsgi-0.3.so
-    └── vsgi-0.3
-        └── servers
-            ├── libvsgi-cgi.so
-            ├── libvsgi-fastcgi.so
-            ├── libvsgi-http.so
-            ├── libvsgi-mock.so
-            └── libvsgi-scgi.so
+This is why I figured that at least some of the packages should be
+explicitly built locally, I've done something simlar for
+`citrix_workspace` already in the past[4].
 
-3 directories, 7 files
-```
-saves a bit on the closure size:
-```
-[nix-shell:/home/jon/.cache/nix-review/pr-68623]$ nix path-info -Sh ./results/valum
-/nix/store/av7kwpqz06p1ha5a50xb2j6gawx7hxin-valum-0.3.16          50.2M
-[nix-shell:/home/jon/.cache/nix-review/pr-68623]$ nix path-info -Sh ./result
-/nix/store/sm5fhchwwwxljv7z8fsfng4sn848098a-valum-0.3.16          48.3M
-[nix-shell:/home/jon/.cache/nix-review/pr-68623]$ nix path-info -Sh ./result-dev
-/nix/store/difq7pyy2k30bnmii3z07dgwr0f1013k-valum-0.3.16-dev      48.3M
-[nix-shell:/home/jon/.cache/nix-review/pr-68623]$ nix path-info -Sh ./result-doc
-/nix/store/8r44dqnndhjiz1pnmylv9mh61z786fw7-valum-0.3.16-doc       1.8M
-```
+The following packages are affected by this:
+
+* `idea.*` (excluding free derivatives)
+* `xmind`
+* `teamviewer`
+
+[1] https://nixos.wiki/wiki/FAQ/How_can_I_install_a_proprietary_or_unfree_package%3F#More_precision
+[2] https://nixos.wiki/wiki/Distributed_build
+[3] https://github.com/NixOS/nixpkgs/blob/267c8d6b2fea05bc811c8e2c2f4529b1436eeb9a/pkgs/build-support/fetchurl/default.nix#L95
+[4] 87f818d9b21b16b067048a6ee0178b782886f0f0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68627
+base-commit: 7858f5add55de2dec5d61faa6ee57834bfba7234
