@@ -1,47 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackage.pycurl2: fix build
-Date: Fri, 13 Sep 2019 19:29:23 +0000
-Message-ID: <68700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.0.3 -> 0.0.11
+Date: Fri, 13 Sep 2019 19:29:24 +0000
+Message-ID: <68668.r288210394@nixpkgs.nixlore.dev>
+In-Reply-To: <68668@nixpkgs.nixlore.dev>
+References: <68668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68700
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68668#pullrequestreview-288210394
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#68361
+Approved.
 
-fixing builds :)
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/68700
-1 package were build:
-python27Packages.pycurl2
-```
-```
-$ nix path-info -Sh ./results/python27Packages.pycurl2
-/nix/store/l9b7vs6n7g0x8w9pd8v1cyckqz4brxcd-python2.7-pycurl2-7.20.0      97.2M
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/68700
-base-commit: c1fae7ccc89cc5c499118f4d3641aad284e36552
+Reviewed-by: solson <solson@users.noreply.github.com>
