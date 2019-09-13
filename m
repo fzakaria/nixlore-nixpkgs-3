@@ -1,38 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netdata: 1.17.0 -> 1.17.1
-Date: Fri, 13 Sep 2019 10:44:26 +0000
-Message-ID: <68644.patch.67425aa31e30@nixpkgs.nixlore.dev>
-In-Reply-To: <68644@nixpkgs.nixlore.dev>
-References: <68644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valum: 0.3.15 -> 0.3.16
+Date: Fri, 13 Sep 2019 11:04:10 +0000
+Message-ID: <68623.rc324142452@nixpkgs.nixlore.dev>
+In-Reply-To: <68623.rc324062660@nixpkgs.nixlore.dev>
+References: <68623@nixpkgs.nixlore.dev> <68623.rc324062660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68644/commits/67425aa31e30b768b2679c40b5a2b3ea39d3e226
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68623#discussion_r324142452
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/netdata/netdata/releases/tag/v1.17.1
----
- pkgs/tools/system/netdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/web/valum/default.nix b/pkgs/development/web/valum/default.nix
+> @@ -3,13 +3,13 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "valum-framework";
+>      repo = "valum";
+>      rev = "v${version}";
+> -    sha256 = "1wk23aq5lxsqns58s4g9jrwx6wrk7k9hq9rg8jcs42rxn2pckaxw";
+> +    sha256 = "15lnk91gykm60rv31x3r1swp2bhzl3gwp12mf39smzi4bmf7h38f";
+>    };
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 30ebd4969dc5..7526a55d7ef9 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -12,12 +12,12 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "1.17.0";
-+  version = "1.17.1";
-   pname = "netdata";
- 
-   src = fetchurl {
-     url = "https://github.com/netdata/netdata/releases/download/v${version}/netdata-v${version}.tar.gz";
--    sha256 = "099xvndf5lql4ipwqhm38lpc65yicmpmkk3a7c2j4m48l3vqw9y6";
-+    sha256 = "0k49ms295b9icccvknyqyqlsy911h06c7h7aql5havcx5m5jxq7w";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+@jonringer does anything in nixpkgs use this that would then need adjusting? I'm mostly just focusing on ZHF at the moment and don't want to get too distracted improving the quality of broken packages. A good number of the broken packages have been broken for some time, implying they are older and didn't adhere today what is today known as best practice... so I can see spending so much time improving packages that I lose out on time to actually breakfix more packages. The benefit of merely fixing a broken package is that I don't need to weigh compatibility or functionality considerations too much. If the package compiles (and doesn't introduce security concerns) generally we're in a better state than "it doesn't build and I don't know why".
+
+I'd also like to specifically state that I always appreciate @jonringer and any input from you :smile: You are proposing a good change here, but I'm trying to blow through as many ZHF packages as I can during my lunch hour and after putting the kids to bed.
+
+If anyone uses `valum` I hope they will step up and maintain this package as the original author is long gone, so this is currently an orphan package. Alternatively, if you tell me you've tested this and are reasonably sure it won't cause problems I'm happy to hit `Apply suggestion` as I always trust the good word of @jonringer :+1:
