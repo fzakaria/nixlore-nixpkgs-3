@@ -1,39 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint: 0.11.0 -> 0.11.1
-Date: Fri, 13 Sep 2019 11:22:30 +0000
-Message-ID: <68646.patch.9a2e336c8a15@nixpkgs.nixlore.dev>
-In-Reply-To: <68646@nixpkgs.nixlore.dev>
-References: <68646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.exfat-nofuse: 2018-04-16 -> 2019-09-06
+Date: Fri, 13 Sep 2019 11:23:46 +0000
+Message-ID: <68647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68646/commits/9a2e336c8a1520542b368d6651faa473d6888c64
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68647
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wata727/tflint/releases/tag/v0.11.1
----
- pkgs/development/tools/analysis/tflint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
-index 7dca029d557e..8c47a8bc0697 100644
---- a/pkgs/development/tools/analysis/tflint/default.nix
-+++ b/pkgs/development/tools/analysis/tflint/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tflint";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "wata727";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0aff7ckl245cyjs2rbgczkqlp2x6g4g458p4li0k1agk3m9bbq35";
-+    sha256 = "0aw39xv6jpnhy201gp9jhz6cbz47k7qgxgcwsffak8janbk6bj2a";
-   };
- 
-   modSha256 = "1facqppgpmmz2j7j77fa3mnjv2nzjxz4ya6xvyvyy92ma0ybclgh";
+
+###### Motivation for this change
+
+Upstream repository is unmaintained since 2018, maintainership got taken
+over by AdrianBan ( https://github.com/dorimanx/exfat-nofuse/issues/145#issuecomment-528632096 )
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [N/A] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+that would be me, i guess
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68647
+base-commit: e795af387c68d957a21d2d6185439f5a1ef29b5c
