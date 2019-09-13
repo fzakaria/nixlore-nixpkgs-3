@@ -1,27 +1,47 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: elfutils-0.176 is broken on musl
-Date: Fri, 13 Sep 2019 19:24:22 +0000
-Message-ID: <68699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackage.pycurl2: fix build
+Date: Fri, 13 Sep 2019 19:29:23 +0000
+Message-ID: <68700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68699
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68700
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
+#68361
 
-https://hydra.nixos.org/build/100495889
+fixing builds :)
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 ```
-configure: WARNING: "libc does not have argp"
-checking for argp_parse in -largp... no
-configure: error: "no libargp found"
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/68700
+1 package were build:
+python27Packages.pycurl2
 ```
-
-Probably some patch around to run it. GHC now uses it by default.
+```
+$ nix path-info -Sh ./results/python27Packages.pycurl2
+/nix/store/l9b7vs6n7g0x8w9pd8v1cyckqz4brxcd-python2.7-pycurl2-7.20.0      97.2M
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/68699
+GitHub: https://github.com/NixOS/nixpkgs/pull/68700
+base-commit: c1fae7ccc89cc5c499118f4d3641aad284e36552
