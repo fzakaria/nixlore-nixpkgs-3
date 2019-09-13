@@ -1,30 +1,15 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.xapian: disable smoketests
-Date: Fri, 13 Sep 2019 22:30:16 +0000
-Message-ID: <68711.patch.24b364e0b552@nixpkgs.nixlore.dev>
-In-Reply-To: <68711@nixpkgs.nixlore.dev>
-References: <68711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.0.3 -> 0.0.11
+Date: Fri, 13 Sep 2019 22:34:01 +0000
+Message-ID: <68668.c531411420@nixpkgs.nixlore.dev>
+In-Reply-To: <68668@nixpkgs.nixlore.dev>
+References: <68668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68711/commits/24b364e0b55209f2261d56cb7caf44060646c5b9
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68668#issuecomment-531411420
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xapian/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/xapian/default.nix b/pkgs/development/python-modules/xapian/default.nix
-index c15f2682e63c..05c7fed589e1 100644
---- a/pkgs/development/python-modules/xapian/default.nix
-+++ b/pkgs/development/python-modules/xapian/default.nix
-@@ -30,7 +30,6 @@ buildPythonPackage rec {
-   doCheck = true;
- 
-   checkPhase = ''
--    ${python.interpreter} python${pythonSuffix}/smoketest.py
-     ${python.interpreter} python${pythonSuffix}/pythontest.py
-   '';
- 
+@GrahamcOfBorg build cue
