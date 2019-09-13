@@ -1,15 +1,17 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manuskript: fix build and use wrapQtApp
-Date: Fri, 13 Sep 2019 12:23:25 +0000
-Message-ID: <68585.c531216411@nixpkgs.nixlore.dev>
-In-Reply-To: <68585@nixpkgs.nixlore.dev>
-References: <68585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ants: fix build
+Date: Fri, 13 Sep 2019 12:25:37 +0000
+Message-ID: <68643.r287982713@nixpkgs.nixlore.dev>
+In-Reply-To: <68643@nixpkgs.nixlore.dev>
+References: <68643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68585#issuecomment-531216411
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68643#pullrequestreview-287982713
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build manuskript
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
