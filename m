@@ -1,10 +1,12 @@
-From: "hkjn" <hkjn@users.noreply.github.com>
+From: "Henrik Jonsson" <me@hkjn.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor-browser-bundle-bin: Drop github mirror
-Date: Fri, 13 Sep 2019 08:40:21 +0000
-Message-ID: <68632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser-bundle-bin: Drop github mirror
+Date: Fri, 13 Sep 2019 08:40:22 +0000
+Message-ID: <68632.patch.154c9a863dd8@nixpkgs.nixlore.dev>
+In-Reply-To: <68632@nixpkgs.nixlore.dev>
+References: <68632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68632/commits/154c9a863dd82431f8ee345c74976f26c81a0414
 X-GitHub-Login: hkjn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,27 +17,32 @@ The github.com mirror for tor-browser hasn't been updated since
 released version is 8.5.6):
 
 https://github.com/TheTorProject/gettorbrowser/releases/
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @offlinehacker @matejc @doublec @thoughtpolice @joachifm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68632
-base-commit: 7858f5add55de2dec5d61faa6ee57834bfba7234
+ .../browsers/tor-browser-bundle-bin/default.nix        | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index 739315917d43..563c0e751c84 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -95,18 +95,12 @@ let
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+-      urls = [
+-        "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+-        "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+-      ];
++      url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+       sha256 = "00r5k9bbfpv3s6shxqypl13psr1zz51xiyz3vmm4flhr2qa4ycsz";
+     };
+ 
+     i686-linux = fetchurl {
+-      urls = [
+-        "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+-        "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+-      ];
++      url = "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+       sha256 = "1nxvw5kiggfr4n5an436ass84cvwjviaa894kfm72yf2ls149f29";
+     };
+   };
