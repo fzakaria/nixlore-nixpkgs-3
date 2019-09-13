@@ -1,33 +1,37 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgadmin: fix build
-Date: Fri, 13 Sep 2019 23:42:26 +0000
-Message-ID: <68718.patch.16c55d22ccef@nixpkgs.nixlore.dev>
-In-Reply-To: <68718@nixpkgs.nixlore.dev>
-References: <68718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.lightgbm: fix build
+Date: Fri, 13 Sep 2019 23:49:33 +0000
+Message-ID: <68719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68718/commits/16c55d22ccef43d56eb4a555facd18c78ece6f25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68719
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+#68361
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd67fe85526b..57cb5c1b1d7b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24137,7 +24137,9 @@ in
- 
-   pgmanage = callPackage ../applications/misc/pgmanage { };
- 
--  pgadmin = callPackage ../applications/misc/pgadmin { };
-+  pgadmin = callPackage ../applications/misc/pgadmin {
-+    openssl = openssl_1_0_2;
-+  };
- 
-   pgf = pgf2;
- 
+fix build
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68719
+base-commit: 700cc56a0e7e1daf7410420ac66978ae3225fbb2
