@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valum: 0.3.15 -> 0.3.16
-Date: Fri, 13 Sep 2019 14:38:35 +0000
-Message-ID: <68623.rc324224800@nixpkgs.nixlore.dev>
-In-Reply-To: <68623.rc324062660@nixpkgs.nixlore.dev>
-References: <68623@nixpkgs.nixlore.dev> <68623.rc324062660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xflux-gui: 1.1.10 -> 1.2.0
+Date: Fri, 13 Sep 2019 14:43:14 +0000
+Message-ID: <68648.merged.1568385794@nixpkgs.nixlore.dev>
+In-Reply-To: <68648@nixpkgs.nixlore.dev>
+References: <68648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68623#discussion_r324224800
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68648
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/valum/default.nix b/pkgs/development/web/valum/default.nix
-> @@ -3,13 +3,13 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "valum-framework";
->      repo = "valum";
->      rev = "v${version}";
-> -    sha256 = "1wk23aq5lxsqns58s4g9jrwx6wrk7k9hq9rg8jcs42rxn2pckaxw";
-> +    sha256 = "15lnk91gykm60rv31x3r1swp2bhzl3gwp12mf39smzi4bmf7h38f";
->    };
-
-one step ahead of you buddy :)
+Merged into master as b19be78a93e2c3ca865f2cf20dc06f9f34c00034.
