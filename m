@@ -1,10 +1,12 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swipl: 8.1.4 -> 8.1.13
-Date: Fri, 13 Sep 2019 15:50:39 +0000
-Message-ID: <68675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swipl: 8.1.4 -> 8.1.13
+Date: Fri, 13 Sep 2019 15:50:40 +0000
+Message-ID: <68675.patch.6db7f181f78d@nixpkgs.nixlore.dev>
+In-Reply-To: <68675@nixpkgs.nixlore.dev>
+References: <68675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68675/commits/6db7f181f78df9a9a5086490be5e36374bbe0ec0
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 8.1.4 can no longer download SWI-Prolog packages (pack_list,
 pack_install, etc), rendering it much less useful.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @meditans
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68675
-base-commit: 962bfd3b139c11a3ef9d16b19eb3c01398af2011
+ pkgs/development/compilers/swi-prolog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
+index 9245e59553fe..009046f820d5 100644
+--- a/pkgs/development/compilers/swi-prolog/default.nix
++++ b/pkgs/development/compilers/swi-prolog/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ let
+-  version = "8.1.4";
++  version = "8.1.13";
+   packInstall = swiplPath: pack:
+     ''${swiplPath}/bin/swipl -g "pack_install(${pack}, [package_directory(\"${swiplPath}/lib/swipl/pack\"), silent(true), interactive(false)])." -t "halt."
+     '';
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   src = fetchgit {
+     url = "https://github.com/SWI-Prolog/swipl-devel";
+     rev = "V${version}";
+-    sha256 = "0qxa6f5dypwczxajlf0l736adbjb17cbak3qsh5g04hpv2bxm6dh";
++    sha256 = "05nbk5lxmbks012dbq10fvglm55ka430xfyyzsinm86zynxx6xfb";
+   };
+ 
+   buildInputs = [ cacert git cmake gmp readline openssl
