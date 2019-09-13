@@ -1,15 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitebox: 0.9.0 -> 0.16.0
-Date: Fri, 13 Sep 2019 17:10:33 +0000
-Message-ID: <68682.c531318048@nixpkgs.nixlore.dev>
-In-Reply-To: <68682@nixpkgs.nixlore.dev>
-References: <68682@nixpkgs.nixlore.dev>
+Subject: Re: tesseract does not compile anymore
+Date: Fri, 13 Sep 2019 17:17:44 +0000
+Message-ID: <68683.c531320391@nixpkgs.nixlore.dev>
+In-Reply-To: <68683@nixpkgs.nixlore.dev>
+References: <68683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68682#issuecomment-531318048
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68683#issuecomment-531320391
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be backported to the 19.09 release, because it's currently failing there.
+@tobiasBora This is a `k2pdfopt` specific issue. As far as I know, `tesseract` used elsewhere in nixpkgs is working.  `k2pdfopt` seems to require a bunch of changes to its dependencies in a way that is hard to maintain.  I'll try to fix it this weekend.
