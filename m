@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.7.0 -> 0.12.0
-Date: Fri, 13 Sep 2019 03:50:55 +0000
-Message-ID: <68438.c531087827@nixpkgs.nixlore.dev>
-In-Reply-To: <68438@nixpkgs.nixlore.dev>
-References: <68438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-cash: 4.0.7 -> 4.0.10
+Date: Fri, 13 Sep 2019 05:23:20 +0000
+Message-ID: <68385.merged.1568352200@nixpkgs.nixlore.dev>
+In-Reply-To: <68385@nixpkgs.nixlore.dev>
+References: <68385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68438#issuecomment-531087827
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68385
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it's not specific to golang for me either, I don't think. I'm on NixOS, by the way. Here's an example with renderizer: https://travis-ci.org/yurrriq/nur-packages/builds/572301956
+Merged into master as 7858f5add55de2dec5d61faa6ee57834bfba7234.
