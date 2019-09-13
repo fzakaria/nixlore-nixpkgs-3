@@ -1,42 +1,41 @@
 From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] swipl: 8.1.4 -> 8.1.13
-Date: Fri, 13 Sep 2019 15:50:40 +0000
-Message-ID: <68675.patch.6db7f181f78d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pakcs: 2.1.1 -> 2.1.2
+Date: Fri, 13 Sep 2019 15:50:41 +0000
+Message-ID: <68675.patch.00250fe6ba9c@nixpkgs.nixlore.dev>
 In-Reply-To: <68675@nixpkgs.nixlore.dev>
 References: <68675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68675/commits/6db7f181f78df9a9a5086490be5e36374bbe0ec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68675/commits/00250fe6ba9c44c52542adea9585e21a0591ec2d
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-8.1.4 can no longer download SWI-Prolog packages (pack_list,
-pack_install, etc), rendering it much less useful.
+packs 2.1.1 build has been observed to be broken by the upgrade of
+swiProlog to 8.1.13. Upgrading packs to 2.1.2 seems to resolve this
+issue.
 ---
- pkgs/development/compilers/swi-prolog/default.nix | 4 ++--
+ pkgs/development/compilers/pakcs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
-index 9245e59553fe..009046f820d5 100644
---- a/pkgs/development/compilers/swi-prolog/default.nix
-+++ b/pkgs/development/compilers/swi-prolog/default.nix
-@@ -7,7 +7,7 @@
- }:
+diff --git a/pkgs/development/compilers/pakcs/default.nix b/pkgs/development/compilers/pakcs/default.nix
+index a118e7ab73ba..479b0c286644 100644
+--- a/pkgs/development/compilers/pakcs/default.nix
++++ b/pkgs/development/compilers/pakcs/default.nix
+@@ -4,13 +4,13 @@
+ , curl, git, unzip, gnutar, coreutils, sqlite }:
  
  let
--  version = "8.1.4";
-+  version = "8.1.13";
-   packInstall = swiplPath: pack:
-     ''${swiplPath}/bin/swipl -g "pack_install(${pack}, [package_directory(\"${swiplPath}/lib/swipl/pack\"), silent(true), interactive(false)])." -t "halt."
-     '';
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
-   src = fetchgit {
-     url = "https://github.com/SWI-Prolog/swipl-devel";
-     rev = "V${version}";
--    sha256 = "0qxa6f5dypwczxajlf0l736adbjb17cbak3qsh5g04hpv2bxm6dh";
-+    sha256 = "05nbk5lxmbks012dbq10fvglm55ka430xfyyzsinm86zynxx6xfb";
+-  name = "pakcs-2.1.1";
++  name = "pakcs-2.1.2";
+ 
+   # Don't switch to development release without a reason, because its
+   # source updates without version bump. Prefer current release instead.
+   src = fetchurl {
+     url = "https://www.informatik.uni-kiel.de/~pakcs/download/${name}-src.tar.gz";
+-    sha256 = "112v9ynqfbbm4x770mcfrai9v5bh7c3zn7jka80pv6v4y65r778c";
++    sha256 = "00irjlyfh1888bnvrjg477jkfcxhd76ysh3jr13r3bx80bkih0cj";
    };
  
-   buildInputs = [ cacert git cmake gmp readline openssl
+   curry-frontend = (haskellPackages.override {
