@@ -1,59 +1,79 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.daemonocle: init at 1.0.1
-Date: Fri, 13 Sep 2019 13:35:59 +0000
-Message-ID: <68663.patch.1a91aa819471@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.dyndnsc: init at 0.5.1
+Date: Fri, 13 Sep 2019 13:36:00 +0000
+Message-ID: <68663.patch.26e98dd9ba01@nixpkgs.nixlore.dev>
 In-Reply-To: <68663@nixpkgs.nixlore.dev>
 References: <68663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68663/commits/1a91aa819471faf4b36b7e991b247bb395592f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68663/commits/26e98dd9ba0153dfba5341577e5d9052f174f194
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/daemonocle/default.nix     | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/daemonocle/default.nix
+ .../networking/dyndns/dyndnsc/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/networking/dyndns/dyndnsc/default.nix
 
-diff --git a/pkgs/development/python-modules/daemonocle/default.nix b/pkgs/development/python-modules/daemonocle/default.nix
+diff --git a/pkgs/applications/networking/dyndns/dyndnsc/default.nix b/pkgs/applications/networking/dyndns/dyndnsc/default.nix
 new file mode 100644
-index 000000000000..a5b1e105cb7e
+index 000000000000..510cbc59ad8d
 --- /dev/null
-+++ b/pkgs/development/python-modules/daemonocle/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, click, psutil }:
++++ b/pkgs/applications/networking/dyndns/dyndnsc/default.nix
+@@ -0,0 +1,40 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27, pytestrunner, setuptools, daemonocle, dnspython
++, netifaces, requests, bottle, pytest, ndg-httpsclient, ipy, mock }:
 +
 +buildPythonPackage rec {
-+  pname = "daemonocle";
-+  version = "1.0.1";
++  pname = "dyndnsc";
++  version = "0.5.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0s5b9llh3975ix60sxcgjiq0wr5sii4as5hqk8m31433bzaliz58";
++    sha256 = "1p8dgfhvks1bjvq8gww4yvi3g8fam2m5irirkf7xjhs8g38r8bjb";
 +  };
++  postPatch = ''
++    # loosen some dependency requirements
++    substituteInPlace setup.py \
++      --replace "pytest>=3.2.5,<5.0.0" "pytest>=3.2.5" \
++      --replace '"argparse",' "" \
++      --replace "bottle==" "bottle>="
 +
-+  propagatedBuildInputs = [ click psutil ];
++    # skip test that needs internet
++    substituteInPlace dyndnsc/tests/detector/test_dnswanip.py \
++      --replace "def test_dnswanip_detector_ipv4" "@pytest.mark.skip"$'\n'"    def test_dnswanip_detector_ipv4"
++  '';
++
++  nativeBuildInputs = [ pytestrunner ];
++
++  propagatedBuildInputs = [ daemonocle dnspython netifaces requests setuptools ]
++    ++ lib.optionals isPy27 [ ndg-httpsclient ipy ];
++
++  checkInputs = [ bottle pytest ] ++ lib.optional isPy27 mock;
++
++  # Some of the tests use localhost networking.
++  __darwinAllowLocalNetworking = true;
 +
 +  meta = with lib; {
-+    homepage = "http://github.com/jnrbsn/daemonocle";
-+    description = "A Python library for creating super fancy Unix daemons";
++    description = "Dynamic dns update client written in Python";
++    homepage = "https://github.com/infothrill/python-dyndnsc";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ b4dm4n ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96885a83ebb4..bed6f3de5122 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -489,6 +489,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a315698ccd95..827f56ee734b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2759,6 +2759,8 @@ in
  
-   curio = callPackage ../development/python-modules/curio { };
+   dvtm-unstable = callPackage ../tools/misc/dvtm/unstable.nix {};
  
-+  daemonocle = callPackage ../development/python-modules/daemonocle { };
++  dyndnsc = python3Packages.callPackage ../applications/networking/dyndns/dyndnsc { };
 +
-   dendropy = callPackage ../development/python-modules/dendropy { };
+   ecmtools = callPackage ../tools/cd-dvd/ecm-tools { };
  
-   dependency-injector = callPackage ../development/python-modules/dependency-injector { };
+   e2tools = callPackage ../tools/filesystems/e2tools { };
