@@ -1,91 +1,209 @@
 From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/azure: revamp, make it easy to do ongoing maintenance
-Date: Fri, 13 Sep 2019 09:21:15 +0000
-Message-ID: <62635.c531166394@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2019 13:46:20 +0000
+Message-ID: <62635.c531243320@nixpkgs.nixlore.dev>
 In-Reply-To: <62635@nixpkgs.nixlore.dev>
 References: <62635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62635#issuecomment-531166394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62635#issuecomment-531243320
 X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I replace `./az.sh` by `az` and `azcopy` by `azure-storage-azcopy`. I am not sure what to do about the unrecognised flag.
-
 ```
-sundials@sundials:~/nixpkgs/nixos/maintainers/scripts/azure$ azimage="$(group=nixos-user-vhds ./create-image.sh "${imagename}" "${source}")"
+sundials@sundials:~/nixpkgs/nixos/maintainers/scripts/azure$ azsigimage="$(group=nixos-user-vhds ./create-sig-image-version.sh "1.0.0" "${azimage}")"
 + set -euo pipefail
 + group=nixos-user-vhds
-+ size=50
-+ location=westus2
-+ diskname=nixos_1903_20190911_103149
++ sig_imageversion=1.0.0
 + shift
-+ source='https://md-mr3x0kwh0vs4.blob.core.windows.net/cl4lqwtjlfjz/abcd?sv=2017-04-17&sr=b&si=f23dad83-cb40-4e7d-8f58-2be43113a97a&sig=SWdIsY7GJTT08LFCqpOKMxLWRAHx6PBJDk1ibdI5Wkw%3D'
++ imageid='{
+  "id": "/subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds",
+  "location": "westus2",
+  "managedBy": null,
+  "name": "nixos-user-vhds",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": null,
+  "type": "Microsoft.Resources/resourceGroups"
+}
+{
+  "creationData": {
+    "createOption": "Upload",
+    "imageReference": null,
+    "sourceResourceId": null,
+    "sourceUri": null,
+    "storageAccountId": null
+  },
+  "diskIopsReadWrite": 240,
+  "diskMbpsReadWrite": 50,
+  "diskSizeGb": 50,
+  "diskState": "ActiveUpload",
+  "encryptionSettingsCollection": null,
+  "hyperVgeneration": "V1",
+  "id": "/subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds/providers/Microsoft.Compute/disks/nixos_1903_20190911_103149",
+  "location": "westus2",
+  "managedBy": null,
+  "name": "nixos_1903_20190911_103149",
+  "osType": null,
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nixos-user-vhds",
+  "sku": {
+    "name": "Premium_LRS",
+    "tier": "Premium"
+  },
+  "tags": {},
+  "timeCreated": "2019-09-13T08:41:56.078229+00:00",
+  "type": "Microsoft.Compute/disks",
+  "zones": null
+}
+INFO: Scanning...
+
+Job 37bf3682-4d04-5449-4917-2d9c4bda9de7 has started
+Log file is located at: /home/sundials/.azcopy/37bf3682-4d04-5449-4917-2d9c4bda9de7.log
+
+0 Done, 0 Failed, 1 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 335.4941                                
+
+
+Job 37bf3682-4d04-5449-4917-2d9c4bda9de7 summary
+Elapsed Time (Minutes): 18.7028
+Total Number Of Transfers: 1
+Number of Transfers Completed: 1
+Number of Transfers Failed: 0
+Number of Transfers Skipped: 0
+TotalBytesTransferred: 53687091712
+Final Job Status: Completed
+
+/subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds/providers/Microsoft.Compute/images/nixos_1903_20190911_103149'
 + shift
-+ az group create --name nixos-user-vhds --location westus2
-+ az disk create --resource-group nixos-user-vhds --name nixos_1903_20190911_103149 --size-gb 50 --for-upload true
-+ timeout=3600
-++ az disk grant-access --access-level Write --resource-group nixos-user-vhds --name nixos_1903_20190911_103149 --duration-in-seconds 3600
-++ jq -r .accessSas
-+ sasurl='https://md-impexp-lkfdfxjnc3dt.blob.core.windows.net/l2jtddx22vgj/abcd?sv=2017-04-17&sr=b&si=00dbabd0-4c83-459b-9ff7-d172a5a4cfe3&sig=tb42ljW6lVAzXWVcLsNM%2FYKXyFTFbzzhu6jB6FLELsc%3D'
-+ azure-storage-azcopy copy 'https://md-mr3x0kwh0vs4.blob.core.windows.net/cl4lqwtjlfjz/abcd?sv=2017-04-17&sr=b&si=f23dad83-cb40-4e7d-8f58-2be43113a97a&sig=SWdIsY7GJTT08LFCqpOKMxLWRAHx6PBJDk1ibdI5Wkw%3D' 'https://md-impexp-lkfdfxjnc3dt.blob.core.windows.net/l2jtddx22vgj/abcd?sv=2017-04-17&sr=b&si=00dbabd0-4c83-459b-9ff7-d172a5a4cfe3&sig=tb42ljW6lVAzXWVcLsNM%2FYKXyFTFbzzhu6jB6FLELsc%3D' --blob-type PageBlob
-Error: unknown flag: --blob-type
-Usage:
-  azcopy copy [source] [destination] [flags]
++ gallery=nixosvhds
++ publisher=nixos
++ offer=nixos
++ sku=nixos
++ sig_imagename=nixos
++ az group create -n nixos-user-vhds -l westus2
++ az sig create --resource-group nixos-user-vhds --gallery-name nixosvhds
++ az sig image-definition create --resource-group nixos-user-vhds --gallery-name nixosvhds --gallery-image nixos --publisher nixos --offer nixos --sku nixos --os-type linux
++ az sig image-version create --resource-group nixos-user-vhds --gallery-name nixosvhds --gallery-image-definition nixos --gallery-image-version 1.0.0 --target-regions WestCentralUS WestUS2 WestUS --replica-count 2 --managed-image '{
+  "id": "/subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds",
+  "location": "westus2",
+  "managedBy": null,
+  "name": "nixos-user-vhds",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": null,
+  "type": "Microsoft.Resources/resourceGroups"
+}
+{
+  "creationData": {
+    "createOption": "Upload",
+    "imageReference": null,
+    "sourceResourceId": null,
+    "sourceUri": null,
+    "storageAccountId": null
+  },
+  "diskIopsReadWrite": 240,
+  "diskMbpsReadWrite": 50,
+  "diskSizeGb": 50,
+  "diskState": "ActiveUpload",
+  "encryptionSettingsCollection": null,
+  "hyperVgeneration": "V1",
+  "id": "/subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds/providers/Microsoft.Compute/disks/nixos_1903_20190911_103149",
+  "location": "westus2",
+  "managedBy": null,
+  "name": "nixos_1903_20190911_103149",
+  "osType": null,
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nixos-user-vhds",
+  "sku": {
+    "name": "Premium_LRS",
+    "tier": "Premium"
+  },
+  "tags": {},
+  "timeCreated": "2019-09-13T08:41:56.078229+00:00",
+  "type": "Microsoft.Compute/disks",
+  "zones": null
+}
+INFO: Scanning...
 
-Aliases:
-  copy, cp, c
+Job 37bf3682-4d04-5449-4917-2d9c4bda9de7 has started
+Log file is located at: /home/sundials/.azcopy/37bf3682-4d04-5449-4917-2d9c4bda9de7.log
 
-Examples:
-Upload a single file:
-  - azcopy cp "/path/to/file.txt" "https://[account].blob.core.windows.net/[container]/[path/to/blob]?[SAS]"
-
-Upload a single file through piping(block blob only):
-  - cat "/path/to/file.txt" | azcopy cp "https://[account].blob.core.windows.net/[container]/[path/to/blob]?[SAS]"
-
-Upload an entire directory:
-  - azcopy cp "/path/to/dir" "https://[account].blob.core.windows.net/[container]/[path/to/directory]?[SAS]" --recursive=true
-
-Upload only files using wildcards:
-  - azcopy cp "/path/*foo/*bar/*.pdf" "https://[account].blob.core.windows.net/[container]/[path/to/directory]?[SAS]"
-
-Upload files and directories using wildcards:
-  - azcopy cp "/path/*foo/*bar*" "https://[account].blob.core.windows.net/[container]/[path/to/directory]?[SAS]" --recursive=true
-
-Download a single file:
-  - azcopy cp "https://[account].blob.core.windows.net/[container]/[path/to/blob]?[SAS]" "/path/to/file.txt"
-
-Download a single file through piping(blobs only):
-  - azcopy cp "https://[account].blob.core.windows.net/[container]/[path/to/blob]?[SAS]" > "/path/to/file.txt"
-
-Download an entire directory:
-  - azcopy cp "https://[account].blob.core.windows.net/[container]/[path/to/directory]?[SAS]" "/path/to/dir" --recursive=true
-
-Download files using wildcards:
-  - azcopy cp "https://[account].blob.core.windows.net/[container]/foo*?[SAS]" "/path/to/dir"
-
-Download files and directories using wildcards:
-  - azcopy cp "https://[account].blob.core.windows.net/[container]/foo*?[SAS]" "/path/to/dir" --recursive=true
+0 Done, 0 Failed, 1 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 335.4941                                
 
 
-Flags:
-      --block-blob-tier string        upload block blob to Azure Storage using this blob tier. (default "None")
-      --block-size uint32             use this block(chunk) size when uploading/downloading to/from Azure Storage.
-      --content-encoding string       upload to Azure Storage using this content encoding.
-      --content-type string           specifies content type of the file. Implies no-guess-mime-type.
-      --exclude string                exclude these files when copying. Support use of *.
-      --follow-symlinks               follow symbolic links when uploading from local file system.
-      --fromTo string                 optionally specifies the source destination combination. For Example: LocalBlob, BlobLocal, LocalBlobFS.
-  -h, --help                          help for copy
-      --log-level string              define the log verbosity for the log file, available levels: DEBUG, INFO, WARNING, ERROR, PANIC, and FATAL. (default "INFO")
-      --metadata string               upload to Azure Storage with these key-value pairs as metadata.
-      --no-guess-mime-type            this sets the content-type based on the extension of the file.
-      --overwrite                     overwrite the conflicting files/blobs at the destination if this flag is set to true. (default true)
-      --page-blob-tier string         upload page blob to Azure Storage using this blob tier. (default "None")
-      --preserve-last-modified-time   only available when destination is file system.
-      --recursive                     look into sub-directories recursively when uploading from local file system.
-      --with-snapshots                include the snapshots. Only valid when the source is blobs.
+Job 37bf3682-4d04-5449-4917-2d9c4bda9de7 summary
+Elapsed Time (Minutes): 18.7028
+Total Number Of Transfers: 1
+Number of Transfers Completed: 1
+Number of Transfers Failed: 0
+Number of Transfers Skipped: 0
+TotalBytesTransferred: 53687091712
+Final Job Status: Completed
+
+/subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds/providers/Microsoft.Compute/images/nixos_1903_20190911_103149'
+Id /subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds/providers/Microsoft.Compute/images/{
+  "id": "/subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds",
+  "location": "westus2",
+  "managedBy": null,
+  "name": "nixos-user-vhds",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": null,
+  "type": "Microsoft.Resources/resourceGroups"
+}
+{
+  "creationData": {
+    "createOption": "Upload",
+    "imageReference": null,
+    "sourceResourceId": null,
+    "sourceUri": null,
+    "storageAccountId": null
+  },
+  "diskIopsReadWrite": 240,
+  "diskMbpsReadWrite": 50,
+  "diskSizeGb": 50,
+  "diskState": "ActiveUpload",
+  "encryptionSettingsCollection": null,
+  "hyperVgeneration": "V1",
+  "id": "/subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds/providers/Microsoft.Compute/disks/nixos_1903_20190911_103149",
+  "location": "westus2",
+  "managedBy": null,
+  "name": "nixos_1903_20190911_103149",
+  "osType": null,
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nixos-user-vhds",
+  "sku": {
+    "name": "Premium_LRS",
+    "tier": "Premium"
+  },
+  "tags": {},
+  "timeCreated": "2019-09-13T08:41:56.078229+00:00",
+  "type": "Microsoft.Compute/disks",
+  "zones": null
+}
+INFO: Scanning...
+
+Job 37bf3682-4d04-5449-4917-2d9c4bda9de7 has started
+Log file is located at: /home/sundials/.azcopy/37bf3682-4d04-5449-4917-2d9c4bda9de7.log
+
+0 Done, 0 Failed, 1 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 335.4941                                
+
+
+Job 37bf3682-4d04-5449-4917-2d9c4bda9de7 summary
+Elapsed Time (Minutes): 18.7028
+Total Number Of Transfers: 1
+Number of Transfers Completed: 1
+Number of Transfers Failed: 0
+Number of Transfers Skipped: 0
+TotalBytesTransferred: 53687091712
+Final Job Status: Completed
+
+/subscriptions/9ea70aed-5274-4570-acd6-7066d8382e36/resourceGroups/nixos-user-vhds/providers/Microsoft.Compute/images/nixos_1903_20190911_103149 is not a valid resource reference.
+sundials@sundials:~/nixpkgs/nixos/maintainers/scripts/azure$ 
 
 ```
