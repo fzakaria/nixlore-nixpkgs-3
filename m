@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.h11: fixing build
-Date: Fri, 13 Sep 2019 08:47:45 +0000
-Message-ID: <68617.closed.1568364465@nixpkgs.nixlore.dev>
-In-Reply-To: <68617@nixpkgs.nixlore.dev>
-References: <68617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lesspass-cli: fix broken build
+Date: Fri, 13 Sep 2019 08:49:29 +0000
+Message-ID: <68612.c531155820@nixpkgs.nixlore.dev>
+In-Reply-To: <68612@nixpkgs.nixlore.dev>
+References: <68612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68617
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68612#issuecomment-531155820
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+But isn't `repo` already set to `lesspass`? (It seems as Hydra is under a heavy load these days, so the build appears to be older :) )
