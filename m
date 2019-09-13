@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmic-bin: add at 0.5.0
-Date: Fri, 13 Sep 2019 09:52:26 +0000
-Message-ID: <68340.merged.1568368346@nixpkgs.nixlore.dev>
-In-Reply-To: <68340@nixpkgs.nixlore.dev>
-References: <68340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.49.1 -> 1.49.2
+Date: Fri, 13 Sep 2019 10:58:42 +0000
+Message-ID: <68331.merged.1568372322@nixpkgs.nixlore.dev>
+In-Reply-To: <68331@nixpkgs.nixlore.dev>
+References: <68331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68340
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68331
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6bb0a70b7be4b16cbcc851bbfa0d50b15f72f36.
+Merged into master as 67590338ef8802a4524d122eea06b02856f263cd.
