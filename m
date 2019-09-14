@@ -1,52 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modemmanager: 1.10.0 -> 1.10.4
-Date: Sat, 14 Sep 2019 03:56:52 +0000
-Message-ID: <68762.patch.2182157f31fb@nixpkgs.nixlore.dev>
-In-Reply-To: <68762@nixpkgs.nixlore.dev>
-References: <68762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spidermonkey_1.8.5: use gcc7
+Date: Sat, 14 Sep 2019 04:01:37 +0000
+Message-ID: <68763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68762/commits/2182157f31fb87fee13f5fc93c0decacbedcf5a0
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68763
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update dbus-sys-dir to not use deprecated directory.
+###### Motivation for this change
 
-https://gitlab.freedesktop.org/mobile-broadband/ModemManager/blob/1.10.4/NEWS
-https://gitlab.freedesktop.org/mobile-broadband/ModemManager/blob/1.10.2/NEWS
+Fixes spidermonkey 1.8.5 that isn't supported on newer gcc versions.
 
-Co-authored-by: worldofpeace <worldofpeace@protonmail.ch>
+Related to #68361
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- pkgs/tools/networking/modem-manager/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-index b2644d0c2a49..dd4a1be9e71e 100644
---- a/pkgs/tools/networking/modem-manager/default.nix
-+++ b/pkgs/tools/networking/modem-manager/default.nix
-@@ -3,12 +3,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "modem-manager";
--  version = "1.10.0";
-+  version = "1.10.4";
- 
-   package = "ModemManager";
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
--    sha256 = "1qkfnxqvaraz1npahqvm5xc73mbxxic8msnsjmlwkni5c2ckj3zx";
-+    sha256 = "0w6wdj9dh7zwhzl68775h1ni6zcgvss524dp17kph50zpas6nmgs";
-   };
- 
-   nativeBuildInputs = [ vala gobject-introspection gettext pkgconfig ];
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--with-polkit"
-     "--with-udev-base-dir=${placeholder "out"}/lib/udev"
--    "--with-dbus-sys-dir=${placeholder "out"}/etc/dbus-1/system.d"
-+    "--with-dbus-sys-dir=${placeholder "out"}/share/dbus-1/system.d"
-     "--with-systemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
+GitHub: https://github.com/NixOS/nixpkgs/pull/68763
+base-commit: 5cda3f0a5c23b1b34fd9982a051e9055efbe9935
