@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agave: 10 -> 14
-Date: Sat, 14 Sep 2019 18:15:05 +0000
-Message-ID: <68746.merged.1568484905@nixpkgs.nixlore.dev>
-In-Reply-To: <68746@nixpkgs.nixlore.dev>
-References: <68746@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 75: ffmpeg-4.2: 1 advisory
+Date: Sat, 14 Sep 2019 18:15:38 +0000
+Message-ID: <68561.closed.1568484938@nixpkgs.nixlore.dev>
+In-Reply-To: <68561@nixpkgs.nixlore.dev>
+References: <68561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68746
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68561
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da9869e5d2d19fafba32aadaaeea21b8a6dc0535.
+Closed.
