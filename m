@@ -1,40 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.cheroot: fix tests
-Date: Sat, 14 Sep 2019 18:47:41 +0000
-Message-ID: <68812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.cheroot: fix tests
+Date: Sat, 14 Sep 2019 18:47:42 +0000
+Message-ID: <68812.patch.9a88d2c82725@nixpkgs.nixlore.dev>
+In-Reply-To: <68812@nixpkgs.nixlore.dev>
+References: <68812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68812/commits/9a88d2c8272547a39179a311164dc3a9ad539464
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-#68361
-
-fixing packages :)
-
-it seems that some of the tls tests were asserting against non-stable api's and the new openssl version no longer is compatible with how it was inspecting state.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68812
-base-commit: a715aa7073c683cb791763b88f7e9af43a276963
+ pkgs/development/python-modules/cheroot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
+index 8c55c3ac8bbb..591bb0fbe377 100644
+--- a/pkgs/development/python-modules/cheroot/default.nix
++++ b/pkgs/development/python-modules/cheroot/default.nix
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   checkPhase = ''
+     substituteInPlace pytest.ini --replace "--doctest-modules" "" --replace "-n auto" ""
+     ${lib.optionalString (pythonAtLeast "3.7") "sed -i '/warnings/,+2d' pytest.ini"}
+-    pytest ${lib.optionalString stdenv.isDarwin "--deselect=cheroot/test/test_ssl.py::test_http_over_https_error --deselect=cheroot/test/test_server.py::test_bind_addr_unix"}
++    pytest -k 'not tls' ${lib.optionalString stdenv.isDarwin "--deselect=cheroot/test/test_ssl.py::test_http_over_https_error --deselect=cheroot/test/test_server.py::test_bind_addr_unix"}
+   '';
+ 
+   meta = with lib; {
