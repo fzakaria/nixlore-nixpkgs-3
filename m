@@ -1,37 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bdf2psf: fix /usr/share -> /share, and don't install env-vars
-Date: Sat, 14 Sep 2019 03:10:51 +0000
-Message-ID: <68747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bdf2psf: fix /usr/share -> /share, and don't install env-vars
+Date: Sat, 14 Sep 2019 03:10:52 +0000
+Message-ID: <68747.patch.c99f686a9317@nixpkgs.nixlore.dev>
+In-Reply-To: <68747@nixpkgs.nixlore.dev>
+References: <68747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68747/commits/c99f686a9317c7c628e3ec12e4fc70105d7b0714
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 (instead install what we want directly)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68747
-base-commit: a412701c8de181777558677b16be0bfed6eba519
+ pkgs/tools/misc/bdf2psf/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
+index 2f326a1d6ac7..6309587fd52f 100644
+--- a/pkgs/tools/misc/bdf2psf/default.nix
++++ b/pkgs/tools/misc/bdf2psf/default.nix
+@@ -17,8 +17,7 @@ stdenv.mkDerivation rec {
+   unpackPhase = "dpkg-deb -x $src .";
+   installPhase = "
+     substituteInPlace usr/bin/bdf2psf --replace /usr/bin/perl ${perl}/bin/perl
+-    mv usr/bin .
+-    cp -r . $out
++    mv usr $out
+   ";
+ 
+   meta = with stdenv.lib; {
