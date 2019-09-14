@@ -1,37 +1,32 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.webtest: fix darwin build
-Date: Sat, 14 Sep 2019 11:48:19 +0000
-Message-ID: <68783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.webtest: fix darwin build
+Date: Sat, 14 Sep 2019 11:48:20 +0000
+Message-ID: <68783.patch.155a0a07f4bf@nixpkgs.nixlore.dev>
+In-Reply-To: <68783@nixpkgs.nixlore.dev>
+References: <68783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68783/commits/155a0a07f4bfd570afff41495f55110c23387ecf
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix `python2Packages.webtest` and ` python3Packages.webtest` build on darwin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68783
-base-commit: ad333743a87484f935244be5f785040b0f90ea45
+ pkgs/development/python-modules/webtest/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/webtest/default.nix b/pkgs/development/python-modules/webtest/default.nix
+index d8482872bc34..f3d60253ae47 100644
+--- a/pkgs/development/python-modules/webtest/default.nix
++++ b/pkgs/development/python-modules/webtest/default.nix
+@@ -30,6 +30,9 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ nose mock PasteDeploy wsgiproxy2 pyquery ];
+ 
++  # Some of the tests use localhost networking.
++  __darwinAllowLocalNetworking = true;
++
+   meta = with stdenv.lib; {
+     description = "Helper to test WSGI applications";
+     homepage = https://webtest.readthedocs.org/en/latest/;
