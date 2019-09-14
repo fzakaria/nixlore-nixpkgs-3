@@ -1,26 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitlab: Fix state directory permissions, clean up initializers directory
-Date: Sat, 14 Sep 2019 11:32:18 +0000
-Message-ID: <68721.rc324421775@nixpkgs.nixlore.dev>
-In-Reply-To: <68721.rc324418406@nixpkgs.nixlore.dev>
-References: <68721@nixpkgs.nixlore.dev> <68721.rc324418406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mojave-gtk-theme: 2019-05-21 -> 2019-09-09
+Date: Sat, 14 Sep 2019 11:37:17 +0000
+Message-ID: <68658.merged.1568461037@nixpkgs.nixlore.dev>
+In-Reply-To: <68658@nixpkgs.nixlore.dev>
+References: <68658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68721#discussion_r324421775
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68658
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -774,6 +775,10 @@ in {
->  
->            ${pkgs.openssl}/bin/openssl rand -hex 32 > ${cfg.statePath}/gitlab_shell_secret
->  
-> +          if [[ -h '${cfg.statePath}/config/database.yml' ]]; then
-> +            rm '${cfg.statePath}/config/database.yml'
-> +          fi
-> +
->            ${if cfg.databasePasswordFile != null then ''
-
-No problem :)
+Merged into master as d2632aab64153f55871fa91657820bdf6319e213.
