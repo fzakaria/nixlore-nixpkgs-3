@@ -1,16 +1,18 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: allow iwd as Wi-Fi backend
-Date: Sat, 14 Sep 2019 00:45:10 +0000
-Message-ID: <68147.c531430672@nixpkgs.nixlore.dev>
-In-Reply-To: <68147@nixpkgs.nixlore.dev>
-References: <68147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ell: 0.21 -> 0.22, iwd: 0.19 -> 0.20, add myself to maintainers
+Date: Sat, 14 Sep 2019 01:08:56 +0000
+Message-ID: <68063.c531432663@nixpkgs.nixlore.dev>
+In-Reply-To: <68063@nixpkgs.nixlore.dev>
+References: <68063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68147#issuecomment-531430672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68063#issuecomment-531432663
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens, new change got merged that added another variable to check into the mix.
-I added https://github.com/NixOS/nixpkgs/pull/68147/commits/b07d6f5d2b2354ab753cdfec67396ecad9aa36f4 for this, I hope you don't mind.
+@dtzWill I might have taken care of those changes for you again :rofl: 
+(Though I do mutually benefit)
+
+Tested with #68147, it's quick.
