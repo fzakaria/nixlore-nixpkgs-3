@@ -1,45 +1,53 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] setools: 4.2.0 -> 4.2.2 and fixing build
-Date: Sat, 14 Sep 2019 01:34:04 +0000
-Message-ID: <68728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] setools: 4.2.0 -> 4.2.2 and fixing build
+Date: Sat, 14 Sep 2019 01:34:05 +0000
+Message-ID: <68728.patch.afc4110dac85@nixpkgs.nixlore.dev>
+In-Reply-To: <68728@nixpkgs.nixlore.dev>
+References: <68728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68728/commits/afc4110dac85dbdb1fb503aa956561e88b458054
 X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The build was broken because meanwhile setools requires cython
 and no bison, swig and flex anymore.
 
 Also, bumping version to newest release, which is not directly related
 to the build breakage.
-
-This package is also affected by networkx throwing an exception in some code paths: https://github.com/NixOS/nixpkgs/pull/68727
-
-Related to: https://github.com/NixOS/nixpkgs/issues/68361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-No known maintainer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68728
-base-commit: a412701c8de181777558677b16be0bfed6eba519
+ pkgs/os-specific/linux/setools/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
+index 1e82c4921595..138b54b02242 100644
+--- a/pkgs/os-specific/linux/setools/default.nix
++++ b/pkgs/os-specific/linux/setools/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, bison, flex, python3 , swig
++{ stdenv, fetchFromGitHub, python3
+ , libsepol, libselinux, checkpolicy
+ , withGraphics ? false
+ }:
+@@ -8,16 +8,16 @@ with python3.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "setools";
+-  version = "4.2.0";
++  version = "4.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "SELinuxProject";
+     repo = pname;
+     rev = version;
+-    sha256 = "1bjwcvr6rjx79cdcvaxn68bdrnl4f2a8gnnqsngdxhkhwpddksjy";
++    sha256 = "18kklv26dwm2fdjjzfflvxsq83b2svnwf4g18xq7wsfsri121a90";
+   };
+ 
+-  nativeBuildInputs = [ bison flex swig ];
++  nativeBuildInputs = [ cython ];
+   buildInputs = [ libsepol ];
+   propagatedBuildInputs = [ enum34 libselinux networkx ]
+     ++ optionals withGraphics [ pyqt5 ];
