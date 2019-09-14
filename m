@@ -1,38 +1,137 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "Juanjo Presa" <juanjop@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] decred: 1.1.2 -> 1.5.0
-Date: Sat, 14 Sep 2019 14:30:04 +0000
-Message-ID: <68798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcrd/dcrwallet: 1.1.2 -> 1.5.1
+Date: Sat, 14 Sep 2019 14:30:05 +0000
+Message-ID: <68798.patch.4f7a56fa1a21@nixpkgs.nixlore.dev>
+In-Reply-To: <68798@nixpkgs.nixlore.dev>
+References: <68798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68798/commits/4f7a56fa1a21e027a1ea9b3d8cf2116fe026439d
 X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+dcrwallet: 1.1.2 -> 1.4.1
 
-Old version was outdated and broken.
-Also migrated to new buildGoModule.
+Update modSha256 sums
 
-###### Things done
+Downgrade drcd to Go 1.12
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @juaningan
-
+update to 1.5.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68798
-base-commit: 430f3f1e3b248eceb63c61d0eb8f943c1f071280
+ pkgs/applications/blockchains/dcrd.nix      | 34 ++++++----------
+ pkgs/applications/blockchains/dcrwallet.nix | 43 ++++++---------------
+ 2 files changed, 24 insertions(+), 53 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/dcrd.nix b/pkgs/applications/blockchains/dcrd.nix
+index 16d39e85da15..0d59eb670171 100644
+--- a/pkgs/applications/blockchains/dcrd.nix
++++ b/pkgs/applications/blockchains/dcrd.nix
+@@ -1,34 +1,24 @@
+-{ stdenv, lib, go, buildGoPackage, dep, fetchgit, git, cacert }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "dcrd";
+-  version = "1.1.2";
+-  rev = "refs/tags/v${version}";
+-  goPackagePath = "github.com/decred/dcrd";
++  version = "1.5.1";
+ 
+-  buildInputs = [ go git dep cacert ];
+-
+-  GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-  NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+-  src = fetchgit {
+-    inherit rev;
+-    url = "https://${goPackagePath}";
+-    sha256 = "0xcynipdn9zmmralxj0hjrwyanvhkwfj2b1vvjk5zfc95s2xc1q9";
++  src = fetchFromGitHub {
++    owner = "decred";
++    repo = "dcrd";
++    rev = "refs/tags/release-v${version}";
++    sha256 = "1ggw289y1f4dqvj3w60q9bahq8bblbfjymn5xy04ldylr3qlxm9x";
+   };
+ 
+-  preBuild = ''
+-    export CWD=$(pwd)
+-    cd go/src/github.com/decred/dcrd
+-    dep ensure
+-    go install . ./cmd/...
+-    cd $CWD
+-  '';
++  vendorSha256 = "03aw6mcvp1vr01ppxy673jf5hdryd5032cxndlkaiwg005mxp1dy";
++
++  subPackages = [ "." "cmd/dcrctl" "cmd/promptsecret" ];
+ 
+   meta = {
+     homepage = "https://decred.org";
+     description = "Decred daemon in Go (golang)";
+     license = with lib.licenses; [ isc ];
+-    broken = stdenv.isLinux; # 2018-04-10
++    maintainers = with lib.maintainers; [ juaningan ];
+   };
+ }
+diff --git a/pkgs/applications/blockchains/dcrwallet.nix b/pkgs/applications/blockchains/dcrwallet.nix
+index 258aad8e1bd9..0fbd5f33e724 100644
+--- a/pkgs/applications/blockchains/dcrwallet.nix
++++ b/pkgs/applications/blockchains/dcrwallet.nix
+@@ -1,43 +1,24 @@
+-{ stdenv, lib, go, buildGoPackage, dep, fetchgit, git, cacert }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "dcrwallet";
+-  version = "1.1.2";
+-  rev = "refs/tags/v${version}";
+-  goPackagePath = "github.com/decred/dcrwallet";
++  version = "1.5.1";
+ 
+-  buildInputs = [ go git dep cacert ];
+-
+-  GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-  NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+-  src = fetchgit {
+-    inherit rev;
+-    url = "https://${goPackagePath}";
+-    sha256 = "058im4vmcmxcl5ir14h17wik5lagp2ay0p8qc3r99qmpfwvvz39x";
++  src = fetchFromGitHub {
++    owner = "decred";
++    repo = "dcrwallet";
++    rev = "refs/tags/v${version}";
++    sha256 = "0ij2mwvdxg78p9qbdf9wm7aaphfg4j8lqgrjyjsj3kyi1l458ds9";
+   };
+ 
+-  preBuild = ''
+-    export CWD=$(pwd)
+-    cd go/src/github.com/decred/dcrwallet
+-    dep ensure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    go build
+-  '';
+-
+-  installPhase = ''
+-    mkdir -pv $out/bin
+-    cp -v dcrwallet $out/bin
+-  '';
++  vendorSha256 = "0qrrr92cad399xwr64qa9h41wqqaj0dy5mw248g5v53zars541w7";
+ 
++  subPackages = [ "." ];
+ 
+   meta = {
+     homepage = "https://decred.org";
+-    description = "Decred daemon in Go (golang)";
++    description = "A secure Decred wallet daemon written in Go (golang)";
+     license = with lib.licenses; [ isc ];
+-    broken = stdenv.isLinux; # 2018-04-10
++    maintainers = with lib.maintainers; [ juaningan ];
+   };
+ }
