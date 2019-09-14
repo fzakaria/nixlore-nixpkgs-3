@@ -1,8 +1,8 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arx-libertatis: 2019-02-16 -> 2019-07-22
-Date: Sat, 14 Sep 2019 08:34:58 +0000
-Message-ID: <67806.closed.1568450098@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2019 08:39:41 +0000
+Message-ID: <67806.reopened.1568450381@nixpkgs.nixlore.dev>
 In-Reply-To: <67806@nixpkgs.nixlore.dev>
 References: <67806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
