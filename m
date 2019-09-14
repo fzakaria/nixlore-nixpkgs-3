@@ -1,15 +1,35 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "hkjn" <hkjn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arc-theme: 20190330 -> 20190910
-Date: Sat, 14 Sep 2019 11:40:55 +0000
-Message-ID: <68662.merged.1568461255@nixpkgs.nixlore.dev>
-In-Reply-To: <68662@nixpkgs.nixlore.dev>
-References: <68662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasabiwallet: 1.1.8 -> 1.1.9
+Date: Sat, 14 Sep 2019 11:41:46 +0000
+Message-ID: <68781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68662
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68781
+X-GitHub-Login: hkjn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad333743a87484f935244be5f785040b0f90ea45.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mmahut
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68781
+base-commit: ad333743a87484f935244be5f785040b0f90ea45
