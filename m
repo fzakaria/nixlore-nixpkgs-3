@@ -1,50 +1,57 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "pytest: Add pytest_4 as its own attribute"
-Date: Sat, 14 Sep 2019 17:16:59 +0000
-Message-ID: <68807.patch.66fc505a8004@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] paperless: Use pytest 4 derivation directly
+Date: Sat, 14 Sep 2019 17:17:00 +0000
+Message-ID: <68807.patch.7235836174ed@nixpkgs.nixlore.dev>
 In-Reply-To: <68807@nixpkgs.nixlore.dev>
 References: <68807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68807/commits/66fc505a8004e6ebd9a2a3e7472bb7e07f93545d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68807/commits/7235836174ed5ee1cc058d4599b36dc2fbc5f35d
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 34b58364e4cef17448544020e2b0923775f46cfc.
+We cannot have pytest_4 as a toplevel attribute because having multiple
+versions on the PYTHONPATH isn't possible. Therefore we have to call it
+directly here.
 ---
- pkgs/top-level/python-packages.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ pkgs/applications/office/paperless/default.nix                | 4 +++-
+ .../office/paperless/python-modules/django-crispy-forms.nix   | 4 ++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62901ef20520..a7c2c763b94b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1991,17 +1991,15 @@ in {
+diff --git a/pkgs/applications/office/paperless/default.nix b/pkgs/applications/office/paperless/default.nix
+index 97088f360417..333ce8aac3dc 100644
+--- a/pkgs/applications/office/paperless/default.nix
++++ b/pkgs/applications/office/paperless/default.nix
+@@ -112,7 +112,9 @@ let
+       pyocr = pyocrWithUserTesseract super;
+       # These are pre-release versions, hence they are private to this pkg
+       django-filter = self.callPackage ./python-modules/django-filter.nix {};
+-      django-crispy-forms = self.callPackage ./python-modules/django-crispy-forms.nix {};
++      django-crispy-forms = self.callPackage ./python-modules/django-crispy-forms.nix {
++        pytest = self.callPackage ../../../development/python-modules/pytest/4.nix {};
++      };
+     };
+   };
  
-   pyhepmc = callPackage ../development/python-modules/pyhepmc { };
+diff --git a/pkgs/applications/office/paperless/python-modules/django-crispy-forms.nix b/pkgs/applications/office/paperless/python-modules/django-crispy-forms.nix
+index 465da3862471..c1e0f7da30f6 100644
+--- a/pkgs/applications/office/paperless/python-modules/django-crispy-forms.nix
++++ b/pkgs/applications/office/paperless/python-modules/django-crispy-forms.nix
+@@ -1,5 +1,5 @@
+ { lib, buildPythonPackage, fetchFromGitHub
+-, pytest_4, pytest-django, django }:
++, pytest, pytest-django, django }:
  
--  pytest = if isPy3k then self.pytest_5 else self.pytest_4;
--
--  pytest_5 = callPackage ../development/python-modules/pytest {
--    # hypothesis tests require pytest that causes dependency cycle
--    hypothesis = self.hypothesis.override { doCheck = false; };
--  };
--
--  pytest_4 = callPackage ../development/python-modules/pytest/4.nix {
--    # hypothesis tests require pytest that causes dependency cycle
--    hypothesis = self.hypothesis.override { doCheck = false; };
--  };
-+  pytest = if isPy3k then
-+    callPackage ../development/python-modules/pytest {
-+      # hypothesis tests require pytest that causes dependency cycle
-+      hypothesis = self.hypothesis.override { doCheck = false; };
-+    }
-+  else callPackage ../development/python-modules/pytest/4.nix {
-+      # hypothesis tests require pytest that causes dependency cycle
-+      hypothesis = self.hypothesis.override { doCheck = false; };
-+    };
+ buildPythonPackage {
+   pname = "django-crispy-forms";
+@@ -19,7 +19,7 @@ buildPythonPackage {
+     export sourceRoot=source-
+   '';
  
-   pytest-helpers-namespace = callPackage ../development/python-modules/pytest-helpers-namespace { };
+-  checkInputs = [ pytest_4 pytest-django django ];
++  checkInputs = [ pytest pytest-django django ];
  
+   checkPhase = ''
+     PYTHONPATH="$(pwd):$PYTHONPATH" \
