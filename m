@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.10.6 -> 4.10.8 (security!)
-Date: Sat, 14 Sep 2019 10:24:27 +0000
-Message-ID: <68758.merged.1568456667@nixpkgs.nixlore.dev>
-In-Reply-To: <68758@nixpkgs.nixlore.dev>
-References: <68758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.twisted: add setuptools dependency
+Date: Sat, 14 Sep 2019 10:28:22 +0000
+Message-ID: <68760.merged.1568456902@nixpkgs.nixlore.dev>
+In-Reply-To: <68760@nixpkgs.nixlore.dev>
+References: <68760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68758
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68760
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f27f6ddf1464ccdde3245eacc559e29a998364c.
+Merged into master as 8b5e063a2b5488503ebb151343627f64d51e0781.
