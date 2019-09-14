@@ -1,19 +1,24 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: expose pepperFlash version option
-Date: Sat, 14 Sep 2019 12:51:43 +0000
-Message-ID: <68148.c531477388@nixpkgs.nixlore.dev>
-In-Reply-To: <68148@nixpkgs.nixlore.dev>
-References: <68148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: allow iwd as Wi-Fi backend
+Date: Sat, 14 Sep 2019 12:53:57 +0000
+Message-ID: <68147.c531477618@nixpkgs.nixlore.dev>
+In-Reply-To: <68147@nixpkgs.nixlore.dev>
+References: <68147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68148#issuecomment-531477388
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68147#issuecomment-531477618
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a use-case for running any other version of flash, than adobe's latest? If not, I'd rather not build an escape hatch here, but have flashplayer kept up to date in supported releases.
+I don't think having `wifi.backend` unset makes it not manage wpa_supplicant, `unmanaged = [ "*"];` will probably do this. So I can drop that being `null`.
 
-I think a better approach would be to join npapi - flashplayer (from mozilla) and ppapi - flashplayer (from chromium) into a single top-level derivation:
-- This would join forces to keep flashplayer updated
-- Overriding the version (like in this PR) could then be done by package overrides
+Though I think https://github.com/NixOS/nixpkgs/commit/b4044a3f2a56b95e76e8091a8e5d9c52fa24a3b6 doesn't work as expected.
+With
+```
+networking.networkmanager.enable = true;  
+networking.wireless.enable = true;
+```
+
+I don't get the assertion message.
