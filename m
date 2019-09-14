@@ -1,17 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.xml2rfc: 2.18.0 -> 2.27.1 (and dependency updates)
-Date: Sat, 14 Sep 2019 15:58:44 +0000
-Message-ID: <68802.c531490991@nixpkgs.nixlore.dev>
-In-Reply-To: <68802@nixpkgs.nixlore.dev>
-References: <68802@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia Driver fails to compile for linuxPackages_latest Linux Kernel 5.2.14
+Date: Sat, 14 Sep 2019 15:59:30 +0000
+Message-ID: <68801.c531491051@nixpkgs.nixlore.dev>
+In-Reply-To: <68801@nixpkgs.nixlore.dev>
+References: <68801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68802#issuecomment-531490991
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68801#issuecomment-531491051
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-review pr 68802` is successful now and xml2rfc works.
-
-Thanks for checking the commit message, that's fixed, too.
+An updated driver version will be available in the upcoming stable version, otherwise, use the driver from the unstable branch.
