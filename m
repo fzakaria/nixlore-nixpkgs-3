@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 75: openssl-1.1.1c: 3 advisories
-Date: Sat, 14 Sep 2019 17:28:39 +0000
-Message-ID: <68580.c531498065@nixpkgs.nixlore.dev>
-In-Reply-To: <68580@nixpkgs.nixlore.dev>
-References: <68580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 0.9.0 -> 0.9.4
+Date: Sat, 14 Sep 2019 17:33:36 +0000
+Message-ID: <68777.r288329454@nixpkgs.nixlore.dev>
+In-Reply-To: <68777@nixpkgs.nixlore.dev>
+References: <68777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68580#issuecomment-531498065
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68777#pullrequestreview-288329454
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.1.1d is staged since 228c43de9.
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executable works
+leaf package
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
