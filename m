@@ -1,19 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z-lua: 1.7.2 -> 1.7.3, lua-filesystem so _ZL_USE_LFS can be used
-Date: Sat, 14 Sep 2019 04:05:36 +0000
-Message-ID: <68733.r288306188@nixpkgs.nixlore.dev>
-In-Reply-To: <68733@nixpkgs.nixlore.dev>
-References: <68733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager-openconnect: 1.2.4 -> 1.2.6
+Date: Sat, 14 Sep 2019 04:14:33 +0000
+Message-ID: <68764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68733#pullrequestreview-288306188
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68764
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Thanks @dtzWill
+https://gitlab.gnome.org/GNOME/NetworkManager-openconnect/blob/1.2.6/NEWS
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68764
+base-commit: 5cda3f0a5c23b1b34fd9982a051e9055efbe9935
