@@ -1,38 +1,42 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] paperless: fix cors header
-Date: Sat, 14 Sep 2019 12:04:58 +0000
-Message-ID: <68786.patch.0d5806fefd31@nixpkgs.nixlore.dev>
-In-Reply-To: <68786@nixpkgs.nixlore.dev>
-References: <68786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.{dlib,face_recognition_models}: fix build/startup
+Date: Sat, 14 Sep 2019 12:05:27 +0000
+Message-ID: <68787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68786/commits/0d5806fefd312d904c9f8b49c728a3072678a87e
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68787
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`django-cors-headers` 3.x (which is used in nixpkgs) requires a scheme
-for allowed hosts. Upstream uses 2.4, however we create the python env
-with Nix, so the source needs to be patched accordingly.
----
- pkgs/applications/office/paperless/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/paperless/default.nix b/pkgs/applications/office/paperless/default.nix
-index af2fd82ddb03..97088f360417 100644
---- a/pkgs/applications/office/paperless/default.nix
-+++ b/pkgs/applications/office/paperless/default.nix
-@@ -57,6 +57,12 @@ let
-       cp -r --no-preserve=mode $src/src/* $src/LICENSE $srcDir
-     '';
- 
-+    postPatch = ''
-+      # django-cors-headers 3.x requires a scheme for allowed hosts
-+      substituteInPlace $out/share/paperless/paperless/settings.py \
-+        --replace "localhost:8080" "http://localhost:8080"
-+    '';
-+
-     buildPhase = let
-       # Paperless has explicit runtime checks that expect these binaries to be in PATH
-       extraBin = lib.makeBinPath [ imagemagick7 ghostscript optipng tesseract unpaper ];
+Fixes `dlib` and `face_recognition_models`:
+
+* 72ec538: fix dlib by skipping cmake configuration.
+* e176117: fix runtime of face_recognition_models by propagating setuptools.
+
+ZHF #68361
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68787
+base-commit: 2da997582ad717707c55f9492d00647c4e321453
