@@ -1,34 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: 4.10.6 -> 4.10.8 (security!)
-Date: Sat, 14 Sep 2019 03:45:58 +0000
-Message-ID: <68758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: 4.10.6 -> 4.10.8 (security!)
+Date: Sat, 14 Sep 2019 03:45:59 +0000
+Message-ID: <68758.patch.b5b92e015ca4@nixpkgs.nixlore.dev>
+In-Reply-To: <68758@nixpkgs.nixlore.dev>
+References: <68758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68758/commits/b5b92e015ca4c13d008c435b3739a55a3ab66176
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://www.samba.org/samba/history/samba-4.10.8.html
 https://www.samba.org/samba/history/samba-4.10.7.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68758
-base-commit: 2b8712508d022520043ef1b47ed3b741b3fca257
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 63ac8c53317e..044acbe17207 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -20,11 +20,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "samba";
+-  version = "4.10.6";
++  version = "4.10.8";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
+-    sha256 = "0hpgdqlyczj98pkh2ldglvvnkrb1q541r3qikdvxq0qjvd9fpywy";
++    sha256 = "1x0hlhb674fndfkmimjicnzs543n3i8465a5ifcmjwvzavxha7y4";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
