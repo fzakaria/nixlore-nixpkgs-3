@@ -1,16 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: 1.30.1 -> 1.32.0
-Date: Sat, 14 Sep 2019 07:40:10 +0000
-Message-ID: <68748.c531458452@nixpkgs.nixlore.dev>
-In-Reply-To: <68748@nixpkgs.nixlore.dev>
-References: <68748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spaceship-prompt: 3.7.1 -> 3.11.2
+Date: Sat, 14 Sep 2019 08:14:42 +0000
+Message-ID: <68771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68748#issuecomment-531458452
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68771
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The command didn't work?  I can't really test darwin.
-@GrahamcOfBorg build libuv
+###### Motivation for this change
+
+###### Things done
+
+This PR updates the `spaceship-prompt` package to its latest release.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @nyanloutre
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68771
+base-commit: 0ec4d3b246cf26e4aad34e3ad52d1c0cd5fee6d7
