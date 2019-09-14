@@ -1,42 +1,28 @@
-From: "Tadeo Kondrak" <me@tadeo.ca>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wine{Unstable,Staging}: 4.14 -> 4.16
-Date: Sat, 14 Sep 2019 09:07:37 +0000
-Message-ID: <68774.patch.82428b32b99e@nixpkgs.nixlore.dev>
-In-Reply-To: <68774@nixpkgs.nixlore.dev>
-References: <68774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitlab: Fix state directory permissions, clean up initializers directory
+Date: Sat, 14 Sep 2019 09:11:24 +0000
+Message-ID: <68721.rc324418406@nixpkgs.nixlore.dev>
+In-Reply-To: <68721.patch.c6efa9fd2d0b@nixpkgs.nixlore.dev>
+References: <68721@nixpkgs.nixlore.dev> <68721.patch.c6efa9fd2d0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68774/commits/82428b32b99ebef0acb072b385627bc5dd61eb5e
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68721#discussion_r324418406
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -774,6 +775,10 @@ in {
+>  
+>            ${pkgs.openssl}/bin/openssl rand -hex 32 > ${cfg.statePath}/gitlab_shell_secret
+>  
+> +          if [[ -h '${cfg.statePath}/config/database.yml' ]]; then
+> +            rm '${cfg.statePath}/config/database.yml'
+> +          fi
+> +
+>            ${if cfg.databasePasswordFile != null then ''
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index 501d2bde04c8..7b26bf44cdc2 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -39,16 +39,16 @@ in rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the SHA256 for staging as well.
--    version = "4.14";
-+    version = "4.16";
-     url = "https://dl.winehq.org/wine/source/4.x/wine-${version}.tar.xz";
--    sha256 = "1rl1a3k5sr0hyxc61d68kwandhxcnxwv6b77vh7x2rkl1h4nxmfs";
-+    sha256 = "17qxbddv23ibbayw1ai984m0dlq63cgplms2jhsc09incjhafywd";
-     inherit (stable) mono gecko32 gecko64;
-   };
- 
-   staging = fetchFromGitHub rec {
-     # https://github.com/wine-staging/wine-staging/releases
-     inherit (unstable) version;
--    sha256 = "1s17hcrp1aa0v99y5iav2s0lxdx2rzgm7z0c4zhxyydqxj399f5j";
-+    sha256 = "0zkvwl6rxr6xcqk4a3h43cak67w6bcyqqnajz6azif07ir3z1c61";
-     owner = "wine-staging";
-     repo = "wine-staging";
-     rev = "v${version}";
+Not related to this issue, but I noticed that no `database.yml` gets written if the `databasePasswordFile` is not set. So it is impossible to exclusively use `extraDatabaseConfig` to configure the database.
+In other modules, it is sometimes easier to ditch the options and put a complete config in the `extraConfig`.
+Is that intentional?
