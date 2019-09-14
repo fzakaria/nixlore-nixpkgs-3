@@ -1,15 +1,23 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redo-apenwarr: update to release 0.42 and added docs and checks
-Date: Fri, 13 Sep 2019 15:28:27 +0000
-Message-ID: <65457.merged.1568388507@nixpkgs.nixlore.dev>
-In-Reply-To: <65457@nixpkgs.nixlore.dev>
-References: <65457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectral: v2019-03-03 -> v2019-08-15
+Date: Sat, 14 Sep 2019 10:37:38 +0000
+Message-ID: <65354.c531469283@nixpkgs.nixlore.dev>
+In-Reply-To: <65354@nixpkgs.nixlore.dev>
+References: <65354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65457
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65354#issuecomment-531469283
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec64d881cb17c25d6238e3ae4145616a9f36840e.
+@lboklin I'm looking at this now, but I'm a bit confused, this is what's in `pkgs/top-level/all-packages.nix`:
+
+```
+qtkeychain = callPackage ../development/libraries/qtkeychain {
+  withQt5 = true;                                                               
+};                  
+```
+
+So I don't see why the change you suggested would be necessary or have any effect?
