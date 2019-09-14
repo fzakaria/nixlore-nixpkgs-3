@@ -1,15 +1,36 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "trobert" <trobert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httplz: 1.5.2 -> 1.6.0, add openssl to PATH
-Date: Sat, 14 Sep 2019 10:55:26 +0000
-Message-ID: <68778.c531470356@nixpkgs.nixlore.dev>
-In-Reply-To: <68778@nixpkgs.nixlore.dev>
-References: <68778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openconnect: add support for pkcs11 smartcards
+Date: Sat, 14 Sep 2019 10:55:40 +0000
+Message-ID: <68780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68778#issuecomment-531470356
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68780
+X-GitHub-Login: trobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in b19cce90504024f4879ea2d52ddea41e225dc68f, together with 286008d9cce9fe644f8d57bd8f4a368227ae3587
+###### Motivation for this change
+Allow to use pkcs11 smartcards with openconnect.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @pradeepchhetri
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68780
+base-commit: 8dcbb049e371061d9cfecc364b5185428b84c262
