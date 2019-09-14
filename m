@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fscrypt: unstable-2019-08-29 -> 0.2.5
-Date: Sat, 14 Sep 2019 15:39:06 +0000
-Message-ID: <68610.merged.1568475546@nixpkgs.nixlore.dev>
-In-Reply-To: <68610@nixpkgs.nixlore.dev>
-References: <68610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.11.589 -> 0.11.687
+Date: Sat, 14 Sep 2019 15:49:07 +0000
+Message-ID: <68678.merged.1568476147@nixpkgs.nixlore.dev>
+In-Reply-To: <68678@nixpkgs.nixlore.dev>
+References: <68678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68610
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68678
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cb21f7f59524d1cf7aafe521cbb2e55264f0e16.
+Merged into master as 859a32bfdb31823eb3c11471df1422eac110c743.
