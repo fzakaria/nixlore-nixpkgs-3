@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tome4: fix broken build
-Date: Sat, 14 Sep 2019 19:37:12 +0000
-Message-ID: <68724.c531507551@nixpkgs.nixlore.dev>
-In-Reply-To: <68724@nixpkgs.nixlore.dev>
-References: <68724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okta-aws: init at 2.0.4
+Date: Sat, 14 Sep 2019 19:38:01 +0000
+Message-ID: <68816.c531507600@nixpkgs.nixlore.dev>
+In-Reply-To: <68816@nixpkgs.nixlore.dev>
+References: <68816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68724#issuecomment-531507551
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68816#issuecomment-531507600
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[release-19.09 64e38f246ae] tome4: fix broken build
- Date: Fri Sep 13 21:10:11 2019 -0400
- 1 file changed, 5 insertions(+)
+This will most likely work on all platforms that support java but I've only tried it on Darwin so I only put that platform. Should this be `platforms.all`?
