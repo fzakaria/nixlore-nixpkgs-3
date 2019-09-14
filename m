@@ -1,30 +1,40 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/pantheon: add gtk settings.ini
-Date: Sat, 14 Sep 2019 01:40:02 +0000
-Message-ID: <68729.patch.4828df8ab733@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pantheon.wingpanel: ensure themes are in XDG_DATA_DIRS
+Date: Sat, 14 Sep 2019 01:40:03 +0000
+Message-ID: <68729.patch.2bc1a8f9e381@nixpkgs.nixlore.dev>
 In-Reply-To: <68729@nixpkgs.nixlore.dev>
 References: <68729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68729/commits/4828df8ab73345fb6febd0d5d1529ad2618e75e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68729/commits/2bc1a8f9e381e406411c442e91984721317e25ad
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/pantheon.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/desktops/pantheon/desktop/wingpanel/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 24ce2a4492ab..38440ccbd032 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -169,6 +169,7 @@ in
-     # Settings from elementary-default-settings
-     environment.sessionVariables.GTK_CSD = "1";
-     environment.sessionVariables.GTK_MODULES = "pantheon-filechooser-module";
-+    environment.etc."gtk-3.0/settings.ini".source = "${pkgs.pantheon.elementary-default-settings}/etc/gtk-3.0/settings.ini";
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
+index b98c205d4915..06f0fc23a399 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
+@@ -14,6 +14,8 @@
+ , mutter
+ , json-glib
+ , python3
++, elementary-gtk-theme
++, elementary-icon-theme
+ }:
  
-     environment.pathsToLink = [
-       # FIXME: modules should link subdirs of `/share` rather than relying on this
+ stdenv.mkDerivation rec {
+@@ -44,6 +46,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    elementary-gtk-theme
++    elementary-icon-theme
+     gala
+     granite
+     gtk3
