@@ -1,53 +1,35 @@
-From: "Evan.Stoll" <evan.stoll@rjginc.com>
+From: "ldelelis" <ldelelis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vim-illuminate: init at 2019-08-04
-Date: Sat, 14 Sep 2019 22:27:02 +0000
-Message-ID: <68824.patch.066e33dcf72a@nixpkgs.nixlore.dev>
-In-Reply-To: <68824@nixpkgs.nixlore.dev>
-References: <68824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins.sysstat: init at 2017-12-12
+Date: Sat, 14 Sep 2019 23:05:07 +0000
+Message-ID: <68825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68824/commits/066e33dcf72abaf83e691f5b2f90bed21e7d471c
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68825
+X-GitHub-Login: ldelelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 9e505558d5ee..5d7f1958f9fe 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3598,6 +3598,17 @@ let
-     };
-   };
- 
-+  vim-illuminate = buildVimPluginFrom2Nix {
-+    pname = "vim-illuminate";
-+    version = "2019-08-04";
-+    src = fetchFromGitHub {
-+      owner = "RRethy";
-+      repo = "vim-illuminate";
-+      rev = "0c37ddf0dfbe069b9f2cf1d4a341efe7b373f133";
-+      sha256 = "11zjm9a6x57s5rs080p1gcj86l01765ayn3k9yx6mx8d48n8zr3k";
-+    };
-+  };
-+
-   vim-indent-guides = buildVimPluginFrom2Nix {
-     pname = "vim-indent-guides";
-     version = "2018-05-14";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 1395147ff728..73aef96caf60 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -324,6 +324,7 @@ rodjek/vim-puppet
- roxma/nvim-cm-racer
- roxma/nvim-completion-manager
- roxma/nvim-yarp
-+RRethy/vim-illuminate
- rust-lang/rust.vim
- ryanoasis/vim-devicons
- Rykka/riv.vim
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68825
+base-commit: 1e056713d58cb732090183f92a869ce5c5b62215
