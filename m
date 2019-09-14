@@ -1,42 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.{dlib,face_recognition_models}: fix build/startup
-Date: Sat, 14 Sep 2019 12:05:27 +0000
-Message-ID: <68787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dlib: fix build
+Date: Sat, 14 Sep 2019 12:05:28 +0000
+Message-ID: <68787.patch.72ec538d2c76@nixpkgs.nixlore.dev>
+In-Reply-To: <68787@nixpkgs.nixlore.dev>
+References: <68787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68787/commits/72ec538d2c76180a8d0f79a13b88794d6efe06a7
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The CMake configuring is done in the `setup.py` and doesn't need to be
+done by the setup hook. This broke the build as the setup-hook switches
+into `source/build` which doesn't have a `setup.py`.
 
-Fixes `dlib` and `face_recognition_models`:
-
-* 72ec538: fix dlib by skipping cmake configuration.
-* e176117: fix runtime of face_recognition_models by propagating setuptools.
+Relying on the setup script from upstream fixes the issue.
 
 ZHF #68361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68787
-base-commit: 2da997582ad717707c55f9492d00647c4e321453
+ pkgs/development/python-modules/dlib/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
+index d9b3bb93264e..a57d83075513 100644
+--- a/pkgs/development/python-modules/dlib/default.nix
++++ b/pkgs/development/python-modules/dlib/default.nix
+@@ -21,4 +21,7 @@ buildPythonPackage {
+   '';
+ 
+   checkInputs = [ pytest more-itertools ];
++
++  enableParallelBuilding = true;
++  dontUseCmakeConfigure = true;
+ }
