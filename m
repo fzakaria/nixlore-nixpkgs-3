@@ -1,37 +1,41 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spaceship-prompt: 3.7.1 -> 3.11.2
-Date: Sat, 14 Sep 2019 08:14:42 +0000
-Message-ID: <68771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spaceship-prompt: 3.7.1 -> 3.11.2
+Date: Sat, 14 Sep 2019 08:14:43 +0000
+Message-ID: <68771.patch.a546ca5cb592@nixpkgs.nixlore.dev>
+In-Reply-To: <68771@nixpkgs.nixlore.dev>
+References: <68771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68771/commits/a546ca5cb592e7f5e854fb96e16ac7663e634df1
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-This PR updates the `spaceship-prompt` package to its latest release.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @nyanloutre
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68771
-base-commit: 0ec4d3b246cf26e4aad34e3ad52d1c0cd5fee6d7
+ pkgs/shells/zsh/spaceship-prompt/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/shells/zsh/spaceship-prompt/default.nix b/pkgs/shells/zsh/spaceship-prompt/default.nix
+index ad7b46a907e4..0e7536b4fa17 100644
+--- a/pkgs/shells/zsh/spaceship-prompt/default.nix
++++ b/pkgs/shells/zsh/spaceship-prompt/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "spaceship-prompt";
+-  version = "3.7.1";
++  version = "3.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "denysdovhan";
+     repo = "spaceship-prompt";
+-    sha256 = "0laihax18bs254rm2sww5wkjbmkp4m5c8aicgqpi4diz7difxk6z";
+-    rev = "aaa34aeab9ba0a99416788f627ec9aeffba392f0";
++    sha256 = "1q7m9mmg82n4fddfz01y95d5n34xnzhrnn1lli0vih39sgmzim9b";
++    rev = "v${version}";
+   };
+ 
+   installPhase = ''
