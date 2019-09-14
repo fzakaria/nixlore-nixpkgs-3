@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages: new and updates
-Date: Tue, 20 Aug 2019 08:16:44 +0000
-Message-ID: <29017.closed.1566289004@nixpkgs.nixlore.dev>
-In-Reply-To: <29017@nixpkgs.nixlore.dev>
-References: <29017@nixpkgs.nixlore.dev>
+Subject: Re: xflux-gui is broken
+Date: Sat, 14 Sep 2019 16:04:15 +0000
+Message-ID: <29055.c531491443@nixpkgs.nixlore.dev>
+In-Reply-To: <29055@nixpkgs.nixlore.dev>
+References: <29055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29017
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29055#issuecomment-531491443
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed with eb5497c4199464edb6a5ea12dd5ff996af1cc021
