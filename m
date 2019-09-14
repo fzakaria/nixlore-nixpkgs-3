@@ -1,21 +1,39 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: experimental 0.17.52 -> 0.17.68
-Date: Sat, 14 Sep 2019 01:26:23 +0000
-Message-ID: <68704.rc324407263@nixpkgs.nixlore.dev>
-In-Reply-To: <68704.patch.209733c3d6d5@nixpkgs.nixlore.dev>
-References: <68704@nixpkgs.nixlore.dev> <68704.patch.209733c3d6d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkx: fixing undeclared dependency
+Date: Sat, 14 Sep 2019 01:31:19 +0000
+Message-ID: <68727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68704#discussion_r324407263
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68727
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-> @@ -1,5 +1,5 @@
->  { stdenv, fetchurl, makeWrapper
-> -, alsaLib, libX11, libXcursor, libXinerama, libXrandr, libXi, libGL
-> +, alsaLib, libX11, libXcursor, libXinerama, libXrandr, libXi, libGL, libpulseaudio
+###### Motivation for this change
 
-If Pulseaudio is now required, then alsaLib probably will not be. Add a TODO by stable to test that theory once it catches up with 0.17.68.
+the current version of networkx implicitly depends on
+pkg_resources from setuptools to check the version of
+pydot (https://github.com/networkx/networkx/issues/3173).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+No known maintainer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68727
+base-commit: a412701c8de181777558677b16be0bfed6eba519
