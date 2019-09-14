@@ -1,51 +1,36 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.azure-common: fix namespace lookup
-Date: Sat, 14 Sep 2019 01:07:54 +0000
-Message-ID: <68723.patch.4a172176966b@nixpkgs.nixlore.dev>
-In-Reply-To: <68723@nixpkgs.nixlore.dev>
-References: <68723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tome4: fix broken build
+Date: Sat, 14 Sep 2019 01:11:24 +0000
+Message-ID: <68724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68723/commits/4a172176966b873422bcddae6b20c3388ae33a37
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68724
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-common/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/68361
 
-diff --git a/pkgs/development/python-modules/azure-common/default.nix b/pkgs/development/python-modules/azure-common/default.nix
-index 3b25ce6bcfbd..b3c6f3fa1cc9 100644
---- a/pkgs/development/python-modules/azure-common/default.nix
-+++ b/pkgs/development/python-modules/azure-common/default.nix
-@@ -1,8 +1,9 @@
--{ pkgs
-+{ lib
- , buildPythonPackage
- , fetchPypi
- , azure-nspkg
- , isPyPy
-+, setuptools
- , python
- , isPy3k
- }:
-@@ -20,7 +21,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     azure-nspkg
--  ];
-+  ] ++ lib.optionals (!isPy3k) [ setuptools ]; # need for namespace lookup
- 
-   postInstall = if isPy3k then "" else ''
-     echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
-@@ -28,7 +29,7 @@ buildPythonPackage rec {
- 
-   doCheck = false;
- 
--  meta = with pkgs.lib; {
-+  meta = with lib; {
-     description = "This is the Microsoft Azure common code";
-     homepage = https://github.com/Azure/azure-sdk-for-python/tree/master/azure-common;
-     license = licenses.mit;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68724
+base-commit: a412701c8de181777558677b16be0bfed6eba519
