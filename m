@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chez: fix build on darwin
-Date: Sat, 14 Sep 2019 15:58:11 +0000
-Message-ID: <68759.merged.1568476691@nixpkgs.nixlore.dev>
-In-Reply-To: <68759@nixpkgs.nixlore.dev>
-References: <68759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.xml2rfc: 2.18.0 -> 2.27.1 (and dependency updates)
+Date: Sat, 14 Sep 2019 15:58:44 +0000
+Message-ID: <68802.c531490991@nixpkgs.nixlore.dev>
+In-Reply-To: <68802@nixpkgs.nixlore.dev>
+References: <68802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68759
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68802#issuecomment-531490991
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94d48451a69d1301ea5ead486564e5eb669dda1e.
+`nix-review pr 68802` is successful now and xml2rfc works.
+
+Thanks for checking the commit message, that's fixed, too.
