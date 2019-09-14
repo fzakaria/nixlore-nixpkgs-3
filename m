@@ -1,35 +1,36 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/pantheon: use Pantheon's greeter
-Date: Sat, 14 Sep 2019 01:40:05 +0000
-Message-ID: <68729.patch.5e936cab202f@nixpkgs.nixlore.dev>
-In-Reply-To: <68729@nixpkgs.nixlore.dev>
-References: <68729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencpn: 5.0.0 -> unstable-2019-05-15
+Date: Sat, 14 Sep 2019 01:41:13 +0000
+Message-ID: <68730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68729/commits/5e936cab202fc356bf727d1d6f188bcf876a4c07
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68730
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now consider this usable in NixOS without reflecting
-negatively on NixOS as a whole. For example this greeter
-is immune to issues like #60651.
----
- nixos/modules/services/x11/desktop-managers/pantheon.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/68361
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 38440ccbd032..d80ea9a53e80 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -79,8 +79,7 @@ in
-         Using Pantheon without LightDM as a displayManager will break screenlocking from the UI.
-       '';
- 
--    services.xserver.displayManager.lightdm.enable = mkDefault true;
--    services.xserver.displayManager.lightdm.greeters.gtk.enable = mkDefault true;
-+    services.xserver.displayManager.lightdm.greeters.pantheon.enable = mkDefault true;
- 
-     # If not set manually Pantheon session cannot be started
-     # Known issue of https://github.com/NixOS/nixpkgs/pull/43992
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68730
+base-commit: a412701c8de181777558677b16be0bfed6eba519
