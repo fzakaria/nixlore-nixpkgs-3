@@ -1,10 +1,12 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "schneefux" <schneefux+commit@schneefux.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: Remove todo about mysql support
-Date: Sat, 14 Sep 2019 09:28:51 +0000
-Message-ID: <68775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: Remove todo about mysql support
+Date: Sat, 14 Sep 2019 09:28:52 +0000
+Message-ID: <68775.patch.bab6e6eb043e@nixpkgs.nixlore.dev>
+In-Reply-To: <68775@nixpkgs.nixlore.dev>
+References: <68775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68775/commits/bab6e6eb043ea3f1e4be130b807a94d24d19b2e0
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 GitLab has ended MySQL support.
 https://about.gitlab.com/2019/06/27/removing-mysql-support/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68775
-base-commit: a52c77fbea3fc19fec88060b3bca3c5b5039ef49
+ nixos/modules/services/misc/gitlab.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index bcf0603c6f39..66da6864fca9 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -1,7 +1,5 @@
+ { config, lib, pkgs, utils, ... }:
+ 
+-# TODO: support non-postgresql
+-
+ with lib;
+ 
+ let
