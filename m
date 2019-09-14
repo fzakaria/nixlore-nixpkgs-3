@@ -1,15 +1,17 @@
 From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-60-esr: 60.8.0esr -> 60.9.0esr
-Date: Sat, 14 Sep 2019 04:31:21 +0000
-Message-ID: <68753.c531448003@nixpkgs.nixlore.dev>
-In-Reply-To: <68753@nixpkgs.nixlore.dev>
-References: <68753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 1.0.158 -> 1.0.167
+Date: Sat, 14 Sep 2019 04:32:21 +0000
+Message-ID: <68750.r288306830@nixpkgs.nixlore.dev>
+In-Reply-To: <68750@nixpkgs.nixlore.dev>
+References: <68750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68753#issuecomment-531448003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68750#pullrequestreview-288306830
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build firefox-esr
+Approved.
+
+Reviewed-by: disassembler <disassembler@users.noreply.github.com>
