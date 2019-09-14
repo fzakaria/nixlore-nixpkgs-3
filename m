@@ -1,59 +1,61 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pythonPackages.dict2xml: init at 1.6.1
-Date: Sat, 14 Sep 2019 15:09:14 +0000
-Message-ID: <68802.patch.74df33b73392@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pythonPackages.xml2rfc: 2.18.0 -> 2.27.1
+Date: Sat, 14 Sep 2019 15:09:15 +0000
+Message-ID: <68802.patch.845a23c182d6@nixpkgs.nixlore.dev>
 In-Reply-To: <68802@nixpkgs.nixlore.dev>
 References: <68802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68802/commits/74df33b73392d936a455ad0baf07416d4ca9cab4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68802/commits/845a23c182d640c5348c5b7781b33087d1e53830
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dict2xml/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/dict2xml/default.nix
+ pkgs/development/python-modules/xml2rfc/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dict2xml/default.nix b/pkgs/development/python-modules/dict2xml/default.nix
-new file mode 100644
-index 000000000000..88cbee2649da
---- /dev/null
-+++ b/pkgs/development/python-modules/dict2xml/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, fetchPypi, buildPythonPackage, six }:
-+
-+buildPythonPackage rec {
-+  pname = "dict2xml";
-+  version = "1.6.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "17wsybqq0916i1yh7bpf2cmicldn7d0y2b9mzlgs503fkcpxda5w";
-+  };
-+
-+  propagatedBuildInputs = [ six ];
-+
-+  meta = with lib; {
-+    description = "Super simple library to convert a Python dictionary into an xml string";
-+    homepage = "https://github.com/delfick/python-dict2xml";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ johnazoidberg ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 654f1c50f400..5f36401f424d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5721,6 +5721,8 @@ in {
+diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+index f737cf344b88..63bb594cd43b 100644
+--- a/pkgs/development/python-modules/xml2rfc/default.nix
++++ b/pkgs/development/python-modules/xml2rfc/default.nix
+@@ -1,15 +1,15 @@
+ { lib, fetchPypi, buildPythonPackage, intervaltree, pyflakes, requests, lxml, google-i18n-address
+-, pycountry, html5lib, six
++, pycountry, html5lib, six, kitchen, pypdf2, dict2xml, weasyprint
+ , stdenv
+ }:
  
-   basemap = callPackage ../development/python-modules/basemap { };
+ buildPythonPackage rec {
+   pname = "xml2rfc";
+-  version = "2.18.0";
++  version = "2.27.1";
  
-+  dict2xml = callPackage ../development/python-modules/dict2xml { };
-+
-   dicttoxml = callPackage ../development/python-modules/dicttoxml { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e192236798615f34479a9bb9f30df72ce0e5f319df75ecc0473d896713a17451";
++    sha256 = "00v5gsshy1rmjd334d2awh0mvri949lmyk8f02wfr20rq6fc3xqd";
+   };
  
-   markdown2 = callPackage ../development/python-modules/markdown2 { };
+   propagatedBuildInputs = [
+@@ -21,13 +21,18 @@ buildPythonPackage rec {
+     pycountry
+     html5lib
+     six
++    kitchen
++    pypdf2
++    dict2xml
++    weasyprint
+   ];
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
+   '';
+ 
+-  doCheck = !stdenv.isDarwin;
++  # lxml tries to fetch from the internet
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "Tool generating IETF RFCs and drafts from XML sources";
