@@ -1,24 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: allow iwd as Wi-Fi backend
-Date: Sat, 14 Sep 2019 12:53:57 +0000
-Message-ID: <68147.c531477618@nixpkgs.nixlore.dev>
-In-Reply-To: <68147@nixpkgs.nixlore.dev>
-References: <68147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos-option C++ rewrite with --all
+Date: Sat, 14 Sep 2019 14:24:06 +0000
+Message-ID: <68193.rc324426006@nixpkgs.nixlore.dev>
+In-Reply-To: <68193.patch.1e7985942b4f@nixpkgs.nixlore.dev>
+References: <68193@nixpkgs.nixlore.dev> <68193.patch.1e7985942b4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68147#issuecomment-531477618
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193#discussion_r324426006
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think having `wifi.backend` unset makes it not manage wpa_supplicant, `unmanaged = [ "*"];` will probably do this. So I can drop that being `null`.
+> diff --git a/nixos/modules/installer/tools/nixos-option/nixos-option.cc b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
+> @@ -0,0 +1,599 @@
+> [...]
+> +    out << "\n";
+> +}
+> +
+> +void printListing(Out & out, Value * v)
+> +{
+> +    // Print this header on stderr rather than stdout because the old shell script
+> +    // implementation did.  I don't know why.
+> +    std::cerr << "This attribute set contains:\n";
 
-Though I think https://github.com/NixOS/nixpkgs/commit/b4044a3f2a56b95e76e8091a8e5d9c52fa24a3b6 doesn't work as expected.
-With
-```
-networking.networkmanager.enable = true;  
-networking.wireless.enable = true;
-```
-
-I don't get the assertion message.
+To be used by other tools without the need of other tools to filter it out.
+I guess this can be remove.
