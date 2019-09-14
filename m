@@ -1,27 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocrmypdf: 8.2.3 -> 9.0.3
-Date: Sat, 14 Sep 2019 03:12:57 +0000
-Message-ID: <68697.rc324410157@nixpkgs.nixlore.dev>
-In-Reply-To: <68697.patch.82c4218fe95c@nixpkgs.nixlore.dev>
-References: <68697@nixpkgs.nixlore.dev> <68697.patch.82c4218fe95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libuv: 1.30.1 -> 1.32.0
+Date: Sat, 14 Sep 2019 03:13:08 +0000
+Message-ID: <68748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68697#discussion_r324410157
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68748
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ocrmypdf/default.nix b/pkgs/tools/text/ocrmypdf/default.nix
-> @@ -51,12 +51,14 @@ in buildPythonApplication rec {
-> [...]
->      reportlab
->      ruffus
-> +    setuptools
-> +    tqdm
->    ];
->  
->    checkInputs = with python3Packages; [
-> -    hocr-tools
+###### Motivation for this change
 
-According to the [docs](https://github.com/jbarlow83/OCRmyPDF/blob/eb104b405d7d914b2d007b2a1c51241b22dabfc7/docs/advanced.rst#changing-the-pdf-renderer) it always defaults to `sandwich` so this is fine 👍️
+https://github.com/libuv/libuv/releases/tag/v1.32.0
+https://github.com/libuv/libuv/releases/tag/v1.31.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68748
+base-commit: 8b34d843c6f24168787cad90912e0fa20d11d6d5
