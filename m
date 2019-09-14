@@ -1,39 +1,49 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.percol: mark broken
-Date: Sat, 14 Sep 2019 19:47:56 +0000
-Message-ID: <68819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.percol: mark broken
+Date: Sat, 14 Sep 2019 19:47:57 +0000
+Message-ID: <68819.patch.ca1a2467418f@nixpkgs.nixlore.dev>
+In-Reply-To: <68819@nixpkgs.nixlore.dev>
+References: <68819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68819/commits/ca1a2467418f4b07b109109e20fe9652b961aed0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-#68361
-
-tried fixing it, but it required cmigemo package which we don't have, when I tried adding that, it needed libmigemo.so which I didn't know where to get. So I gave up and marked it broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68819
-base-commit: b7403db3cb661a42e37e0e7466a90d4214c40ac7
+ pkgs/development/python-modules/percol/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/percol/default.nix b/pkgs/development/python-modules/percol/default.nix
+index 9523a3e28fab..2d1130490090 100644
+--- a/pkgs/development/python-modules/percol/default.nix
++++ b/pkgs/development/python-modules/percol/default.nix
+@@ -1,7 +1,5 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, isPy3k
++{ lib, buildPythonPackage, fetchPypi, isPy3k
++, six
+ }:
+ 
+ buildPythonPackage rec {
+@@ -14,11 +12,14 @@ buildPythonPackage rec {
+     sha256 = "7a649c6fae61635519d12a6bcacc742241aad1bff3230baef2cedd693ed9cfe8";
+   };
+ 
+-  meta = with stdenv.lib; {
++  propagatedBuildInputs = [ six ];
++
++  meta = with lib; {
+     homepage = https://github.com/mooz/percol;
+     description = "Adds flavor of interactive filtering to the traditional pipe concept of shell";
+     license = licenses.mit;
+     maintainers = with maintainers; [ koral ];
++    broken = true; # missing cmigemo package which is missing libmigemo.so
++    # also doesn't support python3
+   };
+-
+ }
