@@ -1,39 +1,57 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] documize-community: 3.2.0 -> 3.3.0
-Date: Sat, 14 Sep 2019 12:28:47 +0000
-Message-ID: <68789.patch.c6f257265db3@nixpkgs.nixlore.dev>
-In-Reply-To: <68789@nixpkgs.nixlore.dev>
-References: <68789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ape: 6.7-131003 -> 2019-08-10
+Date: Sat, 14 Sep 2019 12:29:33 +0000
+Message-ID: <68790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68789/commits/c6f257265db30a24f81cb0752578028c98b42cbf
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68790
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/documize/community/releases/tag/v3.3.0
----
- pkgs/servers/documize-community/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Wouldn't build anymore.
 
-diff --git a/pkgs/servers/documize-community/default.nix b/pkgs/servers/documize-community/default.nix
-index 317783e4f8ff..f06315b899d7 100644
---- a/pkgs/servers/documize-community/default.nix
-+++ b/pkgs/servers/documize-community/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "documize-community";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "documize";
-     repo = "community";
-     rev = "v${version}";
--    sha256 = "13r0x1mbprhk19a1cikq8cl553xdrxin9arw90am69iv6rcps3w3";
-+    sha256 = "1qkc82bvpmgcil88630pnp1irc2w8rzlh702vl0v67vfmawpxpjq";
-   };
- 
-   goPackagePath = "github.com/documize/community";
+###### Things done
+
+Tested with:
+```
+> ./result/bin/ape -text "John waits." -cdrsxml -csyntax                                     
+<?xml version="1.0" encoding="UTF-8"?>                                                       
+                                                                                             
+<apeResult>                                                                                  
+  <duration tokenizer="0.000" parser="0.001" refres="0.000"/>                                
+  <syntax>[[specification,[s,[np,[pname,'John']],[vp,[vbar,[vbar,[v,waits]]]]],'.']]</syntax>
+  <drsxml>&lt;?xml version="1.0" encoding="UTF-8"?&gt;                                       
+                                                                                             
+&lt;DRS domain="A"&gt;                                                                       
+  &lt;predicate                                                                              
+      ref="A"                                                                                
+      verb="wait"                                                                            
+      subj="named('John')"                                                                   
+      sentid="1"                                                                             
+      tokid="2"/&gt;                                                                         
+&lt;/DRS&gt;</drsxml>                                                                        
+  <messages/>                                                                                
+</apeResult>                                                                                 
+```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @yrashk #68361
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68790
+base-commit: f3d7447c745113f7f1a8950794b5888cc09758a9
