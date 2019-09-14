@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] misc pkgs: Adjust Perl dependencies
-Date: Mon, 19 Aug 2019 11:28:41 +0000
-Message-ID: <28769.c522529148@nixpkgs.nixlore.dev>
-In-Reply-To: <28769@nixpkgs.nixlore.dev>
-References: <28769@nixpkgs.nixlore.dev>
+Subject: Re: Build chromium with clang
+Date: Sat, 14 Sep 2019 12:54:59 +0000
+Message-ID: <28822.c531477679@nixpkgs.nixlore.dev>
+In-Reply-To: <28822@nixpkgs.nixlore.dev>
+References: <28822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28769#issuecomment-522529148
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28822#issuecomment-531477679
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this pull request, please?
+We've been doing this for a while now ..
