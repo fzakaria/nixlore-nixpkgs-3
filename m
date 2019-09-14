@@ -1,42 +1,50 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "pytest: Add pytest_4 as its own attribute"
-Date: Sat, 14 Sep 2019 17:16:58 +0000
-Message-ID: <68807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "pytest: Add pytest_4 as its own attribute"
+Date: Sat, 14 Sep 2019 17:16:59 +0000
+Message-ID: <68807.patch.66fc505a8004@nixpkgs.nixlore.dev>
+In-Reply-To: <68807@nixpkgs.nixlore.dev>
+References: <68807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68807/commits/66fc505a8004e6ebd9a2a3e7472bb7e07f93545d
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-We cannot have pytest_4 as a toplevel attribute because having multiple
-versions on the PYTHONPATH isn't possible. Therefore we have to call it
-directly here.
-
-As reminded by @jonringer: https://github.com/NixOS/nixpkgs/pull/68687#issuecomment-531493806
-
-NixOS test for paperless still works.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Ma27
-
+This reverts commit 34b58364e4cef17448544020e2b0923775f46cfc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68807
-base-commit: 94d48451a69d1301ea5ead486564e5eb669dda1e
+ pkgs/top-level/python-packages.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 62901ef20520..a7c2c763b94b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1991,17 +1991,15 @@ in {
+ 
+   pyhepmc = callPackage ../development/python-modules/pyhepmc { };
+ 
+-  pytest = if isPy3k then self.pytest_5 else self.pytest_4;
+-
+-  pytest_5 = callPackage ../development/python-modules/pytest {
+-    # hypothesis tests require pytest that causes dependency cycle
+-    hypothesis = self.hypothesis.override { doCheck = false; };
+-  };
+-
+-  pytest_4 = callPackage ../development/python-modules/pytest/4.nix {
+-    # hypothesis tests require pytest that causes dependency cycle
+-    hypothesis = self.hypothesis.override { doCheck = false; };
+-  };
++  pytest = if isPy3k then
++    callPackage ../development/python-modules/pytest {
++      # hypothesis tests require pytest that causes dependency cycle
++      hypothesis = self.hypothesis.override { doCheck = false; };
++    }
++  else callPackage ../development/python-modules/pytest/4.nix {
++      # hypothesis tests require pytest that causes dependency cycle
++      hypothesis = self.hypothesis.override { doCheck = false; };
++    };
+ 
+   pytest-helpers-namespace = callPackage ../development/python-modules/pytest-helpers-namespace { };
+ 
