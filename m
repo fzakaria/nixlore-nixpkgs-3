@@ -1,41 +1,46 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencpn: 5.0.0 -> unstable-2019-05-15
-Date: Sat, 14 Sep 2019 01:41:14 +0000
-Message-ID: <68730.patch.2b6d5dd5d78e@nixpkgs.nixlore.dev>
-In-Reply-To: <68730@nixpkgs.nixlore.dev>
-References: <68730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setools: 4.2.0 -> 4.2.2 and fixing build
+Date: Sat, 14 Sep 2019 01:41:56 +0000
+Message-ID: <68728.rc324407805@nixpkgs.nixlore.dev>
+In-Reply-To: <68728.patch.afc4110dac85@nixpkgs.nixlore.dev>
+References: <68728@nixpkgs.nixlore.dev> <68728.patch.afc4110dac85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68730/commits/2b6d5dd5d78e45f20f022ad0e9219ca3cd645c9d
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68728#discussion_r324407805
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/opencpn/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
+> @@ -8,16 +8,16 @@ with python3.pkgs;
+> [...]
+> -    sha256 = "1bjwcvr6rjx79cdcvaxn68bdrnl4f2a8gnnqsngdxhkhwpddksjy";
+> +    sha256 = "18kklv26dwm2fdjjzfflvxsq83b2svnwf4g18xq7wsfsri121a90";
+>    };
+>  
+> -  nativeBuildInputs = [ bison flex swig ];
+> +  nativeBuildInputs = [ cython ];
+>    buildInputs = [ libsepol ];
+>    propagatedBuildInputs = [ enum34 libselinux networkx ]
 
-diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
-index 5c7e7355c662..9240b5d8910e 100644
---- a/pkgs/applications/misc/opencpn/default.nix
-+++ b/pkgs/applications/misc/opencpn/default.nix
-@@ -2,14 +2,14 @@
-   gettext, glib, portaudio }:
- 
- stdenv.mkDerivation rec {
--  pname = "opencpn";
--  version = "5.0.0";
-+  pname = "opencpn-unstable";
-+  version = "2019-05-15";
- 
-   src = fetchFromGitHub {
-     owner = "OpenCPN";
-     repo = "OpenCPN";
--    rev = "v${version}";
--    sha256 = "1xv3h6svw9aay5ixpql231md3pf00qxvhg62z88daraf18hlkfja";
-+    rev = "83a3c4b5ff011d4eb070f009e0a46d194b177047";
-+    sha256 = "00s1mxnkf1gg41hrz0zp8ypkp98py0m1c22im2zd09k6lcddxw5p";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+```suggestion
+  propagatedBuildInputs = [ enum34 libselinux networkx setuptools ]
+```
+```
+[nix-shell:~/.cache/nix-review/pr-68728]$ ./results/setools/bin/seinfo --help
+Traceback (most recent call last):
+  File "/nix/store/l2y3j9bqzd632p1asafxp6cs48ipd2wb-setools-4.2.2/bin/.seinfo-wrapped", line 22, in <module>
+    import setools
+  File "/nix/store/l2y3j9bqzd632p1asafxp6cs48ipd2wb-setools-4.2.2/lib/python3.7/site-packages/setools/__init__.py", line 76, in <module>
+    from .infoflow import InfoFlowAnalysis
+  File "/nix/store/l2y3j9bqzd632p1asafxp6cs48ipd2wb-setools-4.2.2/lib/python3.7/site-packages/setools/infoflow.py", line 23, in <module>
+    import networkx as nx
+  File "/nix/store/m0nlk8hwb1fd1dn1aaiwv09wqjmcgyxq-python3.7-networkx-2.2/lib/python3.7/site-packages/networkx/__init__.py", line 128, in <module>
+    import networkx.drawing
+  File "/nix/store/m0nlk8hwb1fd1dn1aaiwv09wqjmcgyxq-python3.7-networkx-2.2/lib/python3.7/site-packages/networkx/drawing/__init__.py", line 6, in <module>
+    from . import nx_pydot
+  File "/nix/store/m0nlk8hwb1fd1dn1aaiwv09wqjmcgyxq-python3.7-networkx-2.2/lib/python3.7/site-packages/networkx/drawing/nx_pydot.py", line 27, in <module>
+    from pkg_resources import parse_version
+ModuleNotFoundError: No module named 'pkg_resources'
+```
