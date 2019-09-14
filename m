@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Verify that X server logs are written to the journal
-Date: Wed, 21 Aug 2019 08:44:52 +0000
-Message-ID: <19236.c523360331@nixpkgs.nixlore.dev>
-In-Reply-To: <19236@nixpkgs.nixlore.dev>
-References: <19236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Clang link time optimization for darwin
+Date: Sat, 14 Sep 2019 03:29:19 +0000
+Message-ID: <19312.c531444458@nixpkgs.nixlore.dev>
+In-Reply-To: <19312@nixpkgs.nixlore.dev>
+References: <19312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19236#issuecomment-523360331
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19312#issuecomment-531444458
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's an upstream lightdm issue, see also #26172
+I'm hitting what I think is this problem. I'd love to see an update on this PR.
