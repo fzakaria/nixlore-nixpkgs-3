@@ -1,38 +1,41 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: 4.2.5 -> 4.2.6, gz -> xz
-Date: Sat, 14 Sep 2019 03:00:57 +0000
-Message-ID: <68744.patch.dc25f13c5afe@nixpkgs.nixlore.dev>
-In-Reply-To: <68744@nixpkgs.nixlore.dev>
-References: <68744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: cleanup unused variable and containing 'let' (NFCI)
+Date: Sat, 14 Sep 2019 03:03:54 +0000
+Message-ID: <68745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68744/commits/dc25f13c5afe31dbaf596ae5546a0f93df9a0de5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68745
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://krita.org/en/item/krita-4-2-6-released/
----
- pkgs/applications/graphics/krita/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index 83489e1a24c9..30f7739167ca 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -10,11 +10,11 @@
- 
- mkDerivation rec {
-   pname = "krita";
--  version = "4.2.5";
-+  version = "4.2.6";
- 
-   src = fetchurl {
--    url = "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1f14r2mrqasl6nr3sss0xy2h8xlxd5wdcjcd64m9nz2gwlm39r7w";
-+    url = "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz";
-+    sha256 = "0qdaw8xx3h91v8iw6nw2h276ka8hflaq4r4qwz5mqfd3h254jzym";
-   };
- 
-   nativeBuildInputs = [ cmake extra-cmake-modules python3Packages.sip makeWrapper ];
+Cleanup unused variable and containing 'let' (NFCI)
+
+This seems to be inlined directly later, FWIW.
+
+Shouldn't change anything :).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68745
+base-commit: a412701c8de181777558677b16be0bfed6eba519
