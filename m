@@ -1,26 +1,26 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitlab: Fix state directory permissions, clean up initializers directory
-Date: Sat, 14 Sep 2019 09:36:11 +0000
-Message-ID: <68721.rc324418978@nixpkgs.nixlore.dev>
-In-Reply-To: <68721.rc324418406@nixpkgs.nixlore.dev>
-References: <68721@nixpkgs.nixlore.dev> <68721.rc324418406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shared-mime-info: 1.12 -> 1.13.1
+Date: Sat, 14 Sep 2019 09:45:12 +0000
+Message-ID: <68732.rc324419162@nixpkgs.nixlore.dev>
+In-Reply-To: <68732.patch.a8303d24942c@nixpkgs.nixlore.dev>
+References: <68732@nixpkgs.nixlore.dev> <68732.patch.a8303d24942c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68721#discussion_r324418978
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68732#discussion_r324419162
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -774,6 +775,10 @@ in {
+> diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
+> @@ -1,17 +1,17 @@
+> -{stdenv, fetchurl, pkgconfig, gettext, perlPackages, intltool
+> +{stdenv, fetchurl, pkgconfig, gettext, perlPackages, itstool
+>  , libxml2, glib}:
 >  
->            ${pkgs.openssl}/bin/openssl rand -hex 32 > ${cfg.statePath}/gitlab_shell_secret
->  
-> +          if [[ -h '${cfg.statePath}/config/database.yml' ]]; then
-> +            rm '${cfg.statePath}/config/database.yml'
-> +          fi
-> +
->            ${if cfg.databasePasswordFile != null then ''
+> -let version = "1.12"; in
+> -stdenv.mkDerivation {
+> +let version = "1.13.1"; in
+> +stdenv.mkDerivation rec {
 
-If that's the case, then that's a bug, but I don't have `databasePasswordFile` set and get a `database.yml` anyway (see the else clause of the if expression)
+if you start using rec, let's move the version in the attrset.
