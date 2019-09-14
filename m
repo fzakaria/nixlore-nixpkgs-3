@@ -1,46 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setools: 4.2.0 -> 4.2.2 and fixing build
-Date: Sat, 14 Sep 2019 01:41:56 +0000
-Message-ID: <68728.rc324407805@nixpkgs.nixlore.dev>
-In-Reply-To: <68728.patch.afc4110dac85@nixpkgs.nixlore.dev>
-References: <68728@nixpkgs.nixlore.dev> <68728.patch.afc4110dac85@nixpkgs.nixlore.dev>
+Subject: Re: elfutils-0.176 is broken on musl
+Date: Sat, 14 Sep 2019 01:42:13 +0000
+Message-ID: <68699.c531435058@nixpkgs.nixlore.dev>
+In-Reply-To: <68699@nixpkgs.nixlore.dev>
+References: <68699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68728#discussion_r324407805
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68699#issuecomment-531435058
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
-> @@ -8,16 +8,16 @@ with python3.pkgs;
-> [...]
-> -    sha256 = "1bjwcvr6rjx79cdcvaxn68bdrnl4f2a8gnnqsngdxhkhwpddksjy";
-> +    sha256 = "18kklv26dwm2fdjjzfflvxsq83b2svnwf4g18xq7wsfsri121a90";
->    };
->  
-> -  nativeBuildInputs = [ bison flex swig ];
-> +  nativeBuildInputs = [ cython ];
->    buildInputs = [ libsepol ];
->    propagatedBuildInputs = [ enum34 libselinux networkx ]
+argp is just one of the problems for elfutils+musl, unfortunately .  Look at what various musl distributions do to handle this, such as void, alpine, adelie.  We have argp-standalone already, but looks like we don't use it w/elfutils ( easy to fix, see 753a8b0f2a807f9f2dd9bfa84492244315d931f0 ) -- didn't make sense to just add that when the build fails until we pull in obstack and fts too, and possibly some patches.  Here's void: https://github.com/void-linux/void-packages/tree/master/srcpkgs/elfutils
 
-```suggestion
-  propagatedBuildInputs = [ enum34 libselinux networkx setuptools ]
-```
-```
-[nix-shell:~/.cache/nix-review/pr-68728]$ ./results/setools/bin/seinfo --help
-Traceback (most recent call last):
-  File "/nix/store/l2y3j9bqzd632p1asafxp6cs48ipd2wb-setools-4.2.2/bin/.seinfo-wrapped", line 22, in <module>
-    import setools
-  File "/nix/store/l2y3j9bqzd632p1asafxp6cs48ipd2wb-setools-4.2.2/lib/python3.7/site-packages/setools/__init__.py", line 76, in <module>
-    from .infoflow import InfoFlowAnalysis
-  File "/nix/store/l2y3j9bqzd632p1asafxp6cs48ipd2wb-setools-4.2.2/lib/python3.7/site-packages/setools/infoflow.py", line 23, in <module>
-    import networkx as nx
-  File "/nix/store/m0nlk8hwb1fd1dn1aaiwv09wqjmcgyxq-python3.7-networkx-2.2/lib/python3.7/site-packages/networkx/__init__.py", line 128, in <module>
-    import networkx.drawing
-  File "/nix/store/m0nlk8hwb1fd1dn1aaiwv09wqjmcgyxq-python3.7-networkx-2.2/lib/python3.7/site-packages/networkx/drawing/__init__.py", line 6, in <module>
-    from . import nx_pydot
-  File "/nix/store/m0nlk8hwb1fd1dn1aaiwv09wqjmcgyxq-python3.7-networkx-2.2/lib/python3.7/site-packages/networkx/drawing/nx_pydot.py", line 27, in <module>
-    from pkg_resources import parse_version
-ModuleNotFoundError: No module named 'pkg_resources'
-```
+FTS should be available already, but we don't have obstack ...
+
+Is this something that gets linked in, or does GHC need the tools at build-time? Might be better to just build this with glibc (I think obstack often used is basically copied out of glibc anyway, don't rem lineage of argp-standalone), dunno.
