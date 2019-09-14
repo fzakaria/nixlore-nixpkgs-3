@@ -1,29 +1,35 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Get navi10 (RX 5700 XT) amdgpu working
-Date: Sat, 14 Sep 2019 18:00:34 +0000
-Message-ID: <68809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: Update version to 1.13
+Date: Sat, 14 Sep 2019 18:02:30 +0000
+Message-ID: <68810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68809
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68810
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opening this issue to track progress on getting a shiny new amd graphics card working, in case anyone else is thinking about picking up one of these (RX 5700{, XT})
+###### Motivation for this change
 
-My branch is here: ~https://github.com/NixOS/nixpkgs/compare/master...jb55:navi10~
+###### Things done
 
-EDIT: ^ branch no longer needed, this is all in `nixos-unstable`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Progress
+###### Notify maintainers
 
-- [x] Kernel works
-- [x] GPU firmware loads and appears to work.
-- [x] [llvm 9](https://gitlab.freedesktop.org/mareko/mesa/commit/594010e366f911581ca0a4471a9d9fa68116514f)
-- [x] x11 working (currently just show a black screen)
-- [x] kmscube works
-- [x] wayland works
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/68809
+GitHub: https://github.com/NixOS/nixpkgs/pull/68810
+base-commit: a85b9384954f0d0988eb1ffc10e8f38b117e2192
