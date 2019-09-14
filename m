@@ -1,39 +1,42 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkx: fixing undeclared dependency
-Date: Sat, 14 Sep 2019 01:31:19 +0000
-Message-ID: <68727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkx: fixing undeclared dependency
+Date: Sat, 14 Sep 2019 01:31:20 +0000
+Message-ID: <68727.patch.5b3fb23360cb@nixpkgs.nixlore.dev>
+In-Reply-To: <68727@nixpkgs.nixlore.dev>
+References: <68727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68727/commits/5b3fb23360cba3d462f6ad49897087a123b80502
 X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 the current version of networkx implicitly depends on
 pkg_resources from setuptools to check the version of
 pydot (https://github.com/networkx/networkx/issues/3173).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-No known maintainer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68727
-base-commit: a412701c8de181777558677b16be0bfed6eba519
+ pkgs/development/python-modules/networkx/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
+index 85b53bd9df68..a4c66048953b 100644
+--- a/pkgs/development/python-modules/networkx/default.nix
++++ b/pkgs/development/python-modules/networkx/default.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , nose
+ , decorator
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,7 +18,7 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [ nose ];
+-  propagatedBuildInputs = [ decorator ];
++  propagatedBuildInputs = [ decorator setuptools ];
+ 
+   meta = {
+     homepage = "https://networkx.github.io/";
