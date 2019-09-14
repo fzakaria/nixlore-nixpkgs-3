@@ -1,32 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] curl: install completions (zsh, fish)
-Date: Sat, 14 Sep 2019 02:58:26 +0000
-Message-ID: <68743.patch.91c507eb4727@nixpkgs.nixlore.dev>
-In-Reply-To: <68743@nixpkgs.nixlore.dev>
-References: <68743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krita: 4.2.5 -> 4.2.6, gz -> xz
+Date: Sat, 14 Sep 2019 03:00:56 +0000
+Message-ID: <68744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68743/commits/91c507eb47274faa5447b30e1881eed3560455b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68744
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/curl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index b6426653ef44..817f3ccf19b9 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -94,6 +94,9 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     moveToOutput bin/curl-config "$dev"
-+
-+    # Install completions
-+    make -C scripts install
-   '' + stdenv.lib.optionalString scpSupport ''
-     sed '/^dependency_libs/s|${libssh2.dev}|${libssh2.out}|' -i "$out"/lib/*.la
-   '' + stdenv.lib.optionalString gnutlsSupport ''
+https://krita.org/en/item/krita-4-2-6-released/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68744
+base-commit: a412701c8de181777558677b16be0bfed6eba519
