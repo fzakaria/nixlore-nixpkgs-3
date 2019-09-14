@@ -1,42 +1,36 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 0.9.0 -> 0.9.4
-Date: Sat, 14 Sep 2019 10:04:55 +0000
-Message-ID: <68777.patch.2f4fffd9c9cb@nixpkgs.nixlore.dev>
-In-Reply-To: <68777@nixpkgs.nixlore.dev>
-References: <68777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httplz: 1.5.2 -> 1.6.0, add openssl to PATH
+Date: Sat, 14 Sep 2019 10:09:59 +0000
+Message-ID: <68778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68777/commits/2f4fffd9c9cb13a5860a02fdf807db54e11d0fb6
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68778
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+##### Things done
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index b183df701a70..93084640e763 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "0.9.0";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0i6ayp295xnppq92lc1fsfyrjkxrkvsva07yby45qa0l92nihqpy";
-+    sha256 = "1im04vlhmjdwzp19pizk4bmzvybgjg40ig833qx5lbisfs74xyxw";
-   };
- 
--  cargoSha256 = "1qdi1l0k0v00r9mfxgf09dzkvgxn07rcsl2yyyrhvcn731ak302y";
-+  cargoSha256 = "0675995zh9nn690kdha3zfsa157173rxwcqz0kasbl9byjczi6sm";
- 
-   meta = with stdenv.lib; {
-     description = "An interactive tree view, a fuzzy search, a balanced BFS descent and customizable commands";
+The new release is compatible with openssl 1.1, so the pinning on 1.0.2 is not needed anymore.
+Also openssl is expected to be in the environment for the `--gen-ssl` flag, which calls openssl to generate a self-signed certificate for serving files over https.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68778
+base-commit: aaf514d32251b075d987488345226d55e2f5bc94
