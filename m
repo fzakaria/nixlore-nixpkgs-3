@@ -1,71 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shared-mime-info: 1.12 -> 1.13.1
-Date: Sat, 14 Sep 2019 02:32:21 +0000
-Message-ID: <68732.patch.a8303d24942c@nixpkgs.nixlore.dev>
-In-Reply-To: <68732@nixpkgs.nixlore.dev>
-References: <68732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] z-lua: 1.7.2 -> 1.7.3, lua-filesystem so _ZL_USE_LFS can be used
+Date: Sat, 14 Sep 2019 02:37:17 +0000
+Message-ID: <68733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68732/commits/a8303d24942c7288c897ad73340d17ec9563277d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68733
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/xdg/shared-mime-info/-/tags/Release-1-13
-https://gitlab.freedesktop.org/xdg/shared-mime-info/-/tags/Release-1-13-1
----
- pkgs/data/misc/shared-mime-info/default.nix | 35 +++++++++++++++------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
-index 6952d2da6bad..016dba444937 100644
---- a/pkgs/data/misc/shared-mime-info/default.nix
-+++ b/pkgs/data/misc/shared-mime-info/default.nix
-@@ -1,21 +1,36 @@
--{stdenv, fetchurl, pkgconfig, gettext, perlPackages, intltool
--, libxml2, glib}:
-+{ stdenv
-+, fetchurl
-+, pkgconfig
-+, gettext
-+, perlPackages
-+, itstool
-+, libxml2
-+, glib
-+}:
- 
--let version = "1.12"; in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "shared-mime-info";
--  inherit version;
-+  version = "1.13.1";
- 
-   src = fetchurl {
--    url = "https://gitlab.freedesktop.org/xdg/shared-mime-info/uploads/80c7f1afbcad2769f38aeb9ba6317a51/shared-mime-info-1.12.tar.xz";
--    sha256 = "0gj0pp36qpsr9w6v4nywnjpcisadwkndapqsjn0ny3gd0zzg1chq";
-+    url = "https://gitlab.freedesktop.org/xdg/${pname}/uploads/5349e18c86eb96eee258a5c1f19122d0/${pname}-${version}.tar.xz";
-+    sha256 = "1bic8z5nz08qxv1x6zlxnx2j4cmlzm12kygrn3rrh1djqxdhma3f";
-   };
- 
--  nativeBuildInputs = [ pkgconfig gettext intltool ] ++ (with perlPackages; [ perl XMLParser ]);
--  buildInputs = [ libxml2 glib ];
-+  nativeBuildInputs = [
-+    pkgconfig
-+    gettext
-+    itstool
-+  ] ++ (with perlPackages; [
-+    perl XMLParser
-+  ]);
-+
-+  buildInputs = [
-+    libxml2
-+    glib
-+  ];
- 
-   meta = with stdenv.lib; {
--    inherit version;
-     description = "A database of common MIME types";
-     homepage = http://freedesktop.org/wiki/Software/shared-mime-info;
-     license = licenses.gpl2Plus;
+https://github.com/skywind3000/z.lua/releases/tag/v1.7.3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @marsam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68733
+base-commit: a412701c8de181777558677b16be0bfed6eba519
