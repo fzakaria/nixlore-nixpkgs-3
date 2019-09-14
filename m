@@ -1,36 +1,37 @@
-From: "Henrik Jonsson" <me@hkjn.me>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasabiwallet: 1.1.8 -> 1.1.9
-Date: Sat, 14 Sep 2019 11:41:47 +0000
-Message-ID: <68781.patch.bc42ab425b3f@nixpkgs.nixlore.dev>
-In-Reply-To: <68781@nixpkgs.nixlore.dev>
-References: <68781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.portend: fix darwin build
+Date: Sat, 14 Sep 2019 11:45:48 +0000
+Message-ID: <68782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68781/commits/bc42ab425b3f93e0eaeb2200be082c5ca70fa725
-X-GitHub-Login: hkjn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68782
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/wasabiwallet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/wasabiwallet/default.nix b/pkgs/applications/blockchains/wasabiwallet/default.nix
-index 41510eebff60..6a5532f92c95 100644
---- a/pkgs/applications/blockchains/wasabiwallet/default.nix
-+++ b/pkgs/applications/blockchains/wasabiwallet/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wasabiwallet";
--  version = "1.1.8";
-+  version = "1.1.9";
- 
-   src = fetchurl {
-     url = "https://github.com/zkSNACKs/WalletWasabi/releases/download/v${version}/WasabiLinux-${version}.tar.gz";
--    sha256 = "10w4f9d0li25ifkmlmj6302i70sw3drdwd54d4r7x1n5kc6p164j";
-+    sha256 = "1dz05ivhadfjfp4yfpz492401yznm3rlnx7g4nqzxwh4cmqzisrm";
-   };
- 
-   dontBuild = true;
+Fixes `python2Packages.portend` and `python3Packages.portend` build on darwin.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68782
+base-commit: ad333743a87484f935244be5f785040b0f90ea45
