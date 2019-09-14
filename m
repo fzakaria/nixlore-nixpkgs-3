@@ -1,39 +1,33 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <samuel.leathers@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spidermonkey_1.8.5: use gcc7
-Date: Sat, 14 Sep 2019 04:01:37 +0000
-Message-ID: <68763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spidermonkey_1.8.5: use gcc7
+Date: Sat, 14 Sep 2019 04:01:38 +0000
+Message-ID: <68763.patch.b5e2b439d4ed@nixpkgs.nixlore.dev>
+In-Reply-To: <68763@nixpkgs.nixlore.dev>
+References: <68763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68763/commits/b5e2b439d4ed0752bef3644dae306bc84d014653
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes spidermonkey 1.8.5 that isn't supported on newer gcc versions.
-
-Related to #68361
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68763
-base-commit: 5cda3f0a5c23b1b34fd9982a051e9055efbe9935
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bd67fe85526b..bca9b895e5cd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8957,7 +8957,9 @@ in
+   spark = spark_24;
+   spark_24 = callPackage ../applications/networking/cluster/spark { version = "2.4.3"; };
+ 
+-  spidermonkey_1_8_5 = callPackage ../development/interpreters/spidermonkey/1.8.5.nix { };
++  spidermonkey_1_8_5 = callPackage ../development/interpreters/spidermonkey/1.8.5.nix {
++    stdenv = gcc7Stdenv;
++  };
+   spidermonkey_38 = callPackage ../development/interpreters/spidermonkey/38.nix ({
+     inherit (darwin) libobjc;
+   } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
