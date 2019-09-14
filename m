@@ -1,49 +1,59 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pythonPackages.cairosvg: 2.3.0 -> 2.4.2
-Date: Sat, 14 Sep 2019 15:09:13 +0000
-Message-ID: <68802.patch.931d5b87bf61@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pythonPackages.dict2xml: init at 1.6.1
+Date: Sat, 14 Sep 2019 15:09:14 +0000
+Message-ID: <68802.patch.74df33b73392@nixpkgs.nixlore.dev>
 In-Reply-To: <68802@nixpkgs.nixlore.dev>
 References: <68802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68802/commits/931d5b87bf618ede91627ce4da195072eec336d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68802/commits/74df33b73392d936a455ad0baf07416d4ca9cab4
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/cairosvg/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../python-modules/dict2xml/default.nix       | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dict2xml/default.nix
 
-diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
-index beee82950496..77c5c21befee 100644
---- a/pkgs/development/python-modules/cairosvg/default.nix
-+++ b/pkgs/development/python-modules/cairosvg/default.nix
-@@ -4,24 +4,15 @@
+diff --git a/pkgs/development/python-modules/dict2xml/default.nix b/pkgs/development/python-modules/dict2xml/default.nix
+new file mode 100644
+index 000000000000..88cbee2649da
+--- /dev/null
++++ b/pkgs/development/python-modules/dict2xml/default.nix
+@@ -0,0 +1,20 @@
++{ lib, fetchPypi, buildPythonPackage, six }:
++
++buildPythonPackage rec {
++  pname = "dict2xml";
++  version = "1.6.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "17wsybqq0916i1yh7bpf2cmicldn7d0y2b9mzlgs503fkcpxda5w";
++  };
++
++  propagatedBuildInputs = [ six ];
++
++  meta = with lib; {
++    description = "Super simple library to convert a Python dictionary into an xml string";
++    homepage = "https://github.com/delfick/python-dict2xml";
++    license = licenses.mit;
++    maintainers = with maintainers; [ johnazoidberg ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 654f1c50f400..5f36401f424d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5721,6 +5721,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "CairoSVG";
--  version = "2.3.0";
-+  version = "2.4.2";
+   basemap = callPackage ../development/python-modules/basemap { };
  
-   disabled = !isPy3k;
++  dict2xml = callPackage ../development/python-modules/dict2xml { };
++
+   dicttoxml = callPackage ../development/python-modules/dicttoxml { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "66f333ef5dc79fdfbd3bbe98adc791b1f854e0461067d202fa7b15de66d517ec";
-+    sha256 = "1bb7irxbaxxb9ahm3z5wsx1q96mm5gzskc7b6q07h9ikcnb8yrjf";
-   };
- 
--  patches = [
--    # fix isort-check
--    (fetchpatch {
--      url = https://github.com/Kozea/CairoSVG/commit/b2534b0fc80b9f24a2bff2c938ac5da73ff1e478.patch;
--      excludes = [ "test_non_regression/__init__.py" ];
--      sha256 = "1bms75dd0fd978yhlr0k565zq45lzxf0vkihryb7gcwnd42bl6yf";
--    })
--  ];
--
-   propagatedBuildInputs = [ cairocffi cssselect2 defusedxml pillow tinycss2 ];
- 
-   checkInputs = [ pytest pytestrunner pytestcov pytest-flake8 pytest-isort ];
+   markdown2 = callPackage ../development/python-modules/markdown2 { };
