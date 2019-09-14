@@ -1,15 +1,33 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decred: 1.1.2 -> 1.5.0
-Date: Sat, 14 Sep 2019 14:40:23 +0000
-Message-ID: <68798.c531484837@nixpkgs.nixlore.dev>
-In-Reply-To: <68798@nixpkgs.nixlore.dev>
-References: <68798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svtplay-dl: 2.2 -> 2.4
+Date: Sat, 14 Sep 2019 14:48:32 +0000
+Message-ID: <68799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68798#issuecomment-531484837
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68799
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also impacts: https://github.com/NixOS/nixpkgs/issues/52469
+###### Motivation for this change
+
+To update svtplay-dl.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68799
+base-commit: 789760aa10374b82bfeaf7cd8ae9286b0fd93c51
