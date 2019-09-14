@@ -1,16 +1,26 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/gitlab: Fix state directory permissions, clean up initializers directory
-Date: Sat, 14 Sep 2019 11:30:52 +0000
-Message-ID: <68721.c531472358@nixpkgs.nixlore.dev>
-In-Reply-To: <68721@nixpkgs.nixlore.dev>
-References: <68721@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2019 11:32:18 +0000
+Message-ID: <68721.rc324421775@nixpkgs.nixlore.dev>
+In-Reply-To: <68721.rc324418406@nixpkgs.nixlore.dev>
+References: <68721@nixpkgs.nixlore.dev> <68721.rc324418406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68721#issuecomment-531472358
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68721#discussion_r324421775
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't do this as this takes ages on larger gitlab installations (~15 mins for us)..
-I'd prefer fixing this for now with chown and running `preStart` as root again for 19.09 as a compatibility release with the right permissions and switching to `preStart` as gitlab in 20.03
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -774,6 +775,10 @@ in {
+>  
+>            ${pkgs.openssl}/bin/openssl rand -hex 32 > ${cfg.statePath}/gitlab_shell_secret
+>  
+> +          if [[ -h '${cfg.statePath}/config/database.yml' ]]; then
+> +            rm '${cfg.statePath}/config/database.yml'
+> +          fi
+> +
+>            ${if cfg.databasePasswordFile != null then ''
+
+No problem :)
