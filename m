@@ -1,37 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmicrodns: 0.0.10 -> 0.1.0
-Date: Sat, 14 Sep 2019 03:40:52 +0000
-Message-ID: <68756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmicrodns: 0.0.10 -> 0.1.0
+Date: Sat, 14 Sep 2019 03:40:53 +0000
+Message-ID: <68756.patch.1859afb73189@nixpkgs.nixlore.dev>
+In-Reply-To: <68756@nixpkgs.nixlore.dev>
+References: <68756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68756/commits/1859afb731893f273ae6e016fa8eda4650c6ecb9
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/videolabs/libmicrodns/releases/tag/0.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68756
-base-commit: a412701c8de181777558677b16be0bfed6eba519
+ pkgs/development/libraries/libmicrodns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmicrodns/default.nix b/pkgs/development/libraries/libmicrodns/default.nix
+index 3c55a6b036cc..41d81f1f1766 100644
+--- a/pkgs/development/libraries/libmicrodns/default.nix
++++ b/pkgs/development/libraries/libmicrodns/default.nix
+@@ -5,14 +5,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.0.10";
++  version = "0.1.0";
+   pname = "libmicrodns";
+ 
+   src = fetchFromGitHub {
+     owner = "videolabs";
+     repo = pname;
+     rev = version;
+-    sha256 = "1xvl9k49ng35wbsqmnjnyqvkyjf8dcq2ywsq3jp3wh0rgmxhq2fh";
++    sha256 = "1pmf461zn35spbpbls1ih68ki7f8g8xjwhzr2csy63nnyq2k9jji";
+   };
+ 
+   nativeBuildInputs = [
