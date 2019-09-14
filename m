@@ -1,38 +1,34 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spidermonkey-1.8.5: revert to gcc7
-Date: Sat, 14 Sep 2019 04:50:17 +0000
-Message-ID: <68765.patch.975378f40c37@nixpkgs.nixlore.dev>
-In-Reply-To: <68765@nixpkgs.nixlore.dev>
-References: <68765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jazzy: 0.10.0 -> 0.11.0
+Date: Sat, 14 Sep 2019 04:56:04 +0000
+Message-ID: <68766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68765/commits/975378f40c379316f6a58f56cc6ae5f842c77eff
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68766
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When compiling with gcc >= 8.3, a number of errrors about a number of
-`asm volatile` declarations are thrown.  Rather than modifying the
-source to remove the superfluous volatile declaration (as suggested in
-https://wiki.gentoo.org/wiki/Gcc_9_porting_notes/asm_volatile), just
-continue to compile with gcc7.
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Also fix the `sassc` gem to compile properly on darwin, since jazzy uses it now.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44274ce08a42..eae1c6674148 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8957,7 +8957,9 @@ in
-   spark = spark_24;
-   spark_24 = callPackage ../applications/networking/cluster/spark { version = "2.4.3"; };
- 
--  spidermonkey_1_8_5 = callPackage ../development/interpreters/spidermonkey/1.8.5.nix { };
-+  spidermonkey_1_8_5 = callPackage ../development/interpreters/spidermonkey/1.8.5.nix {
-+    stdenv = gcc7Stdenv;
-+  };
-   spidermonkey_38 = callPackage ../development/interpreters/spidermonkey/38.nix ({
-     inherit (darwin) libobjc;
-   } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+###### Motivation for this change
+https://github.com/realm/jazzy/releases/tag/v0.11.0
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68766
+base-commit: 3243c157a37310fe93f77f3d1f0d54158386fd66
