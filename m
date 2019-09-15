@@ -1,15 +1,19 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.dbus: multiple addresses patch
-Date: Sun, 15 Sep 2019 12:44:50 +0000
-Message-ID: <68529.c531562620@nixpkgs.nixlore.dev>
-In-Reply-To: <68529@nixpkgs.nixlore.dev>
-References: <68529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: fix deprecation warning
+Date: Sun, 15 Sep 2019 13:35:10 +0000
+Message-ID: <68435.r288363281@nixpkgs.nixlore.dev>
+In-Reply-To: <68435@nixpkgs.nixlore.dev>
+References: <68435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68529#issuecomment-531562620
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68435#pullrequestreview-288363281
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I can fully confirm that this https://github.com/turboMaCk/Dotfiles/pull/19 resolved all issues for me.
+Approved.
+
+Diff seems fine, also tested this on my personal Nextcloud instance. The broken test gets fixed in #68441, so this should be safe to merge now :+1:
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
