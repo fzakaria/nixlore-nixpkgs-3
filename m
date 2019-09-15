@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 1.0.158 -> 1.0.167
-Date: Sun, 15 Sep 2019 13:26:41 +0000
-Message-ID: <68750.merged.1568554001@nixpkgs.nixlore.dev>
-In-Reply-To: <68750@nixpkgs.nixlore.dev>
-References: <68750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.sysstat: init at 2017-12-12
+Date: Sun, 15 Sep 2019 13:27:40 +0000
+Message-ID: <68825.merged.1568554060@nixpkgs.nixlore.dev>
+In-Reply-To: <68825@nixpkgs.nixlore.dev>
+References: <68825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68750
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68825
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee279738fe9031f2491bb62ff3997d50dffb2263.
+Merged into master as 2e87260fafdd3d18aa1719246fd704b35e55b0f2.
