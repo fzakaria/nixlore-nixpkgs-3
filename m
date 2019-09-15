@@ -1,19 +1,27 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka: 1.4.3 -> 2.3.0
-Date: Sun, 15 Sep 2019 15:45:38 +0000
-Message-ID: <68820.rc324469228@nixpkgs.nixlore.dev>
-In-Reply-To: <68820.rc324468969@nixpkgs.nixlore.dev>
-References: <68820@nixpkgs.nixlore.dev> <68820.rc324468969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purple-slack: Init at 2019-08-18
+Date: Sun, 15 Sep 2019 15:46:27 +0000
+Message-ID: <68850.rc324469278@nixpkgs.nixlore.dev>
+In-Reply-To: <68850.patch.a19182309643@nixpkgs.nixlore.dev>
+References: <68850@nixpkgs.nixlore.dev> <68850.patch.a19182309643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68820#discussion_r324469228
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68850#discussion_r324469278
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/iosevka/package-lock.json b/pkgs/data/fonts/iosevka/package-lock.json
-> @@ -1,62 +1,286 @@
->  {
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-slack/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-slack/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  PKG_CONFIG_PURPLE_PLUGINDIR = "${placeholder "out"}/lib/purple-2";
+> +  PKG_CONFIG_PURPLE_DATAROOTDIR = "${placeholder "out"}/share";
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/dylex/slack-libpurple;
+> +    description = "Slack plugin for Pidgin";
+> +    license = licenses.gpl2;
+> +    platforms = platforms.linux;
 
-I will try removing it
+Are you sure?
