@@ -1,23 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.hledger-flow: missing linked libraries
-Date: Sun, 15 Sep 2019 22:40:26 +0000
-Message-ID: <68840.c531605671@nixpkgs.nixlore.dev>
-In-Reply-To: <68840@nixpkgs.nixlore.dev>
-References: <68840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.scikitlearn: patching build
+Date: Sun, 15 Sep 2019 22:41:09 +0000
+Message-ID: <68821.merged.1568587269@nixpkgs.nixlore.dev>
+In-Reply-To: <68821@nixpkgs.nixlore.dev>
+References: <68821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68840#issuecomment-531605671
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68821
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell, this is caused because the author uploads this hledger-flow package to Hackage with `ld-options: -static` set:
-
-http://hackage.haskell.org/package/hledger-flow-0.12.3.1/hledger-flow.cabal
-
-I think the solution is to directly modify the hledger-flow.cabal file to remove this option.
-
-Here is a example of another Haskell package directly modifying the .cabal file before building:
-
-https://github.com/NixOS/nixpkgs/blob/edd3e4574d6566ec3e23ac34ec0c6dfd8f3e8927/pkgs/development/haskell-modules/configuration-nix.nix#L98-L100
+Merged into master as 8624303abbfff1b8af641fc51043b4abd431ea6b.
