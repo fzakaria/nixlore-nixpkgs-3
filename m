@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 0.9.0 -> 0.9.4
-Date: Sun, 15 Sep 2019 06:13:53 +0000
-Message-ID: <68777.merged.1568528033@nixpkgs.nixlore.dev>
-In-Reply-To: <68777@nixpkgs.nixlore.dev>
-References: <68777@nixpkgs.nixlore.dev>
+Subject: Re: libwebsockets 3.2.0 breaks Mosquitto
+Date: Sun, 15 Sep 2019 07:12:35 +0000
+Message-ID: <68588.c531541071@nixpkgs.nixlore.dev>
+In-Reply-To: <68588@nixpkgs.nixlore.dev>
+References: <68588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68777
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68588#issuecomment-531541071
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f18a6d5d8fa0f113c6ee103e7c71ac59a965d95a.
+mosquitto 1.6.5 fixes it - just haven't packaged it yet.
