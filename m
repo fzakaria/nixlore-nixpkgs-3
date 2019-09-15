@@ -1,50 +1,33 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cataract: fix broken build
-Date: Sun, 15 Sep 2019 00:31:57 +0000
-Message-ID: <68826.patch.806dfb3f6ade@nixpkgs.nixlore.dev>
-In-Reply-To: <68826@nixpkgs.nixlore.dev>
-References: <68826@nixpkgs.nixlore.dev>
+Subject: Re: can't install haskellPackages.keter
+Date: Sun, 15 Sep 2019 00:38:43 +0000
+Message-ID: <68629.c531524471@nixpkgs.nixlore.dev>
+In-Reply-To: <68629@nixpkgs.nixlore.dev>
+References: <68629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68826/commits/806dfb3f6ade70b61910679177c2f64a696ad3c0
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68629#issuecomment-531524471
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cataract/build.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+@jafonsor I think the problem with `keter` is that it is old and it hasn't been updated for recent versions of GHC and its dependent Haskell packages.
 
-diff --git a/pkgs/applications/misc/cataract/build.nix b/pkgs/applications/misc/cataract/build.nix
-index 5f4e24f4d3cc..1c33a92987c1 100644
---- a/pkgs/applications/misc/cataract/build.nix
-+++ b/pkgs/applications/misc/cataract/build.nix
-@@ -22,17 +22,21 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-   buildInputs = [ glib libxml2 exiv2 imagemagick ];
- 
-+  prePatch = ''
-+    sed -i 's|#include <exiv2/exif.hpp>|#include <exiv2/exiv2.hpp>|' src/jpeg-utils.cpp
-+  '';
-+
-   installPhase = ''
-     mkdir $out/{bin,share} -p
-     cp src/cgg{,-dirgen} $out/bin/
-   '';
- 
--  meta = {
--    homepage = http://cgg.bzatek.net/;
--    description = "a simple static web photo gallery, designed to be clean and easily usable";
--    license = stdenv.lib.licenses.gpl2;
--    maintainers = [ stdenv.lib.maintainers.matthiasbeyer ];
--    platforms = with stdenv.lib.platforms; linux ++ darwin;
-+  meta = with stdenv.lib; {
-+    homepage = "http://cgg.bzatek.net/";
-+    description = "A simple static web photo gallery, designed to be clean and easily usable";
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.matthiasbeyer ];
-+    platforms = with platforms; linux ++ darwin;
-   };
- }
- 
+If you want to build `keter` from nixpkgs, I'd recommend using an old version of nixpkgs where `keter` was able to be built successfully.
+
+You can find versions of `nixpkgs` where `keter` was able to be successfully built on hydra:
+
+https://hydra.nixos.org/job/nixpkgs/trunk/haskellPackages.keter.x86_64-linux
+
+The last success was the following:
+
+https://hydra.nixos.org/build/66233766#tabs-summary
+
+------------------------------------------------------------------------------------------
+
+Your other option is to jailbreak `keter` and then try to override packages until you find some combination of packages that work.
+
+However, I tried to do this locally and you ended up needing an old version of `process`, which is a GHC core library.
+
+GHC core libraries are somewhat annoying to override.  I wasn't sure of the best way to do this, so I created a thread on discourse: https://discourse.nixos.org/t/how-to-override-ghc-core-library-in-haskell-package/4035
