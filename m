@@ -1,17 +1,16 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parity: 2.5.7 -> 2.5.8, parity-beta: 2.6.2 -> 2.6.3
-Date: Sun, 15 Sep 2019 10:19:57 +0000
-Message-ID: <68686.r288355137@nixpkgs.nixlore.dev>
-In-Reply-To: <68686@nixpkgs.nixlore.dev>
-References: <68686@nixpkgs.nixlore.dev>
+Subject: Re: Please bump Expat to 2.2.8 with security fixes
+Date: Sun, 15 Sep 2019 10:48:41 +0000
+Message-ID: <68818.c531554960@nixpkgs.nixlore.dev>
+In-Reply-To: <68818@nixpkgs.nixlore.dev>
+References: <68818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68686#pullrequestreview-288355137
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68818#issuecomment-531554960
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: akru <akru@users.noreply.github.com>
+Debian has a backport that might might for you:
+https://sources.debian.org/src/expat/2.2.7-2/debian/patches/CVE-2019-15903_Deny_internal_entities_closing_the_doctype.patch/
