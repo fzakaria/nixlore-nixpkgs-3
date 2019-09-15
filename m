@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.zeep: fix pytest5 tests
-Date: Sun, 15 Sep 2019 11:00:21 +0000
-Message-ID: <68677.c531555726@nixpkgs.nixlore.dev>
-In-Reply-To: <68677@nixpkgs.nixlore.dev>
-References: <68677@nixpkgs.nixlore.dev>
+Subject: Re: Please bump Expat to 2.2.8 with security fixes
+Date: Sun, 15 Sep 2019 11:00:41 +0000
+Message-ID: <68818.c531555748@nixpkgs.nixlore.dev>
+In-Reply-To: <68818@nixpkgs.nixlore.dev>
+References: <68818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68677#issuecomment-531555726
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68818#issuecomment-531555748
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @jonringer.
+Thanks, it does apply, after tiny tweaks, so I'm using that (531fe80e).
