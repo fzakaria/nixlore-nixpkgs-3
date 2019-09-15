@@ -1,15 +1,15 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: substitute /bin/pwd with host pwd
-Date: Sun, 15 Sep 2019 10:34:21 +0000
-Message-ID: <58979.closed.1568543661@nixpkgs.nixlore.dev>
-In-Reply-To: <58979@nixpkgs.nixlore.dev>
-References: <58979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmpi: make build reproducible and fix compiler wrappers
+Date: Sun, 15 Sep 2019 16:35:23 +0000
+Message-ID: <58964.merged.1568565323@nixpkgs.nixlore.dev>
+In-Reply-To: <58964@nixpkgs.nixlore.dev>
+References: <58964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58979
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58964
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3857d3d6f996b53e063dc15a0fc604a1b8582681.
