@@ -1,59 +1,38 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] racerd: remove 'import <nixpkgs> {}' from derivation.
-Date: Sun, 15 Sep 2019 20:42:05 +0000
-Message-ID: <68861.patch.8695a6d8d4dd@nixpkgs.nixlore.dev>
-In-Reply-To: <68861@nixpkgs.nixlore.dev>
-References: <68861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyocclient: init at 0.4
+Date: Sun, 15 Sep 2019 20:47:41 +0000
+Message-ID: <68862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68861/commits/8695a6d8d4dd58a69444f19dde5a5f6b4bb29e68
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68862
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
----
- pkgs/development/tools/rust/racerd/default.nix | 6 ++----
- pkgs/top-level/all-packages.nix                | 4 +++-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+pyocclient: init at 0.4
 
-diff --git a/pkgs/development/tools/rust/racerd/default.nix b/pkgs/development/tools/rust/racerd/default.nix
-index 64ad912bbaef..fab0dc05c450 100644
---- a/pkgs/development/tools/rust/racerd/default.nix
-+++ b/pkgs/development/tools/rust/racerd/default.nix
-@@ -1,9 +1,7 @@
--{ stdenv, fetchFromGitHub, rustPlatform, makeWrapper }:
-+{ stdenv, fetchFromGitHub, rustPlatform, makeWrapper , Security }:
- 
- with rustPlatform;
- 
--with import <nixpkgs> {};
--
- buildRustPackage rec {
-   pname = "racerd";
-   version = "2019-03-20";
-@@ -22,7 +20,7 @@ buildRustPackage rec {
-   cargoSha256 = "15894qr0kpp5kivx0p71zmmfhfh8in0ydkvfirxh2r12x0r2jhdd";
- 
-   buildInputs = [ makeWrapper ]
--    ++ (if stdenv.isDarwin then [ darwin.apple_sdk.frameworks.Security ] else []);
-+                ++ stdenv.lib.optional stdenv.isDarwin Security;
- 
-   RUST_SRC_PATH = rustPlatform.rustcSrc;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db16c9d5143f..83f070009d6a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8357,7 +8357,9 @@ in
-   rustracer = callPackage ../development/tools/rust/racer {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
--  rustracerd = callPackage ../development/tools/rust/racerd { };
-+  rustracerd = callPackage ../development/tools/rust/racerd {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-   rust-bindgen = callPackage ../development/tools/rust/bindgen { };
-   rust-cbindgen = callPackage ../development/tools/rust/cbindgen {
-     inherit (darwin.apple_sdk.frameworks) Security;
+###### Motivation for this change
+Owncloud / Nextcloud interface python library
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68862
+base-commit: 92e653b19b613bba25cdd7367fe039697d70ecdf
