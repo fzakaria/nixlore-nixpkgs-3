@@ -1,39 +1,50 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "Thomas Kerber" <tk@drwx.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chmlib: 0.4 -> 0.4a
-Date: Sun, 15 Sep 2019 12:41:55 +0000
-Message-ID: <68838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chmlib: 0.4 -> 0.4a
+Date: Sun, 15 Sep 2019 12:41:56 +0000
+Message-ID: <68838.patch.a613c4a0089d@nixpkgs.nixlore.dev>
+In-Reply-To: <68838@nixpkgs.nixlore.dev>
+References: <68838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68838/commits/a613c4a0089d64033bffa8052a1a5cc7cb829921
 X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump `chmlib` and fix build against `aarch64`. (The cross compiler stdenv appears broken on master atm, but I've tested the commit on a known working branch)
-
-The versioning for `chmlib` doesn't appear very precise -- however the commit used here specifically updates the README to read 0.4a, so I believe that is correct as a version name.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68838
-base-commit: f6a6cf3d7386ac1a62faf273957ee827d97fa678
+ pkgs/development/libraries/chmlib/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/chmlib/default.nix b/pkgs/development/libraries/chmlib/default.nix
+index fbefee48d5b2..4f4af87227f3 100644
+--- a/pkgs/development/libraries/chmlib/default.nix
++++ b/pkgs/development/libraries/chmlib/default.nix
+@@ -1,17 +1,21 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchFromGitHub, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "chmlib-0.40";
++  name = "chmlib-0.40a";
+ 
+-  src = fetchurl {
+-    url = "${meta.homepage}/${name}.tar.bz2";
+-    sha256 = "18zzb4x3z0d7fjh1x5439bs62dmgsi4c1pg3qyr7h5gp1i5xcj9l";
++  src = fetchFromGitHub {
++    owner = "jedwing";
++    repo = "CHMLib";
++    rev = "2bef8d063ec7d88a8de6fd9f0513ea42ac0fa21f";
++    sha256 = "1hah0nw0l05npva2r35ywwd0kzyiiz4vamghm6d71h8170iva6m9";
+   };
+ 
++  nativeBuildInputs = [ autoreconfHook ];
++
+   meta = {
+     homepage = http://www.jedrea.com/chmlib;
+     license = stdenv.lib.licenses.lgpl2;
+     description = "A library for dealing with Microsoft ITSS/CHM format files";
+-    platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
++    platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-linux"];
+   };
+ }
