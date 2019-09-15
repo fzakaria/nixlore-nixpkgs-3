@@ -1,13 +1,13 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] system-syzygy: init at 1.0.1
-Date: Sun, 15 Sep 2019 15:43:07 +0000
-Message-ID: <67353.rc324469127@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2019 17:49:45 +0000
+Message-ID: <67353.rc324473703@nixpkgs.nixlore.dev>
 In-Reply-To: <67353.rc324370937@nixpkgs.nixlore.dev>
 References: <67353@nixpkgs.nixlore.dev> <67353.rc324370937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67353#discussion_r324469127
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67353#discussion_r324473703
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/applications
 > +    substitute ${desktopFile}/share/applications/system-syzygy.desktop $out/share/applications/system-syzygy.desktop \
 
-I don't think it is possible to do this in another way to do this without breaking purity...
+Wouldn't `exec = "syzygy"` be sufficient?
