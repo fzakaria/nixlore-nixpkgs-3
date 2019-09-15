@@ -1,17 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Sun, 15 Sep 2019 03:37:29 +0000
-Message-ID: <68608.c531531594@nixpkgs.nixlore.dev>
-In-Reply-To: <68608@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev>
+Subject: Re: Get navi10 (RX 5700 XT) amdgpu working
+Date: Sun, 15 Sep 2019 04:10:39 +0000
+Message-ID: <68809.c531532939@nixpkgs.nixlore.dev>
+In-Reply-To: <68809@nixpkgs.nixlore.dev>
+References: <68809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-531531594
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68809#issuecomment-531532939
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will try to take a look during the working week.
+Got it working, hopefully the above branch helps those in the future.
 
-BTW, I added a commit parsing to the changelog obtainer: https://github.com/jtojnar/what-changed#commits
+The step were: 
+
+1. get linux-5.3
+2. get mesa-19.2
+3. load the gpu firmware (see commits)
+4. pass llvm9 to mesa 19.2
+
+I'm going to wait for the non-rc releases before I do a PR.
