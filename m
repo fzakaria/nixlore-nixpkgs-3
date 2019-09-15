@@ -1,40 +1,37 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.XlsxWriter: 1.2.0 -> 1.2.1
-Date: Sun, 15 Sep 2019 07:48:45 +0000
-Message-ID: <68829.patch.55db0d66408b@nixpkgs.nixlore.dev>
-In-Reply-To: <68829@nixpkgs.nixlore.dev>
-References: <68829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] source-sans-pro: 2.045 -> 3.006
+Date: Sun, 15 Sep 2019 07:50:13 +0000
+Message-ID: <68830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68829/commits/55db0d66408b914e3be33f9588056e43eab653d5
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68830
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/XlsxWriter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/XlsxWriter/default.nix b/pkgs/development/python-modules/XlsxWriter/default.nix
-index b524cb0c6b3c..679725db307a 100644
---- a/pkgs/development/python-modules/XlsxWriter/default.nix
-+++ b/pkgs/development/python-modules/XlsxWriter/default.nix
-@@ -3,7 +3,7 @@
- buildPythonPackage rec {
- 
-   pname = "XlsxWriter";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   # PyPI release tarball doesn't contain tests so let's use GitHub. See:
-   # https://github.com/jmcnamara/XlsxWriter/issues/327
-@@ -11,7 +11,7 @@ buildPythonPackage rec {
-     owner = "jmcnamara";
-     repo = pname;
-     rev = "RELEASE_${version}";
--    sha256 = "0w9ggzi887w4z6i5mz24kcy7qbkd4d7gycqi0dhqgaj9lzxh7jjh";
-+    sha256 = "0br8ib9n17dfprfly93mjkhdhpndb7i4g57lwscvp2s69ssql32s";
-   };
- 
-   meta = {
+https://github.com/adobe-fonts/source-sans-pro/releases/tag/3.006R
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68830
+base-commit: f18a6d5d8fa0f113c6ee103e7c71ac59a965d95a
