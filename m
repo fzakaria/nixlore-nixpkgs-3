@@ -1,31 +1,23 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Various: Add support for raspberry pi 4.
-Date: Sun, 15 Sep 2019 09:16:20 +0000
-Message-ID: <68265.c531549098@nixpkgs.nixlore.dev>
-In-Reply-To: <68265@nixpkgs.nixlore.dev>
-References: <68265@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin 8.5.4 no longer available from mirrors
+Date: Sun, 15 Sep 2019 09:39:10 +0000
+Message-ID: <68546.c531550609@nixpkgs.nixlore.dev>
+In-Reply-To: <68546@nixpkgs.nixlore.dev>
+References: <68546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68265#issuecomment-531549098
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68546#issuecomment-531550609
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I *think* the only thing I did to get X11 booting was set `services.xserver.videoDrivers = [ "modesetting" ];`. I'll try to see if I can use the sdcard builder for a minimal graphical boot. Issues with the rpi foundation drivers are that a lot of their work is 32-bit only -- fortunately it does seem like the hardware has some level of upstream support. I got some level of `openGLES` by doing the following:
+> I expect that the Tor project does not distribute old versions of their software due to its security-critical nature. Also, because it is networking software, there are probably compatibility concerns.
+> 
 
-```nix
-{ pkgs, ... }:
+[Here's an archive](https://archive.torproject.org/tor-package-archive/torbrowser/?C=M;O=D) of every release since forever. Maybe we could/should use?
 
-{
-  hardware.opengl = {
-    enable = true;
-    setLdLibraryPath = true;
-    package = pkgs.mesa_drivers;
-  };
-  boot.loader.raspberryPi.firmwareConfig = ''
-    dtoverlay=vc4-fkms-v3d
-    gpu_mem=192
-  '';
-}
-```
+
+> As for the GitHub repo, it's a mess and has not updated properly in a year, so it doesn't have releases later than 8.0.2.
+
+Well, their CI puts a version [here](https://github.com/TheTorProject/gettorbrowser/tree/torbrowser-releases) (currently ~15 day old 8.5.4) probably not helpful... that archive might help, though.
