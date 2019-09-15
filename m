@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixpkgs: Begin moving to buildSystem parameter, away from crossSystem
-Date: Sun, 25 Aug 2019 18:28:55 +0000
-Message-ID: <50875.c524653096@nixpkgs.nixlore.dev>
-In-Reply-To: <50875@nixpkgs.nixlore.dev>
-References: <50875@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling gdb with armv7l-unknown-linux-gnueabi fails
+Date: Sun, 15 Sep 2019 22:40:55 +0000
+Message-ID: <50853.c531605693@nixpkgs.nixlore.dev>
+In-Reply-To: <50853@nixpkgs.nixlore.dev>
+References: <50853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50875#issuecomment-524653096
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50853#issuecomment-531605693
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this pull request, please?
+Looks like this is fixed in `"19.03.173481.8a30e242181"`.
