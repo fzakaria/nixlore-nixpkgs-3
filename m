@@ -1,38 +1,31 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dynd: fix build
-Date: Sun, 15 Sep 2019 20:52:35 +0000
-Message-ID: <68864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dynd: fix build
+Date: Sun, 15 Sep 2019 20:52:36 +0000
+Message-ID: <68864.patch.f9da799b8793@nixpkgs.nixlore.dev>
+In-Reply-To: <68864@nixpkgs.nixlore.dev>
+References: <68864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68864/commits/f9da799b87936d93c329aa0da1ac48b411e2cc63
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Fix build for zero hydra failures: #68361
-* https://hydra.nixos.org/build/100449465
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68864
-base-commit: 92e653b19b613bba25cdd7367fe039697d70ecdf
+ pkgs/development/python-modules/dynd/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/dynd/default.nix b/pkgs/development/python-modules/dynd/default.nix
+index d4cd0e711a0d..f3e4e0a8b732 100644
+--- a/pkgs/development/python-modules/dynd/default.nix
++++ b/pkgs/development/python-modules/dynd/default.nix
+@@ -26,6 +26,8 @@ buildPythonPackage rec {
+     substituteInPlace setup.py --replace "'--always', '--match', 'v*']).decode('ascii').strip('\n')" ""
+   '';
+ 
++  dontUseCmakeConfigure = true;
++
+   # Python 3 works but has a broken import test that I couldn't
+   # figure out.
+   doCheck = !isPy3k;
