@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: 1.0.M1c-alpha -> 1.0.M1d-alpha
-Date: Sun, 15 Sep 2019 21:52:55 +0000
-Message-ID: <68827.merged.1568584375@nixpkgs.nixlore.dev>
-In-Reply-To: <68827@nixpkgs.nixlore.dev>
-References: <68827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.scikitlearn: patching build
+Date: Sun, 15 Sep 2019 21:53:53 +0000
+Message-ID: <68821.rc324482904@nixpkgs.nixlore.dev>
+In-Reply-To: <68821.rc324481954@nixpkgs.nixlore.dev>
+References: <68821@nixpkgs.nixlore.dev> <68821.rc324481954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68827
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68821#discussion_r324482904
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8ca2f340b89991c78902d4745324aaccd869733.
+> diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
+> @@ -40,6 +41,15 @@ buildPythonPackage rec {
+> [...]
+>    checkInputs = [ pytest ];
+>  
+> +  patches = [
+> +    # Fixes tests by changing threshold of a test-case that broke
+> +    # with numpy versions >= 1.17. This should be removed for versions > 0.21.2.
+> +	( fetchpatch {
+> +	  url = "https://github.com/scikit-learn/scikit-learn/commit/b730befc821caec5b984d9ff3aa7bc4bd7f4d9bb.patch";
+> +	  sha256 = "0i621flcfqgjcw37p96zx7hfrkghlvd88wi816i4kbs0gxg0vm6p";
+
+Fixed, thanks.
