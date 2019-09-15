@@ -1,16 +1,24 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "murdos" <murdos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alacritty reports strange error message on startup (unstable)
-Date: Sun, 15 Sep 2019 20:49:05 +0000
-Message-ID: <68854.c531598107@nixpkgs.nixlore.dev>
-In-Reply-To: <68854@nixpkgs.nixlore.dev>
-References: <68854@nixpkgs.nixlore.dev>
+Subject: Packaging for Gnome Games (libretro frontend)
+Date: Sun, 15 Sep 2019 20:51:33 +0000
+Message-ID: <68863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68854#issuecomment-531598107
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68863
+X-GitHub-Login: murdos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you update a program with a configuration file the default behaviour is update the file manually manually according to the updates.
-But when you install that program from zero, of course, the last configuration file is installed.
+**Project description**
+Games is a GNOME application to browse your video games library and to easily pick and play a game from it. It uses libretro.
+
+**Metadata**
+
+* homepage URL: https://wiki.gnome.org/Apps/Games
+* source URL: https://gitlab.gnome.org/GNOME/gnome-games/
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68863
