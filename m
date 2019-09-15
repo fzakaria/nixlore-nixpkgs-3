@@ -1,36 +1,42 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hakyll: remove patch for 4.13.0.0
-Date: Sun, 15 Sep 2019 18:02:52 +0000
-Message-ID: <68856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "haskell-hakyll: patch Cabal file from upstream"
+Date: Sun, 15 Sep 2019 18:02:53 +0000
+Message-ID: <68856.patch.6ca50211a12b@nixpkgs.nixlore.dev>
+In-Reply-To: <68856@nixpkgs.nixlore.dev>
+References: <68856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68856/commits/6ca50211a12baf90928188c819404a3881c1e61d
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-unbreak the build
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+This reverts commit fe366d43e85df82739756ec16fcb5a0d3b77f681.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68856
-base-commit: d450fdb7b832a2c095820ba1615b863ba88ad925
+ .../development/haskell-modules/configuration-common.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c4cca42309db..c315a3ea271e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -146,16 +146,11 @@ self: super: {
+     else super.halive;
+ 
+   # Hakyll's tests are broken on Darwin (3 failures); and they require util-linux
+-  hakyll = appendPatch
+-    (if pkgs.stdenv.isDarwin
++  hakyll = if pkgs.stdenv.isDarwin
+     then dontCheck (overrideCabal super.hakyll (drv: {
+       testToolDepends = [];
+     }))
+-    else super.hakyll)
+-    (pkgs.fetchpatch {
+-      url = https://github.com/jaspervdj/hakyll/commit/25a4460b75b3c9f3ce339b3311b084d92994f5f1.patch;
+-      sha256 = "sha256-F59WHt52LOKGsGoaD3LAIZFEMe9s9WHfGxQgSh9Q8uQ=";
+-    });
++    else super.hakyll;
+ 
+   double-conversion = if !pkgs.stdenv.isDarwin
+     then super.double-conversion
