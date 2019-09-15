@@ -1,17 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: reduce log output
-Date: Sun, 15 Sep 2019 23:21:38 +0000
-Message-ID: <68869.c531608003@nixpkgs.nixlore.dev>
-In-Reply-To: <68869@nixpkgs.nixlore.dev>
-References: <68869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] racerd: fix broken build on Darwin
+Date: Sun, 15 Sep 2019 23:26:08 +0000
+Message-ID: <68861.rc324486265@nixpkgs.nixlore.dev>
+In-Reply-To: <68861.rc324485309@nixpkgs.nixlore.dev>
+References: <68861@nixpkgs.nixlore.dev> <68861.rc324485309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68869#issuecomment-531608003
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68861#discussion_r324486265
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I'm wondering though if it might make sense to leave out the "-Wno-expansion-to-defined" line from the other package; I briefly checked and it does not seem like qtwebengine is encountering these.
+> diff --git a/pkgs/development/tools/rust/racerd/default.nix b/pkgs/development/tools/rust/racerd/default.nix
+> @@ -2,6 +2,8 @@
+> 
+>  with rustPlatform;
+> 
+> +with import <nixpkgs> {};
 
-I've forced pushed to leave that one out :+1:
+thank you, I really appreciate you pointing me in the right direction
