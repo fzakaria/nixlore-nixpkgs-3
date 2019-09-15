@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source-sans-pro: 2.045 -> 3.006
-Date: Sun, 15 Sep 2019 14:53:09 +0000
-Message-ID: <68830.merged.1568559189@nixpkgs.nixlore.dev>
-In-Reply-To: <68830@nixpkgs.nixlore.dev>
-References: <68830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] k2pdfopt: Fix for mupdf 1.16.1
+Date: Sun, 15 Sep 2019 14:54:16 +0000
+Message-ID: <68706.c531572216@nixpkgs.nixlore.dev>
+In-Reply-To: <68706@nixpkgs.nixlore.dev>
+References: <68706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68830
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68706#issuecomment-531572216
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d8e8cb2baf5857402ee08b71a19f542c261b002.
+Was included in #68506
