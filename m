@@ -1,15 +1,31 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.massiv: mark unbroken
-Date: Sun, 15 Sep 2019 08:46:34 +0000
-Message-ID: <68536.merged.1568537194@nixpkgs.nixlore.dev>
-In-Reply-To: <68536@nixpkgs.nixlore.dev>
-References: <68536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Various: Add support for raspberry pi 4.
+Date: Sun, 15 Sep 2019 09:16:20 +0000
+Message-ID: <68265.c531549098@nixpkgs.nixlore.dev>
+In-Reply-To: <68265@nixpkgs.nixlore.dev>
+References: <68265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68536
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68265#issuecomment-531549098
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d450fdb7b832a2c095820ba1615b863ba88ad925.
+I *think* the only thing I did to get X11 booting was set `services.xserver.videoDrivers = [ "modesetting" ];`. I'll try to see if I can use the sdcard builder for a minimal graphical boot. Issues with the rpi foundation drivers are that a lot of their work is 32-bit only -- fortunately it does seem like the hardware has some level of upstream support. I got some level of `openGLES` by doing the following:
+
+```nix
+{ pkgs, ... }:
+
+{
+  hardware.opengl = {
+    enable = true;
+    setLdLibraryPath = true;
+    package = pkgs.mesa_drivers;
+  };
+  boot.loader.raspberryPi.firmwareConfig = ''
+    dtoverlay=vc4-fkms-v3d
+    gpu_mem=192
+  '';
+}
+```
