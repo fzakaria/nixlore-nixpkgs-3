@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recoll: 1.24.5 -> 1.25.22
-Date: Sun, 15 Sep 2019 08:46:28 +0000
-Message-ID: <68831.closed.1568537188@nixpkgs.nixlore.dev>
-In-Reply-To: <68831@nixpkgs.nixlore.dev>
-References: <68831@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 75: openssl-1.0.2r: 2 advisories
+Date: Sun, 15 Sep 2019 09:13:46 +0000
+Message-ID: <68577.c531548892@nixpkgs.nixlore.dev>
+In-Reply-To: <68577@nixpkgs.nixlore.dev>
+References: <68577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68831
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68577#issuecomment-531548892
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged, channels should follow soon.
