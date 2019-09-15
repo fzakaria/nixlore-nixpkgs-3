@@ -1,32 +1,38 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
-Date: Sun, 15 Sep 2019 11:59:20 +0000
-Message-ID: <65247.rc324459267@nixpkgs.nixlore.dev>
-In-Reply-To: <65247.patch.6f8f3edbda4f@nixpkgs.nixlore.dev>
-References: <65247@nixpkgs.nixlore.dev> <65247.patch.6f8f3edbda4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tome2: init at 2.4
+Date: Sun, 15 Sep 2019 14:11:12 +0000
+Message-ID: <65438.rc324464819@nixpkgs.nixlore.dev>
+In-Reply-To: <65438.patch.d3f6aef265a3@nixpkgs.nixlore.dev>
+References: <65438@nixpkgs.nixlore.dev> <65438.patch.d3f6aef265a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#discussion_r324459267
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65438#discussion_r324464819
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
-> @@ -198,12 +218,7 @@ let
->        ln -s $jre/lib/openjdk/jre $out/jre
->      '';
->  
-> -    # FIXME: this is unnecessary once the multiple-outputs branch is merged.
->      preFixup = ''
-> -      prefix=$jre stripDirs "$STRIP" "$stripDebugList" "''${stripDebugFlags:--S}"
-> -      patchELF $jre
-> -      propagatedBuildInputs+=" $jre"
+> diff --git a/pkgs/games/tome2/default.nix b/pkgs/games/tome2/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +let
+> +  pname = "tome2";
+> +  description = "A dungeon crawler similar to Angband, based on the works of Tolkien";
+> +
+> +  desktopItem = makeDesktopItem {
+> +    desktopName = pname;
+> +    name = pname;
+> +    exec = "@out@/bin/${pname}-x11";
 
-The JRE inputs need to be propagated to jdk as well to ensure that the `setJavaClassPath` hook is used.
-This breaks for instance scalafmt and scalafix:
-
-* https://hydra.nixos.org/build/100896633
-* https://hydra.nixos.org/build/100895668
-
-related to ZHF #68361
+```
+~/nixpkgs> cat /nix/store/vfmh86njwrm7xd3daili5r4knx163wcd-tome2-2.4/share/applications/tome2.desktop
+[Desktop Entry]
+Type=Application
+Exec=@out@/bin/tome2-x11
+Terminal=False
+Name=tome2
+Categories=Game;RolePlaying;
+Icon=tome2
+Comment=A dungeon crawler similar to Angband, based on the works of Tolkien
+GenericName=tome2
+```
