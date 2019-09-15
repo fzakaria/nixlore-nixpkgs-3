@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipsec: 1.4.0 -> 1.4.1
-Date: Sun, 15 Sep 2019 21:43:29 +0000
-Message-ID: <68659.c531601994@nixpkgs.nixlore.dev>
-In-Reply-To: <68659@nixpkgs.nixlore.dev>
-References: <68659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.scikitlearn: patching build
+Date: Sun, 15 Sep 2019 21:47:30 +0000
+Message-ID: <68821.rc324482677@nixpkgs.nixlore.dev>
+In-Reply-To: <68821.rc324481954@nixpkgs.nixlore.dev>
+References: <68821@nixpkgs.nixlore.dev> <68821.rc324481954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68659#issuecomment-531601994
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68821#discussion_r324482677
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Backported as 520ab844ac1d40de16c89507a98b32cdf14cbbbb (and added 13d11d87ad7fbb335e67ff4d7871f519cfc4e346 for the record).
+> diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
+> @@ -40,6 +41,15 @@ buildPythonPackage rec {
+> [...]
+>    checkInputs = [ pytest ];
+>  
+> +  patches = [
+> +    # Fixes tests by changing threshold of a test-case that broke
+> +    # with numpy versions >= 1.17. This should be removed for versions > 0.21.2.
+> +	( fetchpatch {
+> +	  url = "https://github.com/scikit-learn/scikit-learn/commit/b730befc821caec5b984d9ff3aa7bc4bd7f4d9bb.patch";
+> +	  sha256 = "0i621flcfqgjcw37p96zx7hfrkghlvd88wi816i4kbs0gxg0vm6p";
+
+Hm, let me double check. Likely I messed it up locally.
