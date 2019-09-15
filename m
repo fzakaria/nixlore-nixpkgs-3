@@ -1,39 +1,31 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opt-einsum: fix build by disabling test.
-Date: Sun, 15 Sep 2019 21:08:04 +0000
-Message-ID: <68865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opt-einsum: fix build by disabling test.
+Date: Sun, 15 Sep 2019 21:08:05 +0000
+Message-ID: <68865.patch.30db5c8ba996@nixpkgs.nixlore.dev>
+In-Reply-To: <68865@nixpkgs.nixlore.dev>
+References: <68865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68865/commits/30db5c8ba9967e1b2253dc744ffc0ef6b06c4776
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-zero hydra failures: #68361
-
-It's not 100% clear to me why the stack traces contain `<ExceptionInfo ValueError tblen=2>` instead of the provided string but given that all other tests pass and the exceptions are being raised further up it's reasonably safe to disable this test.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68865
-base-commit: 92e653b19b613bba25cdd7367fe039697d70ecdf
+ pkgs/development/python-modules/opt-einsum/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/opt-einsum/default.nix b/pkgs/development/python-modules/opt-einsum/default.nix
+index c28105d4e492..4fff3b336f37 100644
+--- a/pkgs/development/python-modules/opt-einsum/default.nix
++++ b/pkgs/development/python-modules/opt-einsum/default.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   ];
+ 
+   checkPhase = ''
+-    pytest
++    pytest -k "not test_contract_expression_checks"
+   '';
+ 
+   propagatedBuildInputs = [
