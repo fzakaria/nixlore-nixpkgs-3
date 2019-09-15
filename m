@@ -1,30 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.scikitlearn: patching build
-Date: Sun, 15 Sep 2019 21:27:16 +0000
-Message-ID: <68821.rc324481954@nixpkgs.nixlore.dev>
-In-Reply-To: <68821.patch.82d7833b9b65@nixpkgs.nixlore.dev>
-References: <68821@nixpkgs.nixlore.dev> <68821.patch.82d7833b9b65@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fd: 7.3.0 -> 7.4.0
+Date: Sun, 15 Sep 2019 21:30:54 +0000
+Message-ID: <68867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68821#discussion_r324481954
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68867
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
-> @@ -40,6 +41,15 @@ buildPythonPackage rec {
-> [...]
->    checkInputs = [ pytest ];
->  
-> +  patches = [
-> +    # Fixes tests by changing threshold of a test-case that broke
-> +    # with numpy versions >= 1.17. This should be removed for versions > 0.21.2.
-> +	( fetchpatch {
-> +	  url = "https://github.com/scikit-learn/scikit-learn/commit/b730befc821caec5b984d9ff3aa7bc4bd7f4d9bb.patch";
-> +	  sha256 = "0i621flcfqgjcw37p96zx7hfrkghlvd88wi816i4kbs0gxg0vm6p";
+###### Motivation for this change
 
-I'm getting a different hash
-```suggestion
-	  sha256 = "0z36m05mv6d494qwq0688rgwa7c4bbnm5s2rcjlrp29fwn3fy1bv";
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dywedir @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68867
+base-commit: 27c93270765ea21ec66b4007b550269a9c25bee0
