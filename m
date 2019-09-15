@@ -1,70 +1,30 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mawis" <mawis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pyev: drop
-Date: Sun, 15 Sep 2019 17:56:35 +0000
-Message-ID: <68855.patch.b05818f3897c@nixpkgs.nixlore.dev>
-In-Reply-To: <68855@nixpkgs.nixlore.dev>
-References: <68855@nixpkgs.nixlore.dev>
+Subject: Re: GitLab service doesn't work on 19.09 if deployed by NixOps
+Date: Sun, 15 Sep 2019 17:57:39 +0000
+Message-ID: <68841.c531586047@nixpkgs.nixlore.dev>
+In-Reply-To: <68841@nixpkgs.nixlore.dev>
+References: <68841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68855/commits/b05818f3897c1cac0806ef89a6b0b09e9b3f3c76
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68841#issuecomment-531586047
+X-GitHub-Login: mawis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyev is unmaintained, and was removed from PyPI.
----
- .../python-modules/pyev/default.nix           | 30 -------------------
- pkgs/top-level/python-packages.nix            |  2 --
- 2 files changed, 32 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyev/default.nix
+I'm further investigating. It seem the pre-start script of `gitlab.service` is failing:
 
-diff --git a/pkgs/development/python-modules/pyev/default.nix b/pkgs/development/python-modules/pyev/default.nix
-deleted file mode 100644
-index b5ca0c7ef6cf..000000000000
---- a/pkgs/development/python-modules/pyev/default.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchurl, buildPythonPackage, libev }:
--
--buildPythonPackage rec {
--  pname = "pyev";
--  version = "0.9.0";
--
--  src = fetchurl {
--    url = "mirror://pypi/p/pyev/${pname}-${version}.tar.gz";
--    sha256 = "0rf603lc0s6zpa1nb25vhd8g4y337wg2wyz56i0agsdh7jchl0sx";
--  };
--
--  buildInputs = [ libev ];
--
--  libEvSharedLibrary =
--    if !stdenv.isDarwin
--    then "${libev}/lib/libev.so.4"
--    else "${libev}/lib/libev.4.dylib";
--
--  postPatch = ''
--    test -f "${libEvSharedLibrary}" || { echo "ERROR: File ${libEvSharedLibrary} does not exist, please fix nix expression for pyev"; exit 1; }
--    sed -i -e "s|libev_dll_name = find_library(\"ev\")|libev_dll_name = \"${libEvSharedLibrary}\"|" setup.py
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Python bindings for libev";
--    homepage = https://code.google.com/p/pyev/;
--    license = licenses.gpl3;
--    maintainers = [ maintainers.bjornfor ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62901ef20520..6bc54ebef679 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4380,8 +4380,6 @@ in {
- 
-   pyenchant = callPackage ../development/python-modules/pyenchant { };
- 
--  pyev = callPackage ../development/python-modules/pyev { };
--
-   pyexcelerator = callPackage ../development/python-modules/pyexcelerator { };
- 
-   pyext = callPackage ../development/python-modules/pyext { };
+```
+Sep 15 17:53:56 nahe.amessage.eu systemd[1]: Starting gitlab.service...
+Sep 15 17:53:56 nahe.amessage.eu gvn7ks3r22v3hi101svwhlwx6vsivgbd-unit-script-gitlab-pre-start[30105]: mkdir -p /var/gitlab/state/home/.ssh: OK
+Sep 15 17:53:56 nahe.amessage.eu gvn7ks3r22v3hi101svwhlwx6vsivgbd-unit-script-gitlab-pre-start[30105]: chmod 700 /var/gitlab/state/home/.ssh: OK
+Sep 15 17:53:56 nahe.amessage.eu gvn7ks3r22v3hi101svwhlwx6vsivgbd-unit-script-gitlab-pre-start[30105]: /nix/store/gvn7ks3r22v3hi101svwhlwx6vsivgbd-unit-script-gitlab-pre-start: line 18: /etc/passwords/gitlabDatabase: Permission denied
+Sep 15 17:53:56 nahe.amessage.eu gvn7ks3r22v3hi101svwhlwx6vsivgbd-unit-script-gitlab-pre-start[30105]: Database password was an empty string!
+Sep 15 17:53:56 nahe.amessage.eu systemd[1]: gitlab.service: Control process exited, code=exited, status=1/FAILURE
+Sep 15 17:53:56 nahe.amessage.eu systemd[1]: gitlab.service: Failed with result 'exit-code'.
+Sep 15 17:53:56 nahe.amessage.eu systemd[1]: Failed to start gitlab.service.
+```
+
+So somehow the script cannot access the file that should contain my database password. Initially I had the file 0640 for git:git – but even after I made the file `/etc/passwords/gitlabDatabase` 0644 (i.e. world readable) I get the “Permission denied”.
+
+**Update: I had problems with the access rights of /etc/passwords, so the rights inside the folder had no effects.**
