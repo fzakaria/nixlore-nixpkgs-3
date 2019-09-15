@@ -1,38 +1,35 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Wacomtablet kcm
-Date: Sun, 15 Sep 2019 11:58:55 +0000
-Message-ID: <68836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add Thra11
+Date: Sun, 15 Sep 2019 11:58:56 +0000
+Message-ID: <68836.patch.44bc65afb89d@nixpkgs.nixlore.dev>
+In-Reply-To: <68836@nixpkgs.nixlore.dev>
+References: <68836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68836/commits/44bc65afb89d1180a0e7fa6849be78a39ab03ad5
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add new package for KDE Wacom Tablet Configuration GUI and optionally include it in the plasma5 package set if `services.xserver.wacom.enable` is true.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers (of related packages)
-
-cc @ttuegel 
-cc @abbradar 
-cc @cillianderoiste
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68836
-base-commit: d4e8f7908d739123470eb16ee778d5de00c8cc51
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3a761915d8ae..1daacc5a2648 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6407,6 +6407,12 @@
+     githubId = 224674;
+     name = "Thomas Pham";
+   };
++  Thra11 = {
++    email = "tahall256@protonmail.ch";
++    github = "Thra11";
++    githubId = 1391883;
++    name = "Tom Hall";
++  };
+   tilpner = {
+     email = "till@hoeppner.ws";
+     github = "tilpner";
