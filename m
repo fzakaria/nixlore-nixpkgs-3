@@ -1,37 +1,35 @@
-From: "jacobdillon" <jacobdillon@users.noreply.github.com>
+From: "Jacob Dillon" <jacob.dillon@uconn.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kepubify: init at 2.3.3
-Date: Sun, 15 Sep 2019 22:54:13 +0000
-Message-ID: <68871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jacobdillon
+Date: Sun, 15 Sep 2019 22:54:14 +0000
+Message-ID: <68871.patch.9f4ac466bfe5@nixpkgs.nixlore.dev>
+In-Reply-To: <68871@nixpkgs.nixlore.dev>
+References: <68871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68871/commits/9f4ac466bfe50aad7d9fed523255a8bcd68b1f8b
 X-GitHub-Login: jacobdillon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also added myself to the list of maintainers.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68871
-base-commit: 5667484b642f87144ca975e1b96b1eab3771a4b5
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3a761915d8ae..335d71f2edf9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2812,6 +2812,12 @@
+     github = "johannesloetzsch";
+     name = "Johannes Lötzsch";
+   };
++  jacobdillon = {
++    email = "jacob.dillon@uconn.edu";
++    github = "jacobdillon";
++    githubId = 6379443;
++    name = "Jacob Dillon";
++  };
+   jagajaga = {
+     email = "ars.seroka@gmail.com";
+     github = "jagajaga";
