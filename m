@@ -1,15 +1,27 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia Driver fails to compile for linuxPackages_latest Linux Kernel 5.2.14
-Date: Sun, 15 Sep 2019 12:12:59 +0000
-Message-ID: <68801.closed.1568549579@nixpkgs.nixlore.dev>
-In-Reply-To: <68801@nixpkgs.nixlore.dev>
-References: <68801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Wacomtablet kcm
+Date: Sun, 15 Sep 2019 12:14:08 +0000
+Message-ID: <68836.rc324459876@nixpkgs.nixlore.dev>
+In-Reply-To: <68836.rc324459636@nixpkgs.nixlore.dev>
+References: <68836@nixpkgs.nixlore.dev> <68836.rc324459636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68801
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68836#discussion_r324459876
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/misc/wacomtablet-kcm/default.nix b/pkgs/tools/misc/wacomtablet-kcm/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +mkDerivation {
+> +  name = "wacomtablet-kcm";
+> +  version = "3.2.0";
+> +  src = fetchurl {
+> +    url = "mirror://kde/stable/wacomtablet/3.2.0/wacomtablet-3.2.0.tar.xz";
+> +    sha256 = "197pwpl87gqlnza36bp68jvw8ww25znk08acmi8bpz7n84xfc368";
+> +    name = "wacomtablet.3.2.0.tar.xz";
+
+I think it should be removed if it's unnecessary. It adds another copy of the name and version
