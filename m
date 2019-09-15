@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Various cross-compilation fixes
-Date: Sun, 15 Sep 2019 13:36:36 +0000
-Message-ID: <68594.c531566127@nixpkgs.nixlore.dev>
-In-Reply-To: <68594@nixpkgs.nixlore.dev>
-References: <68594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: fix the build
+Date: Sun, 15 Sep 2019 13:38:08 +0000
+Message-ID: <68640.r288363441@nixpkgs.nixlore.dev>
+In-Reply-To: <68640@nixpkgs.nixlore.dev>
+References: <68640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68594#issuecomment-531566127
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68640#pullrequestreview-288363441
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
