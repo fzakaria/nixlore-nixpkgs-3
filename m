@@ -1,24 +1,15 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?turbostat_=E2=80=94_Report_processor_frequency_and_idle_statist?= =?utf-8?q?ics?=
-Date: Sun, 15 Sep 2019 15:10:56 +0000
-Message-ID: <68847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: 8.0.3 -> 8.0.6
+Date: Sun, 15 Sep 2019 15:23:56 +0000
+Message-ID: <68736.c531574629@nixpkgs.nixlore.dev>
+In-Reply-To: <68736@nixpkgs.nixlore.dev>
+References: <68736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68847
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68736#issuecomment-531574629
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-turbostat — Report processor frequency and idle statistics
-
-**Metadata**
-
-* homepage URL: https://www.kernel.org
-* source URL: https://github.com/torvalds/linux/tree/master/tools/power/x86/turbostat
-* license: gpl2+
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/68847
+Backported as 6ac09f48c7c6fa09a947f252b510f205afc299d1 to `release-19.09` as there are only 3 rebuilds. Thanks!
