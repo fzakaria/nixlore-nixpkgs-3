@@ -1,15 +1,39 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixops_1_6_1: fix build
-Date: Sun, 15 Sep 2019 18:28:42 +0000
-Message-ID: <68723.c531588334@nixpkgs.nixlore.dev>
-In-Reply-To: <68723@nixpkgs.nixlore.dev>
-References: <68723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix build for lightgbm
+Date: Sun, 15 Sep 2019 18:30:56 +0000
+Message-ID: <68858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68723#issuecomment-531588334
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68858
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Backported as 7be24ac2fb41819d36ded6752d825cbc28bda7d0, f5c93cf17851516ed5817c528e0a2b7f22b4be59, 414c35644159cd294d27f610e8ed2ec1317c96f3
+For zero hydra failures: #68361
+
+###### Motivation for this change
+
+zero-hydra-failures fix
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @costrouc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68858
+base-commit: 3ddbe41f7951d4dba5f5c9ff6cbdd9337da2014e
