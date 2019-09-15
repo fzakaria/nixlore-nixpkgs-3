@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "vvs-" <vvs-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: make time-sync.target block until initial adjustment with all NTP daemons
-Date: Fri, 13 Sep 2019 18:27:47 +0000
-Message-ID: <51338.c531343420@nixpkgs.nixlore.dev>
-In-Reply-To: <51338@nixpkgs.nixlore.dev>
-References: <51338@nixpkgs.nixlore.dev>
+Subject: Re: gnome3.mutter does not compile on i686-linux
+Date: Sun, 15 Sep 2019 16:04:13 +0000
+Message-ID: <51133.c531577699@nixpkgs.nixlore.dev>
+In-Reply-To: <51133@nixpkgs.nixlore.dev>
+References: <51133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51338#issuecomment-531343420
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51133#issuecomment-531577699
+X-GitHub-Login: vvs-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This branch has now been rebased on top of master and should build cleanly; the CockroachDB test has been rewritten in this PR, but once the details are sorted out, I will likely move that to *another* PR to be merged after this.
+It does compile on Fedora 29. Could it be related to this difference in configure flags: `--enable-compile-warnings=maximum`? Here is the link to full spec file: https://src.fedoraproject.org/rpms/mutter/blob/f29/f/mutter.spec
+
+P.S. Debian used `--enable-compile-warnings` which is the same as `yes`. Actually, there are just three different states: `no` / `yes` / `error` (default). Everything else is the same as `yes`.
