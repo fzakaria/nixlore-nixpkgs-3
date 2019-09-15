@@ -1,28 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sourcehut: include module
-Date: Sun, 15 Sep 2019 11:17:04 +0000
-Message-ID: <65109.rc324457719@nixpkgs.nixlore.dev>
-In-Reply-To: <65109.patch.b015be302070@nixpkgs.nixlore.dev>
-References: <65109@nixpkgs.nixlore.dev> <65109.patch.b015be302070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openjdk: enable bootstrapping on ARM
+Date: Sun, 15 Sep 2019 11:59:20 +0000
+Message-ID: <65247.rc324459267@nixpkgs.nixlore.dev>
+In-Reply-To: <65247.patch.6f8f3edbda4f@nixpkgs.nixlore.dev>
+References: <65247@nixpkgs.nixlore.dev> <65247.patch.6f8f3edbda4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109#discussion_r324457719
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65247#discussion_r324459267
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-> @@ -0,0 +1,168 @@
-> [...]
-> +      mail.pgp-key-id = mkDefault null;
-> +
-> +      # base64-encoded Ed25519 key for signing webhook payloads. This should be
-> +      # consistent for all *.sr.ht sites, as we'll use this key to verify signatures
-> +      # from other sites in your network.
-> +      #
-> +      # Use the srht-webhook-keygen command to generate a key.
-> +      webhooks.private-key = mkDefault null;
+> diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+> @@ -198,12 +218,7 @@ let
+>        ln -s $jre/lib/openjdk/jre $out/jre
+>      '';
+>  
+> -    # FIXME: this is unnecessary once the multiple-outputs branch is merged.
+>      preFixup = ''
+> -      prefix=$jre stripDirs "$STRIP" "$stripDebugList" "''${stripDebugFlags:--S}"
+> -      patchELF $jre
+> -      propagatedBuildInputs+=" $jre"
 
-Serious security problem here.
-Any idea? I thought of just appending this part from the content of a secure file, creating a third, non-store config for the service to use.
+The JRE inputs need to be propagated to jdk as well to ensure that the `setJavaClassPath` hook is used.
+This breaks for instance scalafmt and scalafix:
+
+* https://hydra.nixos.org/build/100896633
+* https://hydra.nixos.org/build/100895668
+
+related to ZHF #68361
