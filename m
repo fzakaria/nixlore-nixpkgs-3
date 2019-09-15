@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.pytest_5: disable build
-Date: Sun, 15 Sep 2019 23:20:28 +0000
-Message-ID: <68842.merged.1568589628@nixpkgs.nixlore.dev>
-In-Reply-To: <68842@nixpkgs.nixlore.dev>
-References: <68842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: reduce log output
+Date: Sun, 15 Sep 2019 23:21:38 +0000
+Message-ID: <68869.c531608003@nixpkgs.nixlore.dev>
+In-Reply-To: <68869@nixpkgs.nixlore.dev>
+References: <68869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68842
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68869#issuecomment-531608003
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8f5ad99484a0a043979a51a2376403aa2f32d6f.
+>  I'm wondering though if it might make sense to leave out the "-Wno-expansion-to-defined" line from the other package; I briefly checked and it does not seem like qtwebengine is encountering these.
+
+I've forced pushed to leave that one out :+1:
