@@ -1,25 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kdeconnect: Added programs.kdeconnect option
-Date: Sun, 15 Sep 2019 15:01:24 +0000
-Message-ID: <63899.rc324467292@nixpkgs.nixlore.dev>
-In-Reply-To: <63899.patch.42af3b3ab733@nixpkgs.nixlore.dev>
-References: <63899@nixpkgs.nixlore.dev> <63899.patch.42af3b3ab733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Handbrake build on Darwin by turning off GUI support
+Date: Sun, 15 Sep 2019 22:33:08 +0000
+Message-ID: <63643.c531605231@nixpkgs.nixlore.dev>
+In-Reply-To: <63643@nixpkgs.nixlore.dev>
+References: <63643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63899#discussion_r324467292
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63643#issuecomment-531605231
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
-> @@ -0,0 +1,24 @@
-> +{ config, pkgs,lib, ... }:
-> +with lib;
-> +{
-> +  options.programs.kdeconnect = {
-> +    enable = mkEnableOption "kdeconnect";
-> +    package = mkOption {
-> +      default = pkgs.kdeconnect;
-
-Please add `defaultText = "pkgs.kdeconnect";` after the `default = ...` line. That prevents the nixos manual from depending on pkgs.kdeconnect.
+@vcunat Is there anything I can do to move this PR along? I don’t have write access and I’m not sure which parallel-building setting you’re referring to.
