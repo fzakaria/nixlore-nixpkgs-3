@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nut: fix build with openssl 1.1
-Date: Sun, 15 Sep 2019 11:20:19 +0000
-Message-ID: <67906.c531557093@nixpkgs.nixlore.dev>
-In-Reply-To: <67906@nixpkgs.nixlore.dev>
-References: <67906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 7.12 -> 7.13
+Date: Sun, 15 Sep 2019 14:03:53 +0000
+Message-ID: <68021.r288364576@nixpkgs.nixlore.dev>
+In-Reply-To: <68021@nixpkgs.nixlore.dev>
+References: <68021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67906#issuecomment-531557093
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68021#pullrequestreview-288364576
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never used `nut` and know nothing about it. If you know *anything* about `nut` then you're in a much better position to determine which approach is better. Please feel free to replace my commit if yours is superior! :smile:
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
