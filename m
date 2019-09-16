@@ -1,39 +1,63 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gigedit: 1.1.0 -> 1.1.1
-Date: Mon, 16 Sep 2019 19:12:31 +0000
-Message-ID: <68934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gigedit: 1.1.0 -> 1.1.1
+Date: Mon, 16 Sep 2019 19:12:32 +0000
+Message-ID: <68934.patch.3ffd7ba6d039@nixpkgs.nixlore.dev>
+In-Reply-To: <68934@nixpkgs.nixlore.dev>
+References: <68934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68934/commits/3ffd7ba6d039e5764349b680d9a5996924a62a67
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build for ZHF 19.09 edition https://github.com/NixOS/nixpkgs/issues/68361
-
-Remove patch because is already applied in trunk https://svn.linuxsampler.org/cgi-bin/viewvc.cgi/gigedit/trunk/src/gigedit/wrapLabel.cc?view=markup#l67
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @cillianderoiste
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68934
-base-commit: a41a49aa642f4ae4980b07cf4c3e7c5f4c82f88d
+ pkgs/applications/audio/gigedit/default.nix       |  6 ++----
+ .../gigedit/gigedit-1.1.0-pangomm-2.40.1.patch    | 15 ---------------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/applications/audio/gigedit/gigedit-1.1.0-pangomm-2.40.1.patch
+
+diff --git a/pkgs/applications/audio/gigedit/default.nix b/pkgs/applications/audio/gigedit/default.nix
+index d8fada45eb16..b8ec2d7116f5 100644
+--- a/pkgs/applications/audio/gigedit/default.nix
++++ b/pkgs/applications/audio/gigedit/default.nix
+@@ -4,15 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gigedit";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = fetchurl {
+     url = "https://download.linuxsampler.org/packages/${pname}-${version}.tar.bz2";
+-    sha256 = "087pc919q28r1vw31c7w4m14bqnp4md1i2wbmk8w0vmwv2cbx2ni";
++    sha256 = "08db12crwf0dy1dbyrmivqqpg5zicjikqkmf2kb1ywpq0a9hcxrb";
+   };
+ 
+-  patches = [ ./gigedit-1.1.0-pangomm-2.40.1.patch ];
+-
+   preConfigure = "make -f Makefile.svn";
+ 
+   nativeBuildInputs = [ autoconf automake intltool libtool pkgconfig which ];
+diff --git a/pkgs/applications/audio/gigedit/gigedit-1.1.0-pangomm-2.40.1.patch b/pkgs/applications/audio/gigedit/gigedit-1.1.0-pangomm-2.40.1.patch
+deleted file mode 100644
+index eb00fcc87a24..000000000000
+--- a/pkgs/applications/audio/gigedit/gigedit-1.1.0-pangomm-2.40.1.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+---- a/src/gigedit/wrapLabel.cc
+-+++ b/src/gigedit/wrapLabel.cc
+-@@ -64,12 +64,7 @@ WrapLabel::WrapLabel(const Glib::ustring &text) // IN: The label text
+-    : mWrapWidth(0),
+-      mWrapHeight(0)
+- {
+--   // pangomm >= 2.35.1
+--#if PANGOMM_MAJOR_VERSION > 2 || (PANGOMM_MAJOR_VERSION == 2 && (PANGOMM_MINOR_VERSION > 35 || (PANGOMM_MINOR_VERSION == 35 && PANGOMM_MICRO_VERSION >= 1)))
+--   get_layout()->set_wrap(Pango::WrapMode::WORD_CHAR);
+--#else
+-    get_layout()->set_wrap(Pango::WRAP_WORD_CHAR);
+--#endif
+-    set_alignment(0.0, 0.0);
+-    set_text(text);
+- }
