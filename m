@@ -1,23 +1,37 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust Cross-Compiler doesn't build
-Date: Mon, 16 Sep 2019 15:35:39 +0000
-Message-ID: <68804.c531832115@nixpkgs.nixlore.dev>
-In-Reply-To: <68804@nixpkgs.nixlore.dev>
-References: <68804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbix: 4.2.5 -> 4.2.6, 4.0.11 -> 4.0.12
+Date: Mon, 16 Sep 2019 15:36:22 +0000
+Message-ID: <68923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68804#issuecomment-531832115
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68923
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how cargo works, but are you sure you can't just use the native cargo here? I think it should just let you specify a custom rustc. Otherwise I don't think you want to run Cargo on your target system.
+###### Motivation for this change
 
-These should be working though:
+#68892 to release-19.09
 
-```
-    nix-build -A pkgsCross.armv7l-hf-multiplatform.buildPackages.rustc
-    nix-build -A pkgsCross.mingw32.buildPackages.rustc
-    nix-build -A pkgsCross.mingwW64.buildPackages.rustc
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68923
+base-commit: 4976c82fb0022d96c65a3c429e4218f92c11cc87
