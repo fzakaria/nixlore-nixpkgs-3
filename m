@@ -1,39 +1,92 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkl: include pkgconfig files
-Date: Mon, 16 Sep 2019 17:03:31 +0000
-Message-ID: <68927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkl: include pkgconfig files
+Date: Mon, 16 Sep 2019 17:03:32 +0000
+Message-ID: <68927.patch.9f25e955761d@nixpkgs.nixlore.dev>
+In-Reply-To: <68927@nixpkgs.nixlore.dev>
+References: <68927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68927/commits/9f25e955761daaa7526b4a5340231955cb98fe72
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some third-party software (e.g. the `intel-mkl` Rust crate) use pkgconfig to find MKL. So, it would be nice to have the pkgconfig files as well. A downside (I think) is that the resulting derivation is not a fixed-output derivation anymore.
-
-Since my Mac has a dysfunctional Catalina installation that spews out `install_name_tool` errors for MKL, I could not test this on macOS.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @bhipple
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68927
-base-commit: 083c3b9251f2fcd41d3081f3185731e1f231c9f1
+ .../libraries/science/math/mkl/default.nix    | 34 +++++++++++++------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+index 2dcac58bf6ca..5700b2118b97 100644
+--- a/pkgs/development/libraries/science/math/mkl/default.nix
++++ b/pkgs/development/libraries/science/math/mkl/default.nix
+@@ -3,7 +3,7 @@
+   For details on using mkl as a blas provider for python packages such as numpy,
+   numexpr, scipy, etc., see the Python section of the NixPkgs manual.
+ */
+-stdenvNoCC.mkDerivation (rec {
++stdenvNoCC.mkDerivation rec {
+   name = "mkl-${version}";
+   version = "${date}.${rel}";
+   date = "2019.3";
+@@ -35,11 +35,25 @@ stdenvNoCC.mkDerivation (rec {
+       done
+   '' else ''
+     rpmextract rpm/intel-mkl-common-c-${date}-${rel}-${date}-${rel}.noarch.rpm
++    rpmextract rpm/intel-mkl-core-${date}-${rel}-${date}-${rel}.x86_64.rpm
+     rpmextract rpm/intel-mkl-core-rt-${date}-${rel}-${date}-${rel}.x86_64.rpm
+     rpmextract rpm/intel-openmp-19.0.3-${rel}-19.0.3-${rel}.x86_64.rpm
+   '';
+ 
+-  installPhase = if stdenvNoCC.isDarwin then ''
++  installPhase = ''
++    for f in $(find . -name 'mkl*.pc') ; do
++      bn=$(basename $f)
++      substituteInPlace $f \
++        --replace "prefix=<INSTALLDIR>/mkl" "prefix=$out" \
++        --replace "lib/intel64_lin" "lib"
++    done
++
++    for f in $(find opt/intel -name 'mkl*iomp.pc') ; do
++      substituteInPlace $f \
++        --replace "../compiler/lib" "lib"
++    done
++  '' +
++    (if stdenvNoCC.isDarwin then ''
+       mkdir -p $out/lib
+ 
+       cp -r compilers_and_libraries_${version}/mac/mkl/include $out/
+@@ -48,6 +62,9 @@ stdenvNoCC.mkDerivation (rec {
+       cp -r compilers_and_libraries_${version}/mac/compiler/lib/* $out/lib/
+       cp -r compilers_and_libraries_${version}/mac/mkl/lib/* $out/lib/
+       cp -r compilers_and_libraries_${version}/mac/tbb/lib/* $out/lib/
++
++      mkdir -p $out/lib/pkgconfig
++      cp -r compilers_and_libraries_${version}/mac/mkl/bin/pkgconfig/* $out/lib/pkgconfig
+   '' else ''
+       mkdir -p $out/lib
+ 
+@@ -56,7 +73,10 @@ stdenvNoCC.mkDerivation (rec {
+       cp -r opt/intel/compilers_and_libraries_${version}/linux/compiler/lib/intel64_lin/* $out/lib/
+       cp -r opt/intel/compilers_and_libraries_${version}/linux/mkl/lib/intel64_lin/* $out/lib/
+       cp license.txt $out/lib/
+-  '';
++
++      mkdir -p $out/lib/pkgconfig
++      cp -r opt/intel/compilers_and_libraries_${version}/linux/mkl/bin/pkgconfig/* $out/lib/pkgconfig
++  '');
+ 
+   # fixDarwinDylibName fails for libmkl_cdft_core.dylib because the
+   # larger updated load commands do not fit. Use install_name_tool
+@@ -87,10 +107,4 @@ stdenvNoCC.mkDerivation (rec {
+     platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     maintainers = [ maintainers.bhipple ];
+   };
+- } // stdenvNoCC.lib.optionalAttrs stdenvNoCC.isLinux {
+-  # Since on Linux binaries are unmodified, we can make them
+-  # fixed-output derivations.
+-	outputHashAlgo = "sha256";
+-	outputHashMode = "recursive";
+-	outputHash = "101krzh2mjbfx8kvxim2zphdvgg7iijhbf9xdz3ad3ncgybxbdvw";
+- })
++}
