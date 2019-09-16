@@ -1,24 +1,36 @@
-From: "luc-tielen" <luc-tielen@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] More GHC8.8.1 fixes
-Date: Mon, 16 Sep 2019 21:07:36 +0000
-Message-ID: <68935.rc324886288@nixpkgs.nixlore.dev>
-In-Reply-To: <68935.rc324866328@nixpkgs.nixlore.dev>
-References: <68935@nixpkgs.nixlore.dev> <68935.rc324866328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grpcui: 0.2.0 -> 0.2.1
+Date: Mon, 16 Sep 2019 21:09:19 +0000
+Message-ID: <68942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68935#discussion_r324886288
-X-GitHub-Login: luc-tielen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68942
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch b/pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch
-> @@ -0,0 +1,27 @@
-> +From deaae6eddef5186bfd0e42e2c3ced39e26afa4d6 Mon Sep 17 00:00:00 2001
+###### Motivation for this change
+Upstream update
 
-Nope, doesnt work:
-```
-Preprocessing executable 'alex' for alex-3.2.4..
-Setup: The program 'alex' is required but it could not be found
-```
-Will have to continue with this PR tomorrow.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @pradyuman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68942
+base-commit: ae07f6c406cd32d9066ba0915362cddd5044b99a
