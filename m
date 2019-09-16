@@ -1,33 +1,59 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages*.turbostat: init
-Date: Mon, 16 Sep 2019 14:16:27 +0000
-Message-ID: <68902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages*.turbostat: init
+Date: Mon, 16 Sep 2019 14:16:28 +0000
+Message-ID: <68902.patch.bd65f5e4dbf0@nixpkgs.nixlore.dev>
+In-Reply-To: <68902@nixpkgs.nixlore.dev>
+References: <68902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68902/commits/bd65f5e4dbf0551212a2121946f3b0db3cfe1b18
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #68847.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68902
-base-commit: 046ea6d08fce7bdc6360905adafae793310edfc2
+ pkgs/os-specific/linux/turbostat/default.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/turbostat/default.nix
+
+diff --git a/pkgs/os-specific/linux/turbostat/default.nix b/pkgs/os-specific/linux/turbostat/default.nix
+new file mode 100644
+index 000000000000..10074f490b80
+--- /dev/null
++++ b/pkgs/os-specific/linux/turbostat/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, kernel }:
++
++stdenv.mkDerivation {
++  pname = "turbostat";
++  inherit (kernel) src version;
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  postPatch = ''
++    cd tools/power/x86/turbostat
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Report processor frequency and idle statistics";
++    homepage = https://www.kernel.org/;
++    license = licenses.gpl2;
++    platforms = [ "i686-linux" "x86_64-linux" ]; # x86-specific
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7668880edbf2..22e2ca9437e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15876,6 +15876,8 @@ in
+ 
+     tp_smapi = callPackage ../os-specific/linux/tp_smapi { };
+ 
++    turbostat = callPackage ../os-specific/linux/turbostat { };
++
+     usbip = callPackage ../os-specific/linux/usbip { };
+ 
+     v86d = callPackage ../os-specific/linux/v86d { };
