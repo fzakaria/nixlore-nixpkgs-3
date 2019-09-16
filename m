@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix: 4.2.5 -> 4.2.6, 4.0.11 -> 4.0.12
-Date: Mon, 16 Sep 2019 15:55:38 +0000
-Message-ID: <68923.merged.1568649338@nixpkgs.nixlore.dev>
-In-Reply-To: <68923@nixpkgs.nixlore.dev>
-References: <68923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] Don't use deprecated dbusdirs
+Date: Mon, 16 Sep 2019 15:59:24 +0000
+Message-ID: <68875.c531842223@nixpkgs.nixlore.dev>
+In-Reply-To: <68875@nixpkgs.nixlore.dev>
+References: <68875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68923
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68875#issuecomment-531842223
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as f06863eaba50d05e5526eb634a0d6892b7fea54e.
+Is there any benefit to patching the projects downstream? Unless the legacy directory support is to be removed in near future, I would say this just clutters the expressions without any added value. For the expressions where we are explicitly passing the legacy path, it looks good.
