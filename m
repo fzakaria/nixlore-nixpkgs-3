@@ -1,37 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nsjail: 2.8 -> 2.9
-Date: Mon, 16 Sep 2019 15:05:13 +0000
-Message-ID: <68913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nsjail: 2.8 -> 2.9
+Date: Mon, 16 Sep 2019 15:05:14 +0000
+Message-ID: <68913.patch.769487362f4a@nixpkgs.nixlore.dev>
+In-Reply-To: <68913@nixpkgs.nixlore.dev>
+References: <68913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68913/commits/769487362f4a75e126298bcc020fe6492e943d1e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/google/nsjail/releases/tag/2.9
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @bosu @c0bw3b
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68913
-base-commit: b9ed9c7fed0d1aeae42ac382d6fefff65563e81d
+ pkgs/tools/security/nsjail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/nsjail/default.nix b/pkgs/tools/security/nsjail/default.nix
+index 3f04d2764891..f1335a1ad1d7 100644
+--- a/pkgs/tools/security/nsjail/default.nix
++++ b/pkgs/tools/security/nsjail/default.nix
+@@ -4,14 +4,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nsjail";
+-  version = "2.8";
++  version = "2.9";
+ 
+   src = fetchFromGitHub {
+     owner           = "google";
+     repo            = "nsjail";
+     rev             = version;
+     fetchSubmodules = true;
+-    sha256          = "0cgycj0cz74plmz4asxryqprg6mkzpmnxzqbfsp1wwackinxq5fq";
++    sha256          = "0218n0qjb45fawqqfj3gdxgd0fw5k0vxn9iggi0ciljmr9zywkgh";
+   };
+ 
+   postPatch = ''
