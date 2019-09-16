@@ -1,39 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] kio: 5.62.0 -> 5.62.1
-Date: Mon, 16 Sep 2019 15:00:57 +0000
-Message-ID: <68910.patch.d7d379a29087@nixpkgs.nixlore.dev>
-In-Reply-To: <68910@nixpkgs.nixlore.dev>
-References: <68910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.34
+Date: Mon, 16 Sep 2019 15:01:06 +0000
+Message-ID: <68608.rc324725672@nixpkgs.nixlore.dev>
+In-Reply-To: <68608.rc324718748@nixpkgs.nixlore.dev>
+References: <68608@nixpkgs.nixlore.dev> <68608.rc324718748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68910/commits/d7d379a29087a160c79a6f660845e54791a41ff3
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#discussion_r324725672
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(regen kde-frameworks/src.nix)
----
- pkgs/development/libraries/kde-frameworks/srcs.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/desktops/gnome-3/core/mutter/0001-build-add-sysprof_dbus_inferfaces_dir-option.patch b/pkgs/desktops/gnome-3/core/mutter/0001-build-add-sysprof_dbus_inferfaces_dir-option.patch
+> @@ -0,0 +1,52 @@
+> [...]
+> +     'backends/meta-profiler.h',
+> +   ]
+> +
+> +-  dbus_interfaces_dir = join_paths(datadir, 'dbus-1', 'interfaces')
+> ++  dbus_interfaces_dir = get_option('sysprof_dbus_interfaces_dir')
+> ++
+> ++  if dbus_interfaces_dir == ''
+> ++    dbus_interfaces_dir = join_paths(datadir, 'dbus-1', 'interfaces')
 
-diff --git a/pkgs/development/libraries/kde-frameworks/srcs.nix b/pkgs/development/libraries/kde-frameworks/srcs.nix
-index 85bd3b1452de..6a7c7bc0c9c4 100644
---- a/pkgs/development/libraries/kde-frameworks/srcs.nix
-+++ b/pkgs/development/libraries/kde-frameworks/srcs.nix
-@@ -315,11 +315,11 @@
-     };
-   };
-   kio = {
--    version = "5.62.0";
-+    version = "5.62.1";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.62/kio-5.62.0.tar.xz";
--      sha256 = "70b5c93d8d0be16f4b454bcdafe9533b654f13ef55e816c9024d4d3c5df52d86";
--      name = "kio-5.62.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.62/kio-5.62.1.tar.xz";
-+      sha256 = "4b149085bcfbcd729d808a34bcbd4b11f5f9526aa919c82eaddabc1e88113df0";
-+      name = "kio-5.62.1.tar.xz";
-     };
-   };
-   kirigami2 = {
+Maybe prefix then?
+
+Bah, another hand-crafted pc file?
