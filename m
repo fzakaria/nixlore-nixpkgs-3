@@ -1,19 +1,38 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.exfat-nofuse: 2018-04-16 -> 2019-09-06
-Date: Mon, 16 Sep 2019 12:10:35 +0000
-Message-ID: <68647.rc324637980@nixpkgs.nixlore.dev>
-In-Reply-To: <68647.rc324411735@nixpkgs.nixlore.dev>
-References: <68647@nixpkgs.nixlore.dev> <68647.rc324411735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbix: 4.2.5 -> 4.2.6, 4.0.11 -> 4.0.12
+Date: Mon, 16 Sep 2019 12:24:13 +0000
+Message-ID: <68892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68647#discussion_r324637980
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68892
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/exfat/default.nix b/pkgs/os-specific/linux/exfat/default.nix
-> @@ -9,10 +9,10 @@ stdenv.mkDerivation rec {
->    version = "2018-04-16";
+###### Motivation for this change
+version bump
+https://www.zabbix.com/rn/rn4.2.6
+https://www.zabbix.com/rn/rn4.0.12
 
-wupps, that slipped by
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68892
+base-commit: e795af387c68d957a21d2d6185439f5a1ef29b5c
