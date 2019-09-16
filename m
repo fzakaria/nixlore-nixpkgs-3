@@ -1,15 +1,15 @@
-From: "red-hood" <red-hood@users.noreply.github.com>
+From: "juskrey" <juskrey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipenv fails to create virtualenv outside of `nix-shell`
-Date: Tue, 27 Aug 2019 22:53:05 +0000
-Message-ID: <48107.c525513902@nixpkgs.nixlore.dev>
-In-Reply-To: <48107@nixpkgs.nixlore.dev>
-References: <48107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
+Date: Mon, 16 Sep 2019 16:03:50 +0000
+Message-ID: <48337.c531844130@nixpkgs.nixlore.dev>
+In-Reply-To: <48337@nixpkgs.nixlore.dev>
+References: <48337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48107#issuecomment-525513902
-X-GitHub-Login: red-hood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#issuecomment-531844130
+X-GitHub-Login: juskrey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this fix be included in the 19.03 stable channel?
+Some browsers indeed show very strange caching behavior when both ETag and last-modified are present. At least Chrome seems to keep etag-ged file for a while when last-modified is old
