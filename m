@@ -1,43 +1,48 @@
-From: "Craig Hall" <ch9871@gmail.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] luaPackages.luv: add libluv output
-Date: Mon, 16 Sep 2019 08:24:34 +0000
-Message-ID: <68882.patch.93e25e8b00dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libvterm-neovim: 2018-11-26 -> 2019-08-28
+Date: Mon, 16 Sep 2019 08:24:35 +0000
+Message-ID: <68882.patch.53502fce1b91@nixpkgs.nixlore.dev>
 In-Reply-To: <68882@nixpkgs.nixlore.dev>
 References: <68882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68882/commits/93e25e8b00dc40a879be3a5fc11cf720a5f1ac1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68882/commits/53502fce1b9123b676f2722b2960bab30340b5ab
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Roman Volosatovs <rvolosatovs@riseup.net>
 ---
- pkgs/development/lua-modules/overrides.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/libraries/libvterm-neovim/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 233503c2eca8..9f57fbb5fa9e 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -276,8 +276,19 @@ with super;
-     propagatedBuildInputs = [
-       pkgs.libuv
-     ];
-+
-+    passthru = {
-+      libluv = self.luv.override({
-+        preBuild = self.luv.preBuild + ''
-+         sed -i 's,\(option(BUILD_MODULE.*\)ON,\1OFF,' CMakeLists.txt
-+         sed -i 's,\(option(BUILD_SHARED_LIBS.*\)OFF,\1ON,' CMakeLists.txt
-+         sed -i 's,${"\${INSTALL_INC_DIR}"},${placeholder "out"}/include/luv,' CMakeLists.txt
-+        '';
-+      });
-+    };
-   });
+diff --git a/pkgs/development/libraries/libvterm-neovim/default.nix b/pkgs/development/libraries/libvterm-neovim/default.nix
+index 48dbc5f395c8..231b426e6a7d 100644
+--- a/pkgs/development/libraries/libvterm-neovim/default.nix
++++ b/pkgs/development/libraries/libvterm-neovim/default.nix
+@@ -6,13 +6,13 @@
  
-+
-   rapidjson = super.rapidjson.override({
-     preBuild = ''
-       sed -i '/set(CMAKE_CXX_FLAGS/d' CMakeLists.txt
+ stdenv.mkDerivation {
+   pname = "libvterm-neovim";
+-  version = "2018-11-26";
++  version = "2019-08-28";
+ 
+   src = fetchFromGitHub {
+     owner = "neovim";
+     repo = "libvterm";
+-    rev = "f600f523545b7d4018ebf320e3273795dbe43c8a";
+-    sha256 = "08lxd8xs9cg4axgq6bkb7afjxg3s29s1a3niqqm4wjb7iyi2jx5b";
++    rev = "1aa95e24d8f07a396aa80b7cd52f93e2b5bcca79";
++    sha256 = "0vjd397lqrfv4kc79i5izva4bynbymx3gllkg281fnk0b15vxfif";
+   };
+ 
+   buildInputs = [ perl ];
+@@ -27,7 +27,7 @@ stdenv.mkDerivation {
+     description = "VT220/xterm/ECMA-48 terminal emulator library";
+     homepage = http://www.leonerd.org.uk/code/libvterm/;
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ rvolosatovs ];
+     platforms = platforms.unix;
+   };
+ }
