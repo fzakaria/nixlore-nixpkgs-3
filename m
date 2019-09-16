@@ -1,27 +1,17 @@
 From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.{websockets,_uvicorn,python-eng?= =?utf-8?q?ineio}:_bump_an=E2=80=A6?=
-Date: Mon, 16 Sep 2019 21:26:02 +0000
-Message-ID: <68939.rc324893349@nixpkgs.nixlore.dev>
-In-Reply-To: <68939.patch.80d1a3b37cdb@nixpkgs.nixlore.dev>
-References: <68939@nixpkgs.nixlore.dev> <68939.patch.80d1a3b37cdb@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2019 21:33:23 +0000
+Message-ID: <68939.r288908924@nixpkgs.nixlore.dev>
+In-Reply-To: <68939@nixpkgs.nixlore.dev>
+References: <68939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68939#discussion_r324893349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68939#pullrequestreview-288908924
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
-> @@ -29,11 +33,18 @@ buildPythonPackage rec {
-> [...]
-> -  patches = [ ./setup.patch ];
-> +  checkInputs = [ pytest requests ];
-> +  checkPhase = ''
-> +    pytest
-> +  '';
-> +  #checkPhase = ''
-> +  #  $out/bin/uvicorn --help
-> +  #'';
+The updated versions seem fine, but I put some comments inline.
 
-With actual tests added, the old `checkPhase` should be removed.
+I'm also not a fan of reordering lines, just for the sake of them being alphabetically sorted (like in `python-engineio/default.nix`). It makes it harder to reason about the actual changes. But this is just my personal opinion.
