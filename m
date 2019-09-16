@@ -1,43 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.boltztrap2: fix build
-Date: Mon, 16 Sep 2019 19:50:55 +0000
-Message-ID: <68936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.boltztrap2: fix build
+Date: Mon, 16 Sep 2019 19:50:56 +0000
+Message-ID: <68936.patch.afc1e5f1a728@nixpkgs.nixlore.dev>
+In-Reply-To: <68936@nixpkgs.nixlore.dev>
+References: <68936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68936/commits/afc1e5f1a728a0b6f0dddcd5a546be82d5393fb0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#68361
-
-disable cmake configure where it does `cd ./build`
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/68936
-1 package were build:
-python37Packages.boltztrap2
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68936
-base-commit: a41a49aa642f4ae4980b07cf4c3e7c5f4c82f88d
+ pkgs/development/python-modules/boltztrap2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/boltztrap2/default.nix b/pkgs/development/python-modules/boltztrap2/default.nix
+index a86acbb23ac2..50f2023418ee 100644
+--- a/pkgs/development/python-modules/boltztrap2/default.nix
++++ b/pkgs/development/python-modules/boltztrap2/default.nix
+@@ -23,6 +23,8 @@ buildPythonPackage rec {
+     sha256 = "1hambr925ml2v2zcxnmnpi39395gl2928yac4p2kghk9xicymraw";
+   };
+ 
++  dontUseCmakeConfigure = true;
++
+   nativeBuildInputs = [ cmake cython ];
+   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ spglib numpy scipy matplotlib ase netcdf4 ];
