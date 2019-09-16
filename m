@@ -1,25 +1,15 @@
-From: "luc-tielen" <luc-tielen@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] More GHC8.8.1 fixes
-Date: Mon, 16 Sep 2019 20:09:41 +0000
-Message-ID: <68935.rc324862850@nixpkgs.nixlore.dev>
-In-Reply-To: <68935.rc324855119@nixpkgs.nixlore.dev>
-References: <68935@nixpkgs.nixlore.dev> <68935.rc324855119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfinfo: 0.7.5 -> 0.7.6
+Date: Mon, 16 Sep 2019 20:10:12 +0000
+Message-ID: <68905.merged.1568664612@nixpkgs.nixlore.dev>
+In-Reply-To: <68905@nixpkgs.nixlore.dev>
+References: <68905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68935#discussion_r324862850
-X-GitHub-Login: luc-tielen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68905
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1005,7 +1005,7 @@ self: super: {
->    spdx = dontCheck super.spdx;
->  
->    # The test suite does not know how to find the 'alex' binary.
-> -  alex = overrideCabal super.alex (drv: {
-> +  alex = overrideCabal (appendPatch super.alex ./patches/alex-3.2.4-ghc8.8.x.patch) (drv: {
-
-Good point, I will fix this!
-
-Yeah, the locally stored patch feels a little dirty. I can put a comment there that the patch should be removed once version is bumped & released.
+Merged into master as b3eafc63205a6ea1a2aa4494bc84879d44c652fa.
