@@ -1,59 +1,43 @@
 From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] neovim: sort lists alphabetically
-Date: Mon, 16 Sep 2019 08:24:33 +0000
-Message-ID: <68882.patch.6bdaca51e80b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] luaPackages.luv: add libluv output
+Date: Mon, 16 Sep 2019 08:24:34 +0000
+Message-ID: <68882.patch.93e25e8b00dc@nixpkgs.nixlore.dev>
 In-Reply-To: <68882@nixpkgs.nixlore.dev>
 References: <68882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68882/commits/6bdaca51e80b2759f2d3c9ed298b0963eac16461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68882/commits/93e25e8b00dc40a879be3a5fc11cf720a5f1ac1d
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Roman Volosatovs <rvolosatovs@riseup.net>
 ---
- pkgs/applications/editors/neovim/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/lua-modules/overrides.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index 7d558dfb8937..8c39eed8a4ad 100644
---- a/pkgs/applications/editors/neovim/default.nix
-+++ b/pkgs/applications/editors/neovim/default.nix
-@@ -13,7 +13,7 @@ with stdenv.lib;
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 233503c2eca8..9f57fbb5fa9e 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -276,8 +276,19 @@ with super;
+     propagatedBuildInputs = [
+       pkgs.libuv
+     ];
++
++    passthru = {
++      libluv = self.luv.override({
++        preBuild = self.luv.preBuild + ''
++         sed -i 's,\(option(BUILD_MODULE.*\)ON,\1OFF,' CMakeLists.txt
++         sed -i 's,\(option(BUILD_SHARED_LIBS.*\)OFF,\1ON,' CMakeLists.txt
++         sed -i 's,${"\${INSTALL_INC_DIR}"},${placeholder "out"}/include/luv,' CMakeLists.txt
++        '';
++      });
++    };
+   });
  
- let
-   neovimLuaEnv = lua.withPackages(ps:
--    (with ps; [ mpack lpeg luabitop ]
-+    (with ps; [ lpeg luabitop mpack ]
-     ++ optionals doCheck [
-         nvim-client luv coxpcall busted luafilesystem penlight inspect
-       ]
-@@ -41,14 +41,14 @@ in
-     enableParallelBuilding = true;
- 
-     buildInputs = [
-+      gperf
-       libtermkey
-       libuv
-+      libvterm-neovim
-       msgpack
-       ncurses
--      libvterm-neovim
--      unibilium
--      gperf
-       neovimLuaEnv
-+      unibilium
-     ] ++ optional withJemalloc jemalloc
-       ++ optional stdenv.isDarwin libiconv
-       ++ optionals doCheck [ glibcLocales procps ]
-@@ -77,8 +77,8 @@ in
-     disallowedReferences = [ stdenv.cc ];
- 
-     cmakeFlags = [
--      "-DLUA_PRG=${neovimLuaEnv.interpreter}"
-       "-DGPERF_PRG=${gperf}/bin/gperf"
-+      "-DLUA_PRG=${neovimLuaEnv.interpreter}"
-     ]
-     ++ optional doCheck "-DBUSTED_PRG=${neovimLuaEnv}/bin/busted"
-     ++ optional (!lua.pkgs.isLuaJIT) "-DPREFER_LUA=ON"
++
+   rapidjson = super.rapidjson.override({
+     preBuild = ''
+       sed -i '/set(CMAKE_CXX_FLAGS/d' CMakeLists.txt
