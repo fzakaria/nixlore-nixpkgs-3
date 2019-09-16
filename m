@@ -1,15 +1,41 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "endorphin" <endorphin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscod{e,ium}: 1.38.0 -> 1.38.1
-Date: Mon, 16 Sep 2019 01:18:54 +0000
-Message-ID: <68655.c531617304@nixpkgs.nixlore.dev>
-In-Reply-To: <68655@nixpkgs.nixlore.dev>
-References: <68655@nixpkgs.nixlore.dev>
+Subject: cryptokit shared object file isn't in $CAML_LD_LIBRARY_PATH
+Date: Mon, 16 Sep 2019 01:24:25 +0000
+Message-ID: <68874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68655#issuecomment-531617304
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68874
+X-GitHub-Login: endorphin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in ef045ed26df2c0ebd53e2cccb84ab7729919eac4 e6b068cd952e4640d416c2ccd62587d8a35cd774
+Ocaml programs depending on cryptokit crash at runtime, because the linker can't find the shared object file (ie it's not in `$CAML_LD_LIBRARY_PATH`).
+
+**To Reproduce**
+1. `nix-shell -p ocamlPackages.findlib ocamlPackages.ocaml ocamlPackages.cryptokit`
+2. compile and run an ocaml project that depends on cryptokit (with `ocamlfind`)
+
+**Additional context**
+I tried refactoring the package to use `buildOcaml`, but it didn't fix the issue.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.44, NixOS, 19.03.172657.cdec6217d98 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(endorphin): `""`
+ - channels(root): `"nixos-19.03.173251.56d94c8c69f, unstable-19.09pre187222.002b853782e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: ocamlPackages.cryptokit
+```
+
+@ericbmerritt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68874
