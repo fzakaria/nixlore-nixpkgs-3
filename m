@@ -1,76 +1,29 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.python-engineio: 3.4.3 -> 3.9.3
-Date: Mon, 16 Sep 2019 20:32:26 +0000
-Message-ID: <68939.patch.2d8a5baa9ca5@nixpkgs.nixlore.dev>
-In-Reply-To: <68939@nixpkgs.nixlore.dev>
-References: <68939@nixpkgs.nixlore.dev>
+Subject: How to be keep up with security upgrades?
+Date: Mon, 16 Sep 2019 20:35:27 +0000
+Message-ID: <68940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68939/commits/2d8a5baa9ca5feeccf4472995f22b8af62b533d0
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68940
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-engineio/default.nix               | 26 +++++++++----------
- 1 file changed, 12 insertions(+), 14 deletions(-)
+**Describe the bug**
+Subscribing to all security issues on GitHub is far too work intensive for anyone simply interested in whether they need to upgrade.
 
-diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
-index 93dd9fb654f9..bf6d4cd23817 100644
---- a/pkgs/development/python-modules/python-engineio/default.nix
-+++ b/pkgs/development/python-modules/python-engineio/default.nix
-@@ -1,27 +1,25 @@
--{ stdenv
--, buildPythonPackage
--, fetchFromGitHub
--, six
-+{ stdenv, buildPythonPackage, fetchFromGitHub
-+, aiohttp
- , eventlet
--, mock
- , iana-etc
- , libredirect
--, aiohttp
--, websockets
--, websocket_client
-+, mock
- , requests
-+, six
- , tornado
-+, websocket_client
-+, websockets
- }:
- 
- buildPythonPackage rec {
-   pname = "python-engineio";
--  version = "3.4.3";
-+  version = "3.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "miguelgrinberg";
-     repo = "python-engineio";
-     rev = "v${version}";
--    sha256 = "0wk81rqigw47z087f5kc7b9iwqggypxc62q8q818qyzqwb93ysxf";
-+    sha256 = "0rwlj12d37dpw6y3bdn6rxv68xnd9ykj4fr3ly0fa143xci35d9y";
-   };
- 
-   propagatedBuildInputs = [
-@@ -29,13 +27,13 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
-+    aiohttp
-     eventlet
-     mock
--    aiohttp
--    websockets
--    websocket_client
--    tornado
-     requests
-+    tornado
-+    websocket_client
-+    websockets
-   ];
- 
-   # make /etc/protocols accessible to fix socket.getprotobyname('tcp') in sandbox
+**Expected result**
+
+Some easily consumable, automatically updated list of security updates, including at least the package name, the new version number, and a CVE link.
+
+**Actual result**
+
+Keeping up with security updates is a non-starter.
+
+**Additional context**
+
+Arch Linux has at least a web feed, Ubuntu has a mailing list, and I expect every major distro has something similar.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68940
