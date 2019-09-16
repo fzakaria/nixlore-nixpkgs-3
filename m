@@ -1,47 +1,48 @@
 From: "Luc Tielen" <luc.tielen@kabisa.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] Update dhall: 1.25.0 -> 1.26.0
-Date: Mon, 16 Sep 2019 19:23:16 +0000
-Message-ID: <68935.patch.c072ae5712d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] Only patch alex for ghc881
+Date: Mon, 16 Sep 2019 19:23:17 +0000
+Message-ID: <68935.patch.7c01e3209c08@nixpkgs.nixlore.dev>
 In-Reply-To: <68935@nixpkgs.nixlore.dev>
 References: <68935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68935/commits/c072ae5712d49abfa03d3522e4b67e2344118a2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68935/commits/7c01e3209c08f3e32104ae92efd68e6cba819a76
 X-GitHub-Login: luc-tielen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- pkgs/development/haskell-modules/configuration-nix.nix    | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix  | 2 +-
+ .../haskell-modules/configuration-ghc-8.8.x.nix            | 7 +++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 88557fba1626..12c6d1bcbfdd 100644
+index 12c6d1bcbfdd..a3cffdb8a1d7 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1197,8 +1197,8 @@ self: super: {
-   temporary-resourcet = doJailbreak super.temporary-resourcet;
+@@ -1005,7 +1005,7 @@ self: super: {
+   spdx = dontCheck super.spdx;
  
-   # Requires dhall >= 1.23.0
--  ats-pkg = super.ats-pkg.override { dhall = self.dhall_1_25_0; };
--  dhall-to-cabal = super.dhall-to-cabal.override { dhall = self.dhall_1_25_0; };
-+  ats-pkg = super.ats-pkg.override { dhall = self.dhall_1_26_0; };
-+  dhall-to-cabal = super.dhall-to-cabal.override { dhall = self.dhall_1_26_0; };
- 
-   # Test suite doesn't work with current QuickCheck
-   # https://github.com/pruvisto/heap/issues/11
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 88ec8ad85ff0..5db25686fc66 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -589,7 +589,7 @@ self: super: builtins.intersectAttrs super {
-   snap-server = dontCheck super.snap-server;
- 
-   # Tests require internet
--  dhall_1_25_0 = dontCheck super.dhall_1_25_0;
-+  dhall_1_26_0 = dontCheck super.dhall_1_26_0;
-   http-download = dontCheck super.http-download;
-   pantry = dontCheck super.pantry;
- 
+   # The test suite does not know how to find the 'alex' binary.
+-  alex = overrideCabal (appendPatch super.alex ./patches/alex-3.2.4-ghc8.8.x.patch) (drv: {
++  alex = overrideCabal super.alex (drv: {
+     testSystemDepends = (drv.testSystemDepends or []) ++ [pkgs.which];
+     preCheck = ''export PATH="$PWD/dist/build/alex:$PATH"'';
+   });
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index a5c84898ab44..063452b053fe 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -161,4 +161,11 @@ self: super: {
+   });
+   tls = self.tls_1_5_1;
+   vault = dontHaddock super.vault;
++
++  # The test suite does not know how to find the 'alex' binary.
++  # TODO remove patch when alex gets a newer release than 3.2.4
++  alex = overrideCabal (appendPatch super.alex ./patches/alex-3.2.4-ghc8.8.x.patch) (drv: {
++    testSystemDepends = (drv.testSystemDepends or []) ++ [pkgs.which];
++    preCheck = ''export PATH="$PWD/dist/build/alex:$PATH"'';
++  });
+ }
