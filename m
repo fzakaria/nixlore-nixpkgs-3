@@ -1,24 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cpustat: init at 0.02.09
-Date: Mon, 16 Sep 2019 22:51:22 +0000
-Message-ID: <68917.rc324918195@nixpkgs.nixlore.dev>
-In-Reply-To: <68917.patch.d0c6414938ee@nixpkgs.nixlore.dev>
-References: <68917@nixpkgs.nixlore.dev> <68917.patch.d0c6414938ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] More GHC8.8.1 fixes
+Date: Mon, 16 Sep 2019 23:13:19 +0000
+Message-ID: <68935.r288947746@nixpkgs.nixlore.dev>
+In-Reply-To: <68935@nixpkgs.nixlore.dev>
+References: <68935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68917#discussion_r324918195
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68935#pullrequestreview-288947746
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpustat/default.nix b/pkgs/os-specific/linux/cpustat/default.nix
-> @@ -0,0 +1,22 @@
-> +{ stdenv, lib, fetchurl, ncurses }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "cpustat";
-> +  version = "0.02.09";
-> +  src = fetchurl {
+Approved.
 
-please use whitespace between the attributes.
+@luc-tielen Thanks for working on this.
+
+I tried compiling all the packages touched in this PR with the following command:
+
+```console
+$ nix-build -E 'with (import ./. {}); haskell.packages.ghc881.ghcWithPackages (p: with p; [cabal-doctest yaml alex haskell-src-meta happy haskell-src-exts vector-th-unbox socks attoparsec vault tasty-hedgehog])'
+```
+
+Everything compiled successfully.  I also confirmed that `ats-pkg` could be built.
+
+@peti This should be ready to merge.
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
