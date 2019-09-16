@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Handbrake build on Darwin by turning off GUI support
-Date: Mon, 16 Sep 2019 06:34:18 +0000
-Message-ID: <63643.merged.1568615658@nixpkgs.nixlore.dev>
-In-Reply-To: <63643@nixpkgs.nixlore.dev>
-References: <63643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kdeconnect: Added programs.kdeconnect option
+Date: Mon, 16 Sep 2019 11:50:17 +0000
+Message-ID: <63899.r288571074@nixpkgs.nixlore.dev>
+In-Reply-To: <63899@nixpkgs.nixlore.dev>
+References: <63899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63643
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63899#pullrequestreview-288571074
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 765cd8c2edb8c3406b49f772bb37eaa271c4b2b2.
+Changes requested.
+
+Please squash fixup commit. And this still applies: Please update commit message to "nixos: add programs.kdeconnect option" and add an "...openFirewall" boolean option that defaults to false.
