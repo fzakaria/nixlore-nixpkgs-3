@@ -1,40 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] power-calibrate: whitespace touchup
-Date: Mon, 16 Sep 2019 15:01:49 +0000
-Message-ID: <68911.patch.647a90fd925b@nixpkgs.nixlore.dev>
-In-Reply-To: <68911@nixpkgs.nixlore.dev>
-References: <68911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.libXfont2: 2.0.3 -> 2.0.4
+Date: Mon, 16 Sep 2019 15:03:41 +0000
+Message-ID: <68912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68911/commits/647a90fd925bb47423423b878faccf635be2c982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68912
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/power-calibrate/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/power-calibrate/default.nix b/pkgs/os-specific/linux/power-calibrate/default.nix
-index da83a3bc357c..75c6f1716fc5 100644
---- a/pkgs/os-specific/linux/power-calibrate/default.nix
-+++ b/pkgs/os-specific/linux/power-calibrate/default.nix
-@@ -3,14 +3,17 @@
- stdenv.mkDerivation rec {
-   pname = "power-calibrate";
-   version = "0.01.28";
-+
-   src = fetchurl {
-     url = "https://kernel.ubuntu.com/~cking/tarballs/${pname}/${pname}-${version}.tar.gz";
-     sha256 = "1miyjs0vngzfdlsxhn5gndcalzkh28grg4m6faivvp1c6mjp794m";
-   };
-+
-   installFlags = [
-     "BINDIR=${placeholder "out"}/bin"
-     "MANDIR=${placeholder "out"}/share/man/man8"
-   ];
-+
-   meta = with lib; {
-     description = "Tool to calibrate power consumption";
-     homepage = "https://kernel.ubuntu.com/~cking/power-calibrate/";
+https://lists.x.org/archives/xorg-announce/2019-September/003022.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68912
+base-commit: b9ed9c7fed0d1aeae42ac382d6fefff65563e81d
