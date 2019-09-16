@@ -1,21 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.extraModulePackages = [ pkgs.linuxPackages.nvidia_x11 ] fails to build
-Date: Mon, 16 Sep 2019 21:49:06 +0000
-Message-ID: <68931.c531971674@nixpkgs.nixlore.dev>
-In-Reply-To: <68931@nixpkgs.nixlore.dev>
-References: <68931@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.{websockets,_uvicorn,python-eng?= =?utf-8?q?ineio}:_bump_an=E2=80=A6?=
+Date: Mon, 16 Sep 2019 22:04:20 +0000
+Message-ID: <68939.rc324906029@nixpkgs.nixlore.dev>
+In-Reply-To: <68939.rc324892253@nixpkgs.nixlore.dev>
+References: <68939@nixpkgs.nixlore.dev> <68939.rc324892253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68931#issuecomment-531971674
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68939#discussion_r324906029
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, it appears that
-> 
-> > extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
-> 
-> succeeds. We should probably document that version instead of the former?
+> diff --git a/pkgs/development/python-modules/pgadmin4/default.nix b/pkgs/development/python-modules/pgadmin4/default.nix
+> @@ -0,0 +1,24 @@
+> +{ buildPythonPackage
 
-It's in the wiki https://nixos.wiki/wiki/Linux_kernel#Custom_kernel_modules
+oops, i didn't mean to include this. xD
