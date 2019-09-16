@@ -1,15 +1,18 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
-Date: Mon, 16 Sep 2019 10:37:53 +0000
-Message-ID: <68020.c531723886@nixpkgs.nixlore.dev>
-In-Reply-To: <68020@nixpkgs.nixlore.dev>
-References: <68020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-bindgen-cli: init at 0.2.51
+Date: Mon, 16 Sep 2019 11:34:05 +0000
+Message-ID: <67722.c531739721@nixpkgs.nixlore.dev>
+In-Reply-To: <67722@nixpkgs.nixlore.dev>
+References: <67722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#issuecomment-531723886
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67722#issuecomment-531739721
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then perhaps a static extra level to the TOC? The current sections are too broad imo, making the sidebar less useful.
+I dug a bit deeper and the issue probably arises from the fact that `wasm-bindgen-cli-0.2.50-vendor` is a fixed-output derivation. 
+This implies, that changing the patch that modifies the `Cargo.lock` does not trigger a rebuild of `wasm-bindgen-cli-0.2.50-vendor`, if a old version with a matching hash is in the store or available from substituters.
+
+So whenever the inputs of `fetchcargo` change (currently `src srcs sourceRoot cargoUpdateHook cargoPatches`), the `cargoSha256` needs to be invalidated.
