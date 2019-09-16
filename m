@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] franz: 5.3.1 -> 5.3.2
-Date: Mon, 16 Sep 2019 16:33:35 +0000
-Message-ID: <68899.r288754054@nixpkgs.nixlore.dev>
-In-Reply-To: <68899@nixpkgs.nixlore.dev>
-References: <68899@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F10:_8.10+=CE=B22_=E2=86=92_8.10+?= =?utf-8?q?=CE=B23?=
+Date: Mon, 16 Sep 2019 16:41:38 +0000
+Message-ID: <68894.r288758374@nixpkgs.nixlore.dev>
+In-Reply-To: <68894@nixpkgs.nixlore.dev>
+References: <68894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68899#pullrequestreview-288754054
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68894#pullrequestreview-288758374
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
