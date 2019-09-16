@@ -1,17 +1,27 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "nspin" <nspin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Neovim: 0.3.8 -> 0.4.2
-Date: Mon, 16 Sep 2019 14:08:10 +0000
-Message-ID: <68882.c531793519@nixpkgs.nixlore.dev>
-In-Reply-To: <68882@nixpkgs.nixlore.dev>
-References: <68882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Docker-related cross-compilation fixes
+Date: Mon, 16 Sep 2019 14:08:35 +0000
+Message-ID: <68900.rc324695744@nixpkgs.nixlore.dev>
+In-Reply-To: <68900.patch.c59e9a0ce51f@nixpkgs.nixlore.dev>
+References: <68900@nixpkgs.nixlore.dev> <68900.patch.c59e9a0ce51f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68882#issuecomment-531793519
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68900#discussion_r324695744
+X-GitHub-Login: nspin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for this, but you used an older version of my work. We can use the shared library instead of the static one, and I put that output under the `passthru` for `luv` so as not to clutter the lua package set.
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -183,7 +196,7 @@ rec {
+>      '';
+>  
+>      preFixup = ''
+> -      find $out -type f -exec remove-references-to -t ${go} -t ${stdenv.cc.cc} '{}' +
+> +      find $out -type f -exec remove-references-to -t ${go.nativeDrv or go} -t ${stdenv.cc.cc} '{}' +
 
-I rebased your package update onto my newer branch, please have a look: https://github.com/NixOS/nixpkgs/compare/master...gloaming:neovim/0.4.2
+In the case of cross-compilation, `go` refers to the host derivation, but we need the build derivation. `.nativeDrv` is only present when we're cross-compiling (this is the result of an optimization in `splice.nix`).
+
+There are many similar cases in nixpkgs where a native dependency is meant to be interpolated into a string. For example, grep for `remove-references-to -t ${go}`. As in the case above, this does not work when cross-compiling.
+
+There are no explicit references to `.nativeDrv` like this in nixpkgs. Such explicit references don't feel like the right solution here, especially considering the fact that the `.nativeDrv` attribute is unstable, and will someday be renamed to `pkgBuildHost`. Should we add library functions to wrap explicit access?
