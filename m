@@ -1,58 +1,27 @@
-From: "Nick Spinale" <nick@nickspinale.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/docker: set default image arch to host arch
-Date: Mon, 16 Sep 2019 13:40:36 +0000
-Message-ID: <68898.patch.8166bc934b25@nixpkgs.nixlore.dev>
-In-Reply-To: <68898@nixpkgs.nixlore.dev>
-References: <68898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyocclient: init at 0.4
+Date: Mon, 16 Sep 2019 13:42:01 +0000
+Message-ID: <68862.rc324681546@nixpkgs.nixlore.dev>
+In-Reply-To: <68862.patch.027ec624f5f6@nixpkgs.nixlore.dev>
+References: <68862@nixpkgs.nixlore.dev> <68862.patch.027ec624f5f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68898/commits/8166bc934b254d61ea059f63764632fc2785d9da
-X-GitHub-Login: nspin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68862#discussion_r324681546
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The architecture of an image should default to the architecture for
-which that image is being composed or pulled. buildPackages.go.GOARCH is
-an easy way to compute that architecture with the correct terminology.
----
- pkgs/build-support/docker/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyocclient/default.nix b/pkgs/development/python-modules/pyocclient/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    six
+> +    ];
+> +
+> +  meta = with lib; {
+> +    homepage = https://github.com/owncloud/pyocclient/;
+> +    description = "Nextcloud / Owncloud library for python";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ ];
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 83e21c8945dc..37b25232b961 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -1,4 +1,5 @@
- {
-+  buildPackages,
-   cacert,
-   callPackage,
-   closureInfo,
-@@ -47,7 +48,7 @@ rec {
-     , imageDigest
-     , sha256
-     , os ? "linux"
--    , arch ? "amd64"
-+    , arch ? buildPackages.go.GOARCH
- 
-       # This is used to set name to the pulled image
-     , finalImageName ? imageName
-@@ -540,7 +541,7 @@ rec {
-       configJson = let
-           pure = writeText "${baseName}-config.json" (builtins.toJSON {
-             inherit created config;
--            architecture = "amd64";
-+            architecture = buildPackages.go.GOARCH;
-             os = "linux";
-           });
-           impure = runCommand "${baseName}-standard-dynamic-date.json"
-@@ -658,7 +659,7 @@ rec {
-       baseJson = let
-           pure = writeText "${baseName}-config.json" (builtins.toJSON {
-             inherit created config;
--            architecture = "amd64";
-+            architecture = buildPackages.go.GOARCH;
-             os = "linux";
-           });
-           impure = runCommand "${baseName}-config.json"
+Would you mind to ack as a maintainer for this package? We are hesitant to add any more unowned packages.
