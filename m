@@ -1,19 +1,25 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "luc-tielen" <luc-tielen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pastel: init at 0.5.3
+Subject: Re: [PATCH 00/20] More GHC8.8.1 fixes
 Date: Mon, 16 Sep 2019 20:09:41 +0000
-Message-ID: <68921.rc324862852@nixpkgs.nixlore.dev>
-In-Reply-To: <68921.patch.80ddf729869f@nixpkgs.nixlore.dev>
-References: <68921@nixpkgs.nixlore.dev> <68921.patch.80ddf729869f@nixpkgs.nixlore.dev>
+Message-ID: <68935.rc324862850@nixpkgs.nixlore.dev>
+In-Reply-To: <68935.rc324855119@nixpkgs.nixlore.dev>
+References: <68935@nixpkgs.nixlore.dev> <68935.rc324855119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68921#discussion_r324862852
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68935#discussion_r324862850
+X-GitHub-Login: luc-tielen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pastel/default.nix b/pkgs/applications/misc/pastel/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, fetchFromGitHub, rustPlatform, Security }:
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1005,7 +1005,7 @@ self: super: {
+>    spdx = dontCheck super.spdx;
+>  
+>    # The test suite does not know how to find the 'alex' binary.
+> -  alex = overrideCabal super.alex (drv: {
+> +  alex = overrideCabal (appendPatch super.alex ./patches/alex-3.2.4-ghc8.8.x.patch) (drv: {
 
-This is failing due to Security not being input on nixos. You should look how other packages do this and copy them
+Good point, I will fix this!
+
+Yeah, the locally stored patch feels a little dirty. I can put a comment there that the patch should be removed once version is bumped & released.
