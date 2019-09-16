@@ -1,32 +1,27 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cheroot: fix darwin sandbox build
-Date: Mon, 16 Sep 2019 08:36:24 +0000
-Message-ID: <68883.patch.5347a8038af0@nixpkgs.nixlore.dev>
-In-Reply-To: <68883@nixpkgs.nixlore.dev>
-References: <68883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Neovim: 0.3.8 -> 0.4.2
+Date: Mon, 16 Sep 2019 08:39:32 +0000
+Message-ID: <68882.rc324560055@nixpkgs.nixlore.dev>
+In-Reply-To: <68882.patch.93e25e8b00dc@nixpkgs.nixlore.dev>
+References: <68882@nixpkgs.nixlore.dev> <68882.patch.93e25e8b00dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68883/commits/5347a8038af081a52e485bcefe850243850ea9e8
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68882#discussion_r324560055
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cheroot/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -273,9 +276,21 @@ with super;
+> [...]
+> +  luv-dev = super.luv.override({
+>      propagatedBuildInputs = [
+>        pkgs.libuv
+>      ];
+> +    preBuild = ''
+> +     sed -i 's,\(option(WITH_SHARED_LIBUV.*\)OFF,\1ON,' CMakeLists.txt
+> +     sed -i 's,\(option(BUILD_MODULE.*\)ON,\1OFF,' CMakeLists.txt
+> +     sed -i 's,$''+''{INSTALL_INC_DIR},${placeholder "out"}/include/luv,' CMakeLists.txt
 
-diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
-index 591bb0fbe377..9b3050942a88 100644
---- a/pkgs/development/python-modules/cheroot/default.nix
-+++ b/pkgs/development/python-modules/cheroot/default.nix
-@@ -34,6 +34,9 @@ buildPythonPackage rec {
-     pytest -k 'not tls' ${lib.optionalString stdenv.isDarwin "--deselect=cheroot/test/test_ssl.py::test_http_over_https_error --deselect=cheroot/test/test_server.py::test_bind_addr_unix"}
-   '';
- 
-+  # Some of the tests use localhost networking.
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     description = "High-performance, pure-Python HTTP";
-     homepage = https://github.com/cherrypy/cheroot;
+can't we use substituteAll instead ? better use nix abstraction tools.
