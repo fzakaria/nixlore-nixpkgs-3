@@ -1,39 +1,56 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zabbix: 4.2.5 -> 4.2.6, 4.0.11 -> 4.0.12
-Date: Mon, 16 Sep 2019 12:24:14 +0000
-Message-ID: <68892.patch.908a842c89e3@nixpkgs.nixlore.dev>
-In-Reply-To: <68892@nixpkgs.nixlore.dev>
-References: <68892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5ct: 0.39 -> 0.41
+Date: Mon, 16 Sep 2019 12:27:52 +0000
+Message-ID: <68893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68892/commits/908a842c89e3c6c08f9f9c1a0faa57587196f5d8
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68893
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/versions.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index a1799839b64d..248c05aab4fa 100644
---- a/pkgs/servers/monitoring/zabbix/versions.nix
-+++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -1,12 +1,12 @@
- generic: {
-   v42 = generic {
--    version = "4.2.5";
--    sha256 = "135bfafydmd66q97za84micymgf38s9zydp6jssrf7azik699fjd";
-+    version = "4.2.6";
-+    sha256 = "0r08v9ka0v8d7w133yr09vaxzl5lhbrsvbx900x15qv8lwliysv4";
-   };
- 
-   v40 = generic {
--    version = "4.0.11";
--    sha256 = "02c4c82vbc27v09rci7flvwvjyb5sx0mknw0fz5i8bb23k1jbbxh";
-+    version = "4.0.12";
-+    sha256 = "1jlbzlz0rzcjixicdcd7xcjhfqwr82hngpazx85f40r9dy574pjw";
-   };
- 
-   v30 = generic {
+[Changelog](https://sourceforge.net/p/qt5ct/code/HEAD/tree/trunk/qt5ct/ChangeLog):
+
+> Version 0.40
+> * using separate thread for icon theme loading
+> * replaced deprecated code
+> * **fixed wayland application id (Chris Rendle-Short)** (https://github.com/NixOS/nixpkgs/pull/67559)
+> * updated Catalan translation (Toni Estévez)
+> * updated Greek translation (Dimitrios Glentadakis)
+> * updated Spanish translation (Toni Estévez)
+> * updated Polish translation (Evo)
+> * updated Brazilian Portuguese translation (VaGNaroK Mist)
+> 
+> Version 0.41
+> * fixed crash on icon theme search (regression since 0.40)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```sh
+$ nix path-info -Sh /nix/store/ck64wcgcv8ljjij9c7v1c9zdca2sa9mv-qt5ct-0.39
+/nix/store/ck64wcgcv8ljjij9c7v1c9zdca2sa9mv-qt5ct-0.39	 564.0M
+$ nix path-info -Sh /nix/store/cxmqaanavipd555662f65nz4n0i5z3am-qt5ct-0.41
+/nix/store/cxmqaanavipd555662f65nz4n0i5z3am-qt5ct-0.41	 521.2M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ralith, @lightbulbjim
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68893
+base-commit: e795af387c68d957a21d2d6185439f5a1ef29b5c
