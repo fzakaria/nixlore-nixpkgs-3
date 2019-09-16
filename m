@@ -1,19 +1,21 @@
-From: "4levels" <4levels@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: override systemd unit file execstart for bluetooth
-Date: Mon, 16 Sep 2019 19:15:45 +0000
-Message-ID: <63703.c531918261@nixpkgs.nixlore.dev>
-In-Reply-To: <63703@nixpkgs.nixlore.dev>
-References: <63703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kdeconnect: Added programs.kdeconnect option
+Date: Mon, 16 Sep 2019 19:48:45 +0000
+Message-ID: <63899.c531930183@nixpkgs.nixlore.dev>
+In-Reply-To: <63899@nixpkgs.nixlore.dev>
+References: <63899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63703#issuecomment-531918261
-X-GitHub-Login: 4levels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63899#issuecomment-531930183
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+On 16/09/19 13:50, Bjørn Forsman wrote:
 
-I deleted my comment since I managed to work around it, see here https://github.com/NixOS/nixpkgs/pull/41446
+@bjornfor requested changes on this pull request.
 
-Thans for your quick reply!
+add an "...openFirewall" boolean option that defaults to false.
+
+Kdeconnect won't work at all without those ports open,and it won't even give any error message
