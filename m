@@ -1,15 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F10:_8.10+=CE=B22_=E2=86=92_8.10+?= =?utf-8?q?=CE=B23?=
-Date: Mon, 16 Sep 2019 16:41:44 +0000
-Message-ID: <68894.merged.1568652104@nixpkgs.nixlore.dev>
-In-Reply-To: <68894@nixpkgs.nixlore.dev>
-References: <68894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.15.0 -> 0.17.0
+Date: Mon, 16 Sep 2019 16:53:12 +0000
+Message-ID: <68922.r288764694@nixpkgs.nixlore.dev>
+In-Reply-To: <68922@nixpkgs.nixlore.dev>
+References: <68922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68894
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68922#pullrequestreview-288764694
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8288301636baac8184e85a0b2ed7f510a8cf51cd.
+Approved.
+
+It builds and runs. Thanks :+1:
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
