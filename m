@@ -1,47 +1,48 @@
-From: "nspin" <nspin@users.noreply.github.com>
+From: "Nick Spinale" <nick@nickspinale.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvswitch: fix cross-compilation
-Date: Mon, 16 Sep 2019 12:50:36 +0000
-Message-ID: <68895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvswitch: fix cross-compilation
+Date: Mon, 16 Sep 2019 12:50:37 +0000
+Message-ID: <68895.patch.3d84b6f5ea83@nixpkgs.nixlore.dev>
+In-Reply-To: <68895@nixpkgs.nixlore.dev>
+References: <68895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68895/commits/3d84b6f5ea83a235fe391aebdbe6e33163e13a4e
 X-GitHub-Login: nspin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`openvswitch` depends on both build and host `openssl`. Both must be overridden in `all-packages.nix`. I propose the following:
-```nix
-openvswitch = callPackage ../os-specific/linux/openvswitch {   
-  openssl = __splicedPackages.openssl_1_0_2;
-};
-```
-However, `__splicedPackages` is not used in this way anywhere else in nixpkgs.
-
-A discussion of this sort of case can be found here: https://github.com/NixOS/nixpkgs/issues/49526#issuecomment-434806509.
-
-###### Motivation for this change
-
-Fixes cross-compilation for `openvswitch`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68895
-base-commit: 054f01ee1ba7ea86f8442b7dcc9d99b8aece5427
+ pkgs/os-specific/linux/openvswitch/default.nix | 5 ++---
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/openvswitch/default.nix b/pkgs/os-specific/linux/openvswitch/default.nix
+index bf26b9e2b28b..730a93d0a333 100644
+--- a/pkgs/os-specific/linux/openvswitch/default.nix
++++ b/pkgs/os-specific/linux/openvswitch/default.nix
+@@ -17,9 +17,8 @@ in stdenv.mkDerivation rec {
+ 
+   kernel = optional (_kernel != null) _kernel.dev;
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ makeWrapper utillinux openssl libcap_ng python27
+-                  perl procps which ];
++  nativeBuildInputs = [ pkgconfig openssl python27 perl which ];
++  buildInputs = [ makeWrapper utillinux openssl libcap_ng python27 procps ];
+ 
+   configureFlags = [
+     "--localstatedir=/var"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 21f5f14a2dcb..312bc9a85e34 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5298,7 +5298,7 @@ in
+   opentracing-cpp = callPackage ../development/libraries/opentracing-cpp { };
+ 
+   openvswitch = callPackage ../os-specific/linux/openvswitch {
+-    openssl = openssl_1_0_2;
++    openssl = __splicedPackages.openssl_1_0_2;
+   };
+ 
+   optipng = callPackage ../tools/graphics/optipng {
