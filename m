@@ -1,34 +1,35 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitlab: Add gnutar and gzip to gitlab-sidekiq's path
-Date: Mon, 16 Sep 2019 14:56:48 +0000
-Message-ID: <68908.patch.aceac9d531b7@nixpkgs.nixlore.dev>
-In-Reply-To: <68908@nixpkgs.nixlore.dev>
-References: <68908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcalcli: 4.1.1 -> 4.2.0
+Date: Mon, 16 Sep 2019 14:57:13 +0000
+Message-ID: <68909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68908/commits/aceac9d531b72a49546f743ef96ee515770295c9
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68909
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tar and gzip are needed when importing GitLab project exports.
----
- nixos/modules/services/misc/gitlab.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 66da6864fca9..1e1eb0fd9a11 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -673,6 +673,10 @@ in {
-         openssh
-         nodejs
-         gnupg
-+
-+        # Needed for GitLab project imports
-+        gnutar
-+        gzip
-       ];
-       serviceConfig = {
-         Type = "simple";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @nocoolnametom
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68909
+base-commit: b9ed9c7fed0d1aeae42ac382d6fefff65563e81d
