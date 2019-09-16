@@ -1,164 +1,174 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/39] nixos-container: Add flake support
-Date: Mon, 16 Sep 2019 13:11:31 +0000
-Message-ID: <68897.patch.20087bd5534e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/39] nixos-{rebuild,container}: Use flakeref#attrpath syntax
+Date: Mon, 16 Sep 2019 13:11:32 +0000
+Message-ID: <68897.patch.fb051f0dece7@nixpkgs.nixlore.dev>
 In-Reply-To: <68897@nixpkgs.nixlore.dev>
 References: <68897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897/commits/20087bd5534e115a1c7ddd5279610bc437c39046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897/commits/fb051f0dece79d2ac28ad368d6e26289d780bc0a
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g. to create a container that runs the NixOS homepage:
-
-  $ nixos-container create homepage --flake nixos-homepage
-
-And to upgrade it:
-
-  $ nixos-container update homepage
+This makes them consistent with the 'nix' command line.
 ---
- .../nixos-container/nixos-container.pl        | 71 +++++++++++++++----
- 1 file changed, 57 insertions(+), 14 deletions(-)
+ nixos/doc/manual/man-nixos-rebuild.xml        | 25 +++------------
+ .../modules/installer/tools/nixos-rebuild.sh  | 32 +++++++++----------
+ .../nixos-container/nixos-container.pl        |  8 ++++-
+ 3 files changed, 27 insertions(+), 38 deletions(-)
 
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index 4341b8918df8..f4f663b84f05 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -83,10 +83,6 @@
+     <option>--flake</option> <replaceable>flake-uri</replaceable>
+    </arg>
+ 
+-   <arg>
+-    <option>--config</option> <replaceable>name</replaceable>
+-   </arg>
+-
+    <sbr />
+ 
+    <arg>
+@@ -525,7 +521,7 @@
+ 
+    <varlistentry>
+     <term>
+-     <option>--flake</option> <replaceable>flake-uri</replaceable>
++     <option>--flake</option> <replaceable>flake-uri</replaceable>[<replaceable>name</replaceable>]
+     </term>
+     <listitem>
+      <para>
+@@ -533,22 +529,9 @@
+       the directory containing the target of the symlink
+       <filename>/etc/nixos/flake.nix</filename>, if it exists. The
+       flake must contain an output named
+-      <literal>nixosConfigurations.<replaceable>name</replaceable></literal>,
+-      where <replaceable>name</replaceable> denotes the name of the
+-      configuration and can be specified using the
+-      <option>--config</option> option.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-
+-   <varlistentry>
+-    <term>
+-     <option>--config</option> <replaceable>name</replaceable>
+-    </term>
+-    <listitem>
+-     <para>
+-      Specifies which NixOS configuration to use from the
+-      flake. Defaults to the current hostname.
++      <literal>nixosConfigurations.<replaceable>name</replaceable></literal>. If
++      <replaceable>name</replaceable> is omitted, it default to the
++      current host name.
+      </para>
+     </listitem>
+    </varlistentry>
+diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+index 18088e4f9ea4..b681a170b6bd 100644
+--- a/nixos/modules/installer/tools/nixos-rebuild.sh
++++ b/nixos/modules/installer/tools/nixos-rebuild.sh
+@@ -100,10 +100,6 @@ while [ "$#" -gt 0 ]; do
+         flake="$1"
+         shift 1
+         ;;
+-      --config)
+-        flakeAttr="nixosConfigurations.$1"
+-        shift 1
+-        ;;
+       *)
+         echo "$0: unknown option \`$i'"
+         exit 1
+@@ -254,12 +250,20 @@ fi
+ 
+ # For convenience, use the hostname as the default configuration to
+ # build from the flake.
+-if [[ -n $flake && -z $flakeAttr ]]; then
+-    hostname=$(cat /proc/sys/kernel/hostname)
+-    if [[ -z $hostname ]]; then
+-        hostname=default
++if [[ -n $flake ]]; then
++    if [[ $flake =~ ^(.*)\#([^\#\"]*)$ ]]; then
++       flake="${BASH_REMATCH[1]}"
++       flakeAttr="${BASH_REMATCH[2]}"
++    fi
++    if [[ -z $flakeAttr ]]; then
++        hostname=$(cat /proc/sys/kernel/hostname)
++        if [[ -z $hostname ]]; then
++            hostname=default
++        fi
++        flakeAttr="nixosConfigurations.\"$hostname\""
++    else
++        flakeAttr="nixosConfigurations.\"$flakeAttr\""
+     fi
+-    flakeAttr="nixosConfigurations.\"$hostname\""
+ fi
+ 
+ # Resolve the flake.
+@@ -391,17 +395,13 @@ fi
+ # or "boot"), or just build it and create a symlink "result" in the
+ # current directory (for "build" and "test").
+ if [ -z "$rollback" ]; then
+-    if [[ -z $flake ]]; then
+-        echo "building the system configuration..." >&2
+-    else
+-        echo "building the system configuration '$flake:$flakeAttr'..." >&2
+-    fi
++    echo "building the system configuration..." >&2
+     if [ "$action" = switch -o "$action" = boot ]; then
+         if [[ -z $flake ]]; then
+             pathToConfig="$(nixBuild '<nixpkgs/nixos>' --no-out-link -A system "${extraBuildFlags[@]}")"
+         else
+             outLink=$tmpDir/result
+-            nix build "$flake:$flakeAttr.config.system.build.toplevel" --keep-going "${extraBuildFlags[@]}" --out-link $outLink
++            nix build "$flake#$flakeAttr.config.system.build.toplevel" --keep-going "${extraBuildFlags[@]}" --out-link $outLink
+             pathToConfig="$(readlink -f $outLink)"
+         fi
+         copyToTarget "$pathToConfig"
+@@ -410,7 +410,7 @@ if [ -z "$rollback" ]; then
+         if [[ -z $flake ]]; then
+             pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A system -k "${extraBuildFlags[@]}")"
+         else
+-            nix build "$flake:$flakeAttr.config.system.build.toplevel" --keep-going "${extraBuildFlags[@]}"
++            nix build "$flake#$flakeAttr.config.system.build.toplevel" --keep-going "${extraBuildFlags[@]}"
+             pathToConfig="$(readlink -f ./result)"
+         fi
+     elif [ "$action" = build-vm ]; then
 diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
-index 2a9625501b65..392d59486c13 100755
+index 392d59486c13..727c0333b275 100755
 --- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
 +++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
-@@ -22,13 +22,27 @@ $ENV{"NIXOS_CONFIG"} = "";
- sub showHelp {
-     print <<EOF;
- Usage: nixos-container list
--       nixos-container create <container-name> [--nixos-path <path>] [--system-path <path>] [--config-file <path>] [--config <string>] [--ensure-unique-name] [--auto-start] [--bridge <iface>] [--port <port>] [--host-address <string>] [--local-address <string>]
-+       nixos-container create <container-name>
-+         [--nixos-path <path>]
-+         [--system-path <path>]
-+         [--config <string>]
-+         [--config-file <path>]
-+         [--flake <flakeref>]
-+         [--ensure-unique-name]
-+         [--auto-start]
-+         [--bridge <iface>]
-+         [--port <port>]
-+         [--host-address <string>]
-+         [--local-address <string>]
-        nixos-container destroy <container-name>
-        nixos-container start <container-name>
-        nixos-container stop <container-name>
-        nixos-container terminate <container-name>
-        nixos-container status <container-name>
--       nixos-container update <container-name> [--config <string>] [--config-file <path>]
-+       nixos-container update <container-name>
-+         [--config <string>]
-+         [--config-file <path>]
-+         [--flake <flakeref>]
-        nixos-container login <container-name>
-        nixos-container root-login <container-name>
-        nixos-container run <container-name> -- args...
-@@ -49,6 +63,7 @@ my $signal;
- my $configFile;
+@@ -64,6 +64,7 @@ my $configFile;
  my $hostAddress;
  my $localAddress;
-+my $flake;
+ my $flake;
++my $flakeAttr = "container";
  
  GetOptions(
      "help" => sub { showHelp() },
-@@ -63,6 +78,7 @@ GetOptions(
-     "config-file=s" => \$configFile,
-     "host-address=s" => \$hostAddress,
-     "local-address=s" => \$localAddress,
-+    "flake=s" => \$flake,
-     ) or exit 1;
- 
- if (defined $hostAddress and !defined $localAddress or defined $localAddress and !defined $hostAddress) {
-@@ -97,8 +113,6 @@ sub writeNixOSConfig {
- 
-     my $localExtraConfig = "";
- 
--
--
-     if ($extraConfig) {
-         $localExtraConfig = $extraConfig
-     } elsif ($configFile) {
-@@ -121,6 +135,14 @@ EOF
-     write_file($nixosConfigFile, $nixosConfig);
+@@ -92,6 +93,11 @@ if (defined $configFile and defined $extraConfig) {
+         "Please define on or the other, but not both";
  }
  
-+sub buildFlake {
-+    system("nix", "build", "-o", "$systemPath.tmp", "--",
-+           "$flake:nixosConfigurations.container.config.system.build.toplevel") == 0
-+        or die "$0: failed to build container from flake '$flake'\n";
-+    $systemPath = readlink("$systemPath.tmp") or die;
-+    unlink("$systemPath.tmp");
++if (defined $flake && $flake =~ /^(.*)#([^#"]+)$/) {
++    $flake = $1;
++    $flakeAttr = $2;
 +}
 +
- if ($action eq "create") {
-     # Acquire an exclusive lock to prevent races with other
-     # invocations of ‘nixos-container create’.
-@@ -176,6 +198,7 @@ if ($action eq "create") {
-     push @conf, "HOST_BRIDGE=$bridge\n";
-     push @conf, "HOST_PORT=$port\n";
-     push @conf, "AUTO_START=$autoStart\n";
-+    push @conf, "FLAKE=$flake\n" if defined $flake;
-     write_file($confFile, \@conf);
+ # Execute the selected action.
  
-     close($lock);
-@@ -191,6 +214,10 @@ if ($action eq "create") {
-     mkpath($profileDir, 0, 0755);
+ mkpath("/etc/containers", 0, 0755);
+@@ -137,7 +143,7 @@ EOF
  
-     # Build/set the initial configuration.
-+    if (defined $flake) {
-+        buildFlake();
-+    }
-+
-     if (defined $systemPath) {
-         system("nix-env", "-p", "$profileDir/system", "--set", $systemPath) == 0
-             or die "$0: failed to set initial container configuration\n";
-@@ -326,19 +353,35 @@ elsif ($action eq "status") {
- }
- 
- elsif ($action eq "update") {
--    my $nixosConfigFile = "$root/etc/nixos/configuration.nix";
- 
--    # FIXME: may want to be more careful about clobbering the existing
--    # configuration.nix.
--    if ((defined $extraConfig && $extraConfig ne "") ||
--         (defined $configFile && $configFile ne "")) {
--        writeNixOSConfig $nixosConfigFile;
-+    # Unless overriden on the command line, rebuild the flake recorded
-+    # in the container config file. FIXME: read the container config
-+    # in a more sensible way.
-+    if (!defined $flake && !defined $configFile && !defined $extraConfig) {
-+        my $s = read_file($confFile);
-+        $s =~ /^FLAKE=(.*)$/m;
-+        $flake = $1;
-     }
- 
--    system("nix-env", "-p", "$profileDir/system",
--           "-I", "nixos-config=$nixosConfigFile", "-f", "<nixpkgs/nixos>",
--           "--set", "-A", "system") == 0
--        or die "$0: failed to build container configuration\n";
-+    if (defined $flake) {
-+        buildFlake();
-+        system("nix-env", "-p", "$profileDir/system", "--set", $systemPath) == 0
-+            or die "$0: failed to set container configuration\n";
-+    } else {
-+        my $nixosConfigFile = "$root/etc/nixos/configuration.nix";
-+
-+        # FIXME: may want to be more careful about clobbering the existing
-+        # configuration.nix.
-+        if ((defined $extraConfig && $extraConfig ne "") ||
-+            (defined $configFile && $configFile ne "")) {
-+            writeNixOSConfig $nixosConfigFile;
-+        }
-+
-+        system("nix-env", "-p", "$profileDir/system",
-+               "-I", "nixos-config=$nixosConfigFile", "-f", "<nixpkgs/nixos>",
-+               "--set", "-A", "system") == 0
-+            or die "$0: failed to build container configuration\n";
-+    }
- 
-     if (isContainerRunning) {
-         print STDERR "reloading container...\n";
+ sub buildFlake {
+     system("nix", "build", "-o", "$systemPath.tmp", "--",
+-           "$flake:nixosConfigurations.container.config.system.build.toplevel") == 0
++           "$flake#nixosConfigurations.\"$flakeAttr\".config.system.build.toplevel") == 0
+         or die "$0: failed to build container from flake '$flake'\n";
+     $systemPath = readlink("$systemPath.tmp") or die;
+     unlink("$systemPath.tmp");
