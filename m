@@ -1,31 +1,28 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/39] Doh
-Date: Mon, 16 Sep 2019 13:11:49 +0000
-Message-ID: <68897.patch.fb05afd78dc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/39] flake.nix: Add note
+Date: Mon, 16 Sep 2019 13:11:50 +0000
+Message-ID: <68897.patch.a1fa9e65cab8@nixpkgs.nixlore.dev>
 In-Reply-To: <68897@nixpkgs.nixlore.dev>
 References: <68897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897/commits/fb05afd78dc63fa93626ee51330c69559754b44d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897/commits/a1fa9e65cab889c4f45e5966d25e45639fc3381b
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-version.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ flake.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/installer/tools/nixos-version.sh b/nixos/modules/installer/tools/nixos-version.sh
-index bde6c9c30030..fb0fe26116a6 100644
---- a/nixos/modules/installer/tools/nixos-version.sh
-+++ b/nixos/modules/installer/tools/nixos-version.sh
-@@ -6,7 +6,7 @@ case "$1" in
-     exit 1
-     ;;
-   --hash|--revision)
--    if ! [[ @revision@ =~ /[0-9a-f]+/ ]]; then
-+    if ! [[ @revision@ =~ ^[0-9a-f]+$ ]]; then
-       echo "$0: Nixpkgs commit hash is unknown"
-       exit 1
-     fi
+diff --git a/flake.nix b/flake.nix
+index 197b6e2056ec..a6828c98fb51 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -1,3 +1,5 @@
++# Experimental flake interface to Nixpkgs.
++# See https://github.com/NixOS/rfcs/pull/49 for details.
+ {
+   edition = 201909;
+ 
