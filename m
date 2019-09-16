@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_turbostat_=E2=80=94_Report_processor_frequency_and_idle_sta?= =?utf-8?q?tistics?=
-Date: Mon, 16 Sep 2019 17:10:23 +0000
-Message-ID: <68847.c531869745@nixpkgs.nixlore.dev>
-In-Reply-To: <68847@nixpkgs.nixlore.dev>
-References: <68847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] franz: 5.3.1 -> 5.3.2
+Date: Mon, 16 Sep 2019 17:13:43 +0000
+Message-ID: <68899.merged.1568654023@nixpkgs.nixlore.dev>
+In-Reply-To: <68899@nixpkgs.nixlore.dev>
+References: <68899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68847#issuecomment-531869745
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68899
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happened to put together a turbostat expression just a day or so ago, see the PR! :)
+Merged into master as 5c4941852cac5c0a8862571297bc9c9a019c8df5.
