@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/30] strongswanNM: Move D-Bus conf file to share/dbus-1/system.d
-Date: Mon, 16 Sep 2019 03:53:56 +0000
-Message-ID: <68875.patch.d2139443e58c@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/30] disnix: Move D-Bus conf file to share/dbus-1/system.d
+Date: Mon, 16 Sep 2019 03:53:57 +0000
+Message-ID: <68875.patch.4e2597d1b80b@nixpkgs.nixlore.dev>
 In-Reply-To: <68875@nixpkgs.nixlore.dev>
 References: <68875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68875/commits/d2139443e58c8176af5358157cb7068bbd8d8d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68875/commits/4e2597d1b80bd3eb983b2dc43f6e081d3fdc8e56
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +15,21 @@ Content-Transfer-Encoding: 8bit
 Since D-Bus 1.9.18 configuration files installed by third-party should
 go in share/dbus-1/system.d. The old location is for sysadmin overrides.
 ---
- pkgs/tools/networking/strongswan/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/tools/package-management/disnix/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-index 869e568d3696..a2db62c884e3 100644
---- a/pkgs/tools/networking/strongswan/default.nix
-+++ b/pkgs/tools/networking/strongswan/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl
-+{ stdenv, fetchurl, fetchpatch
- , pkgconfig, autoreconfHook
- , gmp, python, iptables, ldns, unbound, openssl, pcsclite
- , openresolv
-@@ -38,6 +38,12 @@ stdenv.mkDerivation rec {
-     ./ext_auth-path.patch
-     ./firewall_defaults.patch
-     ./updown-path.patch
-+
-+    # Don't use etc/dbus-1/system.d
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/strongswan/strongswan/pull/150.patch";
-+      sha256 = "1irfxb99blb8v3hs0kmlhzkkwbmds1p0gq319z8lmacz36cgyj2c";
-+    })
-   ];
+diff --git a/pkgs/tools/package-management/disnix/default.nix b/pkgs/tools/package-management/disnix/default.nix
+index 50e071be29c5..c9223c9af15e 100644
+--- a/pkgs/tools/package-management/disnix/default.nix
++++ b/pkgs/tools/package-management/disnix/default.nix
+@@ -8,6 +8,10 @@ stdenv.mkDerivation {
+     sha256 = "1kc4520zjc1z72mknylfvrsyda9rbmm5c9mw8w13zhdwg3zbna06";
+   };
  
-   postPatch = optionalString stdenv.isLinux ''
++  configureFlags = [
++    " --with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
++  ];
++
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ glib libxml2 libxslt getopt nixUnstable libintl libiconv dysnomia ];
+ 
