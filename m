@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maestral: 0.2.6 -> 0.4.0
-Date: Mon, 16 Sep 2019 04:13:32 +0000
-Message-ID: <68478.c531635334@nixpkgs.nixlore.dev>
-In-Reply-To: <68478@nixpkgs.nixlore.dev>
-References: <68478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: 1.15.1 -> 1.15.2
+Date: Mon, 16 Sep 2019 04:15:50 +0000
+Message-ID: <68490.merged.1568607350@nixpkgs.nixlore.dev>
+In-Reply-To: <68490@nixpkgs.nixlore.dev>
+References: <68490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68478#issuecomment-531635334
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68490
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice catch @worldofpeace - I must have overwritten the branch as they commit was here previously.
+Merged into master as 29819009ec5880f0d4dc917486a894b24a785c27.
