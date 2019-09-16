@@ -1,15 +1,17 @@
-From: "diamondburned" <diamondburned@users.noreply.github.com>
+From: "4levels" <4levels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opengl:/run/opengl-driver/lib/dri directory not generated
-Date: Fri, 23 Aug 2019 05:56:45 +0000
-Message-ID: <41392.c524183089@nixpkgs.nixlore.dev>
-In-Reply-To: <41392@nixpkgs.nixlore.dev>
-References: <41392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Allow to override serviceConfig
+Date: Mon, 16 Sep 2019 14:51:59 +0000
+Message-ID: <41446.c531813020@nixpkgs.nixlore.dev>
+In-Reply-To: <41446@nixpkgs.nixlore.dev>
+References: <41446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41392#issuecomment-524183089
-X-GitHub-Login: diamondburned
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41446#issuecomment-531813020
+X-GitHub-Login: 4levels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvm, same issue
+Hi all,
+
+is there currently a possible workaround while we wait for this fix to be released?
