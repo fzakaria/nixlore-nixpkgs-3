@@ -1,29 +1,45 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coq=5F8=5F10:_8.10+=CE=B22_=E2=86=92_8.10+=CE=B23?=
-Date: Mon, 16 Sep 2019 12:33:17 +0000
-Message-ID: <68894@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coq=5F8=5F10:_8.10+=CE=B22_=E2=86=92_8.10+=CE=B23?=
+Date: Mon, 16 Sep 2019 12:33:18 +0000
+Message-ID: <68894.patch.048545719547@nixpkgs.nixlore.dev>
+In-Reply-To: <68894@nixpkgs.nixlore.dev>
+References: <68894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68894/commits/048545719547bd34607558cf581d6418d257d59a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68894
-base-commit: e795af387c68d957a21d2d6185439f5a1ef29b5c
+ pkgs/applications/science/logic/coq/default.nix | 2 +-
+ pkgs/top-level/coq-packages.nix                 | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index a04ec0bb16ce..99e9d856a717 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -28,7 +28,7 @@ let
+    "8.8.2" = "1lip3xja924dm6qblisk1bk0x8ai24s5xxqxphbdxj6djglj68fd";
+    "8.9.0" = "1dkgdjc4n1m15m1p724hhi5cyxpqbjw6rxc5na6fl3v4qjjfnizh";
+    "8.9.1" = "1xrq6mkhpq994bncmnijf8jwmwn961kkpl4mwwlv7j3dgnysrcv2";
+-   "8.10+beta2" = "0jk7pwydhd17ab7ii69zvi4sgrr630q2lsxhckaj3sz55cpjlhal";
++   "8.10+beta3" = "08c7q97jyblsf7dhk8jf1fx1cp9qr3dr5s42wigx10wh7i6j7pca";
+   }.${version};
+   coq-version = stdenv.lib.versions.majorMinor version;
+   versionAtLeast = stdenv.lib.versionAtLeast coq-version;
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index d4c2c3b1e3f3..cc42ff161f96 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -127,7 +127,7 @@ in rec {
+     version = "8.9.1";
+   };
+   coq_8_10 = callPackage ../applications/science/logic/coq {
+-    version = "8.10+beta2";
++    version = "8.10+beta3";
+   };
+ 
+   coqPackages_8_5 = mkCoqPackages coq_8_5;
