@@ -1,27 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Mon, 16 Sep 2019 16:08:34 +0000
-Message-ID: <68608.rc324760570@nixpkgs.nixlore.dev>
-In-Reply-To: <68608.rc324718748@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev> <68608.rc324718748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.cryptokit: fix #68874
+Date: Mon, 16 Sep 2019 16:09:00 +0000
+Message-ID: <68925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#discussion_r324760570
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68925
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/mutter/0001-build-add-sysprof_dbus_inferfaces_dir-option.patch b/pkgs/desktops/gnome-3/core/mutter/0001-build-add-sysprof_dbus_inferfaces_dir-option.patch
-> @@ -0,0 +1,52 @@
-> [...]
-> +     'backends/meta-profiler.h',
-> +   ]
-> +
-> +-  dbus_interfaces_dir = join_paths(datadir, 'dbus-1', 'interfaces')
-> ++  dbus_interfaces_dir = get_option('sysprof_dbus_interfaces_dir')
-> ++
-> ++  if dbus_interfaces_dir == ''
-> ++    dbus_interfaces_dir = join_paths(datadir, 'dbus-1', 'interfaces')
+###### Things done
 
-It seemed to work, doing `'share'` feels kinda dirty at this point.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68925
+base-commit: 63bdef75915299a44441bc71ca5d29faaba6689e
