@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] system-syzygy: init at 1.0.1
-Date: Sun, 15 Sep 2019 17:49:45 +0000
-Message-ID: <67353.rc324473703@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2019 06:54:01 +0000
+Message-ID: <67353.rc324527340@nixpkgs.nixlore.dev>
 In-Reply-To: <67353.rc324370937@nixpkgs.nixlore.dev>
 References: <67353@nixpkgs.nixlore.dev> <67353.rc324370937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67353#discussion_r324473703
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67353#discussion_r324527340
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/applications
 > +    substitute ${desktopFile}/share/applications/system-syzygy.desktop $out/share/applications/system-syzygy.desktop \
 
-Wouldn't `exec = "syzygy"` be sufficient?
+But I'll break purity, as it'll assume that syzygy is in the path (that is not guaranted)
