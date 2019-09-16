@@ -1,49 +1,27 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] services.openssh: add banner
-Date: Mon, 16 Sep 2019 10:26:46 +0000
-Message-ID: <68887.patch.1835fc455bf1@nixpkgs.nixlore.dev>
-In-Reply-To: <68887@nixpkgs.nixlore.dev>
-References: <68887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: add test and additional config options [WIP]
+Date: Mon, 16 Sep 2019 10:42:47 +0000
+Message-ID: <68884.rc324607586@nixpkgs.nixlore.dev>
+In-Reply-To: <68884.patch.71080dfeb4a4@nixpkgs.nixlore.dev>
+References: <68884@nixpkgs.nixlore.dev> <68884.patch.71080dfeb4a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68887/commits/1835fc455bf1fb71fc1ad36715acca630e4c871a
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68884#discussion_r324607586
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the possibility to setup a banner.
+> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+> @@ -140,50 +198,70 @@ in
+> [...]
+> -      "d '${stateDir}/data' 0700 unifi - - -"
+> -    ];
+> +    systemd.services.unifi-setup = {
+> +      description = "UniFi controller daemon - setup";
+> +      wantedBy = [ "multi-user.target" ];
+> +      before = [ "unifi.service" ];
+> +
+> +      script = let
 
-Co-authored-by: Silvan Mosberger <github@infinisil.com>
----
- nixos/modules/services/networking/ssh/sshd.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 17f31e3a488d..0db77e07978d 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -232,6 +232,14 @@ in
-         '';
-       };
- 
-+      banner = mkOption {
-+        type = types.nullOr types.lines;
-+        default = null;
-+        description = ''
-+          Message to display to the remote user before authentication is allowed.
-+        '';
-+      };
-+
-       authorizedKeysFiles = mkOption {
-         type = types.listOf types.str;
-         default = [];
-@@ -474,6 +482,8 @@ in
-       ''
-         UsePAM yes
- 
-+        Banner ${if cfg.banner == null then "none" else pkgs.writeText "ssh_banner" cfg.banner}
-+
-         AddressFamily ${if config.networking.enableIPv6 then "any" else "inet"}
-         ${concatMapStrings (port: ''
-           Port ${toString port}
+Is there still a reason to run this as its own service instead of as the `preStart` of the main service? If you could run this in the `preStart` I think you could drop the use of `tmpfiles` for `StateDirectory`.
