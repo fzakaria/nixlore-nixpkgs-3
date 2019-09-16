@@ -1,19 +1,21 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyperf: 1.6.0 -> 1.6.1
-Date: Mon, 16 Sep 2019 21:48:16 +0000
-Message-ID: <68866.c531971443@nixpkgs.nixlore.dev>
-In-Reply-To: <68866@nixpkgs.nixlore.dev>
-References: <68866@nixpkgs.nixlore.dev>
+Subject: Re: boot.extraModulePackages = [ pkgs.linuxPackages.nvidia_x11 ] fails to build
+Date: Mon, 16 Sep 2019 21:49:06 +0000
+Message-ID: <68931.c531971674@nixpkgs.nixlore.dev>
+In-Reply-To: <68931@nixpkgs.nixlore.dev>
+References: <68931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68866#issuecomment-531971443
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68931#issuecomment-531971674
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
+> Hmm, it appears that
+> 
+> > extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
+> 
+> succeeds. We should probably document that version instead of the former?
 
-Builds fine as `python2Packages.pyperf` and `python3Packages.pyperf`.
-
-`nix-review` shows no dependent packages.
+It's in the wiki https://nixos.wiki/wiki/Linux_kernel#Custom_kernel_modules
