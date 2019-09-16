@@ -1,19 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dayflip" <dayflip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.extraModulePackages = [ pkgs.linuxPackages.nvidia_x11 ] fails to build
-Date: Mon, 16 Sep 2019 18:14:11 +0000
-Message-ID: <68931.c531894079@nixpkgs.nixlore.dev>
-In-Reply-To: <68931@nixpkgs.nixlore.dev>
-References: <68931@nixpkgs.nixlore.dev>
+Subject: Enlightenment with Wayland support
+Date: Mon, 16 Sep 2019 18:51:21 +0000
+Message-ID: <68932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68931#issuecomment-531894079
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68932
+X-GitHub-Login: dayflip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it appears that 
+I'm trying out NixOS 19.09 and notice that Enlightenment is still being built under X. Enlightenment 23.0 have some highlight. One of them being "**Massive improvements to Wayland support**".
 
-> extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
+https://www.enlightenment.org/news/e23_release
 
-succeeds. We should probably document that version instead of the former?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68932
