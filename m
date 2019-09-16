@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] sourcehut: include module
-Date: Mon, 16 Sep 2019 03:19:48 +0000
-Message-ID: <65109.rc324501269@nixpkgs.nixlore.dev>
+Date: Mon, 16 Sep 2019 11:56:52 +0000
+Message-ID: <65109.rc324633069@nixpkgs.nixlore.dev>
 In-Reply-To: <65109.rc324457719@nixpkgs.nixlore.dev>
 References: <65109@nixpkgs.nixlore.dev> <65109.rc324457719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109#discussion_r324501269
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109#discussion_r324633069
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +      # Use the srht-webhook-keygen command to generate a key.
 > +      webhooks.private-key = mkDefault null;
 
-Why wont appending fix the problem? I dont think you understood what I meant. The file we're appending from is *not* in the store, and neiter is the file were appending to. Only the 'base' file (the one created here, without private keys) would be in the store.
+As far as I know, the only configuration file for sourcehut lies in `/etc/sr.ht/config.ini` since the relative `config.ini` is out of the question unless one starts overriding the derivation.
+
+```
+a = 1;
+${builtins.readFile path_to_external_file}
+```
+Would have the file contents of path_to_external_file in the file in the store.
