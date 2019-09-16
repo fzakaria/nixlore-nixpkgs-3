@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tome2: init at 2.4
-Date: Sun, 15 Sep 2019 23:48:54 +0000
-Message-ID: <65438.merged.1568591334@nixpkgs.nixlore.dev>
-In-Reply-To: <65438@nixpkgs.nixlore.dev>
-References: <65438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sourcehut: include module
+Date: Mon, 16 Sep 2019 03:19:48 +0000
+Message-ID: <65109.rc324501269@nixpkgs.nixlore.dev>
+In-Reply-To: <65109.rc324457719@nixpkgs.nixlore.dev>
+References: <65109@nixpkgs.nixlore.dev> <65109.rc324457719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65438
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109#discussion_r324501269
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d9c0e3b2d438093270a77f76a1776e02a942983.
+> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +      mail.pgp-key-id = mkDefault null;
+> +
+> +      # base64-encoded Ed25519 key for signing webhook payloads. This should be
+> +      # consistent for all *.sr.ht sites, as we'll use this key to verify signatures
+> +      # from other sites in your network.
+> +      #
+> +      # Use the srht-webhook-keygen command to generate a key.
+> +      webhooks.private-key = mkDefault null;
+
+Why wont appending fix the problem? I dont think you understood what I meant. The file we're appending from is *not* in the store, and neiter is the file were appending to. Only the 'base' file (the one created here, without private keys) would be in the store.
