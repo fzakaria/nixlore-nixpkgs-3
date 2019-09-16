@@ -1,29 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Mon, 16 Sep 2019 15:01:06 +0000
-Message-ID: <68608.rc324725672@nixpkgs.nixlore.dev>
-In-Reply-To: <68608.rc324718748@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev> <68608.rc324718748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] power-calibrate: init at 0.01.28
+Date: Mon, 16 Sep 2019 15:01:47 +0000
+Message-ID: <68911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#discussion_r324725672
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68911
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/mutter/0001-build-add-sysprof_dbus_inferfaces_dir-option.patch b/pkgs/desktops/gnome-3/core/mutter/0001-build-add-sysprof_dbus_inferfaces_dir-option.patch
-> @@ -0,0 +1,52 @@
-> [...]
-> +     'backends/meta-profiler.h',
-> +   ]
-> +
-> +-  dbus_interfaces_dir = join_paths(datadir, 'dbus-1', 'interfaces')
-> ++  dbus_interfaces_dir = get_option('sysprof_dbus_interfaces_dir')
-> ++
-> ++  if dbus_interfaces_dir == ''
-> ++    dbus_interfaces_dir = join_paths(datadir, 'dbus-1', 'interfaces')
+###### Motivation for this change
 
-Maybe prefix then?
+Tool to "calibrate" power consumption.
 
-Bah, another hand-crafted pc file?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68911
+base-commit: 8288301636baac8184e85a0b2ed7f510a8cf51cd
