@@ -1,59 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/30] Don't use deprecated dbusdirs
-Date: Mon, 16 Sep 2019 03:53:29 +0000
-Message-ID: <68875@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/30] accountsservice: Move D-Bus conf file to share/dbus-1/system.d
+Date: Mon, 16 Sep 2019 03:53:30 +0000
+Message-ID: <68875.patch.cfe85bd5dfb6@nixpkgs.nixlore.dev>
+In-Reply-To: <68875@nixpkgs.nixlore.dev>
+References: <68875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68875/commits/cfe85bd5dfb623da9a698be3107302576bbe2b8a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-✌️etc/dbus-1/system.d for third party packages.
-This is a mix of upstream patches of my own, other people's yet to be merged patches, and using the configure flags projects provided.
-
-There's still a few more I'd like to get but didn't have time for
-- hplip
-- system-config-printer
-- ~wpa_supplicant~
-- rtkit
-- ~rpm-ostree~
-
-###### Upstream PRs/MRs
-
-- [x] https://github.com/fwupd/fwupd/pull/1356
-- [x] https://github.com/blueman-project/blueman/pull/1103
-- [ ] https://github.com/mate-desktop/mate-settings-daemon/pull/296
-- [ ] https://gitlab.gnome.org/GNOME/network-manager-iodine/merge_requests/2
-- [ ] https://gitlab.gnome.org/GNOME/NetworkManager-fortisslvpn/merge_requests/11
-- [ ] https://gitlab.gnome.org/GNOME/NetworkManager-openconnect/merge_requests/9
-- [x] https://gitlab.freedesktop.org/libfprint/fprintd/merge_requests/16
-- [ ] https://gitlab.freedesktop.org/cups-pk-helper/cups-pk-helper/merge_requests/2
-- [x] https://github.com/coreos/rpm-ostree/pull/1903
-- [x] https://github.com/strongswan/strongswan/pull/150
-- [ ] https://github.com/svanderburg/disnix/pull/14
-- [ ] https://github.com/openSUSE/snapper/pull/492
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Since D-Bus 1.9.18 configuration files installed by third-party should
+go in share/dbus-1/system.d. The old location is for sysadmin overrides.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68875
-base-commit: 14f5e9293c431762bf7811dba2cb73fb4bf716ad
+ pkgs/development/libraries/accountsservice/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/accountsservice/default.nix b/pkgs/development/libraries/accountsservice/default.nix
+index 860ac3fde41f..11ac842342b5 100644
+--- a/pkgs/development/libraries/accountsservice/default.nix
++++ b/pkgs/development/libraries/accountsservice/default.nix
+@@ -70,6 +70,11 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.freedesktop.org/accountsservice/accountsservice/commit/0e712e935abd26499ff5995ab363e5bfd9ee7c4c.patch";
+       sha256 = "1y60a5fmgfqjzprwpizilrazqn3mggdlgc5sgcpsprsp62fv78rl";
+     })
++    # Don't use etc/dbus-1/system.d
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/accountsservice/accountsservice/commit/ced73d0fcbd2a54085a660d260482fc70d79bd5c.patch";
++      sha256 = "0s7fknfgxl8hnf6givmhfg4586fjb2n64i9arh1w7xnq7x9x8d4c";
++    })
+   ];
+ 
+   meta = with stdenv.lib; {
