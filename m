@@ -1,15 +1,33 @@
-From: "cxandru" <cxandru@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alacritty reports strange error message on startup (unstable)
-Date: Mon, 16 Sep 2019 08:27:24 +0000
-Message-ID: <68854.closed.1568622444@nixpkgs.nixlore.dev>
-In-Reply-To: <68854@nixpkgs.nixlore.dev>
-References: <68854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cheroot: fix darwin sandbox build
+Date: Mon, 16 Sep 2019 08:36:23 +0000
+Message-ID: <68883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68854
-X-GitHub-Login: cxandru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68883
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+Fix sandboxed build on darwin.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68883
+base-commit: db21aabe155a3582e3c84d646df649cc877814c2
