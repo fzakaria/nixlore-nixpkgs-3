@@ -1,38 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcalcli: 4.1.1 -> 4.2.0
-Date: Mon, 16 Sep 2019 14:57:14 +0000
-Message-ID: <68909.patch.cc2bca78e29e@nixpkgs.nixlore.dev>
-In-Reply-To: <68909@nixpkgs.nixlore.dev>
-References: <68909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.34
+Date: Mon, 16 Sep 2019 14:58:00 +0000
+Message-ID: <68608.rc324723971@nixpkgs.nixlore.dev>
+In-Reply-To: <68608.rc324718748@nixpkgs.nixlore.dev>
+References: <68608@nixpkgs.nixlore.dev> <68608.rc324718748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68909/commits/cc2bca78e29eaf86fb758620af3307035d8ea13c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#discussion_r324723971
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gcalcli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnome-3/core/mutter/0001-build-add-sysprof_dbus_inferfaces_dir-option.patch b/pkgs/desktops/gnome-3/core/mutter/0001-build-add-sysprof_dbus_inferfaces_dir-option.patch
+> @@ -0,0 +1,52 @@
+> [...]
+> +     'backends/meta-profiler.h',
+> +   ]
+> +
+> +-  dbus_interfaces_dir = join_paths(datadir, 'dbus-1', 'interfaces')
+> ++  dbus_interfaces_dir = get_option('sysprof_dbus_interfaces_dir')
+> ++
+> ++  if dbus_interfaces_dir == ''
+> ++    dbus_interfaces_dir = join_paths(datadir, 'dbus-1', 'interfaces')
 
-diff --git a/pkgs/applications/misc/gcalcli/default.nix b/pkgs/applications/misc/gcalcli/default.nix
-index 6f380114a276..8381f182e5d3 100644
---- a/pkgs/applications/misc/gcalcli/default.nix
-+++ b/pkgs/applications/misc/gcalcli/default.nix
-@@ -5,13 +5,13 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "gcalcli";
--  version = "4.1.1";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner  = "insanum";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "1qlmslywm4dfimggly4p0ckn2gj165mq1p0wkry9jpb3sg1m5fdf";
-+    sha256 = "0746vmhfclkpkqnyaidxid2z20mlv86hv0pjxy1qglrja91vkd72";
-   };
- 
-   postPatch = lib.optionalString stdenv.isLinux ''
+`sysprof-capture-3.pc` doesn't have `datadir`.
