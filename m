@@ -1,29 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.cryptokit: fix #68874
-Date: Mon, 16 Sep 2019 16:09:00 +0000
-Message-ID: <68925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.cryptokit: fix installation of shared libraries
+Date: Mon, 16 Sep 2019 16:09:01 +0000
+Message-ID: <68925.patch.61c9725ff4ec@nixpkgs.nixlore.dev>
+In-Reply-To: <68925@nixpkgs.nixlore.dev>
+References: <68925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68925/commits/61c9725ff4ec873ae1c51864a57c8569debfcc86
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #68874
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68925
-base-commit: 63bdef75915299a44441bc71ca5d29faaba6689e
+ pkgs/development/ocaml-modules/cryptokit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/cryptokit/default.nix b/pkgs/development/ocaml-modules/cryptokit/default.nix
+index 8180373a3dd9..8181433e1ee7 100644
+--- a/pkgs/development/ocaml-modules/cryptokit/default.nix
++++ b/pkgs/development/ocaml-modules/cryptokit/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation {
+ 
+   buildFlags = "setup.data build";
+ 
+-  preBuild = "mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/cryptokit";
++  preBuild = "mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs";
+ 
+   meta = {
+     homepage = http://pauillac.inria.fr/~xleroy/software.html;
