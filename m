@@ -1,25 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Neovim: 0.3.8 -> 0.4.2
-Date: Mon, 16 Sep 2019 09:07:28 +0000
-Message-ID: <68882.rc324570989@nixpkgs.nixlore.dev>
-In-Reply-To: <68882.rc324560390@nixpkgs.nixlore.dev>
-References: <68882@nixpkgs.nixlore.dev> <68882.rc324560390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kepubify: init at 2.3.3
+Date: Mon, 16 Sep 2019 09:38:50 +0000
+Message-ID: <68871.rc324583550@nixpkgs.nixlore.dev>
+In-Reply-To: <68871.patch.e2489b5c41cb@nixpkgs.nixlore.dev>
+References: <68871@nixpkgs.nixlore.dev> <68871.patch.e2489b5c41cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68882#discussion_r324570989
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68871#discussion_r324583550
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -273,9 +276,21 @@ with super;
->       sed -i 's,\(option(WITH_SHARED_LIBUV.*\)OFF,\1ON,' CMakeLists.txt
->       rm -rf deps/libuv
->      '';
-> +  });
+> diff --git a/pkgs/applications/misc/kepubify/default.nix b/pkgs/applications/misc/kepubify/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, buildGoPackage, fetchFromGitHub }:
 > +
-> +  luv-dev = super.luv.override({
+> +buildGoPackage rec {
+> +  pname = "kepubify";
+> +  version = "2.3.3";
+> +  rev = "v${version}";
 
-It was the case when I had tried building luv but maybe they improved it by now.
-If it's a temporary package to work around luv "faulty" build system, it would be good to mention it
+Is there a reason rev is here?
