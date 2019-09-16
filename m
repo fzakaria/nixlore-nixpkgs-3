@@ -1,32 +1,34 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/39] nixos-rebuild: Avoid subshell reading hostname
-Date: Mon, 16 Sep 2019 13:11:38 +0000
-Message-ID: <68897.patch.2a0cf385d265@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/39] flake.nix: Handle missing rev attribute
+Date: Mon, 16 Sep 2019 13:11:39 +0000
+Message-ID: <68897.patch.60330b60655b@nixpkgs.nixlore.dev>
 In-Reply-To: <68897@nixpkgs.nixlore.dev>
 References: <68897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897/commits/2a0cf385d26544d80a29ebf7e34f63e86f397283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897/commits/60330b60655b3fa3a18624bdd7069855bb37af99
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jörg Thalheim <Mic92@users.noreply.github.com>
+Dirty trees no longer set 'rev', so we need to handle this.
 ---
- nixos/modules/installer/tools/nixos-rebuild.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ flake.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
-index 8d69bbfd14c0..4bbed9e6971c 100644
---- a/nixos/modules/installer/tools/nixos-rebuild.sh
-+++ b/nixos/modules/installer/tools/nixos-rebuild.sh
-@@ -256,7 +256,7 @@ if [[ -n $flake ]]; then
-        flakeAttr="${BASH_REMATCH[2]}"
-     fi
-     if [[ -z $flakeAttr ]]; then
--        hostname=$(cat /proc/sys/kernel/hostname)
-+        read -r hostname < /proc/sys/kernel/hostname
-         if [[ -z $hostname ]]; then
-             hostname=default
-         fi
+diff --git a/flake.nix b/flake.nix
+index 3f9e22bdae0f..e2346f99c7aa 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -23,8 +23,8 @@
+           import ./nixos/lib/eval-config.nix (args // {
+             modules = modules ++
+               [ { system.nixos.versionSuffix =
+-                    ".${lib.substring 0 8 self.lastModified}.${self.shortRev}";
+-                  system.nixos.revision = self.rev;
++                    ".${lib.substring 0 8 self.lastModified}.${self.shortRev or "dirty"}";
++                  system.nixos.revision = lib.mkIf (self ? rev) self.rev;
+                 }
+               ];
+           });
