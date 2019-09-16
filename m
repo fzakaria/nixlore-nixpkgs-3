@@ -1,35 +1,48 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibc: fix cross compilation with gcc8
-Date: Mon, 16 Sep 2019 18:00:55 +0000
-Message-ID: <68930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glibc: fix cross compilation with gcc8
+Date: Mon, 16 Sep 2019 18:00:56 +0000
+Message-ID: <68930.patch.3fcc4441d7ab@nixpkgs.nixlore.dev>
+In-Reply-To: <68930@nixpkgs.nixlore.dev>
+References: <68930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68930/commits/3fcc4441d7ab18d10694a3dce3c8644339bcaf9d
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68930
-base-commit: 817a1c50d80dfd1cf01060a865f750c5e4b02eff
+ pkgs/development/libraries/glibc/common.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 33c8e5076daa..8e8e445f0173 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -19,7 +19,7 @@
+ 
+ { stdenv, lib
+ , buildPackages
+-, fetchurl ? null
++, fetchurl, fetchpatch
+ , linuxHeaders ? null
+ , gd ? null, libpng ? null
+ , bison
+@@ -95,7 +95,15 @@ stdenv.mkDerivation ({
+     ]
+     ++ lib.optional stdenv.isx86_64 ./fix-x64-abi.patch
+     ++ lib.optional stdenv.hostPlatform.isMusl ./fix-rpc-types-musl-conflicts.patch
+-    ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch;
++    ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch
++
++    # Remove after upgrading to glibc 2.28+
++    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) (fetchpatch {
++      url = "https://sourceware.org/git/?p=glibc.git;a=patch;h=780684eb04298977bc411ebca1eadeeba4877833";
++      name = "correct-pwent-parsing-issue-and-resulting-build.patch";
++      sha256 = "08fja894vzaj8phwfhsfik6jj2pbji7kypy3q8pgxvsd508zdv1q";
++      excludes = [ "ChangeLog" ];
++    });
+ 
+   postPatch =
+     ''
