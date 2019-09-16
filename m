@@ -1,12 +1,12 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.owee: 0.2 -> 0.3
-Date: Mon, 16 Sep 2019 06:38:18 +0000
-Message-ID: <68878.patch.6796c9502806@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.spacetime_lib: 0.1.0 -> 0.3.0
+Date: Mon, 16 Sep 2019 06:38:19 +0000
+Message-ID: <68878.patch.8a8bea3360df@nixpkgs.nixlore.dev>
 In-Reply-To: <68878@nixpkgs.nixlore.dev>
 References: <68878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68878/commits/6796c9502806111519e80790b96d79050519c7e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68878/commits/8a8bea3360dfceb762ab7a2a674b224d2fe4cb61
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Ensures compatibility with OCaml 4.08
 ---
- .../ocaml-modules/owee/default.nix            | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ .../ocaml-modules/spacetime_lib/default.nix   | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/owee/default.nix b/pkgs/development/ocaml-modules/owee/default.nix
-index 7ac6af3edd93..9eb81003d47a 100644
---- a/pkgs/development/ocaml-modules/owee/default.nix
-+++ b/pkgs/development/ocaml-modules/owee/default.nix
-@@ -1,25 +1,21 @@
--{ stdenv, fetchFromGitHub, ocaml, findlib }:
-+{ lib, buildDunePackage, fetchFromGitHub }:
+diff --git a/pkgs/development/ocaml-modules/spacetime_lib/default.nix b/pkgs/development/ocaml-modules/spacetime_lib/default.nix
+index 1eb789ec2690..6b1b45cb2fb4 100644
+--- a/pkgs/development/ocaml-modules/spacetime_lib/default.nix
++++ b/pkgs/development/ocaml-modules/spacetime_lib/default.nix
+@@ -1,30 +1,22 @@
+-{ stdenv, fetchFromGitHub, ocaml, findlib, owee }:
++{ lib, fetchFromGitHub, buildDunePackage, owee }:
  
+-if !stdenv.lib.versionAtLeast ocaml.version "4.04"
+-then throw "spacetime_lib is not available for OCaml ${ocaml.version}" else
+-
 -stdenv.mkDerivation rec {
--  name = "ocaml${ocaml.version}-owee-${version}";
--  version = "0.2";
+-  name = "ocaml${ocaml.version}-spacetime_lib-${version}";
+-  version = "0.1.0";
 +buildDunePackage rec {
-+  minimumOCamlVersion = "4.06";
-+  pname = "owee";
-+  version = "0.3";
++  pname = "spacetime_lib";
++  version = "0.3.0";
  
    src = fetchFromGitHub {
-     owner = "let-def";
-     repo = "owee";
-     rev = "v${version}";
--    sha256 = "025a8sm03mm9qr7grdmdhzx7pyrd0dr7ndr5mbj5baalc0al132z";
-+    sha256 = "0jp8ca57488d7sj2nqy4yxcdpda6sxx51yyi8k6888hbinhyqp0j";
+     owner = "lpw25";
+     repo = "spacetime_lib";
+     rev = version;
+-    sha256 = "1g91y6wl3z18jhaz2q03wn54zj6xk1qcjidr1nc6nq9a8906lcq5";
++    sha256 = "0biisgbycr5v3nm5jp8i0h6vq76vzasdjkcgh8yr7fhxc81jgv3p";
    };
  
 -  buildInputs = [ ocaml findlib ];
 -
+   propagatedBuildInputs = [ owee ];
+ 
 -  createFindlibDestdir = true;
 -
    meta = {
-     description = "An experimental OCaml library to work with DWARF format";
+     description = "An OCaml library providing some simple operations for handling OCaml “spacetime” profiles";
      inherit (src.meta) homepage;
 -    inherit (ocaml.meta) platforms;
 -    license = stdenv.lib.licenses.mit;
