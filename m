@@ -1,32 +1,15 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum-ltc: remove asymmetric from maintainers
-Date: Mon, 16 Sep 2019 15:45:40 +0000
-Message-ID: <68924.patch.11d71d18f697@nixpkgs.nixlore.dev>
-In-Reply-To: <68924@nixpkgs.nixlore.dev>
-References: <68924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spleen: 1.0.5 -> 1.3.0
+Date: Mon, 16 Sep 2019 15:47:10 +0000
+Message-ID: <68738.merged.1568648830@nixpkgs.nixlore.dev>
+In-Reply-To: <68738@nixpkgs.nixlore.dev>
+References: <68738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68924/commits/11d71d18f6974918160846c93aabd445e40f5cd9
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68738
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not using the application anymore.
----
- pkgs/applications/misc/electrum/ltc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/electrum/ltc.nix b/pkgs/applications/misc/electrum/ltc.nix
-index 0a28efbc28cd..88f44c6cc853 100644
---- a/pkgs/applications/misc/electrum/ltc.nix
-+++ b/pkgs/applications/misc/electrum/ltc.nix
-@@ -51,7 +51,7 @@ python3Packages.buildPythonApplication rec {
-     homepage = https://electrum-ltc.org/;
-     license = licenses.mit;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ asymmetric ];
-+    maintainers = with maintainers; [ ];
-   };
- }
- 
+Merged into master as 0caa727cdd8dfc8a4ff90a123fc35025f0a6629f.
