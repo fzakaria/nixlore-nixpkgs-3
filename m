@@ -1,15 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Add Go 1.13
-Date: Mon, 16 Sep 2019 21:42:08 +0000
-Message-ID: <68135.c531969609@nixpkgs.nixlore.dev>
-In-Reply-To: <68135@nixpkgs.nixlore.dev>
-References: <68135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: Add libsnark to stop build failures
+Date: Mon, 16 Sep 2019 22:39:18 +0000
+Message-ID: <68535.merged.1568673558@nixpkgs.nixlore.dev>
+In-Reply-To: <68535@nixpkgs.nixlore.dev>
+References: <68535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-531969609
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68535
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`buildGo113Module` consistently generates a different `modSha256` than `buildGo112Module`. @kalbasit any idea what might be going wrong?
+Merged into master as 7bbce4af57162f9e12bc562fd6fde6031e8cdbb6.
