@@ -1,15 +1,15 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin 8.5.4 no longer available from mirrors
-Date: Tue, 17 Sep 2019 11:28:40 +0000
-Message-ID: <68546.c532180001@nixpkgs.nixlore.dev>
-In-Reply-To: <68546@nixpkgs.nixlore.dev>
-References: <68546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Blink + dependencies: update 3.0.3 -> 3.2.0
+Date: Tue, 17 Sep 2019 11:43:33 +0000
+Message-ID: <68405.merged.1568720613@nixpkgs.nixlore.dev>
+In-Reply-To: <68405@nixpkgs.nixlore.dev>
+References: <68405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68546#issuecomment-532180001
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68405
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still concerned about the security impact. Would it be possible to at least warn the user if the release has to be fetched from the archive?
+Merged into master as 8f3421ec34557e4c5fabbd3a8610a8b0f82b83c0.
