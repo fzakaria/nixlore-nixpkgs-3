@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iwlwifi and Bluetooth: hci0 firmware fails to load with kernel 5.2.14
-Date: Tue, 17 Sep 2019 22:22:35 +0000
-Message-ID: <68770.closed.1568758955@nixpkgs.nixlore.dev>
-In-Reply-To: <68770@nixpkgs.nixlore.dev>
-References: <68770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcjs86: Bump ghc-8.6 branch, fix build.
+Date: Tue, 17 Sep 2019 22:23:13 +0000
+Message-ID: <68989.c532425331@nixpkgs.nixlore.dev>
+In-Reply-To: <68989@nixpkgs.nixlore.dev>
+References: <68989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68770
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68989#issuecomment-532425331
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+CC @vaibhavsagar @ElvishJerricco
