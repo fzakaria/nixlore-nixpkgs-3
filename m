@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blobmoji: Init at 2019-06-14-Emoji-12
-Date: Tue, 17 Sep 2019 11:28:29 +0000
-Message-ID: <65507.rc325115095@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2019 19:51:34 +0000
+Message-ID: <65507.rc325354964@nixpkgs.nixlore.dev>
 In-Reply-To: <65507.rc324850645@nixpkgs.nixlore.dev>
 References: <65507@nixpkgs.nixlore.dev> <65507.rc324850645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65507#discussion_r325115095
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65507#discussion_r325354964
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/fonts/noto
 > +    cp NotoColorEmoji.ttf fonts/Blobmoji.ttf $out/share/fonts/noto
 
-I'm aware of the potential conflict. But as blobmoji is just noto color with additional blobby emoji so it's unlikely somebody would use both at the same time.
+The thing is the filename is `NotoColorEmoji`, but the font name is `Blobmoji Regular`. I think (though I'm not sure) that this is an issue since both font files will respond to the `Blobmoji Regular` font name.
+
+That is more confusing with the conflict with the presence of `NotoColorEmoji.ttf` file. The conflict breaks the assumption that the noto color emoji font (by name) is made available.
+
+I'm not sure if either of @jtojnar or @worldofpeace would know more about issues this could cause (they recently worked on color emoji stuff).
