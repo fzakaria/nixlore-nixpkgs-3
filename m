@@ -1,34 +1,42 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bullet: fix darwin build
-Date: Tue, 17 Sep 2019 13:19:53 +0000
-Message-ID: <68963.patch.46b4933d31dd@nixpkgs.nixlore.dev>
-In-Reply-To: <68963@nixpkgs.nixlore.dev>
-References: <68963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.astropy: disable tests
+Date: Tue, 17 Sep 2019 13:22:59 +0000
+Message-ID: <68964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68963/commits/46b4933d31ddd76c39fab406a4461f16b568b1d5
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68964
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/bullet/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
-index f6041802a9c5..1e5d31ba7d7c 100644
---- a/pkgs/development/libraries/bullet/default.nix
-+++ b/pkgs/development/libraries/bullet/default.nix
-@@ -40,7 +40,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang "-Wno-error=argument-outside-range";
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.cc.isClang [
-+    "-Wno-error=argument-outside-range"
-+    "-Wno-error=c++11-narrowing"
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "A professional free 3D Game Multiphysics Library";
+`python3Packages.astropy` test fails with the latest `python3Packages.numpy`: #68361
+
+This issue has been fixed upstream, but the latest release does not include the fix yet:
+https://github.com/astropy/astropy/issues/8935
+
+Disable the tests for now so we can get `python3Packages.astropy` in 19.09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @kentjames @NixOS/backports
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68964
+base-commit: 83686eb1fbab85a8631e28ae9c2517deb2380a80
