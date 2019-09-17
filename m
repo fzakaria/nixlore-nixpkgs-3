@@ -1,23 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: after upgrading to XFCE 4.14, themes no longer have effect
-Date: Tue, 17 Sep 2019 19:42:09 +0000
-Message-ID: <68977.c532371628@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2019 19:48:07 +0000
+Message-ID: <68977.c532373762@nixpkgs.nixlore.dev>
 In-Reply-To: <68977@nixpkgs.nixlore.dev>
 References: <68977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68977#issuecomment-532371628
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68977#issuecomment-532373762
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andrewrk After inspecting the output of `/run/current-system/sw/share/themes/Xfce-dusk/` it's a gtk 2 theme. And most of Xfce is ported to gtk3. So I can probably switch to the Adwaita themes because they're for gtk3.
+![Screenshot_2019-09-17_15-46-41](https://user-images.githubusercontent.com/106511/65074212-5ce45100-d962-11e9-8fd7-ba187be423ce.png)
 
-> How did you get Adwaita and Adwaita-dark themes to show up in the list? All I have are Xfce-$variant themes in the list.
+The only xfce related settings in my conf are:
 
-I launched the desktop item for Appearance settings in the default menu.
+```
+  services.xserver.desktopManager.xfce4-14.enable = true;
+...
+  environment.systemPackages = with pkgs; [
+...
+    xfce4-14.thunar-volman
+    xfce4-14.xfce4-cpufreq-plugin
+    xfce.xfce4-cpugraph-plugin
+    xfce4-14.xfce4-power-manager
+    xfce4-14.xfce4-taskmanager
+...
+```
 
-![Screenshot from 2019-09-17 15 41 13](https://user-images.githubusercontent.com/28888242/65073840-a1bbb800-d961-11e9-9ba2-7dc71c5f5212.png)
-
-It appears to be sorted at the top of the list.
+I also tried adding `xfce4-14.xfwm4-themes`; no effect.
