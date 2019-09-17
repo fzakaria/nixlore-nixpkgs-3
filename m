@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Tue, 17 Sep 2019 21:45:11 +0000
-Message-ID: <66978.rc325399719@nixpkgs.nixlore.dev>
-In-Reply-To: <66978.patch.8bba28260af2@nixpkgs.nixlore.dev>
-References: <66978@nixpkgs.nixlore.dev> <66978.patch.8bba28260af2@nixpkgs.nixlore.dev>
+Date: Tue, 17 Sep 2019 21:46:22 +0000
+Message-ID: <66978.rc325400127@nixpkgs.nixlore.dev>
+In-Reply-To: <66978.rc325399719@nixpkgs.nixlore.dev>
+References: <66978@nixpkgs.nixlore.dev> <66978.rc325399719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r325399719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r325400127
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          DO_DELAY_ATTEMPTS=0
 > +          while ! curl -fsSLI http://169.254.169.254/metadata/v1.json > /dev/null; do
 
-Should I be worried that this isn't using https? This is used for root passwords and such..
+Also it would be nice to download all files in this unit and store them somewhere to be accessed by the others (in a location only readable by root).
