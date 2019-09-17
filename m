@@ -1,23 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Various cross-compilation fixes
-Date: Tue, 17 Sep 2019 22:06:42 +0000
-Message-ID: <68889.rc325406686@nixpkgs.nixlore.dev>
-In-Reply-To: <68889.patch.101947774c8a@nixpkgs.nixlore.dev>
-References: <68889@nixpkgs.nixlore.dev> <68889.patch.101947774c8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/brightnessctl: add package to system packages
+Date: Tue, 17 Sep 2019 22:10:22 +0000
+Message-ID: <68988.c532421821@nixpkgs.nixlore.dev>
+In-Reply-To: <68988@nixpkgs.nixlore.dev>
+References: <68988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68889#discussion_r325406686
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68988#issuecomment-532421821
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-> @@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
->    preConfigure = "NOCONFIGURE=1 ./autogen.sh";
->  
->    configureFlags = [
-> -    "--enable-gtk-doc"
-> +    "--${if stdenv.buildPlatform == stdenv.hostPlatform then "enable" else "disable"}-gtk-doc"
-
-I think ```lib.enableFeature (stdenv.buildPlatform == stdenv.hostPlatform) "gtk-doc"``` would to the same thing?
+Obsoleted by 9566ec034b9515ba2487d3625664109b59ca46f1.
