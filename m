@@ -1,19 +1,17 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab module unsafe path transition after upgrade to 19.09
-Date: Tue, 17 Sep 2019 19:32:26 +0000
-Message-ID: <68972.c532368211@nixpkgs.nixlore.dev>
-In-Reply-To: <68972@nixpkgs.nixlore.dev>
-References: <68972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-blackbox-exporter: 0.15.0 -> 0.15.1
+Date: Tue, 17 Sep 2019 19:32:45 +0000
+Message-ID: <68971.r289497102@nixpkgs.nixlore.dev>
+In-Reply-To: <68971@nixpkgs.nixlore.dev>
+References: <68971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68972#issuecomment-532368211
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68971#pullrequestreview-289497102
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I put all state for web apps into `/var/www/`.
+Approved.
 
-I didn't know about the parent directory permission restriction. Maybe that info needs to be added to the `statePath` option description?
-
-As this is a systemd issue, should I close this?
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
