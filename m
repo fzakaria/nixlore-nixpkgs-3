@@ -1,40 +1,37 @@
-From: "Vasiliy Yorkin" <vasiliy.yorkin@gmail.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update ocaml-packages.nix (keep attrs sorted)
-Date: Tue, 17 Sep 2019 13:15:38 +0000
-Message-ID: <68962.patch.19bd5c75759e@nixpkgs.nixlore.dev>
-In-Reply-To: <68962@nixpkgs.nixlore.dev>
-References: <68962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bullet: fix darwin build
+Date: Tue, 17 Sep 2019 13:19:52 +0000
+Message-ID: <68963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68962/commits/19bd5c75759e7ca6ffc4a10147815f5168774971
-X-GitHub-Login: vyorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68963
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/ocaml-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 7cbab4d35543..087adee735a8 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -664,6 +664,8 @@ let
-       then sexplib_108_08_00
-       else null;
- 
-+    ocaml-protoc = callPackage ../development/ocaml-modules/ocaml-protoc { };
-+
-     ocaml_extlib = callPackage ../development/ocaml-modules/extlib { };
- 
-     ocb-stubblr = callPackage ../development/ocaml-modules/ocb-stubblr { };
-@@ -715,8 +717,6 @@ let
- 
-     process = callPackage ../development/ocaml-modules/process { };
- 
--    ocaml-protoc = callPackage ../development/ocaml-modules/ocaml-protoc { };
--
-     ptmap = callPackage ../development/ocaml-modules/ptmap { };
- 
-     pycaml = callPackage ../development/ocaml-modules/pycaml { };
+Fix darwin build for #68361.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` (`openrw` still fails on macOS)
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aforemny
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68963
+base-commit: 83686eb1fbab85a8631e28ae9c2517deb2380a80
