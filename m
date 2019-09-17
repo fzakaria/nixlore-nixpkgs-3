@@ -1,44 +1,21 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packr: 2.5.2 -> 2.6.0
-Date: Tue, 17 Sep 2019 19:52:11 +0000
-Message-ID: <68980.patch.7f6e616fee2e@nixpkgs.nixlore.dev>
-In-Reply-To: <68980@nixpkgs.nixlore.dev>
-References: <68980@nixpkgs.nixlore.dev>
+Subject: Re: How to be keep up with security upgrades?
+Date: Tue, 17 Sep 2019 19:53:08 +0000
+Message-ID: <68940.c532375659@nixpkgs.nixlore.dev>
+In-Reply-To: <68940@nixpkgs.nixlore.dev>
+References: <68940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68980/commits/7f6e616fee2e79526cbe700b3f937c8abe1de2c1
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68940#issuecomment-532375659
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/packr/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+@peterhoeg
 
-diff --git a/pkgs/development/libraries/packr/default.nix b/pkgs/development/libraries/packr/default.nix
-index bc8133aaf822..e2be8ded31cb 100644
---- a/pkgs/development/libraries/packr/default.nix
-+++ b/pkgs/development/libraries/packr/default.nix
-@@ -5,16 +5,18 @@
- 
- buildGoModule rec {
-   pname = "packr";
--  version = "2.5.2";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "gobuffalo";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1ciffa5xbd93fylwz93wr4m4fj83dcla55dmdshaqz28rbsapnc1";
-+    sha256 = "11bd0s3hyzvhcg1q0iahv2w9f0w1k57jfxgswhz7dyndxvvr2b8i";
-   };
- 
--  modSha256 = "086gydrl3i35hawb5m7rsb4a0llcpdpgid1xfw2z9n6jkwkclw4n";
-+  subPackages = [ "packr" "v2/packr2" ];
-+
-+  modSha256 = "0afhkvivma16bi8rz3kwcsz9mhmcn4zm6rrymxkvazx6b844hcdv";
- 
-   meta = with lib; {
-     description = "The simple and easy way to embed static files into Go binaries";
+> […] presently the best thing is just to always update stable.
+
+The problem with that approach is having to upgrade "arbitrarily often" to try to stay on top of security updates. That is not a viable strategy for someone using NixOS as a server OS, unless they have already perfected a continuous delivery pipeline and are willing to use lots of extra resources to deploy whenever anything at all upstream changes. And as an end user updating very often makes the probability of breakages much higher than it would otherwise be. I'm not saying the probability would be *high* — my experience with Arch Linux was that running an update approximately daily was much less error prone than other distros — but it would be higher, and for a reason which it should be possible to remove.
+
+A workaround would be to have an upgrade script which *only* actually upgrades when there's a security update to any of the installed packages. Then running it very often would not be such a problem.
