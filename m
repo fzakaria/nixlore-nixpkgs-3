@@ -1,29 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: add test and additional config options [WIP]
-Date: Tue, 17 Sep 2019 01:06:03 +0000
-Message-ID: <68884.rc324944935@nixpkgs.nixlore.dev>
-In-Reply-To: <68884.rc324607586@nixpkgs.nixlore.dev>
-References: <68884@nixpkgs.nixlore.dev> <68884.rc324607586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: fix path to xdg-open
+Date: Tue, 17 Sep 2019 01:49:42 +0000
+Message-ID: <68948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68884#discussion_r324944935
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68948
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-> @@ -140,50 +198,70 @@ in
-> [...]
-> -      "d '${stateDir}/data' 0700 unifi - - -"
-> -    ];
-> +    systemd.services.unifi-setup = {
-> +      description = "UniFi controller daemon - setup";
-> +      wantedBy = [ "multi-user.target" ];
-> +      before = [ "unifi.service" ];
-> +
-> +      script = let
+###### Motivation for this change
 
-That makes sense. Thanks for the explanation.
+###### Things done
 
-I look forward to reading such an RFC.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68948
+base-commit: d1ba913ddd2750a414b04b1fcd5f3e3e6f45ebb3
