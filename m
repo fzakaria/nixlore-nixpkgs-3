@@ -1,23 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/boot: Make sure interfaces are renamed in stage-1
-Date: Tue, 17 Sep 2019 08:40:40 +0000
-Message-ID: <68953.c532122616@nixpkgs.nixlore.dev>
-In-Reply-To: <68953@nixpkgs.nixlore.dev>
-References: <68953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] More GHC8.8.1 fixes
+Date: Tue, 17 Sep 2019 08:47:05 +0000
+Message-ID: <68935.rc325049415@nixpkgs.nixlore.dev>
+In-Reply-To: <68935.patch.607410bf0c8d@nixpkgs.nixlore.dev>
+References: <68935@nixpkgs.nixlore.dev> <68935.patch.607410bf0c8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68953#issuecomment-532122616
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68935#discussion_r325049415
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also not sure if this is the right approach.  I'm still very confused how all this `udev` magic comes together. Because currently  if `networking.useNetworkd = false` then stage-2 doesn't have an `/etc/systemd/network/99-default.link` file , but from what I read from the manpages from systemd, we need this file present regardless if we're using `networkd` or not, as it is a file that is read by `udev`, not `networkd`.  (See  https://www.freedesktop.org/software/systemd/man/systemd.link.html for more info.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+> @@ -159,14 +146,25 @@ self: super: {
+> [...]
+> +
+> +  # The test suite does not know how to find the 'alex' binary.
+> +  # TODO dont fetch patch if https://github.com/simonmar/alex/issues/140 is resolved
+> +  alex = overrideCabal (appendPatch super.alex (pkgs.fetchpatch {
+> +    url = "https://github.com/simonmar/alex/commit/deaae6eddef5186bfd0e42e2c3ced39e26afa4d6.patch";
+> +    sha256 = "1v40gmnw4lqyk271wngdwz8whpfdhmza58srbkka8icwwwrck3l5";
+> +  })) (drv: {
+> +    testSystemDepends = (drv.testSystemDepends or []) ++ [pkgs.which];
 
-So I think we should also copy this file over to the `stage-2`  `/etc` directory otherwise no renaming happens in `stage-2` either. 
-
- But that begs the question, in the current scenario, why is `stage-2` `udev` trying to rename if there is no `99-default.link` to read the config from?
-
-Edit:
-
-I think `udev` will also look in `$out/systemd/network` for link files, at least in stage-2.    Though this is a hunch. I'm building a version of master with debug logging enabled for `udev` to investigate a bit more.
+That override is already defined in `configuration-common.nix`. Why did you repeat it here?
