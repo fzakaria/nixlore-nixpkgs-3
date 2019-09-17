@@ -1,44 +1,35 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fixup! nixos/xfce4-14: cleanup defaults slightly
-Date: Tue, 17 Sep 2019 21:09:42 +0000
-Message-ID: <68983.patch.0b73294d60c1@nixpkgs.nixlore.dev>
-In-Reply-To: <68983@nixpkgs.nixlore.dev>
-References: <68983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.iso-639: add setuptools dependency
+Date: Tue, 17 Sep 2019 21:14:15 +0000
+Message-ID: <68984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68983/commits/0b73294d60c14a9865bc9317acee2f14716f4d4e
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68984
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/xfce4-14.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Needed at runtime (can be tested by using streamlink). cc #68314
+###### Things done
 
-diff --git a/nixos/modules/services/x11/desktop-managers/xfce4-14.nix b/nixos/modules/services/x11/desktop-managers/xfce4-14.nix
-index a521e4a8a8d0..f0f47cb70dc4 100644
---- a/nixos/modules/services/x11/desktop-managers/xfce4-14.nix
-+++ b/nixos/modules/services/x11/desktop-managers/xfce4-14.nix
-@@ -75,7 +75,6 @@ in
- 
-       mousepad
-       parole
--      pavucontrol
-       ristretto
-       xfce4-appfinder
-       xfce4-screenshooter
-@@ -89,9 +88,11 @@ in
-       thunar
-     ] # TODO: NetworkManager doesn't belong here
-       ++ optional config.networking.networkmanager.enable networkmanagerapplet
--      ++ optional config.hardware.pulseaudio.enable xfce4-pulseaudio-plugin
-       ++ optional config.powerManagement.enable xfce4-power-manager
--      ++ optionals cfg.enableXfwm [
-+      ++ optionals config.hardware.pulseaudio.enable [
-+        pavucontrol
-+        xfce4-pulseaudio-plugin
-+      ] ++ optionals cfg.enableXfwm [
-         xfwm4
-         xfwm4-themes
-       ] ++ optionals (!cfg.noDesktop) [
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68984
+base-commit: f772fe52c39518755d5acc224dd667ddac851083
