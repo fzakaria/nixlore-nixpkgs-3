@@ -1,38 +1,42 @@
-From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
+From: "foxmean" <foxmean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot configure systemd sleep settings
-Date: Tue, 17 Sep 2019 16:24:05 +0000
-Message-ID: <68974@nixpkgs.nixlore.dev>
+Subject: Package Request: ibus-libthai
+Date: Tue, 17 Sep 2019 16:25:48 +0000
+Message-ID: <68975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68974
-X-GitHub-Login: svalaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68975
+X-GitHub-Login: foxmean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+**Project description**
+IBus-LibThai is a Thai input method engine for IBus, based on the LibThai
+library.
 
-Cannot configure systemd sleep settings.
+Currently, it provides 3 keyboard layouts internally:
+  - Ketmanee
+  - Pattachote
+  - TIS-820.2538
+(Thai XKB symbols are also supported.)
 
-After my last upgrade my laptop started poweroff at nights.. where I only wanted it to suspend. I suspect this is because of the default systemd settings... but I cannot change them?
+The input method also filters out invalid input sequences with 3 levels of
+strictness:
+  - Passthrough (no check)
+  - Basic Check
+  - Srict Check
 
-**To Reproduce**
-Steps to reproduce the behavior:
+For applications that support surrounding text retrieval/deletion,
+it can also correct the invalid input sequences.
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/systemd.nix#L853
-https://github.com/systemd/systemd/blob/master/src/sleep/sleep.conf
+**Metadata**
 
-**Expected behavior**
-I should be able to set config values
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+* homepage URL: https://linux.thai.net/projects/ibus-libthai
+* source URL: 
+Git: https://github.com/tlwg/ibus-libthai
+FTP: ftp://linux.thai.net/pub/thailinux/software/libthai
+* license: GNU General Public License v2.0
+* platforms: GNU/Linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/68974
+GitHub: https://github.com/NixOS/nixpkgs/issues/68975
