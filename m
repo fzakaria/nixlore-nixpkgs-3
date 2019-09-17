@@ -1,38 +1,35 @@
-From: "dbalan" <dbalan@users.noreply.github.com>
+From: "Dhananjay Balan" <mail@dbalan.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] idid: init at 2.1.0
-Date: Tue, 17 Sep 2019 15:08:57 +0000
-Message-ID: <68968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dbalan as a maintainer.
+Date: Tue, 17 Sep 2019 15:08:58 +0000
+Message-ID: <68968.patch.13324ce07f13@nixpkgs.nixlore.dev>
+In-Reply-To: <68968@nixpkgs.nixlore.dev>
+References: <68968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68968/commits/13324ce07f13d380e1081bbd836ba08eb517ba88
 X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new package idid to nixpkgs.
-
-###### Motivation for this change
-Adds a new package that I wrote and use (it was a script in my personal nix config so far)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68968
-base-commit: 27994da3185d3112d490b56798beee2a76ba8551
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 058561eb624a..d38a8fae3843 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1492,6 +1492,12 @@
+     githubId = 49904992;
+     name = "Dawid Sowa";
+   };
++  dbalan = {
++    email = "nixos@dbalan.in";
++    github = "dbalan";
++    githubId = 223910;
++    name = "Dhananjay Balan";
++  };
+   dbohdan = {
+     email = "dbohdan@dbohdan.com";
+     github = "dbohdan";
