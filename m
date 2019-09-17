@@ -1,15 +1,26 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: 2.7.2 -> 2.8.0, ensure go 1.13 compatibility
-Date: Tue, 17 Sep 2019 17:26:39 +0000
-Message-ID: <68455.merged.1568741199@nixpkgs.nixlore.dev>
-In-Reply-To: <68455@nixpkgs.nixlore.dev>
-References: <68455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 4.17.1 -> 5.0.0
+Date: Tue, 17 Sep 2019 17:31:28 +0000
+Message-ID: <68276.rc325294720@nixpkgs.nixlore.dev>
+In-Reply-To: <68276.patch.9f508e8ebaf2@nixpkgs.nixlore.dev>
+References: <68276@nixpkgs.nixlore.dev> <68276.patch.9f508e8ebaf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68276#discussion_r325294720
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fe6173cc6dafc5fc0efe2a7f0b0e11abb8e965c.
+> diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+> @@ -1,14 +1,14 @@
+> -{ stdenv, fetchFromGitHub, cmake, cppunit }:
+> +{ gcc9Stdenv, fetchFromGitHub, cmake, cppunit }:
+
+Can you instead override it in `all-packages.nix`
+
+```
+cpp-utilities = callPackage .../blahblah { 
+  stdenv = gcc9Stdenv;
+};
+```
