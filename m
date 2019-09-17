@@ -1,39 +1,35 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "vyorkin" <vyorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.janus: disabled if python < 3.6
-Date: Tue, 17 Sep 2019 12:20:14 +0000
-Message-ID: <68957.patch.212973a057d4@nixpkgs.nixlore.dev>
-In-Reply-To: <68957@nixpkgs.nixlore.dev>
-References: <68957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ppx_deriving_rpc: init at 5.9.0
+Date: Tue, 17 Sep 2019 12:52:56 +0000
+Message-ID: <68958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68957/commits/212973a057d4c0c4c78bc7470ae4d608e5617bc6
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68958
+X-GitHub-Login: vyorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/janus/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/janus/default.nix b/pkgs/development/python-modules/janus/default.nix
-index ea82ec4f99bc..da0f43811f23 100644
---- a/pkgs/development/python-modules/janus/default.nix
-+++ b/pkgs/development/python-modules/janus/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, pytest }:
-+{ lib, buildPythonPackage, fetchPypi, pytest, pythonOlder }:
- 
- buildPythonPackage rec {
-   pname = "janus";
-@@ -9,7 +9,9 @@ buildPythonPackage rec {
-     sha256 = "cfc221683160b91b35bae1917e2957b78dad10a2e634f4f8ed119ed72e2a88ef";
-   };
- 
-- checkInputs = [ pytest ];
-+  disabled = pythonOlder "3.6";
-+
-+  checkInputs = [ pytest ];
- 
-   meta = with lib; {
-     description = "Mixed sync-async queue";
+Adds [ppx_deriving_rpc](https://github.com/mirage/ocaml-rpc/blob/v5.9.0/ppx_deriving_rpc.opam) -- Ppx deriver for ocaml-rpc.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+So I've just inherited the `src` and `version` attributes since this seems a right thing to do in such cases.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68958
+base-commit: e598c4001fda0088506cdc12bf8053705c46676d
