@@ -1,15 +1,21 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin 8.5.4 no longer available from mirrors
-Date: Tue, 17 Sep 2019 12:22:08 +0000
-Message-ID: <68546.c532196299@nixpkgs.nixlore.dev>
-In-Reply-To: <68546@nixpkgs.nixlore.dev>
-References: <68546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Introduce environment.profileRelativeSessionVariables
+Date: Tue, 17 Sep 2019 12:30:39 +0000
+Message-ID: <68492.r289213804@nixpkgs.nixlore.dev>
+In-Reply-To: <68492@nixpkgs.nixlore.dev>
+References: <68492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68546#issuecomment-532196299
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68492#pullrequestreview-289213804
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not that my opinion counts for much but I was pondering; what if we added a new package that used the archive in addition to what we have now and also be vigilant with updates. The failing builds of the existing one would be canaries that the archive package needs updating, in case of lack of vigilance. That way users can always have *a* tor-browser (even if slightly older), which is still better than no tor-browser. $0.02
+Approved.
+
+This looks great!
+
+Does this activate early enough that systemd system services will get it? I'm sure I've had problems before due to them not having `XDG_DATA_DIRS` set properly.
+
+Reviewed-by: michaelpj <michaelpj@users.noreply.github.com>
