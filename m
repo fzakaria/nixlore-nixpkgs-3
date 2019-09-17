@@ -1,37 +1,36 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Flake support
-Date: Tue, 17 Sep 2019 17:56:37 +0000
-Message-ID: <68897.c532331733@nixpkgs.nixlore.dev>
-In-Reply-To: <68897@nixpkgs.nixlore.dev>
-References: <68897@nixpkgs.nixlore.dev>
+Subject: after upgrading to XFCE 4.14, themes no longer have effect
+Date: Tue, 17 Sep 2019 18:09:59 +0000
+Message-ID: <68977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#issuecomment-532331733
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68977
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I myself had a slightly different take on `nixos-rebuild` in the presence of flakes which I am using here: https://github.com/arianvp/nixos-stuff/blob/master/deployments.nix#L15-L46 (Though I'm still implementing the flake part, but the idea of calling `lib.nixosSystem` inside your package definition is the same to what I am doing).  
-
-The idea is that you ou can do:
 ```
-nix run github:arianvp/nixos-stuff:deployments.arianvp-me -c deploy [switch|boot|test] [target*]
+services.xserver.desktopManager.xfce4-14.enable = true;
 ```
 
-or in two steps:
-```
-nix build github:arianvp/nixos-stuff:deployments.arianvp-me
-./result/deploy switch
+Here you can see a light theme chosen:
+![Screenshot_2019-09-17_14-01-16](https://user-images.githubusercontent.com/106511/65067201-f5270980-d953-11e9-9522-158471eafa15.png)
 
-# or deploy remotely
-./result/deploy switch  root@arianvp.me
-```
+Next I choose a dark theme, and the only thing that changes is the CPU usage plugin. The main windows, panels, and buttons are not affected:
+![Screenshot_2019-09-17_14-01-09](https://user-images.githubusercontent.com/106511/65067202-f5270980-d953-11e9-8565-1f5284f4ebf1.png)
 
-E.g. a nixos flake _returns_ a `nixos-rebuild`-like command that can be called instead of having `nixos-rebuild` call `nix build`.  Kind of an inversion of control thing.
+With XFCE 4.12, all the UI becomes dark with a dark theme chosen.
 
-Would such a thing be more ergonomic? It would also mean you don't need `nixos-rebuild` on your computer to be able to deploy a nixos derivation.   (Because nixos-rebuild doesn't seem to be exposed as a package in nixpkgs.  so I do this so I can deploy nixos servers from my non-nixos machines)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.2.13, NixOS, 19.09pre192418.e19054ab3cd (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09pre192418.e19054ab3cd"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-Of course this is a bit of a backwards incompatible change, but we could also keep the old `nixos-rebuild` for non-flake deployments, and use this "design pattern" for flake-like deployments.
+cc @worldofpeace
 
-What do you think?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/68977
