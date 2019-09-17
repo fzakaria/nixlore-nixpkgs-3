@@ -1,32 +1,36 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: after upgrading to XFCE 4.14, themes no longer have effect
-Date: Tue, 17 Sep 2019 19:48:07 +0000
-Message-ID: <68977.c532373762@nixpkgs.nixlore.dev>
-In-Reply-To: <68977@nixpkgs.nixlore.dev>
-References: <68977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] packr: 2.5.2 -> 2.6.0
+Date: Tue, 17 Sep 2019 19:52:10 +0000
+Message-ID: <68980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68977#issuecomment-532373762
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68980
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![Screenshot_2019-09-17_15-46-41](https://user-images.githubusercontent.com/106511/65074212-5ce45100-d962-11e9-8fd7-ba187be423ce.png)
+###### Motivation for this change
+Upstream update
 
-The only xfce related settings in my conf are:
+###### Things done
 
-```
-  services.xserver.desktopManager.xfce4-14.enable = true;
-...
-  environment.systemPackages = with pkgs; [
-...
-    xfce4-14.thunar-volman
-    xfce4-14.xfce4-cpufreq-plugin
-    xfce.xfce4-cpugraph-plugin
-    xfce4-14.xfce4-power-manager
-    xfce4-14.xfce4-taskmanager
-...
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I also tried adding `xfce4-14.xfwm4-themes`; no effect.
+###### Notify maintainers
+
+cc @mmahut
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68980
+base-commit: f772fe52c39518755d5acc224dd667ddac851083
