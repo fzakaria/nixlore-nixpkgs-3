@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Neovim: 0.3.8 -> 0.4.2
-Date: Tue, 17 Sep 2019 08:51:50 +0000
-Message-ID: <68882.c532126763@nixpkgs.nixlore.dev>
-In-Reply-To: <68882@nixpkgs.nixlore.dev>
-References: <68882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: fix path to xdg-open
+Date: Tue, 17 Sep 2019 08:54:05 +0000
+Message-ID: <68948.c532127619@nixpkgs.nixlore.dev>
+In-Reply-To: <68948@nixpkgs.nixlore.dev>
+References: <68948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68882#issuecomment-532126763
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68948#issuecomment-532127619
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the passtru thing looks kinda ugly but I am confident libluv system will improve so this might be a temporary wart.
+Thanks! Backported as 97b15a4b4aeeb959c761269f4e6ddfff51607a61.
