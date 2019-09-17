@@ -1,37 +1,37 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boringtun: fix darwin build
-Date: Tue, 17 Sep 2019 13:04:29 +0000
-Message-ID: <68960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boringtun: fix darwin build
+Date: Tue, 17 Sep 2019 13:04:30 +0000
+Message-ID: <68960.patch.f8860eb6701d@nixpkgs.nixlore.dev>
+In-Reply-To: <68960@nixpkgs.nixlore.dev>
+References: <68960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68960/commits/f8860eb6701d316ae6497b72195bc1c5b2a61666
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix darwin build for #68361.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` (no depend packages)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @xrelkd
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68960
-base-commit: 83686eb1fbab85a8631e28ae9c2517deb2380a80
+ pkgs/tools/networking/boringtun/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/boringtun/default.nix b/pkgs/tools/networking/boringtun/default.nix
+index 068d51229cb1..05e9ba1282eb 100644
+--- a/pkgs/tools/networking/boringtun/default.nix
++++ b/pkgs/tools/networking/boringtun/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, rustPlatform }:
++{ stdenv, fetchFromGitHub, rustPlatform, darwin }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "boringtun";
+@@ -21,6 +21,8 @@ rustPlatform.buildRustPackage rec {
+   # we append a new line to the end of file.
+   preConfigure = "echo '' >> .cargo/config";
+ 
++  buildInputs = stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
++
+   # Testing this project requires sudo, Docker and network access, etc.
+   doCheck = false;
+ 
