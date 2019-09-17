@@ -1,37 +1,34 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bullet: fix darwin build
-Date: Tue, 17 Sep 2019 13:19:52 +0000
-Message-ID: <68963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bullet: fix darwin build
+Date: Tue, 17 Sep 2019 13:19:53 +0000
+Message-ID: <68963.patch.46b4933d31dd@nixpkgs.nixlore.dev>
+In-Reply-To: <68963@nixpkgs.nixlore.dev>
+References: <68963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68963/commits/46b4933d31ddd76c39fab406a4461f16b568b1d5
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix darwin build for #68361.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` (`openrw` still fails on macOS)
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @aforemny
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68963
-base-commit: 83686eb1fbab85a8631e28ae9c2517deb2380a80
+ pkgs/development/libraries/bullet/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
+index f6041802a9c5..1e5d31ba7d7c 100644
+--- a/pkgs/development/libraries/bullet/default.nix
++++ b/pkgs/development/libraries/bullet/default.nix
+@@ -40,7 +40,10 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang "-Wno-error=argument-outside-range";
++  NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.cc.isClang [
++    "-Wno-error=argument-outside-range"
++    "-Wno-error=c++11-narrowing"
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "A professional free 3D Game Multiphysics Library";
