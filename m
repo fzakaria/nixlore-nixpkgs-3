@@ -1,33 +1,35 @@
-From: "adsr" <adsr@users.noreply.github.com>
+From: "Adam Saponara" <as@php.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mle: init at 1.4.1
-Date: Tue, 17 Sep 2019 02:26:41 +0000
-Message-ID: <68949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add adsr
+Date: Tue, 17 Sep 2019 02:26:42 +0000
+Message-ID: <68949.patch.7a2084ee7b26@nixpkgs.nixlore.dev>
+In-Reply-To: <68949@nixpkgs.nixlore.dev>
+References: <68949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68949/commits/7a2084ee7b260c8282874ec45b6712a3c1b94966
 X-GitHub-Login: adsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Small, flexible, terminal-based text editor
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68949
-base-commit: ed41f7e8f9e03eea33b89b63933a26318646bf2e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 058561eb624a..96cd75b014bb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -184,6 +184,12 @@
+     githubId = 1250775;
+     name = "Adolfo E. García Castro";
+   };
++  adsr = {
++    email = "as@php.net";
++    github = "adsr";
++    githubId = 315003;
++    name = "Adam Saponara";
++  };
+   aepsil0n = {
+     email = "eduard.bopp@aepsil0n.de";
+     github = "aepsil0n";
