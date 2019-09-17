@@ -1,40 +1,32 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "Jason Felice" <jason.m.felice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plan9port: do not use which in builder.sh
-Date: Tue, 17 Sep 2019 13:11:47 +0000
-Message-ID: <68961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plan9port: do not use which in builder.sh
+Date: Tue, 17 Sep 2019 13:11:48 +0000
+Message-ID: <68961.patch.1a5c68c7fe3c@nixpkgs.nixlore.dev>
+In-Reply-To: <68961@nixpkgs.nixlore.dev>
+References: <68961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68961/commits/1a5c68c7fe3c2d7c7862b4f0788ea65595502a87
 X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the build time dependency on `which` on the previous commit for
-this package broke builder.sh ( my fault, sorry :( )
-
-###### Motivation for this change
-
-Make plan9port build again
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @AndersonTorres
-
+Removing the build time dependency on which broke builder.sh
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68961
-base-commit: 83686eb1fbab85a8631e28ae9c2517deb2380a80
+ pkgs/tools/system/plan9port/builder.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/system/plan9port/builder.sh b/pkgs/tools/system/plan9port/builder.sh
+index 77f6632ff533..f5c447ea0a53 100644
+--- a/pkgs/tools/system/plan9port/builder.sh
++++ b/pkgs/tools/system/plan9port/builder.sh
+@@ -22,7 +22,7 @@ plan9portLinkFlags()
+ configurePhase()
+ {
+     (
+-        echo CC9=\"$(which $CC)\"
++        echo CC9=\"$(command -v $CC)\"
+         echo CFLAGS=\"$NIX_CFLAGS_COMPILE\"
+         echo LDFLAGS=\"$(plan9portLinkFlags)\"
+         echo X11=\"${libXt_dev}/include\"
