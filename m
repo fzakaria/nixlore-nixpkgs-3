@@ -1,36 +1,44 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packr: 2.5.2 -> 2.6.0
-Date: Tue, 17 Sep 2019 19:52:10 +0000
-Message-ID: <68980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packr: 2.5.2 -> 2.6.0
+Date: Tue, 17 Sep 2019 19:52:11 +0000
+Message-ID: <68980.patch.7f6e616fee2e@nixpkgs.nixlore.dev>
+In-Reply-To: <68980@nixpkgs.nixlore.dev>
+References: <68980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68980/commits/7f6e616fee2e79526cbe700b3f937c8abe1de2c1
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mmahut
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68980
-base-commit: f772fe52c39518755d5acc224dd667ddac851083
+ pkgs/development/libraries/packr/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/packr/default.nix b/pkgs/development/libraries/packr/default.nix
+index bc8133aaf822..e2be8ded31cb 100644
+--- a/pkgs/development/libraries/packr/default.nix
++++ b/pkgs/development/libraries/packr/default.nix
+@@ -5,16 +5,18 @@
+ 
+ buildGoModule rec {
+   pname = "packr";
+-  version = "2.5.2";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gobuffalo";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ciffa5xbd93fylwz93wr4m4fj83dcla55dmdshaqz28rbsapnc1";
++    sha256 = "11bd0s3hyzvhcg1q0iahv2w9f0w1k57jfxgswhz7dyndxvvr2b8i";
+   };
+ 
+-  modSha256 = "086gydrl3i35hawb5m7rsb4a0llcpdpgid1xfw2z9n6jkwkclw4n";
++  subPackages = [ "packr" "v2/packr2" ];
++
++  modSha256 = "0afhkvivma16bi8rz3kwcsz9mhmcn4zm6rrymxkvazx6b844hcdv";
+ 
+   meta = with lib; {
+     description = "The simple and easy way to embed static files into Go binaries";
