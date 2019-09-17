@@ -1,16 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: after upgrading to XFCE 4.14, themes no longer have effect
-Date: Tue, 17 Sep 2019 19:27:03 +0000
-Message-ID: <68977.c532366174@nixpkgs.nixlore.dev>
-In-Reply-To: <68977@nixpkgs.nixlore.dev>
-References: <68977@nixpkgs.nixlore.dev>
+Subject: Re: gitlab module unsafe path transition after upgrade to 19.09
+Date: Tue, 17 Sep 2019 19:32:26 +0000
+Message-ID: <68972.c532368211@nixpkgs.nixlore.dev>
+In-Reply-To: <68972@nixpkgs.nixlore.dev>
+References: <68972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68977#issuecomment-532366174
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68972#issuecomment-532368211
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I tried it in a VM and I guess I can't switch between any of the `Xfce-$varient` themes on demand.
-But switching between the Adwaita and Adwaita-dark themes worked.
+Yes, I put all state for web apps into `/var/www/`.
+
+I didn't know about the parent directory permission restriction. Maybe that info needs to be added to the `statePath` option description?
+
+As this is a systemd issue, should I close this?
