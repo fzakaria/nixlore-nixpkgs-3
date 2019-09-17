@@ -1,35 +1,76 @@
 From: "Dhananjay Balan" <mail@dbalan.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add dbalan as a maintainer.
-Date: Tue, 17 Sep 2019 15:08:58 +0000
-Message-ID: <68968.patch.13324ce07f13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] idid: init at 2.1.0 Adds a new package idid to nixpkgs.
+Date: Tue, 17 Sep 2019 15:08:59 +0000
+Message-ID: <68968.patch.664fa9cae1c2@nixpkgs.nixlore.dev>
 In-Reply-To: <68968@nixpkgs.nixlore.dev>
 References: <68968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68968/commits/13324ce07f13d380e1081bbd836ba08eb517ba88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68968/commits/664fa9cae1c2fac07f809c84c3cd6db7c94cf9cc
 X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/office/idid/default.nix | 37 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/office/idid/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 058561eb624a..d38a8fae3843 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1492,6 +1492,12 @@
-     githubId = 49904992;
-     name = "Dawid Sowa";
-   };
-+  dbalan = {
-+    email = "nixos@dbalan.in";
-+    github = "dbalan";
-+    githubId = 223910;
-+    name = "Dhananjay Balan";
+diff --git a/pkgs/applications/office/idid/default.nix b/pkgs/applications/office/idid/default.nix
+new file mode 100644
+index 000000000000..2747a433b61f
+--- /dev/null
++++ b/pkgs/applications/office/idid/default.nix
+@@ -0,0 +1,37 @@
++{ mkDerivation, haskellPackages, fetchFromGitHub, lib}:
++
++let
++  version = "2.1.0";
++in
++
++mkDerivation {
++  pname = "idid";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "dbalan";
++    repo = "idid";
++    rev = "v${version}";
++    sha256 = "0hgx8ygj159ymqfyfmbrilhf3fwfm3nsxfdbglkqbj89v14b652m";
 +  };
-   dbohdan = {
-     email = "dbohdan@dbohdan.com";
-     github = "dbohdan";
++
++  isLibrary = false;
++  doCheck = true;
++
++  libraryToolDepends = with haskellPackages; [ hpack ];
++  libraryHaskellDepends = with haskellPackages; [ base ];
++  executableHaskellDepends = with haskellPackages; [
++                           base
++                           optparse-applicative
++                           time
++                           directory
++                           filepath
++  ];
++
++  preConfigure = "hpack";
++
++  description = "Tool to keep track of things done";
++  homepage = "https://github.com/dbalan/idid";
++  license = lib.licenses.bsd3;
++  maintainers = [ lib.maintainers.dbalan ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ba6e479366f..2a234c397dba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3886,6 +3886,8 @@ in
+ 
+   icoutils = callPackage ../tools/graphics/icoutils { };
+ 
++  idid = haskell.lib.justStaticExecutables (haskellPackages.callPackage ../applications/office/idid { });
++
+   idutils = callPackage ../tools/misc/idutils { };
+ 
+   idle3tools = callPackage ../tools/system/idle3tools { };
