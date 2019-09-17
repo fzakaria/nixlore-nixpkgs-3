@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release: add gnome3 closure
-Date: Tue, 17 Sep 2019 21:54:24 +0000
-Message-ID: <68987.c532417164@nixpkgs.nixlore.dev>
-In-Reply-To: <68987@nixpkgs.nixlore.dev>
-References: <68987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: fix cross compilation with gcc8
+Date: Tue, 17 Sep 2019 21:55:02 +0000
+Message-ID: <68930.merged.1568757302@nixpkgs.nixlore.dev>
+In-Reply-To: <68930@nixpkgs.nixlore.dev>
+References: <68930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68987#issuecomment-532417164
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68930
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 76672adfd213d257ce6003fd1a32496935437ed7
+Merged into master as 3736220b5bd693a47b9823388d3671f4f0b3c6e3.
