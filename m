@@ -1,39 +1,31 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paperwork: include setuptools to fix startup
-Date: Tue, 17 Sep 2019 20:39:30 +0000
-Message-ID: <68982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paperwork: include setuptools to fix startup
+Date: Tue, 17 Sep 2019 20:39:31 +0000
+Message-ID: <68982.patch.944aa2bb0db6@nixpkgs.nixlore.dev>
+In-Reply-To: <68982@nixpkgs.nixlore.dev>
+References: <68982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68982/commits/944aa2bb0db64bc490889fc4d426248c47a8aad4
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-paperwork was crashing at startup:
-```
-ModuleNotFoundError: No module named 'pkg_resources'
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68982
-base-commit: f772fe52c39518755d5acc224dd667ddac851083
+ pkgs/applications/office/paperwork/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/paperwork/default.nix b/pkgs/applications/office/paperwork/default.nix
+index adbd4c30a393..79e4b8debc91 100644
+--- a/pkgs/applications/office/paperwork/default.nix
++++ b/pkgs/applications/office/paperwork/default.nix
+@@ -61,7 +61,7 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   propagatedBuildInputs = with python3Packages; [
+-    paperwork-backend pypillowfight gtk3 cairo pyxdg dateutil
++    paperwork-backend pypillowfight gtk3 cairo pyxdg dateutil setuptools
+   ];
+ 
+   makeWrapperArgs = [
