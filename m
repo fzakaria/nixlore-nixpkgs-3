@@ -1,42 +1,35 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.astropy: disable tests
-Date: Tue, 17 Sep 2019 13:22:59 +0000
-Message-ID: <68964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.astropy: disable tests
+Date: Tue, 17 Sep 2019 13:23:00 +0000
+Message-ID: <68964.patch.366fba347940@nixpkgs.nixlore.dev>
+In-Reply-To: <68964@nixpkgs.nixlore.dev>
+References: <68964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68964/commits/366fba34794088aa5bd581c9d040a7610d54ad27
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`python3Packages.astropy` test fails with the latest `python3Packages.numpy`: #68361
-
-This issue has been fixed upstream, but the latest release does not include the fix yet:
-https://github.com/astropy/astropy/issues/8935
-
-Disable the tests for now so we can get `python3Packages.astropy` in 19.09.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @kentjames @NixOS/backports
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68964
-base-commit: 83686eb1fbab85a8631e28ae9c2517deb2380a80
+ pkgs/development/python-modules/astropy/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
+index f46ca274f2e1..a47096c02b89 100644
+--- a/pkgs/development/python-modules/astropy/default.nix
++++ b/pkgs/development/python-modules/astropy/default.nix
+@@ -30,6 +30,12 @@ buildPythonPackage rec {
+     substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
+   '';
+ 
++  # Tests fails in astropy-3.2.1 with numpy-1.17.2:
++  # https://github.com/astropy/astropy/issues/8935
++  # This issue has been fixed upstream, but the latest release does
++  # not include the fix yet. Disable the tests for now.
++  doCheck = false;
++
+   # Tests must be run from the build directory.  astropy/samp tests
+   # require a network connection, so we ignore them. For some reason
+   # pytest --ignore does not work, so we delete the tests instead.
