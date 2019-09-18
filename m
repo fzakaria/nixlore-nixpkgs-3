@@ -1,36 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mystem: fix hash
-Date: Wed, 18 Sep 2019 19:45:38 +0000
-Message-ID: <69041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mystem: fix hash
+Date: Wed, 18 Sep 2019 19:45:39 +0000
+Message-ID: <69041.patch.83442bc07c2d@nixpkgs.nixlore.dev>
+In-Reply-To: <69041@nixpkgs.nixlore.dev>
+References: <69041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69041/commits/83442bc07c2d30e6c106543c30bfaa104d09c503
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed there was a hash mis-match when reviewing my other pr
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69041
-base-commit: 6b3832a5194feacf4e9708fe94869f3aa7781296
+ pkgs/applications/misc/mystem/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/mystem/default.nix b/pkgs/applications/misc/mystem/default.nix
+index deecc92d9934..6a6c95b6572d 100644
+--- a/pkgs/applications/misc/mystem/default.nix
++++ b/pkgs/applications/misc/mystem/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://download.cdn.yandex.net/mystem/${pname}-${version}-linux-64bit.tar.gz";
+-    sha256 = "0q3vxvyj5bqllqnlivy5llss39z7j0bgpn6kv8mrc54vjdhppx10";
++    sha256 = "0qha7jvkdmil3jiwrpsfhkqsbkqn9dzgx3ayxwjdmv73ikmg95j6";
+   };
+ 
+   buildCommand = ''
