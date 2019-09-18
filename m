@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] kdeFrameworks: 5.61.0 -> 5.62.0
-Date: Wed, 18 Sep 2019 20:06:52 +0000
-Message-ID: <68910.c532845053@nixpkgs.nixlore.dev>
-In-Reply-To: <68910@nixpkgs.nixlore.dev>
-References: <68910@nixpkgs.nixlore.dev>
+Subject: Re: Package `gitfs` doesn't work (needs to write `/var/lib/gitfs`)
+Date: Wed, 18 Sep 2019 20:10:14 +0000
+Message-ID: <68986.c532846268@nixpkgs.nixlore.dev>
+In-Reply-To: <68986@nixpkgs.nixlore.dev>
+References: <68986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68910#issuecomment-532845053
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68986#issuecomment-532846268
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+What user does Debian assign `/var/lib/gitfs` to? The `nix` package manager can't set permissions, but `NixOS` could... that being said from what the arch wiki says it looks like the directory is set to a specific user which makes me think upstream should allow the user to configure the directory. Also FYI I have no idea what this software is or does so uniformed opinion here.
