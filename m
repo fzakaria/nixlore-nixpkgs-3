@@ -1,41 +1,109 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] pantheon.wingpanel-applications-menu: 2.4.3 -> 2.4.4
-Date: Wed, 18 Sep 2019 22:10:18 +0000
-Message-ID: <69052.patch.32ea6fc1859d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] pantheon.elementary-feedback: init at 1.0
+Date: Wed, 18 Sep 2019 22:10:19 +0000
+Message-ID: <69052.patch.f0383c3a03c2@nixpkgs.nixlore.dev>
 In-Reply-To: <69052@nixpkgs.nixlore.dev>
 References: <69052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/32ea6fc1859dba6cfa24245f710516e3ac297038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/f0383c3a03c245c8149c02febf09ee603077cfc5
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/applications-menu/releases/tag/2.4.4
 ---
- .../wingpanel-indicators/applications-menu/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../apps/elementary-feedback/default.nix      | 70 +++++++++++++++++++
+ pkgs/desktops/pantheon/default.nix            |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-index ae138c9215c1..a266223eced8 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix b/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
+new file mode 100644
+index 000000000000..70d8f63c13cd
+--- /dev/null
++++ b/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
+@@ -0,0 +1,70 @@
++{ stdenv
++, fetchFromGitHub
++, pantheon
++, pkgconfig
++, meson
++, ninja
++, vala
++, python3
++, gtk3
++, glib
++, granite
++, libgee
++, elementary-icon-theme
++, elementary-gtk-theme
++, gettext
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "elementary-feedback";
++  version = "1.0";
++
++  repoName = "feedback";
++
++  src = fetchFromGitHub {
++    owner = "elementary";
++    repo = repoName;
++    rev = version;
++    sha256 = "0rc4ifs4hd4cj0v028bzc45v64pwx21xylwrhb20jpw61ainfi8s";
++  };
++
++  passthru = {
++    updateScript = pantheon.updateScript {
++      inherit repoName;
++      attrPath = pname;
++    };
++  };
++
++  nativeBuildInputs = [
++    gettext
++    meson
++    ninja
++    pkgconfig
++    python3
++    vala
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    elementary-icon-theme
++    granite
++    gtk3
++    elementary-gtk-theme
++    libgee
++    glib
++  ];
++
++  postPatch = ''
++    chmod +x meson/post_install.py
++    patchShebangs meson/post_install.py
++  '';
++
++  meta = with stdenv.lib; {
++    description = "GitHub Issue Reporter designed for elementary OS";
++    homepage = https://github.com/elementary/feedback;
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = pantheon.maintainers;
++  };
++}
+diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
+index 11193fe872d5..fa20e64d8ad4 100644
+--- a/pkgs/desktops/pantheon/default.nix
++++ b/pkgs/desktops/pantheon/default.nix
+@@ -76,6 +76,8 @@ lib.makeScope pkgs.newScope (self: with self; {
  
- stdenv.mkDerivation rec {
-   pname = "wingpanel-applications-menu";
--  version = "2.4.3";
-+  version = "2.4.4";
+   elementary-files = callPackage ./apps/elementary-files { };
  
-   repoName = "applications-menu";
++  elementary-feedback = callPackage ./apps/elementary-feedback { };
++
+   elementary-music = callPackage ./apps/elementary-music { };
  
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "15mwfynaa57jii43x77iaz5gqjlylh5zxc70am8zgp8vhgzflvyd";
-+    sha256 = "09ssxn264v6nzrxgk529kpdxq5j3b14z8mbwq0gni1bgjcla773d";
-   };
- 
-   passthru = {
+   elementary-photos = callPackage ./apps/elementary-photos { };
