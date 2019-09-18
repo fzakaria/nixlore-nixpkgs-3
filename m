@@ -1,18 +1,21 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "changlinli" <changlinli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Increase the system user id range
-Date: Wed, 18 Sep 2019 19:40:02 +0000
-Message-ID: <65698.c532835429@nixpkgs.nixlore.dev>
-In-Reply-To: <65698@nixpkgs.nixlore.dev>
-References: <65698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ls4: init at 1.0
+Date: Wed, 18 Sep 2019 20:12:15 +0000
+Message-ID: <65619.rc325870586@nixpkgs.nixlore.dev>
+In-Reply-To: <65619.rc316517171@nixpkgs.nixlore.dev>
+References: <65619@nixpkgs.nixlore.dev> <65619.rc316517171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#issuecomment-532835429
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65619#discussion_r325870586
+X-GitHub-Login: changlinli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK, systemd ignores `/etc/login.defs` and instead relies on [compilation flags](https://github.com/systemd/systemd/issues/9769#issuecomment-409518586) to decide the uid pool size.
+> diff --git a/pkgs/applications/science/logic/ls4/default.nix b/pkgs/applications/science/logic/ls4/default.nix
+> @@ -0,0 +1,38 @@
+> +{ zlib, gcc, stdenv, fetchFromGitHub, overrideCC }:
+> +
+> +(overrideCC stdenv gcc).mkDerivation rec {
 
-So it seems you'd have to change [this](
-https://github.com/NixOs/nixpkgs/tree/c9453e32b0d33a5ec641ef923708a66da3e74001/pkgs/os-specific/linux/systemd/default.nix#L89).
+@Ekleog thanks for the tip!
