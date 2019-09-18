@@ -1,15 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmind: fix shell escape
-Date: Wed, 18 Sep 2019 00:49:08 +0000
-Message-ID: <68993.c532471234@nixpkgs.nixlore.dev>
-In-Reply-To: <68993@nixpkgs.nixlore.dev>
-References: <68993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtm: 1.0.1 -> 1.1.0
+Date: Wed, 18 Sep 2019 00:51:57 +0000
+Message-ID: <68997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68993#issuecomment-532471234
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68997
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Backported as 44808beb7dbc7a7198028f646fe74f36b972742c
+
+###### Motivation for this change
+Changelog: https://github.com/deadpixi/mtm/releases/tag/1.1.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68997
+base-commit: 17fb9ffdda0eba2a613e29e135070df20578e768
