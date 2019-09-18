@@ -1,37 +1,95 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] [WIP] djvulibre: adopt
-Date: Wed, 18 Sep 2019 21:21:54 +0000
-Message-ID: <69046@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] iptables-compat: init iptables with nftables compatibility
+Date: Wed, 18 Sep 2019 21:21:55 +0000
+Message-ID: <69046.patch.4deb74b760d4@nixpkgs.nixlore.dev>
+In-Reply-To: <69046@nixpkgs.nixlore.dev>
+References: <69046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69046/commits/4deb74b760d43d28e9ce6c32fc54aa83cfffa684
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1. Old description said that there is a viewer - it is not here, in the `djview` package. But there is all other tools.
-2. Old description said there is library in package - the fact there is none. Most document utils I am aware of ship with own copy of `djvulibre` and often statically include it, and most utils seems to depend on `djvulibre` binaries that are very unix-like flexible.
-
-The value of package is all utils for DJVU management.
-New description of the package much more on point, package has a set of binaries and mans for them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69046
-base-commit: 067b4dbb931bec94976a7660353ce8617d558b29
+ pkgs/os-specific/linux/iptables/default.nix | 32 +++++++++++++++------
+ pkgs/top-level/all-packages.nix             |  4 ++-
+ 2 files changed, 27 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+index cf06ff353253..6b25342ed4c3 100644
+--- a/pkgs/os-specific/linux/iptables/default.nix
++++ b/pkgs/os-specific/linux/iptables/default.nix
+@@ -1,32 +1,48 @@
+-{ stdenv, fetchurl, bison, flex, pkgconfig, pruneLibtoolFiles
+-, libnetfilter_conntrack, libnftnl, libmnl, libpcap }:
++{ stdenv, fetchurl, pkgconfig, pruneLibtoolFiles, flex, bison
++, libmnl, libnetfilter_conntrack, libnfnetlink, libnftnl, libpcap
++, modeCompat ? false
++}:
++
++with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  pname = "iptables";
+   version = "1.8.3";
++  pname = "iptables";
+ 
+   src = fetchurl {
+     url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
+     sha256 = "106xkkg5crsscjlinxvqvprva23fwwqfgrzl8m2nn841841sqg52";
+   };
+ 
+-  nativeBuildInputs = [ bison flex pkgconfig pruneLibtoolFiles ];
++  nativeBuildInputs = [ pkgconfig pruneLibtoolFiles flex bison ];
+ 
+-  buildInputs = [ libnetfilter_conntrack libnftnl libmnl libpcap ];
++  buildInputs = [ libmnl libnetfilter_conntrack libnfnetlink libnftnl libpcap ];
+ 
+   preConfigure = ''
+     export NIX_LDFLAGS="$NIX_LDFLAGS -lmnl -lnftnl"
+   '';
+ 
+   configureFlags = [
++    "--enable-bpf-compiler"
+     "--enable-devel"
++    "--enable-libipq"
++    "--enable-nfsynproxy"
+     "--enable-shared"
+-    "--enable-bpf-compiler"
+-  ];
++  ] ++ optional (!modeCompat) "--disable-nftables";
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  meta = with stdenv.lib; {
++  postInstall = optional modeCompat ''
++    rm $out/sbin/{iptables,iptables-restore,iptables-save,ip6tables,ip6tables-restore,ip6tables-save}
++    ln -sv xtables-nft-multi $out/bin/iptables
++    ln -sv xtables-nft-multi $out/bin/iptables-restore
++    ln -sv xtables-nft-multi $out/bin/iptables-save
++    ln -sv xtables-nft-multi $out/bin/ip6tables
++    ln -sv xtables-nft-multi $out/bin/ip6tables-restore
++    ln -sv xtables-nft-multi $out/bin/ip6tables-save
++  '';
++
++  meta = {
+     description = "A program to configure the Linux IP packet filtering ruleset";
+     homepage = https://www.netfilter.org/projects/iptables/index.html;
+     platforms = platforms.linux;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a0205c331b89..f946f432ae4e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15629,7 +15629,9 @@ in
+ 
+   iputils = callPackage ../os-specific/linux/iputils { };
+ 
+-  iptables = callPackage ../os-specific/linux/iptables { };
++  iptables = iptables-legacy;
++  iptables-legacy = callPackage ../os-specific/linux/iptables { };
++  iptables-compat = callPackage ../os-specific/linux/iptables { modeCompat = true; };
+ 
+   iptstate = callPackage ../os-specific/linux/iptstate { } ;
+ 
