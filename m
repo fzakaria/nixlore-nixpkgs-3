@@ -1,46 +1,59 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xdg/icons: match XCURSOR_PATH spec
-Date: Wed, 18 Sep 2019 15:49:18 +0000
-Message-ID: <69031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xdg/icons: match XCURSOR_PATH spec
+Date: Wed, 18 Sep 2019 15:49:19 +0000
+Message-ID: <69031.patch.b3f4ce351e6e@nixpkgs.nixlore.dev>
+In-Reply-To: <69031@nixpkgs.nixlore.dev>
+References: <69031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69031/commits/b3f4ce351e6e34ad5bcffe0d308701570e445739
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Match what is supposed to be in XCURSOR_PATH
-* https://gitlab.freedesktop.org/xorg/lib/libxcursor/commit/2263c196cb0dcb8547b378df7b35f83b8b99c01e
-```
-#define XCURSORPATH "~/.local/share/icons:~/.icons:/usr/share/icons:/usr/share/pixmaps:"ICONDIR
-```
-###### `XCURSOR_PATH` in a shell
-```
-eval echo $XCURSOR_PATH 
-/home/worldofpeace/.local/share/icons:/home/worldofpeace/.icons:/home/worldofpeace/.nix-profile/share/icons:/home/worldofpeace/.nix-profile/share/pixmaps:/etc/profiles/per-user/worldofpeace/share/icons:/etc/profiles/per-user/worldofpeace/share/pixmaps:/nix/var/nix/profiles/default/share/icons:/nix/var/nix/profiles/default/share/pixmaps:/run/current-system/sw/share/icons:/run/current-system/sw/share/pixmaps
-```
-######
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69031
-base-commit: 2c32f91bfc3d50175dd1f1eb87bf34626b7e8ab5
+ nixos/modules/config/xdg/icons.nix     | 17 ++++++++++++++---
+ nixos/modules/programs/environment.nix |  1 -
+ 2 files changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/config/xdg/icons.nix b/nixos/modules/config/xdg/icons.nix
+index cc82b9e94f9a..4677ce090b0b 100644
+--- a/nixos/modules/config/xdg/icons.nix
++++ b/nixos/modules/config/xdg/icons.nix
+@@ -19,9 +19,20 @@ with lib;
+       "/share/pixmaps"
+     ];
+ 
+-    environment.profileRelativeSessionVariables = {
+-      XCURSOR_PATH = [ "/share/icons" ];
+-    };
++    # libXcursor looks for cursors in XCURSOR_PATH
++    # it mostly follows the spec for icons
++    # See: https://www.x.org/releases/current/doc/man/man3/Xcursor.3.xhtml Themes
++
++    # These are preferred so they come first in the list
++    environment.sessionVariables.XCURSOR_PATH = [
++      "$HOME/.icons"
++      "$HOME/.local/share/icons"
++    ];
++
++    environment.profileRelativeSessionVariables.XCURSOR_PATH = [
++      "/share/icons"
++      "/share/pixmaps"
++    ];
+   };
+ 
+ }
+diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+index 4bbc750fd52e..fcffb2134980 100644
+--- a/nixos/modules/programs/environment.nix
++++ b/nixos/modules/programs/environment.nix
+@@ -20,7 +20,6 @@ in
+       { NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
+         PAGER = mkDefault "less -R";
+         EDITOR = mkDefault "nano";
+-        XCURSOR_PATH = [ "$HOME/.icons" ];
+         XDG_CONFIG_DIRS = [ "/etc/xdg" ]; # needs to be before profile-relative paths to allow changes through environment.etc
+         GTK_DATA_PREFIX = "${config.system.path}"; # needed for gtk2 apps to find themes
+         GTK_EXE_PREFIX = "${config.system.path}";
