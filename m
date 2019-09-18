@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meta issue about kernel configuration
-Date: Wed, 18 Sep 2019 11:37:42 +0000
-Message-ID: <69014.c532645428@nixpkgs.nixlore.dev>
-In-Reply-To: <69014@nixpkgs.nixlore.dev>
-References: <69014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnvim: init at 0.1.5
+Date: Wed, 18 Sep 2019 11:38:10 +0000
+Message-ID: <69020.c532645535@nixpkgs.nixlore.dev>
+In-Reply-To: <69020@nixpkgs.nixlore.dev>
+References: <69020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69014#issuecomment-532645428
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69020#issuecomment-532645535
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem with this is that there is no way to validate the kernel feature requirements specified by modules. For example, if a module requires BPF but doesn't declare it, it will still work correctly if BPF is enabled by some other module.
+@teto I think so too, so should we change the neovim-qt derivation to have a separate unwrapped package? Neovim has quite a lot of GUIs, so it would be nice to have a consistent structure.
+
+I didn't know of the `leaveDotGit` parameter, nice to know!
+
+(Also, damn you are fast)
