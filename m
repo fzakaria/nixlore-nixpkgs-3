@@ -1,41 +1,48 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] pantheon.elementary-camera: 1.0.4 -> 1.0.5
-Date: Wed, 18 Sep 2019 22:10:27 +0000
-Message-ID: <69052.patch.99add435c38a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] pantheon.switchboard-plug-display: 2.1.8 -> 2.1.9
+Date: Wed, 18 Sep 2019 22:10:28 +0000
+Message-ID: <69052.patch.efd72bf01585@nixpkgs.nixlore.dev>
 In-Reply-To: <69052@nixpkgs.nixlore.dev>
 References: <69052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/99add435c38afdbbd8ff566f797d9c8bfb28fcc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/efd72bf01585870857269559a30ae44068ed663a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/camera/releases/tag/1.0.5
+https://github.com/elementary/switchboard-plug-display/releases/tag/2.1.9
 ---
- pkgs/desktops/pantheon/apps/elementary-camera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../pantheon/apps/switchboard-plugs/display/default.nix     | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-index 279e9eff87ac..aedc445b05f9 100644
---- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
+index 76cfe61fc777..00524786f4bb 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-camera";
--  version = "1.0.4";
-+  version = "1.0.5";
+   pname = "switchboard-plug-display";
+-  version = "2.1.8";
++  version = "2.1.9";
  
-   repoName = "camera";
- 
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "1p532f961cjdg7szmxw7hw3av9v342hv5rx7in3bbhlc7adxflyc";
-+    sha256 = "05amcljvc3w77a1b0c76y6rha8g0zm6lqflvg1g7jzz00jchx9d4";
+-    sha256 = "1xpgkvcv3bylpaj7c80727vr55vilkgjvnlbw7d5pr56v6mv7n9j";
++    sha256 = "0g9apywxgkan82h933rjjdm9fhd8vak8mziwsbqlprdz310b2jb2";
    };
  
    passthru = {
+@@ -42,8 +42,6 @@ stdenv.mkDerivation rec {
+     switchboard
+   ];
+ 
+-  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "${placeholder "out"}/lib/switchboard";
+-
+   meta = with stdenv.lib; {
+     description = "Switchboard Displays Plug";
+     homepage = https://github.com/elementary/switchboard-plug-display;
