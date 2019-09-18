@@ -1,34 +1,53 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildEnv: check pathsToLink before checking collisions
-Date: Wed, 18 Sep 2019 12:41:38 +0000
-Message-ID: <69022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildEnv: check pathsToLink before checking collisions
+Date: Wed, 18 Sep 2019 12:41:39 +0000
+Message-ID: <69022.patch.3125ab3afea1@nixpkgs.nixlore.dev>
+In-Reply-To: <69022@nixpkgs.nixlore.dev>
+References: <69022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69022/commits/3125ab3afea16fbbd2ed24c06820c8386c7edb8d
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fixes #32683
-
-cc @ledettwy (author of #32683), @kvz (asked me about this), @edolstra @vcunat (frequent contributors to buildEnv)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (memcached, beanstalkd, memcached, minio, ostree)
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69022
-base-commit: 919a459158cbe6cae5b760a5d8bb0e5d62f0697d
+ pkgs/build-support/buildenv/builder.pl | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
+index b699d762d29c..fc6ffce735cc 100755
+--- a/pkgs/build-support/buildenv/builder.pl
++++ b/pkgs/build-support/buildenv/builder.pl
+@@ -26,6 +26,19 @@ sub isInPathsToLink {
+     return 0;
+ }
+ 
++# Returns whether a path in one of the linked packages may contain
++# files in one of the elements of pathsToLink.
++sub hasPathsToLink {
++    my $path = shift;
++    foreach my $elem (@pathsToLink) {
++        return 1 if
++            $path eq "" ||
++            (substr($elem, 0, length($path)) eq $path
++             && (($path eq $elem) || (substr($elem, length($path), 1) eq "/")));
++    }
++    return 0;
++}
++
+ # Similar to `lib.isStorePath`
+ sub isStorePath {
+     my $path = shift;
+@@ -103,7 +116,8 @@ sub findFiles {
+         $relName =~ /info\/dir/ ||
+         ( $relName =~ /^\/share\/mime\// && !( $relName =~ /^\/share\/mime\/packages/ ) ) ||
+         $baseName eq "perllocal.pod" ||
+-        $baseName eq "log";
++        $baseName eq "log" ||
++        ! (hasPathsToLink($relName) || isInPathsToLink($relName));
+ 
+     my ($oldTarget, $oldPriority) = @{$symlinks{$relName} // [undef, undef]};
+ 
