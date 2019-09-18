@@ -1,40 +1,50 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: replaced outdated config reference `build-use-sandbox` with `sandbox`
-Date: Wed, 18 Sep 2019 22:28:48 +0000
-Message-ID: <69056.patch.f343b11914c7@nixpkgs.nixlore.dev>
-In-Reply-To: <69056@nixpkgs.nixlore.dev>
-References: <69056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphviz: 2.40.1 -> 2.42.2
+Date: Wed, 18 Sep 2019 22:48:19 +0000
+Message-ID: <69058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69056/commits/f343b11914c73fb44b4a4cc543fdcf96f8306456
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69058
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/submitting-changes.xml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-index 9c98abbe87ad..2c7defb81749 100644
---- a/doc/submitting-changes.xml
-+++ b/doc/submitting-changes.xml
-@@ -244,7 +244,7 @@ Additional information.
- 
-    <para>
-     When sandbox builds are enabled, Nix will setup an isolated environment for each build process. It is used to remove further hidden dependencies set by the build environment to improve reproducibility. This includes access to the network during the build outside of <function>fetch*</function> functions and files outside the Nix store. Depending on the operating system access to other resources are blocked as well (ex. inter process communication is isolated on Linux); see <link
--      xlink:href="https://nixos.org/nix/manual/#description-45">build-use-sandbox</link> in Nix manual for details.
-+      xlink:href="https://nixos.org/nix/manual/#conf-sandbox">sandbox</link> in Nix manual for details.
-    </para>
- 
-    <para>
-@@ -265,7 +265,7 @@ Additional information.
-      <listitem>
-       <para>
-        <emphasis role="bold">Globally enable sandboxing on non-NixOS platforms</emphasis>: add the following to: <filename>/etc/nix/nix.conf</filename>
--<screen>build-use-sandbox = true</screen>
-+<screen>sandbox = true</screen>
-       </para>
-      </listitem>
-     </itemizedlist>
+Little uncertain what's going on re:versions,
+here's some info:
+
+2.42.0 "Fixes quite a few bugs"[1], which is primary motivation.
+
+[1] https://gitlab.com/graphviz/graphviz/blob/stable_release_2.42.0/ChangeLog
+
+2.42.1 has a note in 2.42.2's ChangeLog[2] which is good but also
+interesting as 2.42.2 doesn't have an entry in its own ChangeLog :).
+FWIW there are two tags for 2.42.2 but happily they're equivalent.
+
+While a bit verbose, the changes between these versions can be looked at
+using git locally or a URL like one of these:
+
+* https://gitlab.com/graphviz/graphviz/compare/stable_release_2.42.0...stable_release_2.42.2
+* https://gitlab.com/graphviz/graphviz/compare/stable_release_2.40.1...stable_release_2.42.0
+
+Anyway, looks like a bunch of bugfixes! :)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69058
+base-commit: 0cf6a5035932023c324bfda301b89190801c3f30
