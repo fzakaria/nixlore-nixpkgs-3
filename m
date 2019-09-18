@@ -1,22 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contrast: init at 0.0.2
-Date: Wed, 18 Sep 2019 16:13:00 +0000
-Message-ID: <69030.rc325767176@nixpkgs.nixlore.dev>
-In-Reply-To: <69030.rc325764097@nixpkgs.nixlore.dev>
-References: <69030@nixpkgs.nixlore.dev> <69030.rc325764097@nixpkgs.nixlore.dev>
+Subject: Re: GHC can no longer any link executables
+Date: Wed, 18 Sep 2019 16:13:15 +0000
+Message-ID: <69023.closed.1568823195@nixpkgs.nixlore.dev>
+In-Reply-To: <69023@nixpkgs.nixlore.dev>
+References: <69023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69030#discussion_r325767176
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69023
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1402,6 +1402,8 @@ in
->  
->    clipster = callPackage ../tools/misc/clipster { };
->  
-> +  contrast = callPackage ../applications/accessibility/contrast { };
-
-seems at least elementary got it right https://github.com/danrabbit/harvey :smile:
+Closed.
