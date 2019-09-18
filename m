@@ -1,34 +1,37 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vboot_reference: use the right ar when cross-compiling
-Date: Wed, 18 Sep 2019 19:15:34 +0000
-Message-ID: <69039.patch.48859723ac1e@nixpkgs.nixlore.dev>
-In-Reply-To: <69039@nixpkgs.nixlore.dev>
-References: <69039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.certifi: 2019.6.16 -> 2019.9.11
+Date: Wed, 18 Sep 2019 19:35:44 +0000
+Message-ID: <69040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69039/commits/48859723ac1ec913104497db6845d78688dec38c
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69040
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/vboot_reference/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/system/vboot_reference/default.nix b/pkgs/tools/system/vboot_reference/default.nix
-index 85baa3d3f30c..d21e3e7dd92f 100644
---- a/pkgs/tools/system/vboot_reference/default.nix
-+++ b/pkgs/tools/system/vboot_reference/default.nix
-@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./dont_static_link.patch ];
- 
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "ar qc" '${stdenv.cc.bintools.targetPrefix}ar qc'
-+  '';
-+
-   preBuild = ''
-     patchShebangs scripts
-   '';
+###### Motivation for this change
+Noticed it was out of date when I got an error with a pip install
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69040
+base-commit: b9c5f849a479345f3659f89d0009c056639692b3
