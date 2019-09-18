@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio, wine, vkd3d: add faudio 19.10 and vkd3d 1.1 to wine
-Date: Wed, 18 Sep 2019 18:25:11 +0000
-Message-ID: <68952.c532807783@nixpkgs.nixlore.dev>
-In-Reply-To: <68952@nixpkgs.nixlore.dev>
-References: <68952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] kdeFrameworks: 5.61.0 -> 5.62.0
+Date: Wed, 18 Sep 2019 18:28:18 +0000
+Message-ID: <68910.c532809063@nixpkgs.nixlore.dev>
+In-Reply-To: <68910@nixpkgs.nixlore.dev>
+References: <68910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68952#issuecomment-532807783
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68910#issuecomment-532809063
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on what I found, it also concern an XCOM game.
+Sure thing, done!
