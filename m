@@ -1,31 +1,18 @@
-From: "Enno Lohmeier" <enno@nerdworks.de>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmind: fix shell escape
-Date: Wed, 18 Sep 2019 00:03:55 +0000
-Message-ID: <68993.patch.11435e061670@nixpkgs.nixlore.dev>
-In-Reply-To: <68993@nixpkgs.nixlore.dev>
-References: <68993@nixpkgs.nixlore.dev>
+Subject: Re: How to be keep up with security upgrades?
+Date: Wed, 18 Sep 2019 00:05:44 +0000
+Message-ID: <68940.c532456423@nixpkgs.nixlore.dev>
+In-Reply-To: <68940@nixpkgs.nixlore.dev>
+References: <68940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68993/commits/11435e061670d319cbba7df3feacb80c12a8d452
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68940#issuecomment-532456423
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xmind/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I expose feeds per label for myself at https://feed.nix.tx0.co, which I subscribed to in Thunderbird.
+It's a little crude, and has no guarantees for accuracy or uptime, but it's what I use to be notified of interesting issues.
 
-diff --git a/pkgs/applications/misc/xmind/default.nix b/pkgs/applications/misc/xmind/default.nix
-index c673002fb511..0332de0195cd 100644
---- a/pkgs/applications/misc/xmind/default.nix
-+++ b/pkgs/applications/misc/xmind/default.nix
-@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
-         cp -r $out/libexec/configuration/ \$HOME/.xmind/configuration-cathy/
-       fi
- 
--      exec "$out/libexec/XMind" "$@"
-+      exec "$out/libexec/XMind" "\$@"
-     EOF
-     chmod +x $out/bin/XMind
- 
+Security feed: https://feed.nix.tx0.co/1.severity%3A_security/atom.xml (rss might work, not tested)
