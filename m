@@ -1,15 +1,27 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lutris fails to find Vulkan or OpenGL libraries
-Date: Wed, 18 Sep 2019 17:48:24 +0000
-Message-ID: <69037.c532792881@nixpkgs.nixlore.dev>
-In-Reply-To: <69037@nixpkgs.nixlore.dev>
-References: <69037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/icons: match XCURSOR_PATH spec
+Date: Wed, 18 Sep 2019 17:51:58 +0000
+Message-ID: <69031.rc325811454@nixpkgs.nixlore.dev>
+In-Reply-To: <69031.rc325763188@nixpkgs.nixlore.dev>
+References: <69031@nixpkgs.nixlore.dev> <69031.rc325763188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69037#issuecomment-532792881
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69031#discussion_r325811454
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see exact same error e.g. here in the original PR: https://github.com/NixOS/nixpkgs/pull/61742#issuecomment-493950315
+> diff --git a/nixos/modules/config/xdg/icons.nix b/nixos/modules/config/xdg/icons.nix
+> @@ -19,9 +19,15 @@ with lib;
+> [...]
+> -    };
+> +    environment.profileRelativeSessionVariables.XCURSOR_PATH = [
+> +      "/share/icons"
+> +      "/share/pixmaps"
+> +    ];
+> +
+> +    environment.sessionVariables.XCURSOR_PATH = [
+> +      "$HOME/.local/share/icons"
+
+Right, but at the point, it would make a good patch upstream.
