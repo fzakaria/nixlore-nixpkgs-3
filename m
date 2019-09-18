@@ -1,39 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone: 1.49.2 -> 1.49.3
-Date: Wed, 18 Sep 2019 01:14:31 +0000
-Message-ID: <68999.patch.03698be5980d@nixpkgs.nixlore.dev>
-In-Reply-To: <68999@nixpkgs.nixlore.dev>
-References: <68999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixopsUnstable: 1.7pre2764_932bf43 -> 1.7pre2844_b7cac11
+Date: Wed, 18 Sep 2019 01:30:50 +0000
+Message-ID: <69000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68999/commits/03698be5980debe20ce8d14c340cd2d95f387fcd
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69000
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://forum.rclone.org/t/rclone-1-49-3-release/11825
----
- pkgs/applications/networking/sync/rclone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Should be the last tarball before the plugin overhaul.
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index 3e93dcc44405..aa0870ea8588 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "rclone";
--  version = "1.49.2";
-+  version = "1.49.3";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1a90fr7cw78qhwdgkjwshap345jk1ipm3nnk7xf3nayiyibvk5dg";
-+    sha256 = "0dd5xrbf62n4y77zzaai1rc069ism1ikvcw43hzja3mzwfa0sqqa";
-   };
- 
-   modSha256 = "158mpmy8q67dk1ks9p926n1670gsk7rhd0vpjh44f4g64ddnhk03";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aminechikhaoui @eelco @rob @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69000
+base-commit: 4eaa8a815c114a75765310ea89ea9cb58801810c
