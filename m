@@ -1,35 +1,46 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: use gcc8 on darwin
-Date: Wed, 18 Sep 2019 01:03:57 +0000
-Message-ID: <68998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: use gcc8 on darwin
+Date: Wed, 18 Sep 2019 01:03:58 +0000
+Message-ID: <68998.patch.9bdfcf221822@nixpkgs.nixlore.dev>
+In-Reply-To: <68998@nixpkgs.nixlore.dev>
+References: <68998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68998/commits/9bdfcf221822e4e0421686588bc3b7add957e010
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/68998
-base-commit: f81d43b94cabb35acff0b419fd5a4530e1dff337
+ pkgs/development/compilers/gcc/8/default.nix | 3 ---
+ pkgs/top-level/all-packages.nix              | 2 +-
+ 2 files changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 129ca72251fc..f5572c077f31 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -373,9 +373,6 @@ stdenv.mkDerivation ({
+       stdenv.lib.platforms.freebsd ++
+       stdenv.lib.platforms.illumos ++
+       stdenv.lib.platforms.darwin;
+-
+-    # See #40038
+-    broken = stdenv.isDarwin;
+   };
+ }
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eee4ab705386..25bafbeb0c57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7518,7 +7518,7 @@ in
+   gerbil-unstable = callPackage ../development/compilers/gerbil/unstable.nix { stdenv = gccStdenv; };
+ 
+   gccFun = callPackage ../development/compilers/gcc/8;
+-  gcc = if stdenv.isDarwin then gcc7 else gcc8;
++  gcc = gcc8;
+   gcc-unwrapped = gcc.cc;
+ 
+   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
