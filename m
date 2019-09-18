@@ -1,40 +1,23 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] boot: check only for manual configs
-Date: Wed, 18 Sep 2019 08:45:06 +0000
-Message-ID: <69013.patch.e155c73ad876@nixpkgs.nixlore.dev>
-In-Reply-To: <69013@nixpkgs.nixlore.dev>
-References: <69013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskellPackages: unbreak amazonka
+Date: Wed, 18 Sep 2019 08:49:42 +0000
+Message-ID: <68944.rc325554857@nixpkgs.nixlore.dev>
+In-Reply-To: <68944.rc325467306@nixpkgs.nixlore.dev>
+References: <68944@nixpkgs.nixlore.dev> <68944.rc325467306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69013/commits/e155c73ad8766ad4dc7029c4247b7dcfc797cec7
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68944#discussion_r325554857
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only do the full check when the kernel is built with no features (aka
-when built with linuxManualConfig).
----
- nixos/modules/system/boot/kernel.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1228,4 +1228,10 @@ self: super: {
+>      '';
+>    });
+>  
+> +  # https://github.com/brendanhay/amazonka/commit/657b70d174fe5cb61e56cb8b9c5e57f1ec216f2b
+> +  amazonka = appendPatch super.amazonka ./patches/amazonka-Allow-http-client-0.6.patch;
 
-diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index 0574b961141d..afc4233d5801 100644
---- a/nixos/modules/system/boot/kernel.nix
-+++ b/nixos/modules/system/boot/kernel.nix
-@@ -319,11 +319,13 @@ in
-       (isYes "BINFMT_ELF")
-     ] ++ (optional (randstructSeed != "") (isYes "GCC_PLUGIN_RANDSTRUCT"));
- 
--    assertions = let
-+    # nixpkgs kernels are assumed to have all required features
-+    assertions = if config.boot.kernelPackages.kernel ? features then [] else
-+      let
-         structuredCfg = lib.kernel.loadConfig config.boot.kernelPackages.kernel.configfile;
- 
-         # temporary duplicate of os-specific/linux/kernel/manual-config.nix
--        # it will be removed in favor of lib.kernel functions
-+        # they will be consolidated in lib/kernel.nix
-         cfg = let attrName = attr: attr; in {
-           isSet = attr: hasAttr (attrName attr) cfg;
- 
+@jbgi Ah, I see.  I don't know what to do in that situation.  I'd say it looks fine as-is.
