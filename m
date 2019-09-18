@@ -1,37 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] kdeFrameworks.kplotting: qttools for Qt5UiPlugin, fix build
-Date: Wed, 18 Sep 2019 21:23:05 +0000
-Message-ID: <69046.patch.43ee3f527932@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] kdeFrameworks.ktextwidgets: qttools for Qt5UiPlugin
+Date: Wed, 18 Sep 2019 21:23:06 +0000
+Message-ID: <69046.patch.cac6f2d47d7a@nixpkgs.nixlore.dev>
 In-Reply-To: <69046@nixpkgs.nixlore.dev>
 References: <69046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69046/commits/43ee3f5279322d5c3ea9b4f4ef641432dbf189b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69046/commits/cac6f2d47d7ade2108753f4faece24a310b742a9
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kde-frameworks/kplotting.nix | 4 ++--
+ pkgs/development/libraries/kde-frameworks/ktextwidgets.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kplotting.nix b/pkgs/development/libraries/kde-frameworks/kplotting.nix
-index 380fd8fc5e34..1774b044b165 100644
---- a/pkgs/development/libraries/kde-frameworks/kplotting.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kplotting.nix
-@@ -1,5 +1,5 @@
- { mkDerivation, lib
--, extra-cmake-modules, qtbase
-+, extra-cmake-modules, qttools, qtbase
+diff --git a/pkgs/development/libraries/kde-frameworks/ktextwidgets.nix b/pkgs/development/libraries/kde-frameworks/ktextwidgets.nix
+index 8b082f7f3655..604066b96394 100644
+--- a/pkgs/development/libraries/kde-frameworks/ktextwidgets.nix
++++ b/pkgs/development/libraries/kde-frameworks/ktextwidgets.nix
+@@ -1,6 +1,6 @@
+ {
+   mkDerivation, lib,
+-  extra-cmake-modules,
++  extra-cmake-modules, qttools,
+   kcompletion, kconfig, kconfigwidgets, ki18n, kiconthemes, kservice,
+   kwindowsystem, qtbase, sonnet,
  }:
- 
- mkDerivation {
-@@ -9,6 +9,6 @@ mkDerivation {
-     broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
-   };
-   nativeBuildInputs = [ extra-cmake-modules ];
--  propagatedBuildInputs = [ qtbase ];
-+  propagatedBuildInputs = [ qtbase qttools ];
-   outputs = [ "out" "dev" ];
+@@ -12,5 +12,5 @@ mkDerivation {
+   buildInputs = [
+     kcompletion kconfig kconfigwidgets kiconthemes kservice kwindowsystem
+   ];
+-  propagatedBuildInputs = [ ki18n qtbase sonnet ];
++  propagatedBuildInputs = [ ki18n qtbase qttools sonnet ];
  }
