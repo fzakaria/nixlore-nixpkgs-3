@@ -1,37 +1,41 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] Pantheon 5.1
-Date: Wed, 18 Sep 2019 22:10:17 +0000
-Message-ID: <69052@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] pantheon.wingpanel-applications-menu: 2.4.3 -> 2.4.4
+Date: Wed, 18 Sep 2019 22:10:18 +0000
+Message-ID: <69052.patch.32ea6fc1859d@nixpkgs.nixlore.dev>
+In-Reply-To: <69052@nixpkgs.nixlore.dev>
+References: <69052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/32ea6fc1859dba6cfa24245f710516e3ac297038
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Mostly waiting on some tasks in https://github.com/orgs/elementary/projects/54
-such as the `wingpanel-indicator-datetime` release so it can use the new AccountsService extension.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+https://github.com/elementary/applications-menu/releases/tag/2.4.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69052
-base-commit: 88e69097fa12e1d197225287f882886f3d62b988
+ .../wingpanel-indicators/applications-menu/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+index ae138c9215c1..a266223eced8 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+@@ -26,7 +26,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wingpanel-applications-menu";
+-  version = "2.4.3";
++  version = "2.4.4";
+ 
+   repoName = "applications-menu";
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = repoName;
+     rev = version;
+-    sha256 = "15mwfynaa57jii43x77iaz5gqjlylh5zxc70am8zgp8vhgzflvyd";
++    sha256 = "09ssxn264v6nzrxgk529kpdxq5j3b14z8mbwq0gni1bgjcla773d";
+   };
+ 
+   passthru = {
