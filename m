@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bingrep: init at 0.7.0
-Date: Wed, 18 Sep 2019 17:46:00 +0000
-Message-ID: <69021.c532791913@nixpkgs.nixlore.dev>
-In-Reply-To: <69021@nixpkgs.nixlore.dev>
-References: <69021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] riot-{web,desktop}: 1.3.3 -> 1.3.5
+Date: Wed, 18 Sep 2019 17:47:52 +0000
+Message-ID: <69035.c532792665@nixpkgs.nixlore.dev>
+In-Reply-To: <69035@nixpkgs.nixlore.dev>
+References: <69035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69021#issuecomment-532791913
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69035#issuecomment-532792665
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, tested it again with nox-review on another computer, in case my vendored dependencies where somehow invalidated, and compiles just fine ^^
+Understood. Thanks for explaining @pacien :+1:
