@@ -1,58 +1,41 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] pantheon.elementary-files: 4.1.9 -> 4.2.0
-Date: Wed, 18 Sep 2019 22:10:26 +0000
-Message-ID: <69052.patch.9f7e64b21837@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] pantheon.elementary-camera: 1.0.4 -> 1.0.5
+Date: Wed, 18 Sep 2019 22:10:27 +0000
+Message-ID: <69052.patch.99add435c38a@nixpkgs.nixlore.dev>
 In-Reply-To: <69052@nixpkgs.nixlore.dev>
 References: <69052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/9f7e64b21837a68caf69778cfe69bf2f971695ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/99add435c38afdbbd8ff566f797d9c8bfb28fcc9
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* libcloudproviders support
-
-https://github.com/elementary/files/releases/tag/4.2.0
+https://github.com/elementary/camera/releases/tag/1.0.5
 ---
- pkgs/desktops/pantheon/apps/elementary-files/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-camera/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-index 0bb2824b3d3b..1b5de7c168ed 100644
---- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-@@ -23,13 +23,14 @@
- , zeitgeist
- , glib-networking
- , elementary-icon-theme
-+, libcloudproviders
- , fetchpatch
- , wrapGAppsHook
- }:
+diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+index 279e9eff87ac..aedc445b05f9 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+@@ -23,7 +23,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-files";
--  version = "4.1.9";
-+  version = "4.2.0";
+   pname = "elementary-camera";
+-  version = "1.0.4";
++  version = "1.0.5";
  
-   repoName = "files";
+   repoName = "camera";
  
-@@ -39,7 +40,7 @@ stdenv.mkDerivation rec {
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
      rev = version;
--    sha256 = "12p1li9a7kqdlgkq20svaly5kr661ww93qngaiic6zv1bdw2bpmv";
-+    sha256 = "12f0hzb62nchksyqd2gwj3cv001rph24ggd9wywh9i1qwppx4b5k";
+-    sha256 = "1p532f961cjdg7szmxw7hw3av9v342hv5rx7in3bbhlc7adxflyc";
++    sha256 = "05amcljvc3w77a1b0c76y6rha8g0zm6lqflvg1g7jzz00jchx9d4";
    };
  
    passthru = {
-@@ -67,6 +68,7 @@ stdenv.mkDerivation rec {
-     granite
-     gtk3
-     libcanberra
-+    libcloudproviders
-     libdbusmenu-gtk3
-     libgee
-     libnotify
