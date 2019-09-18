@@ -1,38 +1,131 @@
-From: "tyrion" <tyrion@users.noreply.github.com>
+From: "Germano Gabbianelli" <tyrion.mx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add mailspring
-Date: Wed, 18 Sep 2019 15:02:17 +0000
-Message-ID: <69027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add mailspring
+Date: Wed, 18 Sep 2019 15:02:18 +0000
+Message-ID: <69027.patch.eaedbd083e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <69027@nixpkgs.nixlore.dev>
+References: <69027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69027/commits/eaedbd083e6a6e1e7d437df9c0ed94bc1d0d9498
 X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I managed to make Mailspring run, so I am opening this PR with what I have, knowing it is incomplete (all the checkboxes below are unchecked).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-What is missing:
-  * Adding a license, Mailspring advertise itself as opensource, but the mailsync engine is closed source, so I think the license should be set to unfree. Is it correct?
-  * Maintainers?
-  * Icons are missing from the "save attachment" dialogs (an maybe others). I suspect we need to set some environment variables, but I am not sure. Maybe someone can help. To me this is not such big issue.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69027
-base-commit: eb59755f70b5f3d675de509178ebc57346d6601b
+ .../mailreaders/mailspring/default.nix        | 92 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/applications/networking/mailreaders/mailspring/default.nix
+
+diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
+new file mode 100644
+index 000000000000..d0bd52fb476a
+--- /dev/null
++++ b/pkgs/applications/networking/mailreaders/mailspring/default.nix
+@@ -0,0 +1,92 @@
++{ pkgs ? import <nixpkgs> {} }:
++
++let mailspring-deb = pkgs.stdenv.mkDerivation rec {
++  name = "mailspring-deb";
++  version = "1.6.3";
++  src = pkgs.fetchurl {
++    url = "https://github.com/Foundry376/Mailspring/releases/download/${version}/mailspring-${version}-amd64.deb";
++    sha256 = "0lahvfvxwqbnp12qqc6pzbv5vnr3fr9i11af8lqrdjsd1ylsb73r";
++  };
++
++  nativeBuildInputs = [ pkgs.makeWrapper ];
++  buildCommand = ''
++    mkdir -p $out
++
++    ${pkgs.dpkg}/bin/dpkg-deb -x $src unpacked
++
++    LIBS=/usr/share/mailspring/resources/app.asar.unpacked
++    cd "unpacked$LIBS"
++    cat <<EOF > mailsync
++    #!/bin/bash
++    set -e
++    set -o pipefail
++    SASL_PATH="$LIBS" LD_LIBRARY_PATH="$LIBS:/usr/lib:/usr/lib32" $LIBS/mailsync.bin "\$@"
++    EOF
++    cd -
++    mv unpacked/usr/* $out/
++  '';
++};
++in pkgs.buildFHSUserEnv {
++  name = "mailspring";
++  targetPkgs = pkgs: with pkgs; [
++    libsecret
++    libgnome-keyring
++    git
++    gnome2.GConf
++    gnome3.adwaita-icon-theme
++    gtk2
++    gtk3
++    libudev0-shim
++    libgcrypt
++    libnotify
++    xorg.libXtst
++    nss
++    python
++    gvfs
++    xdg_utils
++
++    alsaLib
++    cups
++    dbus
++    glib
++    nspr
++    pango
++    atk
++    at_spi2_atk
++    cairo
++    gdk-pixbuf
++    expat
++    libuuid
++
++    xorg.libX11
++    xorg.libXScrnSaver
++    xorg.libXcomposite
++    xorg.libXcursor
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXi
++    xorg.libXrandr
++    xorg.libXrender
++    xorg.libXtst
++    xorg.libxcb
++    xorg.libxkbfile
++
++    mailspring-deb
++  ];
++  multiPkgs = pkgs: [];
++  profile = ''
++    export XDG_DATA_DIRS="$(printf "%s:" /usr/share/gsettings-schemas/*)$XDG_DATA_DIRS"
++  '';
++  runScript = "mailspring";
++
++  meta = with pkgs.stdenv.lib; {
++    description = "A beautiful, fast and maintained fork of Nylas Mail by one of the original authors";
++    longDescription = ''
++      Mailspring is an open-source mail client forked from Nylas Mail and built with Electron.
++      Mailspring's sync engine runs locally, but its source is not open.
++    '';
++    homepage = https://getmailspring.com/;
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 81fae113b0a9..9ade54018850 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1794,6 +1794,8 @@ in
+ 
+   lynis = callPackage ../tools/security/lynis { };
+ 
++  mailspring = callPackage ../applications/networking/mailreaders/mailspring { };
++
+   marlin-calc = callPackage ../tools/misc/marlin-calc {};
+ 
+   mathics = pythonPackages.mathics;
