@@ -1,54 +1,33 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] pantheon.elementary-gtk-theme: 5.2.5 -> 5.3.0
-Date: Wed, 18 Sep 2019 22:10:43 +0000
-Message-ID: <69052.patch.d6cf4946da1f@nixpkgs.nixlore.dev>
-In-Reply-To: <69052@nixpkgs.nixlore.dev>
-References: <69052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openttd: 1.9.2 -> 1.9.3
+Date: Wed, 18 Sep 2019 22:10:45 +0000
+Message-ID: <69053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/d6cf4946da1f79667e01ea4a5defb17ebe015458
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69053
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/stylesheet/releases/tag/5.3.0
----
- .../pantheon/artwork/elementary-gtk-theme/default.nix       | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-index fe9db999bb6c..34a87a6cb167 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-@@ -3,11 +3,12 @@
- , pantheon
- , meson
- , ninja
-+, gettext
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-gtk-theme";
--  version = "5.2.5";
-+  version = "5.3.0";
- 
-   repoName = "stylesheet";
- 
-@@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "0934rfdwkn4315mhayzba8a3b6i1xczp66gl6n45hh5c81gb2p65";
-+    sha256 = "0kxzgqgzbkwi0h4r7zc5yl57k8cm165d1ki1nzmb442wp42q438y";
-   };
- 
-   passthru = {
-@@ -26,6 +27,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
-+    gettext
-     meson
-     ninja
-   ];
+https://www.openttd.org/news/2019/09/16/openttd-1-9-3.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69053
+base-commit: 58f090cc7b92edfee8c390b5a131a1417273c590
