@@ -1,23 +1,33 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkl: include pkgconfig files
-Date: Wed, 18 Sep 2019 01:40:38 +0000
-Message-ID: <68927.r289630112@nixpkgs.nixlore.dev>
-In-Reply-To: <68927@nixpkgs.nixlore.dev>
-References: <68927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc-theme: 20190910 -> 20190917
+Date: Wed, 18 Sep 2019 01:43:08 +0000
+Message-ID: <69003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68927#pullrequestreview-289630112
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69003
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-This package is 600+ MB of pre-built binaries, so *ideally* we keep as much of the unmodified stuff as possible in a fixed-output derivation and make the `mkl` package itself a non-fixed wrapper package that symlinks the base package + installs the pcfiles.  
+Update to version [20190917](https://github.com/arc-design/arc-theme/releases/tag/20190917)
 
-We already have the src fetches as a fixed-output derivation, though, so I'm personally OK with this as it stands, since we won't have unnecessary network traffic on rebuilds, and the auto-optimizing stores with hard-linking ought to do the work of de-duplicating the binaries on disk for us without us having to maintain extra complexity in the expression itself.
+###### Things done
 
-Moreover, due to the non-free license this is not built by Hydra or stored on the community S3 bucket, so there isn't a cost consideration for the NixOS organization itself.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69003
+base-commit: 4eaa8a815c114a75765310ea89ea9cb58801810c
