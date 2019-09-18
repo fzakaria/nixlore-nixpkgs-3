@@ -1,31 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix: fix build with clang
-Date: Wed, 18 Sep 2019 03:43:49 +0000
-Message-ID: <69006.patch.fa64037b9968@nixpkgs.nixlore.dev>
-In-Reply-To: <69006@nixpkgs.nixlore.dev>
-References: <69006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] station: init at 1.51.1
+Date: Wed, 18 Sep 2019 03:48:26 +0000
+Message-ID: <69007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69006/commits/fa64037b9968414ebec83d97d3536d5e841c5bda
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69007
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mkvtoolnix/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+This PR adds [station](https://getstation.com/) package.
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index 04ddbbb8c06a..af917981e1cf 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -50,6 +50,8 @@ stdenv.mkDerivation rec {
-     (enableFeature withGUI "qt")
-   ];
- 
-+  CXXFLAGS = optional stdenv.cc.isClang "-std=c++14";
-+
-   dontWrapQtApps = true;
-   postFixup = optionalString withGUI ''
-     wrapQtApp $out/bin/mkvtoolnix-gui
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69007
+base-commit: 985697bff7035ff8f935efc585cd344033206b35
