@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lutris fails to find Vulkan or OpenGL libraries
-Date: Wed, 18 Sep 2019 17:37:31 +0000
-Message-ID: <69037.c532788713@nixpkgs.nixlore.dev>
-In-Reply-To: <69037@nixpkgs.nixlore.dev>
-References: <69037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/icons: match XCURSOR_PATH spec
+Date: Wed, 18 Sep 2019 17:40:36 +0000
+Message-ID: <69031.rc325805998@nixpkgs.nixlore.dev>
+In-Reply-To: <69031.rc325763188@nixpkgs.nixlore.dev>
+References: <69031@nixpkgs.nixlore.dev> <69031.rc325763188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69037#issuecomment-532788713
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69031#discussion_r325805998
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless it's not that. I'll test it a bit.
+> diff --git a/nixos/modules/config/xdg/icons.nix b/nixos/modules/config/xdg/icons.nix
+> @@ -19,9 +19,15 @@ with lib;
+> [...]
+> -    };
+> +    environment.profileRelativeSessionVariables.XCURSOR_PATH = [
+> +      "/share/icons"
+> +      "/share/pixmaps"
+> +    ];
+> +
+> +    environment.sessionVariables.XCURSOR_PATH = [
+> +      "$HOME/.local/share/icons"
+
+It would have to be patched to support `XDG_DATA_DIRS`, which are already set correctly.
