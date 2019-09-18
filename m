@@ -1,66 +1,59 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] pantheon.appcenter: init at 3.2.0
-Date: Wed, 18 Sep 2019 22:10:30 +0000
-Message-ID: <69052.patch.ce5ccf8b442e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] pantheon.sideload: init at 1.0.0
+Date: Wed, 18 Sep 2019 22:10:31 +0000
+Message-ID: <69052.patch.03b61c02db80@nixpkgs.nixlore.dev>
 In-Reply-To: <69052@nixpkgs.nixlore.dev>
 References: <69052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/ce5ccf8b442ea3a710d4835835904b0db2bbf0b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/03b61c02db8091f376eefea837bb60572920aab8
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/appcenter/default.nix       | 92 +++++++++++++++++++
+ .../pantheon/apps/sideload/default.nix        | 73 +++++++++++++++++++
  pkgs/desktops/pantheon/default.nix            |  2 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/desktops/pantheon/apps/appcenter/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/desktops/pantheon/apps/sideload/default.nix
 
-diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/sideload/default.nix b/pkgs/desktops/pantheon/apps/sideload/default.nix
 new file mode 100644
-index 000000000000..db674f4fb7ec
+index 000000000000..1fcd486263bd
 --- /dev/null
-+++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
-@@ -0,0 +1,92 @@
++++ b/pkgs/desktops/pantheon/apps/sideload/default.nix
+@@ -0,0 +1,73 @@
 +{ stdenv
-+, appstream
-+, appstream-glib
-+, dbus
 +, desktop-file-utils
 +, elementary-gtk-theme
 +, elementary-icon-theme
 +, fetchFromGitHub
-+, fetchpatch
 +, flatpak
 +, gettext
 +, glib
 +, granite
 +, gtk3
-+, json-glib
 +, libgee
-+, libsoup
-+, libxml2
 +, meson
 +, ninja
-+, packagekit
 +, pantheon
 +, pkgconfig
 +, python3
 +, vala
++, libxml2
 +, wrapGAppsHook
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "appcenter";
-+  version = "3.2.0";
++  pname = "sideload";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "elementary";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "0xsxm0qgmnljd4s8m6xajzsjp9skpsa8wwlwqmc5yx34diad7zag";
++    sha256 = "1qi4wm773bf1szi5a77g9lxjn305v1m85j4nb6il9q4qlh9b1cs5";
 +  };
 +
 +  passthru = {
@@ -70,8 +63,6 @@ index 000000000000..db674f4fb7ec
 +  };
 +
 +  nativeBuildInputs = [
-+    appstream-glib
-+    dbus # for pkgconfig
 +    desktop-file-utils
 +    gettext
 +    meson
@@ -83,24 +74,14 @@ index 000000000000..db674f4fb7ec
 +  ];
 +
 +  buildInputs = [
-+    appstream
-+    elementary-icon-theme
 +    elementary-gtk-theme
++    elementary-icon-theme
 +    flatpak
 +    glib
 +    granite
 +    gtk3
-+    json-glib
 +    libgee
-+    libsoup
 +    libxml2
-+    packagekit
-+  ];
-+
-+  mesonFlags = [
-+    "-Dhomepage=false"
-+    "-Dpayments=false"
-+    "-Dcurated=false"
 +  ];
 +
 +  postPatch = ''
@@ -109,23 +90,23 @@ index 000000000000..db674f4fb7ec
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/elementary/appcenter;
-+    description = "An open, pay-what-you-want app store for indie developers, designed for elementary OS";
++    homepage = https://github.com/elementary/sideload;
++    description = "Flatpak installer, designed for elementary OS";
 +    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = pantheon.maintainers;
 +  };
 +}
 diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index bcadebaac8a8..a30cba7af70c 100644
+index a30cba7af70c..154dba5999f4 100644
 --- a/pkgs/desktops/pantheon/default.nix
 +++ b/pkgs/desktops/pantheon/default.nix
-@@ -66,6 +66,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -90,6 +90,8 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   #### APPS
+   elementary-videos = callPackage ./apps/elementary-videos { };
  
-+  appcenter = callPackage ./apps/appcenter { };
++  sideload = callPackage ./apps/sideload { };
 +
-   elementary-calculator = callPackage ./apps/elementary-calculator { };
+   #### DESKTOP
  
-   elementary-calendar = callPackage ./apps/elementary-calendar { };
+   elementary-default-settings = callPackage ./desktop/elementary-default-settings { };
