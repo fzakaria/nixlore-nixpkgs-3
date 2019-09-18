@@ -1,40 +1,41 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] pantheon.gala: 2019-07-21 -> 2019-10-31
-Date: Wed, 18 Sep 2019 22:10:39 +0000
-Message-ID: <69052.patch.c959de53bc77@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] pantheon.elementary-calendar: 2019-09-17 -> 2019-10-29
+Date: Wed, 18 Sep 2019 22:10:40 +0000
+Message-ID: <69052.patch.cbe5ea3a829e@nixpkgs.nixlore.dev>
 In-Reply-To: <69052@nixpkgs.nixlore.dev>
 References: <69052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/c959de53bc77700b977d1294fdc3cf4518d887ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/cbe5ea3a829e80c0d9fdfa2d1ab282b6bbe76b7a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/gala/compare/50694796d4c8f0ca92517d5a628b0efdf748279c...0f0724c97ad49f470f41c4a25c63103f51122997
 ---
- pkgs/desktops/pantheon/desktop/gala/default.nix | 6 +++---
+ pkgs/desktops/pantheon/apps/elementary-calendar/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
-index b80e93279c8f..4b75b3bff56b 100644
---- a/pkgs/desktops/pantheon/desktop/gala/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
-@@ -26,13 +26,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+index 72983c8479c4..4e5f69fc9e6c 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+@@ -25,15 +25,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "gala";
--  version = "unstable-2019-07-21"; # Is tracking https://github.com/elementary/gala/commits/stable/juno
-+  version = "unstable-2019-10-31"; # Is tracking https://github.com/elementary/gala/commits/stable/juno
+   pname = "elementary-calendar";
+-  version = "unstable-2019-09-17";
++  version = "unstable-2019-10-29";
+ 
+   repoName = "calendar";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = pname;
--    rev = "50694796d4c8f0ca92517d5a628b0efdf748279c";
--    sha256 = "17d0hd2145mrf8y5ws3xypdbwj72qv7hrrp6p6lm4k16xd96yznr";
-+    rev = "0f0724c97ad49f470f41c4a25c63103f51122997";
-+    sha256 = "09cl3k2am878iiy76bijb0ykrcafh944kz027jgi1y5yk4bwfjc4";
+     repo = repoName;
+-    rev = "46346e48b53e9d3d59d9f567b622532338f50f32"; # needed for libical 2.0 compat
+-    sha256 = "04xzczcj5rbzqlhmf175d8p0wzw01s4658v5jllrp8nchmndb986";
++    rev = "7d201fc5ea9e8dc25c46427397594fcab2016ed6"; # needed for libical 2.0 compat
++    sha256 = "11bqf3nxrj1sfd0qq5h0jsmimc6mwkd2g7q9ycizn9x5ak2gb8xi";
    };
  
    passthru = {
