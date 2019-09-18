@@ -1,20 +1,47 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio, wine, vkd3d: add faudio 19.10 and vkd3d 1.1 to wine
-Date: Wed, 18 Sep 2019 09:34:42 +0000
-Message-ID: <68952.c532605487@nixpkgs.nixlore.dev>
-In-Reply-To: <68952@nixpkgs.nixlore.dev>
-References: <68952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.12: Add patches for QTBUG-73459 and QTBUG-69077 (19.09)
+Date: Wed, 18 Sep 2019 09:37:35 +0000
+Message-ID: <69015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68952#issuecomment-532605487
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69015
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Sep 18, 2019 at 01:18:05AM -0700, marius851000 wrote:
+QT 5.12 introduced a regression, where a QT program wouldn't show its
+tray icon, if there was no tray bar during program startup. (QTBUG-73459)
 
-> There is a problem when I try to replace rev = "19.09" by rev = version, saying this variable does not exist.
-> 
+QT 5.12 introduced a regression, where qtwebengine applications would
+freeze in some wayland compositors if a surface from the instance was not
+visible (for example having a qutebrowser window on another workspace in
+sway would freeze all qutebrowser windows).
 
-`stdenv.mkDerivation rec {` for that.
+Both got fixed already in Qt 5.12.4, but according to #57042 and its
+sibling issues/PRs it doesn't seem to get fixed in near future for
+nixpkgs.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69015
+base-commit: 604acd44f75b1d25a64f89df131218d2a7ed8144
