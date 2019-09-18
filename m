@@ -1,36 +1,57 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs-12_x: 12.5.0 -> 12.10.0
-Date: Wed, 18 Sep 2019 14:43:17 +0000
-Message-ID: <69024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs-12_x: 12.5.0 -> 12.10.0
+Date: Wed, 18 Sep 2019 14:43:18 +0000
+Message-ID: <69024.patch.7db9c4cdcd87@nixpkgs.nixlore.dev>
+In-Reply-To: <69024@nixpkgs.nixlore.dev>
+References: <69024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69024/commits/7db9c4cdcd8794d38fe3a37ab73a6dc4178f2df6
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Requires https://github.com/NixOS/nixpkgs/pull/68748
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69024
-base-commit: 0c1cef2f11465ff1c398b7ec5b650df55efedbee
+ .../web/nodejs/disable-libatomic-darwin.patch         | 11 +++++++++++
+ pkgs/development/web/nodejs/v12.nix                   |  8 +++++---
+ 2 files changed, 16 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/web/nodejs/disable-libatomic-darwin.patch
+
+diff --git a/pkgs/development/web/nodejs/disable-libatomic-darwin.patch b/pkgs/development/web/nodejs/disable-libatomic-darwin.patch
+new file mode 100644
+index 000000000000..d6ac38138b88
+--- /dev/null
++++ b/pkgs/development/web/nodejs/disable-libatomic-darwin.patch
+@@ -0,0 +1,11 @@
++--- a/node.gyp
+++++ b/node.gyp
++@@ -289,7 +289,7 @@
++           '-Wl,-bnoerrmsg',
++         ],
++       }],
++-      ['(OS=="linux" or OS=="mac") and llvm_version!=0', {
+++      ['OS=="linux" and llvm_version!=0', {
++         'libraries': ['-latomic'],
++       }],
++     ],
+diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
+index ae74764384c6..8e617e5e6583 100644
+--- a/pkgs/development/web/nodejs/v12.nix
++++ b/pkgs/development/web/nodejs/v12.nix
+@@ -1,10 +1,12 @@
+-{ callPackage, openssl, icu, enableNpm ? true }:
++{ stdenv, callPackage, openssl, icu, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix { inherit openssl icu; };
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "12.5.0";
+-    sha256 = "08haqs104lw44l92bxfii18sdn7y1k07cz3p0ni9bhw7kh4vf5c7";
++    version = "12.10.0";
++    sha256 = "1k9hxqs23c3sxpr843ix8nidlca8wn30x0sq998j47wjc1ybh595";
++
++    patches = stdenv.lib.optionals stdenv.isDarwin [ ./disable-libatomic-darwin.patch ];
+   }
