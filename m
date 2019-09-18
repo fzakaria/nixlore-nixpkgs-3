@@ -1,19 +1,37 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbec: init at 0.7.5
-Date: Tue, 17 Sep 2019 23:56:45 +0000
-Message-ID: <68717.c532445790@nixpkgs.nixlore.dev>
-In-Reply-To: <68717@nixpkgs.nixlore.dev>
-References: <68717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmind: fix shell escape
+Date: Wed, 18 Sep 2019 00:03:54 +0000
+Message-ID: <68993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68717#issuecomment-532445790
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68993
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this program try to call into any executables that are expected to be in PATH?
+###### Motivation for this change
+This fixes a bug in which a missing shell escape led to XMing trying to load the working directory as a document when starting up, causing slow-downs and error messages.
 
-Not by default. There is experimental support for "helm" where it uses os/exec to shell out to "helm" which makes it non-hermetic, but for the core supported functionality, it is self-contained.
+###### Things done
+Added shell escape.
 
-If "helm" becomes an issue in future, I imagine it could be integrated through libraries in the upstream project, or it can be solved in nixpkgs with patches or by adding dependencies.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @michalrus @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/68993
+base-commit: 1bc7fae62d711ea7e7cfd833437faf6aecb6915c
