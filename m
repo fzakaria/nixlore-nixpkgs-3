@@ -1,36 +1,38 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: 1.13.9 -> 1.13.11
-Date: Wed, 18 Sep 2019 19:50:07 +0000
-Message-ID: <69042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: 1.13.9 -> 1.13.11
+Date: Wed, 18 Sep 2019 19:50:08 +0000
+Message-ID: <69042.patch.2614327c7d4f@nixpkgs.nixlore.dev>
+In-Reply-To: <69042@nixpkgs.nixlore.dev>
+References: <69042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69042/commits/2614327c7d4f3a16b0bf5542c3022f99d8c39924
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-CVE-2019-11251
-https://discuss.kubernetes.io/t/announce-security-release-of-kubectl-versions-v1-16-0-1-15-4-1-14-7-and-1-13-11-cve-2019-11251/7993
-
-Tests pass locally.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69042
-base-commit: c2d01c0dd5a3dca943827bc53743492fff2b3cfc
+ pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index e8adfb09ac11..55ec36c310fa 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -15,13 +15,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "kubernetes-${version}";
+-  version = "1.13.9";
++  version = "1.13.11";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     rev = "v${version}";
+-    sha256 = "0dnwxd38ixl5czv2g1qix3gfxmyh2ig0zbalgvc3lq9c57wd0yg8";
++    sha256 = "10rl11xmj2mx7g29lxr8r7safjnz89wrp8pdfhf8pxzvjpb9b7ws";
+   };
+ 
+   buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
