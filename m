@@ -1,98 +1,108 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libfprint: 0.99 -> 1.0
-Date: Wed, 18 Sep 2019 00:18:02 +0000
-Message-ID: <68995.patch.7854b86d46d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fprintd: 0.8.1 -> 0.9.0
+Date: Wed, 18 Sep 2019 00:18:03 +0000
+Message-ID: <68995.patch.e2644036f63b@nixpkgs.nixlore.dev>
 In-Reply-To: <68995@nixpkgs.nixlore.dev>
 References: <68995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68995/commits/7854b86d46d6e9cbb701c0d256c42fcd18a16e1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68995/commits/e2644036f63b323c3c2138d779a19c08e0f415bb
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/libfprint/libfprint/-/tags/V_1_0
----
- .../libraries/libfprint/default.nix           | 53 +++++++++++++++----
- 1 file changed, 43 insertions(+), 10 deletions(-)
+Resolves issues with StateDirectory not being set in
+systemd unit.
 
-diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
-index 410496a7bb77..9a6db72ae058 100644
---- a/pkgs/development/libraries/libfprint/default.nix
-+++ b/pkgs/development/libraries/libfprint/default.nix
-@@ -1,11 +1,27 @@
--{ thinkpad ? false, stdenv, fetchFromGitHub, fetchurl, pkgconfig, meson, ninja, libusb, pixman, glib, nss, gtk3
--, coreutils, gtk-doc, docbook_xsl, docbook_xml_dtd_43, openssl ? null }:
-+{ thinkpad ? false
+https://gitlab.freedesktop.org/libfprint/fprintd/-/tags/V_0_9_0
+---
+ nixos/modules/services/security/fprintd.nix |  7 ---
+ pkgs/tools/security/fprintd/default.nix     | 49 +++++++++++++++------
+ 2 files changed, 36 insertions(+), 20 deletions(-)
+
+diff --git a/nixos/modules/services/security/fprintd.nix b/nixos/modules/services/security/fprintd.nix
+index 5662ebc61d20..8ece1ca19013 100644
+--- a/nixos/modules/services/security/fprintd.nix
++++ b/nixos/modules/services/security/fprintd.nix
+@@ -50,13 +50,6 @@ in
+ 
+     systemd.packages = [ cfg.package ];
+ 
+-
+-    # The upstream unit does not use StateDirectory, and will
+-    # fail if the directory it needs is not present. Should be
+-    # fixed when https://gitlab.freedesktop.org/libfprint/fprintd/merge_requests/5
+-    # is merged.
+-    systemd.services.fprintd.serviceConfig.StateDirectory = "fprint";
+-
+   };
+ 
+ }
+diff --git a/pkgs/tools/security/fprintd/default.nix b/pkgs/tools/security/fprintd/default.nix
+index 84727f55b933..201780b14929 100644
+--- a/pkgs/tools/security/fprintd/default.nix
++++ b/pkgs/tools/security/fprintd/default.nix
+@@ -1,26 +1,49 @@
+ { thinkpad ? false
+-, stdenv, fetchurl, pkgconfig, intltool, libfprint-thinkpad ? null
+-, libfprint ? null, glib, dbus-glib, polkit, nss, pam, systemd }:
 +, stdenv
-+, fetchFromGitHub
 +, fetchurl
 +, pkgconfig
-+, meson
-+, ninja
-+, libusb
-+, pixman
++, intltool
++, libfprint-thinkpad ? null
++, libfprint ? null
 +, glib
++, dbus-glib
++, polkit
 +, nss
-+, gtk3
-+, coreutils
-+, gtk-doc
-+, docbook_xsl
-+, docbook_xml_dtd_43
-+, openssl ? null
++, pam
++, systemd
 +}:
  
- assert thinkpad -> openssl != null;
- 
  stdenv.mkDerivation rec {
-   pname = "libfprint" + stdenv.lib.optionalString thinkpad "-thinkpad";
--  version = "0.99.0";
-+  version = "1.0";
+   pname = "fprintd" + stdenv.lib.optionalString thinkpad "-thinkpad";
+-  version = "0.8.1";
++  version = "0.9.0";
  
-   src = {
-     libfprint-thinkpad =
-@@ -16,19 +32,36 @@ stdenv.mkDerivation rec {
-         sha256 = "1vps1wrp7hskf13f7jrv0dwry2fcid76x2w463wplngp63cj7b3b";
-       };
-     libfprint = fetchurl {
--      url = "https://gitlab.freedesktop.org/libfprint/libfprint/uploads/82ba3cef5bdf72997df711eacdb13c0f/libfprint-${version}.tar.xz";
--      sha256 = "16r4nl40y0jri57jiqmdz4s87byblx22lbhyvqpljd6mqm5rg187";
-+      url = "https://gitlab.freedesktop.org/libfprint/libfprint/uploads/aff93e9921d1cff53d7c070944952ff9/libfprint-${version}.tar.xz";
-+      sha256 = "0v84pd12v016m8iimhq39fgzamlarqccsr7d98cvrrwrzrgcixrd";
-     };
-   }.${pname};
+   src = fetchurl {
+-    url = "https://gitlab.freedesktop.org/libfprint/fprintd/uploads/bdd9f91909f535368b7c21f72311704a/fprintd-${version}.tar.xz";
+-    sha256 = "124s0g9syvglgsmqnavp2a8c0zcq8cyaph8p8iyvbla11vfizs9l";
++    url = "https://gitlab.freedesktop.org/libfprint/fprintd/uploads/9dec4b63d1f00e637070be1477ce63c0/fprintd-${version}.tar.xz";
++    sha256 = "182gcnwb6zjwmk0dn562rjmpbk7ac7dhipbfdhfic2sn1jzis49p";
+   };
  
--  buildInputs = [ libusb pixman glib nss gtk3 ]
--    ++ stdenv.lib.optional thinkpad openssl;
+-  buildInputs = [ glib dbus-glib polkit nss pam systemd ]
+-    ++ stdenv.lib.optional thinkpad libfprint-thinkpad
+-    ++ stdenv.lib.optional (!thinkpad) libfprint;
 +  nativeBuildInputs = [
++    intltool
 +    pkgconfig
-+    meson
-+    ninja
-+    gtk-doc
-+    docbook_xsl
-+    docbook_xml_dtd_43
 +  ];
  
--  nativeBuildInputs = [ pkgconfig meson ninja gtk-doc docbook_xsl docbook_xml_dtd_43 ];
+-  nativeBuildInputs = [ pkgconfig intltool ];
 +  buildInputs = [
-+    libusb
-+    pixman
 +    glib
++    dbus-glib
++    polkit
 +    nss
-+    gtk3
++    pam
++    systemd
 +  ]
-+  ++ stdenv.lib.optional thinkpad openssl
++  ++ stdenv.lib.optional thinkpad libfprint-thinkpad
++  ++ stdenv.lib.optional (!thinkpad) libfprint
 +  ;
  
--  mesonFlags = [ "-Dudev_rules_dir=lib/udev/rules.d" "-Dx11-examples=false" ];
-+  mesonFlags = [
-+    "-Dudev_rules_dir=${placeholder "out"}/lib/udev/rules.d"
-+    "-Dx11-examples=false"
-+  ];
+-  configureFlags = [ 
+-    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system" 
+-    "--localstatedir=/var" 
+-    "--sysconfdir=${placeholder "out"}/etc" 
++  configureFlags = [
++    # is hardcoded to /var/lib/fprint, this is for the StateDirectory install target
++    "--localstatedir=${placeholder "out"}/var"
++    "--sysconfdir=${placeholder "out"}/etc"
++    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+   ];
  
--  preConfigure = ''
-+  postPatch = ''
-     substituteInPlace libfprint/meson.build \
-       --replace /bin/echo ${coreutils}/bin/echo
-   '';
+   meta = with stdenv.lib; {
