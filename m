@@ -1,63 +1,57 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib.kernel: adds loadConfig function
-Date: Wed, 18 Sep 2019 08:45:04 +0000
-Message-ID: <69013.patch.c26337a2d0cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] boot: effective requiredKernelConfig
+Date: Wed, 18 Sep 2019 08:45:05 +0000
+Message-ID: <69013.patch.845f8f07cb26@nixpkgs.nixlore.dev>
 In-Reply-To: <69013@nixpkgs.nixlore.dev>
 References: <69013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69013/commits/c26337a2d0cf121c17013aea15e59cca9bb74ef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69013/commits/845f8f07cb26a747f73cef8f1344f244a77f7d5f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lib.kernel.loadConfig loads a kernel's .config into an attribute set.
+the check was skipped when features is set which is true for almost all
+configurations. And the check was not run against the real kernel
+config but a structured config that may or may not be altered during
+kernel building.
 ---
- lib/kernel.nix | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ nixos/modules/system/boot/kernel.nix | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-diff --git a/lib/kernel.nix b/lib/kernel.nix
-index 2ce19f8cb68c..590214a4f57e 100644
---- a/lib/kernel.nix
-+++ b/lib/kernel.nix
-@@ -4,6 +4,39 @@ with lib;
- {
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index c247f334c23d..0574b961141d 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -319,9 +319,27 @@ in
+       (isYes "BINFMT_ELF")
+     ] ++ (optional (randstructSeed != "") (isYes "GCC_PLUGIN_RANDSTRUCT"));
  
+-    # nixpkgs kernels are assumed to have all required features
+-    assertions = if config.boot.kernelPackages.kernel ? features then [] else
+-      let cfg = config.boot.kernelPackages.kernel.config; in map (attrs:
++    assertions = let
++        structuredCfg = lib.kernel.loadConfig config.boot.kernelPackages.kernel.configfile;
++
++        # temporary duplicate of os-specific/linux/kernel/manual-config.nix
++        # it will be removed in favor of lib.kernel functions
++        cfg = let attrName = attr: attr; in {
++          isSet = attr: hasAttr (attrName attr) cfg;
++
++          getValue = attr: if cfg.isSet attr then getAttr (attrName attr) cfg else null;
++
++          isYes = attr: (cfg.getValue attr) == "y";
++
++          isNo = attr: (cfg.getValue attr) == "n";
++
++          isModule = attr: (cfg.getValue attr) == "m";
++
++          isEnabled = attr: (cfg.isModule attr) || (cfg.isYes attr);
++
++          isDisabled = attr: (!(cfg.isSet attr)) || (cfg.isNo attr);
++        } // structuredCfg;
++      in map (attrs:
+         { assertion = attrs.assertion cfg; inherit (attrs) message; }
+       ) config.system.requiredKernelConfig;
  
-+  /*
-+    Converts the kernel final configuration file into a structured nix config
-+    Example:
-+      loadConfig linux.configfile.outPath
-+    returns
-+        { IDE = "y"; ... }
-+   */
-+  loadConfig = configFilename: let
-+
-+    lines = filter (x: builtins.typeOf x == "string")
-+        (builtins.split "\n" (builtins.readFile configFilename));
-+
-+    parseLine = line:
-+      let
-+        # String options have double quotes, e.g. 'CONFIG_NLS_DEFAULT="utf8"' and allow escaping.
-+        match_freeform = builtins.match ''^CONFIG_([A-Za-z0-9_]+)="(.*)"$'' line;
-+        match_tristate = builtins.match ''^CONFIG_([A-Za-z0-9_]+)=(.*)$'' line;
-+        match_unset = builtins.match ''^# CONFIG_([A-Za-z0-9_]+) is not set$'' line;
-+        match = if (match_freeform != null && (length match_freeform == 2) ) then
-+          { "${head match_freeform}" = last match_freeform; }
-+        else if (match_tristate != null && (length match_tristate == 2)) then
-+          { "${head match_tristate}" = last match_tristate; }
-+        else if (match_unset != null) then
-+          { "${head match_unset}" = "n"; }
-+        else
-+          {}
-+        ;
-+
-+      in
-+        match;
-+    in
-+      builtins.foldl' (prev: line: prev // (parseLine line) ) {} lines ;
-+
-   # Keeping these around in case we decide to change this horrible implementation :)
-   option = x:
-       x // { optional = true; };
