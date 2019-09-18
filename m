@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmind: fix shell escape
-Date: Wed, 18 Sep 2019 00:14:44 +0000
-Message-ID: <68993.r289612382@nixpkgs.nixlore.dev>
-In-Reply-To: <68993@nixpkgs.nixlore.dev>
-References: <68993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarsnap: fix license to mark as unfree
+Date: Wed, 18 Sep 2019 00:15:01 +0000
+Message-ID: <68992.r289612448@nixpkgs.nixlore.dev>
+In-Reply-To: <68992@nixpkgs.nixlore.dev>
+References: <68992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68993#pullrequestreview-289612382
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68992#pullrequestreview-289612448
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
