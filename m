@@ -1,27 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contrast: init at 0.0.2
-Date: Wed, 18 Sep 2019 18:47:55 +0000
-Message-ID: <69030.rc325836602@nixpkgs.nixlore.dev>
-In-Reply-To: <69030.patch.55191b67a8b5@nixpkgs.nixlore.dev>
-References: <69030@nixpkgs.nixlore.dev> <69030.patch.55191b67a8b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] kdeFrameworks: 5.61.0 -> 5.62.0
+Date: Wed, 18 Sep 2019 18:51:05 +0000
+Message-ID: <68910.r290130092@nixpkgs.nixlore.dev>
+In-Reply-To: <68910@nixpkgs.nixlore.dev>
+References: <68910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69030#discussion_r325836602
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68910#pullrequestreview-290130092
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/accessibility/contrast/default.nix b/pkgs/applications/accessibility/contrast/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  pname = "contrast";
-> +  version = "0.0.2";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "gitlab.gnome.org";
-> +    group = "World";
-> +    owner = "design";
-> +    repo = "contrast";
+Approved.
 
-`repo = pname;`?
+Reviewed-by: bkchr <bkchr@users.noreply.github.com>
