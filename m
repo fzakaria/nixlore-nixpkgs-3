@@ -1,28 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mautrix: unify bridge modules
-Date: Mon, 14 Dec 2026 07:53:14 +0000
-Message-ID: <581772.rc4909777103@nixpkgs.nixlore.dev>
-In-Reply-To: <581772.rc4898536294@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev> <581772.rc4898536294@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_doc:_replaced_outdated_config_reference_`build-use-?= =?utf-8?q?sandbox`_with_`san=E2=80=A6?=
+Date: Wed, 18 Sep 2019 22:28:47 +0000
+Message-ID: <69056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#discussion_r4909777103
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69056
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/mautrix/discord.nix b/nixos/modules/services/matrix/mautrix/discord.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  lib,
-> +  pkgs,
-> +  ...
-> +}:
-> +let
-> +  common = import ./common.nix { inherit lib pkgs; };
-> +in
-> +common.mkBridge {
+Replaced outdated config reference `build-use-sandbox` with `sandbox`.
 
-Good point, done: each bridge module is now a plain module that imports mkBridge, so it's clear where to add bridge-specific options or config.
-I updated mautrix.md to match.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69056
+base-commit: e79d20c16e1bfc7b0d59f7ebca7b930dc529db63
