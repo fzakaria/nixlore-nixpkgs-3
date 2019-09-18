@@ -1,15 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/icons: match XCURSOR_PATH spec
-Date: Wed, 18 Sep 2019 15:53:15 +0000
-Message-ID: <69031.c532748605@nixpkgs.nixlore.dev>
-In-Reply-To: <69031@nixpkgs.nixlore.dev>
-References: <69031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc: revert "compile with DWARF support by default"
+Date: Wed, 18 Sep 2019 15:53:22 +0000
+Message-ID: <69032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69031#issuecomment-532748605
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69032
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have [`libXcursor 1.2.0`](https://gitlab.freedesktop.org/xorg/lib/libxcursor/commits/libXcursor-1.2.0) which has the aforementioned commit. Though it doesn't change much since gtk already prefers `XDG_DATA_HOME/icons`.
+This reverts commits 2021578686790d2c733eb1fa9c2034826996b176 and
+f4316473d94e0e5eff2736bd24dc802e09752771 from PR #68362.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/69023.
+
+I'm running tests builds right now to verify that this change actually fixes the issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69032
+base-commit: 760b677c19ba6b1e6988e72c912270a561516939
