@@ -1,112 +1,90 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/26] pantheon.sideload: init at 1.0.0
-Date: Wed, 18 Sep 2019 22:10:31 +0000
-Message-ID: <69052.patch.03b61c02db80@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/26] vala-lint: init at 2019-10-11
+Date: Wed, 18 Sep 2019 22:10:32 +0000
+Message-ID: <69052.patch.7a4ea26f2e31@nixpkgs.nixlore.dev>
 In-Reply-To: <69052@nixpkgs.nixlore.dev>
 References: <69052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/03b61c02db8091f376eefea837bb60572920aab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052/commits/7a4ea26f2e313674af7730f7a01a7426c626d637
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/sideload/default.nix        | 73 +++++++++++++++++++
- pkgs/desktops/pantheon/default.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/desktops/pantheon/apps/sideload/default.nix
+ pkgs/development/tools/vala-lint/default.nix | 51 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/tools/vala-lint/default.nix
 
-diff --git a/pkgs/desktops/pantheon/apps/sideload/default.nix b/pkgs/desktops/pantheon/apps/sideload/default.nix
+diff --git a/pkgs/development/tools/vala-lint/default.nix b/pkgs/development/tools/vala-lint/default.nix
 new file mode 100644
-index 000000000000..1fcd486263bd
+index 000000000000..92fb6ebcc682
 --- /dev/null
-+++ b/pkgs/desktops/pantheon/apps/sideload/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/tools/vala-lint/default.nix
+@@ -0,0 +1,51 @@
 +{ stdenv
-+, desktop-file-utils
-+, elementary-gtk-theme
-+, elementary-icon-theme
 +, fetchFromGitHub
-+, flatpak
-+, gettext
 +, glib
-+, granite
-+, gtk3
-+, libgee
 +, meson
 +, ninja
 +, pantheon
 +, pkgconfig
-+, python3
 +, vala
-+, libxml2
++, gettext
 +, wrapGAppsHook
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "sideload";
-+  version = "1.0.0";
++  pname = "vala-lint-unstable";
++  version = "2019-10-11";
 +
 +  src = fetchFromGitHub {
-+    owner = "elementary";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1qi4wm773bf1szi5a77g9lxjn305v1m85j4nb6il9q4qlh9b1cs5";
-+  };
-+
-+  passthru = {
-+    updateScript = pantheon.updateScript {
-+      repoName = pname;
-+    };
++    owner = "vala-lang";
++    repo = "vala-lint";
++    rev = "a077bbec30dea128616a23583ce3f8364ff2ef11";
++    sha256 = "0w0rmaj4v42wc4vq2lfjnj6airag5ahv6522xkw3j1nmccxq3s72";
 +  };
 +
 +  nativeBuildInputs = [
-+    desktop-file-utils
 +    gettext
 +    meson
 +    ninja
 +    pkgconfig
-+    python3
 +    vala
 +    wrapGAppsHook
 +  ];
 +
 +  buildInputs = [
-+    elementary-gtk-theme
-+    elementary-icon-theme
-+    flatpak
 +    glib
-+    granite
-+    gtk3
-+    libgee
-+    libxml2
 +  ];
 +
-+  postPatch = ''
-+    chmod +x meson/post_install.py
-+    patchShebangs meson/post_install.py
-+  '';
++  # See https://github.com/vala-lang/vala-lint/issues/133
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/elementary/sideload;
-+    description = "Flatpak installer, designed for elementary OS";
-+    license = licenses.gpl3Plus;
++    homepage = https://github.com/vala-lang/vala-lint;
++    description = "Check Vala code files for code-style errors";
++    longDescription = ''
++      Small command line tool and library for checking Vala code files for code-style errors.
++      Based on the elementary Code-Style guidelines.
++    '';
++    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
 +    maintainers = pantheon.maintainers;
 +  };
 +}
-diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index a30cba7af70c..154dba5999f4 100644
---- a/pkgs/desktops/pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/default.nix
-@@ -90,6 +90,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fa7b00f7a193..b2b1bb668a8f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8644,6 +8644,8 @@ in
  
-   elementary-videos = callPackage ./apps/elementary-videos { };
+   vlang = callPackage ../development/compilers/vlang { };
  
-+  sideload = callPackage ./apps/sideload { };
++  vala-lint = callPackage ../development/tools/vala-lint { };
 +
-   #### DESKTOP
- 
-   elementary-default-settings = callPackage ./desktop/elementary-default-settings { };
+   inherit (callPackage ../development/compilers/vala { })
+     vala_0_36
+     vala_0_40
