@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: 1.30.1 -> 1.32.0
-Date: Wed, 18 Sep 2019 15:51:04 +0000
-Message-ID: <68748.merged.1568821864@nixpkgs.nixlore.dev>
-In-Reply-To: <68748@nixpkgs.nixlore.dev>
-References: <68748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/icons: match XCURSOR_PATH spec
+Date: Wed, 18 Sep 2019 15:53:15 +0000
+Message-ID: <69031.c532748605@nixpkgs.nixlore.dev>
+In-Reply-To: <69031@nixpkgs.nixlore.dev>
+References: <69031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68748
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69031#issuecomment-532748605
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f0b80242da113a21ed5040d34468afe5ccfe65fa.
+We have [`libXcursor 1.2.0`](https://gitlab.freedesktop.org/xorg/lib/libxcursor/commits/libXcursor-1.2.0) which has the aforementioned commit. Though it doesn't change much since gtk already prefers `XDG_DATA_HOME/icons`.
