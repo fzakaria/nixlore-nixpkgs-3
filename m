@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contrast: init at 0.0.2
-Date: Wed, 18 Sep 2019 19:04:17 +0000
-Message-ID: <69030.rc325843806@nixpkgs.nixlore.dev>
-In-Reply-To: <69030.rc325841615@nixpkgs.nixlore.dev>
-References: <69030@nixpkgs.nixlore.dev> <69030.rc325841615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: fix build with clang
+Date: Wed, 18 Sep 2019 19:06:53 +0000
+Message-ID: <69006.r290138852@nixpkgs.nixlore.dev>
+In-Reply-To: <69006@nixpkgs.nixlore.dev>
+References: <69006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69030#discussion_r325843806
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69006#pullrequestreview-290138852
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/accessibility/contrast/default.nix b/pkgs/applications/accessibility/contrast/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  buildInputs = [
-> +    cairo
-> +    dbus
-> +    glib
-> +    gtk3
-> +    libhandy
-> +    pango
-> +  ];
+Approved.
 
-This will no longer be necessary with https://github.com/NixOS/nixpkgs/pull/68552.
+It seems ofBorg is not running the builds... Well, I trust you it runs on darwin.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
