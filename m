@@ -1,59 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqalculate,qalculate-gtk: 3.3.0 -> 3.4.0
-Date: Wed, 18 Sep 2019 22:09:22 +0000
-Message-ID: <69051.patch.6429696f43ef@nixpkgs.nixlore.dev>
-In-Reply-To: <69051@nixpkgs.nixlore.dev>
-References: <69051@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] Pantheon 5.1
+Date: Wed, 18 Sep 2019 22:10:17 +0000
+Message-ID: <69052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69051/commits/6429696f43ef261ecffef590fb51461c4075efbc
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 4 ++--
- pkgs/development/libraries/libqalculate/default.nix      | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Mostly waiting on some tasks in https://github.com/orgs/elementary/projects/54
+such as the `wingpanel-indicator-datetime` release so it can use the new AccountsService extension.
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index b4d82b9583c4..d0625201a37d 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qalculate-gtk";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-gtk";
-     rev = "v${version}";
--    sha256 = "1z2d32dcvdd66114j3km58xfk80hc5rd0zrh2fgz1azv8r4cqq1b";
-+    sha256 = "11q9f4p67ckbxd962jchgmwqnbp7v9ghix88c5hn3vaxvgwiw5hl";
-   };
- 
-   patchPhase = ''
-diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
-index 1b73af7037b6..894907c23fc8 100644
---- a/pkgs/development/libraries/libqalculate/default.nix
-+++ b/pkgs/development/libraries/libqalculate/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libqalculate";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "libqalculate";
-     rev = "v${version}";
--    sha256 = "1qgsngi9z1sr6pzgcq6kgng62arpc5xn2ai1ks69myzzmgwk8adp";
-+    sha256 = "046fi8cqfqh0ila3kc4sg75yvg24wmghlja2fmhkj96fjjfkzsss";
-   };
- 
-   outputs = [ "out" "dev" "doc" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69052
+base-commit: 88e69097fa12e1d197225287f882886f3d62b988
