@@ -1,26 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Flake support
-Date: Thu, 19 Sep 2019 17:10:34 +0000
-Message-ID: <68897.c533224354@nixpkgs.nixlore.dev>
-In-Reply-To: <68897@nixpkgs.nixlore.dev>
-References: <68897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Touchups for nixos/xfce4-14 for 19.09
+Date: Thu, 19 Sep 2019 17:25:03 +0000
+Message-ID: <68983.merged.1568913903@nixpkgs.nixlore.dev>
+In-Reply-To: <68983@nixpkgs.nixlore.dev>
+References: <68983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#issuecomment-533224354
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68983
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp Well, you already don't need `nixos-rebuild` since you can build the top-level system derivation and then run its switch-to-configuration script, e.g.
-```
-$ nix build .:nixosConfigurations.vyr.config.system.build.toplevel
-$ ./result/bin/switch-to-configuration test
-```
-which is just what `nixos-rebuild` does.
-
-Edit: or indeed
-```
-$ nix run .:nixosConfigurations.vyr.config.system.build.toplevel -c switch-to-configuration test
-```
-as you suggested.
+Merged into master as 1e6f4fb2bcb742b18bf526a945be18a0c0ecac07.
