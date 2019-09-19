@@ -1,27 +1,28 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
-Date: Thu, 19 Sep 2019 13:35:42 +0000
-Message-ID: <69088.c533133624@nixpkgs.nixlore.dev>
-In-Reply-To: <69088@nixpkgs.nixlore.dev>
-References: <69088@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2019 13:38:24 +0000
+Message-ID: <69088.rc326178634@nixpkgs.nixlore.dev>
+In-Reply-To: <69088.patch.485adfa7bdd8@nixpkgs.nixlore.dev>
+References: <69088@nixpkgs.nixlore.dev> <69088.patch.485adfa7bdd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#issuecomment-533133624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326178634
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2798,6 +2798,11 @@
+>      githubId = 26877687;
+>      name = "Yurii Izorkin";
+>    };
+> +  jacg = {
+> +    name = "Jacek Generowicz";
+> +    email = "jacg@my-post-office.net";
+> +    github = "jacg"
+
+```suggestion
+    githubId = 2570854;
 ```
-Traceback (most recent call last):
-  File "/nix/store/7hp7vaai1lxmrfmf0hrz078sjnzqgk72-webmacs-0.8/bin/.webmacs-wrapped", line 7, in <module>
-    from webmacs.main import main
-  File "/nix/store/7hp7vaai1lxmrfmf0hrz078sjnzqgk72-webmacs-0.8/lib/python3.7/site-packages/webmacs/main.py", line 27, in <module>
-    from .ipc import IpcServer
-  File "/nix/store/7hp7vaai1lxmrfmf0hrz078sjnzqgk72-webmacs-0.8/lib/python3.7/site-packages/webmacs/ipc.py", line 23, in <module>
-    from . import version
-  File "/nix/store/7hp7vaai1lxmrfmf0hrz078sjnzqgk72-webmacs-0.8/lib/python3.7/site-packages/webmacs/version.py", line 25, in <module>
-    from PyQt5.QtWebEngineWidgets import QWebEngineProfile
-ModuleNotFoundError: No module named 'PyQt5.QtWebEngineWidgets'
-```
-any ideas?
+I should have been more specific
