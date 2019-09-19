@@ -1,42 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] piper: 0.2.903 -> 0.3
-Date: Thu, 19 Sep 2019 20:42:06 +0000
-Message-ID: <69120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] piper: temporarily propagate gobject-introspection
+Date: Thu, 19 Sep 2019 20:42:07 +0000
+Message-ID: <69120.patch.fb9b7446ee0f@nixpkgs.nixlore.dev>
+In-Reply-To: <69120@nixpkgs.nixlore.dev>
+References: <69120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69120/commits/fb9b7446ee0f2e57e6819982121ac01fa15d9601
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+On startup piper would be unable to find Pango:
+> ImportError: Typelib file for namespace 'Pango', version '1.0' not found
 
-New upstream release.
-Piper 0.3 requires libratbag 0.10, so don't merge before #69119.
-
-Also fix GI Import error by propagating gobject-introspection as a workaround for #56943.
-Please backport https://github.com/NixOS/nixpkgs/pull/69120/commits/fb9b7446ee0f2e57e6819982121ac01fa15d9601 to 19.09, as
-it fixes the ImportError there as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mvnetbiz
-
+Workaround for #56943
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69120
-base-commit: d8e35fdbf97e8e1295f6dbe6f3a9403d8adff188
+ pkgs/os-specific/linux/piper/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/piper/default.nix b/pkgs/os-specific/linux/piper/default.nix
+index e177b284bbda..be3a5612a297 100644
+--- a/pkgs/os-specific/linux/piper/default.nix
++++ b/pkgs/os-specific/linux/piper/default.nix
+@@ -16,8 +16,12 @@ python3.pkgs.buildPythonApplication rec {
+   };
+ 
+   nativeBuildInputs = [ meson ninja gettext pkgconfig wrapGAppsHook desktop-file-utils appstream-glib gobject-introspection ];
+-  buildInputs = [ gtk3 glib gnome3.adwaita-icon-theme python3 ];
+-  propagatedBuildInputs = with python3.pkgs; [ lxml evdev pygobject3 ];
++  buildInputs = [
++    gtk3 glib gnome3.adwaita-icon-theme python3
++  ];
++  propagatedBuildInputs = with python3.pkgs; [ lxml evdev pygobject3 ] ++ [
++    gobject-introspection # fixes https://github.com/NixOS/nixpkgs/issues/56943 for now
++  ];
+ 
+   postPatch = ''
+     chmod +x meson_install.sh # patchShebangs requires executable file
