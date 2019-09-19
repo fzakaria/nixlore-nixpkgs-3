@@ -1,31 +1,33 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] netbeans: changed hompage url to netbeans space hosted on apache network
-Date: Thu, 19 Sep 2019 23:45:38 +0000
-Message-ID: <69124.patch.1aef41c87697@nixpkgs.nixlore.dev>
-In-Reply-To: <69124@nixpkgs.nixlore.dev>
-References: <69124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mattermost: 5.9.0 -> 5.15.0
+Date: Thu, 19 Sep 2019 23:50:47 +0000
+Message-ID: <69125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69124/commits/1aef41c87697a29cd43d8e936c6726a0d492244f
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69125
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/netbeans/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
-index 0b557a216841..38b92151b29f 100644
---- a/pkgs/applications/editors/netbeans/default.nix
-+++ b/pkgs/applications/editors/netbeans/default.nix
-@@ -58,7 +58,7 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "An integrated development environment for Java, C, C++ and PHP";
--    homepage = "https://netbeans.org/";
-+    homepage = "https://netbeans.apache.org/";
-     license = stdenv.lib.licenses.asl20;
-     maintainers = with stdenv.lib.maintainers; [ sander rszibele ];
-     platforms = stdenv.lib.platforms.unix;
+Software update
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69125
+base-commit: 999acbf7a6a3a0013669112cecc7427c2c9eef74
