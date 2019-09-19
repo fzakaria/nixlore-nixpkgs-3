@@ -1,29 +1,28 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Ambrevar" <Ambrevar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add cri-o service to modules
-Date: Thu, 19 Sep 2019 16:03:37 +0000
-Message-ID: <68153.rc326258062@nixpkgs.nixlore.dev>
-In-Reply-To: <68153.rc326242219@nixpkgs.nixlore.dev>
-References: <68153@nixpkgs.nixlore.dev> <68153.rc326242219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add the browser `next`
+Date: Thu, 19 Sep 2019 16:06:15 +0000
+Message-ID: <68453.c533200666@nixpkgs.nixlore.dev>
+In-Reply-To: <68453@nixpkgs.nixlore.dev>
+References: <68453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68153#discussion_r326258062
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-533200666
+X-GitHub-Login: Ambrevar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +      [crio.runtime]
-> +      conmon = "${pkgs.conmon}/bin/conmon"
-> +      log_level = "${cfg.logLevel}"
-> +      manage_network_ns_lifecycle = true
-> +    '';
-> +    environment.etc."containers/policy.json".text = ''
-> +      {"default": [{"type": "insecureAcceptAnything"}]}
+No you don't need init.lisp.
 
-Thanks for pointing that out, since I think it is important. For now I would leave it as it is, see the documentation here: https://github.com/containers/image/blob/master/docs/containers-policy.json.5.md#insecureacceptanything
+If you can display the minibuffer, then webkitgtk is working (the
+minibuffer is a webview).
 
-What do you think?
+Just got a hunch: try browsing http://imdb.com (not HTTPS).
+I can think of 2 possible issues:
+
+- The 'Cannot create EGL window surface: EGL_BAD_MATCH' hints that
+  hardware acceleration is failing on your hardware.  You'll probably
+  have the same issue with other browsers like Epiphany.  Which video
+  driver do you have?
+
+- An HTTPS issue (although this should print "Unacceptable TLS certificate).
