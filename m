@@ -1,15 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_doc:_replaced_outdated_config_reference_`build-?= =?utf-8?q?use-sandbox`_with_`san=E2=80=A6?=
-Date: Thu, 19 Sep 2019 14:44:09 +0000
-Message-ID: <69056.merged.1568904249@nixpkgs.nixlore.dev>
-In-Reply-To: <69056@nixpkgs.nixlore.dev>
-References: <69056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] video-transcoding: init at 0.25.2
+Date: Thu, 19 Sep 2019 14:47:04 +0000
+Message-ID: <69102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69056
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69102
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ff8b675e0c2730e54f95d232a93e5b01813f389.
+###### Motivation for this change
+
+Adds [video_transcoding](https://github.com/donmelton/video_transcoding), a set of Ruby scripts that provide a simplified interface to (and reasonable defaults for) handbrake-cli, ffmpeg, and other tools.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69102
+base-commit: 6ff8b675e0c2730e54f95d232a93e5b01813f389
