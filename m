@@ -1,19 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sdier" <sdier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix libcanberra-gtk{2,3} on Darwin
-Date: Thu, 19 Sep 2019 21:05:39 +0000
-Message-ID: <69111.r290843147@nixpkgs.nixlore.dev>
-In-Reply-To: <69111@nixpkgs.nixlore.dev>
-References: <69111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duplicity: Add backblaze-b2 as a build input to duplicity
+Date: Thu, 19 Sep 2019 21:35:19 +0000
+Message-ID: <69121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69111#pullrequestreview-290843147
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69121
+X-GitHub-Login: sdier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Add backblaze b2 support to duplicity.
 
-I guess we have no other option since it hard depends on X even on Mac.
+###### Things done
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69121
+base-commit: d8e35fdbf97e8e1295f6dbe6f3a9403d8adff188
