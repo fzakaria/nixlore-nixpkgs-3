@@ -1,28 +1,35 @@
 From: "Luc Tielen" <luc.tielen@kabisa.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/25] haskell.packages.ghc881.vault: avoid build issue with docs
-Date: Thu, 19 Sep 2019 10:32:11 +0000
-Message-ID: <69087.patch.d0a1d7343877@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/25] haskell.packages.ghc881.hedgehog: fix build issue
+Date: Thu, 19 Sep 2019 10:32:12 +0000
+Message-ID: <69087.patch.c120b6957cce@nixpkgs.nixlore.dev>
 In-Reply-To: <69087@nixpkgs.nixlore.dev>
 References: <69087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/d0a1d73438778a9c2d7f36a6e83b8158c9a91ae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/c120b6957cce1b608528d7380547bb8e6c8080a7
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../development/haskell-modules/configuration-ghc-8.8.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index e6f5a8c1f5ca..aad21b5817a6 100644
+index aad21b5817a6..29be9b9c6fde 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -159,4 +159,5 @@ self: super: {
-     sha256 = "0a3159rnaw6shjzdm46799crd4pxh33s23qy51xa7z6nv5q8wsb5";
+@@ -94,9 +94,9 @@ self: super: {
+     sha256 = "0l8x0pbsn18fj5ak5q0g5rva4xw1s9yc4d86a1pfyaz467b9i5a4";
    });
-   tls = self.tls_1_5_1;
-+  vault = dontHaddock super.vault;
- }
+   happy = super.happy;
+-  hedgehog = appendPatch super.hedgehog (pkgs.fetchpatch {
+-    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hedgehog-0.6.1.patch";
+-    sha256 = "04xwznd3lfgracfz68ls6vfm19rhq8fb74r6ii0grpv6cx4rr21i";
++  hedgehog = appendPatch (doJailbreak super.hedgehog) (pkgs.fetchpatch {
++    url = "https://gitlab.haskell.org/ghc/head.hackage/raw/master/patches/hedgehog-1.0.patch";
++    sha256 = "16gadh1hb74jqvzc9c893sffb1y2vjglblyrqjwp7xfhccq7g8yw";
+   });
+   easytest = self.easytest_0_3;
+   regex-tdfa = appendPatch super.regex-tdfa (pkgs.fetchpatch {
