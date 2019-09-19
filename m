@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntopng: Add patch needed to build with newer libpcap
-Date: Thu, 19 Sep 2019 13:34:42 +0000
-Message-ID: <69096.merged.1568900082@nixpkgs.nixlore.dev>
-In-Reply-To: <69096@nixpkgs.nixlore.dev>
-References: <69096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
+Date: Thu, 19 Sep 2019 13:35:42 +0000
+Message-ID: <69088.c533133624@nixpkgs.nixlore.dev>
+In-Reply-To: <69088@nixpkgs.nixlore.dev>
+References: <69088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69096
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#issuecomment-533133624
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as d0c0f0d737a5ca88211faf3791eb70654ed57f7f.
+```
+Traceback (most recent call last):
+  File "/nix/store/7hp7vaai1lxmrfmf0hrz078sjnzqgk72-webmacs-0.8/bin/.webmacs-wrapped", line 7, in <module>
+    from webmacs.main import main
+  File "/nix/store/7hp7vaai1lxmrfmf0hrz078sjnzqgk72-webmacs-0.8/lib/python3.7/site-packages/webmacs/main.py", line 27, in <module>
+    from .ipc import IpcServer
+  File "/nix/store/7hp7vaai1lxmrfmf0hrz078sjnzqgk72-webmacs-0.8/lib/python3.7/site-packages/webmacs/ipc.py", line 23, in <module>
+    from . import version
+  File "/nix/store/7hp7vaai1lxmrfmf0hrz078sjnzqgk72-webmacs-0.8/lib/python3.7/site-packages/webmacs/version.py", line 25, in <module>
+    from PyQt5.QtWebEngineWidgets import QWebEngineProfile
+ModuleNotFoundError: No module named 'PyQt5.QtWebEngineWidgets'
+```
+any ideas?
