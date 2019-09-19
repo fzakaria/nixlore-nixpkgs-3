@@ -1,17 +1,19 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.sanic: 19.3.1 -> 19.6.3 (and fix websockets and other issues)
-Date: Thu, 19 Sep 2019 14:09:37 +0000
-Message-ID: <68321.r290595268@nixpkgs.nixlore.dev>
-In-Reply-To: <68321@nixpkgs.nixlore.dev>
-References: <68321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gtk3.setupHook: clear icon-theme.cache in preFixup
+Date: Thu, 19 Sep 2019 14:38:01 +0000
+Message-ID: <68552.r290617342@nixpkgs.nixlore.dev>
+In-Reply-To: <68552@nixpkgs.nixlore.dev>
+References: <68552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68321#pullrequestreview-290595268
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#pullrequestreview-290617342
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wd15 <wd15@users.noreply.github.com>
+Changes to `breeze-icons` look good to me!
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
