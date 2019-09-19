@@ -1,52 +1,64 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] qtbase: Create .qmake.stash if missing
-Date: Thu, 19 Sep 2019 10:07:53 +0000
-Message-ID: <69086.patch.e4e34190966c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] qmake-hook.sh: qmakeFlags is an array
+Date: Thu, 19 Sep 2019 10:07:54 +0000
+Message-ID: <69086.patch.bddca5a91a82@nixpkgs.nixlore.dev>
 In-Reply-To: <69086@nixpkgs.nixlore.dev>
 References: <69086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69086/commits/e4e34190966c401d5f3784a704e3a266d0419231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69086/commits/bddca5a91a82197596ab69dad374e8251edd6d00
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../libraries/qt-5/hooks/qmake-hook.sh        | 27 +++++++++++++------
+ .../qt-5/hooks/qttools-setup-hook.sh          |  2 +-
+ 2 files changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index 362058736b0b..b09ceaf056c7 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -32,7 +32,7 @@ assert withGtk3 -> gtk3 != null;
- let
-   compareVersion = v: builtins.compareVersions version v;
-   qmakeCacheName =
--    if compareVersion "5.12.4" >= 0 then ".qmake.stash" else ".qmake.cache";
-+    if compareVersion "5.12.4" < 0 then ".qmake.cache" else ".qmake.stash";
- in
+diff --git a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
+index eef2c7d24dfc..f6d332f29ba8 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
+@@ -1,14 +1,25 @@
++qmakeFlags=( $qmakeFlags )
++
++qmakePrePhase() {
++    qmakeFlags=( \
++        "PREFIX=$out" \
++        "NIX_OUTPUT_OUT=$out" \
++        "NIX_OUTPUT_DEV=${!outputDev}" \
++        "NIX_OUTPUT_BIN=${!outputBin}" \
++        "NIX_OUTPUT_DOC=${!outputDev}/${qtDocPrefix:?}" \
++        "NIX_OUTPUT_QML=${!outputBin}/${qtQmlPrefix:?}" \
++        "NIX_OUTPUT_PLUGIN=${!outputBin}/${qtPluginPrefix:?}" \
++        "${qmakeFlags[@]}" \
++    )
++}
++prePhases+=" qmakePrePhase"
++
+ qmakeConfigurePhase() {
+     runHook preConfigure
  
- stdenv.mkDerivation {
-@@ -49,7 +49,7 @@ stdenv.mkDerivation {
+-    qmake PREFIX=$out \
+-          NIX_OUTPUT_OUT=$out \
+-          NIX_OUTPUT_DEV=${!outputDev} \
+-          NIX_OUTPUT_BIN=${!outputBin} \
+-          NIX_OUTPUT_DOC=${!outputDev}/${qtDocPrefix:?} \
+-          NIX_OUTPUT_QML=${!outputBin}/${qtQmlPrefix:?} \
+-          NIX_OUTPUT_PLUGIN=${!outputBin}/${qtPluginPrefix:?} \
+-          $qmakeFlags
++    echo "QMAKEPATH=$QMAKEPATH"
++    echo qmake "${qmakeFlags[@]}"
++    qmake "${qmakeFlags[@]}"
  
-       # Image formats
-       libjpeg libpng libtiff
--      (if compareVersion "5.9.0" >= 0 then pcre2 else pcre16)
-+      (if compareVersion "5.9.0" < 0 then pcre16 else pcre2)
-     ]
-     ++ (
-       if stdenv.isDarwin
-@@ -179,8 +179,10 @@ stdenv.mkDerivation {
-   postConfigure = ''
-     qmakeCacheInjectNixOutputs() {
-         local cache="$1/${qmakeCacheName}"
--        if ! [ -f "$cache" ]; then return; fi
-         echo "qmakeCacheInjectNixOutputs: $cache"
-+        if ! [ -f "$cache" ]; then
-+            echo >&2 "qmakeCacheInjectNixOutputs: WARNING: $cache does not exist"
-+        fi
-         cat >>"$cache" <<EOF
-     NIX_OUTPUT_BIN = $bin
-     NIX_OUTPUT_DEV = $dev
+     if ! [[ -v enableParallelBuilding ]]; then
+         enableParallelBuilding=1
+diff --git a/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
+index b09cf5f46c9c..c320a7974471 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
+@@ -1 +1 @@
+-qmakeFlags="$qmakeFlags${qmakeFlags:+ }QMAKE_LRELEASE=@dev@/bin/lrelease"
++qmakeFlags+=( "QMAKE_LRELEASE=@dev@/bin/lrelease" )
