@@ -1,27 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djview: adopt, upd {descriptions, to qt5}, add features
-Date: Thu, 19 Sep 2019 11:47:24 +0000
-Message-ID: <69061.rc326130094@nixpkgs.nixlore.dev>
-In-Reply-To: <69061.rc325993806@nixpkgs.nixlore.dev>
-References: <69061@nixpkgs.nixlore.dev> <69061.rc325993806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving_yojson: 3.3 -> 3.5.1
+Date: Thu, 19 Sep 2019 11:47:25 +0000
+Message-ID: <69089.merged.1568893645@nixpkgs.nixlore.dev>
+In-Reply-To: <69089@nixpkgs.nixlore.dev>
+References: <69089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69061#discussion_r326130094
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69089
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/djview/default.nix b/pkgs/applications/graphics/djview/default.nix
-> @@ -13,18 +13,47 @@ stdenv.mkDerivation rec {
-> [...]
-> +
->    passthru = {
->      mozillaPlugin = "/lib/mozilla/plugins";
->    };
->  
->    meta = with stdenv.lib; {
-> +    description = "A portable DjVu viewer (Qt5) and browser (nsdejavu) plugin";
->      homepage = http://djvu.sourceforge.net/djview4.html;
-
-Done.
+Merged into master as 4e626be87de81fb20a30853a38736be7f0ed4fcd.
