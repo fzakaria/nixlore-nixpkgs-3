@@ -1,38 +1,38 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mosquitto: 1.6.5 -> 1.6.6
-Date: Thu, 19 Sep 2019 00:54:58 +0000
-Message-ID: <69064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mosquitto: 1.6.5 -> 1.6.6
+Date: Thu, 19 Sep 2019 00:54:59 +0000
+Message-ID: <69064.patch.6605fffa17ed@nixpkgs.nixlore.dev>
+In-Reply-To: <69064@nixpkgs.nixlore.dev>
+References: <69064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69064/commits/6605fffa17ed224d9ccbd1d4148fd9484d0064dc
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Closes #69017. Needs backporting to 19.09.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-Thanks @ralight.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69064
-base-commit: 2c906666e54c9f050b4a25142b4ff0e73c9b7dcc
+ pkgs/servers/mqtt/mosquitto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
+index 5a5342b91d31..5ecf34282d7c 100644
+--- a/pkgs/servers/mqtt/mosquitto/default.nix
++++ b/pkgs/servers/mqtt/mosquitto/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mosquitto";
+-  version = "1.6.5";
++  version = "1.6.6";
+ 
+   src = fetchFromGitHub {
+     owner  = "eclipse";
+     repo   = "mosquitto";
+     rev    = "v${version}";
+-    sha256 = "0scgsi3rvs9s8vxv4r7d5d9ixbsfg4dwnjcy6zxwdz9dfn8qnngj";
++    sha256 = "01a1vf0rgncmhk7v9vnj4gdx0j8jfiy95f2hr4iwqdch7jy5q367";
+   };
+ 
+   postPatch = ''
