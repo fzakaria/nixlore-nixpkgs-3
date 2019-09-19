@@ -1,28 +1,29 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
-Date: Thu, 19 Sep 2019 13:38:24 +0000
-Message-ID: <69088.rc326178634@nixpkgs.nixlore.dev>
-In-Reply-To: <69088.patch.485adfa7bdd8@nixpkgs.nixlore.dev>
-References: <69088@nixpkgs.nixlore.dev> <69088.patch.485adfa7bdd8@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2019 13:38:56 +0000
+Message-ID: <69088.rc326178928@nixpkgs.nixlore.dev>
+In-Reply-To: <69088.patch.bcecdd5822c3@nixpkgs.nixlore.dev>
+References: <69088@nixpkgs.nixlore.dev> <69088.patch.bcecdd5822c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326178634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326178928
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2798,6 +2798,11 @@
->      githubId = 26877687;
->      name = "Yurii Izorkin";
->    };
-> +  jacg = {
-> +    name = "Jacek Generowicz";
-> +    email = "jacg@my-post-office.net";
-> +    github = "jacg"
+> diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    repo   = "webmacs";
+> +    rev    = "d692ae8c2bf82cce854f34cb3d762932fe7fdc8b";
+> +    fetchSubmodules = true;
+> +    sha256 = "1hzb9341hybgrqcy1w20hshm6xaiby4wbjpjkigf4zq389407368";
+> +  };
+> +
+> +  propagatedBuildInputs = with python3Packages; [
+> +    python3Packages.pyqt5_with_qtwebkit
 
 ```suggestion
-    githubId = 2570854;
+    pyqt5_with_qtwebkit
 ```
-I should have been more specific
