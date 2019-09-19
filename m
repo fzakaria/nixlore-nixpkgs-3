@@ -1,49 +1,43 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtcreator: use Qt mkDerivation
-Date: Thu, 19 Sep 2019 08:11:05 +0000
-Message-ID: <69082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtcreator: use Qt mkDerivation
+Date: Thu, 19 Sep 2019 08:11:06 +0000
+Message-ID: <69082.patch.c3b6ee9aab1b@nixpkgs.nixlore.dev>
+In-Reply-To: <69082@nixpkgs.nixlore.dev>
+References: <69082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69082/commits/c3b6ee9aab1b5525de090da64b5bb51f732df1be
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix runtime error:
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-```
-
-References #65399.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```bash
-$ nix path-info -Sh /nix/store/3j51l64vmpldw7rmz82wnbw6yirk8pd9-qtcreator-4.9.1
-/nix/store/3j51l64vmpldw7rmz82wnbw6yirk8pd9-qtcreator-4.9.1	   1.6G
-$ nix path-info -Sh /nix/store/8nfkfnzh6nk5223imr31fbylzc7hbpxk-qtcreator-4.9.1
-/nix/store/8nfkfnzh6nk5223imr31fbylzc7hbpxk-qtcreator-4.9.1	   1.7G
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @akaWolf
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69082
-base-commit: b9ba391469f548c83984b9aa10678a7f11fc9362
+ pkgs/development/tools/qtcreator/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+index c8f7ccb18d59..7e592bf060ab 100644
+--- a/pkgs/development/tools/qtcreator/default.nix
++++ b/pkgs/development/tools/qtcreator/default.nix
+@@ -1,9 +1,9 @@
+-{ stdenv, fetchurl, fetchgit, fetchpatch, makeWrapper
++{ mkDerivation, lib, fetchurl, fetchgit, fetchpatch
+ , qtbase, qtquickcontrols, qtscript, qtdeclarative, qmake, llvmPackages_8
+ , withDocumentation ? false
+ }:
+ 
+-with stdenv.lib;
++with lib;
+ 
+ let
+   baseVersion = "4.9";
+@@ -21,7 +21,7 @@ let
+   });
+ in
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "qtcreator";
+   version = "${baseVersion}.${revision}";
+ 
