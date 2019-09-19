@@ -1,35 +1,37 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/jormungandr: moving to a new section topics_of_interest
-Date: Thu, 19 Sep 2019 08:53:27 +0000
-Message-ID: <69083.patch.0358bc174b17@nixpkgs.nixlore.dev>
-In-Reply-To: <69083@nixpkgs.nixlore.dev>
-References: <69083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osmid: init at 0.6.8
+Date: Thu, 19 Sep 2019 09:05:08 +0000
+Message-ID: <69084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69083/commits/0358bc174b17aeaadfd7cc5c073c18b0b1ccf6e0
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69084
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/jormungandr.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/jormungandr.nix b/nixos/modules/services/networking/jormungandr.nix
-index 85e804d6cf25..152cceb4bf91 100644
---- a/nixos/modules/services/networking/jormungandr.nix
-+++ b/nixos/modules/services/networking/jormungandr.nix
-@@ -14,8 +14,10 @@ let
-     storage = dataDir;
-     p2p = {
-       public_address = "/ip4/127.0.0.1/tcp/8299";
--      messages = "high";
--      blocks = "high";
-+      topics_of_interest = {
-+        messages = "high";
-+        blocks = "high";
-+      };
-     };
-     rest = {
-       listen = "127.0.0.1:8607";
+Osmid is an optional dependency of Sonic-Pi to communicatie to and from MIDI devices.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69084
+base-commit: 965393309789cba82e863a019eb11e897539f3c7
