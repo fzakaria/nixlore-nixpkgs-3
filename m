@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
-Date: Thu, 19 Sep 2019 14:20:09 +0000
-Message-ID: <69088.rc326201350@nixpkgs.nixlore.dev>
-In-Reply-To: <69088.patch.bcecdd5822c3@nixpkgs.nixlore.dev>
-References: <69088@nixpkgs.nixlore.dev> <69088.patch.bcecdd5822c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xterm: Set default to xserver.enable
+Date: Thu, 19 Sep 2019 14:22:29 +0000
+Message-ID: <69093.c533153835@nixpkgs.nixlore.dev>
+In-Reply-To: <69093@nixpkgs.nixlore.dev>
+References: <69093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326201350
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69093#issuecomment-533153835
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "webmacs";
-> +  version = "0.8";
-> +
-> +  src = fetchFromGitHub {
-> +    owner  = "parkouss";
-> +    repo   = "webmacs";
-> +    rev    = "d692ae8c2bf82cce854f34cb3d762932fe7fdc8b";
-
-You can also just use `rev = version` here
+We may want to just enable xterm on those tests that need it.
