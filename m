@@ -1,37 +1,46 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-tools: 1.15.0 -> 1.16.1
-Date: Thu, 19 Sep 2019 12:54:22 +0000
-Message-ID: <69098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-tools: 1.15.0 -> 1.16.1
+Date: Thu, 19 Sep 2019 12:54:23 +0000
+Message-ID: <69098.patch.10fe9b16b8ab@nixpkgs.nixlore.dev>
+In-Reply-To: <69098@nixpkgs.nixlore.dev>
+References: <69098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69098/commits/10fe9b16b8ab3a4515128969b700b6c0c5cd7022
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Update cri-tools to the latest release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-None
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69098
-base-commit: 50675916d11a7f2155acb05151c78d5f06f6bb6f
+ pkgs/tools/virtualization/cri-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/cri-tools/default.nix b/pkgs/tools/virtualization/cri-tools/default.nix
+index e8e6a76a7a26..f8df49240a5e 100644
+--- a/pkgs/tools/virtualization/cri-tools/default.nix
++++ b/pkgs/tools/virtualization/cri-tools/default.nix
+@@ -2,19 +2,19 @@
+ 
+ buildGoPackage rec {
+   pname = "cri-tools";
+-  version = "1.15.0";
++  version = "1.16.1";
+   src = fetchFromGitHub {
+     owner = "kubernetes-sigs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "03fhddncwqrdyxz43m3bak9dlrsqzibqqja3p94nic4ydk2hry62";
++    sha256 = "1kpbs9dxwhlmqdqrmsqhp03qs4s7dl8b86lkmg066sicdaw433fn";
+   };
+ 
+   goPackagePath = "github.com/kubernetes-sigs/cri-tools";
+ 
+   buildPhase = ''
+     pushd go/src/${goPackagePath}
+-    make
++    make all install BINDIR=$bin/bin
+   '';
+ 
+   meta = with lib; {
