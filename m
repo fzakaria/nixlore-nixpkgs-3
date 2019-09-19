@@ -1,31 +1,21 @@
-From: "babariviere" <babathriviere@gmail.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainer: update email
-Date: Thu, 19 Sep 2019 18:30:32 +0000
-Message-ID: <69114.patch.70299a0a0aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <69114@nixpkgs.nixlore.dev>
-References: <69114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sqldiff: init at 3.33.0
+Date: Thu, 19 Sep 2019 18:40:18 +0000
+Message-ID: <69112.rc326326309@nixpkgs.nixlore.dev>
+In-Reply-To: <69112.patch.6ca39b3e2197@nixpkgs.nixlore.dev>
+References: <69112@nixpkgs.nixlore.dev> <69112.patch.6ca39b3e2197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69114/commits/70299a0a0aa00badca62bdc1b019a2061be79b34
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69112#discussion_r326326309
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+> @@ -0,0 +1,43 @@
+> +{ stdenv, fetchurl, unzip, sqlite, tcl }:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 058561eb624a..3cb0cd3fa99d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -693,7 +693,7 @@
-     name = "Aycan iRiCAN";
-   };
-   babariviere = {
--    email = "babariviere@protonmail.com";
-+    email = "babathriviere@gmail.com";
-     github = "babariviere";
-     githubId = 12128029;
-     name = "babariviere";
+```suggestion
+{ stdenv, fetchurl, unzip, sqlite, tcl, Foundation }:
+```
