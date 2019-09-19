@@ -1,59 +1,37 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/25] nixos/xdg/icons: match XCURSOR_PATH spec
-Date: Thu, 19 Sep 2019 11:08:07 +0000
-Message-ID: <69090.patch.320753238e0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/25] mdadm: fix path to sendmail
+Date: Thu, 19 Sep 2019 11:08:08 +0000
+Message-ID: <69090.patch.a4e22a998a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <69090@nixpkgs.nixlore.dev>
 References: <69090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69090/commits/320753238e0f41be74a3cfefa7ea731238725d28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69090/commits/a4e22a998a6a2e6bf98879f5444de4558184f74d
 X-GitHub-Login: luke-clifton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/xdg/icons.nix     | 17 ++++++++++++++---
- nixos/modules/programs/environment.nix |  1 -
- 2 files changed, 14 insertions(+), 4 deletions(-)
+Without this, mdadm won't be able to send email notifications:
 
-diff --git a/nixos/modules/config/xdg/icons.nix b/nixos/modules/config/xdg/icons.nix
-index cc82b9e94f9a..4677ce090b0b 100644
---- a/nixos/modules/config/xdg/icons.nix
-+++ b/nixos/modules/config/xdg/icons.nix
-@@ -19,9 +19,20 @@ with lib;
-       "/share/pixmaps"
-     ];
- 
--    environment.profileRelativeSessionVariables = {
--      XCURSOR_PATH = [ "/share/icons" ];
--    };
-+    # libXcursor looks for cursors in XCURSOR_PATH
-+    # it mostly follows the spec for icons
-+    # See: https://www.x.org/releases/current/doc/man/man3/Xcursor.3.xhtml Themes
-+
-+    # These are preferred so they come first in the list
-+    environment.sessionVariables.XCURSOR_PATH = [
-+      "$HOME/.icons"
-+      "$HOME/.local/share/icons"
-+    ];
-+
-+    environment.profileRelativeSessionVariables.XCURSOR_PATH = [
-+      "/share/icons"
-+      "/share/pixmaps"
-+    ];
-   };
- 
- }
-diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
-index 4bbc750fd52e..fcffb2134980 100644
---- a/nixos/modules/programs/environment.nix
-+++ b/nixos/modules/programs/environment.nix
-@@ -20,7 +20,6 @@ in
-       { NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
-         PAGER = mkDefault "less -R";
-         EDITOR = mkDefault "nano";
--        XCURSOR_PATH = [ "$HOME/.icons" ];
-         XDG_CONFIG_DIRS = [ "/etc/xdg" ]; # needs to be before profile-relative paths to allow changes through environment.etc
-         GTK_DATA_PREFIX = "${config.system.path}"; # needed for gtk2 apps to find themes
-         GTK_EXE_PREFIX = "${config.system.path}";
+  $ sudo mdadm --monitor --scan --test
+  sh: /nix/store/2v8jn0lxza72grcm6hciak9fpgm7xb3a-system-sendmail-1.0: Is a directory
+
+Fixes: b074a40f74c2 ("mdadm: use shared system-sendmail")
+---
+ pkgs/os-specific/linux/mdadm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/mdadm/default.nix b/pkgs/os-specific/linux/mdadm/default.nix
+index 5aa9e9b43da6..8638ac9f7983 100644
+--- a/pkgs/os-specific/linux/mdadm/default.nix
++++ b/pkgs/os-specific/linux/mdadm/default.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     sed -e 's@/lib/udev@''${out}/lib/udev@' \
+         -e 's@ -Werror @ @' \
+-        -e 's@/usr/sbin/sendmail@${system-sendmail}@' -i Makefile
++        -e 's@/usr/sbin/sendmail@${system-sendmail}/bin/sendmail@' -i Makefile
+     sed -i \
+         -e 's@/usr/bin/basename@${coreutils}/bin/basename@g' \
+         -e 's@BINDIR/blkid@${utillinux}/bin/blkid@g' \
