@@ -1,25 +1,21 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Ambrevar" <Ambrevar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: No longer use vendored dependencies
-Date: Thu, 19 Sep 2019 06:11:42 +0000
-Message-ID: <68189.rc326002845@nixpkgs.nixlore.dev>
-In-Reply-To: <68189.rc321630842@nixpkgs.nixlore.dev>
-References: <68189@nixpkgs.nixlore.dev> <68189.rc321630842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add the browser `next`
+Date: Thu, 19 Sep 2019 06:54:44 +0000
+Message-ID: <68453.c532994465@nixpkgs.nixlore.dev>
+In-Reply-To: <68453@nixpkgs.nixlore.dev>
+References: <68453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68189#discussion_r326002845
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-532994465
+X-GitHub-Login: Ambrevar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-> @@ -9,28 +9,23 @@ buildGoModule rec {
->    pname = "wtf";
->    version = "0.21.0";
->  
-> +  overrideModAttrs = _oldAttrs : _oldAttrs // {
-> +    preBuild = ''export GOPROXY="https://gocenter.io"'';
+Note that Next 1.3.2 (to be released this week?) will auto-launch D-Bus.
+You can configure the D-Bus path by changing the value of +dbus-launch-command+
+in global.lisp.
 
-I am not sure, but I am also a bit out of my element here; not really using Go and not knowing its best practices.
-
-At least, this is what the wtf project's build instructions advice. And the "immutable re-usable Go modules" part sounds quite interesting. But, I also hear that with newer Go versions, there will be an official proxy / modules server... ?!
+For the blank window: is glib-networking and gsettings-desktop-schemas
+in the user profile?  Those are requirements (propagated inputs) for
+WebKitGTK browsers.
