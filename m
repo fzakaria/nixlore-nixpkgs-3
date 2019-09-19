@@ -1,17 +1,17 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prusa-slicer: 2.0.0 -> 2.1.0
-Date: Thu, 19 Sep 2019 18:56:35 +0000
-Message-ID: <68248.c533263674@nixpkgs.nixlore.dev>
-In-Reply-To: <68248@nixpkgs.nixlore.dev>
-References: <68248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Add Go 1.13
+Date: Thu, 19 Sep 2019 19:13:52 +0000
+Message-ID: <68135.c533269537@nixpkgs.nixlore.dev>
+In-Reply-To: <68135@nixpkgs.nixlore.dev>
+References: <68135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68248#issuecomment-533263674
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-533269537
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how to handle `cereal`. I'm currently not comfortable to maintain it myself and it is only used for prusa-slicer in NixOS.
+@rvolosatovs one way to figure out what's causing the inconsistency is to compare the versions go-modules in the nix store. For instance, run `nix-build -A conftest.go-modules` to get the nix store path, then try a second time to get a second nix store path and finally `diff -Naur /nix/store/1... /nix/store/2...`.
 
-Would inlining it in the `prusa-slicer` derivation be better than having a separate package without a maintainer?
+We can discuss the solution after we figure out what's different.
