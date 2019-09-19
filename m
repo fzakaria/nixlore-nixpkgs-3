@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gtk3.setupHook: clear icon-theme.cache in preFixup
-Date: Thu, 19 Sep 2019 00:03:42 +0000
-Message-ID: <68552.rc325942401@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2019 00:24:55 +0000
+Message-ID: <68552.rc325946357@nixpkgs.nixlore.dev>
 In-Reply-To: <68552.rc325938894@nixpkgs.nixlore.dev>
 References: <68552@nixpkgs.nixlore.dev> <68552.rc325938894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#discussion_r325942401
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#discussion_r325946357
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +   <para>
 > +    To avoid costly file system access when locating icons, GTK, <link xlink:href="https://woboq.com/blog/qicon-reads-gtk-icon-cache-in-qt57.html">as well as Qt</link>, can rely on <filename>icon-theme.cache</filename> files from the themes’ top-level directories. These files are generated using <command>gtk-update-icon-cache</command>, which is expected to be run whenever an icon is added or removed to an icon theme (typically an application icon into <literal>hicolor</literal> theme) and some programs do indeed run this after icon installation. However, since packages are installed into their own prefix by Nix, this would lead to conflicts. For that reason, <package>gtk3</package> provides a <link xlink:href="#ssec-gnome-hooks-gtk-drop-icon-theme-cache">setup hook</link> that will clean the file from installation. Since most applications only ship their own icon that will be loaded on start-up, it should not affect them too much. On the other hand, icon themes are much larger and more widely used so we need to cache them. Because we recommend installing icon themes globally, we will generate the cache files from all packages in a profile using a NixOS module. You can enable the cache generation using <option>gtk.iconCache.enable</option> option if your desktop environment does not already do that.
 
-when mentioning `gtk-update-icon-cache` can that be a link to https://developer.gnome.org/gtk3/stable/gtk-update-icon-cache.html also?
+I wanted to add `<citerefentry><refentrytitle>gtk-update-icon-cache</refentrytitle>
+<manvolnum>1</manvolnum></citerefentry>` but did not manage to fit it in.
