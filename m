@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "jacg" <jacg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
-Date: Thu, 19 Sep 2019 13:22:04 +0000
-Message-ID: <69088.rc326170246@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2019 13:26:02 +0000
+Message-ID: <69088.rc326172317@nixpkgs.nixlore.dev>
 In-Reply-To: <69088.rc326128224@nixpkgs.nixlore.dev>
 References: <69088@nixpkgs.nixlore.dev> <69088.rc326128224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326170246
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326172317
+X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  preBuild = "CC=g++";
 
-leave it as is for now, It is probably me being picky about something that is actually ok
+Let me poke around a bit to try to understand why it's using `$CC` rather than `$CXX`, but if I don't learn anything in a reasonably short amount of time, then I'll leave it as is. In the meantime I'll push all the other changes you requested.
