@@ -1,23 +1,15 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
-Date: Thu, 19 Sep 2019 13:58:51 +0000
-Message-ID: <69088.c533143565@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2019 14:00:40 +0000
+Message-ID: <69088.c533144329@nixpkgs.nixlore.dev>
 In-Reply-To: <69088@nixpkgs.nixlore.dev>
 References: <69088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#issuecomment-533143565
-X-GitHub-Login: jacg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#issuecomment-533144329
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm ... I'm not seeing that here (which is exactly the sort of thing that isn't supposed to happen with nix!).
-
-How should I be testing this reliably, locally?
-
-    nix-build $NIXPKGS -A webmacs
-
-certainly doesn't give me the problem you observe.
-
-(Also, when I try to break it deliberately, for example, by changing the revision hash, it happily gives me whatever it built before, which is worrying.)
+Changing the revision hash will not work as `fetchFromGitHub` is a fixed output derivation. Basically if there is an output in the store that has the hash given by `sha256` then it will not rebuild, even if the inputs have changed
