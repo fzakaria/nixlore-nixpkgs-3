@@ -1,16 +1,36 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
-Date: Thu, 19 Sep 2019 15:56:39 +0000
-Message-ID: <69088.r290672156@nixpkgs.nixlore.dev>
-In-Reply-To: <69088@nixpkgs.nixlore.dev>
-References: <69088@nixpkgs.nixlore.dev>
+Subject: Re: Emoji Fonts Crash st
+Date: Thu, 19 Sep 2019 15:58:19 +0000
+Message-ID: <69073.c533197344@nixpkgs.nixlore.dev>
+In-Reply-To: <69073@nixpkgs.nixlore.dev>
+References: <69073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#pullrequestreview-290672156
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69073#issuecomment-533197344
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found the issue, you need `pyqtwebengine` instead of `pyqt5_with_qtwebkit`
-See https://stackoverflow.com/questions/51154871/python-3-7-0-no-module-named-pyqt5-qtwebenginewidgets
+Emoji fonts aren't going to be removed from the defaults because one application crashes trying to load them.
+
+What you can instead do is just disable including default fonts
+```
+fonts.enableDefaultFonts = false;
+```
+
+and probably add the following fonts because they won't be included anymore
+```
+fonts.fonts = [ 
+   pkgs.xorg.fontbhlucidatypewriter100dpi
+   pkgs.xorg.fontbhlucidatypewriter75dpi
+   pkgs.dejavu_fonts
+   pkgs.freefont_ttf
+   pkgs.gyre-fonts # TrueType substitutes for standard PostScript fonts
+   pkgs.liberation_ttf
+   pkgs.xorg.fontbh100dpi
+   pkgs.xorg.fontmiscmisc
+   pkgs.xorg.fontcursormisc
+   pkgs.unifont
+];
+```
