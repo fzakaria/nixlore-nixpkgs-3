@@ -1,17 +1,17 @@
-From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot configure systemd sleep settings
-Date: Thu, 19 Sep 2019 08:05:40 +0000
-Message-ID: <68974.c533017566@nixpkgs.nixlore.dev>
-In-Reply-To: <68974@nixpkgs.nixlore.dev>
-References: <68974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.astropy: Disable tests
+Date: Thu, 19 Sep 2019 08:06:23 +0000
+Message-ID: <68687.c533017788@nixpkgs.nixlore.dev>
+In-Reply-To: <68687@nixpkgs.nixlore.dev>
+References: <68687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68974#issuecomment-533017566
-X-GitHub-Login: svalaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68687#issuecomment-533017788
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to add. the actual issue of the laptop powering down was apparently related to the firmware.. it was working perfectly for more than a year.. and one day, suddenly, some bit flipped. I've updated bios, firmwares etc and it helped. laptop is back from the suspend mode as earlier
+Some of the tests in `astropy` fails with a Deprecation error from `numpy-1.17`. This has been fixed upstream, but the latest release does not include the fix yet: astropy/astropy#8935
 
-having said that, I think the issue here is still relevant - having a way to nicely override values is a good thing (my workaround is also seemingly working, so probably a low priority thing?)
+That's another reason to disable the tests for now so we can get astropy and its dependants in 19.9.
