@@ -1,33 +1,42 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jormungandr: 0.3.3 -> 0.3.1415
-Date: Thu, 19 Sep 2019 08:53:25 +0000
-Message-ID: <69083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jormungandr: 0.3.3 -> 0.3.1415
+Date: Thu, 19 Sep 2019 08:53:26 +0000
+Message-ID: <69083.patch.283cf085761b@nixpkgs.nixlore.dev>
+In-Reply-To: <69083@nixpkgs.nixlore.dev>
+References: <69083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69083/commits/283cf085761b2cc838d0173c76ef1e9dabab038e
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/input-output-hk/jormungandr
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69083
-base-commit: b9ba391469f548c83984b9aa10678a7f11fc9362
+ pkgs/applications/blockchains/jormungandr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/jormungandr/default.nix b/pkgs/applications/blockchains/jormungandr/default.nix
+index 8c276d6bb805..541ef49ef5ad 100644
+--- a/pkgs/applications/blockchains/jormungandr/default.nix
++++ b/pkgs/applications/blockchains/jormungandr/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jormungandr";
+-  version = "0.3.3";
++  version = "0.3.1415";
+ 
+   src = fetchgit {
+     url = "https://github.com/input-output-hk/${pname}";
+     rev = "v${version}";
+-    sha256 = "1fw3cl2rxnw9mww1b1z96x2iapwbpdgyp4ra19dhvfzmlvaiml5j";
++    sha256 = "1kg20570ri3bj99gicpp2z272igj9s7m2qw0z1ndk60bxcyghi2x";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoSha256 = "1ilp9ffaz3njv38mnqics4b5d7wh52mj4rwi71h5c0wzx4ww3zal";
++  cargoSha256 = "0b5phmvwv5cyjawlxd9rmlc403lxzm4gnw0mclq70g5g0msqzd9m";
+ 
+   nativeBuildInputs = [ pkgconfig protobuf ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
