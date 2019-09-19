@@ -1,34 +1,31 @@
-From: "luke-clifton" <luke-clifton@users.noreply.github.com>
+From: "Luke Clifton" <lukec@themk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.shh: mark not broken
-Date: Thu, 19 Sep 2019 11:12:27 +0000
-Message-ID: <69091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.shh: mark not broken
+Date: Thu, 19 Sep 2019 11:12:28 +0000
+Message-ID: <69091.patch.79a38b88e404@nixpkgs.nixlore.dev>
+In-Reply-To: <69091@nixpkgs.nixlore.dev>
+References: <69091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69091/commits/79a38b88e404cab8e0c1a6496ce1e5a2c13337a1
 X-GitHub-Login: luke-clifton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69091
-base-commit: 742348dff5d3704190754820b482aac4a3a1a52e
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index dcfc40ef5ed1..06f40b6a3b0d 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8905,8 +8905,6 @@ broken-packages:
+   - shellish
+   - shellmate
+   - shellmate-extras
+-  - shh
+-  - shh-extras
+   - shivers-cfg
+   - shoap
+   - shopify
