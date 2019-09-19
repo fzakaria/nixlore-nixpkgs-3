@@ -1,34 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] vboot_reference: use the right ar when cross-compiling
-Date: Thu, 19 Sep 2019 11:08:09 +0000
-Message-ID: <69090.patch.be2f5f9eb66d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] doc: Disable wrapping source
+Date: Thu, 19 Sep 2019 11:08:10 +0000
+Message-ID: <69090.patch.2efbe110823f@nixpkgs.nixlore.dev>
 In-Reply-To: <69090@nixpkgs.nixlore.dev>
 References: <69090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69090/commits/be2f5f9eb66d5fc6f9a646b2762934f1f0405ece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69090/commits/2efbe110823f046215d6803ebe8aad8722e62a96
 X-GitHub-Login: luke-clifton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Even a simple typo fix can result in a reflow of a whole paragraph, leading to illegible diffs. The majority of text editors supports wrapping the source code to a comfortable width so it makes sense to me to sacrifice the few that do not rather than the unfortunately line-oriented diff tools.
 ---
- pkgs/tools/system/vboot_reference/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/doc/xmlformat.conf | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/system/vboot_reference/default.nix b/pkgs/tools/system/vboot_reference/default.nix
-index b2b94e1d9d9e..0bf8a7e85dce 100644
---- a/pkgs/tools/system/vboot_reference/default.nix
-+++ b/pkgs/tools/system/vboot_reference/default.nix
-@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/doc/xmlformat.conf b/nixos/doc/xmlformat.conf
+index 4a565c8465bc..c3f39c7fd81b 100644
+--- a/nixos/doc/xmlformat.conf
++++ b/nixos/doc/xmlformat.conf
+@@ -37,7 +37,6 @@ para abstract
+   entry-break  1
+   exit-break   1
+   normalize    yes
+-  wrap-length  79
  
-   patches = [ ./dont_static_link.patch ];
- 
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "ar qc" '${stdenv.cc.bintools.targetPrefix}ar qc'
-+  '';
-+
-   preBuild = ''
-     patchShebangs scripts
-   '';
+ title
+   format       block
