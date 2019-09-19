@@ -1,12 +1,12 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
-Date: Thu, 19 Sep 2019 11:40:01 +0000
-Message-ID: <69088.rc326127598@nixpkgs.nixlore.dev>
+Date: Thu, 19 Sep 2019 11:40:24 +0000
+Message-ID: <69088.rc326127713@nixpkgs.nixlore.dev>
 In-Reply-To: <69088.patch.bcecdd5822c3@nixpkgs.nixlore.dev>
 References: <69088@nixpkgs.nixlore.dev> <69088.patch.bcecdd5822c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326127598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326127713
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
 > @@ -0,0 +1,83 @@
-> +{ pkgs
-> +, lib
-> +, python3Packages
-> +, fetchFromGitHub
-> +}:
+> [...]
+> +    # in a hash mismatch (as it should, because the hashes of the repo
+> +    # with/without submodules should not match) and then we get a
+> +    # build error later on, when the submodule directories turn out to
+> +    # be empty.
 > +
-> +let py3pk = python3Packages; in
+> +  };
+> +
+> +  propagatedBuildInputs = [
 
-I'm not sure this is valuable
+Could use `with python3Packages;`
