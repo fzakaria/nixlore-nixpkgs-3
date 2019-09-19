@@ -1,36 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jacg" <jacg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emoji Fonts Crash st
-Date: Thu, 19 Sep 2019 15:58:19 +0000
-Message-ID: <69073.c533197344@nixpkgs.nixlore.dev>
-In-Reply-To: <69073@nixpkgs.nixlore.dev>
-References: <69073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
+Date: Thu, 19 Sep 2019 16:09:35 +0000
+Message-ID: <69088.rc326260613@nixpkgs.nixlore.dev>
+In-Reply-To: <69088.rc326254524@nixpkgs.nixlore.dev>
+References: <69088@nixpkgs.nixlore.dev> <69088.rc326254524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69073#issuecomment-533197344
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326260613
+X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Emoji fonts aren't going to be removed from the defaults because one application crashes trying to load them.
+> diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  propagatedBuildInputs = with python3Packages; [
+> +    python3Packages.pyqt5_with_qtwebkit
+> +    python3Packages.dateparser
+> +    python3Packages.jinja2
+> +  ];
+> +
+> +  buildInputs = [
+> +    python3Packages.pygments
 
-What you can instead do is just disable including default fonts
-```
-fonts.enableDefaultFonts = false;
-```
-
-and probably add the following fonts because they won't be included anymore
-```
-fonts.fonts = [ 
-   pkgs.xorg.fontbhlucidatypewriter100dpi
-   pkgs.xorg.fontbhlucidatypewriter75dpi
-   pkgs.dejavu_fonts
-   pkgs.freefont_ttf
-   pkgs.gyre-fonts # TrueType substitutes for standard PostScript fonts
-   pkgs.liberation_ttf
-   pkgs.xorg.fontbh100dpi
-   pkgs.xorg.fontmiscmisc
-   pkgs.xorg.fontcursormisc
-   pkgs.unifont
-];
-```
+My understanding was that `buildInputs` are only available at build time, while `propagatedBuildInputs` are also available at runtime, but that may be completely wrong. When I originally made the package, I took care to only stick things in propagated, if the browser didn't work without them ... but there may well have been holes in my ad-hoc testing.
