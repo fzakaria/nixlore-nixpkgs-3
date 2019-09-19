@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
-Date: Thu, 19 Sep 2019 14:00:40 +0000
-Message-ID: <69088.c533144329@nixpkgs.nixlore.dev>
-In-Reply-To: <69088@nixpkgs.nixlore.dev>
-References: <69088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.shh: mark not broken
+Date: Thu, 19 Sep 2019 14:01:32 +0000
+Message-ID: <69091.merged.1568901692@nixpkgs.nixlore.dev>
+In-Reply-To: <69091@nixpkgs.nixlore.dev>
+References: <69091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#issuecomment-533144329
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69091
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing the revision hash will not work as `fetchFromGitHub` is a fixed output derivation. Basically if there is an output in the store that has the hash given by `sha256` then it will not rebuild, even if the inputs have changed
+Merged into haskell-updates as 47f3389f265edddf8a281c98a7ee378b71b41490.
