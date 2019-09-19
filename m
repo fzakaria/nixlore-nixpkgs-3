@@ -1,15 +1,28 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packr: 2.5.2 -> 2.6.0
-Date: Thu, 19 Sep 2019 09:17:32 +0000
-Message-ID: <68980.merged.1568884652@nixpkgs.nixlore.dev>
-In-Reply-To: <68980@nixpkgs.nixlore.dev>
-References: <68980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd: 1.9.2 -> 1.9.3
+Date: Thu, 19 Sep 2019 10:09:58 +0000
+Message-ID: <69053.c533063422@nixpkgs.nixlore.dev>
+In-Reply-To: <69053@nixpkgs.nixlore.dev>
+References: <69053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68980
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69053#issuecomment-533063422
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 856b16a72400319132fdef1e2d46e71b2fcd5216.
+works fine
+```
+https://github.com/NixOS/nixpkgs/pull/69053
+1 package were build:
+openttd
+
+$ nix-shell /home/teto/.cache/nix-review/pr-69053/shell.nix
+warning: unknown setting 'sandbox-fallback'
+
+(ins)[nix-shell:~/.cache/nix-review/pr-69053]$ results/openttd/bin/
+openttd           .openttd-wrapped  
+
+(ins)[nix-shell:~/.cache/nix-review/pr-69053]$ results/openttd/bin/openttd 
+```
