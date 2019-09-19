@@ -1,34 +1,34 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libressl: no static archives generated
-Date: Thu, 19 Sep 2019 15:53:06 +0000
-Message-ID: <69104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
+Date: Thu, 19 Sep 2019 15:54:22 +0000
+Message-ID: <69088.rc326253796@nixpkgs.nixlore.dev>
+In-Reply-To: <69088.patch.bcecdd5822c3@nixpkgs.nixlore.dev>
+References: <69088@nixpkgs.nixlore.dev> <69088.patch.bcecdd5822c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69104
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326253796
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    python3Packages.pygments
+> +    qtbase
+> +  ];
+> +
+> +  doCheck = false;
+> +
 
-`libressl` builds do not produce static libraries (`.a` files).
-
-**Additional context**
-
-This is due to [`"-DBUILD_SHARED_LIBS=ON"`](https://github.com/NixOS/nixpkgs/blob/6ff8b675e0c2730e54f95d232a93e5b01813f389/pkgs/development/libraries/libressl/default.nix#L18). Ideally we should have both `.a` and `.so/dylib`.
-
-A workaround:
-
-``` nix
-
-  # These are used by various targets
-libressl.overrideAttrs (oldAttrs: {
-      cmakeFlags =
-        self.lib.filter (f: f != "-DBUILD_SHARED_LIBS=ON") oldAttrs.cmakeFlags;
-    }
-  )
+Add
 ```
+dontWrapQtApps = true;
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/69104
+  makeWrapperArgs = [
+    "\${qtWrapperArgs[@]}"
+  ];
+```
