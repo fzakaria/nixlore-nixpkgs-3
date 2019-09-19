@@ -1,46 +1,82 @@
 From: "Luc Tielen" <luc.tielen@kabisa.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] Remove unneeded code
-Date: Thu, 19 Sep 2019 10:32:16 +0000
-Message-ID: <69087.patch.fc06be9341d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/25] ghc881 - alex: point directly to working commit
+Date: Thu, 19 Sep 2019 10:32:17 +0000
+Message-ID: <69087.patch.6facf5b59400@nixpkgs.nixlore.dev>
 In-Reply-To: <69087@nixpkgs.nixlore.dev>
 References: <69087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/fc06be9341d103ae503711dbca390487d48a7f36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/6facf5b59400e37caa7bb2003139ad7d05ba5488
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ .../configuration-ghc-8.8.x.nix               | 11 +++++---
+ .../patches/alex-3.2.4-ghc8.8.x.patch         | 27 -------------------
+ 2 files changed, 8 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 063452b053fe..9ab397323e5d 100644
+index 9ab397323e5d..2188b8d00915 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -84,7 +84,6 @@ self: super: {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/regex-posix-0.95.2.patch";
-     sha256 = "006yli58jpqp786zm1xlncjsilc38iv3a09r4pv94l587sdzasd2";
+@@ -147,7 +147,6 @@ self: super: {
    });
--  haskell-src-exts = super.haskell-src-exts;
-   optparse-applicative = appendPatch (doJailbreak super.optparse-applicative) (pkgs.fetchpatch {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/optparse-applicative-0.14.3.0.patch";
-     sha256 = "068sjj98jqiq3h8h03mg4w2pa11q8lxkx2i4lmxivq77xyhlwq3y";
-@@ -93,7 +92,6 @@ self: super: {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hackage-security-0.5.3.0.patch";
-     sha256 = "0l8x0pbsn18fj5ak5q0g5rva4xw1s9yc4d86a1pfyaz467b9i5a4";
+   system-fileio = doJailbreak super.system-fileio;
+   tasty-hedgehog = doJailbreak super.tasty-hedgehog;
+-  yaml = super.yaml;
+   haskell-src-meta = appendPatch (dontCheck (doJailbreak super.haskell-src-meta)) (pkgs.fetchpatch {
+     url = "https://gitlab.haskell.org/ghc/head.hackage/raw/master/patches/haskell-src-meta-0.8.3.patch";
+     sha256 = "1asl932mibr5y057xx8v1a7n3qy87lcnclsfh8pbxq1m3iwjkxy8";
+@@ -160,8 +159,14 @@ self: super: {
+   vault = dontHaddock super.vault;
+ 
+   # The test suite does not know how to find the 'alex' binary.
+-  # TODO remove patch when alex gets a newer release than 3.2.4
+-  alex = overrideCabal (appendPatch super.alex ./patches/alex-3.2.4-ghc8.8.x.patch) (drv: {
++  alex = overrideCabal (overrideSrc super.alex {
++    src = pkgs.fetchFromGitHub {
++      owner = "simonmar";
++      repo = "alex";
++      rev = "11042dbcc45382c57216eecb1438b625e1cca350";
++      sha256 = "03ywnf0mh3fzb636kq8gjz0vs06qg9kqi3lsh0b24wsfw7pppysr";
++    };
++  }) (drv: {
+     testSystemDepends = (drv.testSystemDepends or []) ++ [pkgs.which];
+     preCheck = ''export PATH="$PWD/dist/build/alex:$PATH"'';
    });
--  happy = super.happy;
-   hedgehog = appendPatch (doJailbreak super.hedgehog) (pkgs.fetchpatch {
-     url = "https://gitlab.haskell.org/ghc/head.hackage/raw/master/patches/hedgehog-1.0.patch";
-     sha256 = "16gadh1hb74jqvzc9c893sffb1y2vjglblyrqjwp7xfhccq7g8yw";
-@@ -103,7 +101,6 @@ self: super: {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/regex-tdfa-1.2.3.1.patch";
-     sha256 = "1lhas4s2ms666prb475gaw2bqw1v4y8cxi66sy20j727sx7ppjs7";
-   });
--  attoparsec = super.attoparsec;
-   cassava = appendPatch super.cassava (pkgs.fetchpatch {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/cassava-0.5.1.0.patch";
-     sha256 = "11scwwjp94si90vb8v5yr291g9qwv5l223z8y0g0lc63932bp63g";
+diff --git a/pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch b/pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch
+deleted file mode 100644
+index 47efdfda860c..000000000000
+--- a/pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-From deaae6eddef5186bfd0e42e2c3ced39e26afa4d6 Mon Sep 17 00:00:00 2001
+-From: "Joseph C. Sible" <josephcsible@users.noreply.github.com>
+-Date: Sat, 31 Aug 2019 21:19:37 -0400
+-Subject: [PATCH] Remove fail from default_typeclass test
+-
+-This was added when we copied in StateT from MTL, but we don't actually
+-use it. Since the MonadFail Proposal was finished in GHC 8.8.1, it now
+-breaks compiling, so remove it.
+----
+- tests/default_typeclass.x | 1 -
+- 1 file changed, 1 deletion(-)
+-
+-diff --git a/tests/default_typeclass.x b/tests/default_typeclass.x
+-index fb06684..5491e28 100644
+---- a/tests/default_typeclass.x
+-+++ b/tests/default_typeclass.x
+-@@ -285,7 +285,6 @@ instance (Monad m) => Monad (StateT s m) where
+-     m >>= k  = StateT $ \s -> do
+-         (a, s') <- runStateT m s
+-         runStateT (k a) s'
+--    fail str = StateT $ \_ -> fail str
+- 
+- -- | Fetch the current value of the state within the monad.
+- get' :: (Monad m) => StateT s m s
+--- 
+-2.16.1
+-
