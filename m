@@ -1,15 +1,16 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-maia-icon-theme: init at 2019-07-26
-Date: Thu, 19 Sep 2019 19:00:38 +0000
-Message-ID: <68959.merged.1568919638@nixpkgs.nixlore.dev>
-In-Reply-To: <68959@nixpkgs.nixlore.dev>
-References: <68959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.34
+Date: Thu, 19 Sep 2019 19:16:32 +0000
+Message-ID: <68608.c533270380@nixpkgs.nixlore.dev>
+In-Reply-To: <68608@nixpkgs.nixlore.dev>
+References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68959
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-533270380
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1baddfbaaff8834be035ea276bce492bd40ba36a.
+Added gnome-initial-setup module https://github.com/NixOS/nixpkgs/pull/68608/commits/78a849b82d235e51889d847fb6af507dcbda1967.
+There's an issue with it trying to start in GDM. Upstream has conflicts for this which I've manually setup in the module, but they seem to have no affect.
