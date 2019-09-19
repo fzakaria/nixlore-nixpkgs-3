@@ -1,17 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.cli-helpers: disable python2 tests
-Date: Thu, 19 Sep 2019 17:29:14 +0000
-Message-ID: <68708.r290726032@nixpkgs.nixlore.dev>
-In-Reply-To: <68708@nixpkgs.nixlore.dev>
-References: <68708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Flake support
+Date: Thu, 19 Sep 2019 17:48:52 +0000
+Message-ID: <68897.c533238213@nixpkgs.nixlore.dev>
+In-Reply-To: <68897@nixpkgs.nixlore.dev>
+References: <68897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68708#pullrequestreview-290726032
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#issuecomment-533238213
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+Update: added flake support to `nixos-container`.
