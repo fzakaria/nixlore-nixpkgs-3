@@ -1,15 +1,15 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vault: add ui
-Date: Fri, 13 Sep 2019 20:56:17 +0000
-Message-ID: <42614.closed.1568408177@nixpkgs.nixlore.dev>
-In-Reply-To: <42614@nixpkgs.nixlore.dev>
-References: <42614@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD segmentation fault
+Date: Thu, 19 Sep 2019 07:29:03 +0000
+Message-ID: <42790.c533005038@nixpkgs.nixlore.dev>
+In-Reply-To: <42790@nixpkgs.nixlore.dev>
+References: <42790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42614
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42790#issuecomment-533005038
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This problem persists on 18.3
