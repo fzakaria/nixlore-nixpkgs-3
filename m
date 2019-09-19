@@ -1,31 +1,59 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/25] nodejs-10_x: 10.16.0 -> 10.16.3
-Date: Thu, 19 Sep 2019 11:08:06 +0000
-Message-ID: <69090.patch.cd52f44f2f59@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/25] nixos/xdg/icons: match XCURSOR_PATH spec
+Date: Thu, 19 Sep 2019 11:08:07 +0000
+Message-ID: <69090.patch.320753238e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <69090@nixpkgs.nixlore.dev>
 References: <69090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69090/commits/cd52f44f2f59b4542f88cfbf106f64e658530fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69090/commits/320753238e0f41be74a3cfefa7ea731238725d28
 X-GitHub-Login: luke-clifton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/nodejs/v10.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/config/xdg/icons.nix     | 17 ++++++++++++++---
+ nixos/modules/programs/environment.nix |  1 -
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v10.nix b/pkgs/development/web/nodejs/v10.nix
-index 5743868d5d96..939b065a55c2 100644
---- a/pkgs/development/web/nodejs/v10.nix
-+++ b/pkgs/development/web/nodejs/v10.nix
-@@ -5,6 +5,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "10.16.0";
--    sha256 = "0236jlb1hxhzqjlmmlxipcycrndiq92c8434iyy7zshh3n4pzqqq";
-+    version = "10.16.3";
-+    sha256 = "1gbblbmvx7a0wkgp3fs2pf5c1hymdpnfc7zqp1slg5hmfhyi5wbv";
-   }
+diff --git a/nixos/modules/config/xdg/icons.nix b/nixos/modules/config/xdg/icons.nix
+index cc82b9e94f9a..4677ce090b0b 100644
+--- a/nixos/modules/config/xdg/icons.nix
++++ b/nixos/modules/config/xdg/icons.nix
+@@ -19,9 +19,20 @@ with lib;
+       "/share/pixmaps"
+     ];
+ 
+-    environment.profileRelativeSessionVariables = {
+-      XCURSOR_PATH = [ "/share/icons" ];
+-    };
++    # libXcursor looks for cursors in XCURSOR_PATH
++    # it mostly follows the spec for icons
++    # See: https://www.x.org/releases/current/doc/man/man3/Xcursor.3.xhtml Themes
++
++    # These are preferred so they come first in the list
++    environment.sessionVariables.XCURSOR_PATH = [
++      "$HOME/.icons"
++      "$HOME/.local/share/icons"
++    ];
++
++    environment.profileRelativeSessionVariables.XCURSOR_PATH = [
++      "/share/icons"
++      "/share/pixmaps"
++    ];
+   };
+ 
+ }
+diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+index 4bbc750fd52e..fcffb2134980 100644
+--- a/nixos/modules/programs/environment.nix
++++ b/nixos/modules/programs/environment.nix
+@@ -20,7 +20,6 @@ in
+       { NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
+         PAGER = mkDefault "less -R";
+         EDITOR = mkDefault "nano";
+-        XCURSOR_PATH = [ "$HOME/.icons" ];
+         XDG_CONFIG_DIRS = [ "/etc/xdg" ]; # needs to be before profile-relative paths to allow changes through environment.etc
+         GTK_DATA_PREFIX = "${config.system.path}"; # needed for gtk2 apps to find themes
+         GTK_EXE_PREFIX = "${config.system.path}";
