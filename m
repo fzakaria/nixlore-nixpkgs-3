@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jacg" <jacg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typora: build without electron_5 dependency
-Date: Thu, 19 Sep 2019 16:57:14 +0000
-Message-ID: <69065.c533219665@nixpkgs.nixlore.dev>
-In-Reply-To: <69065@nixpkgs.nixlore.dev>
-References: <69065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
+Date: Thu, 19 Sep 2019 17:02:04 +0000
+Message-ID: <69088.c533221444@nixpkgs.nixlore.dev>
+In-Reply-To: <69088@nixpkgs.nixlore.dev>
+References: <69088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69065#issuecomment-533219665
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#issuecomment-533221444
+X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not wrap with `electron_5`? I found it to be much simpler to use the electron we have in nixpkgs.
+Done.
