@@ -1,37 +1,84 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sqldiff: init at 3.33.0
-Date: Thu, 19 Sep 2019 18:13:18 +0000
-Message-ID: <69112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sqldiff: init at 3.28.0
+Date: Thu, 19 Sep 2019 18:13:19 +0000
+Message-ID: <69112.patch.e714798f27be@nixpkgs.nixlore.dev>
+In-Reply-To: <69112@nixpkgs.nixlore.dev>
+References: <69112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69112/commits/e714798f27be8a48a0712baf2b150f0e1c7ceeb9
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It's part of the SQLite tools: https://www.sqlite.org/download.html, https://www.sqlite.org/sqldiff.html
-and can be built from the sources that we already have.
-It generates SQL statements that represent the difference of two SQLite databases.
-
-@pesterhazy why did you add `lowPrio` to the `sqlite-analyzer` package?
-It's not included in any other derivation, right?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69112
-base-commit: a9953f1eade4003516603611a4e9b05d76cfc643
+ pkgs/development/libraries/sqlite/tools.nix | 43 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 +-
+ 2 files changed, 46 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/sqlite/tools.nix
+
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+new file mode 100644
+index 000000000000..6e97f06e6173
+--- /dev/null
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchurl, unzip, sqlite, tcl }:
++
++let
++  archiveVersion = import ./archive-version.nix stdenv.lib;
++  mkTool = { pname, makeTarget, description, homepage }: stdenv.mkDerivation rec {
++    inherit pname;
++    version = "3.28.0";
++
++    src = assert version == sqlite.version; fetchurl {
++      url = "https://sqlite.org/2019/sqlite-src-${archiveVersion version}.zip";
++      sha256 = "15v57b113bpgcshfsx5jw93szar3da94rr03i053xhl15la7jllh";
++    };
++
++    nativeBuildInputs = [ unzip ];
++    buildInputs = [ tcl ];
++
++    makeFlags = [ makeTarget ];
++
++    installPhase = "install -Dt $out/bin ${makeTarget}";
++
++    meta = with stdenv.lib; {
++      inherit description homepage;
++      downloadPage = http://sqlite.org/download.html;
++      license = licenses.publicDomain;
++      maintainers = with maintainers; [ pesterhazy johnazoidberg ];
++      platforms = platforms.unix;
++    };
++  };
++in
++{
++  sqldiff = mkTool {
++    pname = "sqldiff";
++    makeTarget = "sqldiff";
++    description = "A tool that displays the differences between SQLite databases";
++    homepage = "https://www.sqlite.org/sqldiff.html";
++  };
++  sqlite-analyzer = mkTool {
++    pname = "sqlite-analyzer";
++    makeTarget = "sqlite3_analyzer";
++    description = "A tool that shows statistics about SQLite databases";
++    homepage = "https://www.sqlite.org/sqlanalyze.html";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1fe0c43e78a4..f690ca56c0aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15412,7 +15412,9 @@ in
+ 
+   sqlite = lowPrio (callPackage ../development/libraries/sqlite { });
+ 
+-  sqlite-analyzer = lowPrio (callPackage ../development/libraries/sqlite/analyzer.nix { });
++  sqlite-analyzer = lowPrio (callPackage ../development/libraries/sqlite/tools.nix { }).sqlite-analyzer;
++
++  sqldiff = lowPrio (callPackage ../development/libraries/sqlite/tools.nix { }).sqldiff;
+ 
+   sqlar = callPackage ../development/libraries/sqlite/sqlar.nix { };
+ 
