@@ -1,31 +1,66 @@
 From: "Luc Tielen" <luc.tielen@kabisa.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/25] haskell.packages.ghc881.yaml: fix missing attribute issue
-Date: Thu, 19 Sep 2019 10:32:02 +0000
-Message-ID: <69087.patch.8a0c213261a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/25] haskell.packages.ghc881.alex: apply temporary patch for ghc881
+Date: Thu, 19 Sep 2019 10:32:03 +0000
+Message-ID: <69087.patch.9b2394519c19@nixpkgs.nixlore.dev>
 In-Reply-To: <69087@nixpkgs.nixlore.dev>
 References: <69087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/8a0c213261a00a38ae7c902e4acc689200ab1775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/9b2394519c194df17c3028caa92be7ba50cbb710
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/configuration-common.nix  |  2 +-
+ .../patches/alex-3.2.4-ghc8.8.x.patch         | 27 +++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 6fa02c39c434..1ea3be21ba9a 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -167,7 +167,7 @@ self: super: {
-     '';
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c4cca42309db..88557fba1626 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1005,7 +1005,7 @@ self: super: {
+   spdx = dontCheck super.spdx;
+ 
+   # The test suite does not know how to find the 'alex' binary.
+-  alex = overrideCabal super.alex (drv: {
++  alex = overrideCabal (appendPatch super.alex ./patches/alex-3.2.4-ghc8.8.x.patch) (drv: {
+     testSystemDepends = (drv.testSystemDepends or []) ++ [pkgs.which];
+     preCheck = ''export PATH="$PWD/dist/build/alex:$PATH"'';
    });
-   system-fileio = doJailbreak super.system-fileio;
--  yaml = self.yaml_0_11_1_2;
-+  yaml = super.yaml;
-   haskell-src-meta = appendPatch (dontCheck (doJailbreak super.haskell-src-meta)) (pkgs.fetchpatch {
-     url = "https://gitlab.haskell.org/ghc/head.hackage/raw/master/patches/haskell-src-meta-0.8.2.patch";
-     sha256 = "146im1amywyl29kcldvgrxpwj22lrpzxysl7vc8rmn3hrq130dyc";
+diff --git a/pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch b/pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch
+new file mode 100644
+index 000000000000..47efdfda860c
+--- /dev/null
++++ b/pkgs/development/haskell-modules/patches/alex-3.2.4-ghc8.8.x.patch
+@@ -0,0 +1,27 @@
++From deaae6eddef5186bfd0e42e2c3ced39e26afa4d6 Mon Sep 17 00:00:00 2001
++From: "Joseph C. Sible" <josephcsible@users.noreply.github.com>
++Date: Sat, 31 Aug 2019 21:19:37 -0400
++Subject: [PATCH] Remove fail from default_typeclass test
++
++This was added when we copied in StateT from MTL, but we don't actually
++use it. Since the MonadFail Proposal was finished in GHC 8.8.1, it now
++breaks compiling, so remove it.
++---
++ tests/default_typeclass.x | 1 -
++ 1 file changed, 1 deletion(-)
++
++diff --git a/tests/default_typeclass.x b/tests/default_typeclass.x
++index fb06684..5491e28 100644
++--- a/tests/default_typeclass.x
+++++ b/tests/default_typeclass.x
++@@ -285,7 +285,6 @@ instance (Monad m) => Monad (StateT s m) where
++     m >>= k  = StateT $ \s -> do
++         (a, s') <- runStateT m s
++         runStateT (k a) s'
++-    fail str = StateT $ \_ -> fail str
++ 
++ -- | Fetch the current value of the state within the monad.
++ get' :: (Monad m) => StateT s m s
++-- 
++2.16.1
++
