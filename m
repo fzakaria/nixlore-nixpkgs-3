@@ -1,38 +1,42 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] chromium: add patch to fix performance regression with fonts
-Date: Thu, 19 Sep 2019 22:29:06 +0000
-Message-ID: <69123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: add patch to fix performance regression with fonts
+Date: Thu, 19 Sep 2019 22:29:07 +0000
+Message-ID: <69123.patch.f10c3dea7a30@nixpkgs.nixlore.dev>
+In-Reply-To: <69123@nixpkgs.nixlore.dev>
+References: <69123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69123/commits/f10c3dea7a30d3880cb4523728ce0071cf230653
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This reverts a commit to fix a serious performance regression
+introduced in Chromium 77:
 
-Backport #68991 to 19.09
+https://bugs.chromium.org/p/chromium/issues/detail?id=1003997
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-committer @grahamc
-
+(cherry picked from commit 19d730df8560797473c923bfe371de4bb203338a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69123
-base-commit: 4fd551ee2f12a3121992b6c13b1a11eaf12b0893
+ pkgs/applications/networking/browsers/chromium/common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 6d43c313cc02..744ad79062b9 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -138,6 +138,13 @@ let
+       ./patches/jumbo-sorted.patch
+       ./patches/no-build-timestamps.patch
+       ./patches/widevine.patch
++      # Revert "Implement GetFallbackFont on Linux" to fix a performance regression
++      # Remove after https://bugs.chromium.org/p/chromium/issues/detail?id=1003997 is fixed
++      (fetchpatch {
++        url = "https://github.com/chromium/chromium/commit/5a32abe4247f80fdb55c55a289b906b0e42faa5f.patch";
++        sha256 = "1a4jqmki6cyi2dwvaszh01db2diqnz1d50mhpdpby3dd1cw0xmfy";
++        revert = true;
++      })
+ 
+       # Unfortunately, chromium regularly breaks on major updates and
+       # then needs various patches backported in order to be compiled with GCC.
