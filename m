@@ -1,37 +1,82 @@
-From: "Luc Tielen" <luc.tielen@kabisa.nl>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/25] ghc881 - alex: simplify override
-Date: Thu, 19 Sep 2019 10:32:19 +0000
-Message-ID: <69087.patch.de051787bff5@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/25] hackage2nix: disable builds that break evaluation on Hydra
+Date: Thu, 19 Sep 2019 10:32:20 +0000
+Message-ID: <69087.patch.e405fe40cc82@nixpkgs.nixlore.dev>
 In-Reply-To: <69087@nixpkgs.nixlore.dev>
 References: <69087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/de051787bff567367ea120539beffc03302edba3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/e405fe40cc826bdecb1f22b5cb8c7291293530e2
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-ghc-8.8.x.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ .../haskell-modules/configuration-hackage2nix.yaml    | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 756ff243aa2b..41925d89550f 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -158,13 +158,9 @@ self: super: {
-   tls = self.tls_1_5_1;
-   vault = dontHaddock super.vault;
- 
--  # The test suite does not know how to find the 'alex' binary.
-   # TODO dont fetch patch if https://github.com/simonmar/alex/issues/140 is resolved
--  alex = overrideCabal (appendPatch super.alex (pkgs.fetchpatch {
-+  alex = appendPatch super.alex (pkgs.fetchpatch {
-     url = "https://github.com/simonmar/alex/commit/deaae6eddef5186bfd0e42e2c3ced39e26afa4d6.patch";
-     sha256 = "1v40gmnw4lqyk271wngdwz8whpfdhmza58srbkka8icwwwrck3l5";
--  })) (drv: {
--    testSystemDepends = (drv.testSystemDepends or []) ++ [pkgs.which];
--    preCheck = ''export PATH="$PWD/dist/build/alex:$PATH"'';
-   });
- }
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 4f9d7a57261f..dcfc40ef5ed1 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -3116,6 +3116,7 @@ broken-packages:
+   - armor
+   - arpa
+   - arpack
++  - array-builder
+   - array-chunks
+   - array-forth
+   - array-primops
+@@ -4741,6 +4742,11 @@ broken-packages:
+   - feed-translator
+   - feed2lj
+   - feed2twitter
++  - fei-base
++  - fei-cocoapi
++  - fei-dataiter
++  - fei-examples
++  - fei-nn
+   - feldspar-compiler
+   - feldspar-language
+   - fenfire
+@@ -4786,6 +4792,7 @@ broken-packages:
+   - findhttp
+   - fingertree-psqueue
+   - fingertree-tf
++  - finitary-derive
+   - FiniteMap
+   - firefly-example
+   - first-and-last
+@@ -5087,6 +5094,7 @@ broken-packages:
+   - ghci-history-parser
+   - ghci-lib
+   - ghci-ng
++  - ghcide
+   - ghcjs-base-stub
+   - ghcjs-dom-jsffi
+   - ghcjs-fetch
+@@ -5709,6 +5717,7 @@ broken-packages:
+   - hdbi-tests
+   - hdf
+   - hDFA
++  - hdiff
+   - hdigest
+   - hdirect
+   - hdis86
+@@ -6376,6 +6385,7 @@ broken-packages:
+   - ide-backend-server
+   - ideas
+   - ideas-math
++  - ideas-math-types
+   - idempotent
+   - identifiers
+   - idiii
+@@ -9561,6 +9571,7 @@ broken-packages:
+   - through-text
+   - throwable-exceptions
+   - thumbnail-plus
++  - thumbnail-polish
+   - tic-tac-toe
+   - tickle
+   - TicTacToe
