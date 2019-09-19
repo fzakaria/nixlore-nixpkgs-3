@@ -1,19 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gtk3.setupHook: clear icon-theme.cache in preFixup
-Date: Thu, 19 Sep 2019 14:38:01 +0000
-Message-ID: <68552.r290617342@nixpkgs.nixlore.dev>
-In-Reply-To: <68552@nixpkgs.nixlore.dev>
-References: <68552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add cri-o service to modules
+Date: Thu, 19 Sep 2019 15:07:01 +0000
+Message-ID: <68153.rc326227933@nixpkgs.nixlore.dev>
+In-Reply-To: <68153.rc326138594@nixpkgs.nixlore.dev>
+References: <68153@nixpkgs.nixlore.dev> <68153.rc326138594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#pullrequestreview-290617342
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68153#discussion_r326227933
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +      documentation = [ "https://github.com/cri-o/cri-o" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" ];
+> +      serviceConfig = {
+> +        Type = "notify";
+> +        ExecStart = "${pkgs.cri-o}/bin/crio";
+> +        ExecReload = "/bin/kill -s HUP $MAINPID";
+> +        Environment= "PATH=/run/current-system/sw/bin:$PATH";
 
-Changes to `breeze-icons` look good to me!
-
-Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
+Thanks, that's nice. I also had to add `utillinux` for `nsenter`.
