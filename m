@@ -1,35 +1,29 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "jacg" <jacg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfido2: 1.1.0 -> 1.2.0
-Date: Thu, 19 Sep 2019 16:24:06 +0000
-Message-ID: <69106.patch.1325976d745f@nixpkgs.nixlore.dev>
-In-Reply-To: <69106@nixpkgs.nixlore.dev>
-References: <69106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
+Date: Thu, 19 Sep 2019 16:36:14 +0000
+Message-ID: <69088.rc326272673@nixpkgs.nixlore.dev>
+In-Reply-To: <69088.rc326253981@nixpkgs.nixlore.dev>
+References: <69088@nixpkgs.nixlore.dev> <69088.rc326253981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69106/commits/1325976d745f3d077abbec51bc6440a9cf9f5228
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#discussion_r326272673
+X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfido2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    repo   = "webmacs";
+> +    rev    = "d692ae8c2bf82cce854f34cb3d762932fe7fdc8b";
+> +    fetchSubmodules = true;
+> +    sha256 = "1hzb9341hybgrqcy1w20hshm6xaiby4wbjpjkigf4zq389407368";
+> +  };
+> +
+> +  propagatedBuildInputs = with python3Packages; [
+> +    python3Packages.pyqt5_with_qtwebkit
 
-diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
-index b670172ce1ee..5fefdad08e76 100644
---- a/pkgs/development/libraries/libfido2/default.nix
-+++ b/pkgs/development/libraries/libfido2/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libfido2";
--  version = "1.1.0";
-+  version = "1.2.0";
-   src = fetchurl {
-     url = "https://developers.yubico.com/libfido2/Releases/libfido2-${version}.tar.gz";
--    sha256 = "1h51q9pgv54czf7k6v90b02gnvqw4dlxmz6vi0n06shpkdzv5jh1";
-+    sha256 = "1pbllhzcrzkgxad00bai7lna8dpkwiv8khx8p20miy661abv956v";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+> I'll try to clear up the huge exploratory mess I have locally, and submit a clean version.
+
+Done.
