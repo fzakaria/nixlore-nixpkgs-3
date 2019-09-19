@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mariadb fails on darwin
-Date: Thu, 19 Sep 2019 00:03:02 +0000
-Message-ID: <69034.c532911713@nixpkgs.nixlore.dev>
-In-Reply-To: <69034@nixpkgs.nixlore.dev>
-References: <69034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add patch to fix performance regression with fonts
+Date: Thu, 19 Sep 2019 00:07:16 +0000
+Message-ID: <68991.c532912587@nixpkgs.nixlore.dev>
+In-Reply-To: <68991@nixpkgs.nixlore.dev>
+References: <68991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69034#issuecomment-532911713
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68991#issuecomment-532912587
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I strongly suspect the update in #68541 is the culprit
+Chromium author says "NOTE: It is *SAFE* to revert that CL on Stable or any channels to fix the issue." https://bugs.chromium.org/p/chromium/issues/detail?id=1003997#c13
