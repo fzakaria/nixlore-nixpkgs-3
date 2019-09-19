@@ -1,21 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntopng: Add patch needed to build with newer libpcap
-Date: Thu, 19 Sep 2019 11:33:41 +0000
-Message-ID: <69080.c533089960@nixpkgs.nixlore.dev>
-In-Reply-To: <69080@nixpkgs.nixlore.dev>
-References: <69080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Merge haskell-updates into master.
+Date: Thu, 19 Sep 2019 11:33:51 +0000
+Message-ID: <69087.merged.1568892831@nixpkgs.nixlore.dev>
+In-Reply-To: <69087@nixpkgs.nixlore.dev>
+References: <69087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69080#issuecomment-533089960
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> up for it ?
-
-I gave it a shot, but it's not straight-forward. 
-
-> It may make the patch irrelevant so it might be best
-
-It indeed makes all patches irrelevant, but the build changed more significantly, so postponed for now.
+Merged into master as 90effb5c70cd69a6d365ad984ee477f88404601e.
