@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] pulseaudio: build with meson
-Date: Thu, 19 Sep 2019 07:12:56 +0000
-Message-ID: <68313.c532999960@nixpkgs.nixlore.dev>
-In-Reply-To: <68313@nixpkgs.nixlore.dev>
-References: <68313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add the browser `next`
+Date: Thu, 19 Sep 2019 07:30:14 +0000
+Message-ID: <68453.c533005438@nixpkgs.nixlore.dev>
+In-Reply-To: <68453@nixpkgs.nixlore.dev>
+References: <68453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68313#issuecomment-532999960
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-533005438
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notes on the website: https://www.freedesktop.org/wiki/Software/PulseAudio/Notes/13.0/
+Unfortunately I'm still having trouble with a blank window. I tried adding `glib-networking` to the next-gtk-webkit nix file under `propagatedBuildInputs` and moving `gsettings-desktop-schema` to be propagated as well. I also tried just installing both of these packages in my user environment.
