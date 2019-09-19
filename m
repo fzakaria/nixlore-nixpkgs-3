@@ -1,25 +1,26 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust Cross-Compiler doesn't build
-Date: Thu, 19 Sep 2019 17:01:31 +0000
-Message-ID: <68804.c533221245@nixpkgs.nixlore.dev>
-In-Reply-To: <68804@nixpkgs.nixlore.dev>
-References: <68804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Flake support
+Date: Thu, 19 Sep 2019 17:04:02 +0000
+Message-ID: <68897.rc326284391@nixpkgs.nixlore.dev>
+In-Reply-To: <68897.rc324730079@nixpkgs.nixlore.dev>
+References: <68897@nixpkgs.nixlore.dev> <68897.rc324730079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68804#issuecomment-533221245
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#discussion_r326284391
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot about needing to use `cargo.override { rustc = pkgsCross.armv7l-hf-multiplatform.buildPackages.rustc; }` and the `.buildPackages` part, thanks. Armv7 builds rust, after target-triplet patches to the Rust src, but won't compile my test project--something about incorrect link format. Mingw ones are hopelessly stuck when they hit one of the librust_ components that has `#include <link.h>` in it, so I need another Rust patch to advance on that one.
+> diff --git a/flake.nix b/flake.nix
+> @@ -0,0 +1,50 @@
+> +{
+> +  epoch = 201909;
+> +
+> +  description = "A collection of packages for the Nix package manager";
+> +
+> +  outputs = { self }:
+> +    let
+> +      pkgs = import ./. { system = "x86_64-linux"; };
 
-here's the error for armv7:
-```
-/nix/store/cl1i6bfqnx48ipakj4px7pb1babzs23j-binutils-2.31.1/bin/ld: /tmp/rs-hello/target/armv7l-unknown-linux-gnueabihf/debug/deps/rs_hello-34ab505f86b8d35f.2r3hkdvfozm
-517kt.rcgu.o: relocations in generic ELF (EM: 40)
-          /nix/store/cl1i6bfqnx48ipakj4px7pb1babzs23j-binutils-2.31.1/bin/ld: /tmp/rs-hello/target/armv7l-unknown-linux-gnueabihf/debug/deps/rs_hello-34ab505f86b8d35f.2r3hkdvfozm
-517kt.rcgu.o: error adding symbols: file in wrong format
-          collect2: error: ld returned 1 exit status
-```
-I can create a demo project repo to reproduce the problems. Thanks for the tips so far.
+Not from the `nix` command line. You can call it from other flakes with a non-x86_64-linux system argument though.
