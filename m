@@ -1,16 +1,15 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskellPackages: unbreak amazonka
-Date: Thu, 19 Sep 2019 08:56:50 +0000
-Message-ID: <68944.c533036211@nixpkgs.nixlore.dev>
-In-Reply-To: <68944@nixpkgs.nixlore.dev>
-References: <68944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packr: 2.5.2 -> 2.6.0
+Date: Thu, 19 Sep 2019 09:15:46 +0000
+Message-ID: <68980.c533043458@nixpkgs.nixlore.dev>
+In-Reply-To: <68980@nixpkgs.nixlore.dev>
+References: <68980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68944#issuecomment-533036211
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68980#issuecomment-533043458
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the commit on top of `nixos-19.09` using
-`nix-build -E 'with (import ./. { config = {allowBroken = true;}; }); haskellPackages.ghcWithPackages (p: with p; [amazonka-alexa-business amazonka-apigateway amazonka-application-autoscaling amazonka-appstream amazonka-appsync amazonka-athena amazonka-autoscaling amazonka-autoscaling-plans amazonka-batch amazonka-budgets amazonka-certificatemanager amazonka-certificatemanager-pca amazonka-cloud9 amazonka-clouddirectory amazonka-cloudformation amazonka-cloudfront amazonka-cloudhsm amazonka-cloudhsmv2 amazonka-cloudsearch amazonka-cloudsearch-domains amazonka-cloudtrail amazonka-cloudwatch amazonka-cloudwatch-events amazonka-cloudwatch-logs amazonka-codebuild amazonka-codecommit amazonka-codedeploy amazonka-codepipeline amazonka-codestar amazonka-cognito-identity amazonka-cognito-idp amazonka-cognito-sync amazonka-comprehend amazonka-config amazonka-connect amazonka-cost-explorer amazonka-cur amazonka-datapipeline amazonka-devicefarm amazonka-directconnect amazonka-discovery amazonka-dms amazonka-ds amazonka-dynamodb amazonka-dynamodb-dax amazonka-dynamodb-streams amazonka-ec2 amazonka-ecr amazonka-ecs amazonka-efs amazonka-elasticache amazonka-elasticbeanstalk amazonka-elasticsearch amazonka-elastictranscoder amazonka-elb amazonka-elbv2 amazonka-emr amazonka-fms amazonka-gamelift amazonka-glacier amazonka-glue amazonka-greengrass amazonka-guardduty amazonka-health amazonka-iam amazonka-importexport amazonka-inspector amazonka-iot amazonka-iot-analytics amazonka-iot-dataplane amazonka-iot-jobs-dataplane amazonka-kinesis amazonka-kinesis-analytics amazonka-kinesis-firehose amazonka-kinesis-video amazonka-kinesis-video-archived-media amazonka-kinesis-video-media amazonka-kms amazonka-lambda amazonka-lex-models amazonka-lex-runtime amazonka-lightsail amazonka-marketplace-analytics amazonka-marketplace-entitlement amazonka-marketplace-metering amazonka-mechanicalturk amazonka-mediaconvert amazonka-medialive amazonka-mediapackage amazonka-mediastore amazonka-mediastore-dataplane amazonka-migrationhub amazonka-ml amazonka-mobile amazonka-mq amazonka-opsworks amazonka-opsworks-cm amazonka-organizations amazonka-pinpoint amazonka-polly amazonka-pricing amazonka-rds amazonka-redshift amazonka-rekognition amazonka-resourcegroups amazonka-resourcegroupstagging amazonka-route53 amazonka-route53-autonaming amazonka-route53-domains amazonka-s3-streaming amazonka-sagemaker amazonka-sagemaker-runtime amazonka-sdb amazonka-secretsmanager amazonka-serverlessrepo amazonka-servicecatalog amazonka-ses amazonka-shield amazonka-sms amazonka-snowball amazonka-sns amazonka-sqs amazonka-ssm amazonka-stepfunctions amazonka-storagegateway amazonka-sts amazonka-support amazonka-swf amazonka-transcribe amazonka-translate amazonka-waf amazonka-waf-regional amazonka-workdocs amazonka-workmail amazonka-workspaces amazonka-xray aws-easy aws-ses-easy confcrypt ec2-unikernel ekg-cloudwatch heavy-logger-amazon serverless-haskell])'`
+@GrahamcOfBorg build packr
