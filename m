@@ -1,12 +1,12 @@
 From: "Luc Tielen" <luc.tielen@kabisa.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] haskell.packages.ghc881.happy: fix build
-Date: Thu, 19 Sep 2019 10:32:05 +0000
-Message-ID: <69087.patch.0b183e5d1475@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] haskell.packages.ghc881.haskell-src-exts: fix build
+Date: Thu, 19 Sep 2019 10:32:06 +0000
+Message-ID: <69087.patch.1135dd3e2383@nixpkgs.nixlore.dev>
 In-Reply-To: <69087@nixpkgs.nixlore.dev>
 References: <69087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/0b183e5d1475a18e8b1f94f3a232e991af202b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69087/commits/1135dd3e23835a4fa3287911d3dcd3e546ce596a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 91b6b84a4213..8a0d474127a1 100644
+index 8a0d474127a1..1cfe150c6004 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -105,10 +105,7 @@ self: super: {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hackage-security-0.5.3.0.patch";
-     sha256 = "0l8x0pbsn18fj5ak5q0g5rva4xw1s9yc4d86a1pfyaz467b9i5a4";
+@@ -93,10 +93,7 @@ self: super: {
+     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/regex-posix-0.95.2.patch";
+     sha256 = "006yli58jpqp786zm1xlncjsilc38iv3a09r4pv94l587sdzasd2";
    });
--  happy = appendPatch super.happy (pkgs.fetchpatch {
--    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/happy-1.19.11.patch";
--    sha256 = "16m659kxbq0s87ak2y1pqggfy67yfvcwc0zi3hcphf3v8735xhkk";
+-  haskell-src-exts = appendPatch super.haskell-src-exts (pkgs.fetchpatch {
+-    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/haskell-src-exts-1.21.0.patch";
+-    sha256 = "0alb28hcsp774c9s73dgrajcb44vgv1xqfg2n5a9y2bpyngqscs3";
 -  });
-+  happy = super.happy;
-   hedgehog = appendPatch super.hedgehog (pkgs.fetchpatch {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hedgehog-0.6.1.patch";
-     sha256 = "04xwznd3lfgracfz68ls6vfm19rhq8fb74r6ii0grpv6cx4rr21i";
++  haskell-src-exts = super.haskell-src-exts;
+   optparse-applicative = appendPatch (doJailbreak super.optparse-applicative) (pkgs.fetchpatch {
+     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/optparse-applicative-0.14.3.0.patch";
+     sha256 = "068sjj98jqiq3h8h03mg4w2pa11q8lxkx2i4lmxivq77xyhlwq3y";
