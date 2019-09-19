@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpcui: 0.2.0 -> 0.2.1
-Date: Thu, 19 Sep 2019 15:09:54 +0000
-Message-ID: <68942.c533176424@nixpkgs.nixlore.dev>
-In-Reply-To: <68942@nixpkgs.nixlore.dev>
-References: <68942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: use gcc8 on darwin
+Date: Thu, 19 Sep 2019 15:32:39 +0000
+Message-ID: <68998.c533186513@nixpkgs.nixlore.dev>
+In-Reply-To: <68998@nixpkgs.nixlore.dev>
+References: <68998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68942#issuecomment-533176424
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68998#issuecomment-533186513
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg is reporting a different hash for the go modules.
+> No intention on fixing the breakage due to switching to gcc8?
+
+I haven't had any issues on gcc 8.3.0
