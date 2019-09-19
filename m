@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Wed, 18 Sep 2019 23:54:53 +0000
-Message-ID: <68608.c532910058@nixpkgs.nixlore.dev>
-In-Reply-To: <68608@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev>
+Subject: Re: mariadb fails on darwin
+Date: Thu, 19 Sep 2019 00:03:02 +0000
+Message-ID: <69034.c532911713@nixpkgs.nixlore.dev>
+In-Reply-To: <69034@nixpkgs.nixlore.dev>
+References: <69034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-532910058
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69034#issuecomment-532911713
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we should rebase given we're rebuilding for gtk3?
+I strongly suspect the update in #68541 is the culprit
