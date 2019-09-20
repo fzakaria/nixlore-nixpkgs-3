@@ -1,15 +1,37 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgdiplus: split package to reduce dependencies closure size
-Date: Fri, 20 Sep 2019 13:22:37 +0000
-Message-ID: <69147.c533551986@nixpkgs.nixlore.dev>
-In-Reply-To: <69147@nixpkgs.nixlore.dev>
-References: <69147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgformatter: 4.0 -> 4.1
+Date: Fri, 20 Sep 2019 13:41:48 +0000
+Message-ID: <69154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69147#issuecomment-533551986
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69154
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant bug: #69146
+
+###### Motivation for this change
+Changelog: https://github.com/darold/pgFormatter/releases/tag/v4.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69154
+base-commit: 457e349423cf087612a0aa1e59b84772ebcfab98
