@@ -1,13 +1,13 @@
-From: "moaxcp" <moaxcp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nouveau loaded with nvidia
-Date: Thu, 19 Sep 2019 00:31:36 +0000
-Message-ID: <29514.closed.1568853096@nixpkgs.nixlore.dev>
-In-Reply-To: <29514@nixpkgs.nixlore.dev>
-References: <29514@nixpkgs.nixlore.dev>
+Subject: Re: libredirect on non-NixOS
+Date: Fri, 20 Sep 2019 00:25:11 +0000
+Message-ID: <29064.closed.1568939111@nixpkgs.nixlore.dev>
+In-Reply-To: <29064@nixpkgs.nixlore.dev>
+References: <29064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29514
-X-GitHub-Login: moaxcp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29064
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
