@@ -1,57 +1,17 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "gyroninja" <gyroninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Avoid subshells
-Date: Fri, 20 Sep 2019 04:08:18 +0000
-Message-ID: <69131.rc326464584@nixpkgs.nixlore.dev>
-In-Reply-To: <69131.patch.42482a1d60c5@nixpkgs.nixlore.dev>
-References: <69131@nixpkgs.nixlore.dev> <69131.patch.42482a1d60c5@nixpkgs.nixlore.dev>
+Subject: Re: Emoji Fonts Crash st
+Date: Fri, 20 Sep 2019 04:58:17 +0000
+Message-ID: <69073.c533405828@nixpkgs.nixlore.dev>
+In-Reply-To: <69073@nixpkgs.nixlore.dev>
+References: <69073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69131#discussion_r326464584
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69073#issuecomment-533405828
+X-GitHub-Login: gyroninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -449,7 +449,8 @@ findInputs() {
->              [[ -f "$pkg/nix-support/$file" ]] || continue
-> 
->              local pkgNext
-> -            for pkgNext in $(< "$pkg/nix-support/$file"); do
-> +            read -r -d '' pkgNext < "$pkg/nix-support/$file" || true
-> +            for pkgNext in $pkgNext; do
+>because one application crashes trying to load them.
 
-Test example
-```sh
-#!/usr/bin/env bash
-
-set -eu
-set -o pipefail
-
-orig() {
-    local pkgNext
-    for pkgNext in $(< "$1"); do
-        echo -n " [$pkgNext]"
-    done
-    echo
-}
-
-new() {
-    local pkgNext
-    read -r -d '' pkgNext < "$1" || true
-    for pkgNext in $pkgNext; do
-        echo -n " [$pkgNext]"
-    done
-    echo
-}
-
-printf 'foo   ba\\r   baz\nabc def\n\n123' > /tmp/testfile1
-printf 'foo   ba\\r   baz\nabc def\n\n123\n' > /tmp/testfile2
-
-echo orig
-orig /tmp/testfile1
-orig /tmp/testfile2
-echo new
-new /tmp/testfile1
-new /tmp/testfile2
-```
+Perhaps, this issue was filed poorly. It is an issue with xorg.libXft which several packages in NixOS use. Since enableDefaultFonts is by default off I guess it is my fault that it's pulling it in, but it is still annoying that this change cause a regression for me even though I changed nothing on my end in my config.
