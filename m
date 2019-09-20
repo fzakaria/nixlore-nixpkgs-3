@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turses: switch back to python 3.7
-Date: Fri, 20 Sep 2019 13:51:56 +0000
-Message-ID: <61984.c533562507@nixpkgs.nixlore.dev>
-In-Reply-To: <61984@nixpkgs.nixlore.dev>
-References: <61984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broadcom_sta: fix build on linux-5.1
+Date: Fri, 20 Sep 2019 22:19:07 +0000
+Message-ID: <61686.c533728889@nixpkgs.nixlore.dev>
+In-Reply-To: <61686@nixpkgs.nixlore.dev>
+References: <61686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61984#issuecomment-533562507
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61686#issuecomment-533728889
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut @FRidh I thought getting rid of older python builds is a motivation itself because it eventually allows to not ship / install older language stack + removes a special case in the `turses` package. But if it's not, then this should be closed.
+backport to 19.03 #69167
