@@ -1,136 +1,57 @@
-From: "Jason Miller" <mailings-github@millerjason.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimacs: init at 2016-03-24
-Date: Fri, 20 Sep 2019 03:24:04 +0000
-Message-ID: <69130.patch.4234ef550c66@nixpkgs.nixlore.dev>
-In-Reply-To: <69130@nixpkgs.nixlore.dev>
-References: <69130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Avoid subshells
+Date: Fri, 20 Sep 2019 03:53:12 +0000
+Message-ID: <69131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69130/commits/4234ef550c6646ef34b6888730b05173a8648334
-X-GitHub-Login: millerjason
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69131
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/vimacs.nix | 34 ++++++++++++++++++++++++
- pkgs/misc/vim-plugins/generated.nix      | 11 ++++++++
- pkgs/misc/vim-plugins/overrides.nix      | 15 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names   |  1 +
- pkgs/top-level/all-packages.nix          |  2 ++
- 5 files changed, 63 insertions(+)
- create mode 100644 pkgs/applications/editors/vim/vimacs.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/vim/vimacs.nix b/pkgs/applications/editors/vim/vimacs.nix
-new file mode 100644
-index 000000000000..d067b4181213
---- /dev/null
-+++ b/pkgs/applications/editors/vim/vimacs.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, config, vim_configurable, macvim, vimPlugins
-+, useMacvim ? stdenv.isDarwin && (config.vimacs.macvim or true)
-+, vimacsExtraArgs ? "" }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "vimacs";
-+  version = vimPackage.version;
-+  vimPackage = if useMacvim then macvim else vim_configurable;
-+
-+  buildInputs = [ vimPackage vimPlugins.vimacs ];
-+
-+  buildCommand = ''
-+    mkdir -p "$out"/bin
-+    cp "${vimPlugins.vimacs}"/share/vim-plugins/vimacs/bin/vim $out/bin/vimacs
-+    substituteInPlace "$out"/bin/vimacs \
-+      --replace '-vim}' '-@bin@/bin/vim}' \
-+      --replace '-gvim}' '-@bin@/bin/vim -g}' \
-+      --replace '--cmd "let g:VM_Enabled = 1"' \
-+                '--cmd "let g:VM_Enabled = 1" --cmd "set rtp^=@rtp@" ${vimacsExtraArgs}' \
-+      --replace @rtp@ ${vimPlugins.vimacs.rtp} \
-+      --replace @bin@ ${vimPackage}
-+    for prog in vm gvm gvimacs vmdiff vimacsdiff
-+    do
-+      ln -s "$out"/bin/vimacs $out/bin/$prog
-+    done
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Vim-Improved eMACS: Emacs emulation for Vim";
-+    homepage = "http://algorithm.com.au/code/vimacs";
-+    license = licenses.gpl2Plus;
-+    maintainers = with stdenv.lib.maintainers; [ millerjason ];
-+  };
-+}
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 12700eb8ef49..0093bc78c418 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5888,6 +5888,17 @@ let
-     };
-   };
- 
-+  vimacs = buildVimPluginFrom2Nix {
-+    pname = "vimacs";
-+    version = "2016-03-24";
-+    src = fetchFromGitHub {
-+      owner = "andrep";
-+      repo = "vimacs";
-+      rev = "7b8e297722d55089f0f0535fe6422533c98112fb";
-+      sha256 = "0x92jcpdlvxhhdpwkv7ig9ya7s96yqjy6ms9xnx8djkf12xql16f";
-+    };
-+  };
-+
-   vimagit = buildVimPluginFrom2Nix {
-     pname = "vimagit";
-     version = "2020-01-12";
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 5248a817f43e..86a65e1ad8ce 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -460,6 +460,21 @@ self: super: {
-       };
-     });
- 
-+  vimacs = super.vimacs.overrideAttrs(old: {
-+    buildPhase = ''
-+      substituteInPlace bin/vim \
-+        --replace '/usr/bin/vim' 'vim' \
-+        --replace '/usr/bin/gvim' 'gvim'
-+      # remove unnecessary duplicated bin wrapper script
-+      rm -r plugin/vimacs
-+    '';
-+    meta = with stdenv.lib; {
-+      description = "Vim-Improved eMACS: Emacs emulation plugin for Vim";
-+      homepage = "http://algorithm.com.au/code/vimacs";
-+      license = licenses.gpl2Plus;
-+      maintainers = with stdenv.lib.maintainers; [ millerjason ];
-+    };
-+  });
- 
-   vimshell-vim = super.vimshell-vim.overrideAttrs(old: {
-     dependencies = with super; [ vimproc-vim ];
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 14f2ff80a236..62333ae15e31 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -9,6 +9,7 @@ alvan/vim-closetag
- alx741/vim-hindent
- alx741/vim-stylishask
- amiorin/ctrlp-z
-+andrep/vimacs
- andreshazard/vim-logreview
- andsild/peskcolor.vim
- andviro/flake8-vim
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d1f57640d54..0341fd97bc0b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22447,6 +22447,8 @@ in
-     gtk3 = if stdenv.isDarwin then gtk3-x11 else gtk3;
-   });
- 
-+  vimacs = callPackage ../applications/editors/vim/vimacs.nix { };
-+
-   qpdfview = libsForQt5.callPackage ../applications/misc/qpdfview {};
- 
-   qtile = callPackage ../applications/window-managers/qtile {
+Subshells take a significant amount of time during `nix-shell` startup process.
+This PR replaces the most overly used subshell invocations in `setup.sh` and `bintools-wrapper`.
+
+###### Benchmark
+```sh
+time nix-shell -I nixpkgs=/path/to/nixpkgs -p stdenv --run :
+# 0.7s → 0.4s
+
+time nix-shell -I nixpkgs=/path/to/nixpkgs -p i3.buildInputs --run :
+# 8.0s → 1.3s
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Further work
+
+If someone wants to hunt remaining subshell invocations, there is a possible starting point:
+
+Inside nix-shell:
+```sh
+time bash $stdenv/setup
+
+PS4=$'+\x1b[31m(${BASH_SOURCE}:${LINENO}): ${FUNCNAME[0]:+${FUNCNAME[0]}(): }\x1b[m' strace -f -e process bash -x $stdenv/setup
+# ^ search for `clone(` in the output
+```
+###### Notify maintainers
+
+cc @Ericson2314 @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69131
+base-commit: f81d43b94cabb35acff0b419fd5a4530e1dff337
