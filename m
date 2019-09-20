@@ -1,35 +1,54 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typora: allow pandoc to be in PATH
-Date: Fri, 20 Sep 2019 01:20:48 +0000
-Message-ID: <69129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typora: allow pandoc to be in PATH
+Date: Fri, 20 Sep 2019 01:20:49 +0000
+Message-ID: <69129.patch.55ebe584622a@nixpkgs.nixlore.dev>
+In-Reply-To: <69129@nixpkgs.nixlore.dev>
+References: <69129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69129/commits/55ebe584622a40aae43b51eb1123178ddea2a090
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jensbin @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69129
-base-commit: 9a9760d88e100e52154d9595681f9dd4303bb013
+ pkgs/applications/editors/typora/default.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/typora/default.nix b/pkgs/applications/editors/typora/default.nix
+index 7273b7252ca7..09baf383f972 100644
+--- a/pkgs/applications/editors/typora/default.nix
++++ b/pkgs/applications/editors/typora/default.nix
+@@ -1,4 +1,16 @@
+-{ stdenv, fetchurl, makeWrapper, electron_5, dpkg, gtk3, glib, gsettings-desktop-schemas, wrapGAppsHook }:
++{ stdenv
++, lib
++, fetchurl
++, makeWrapper
++, electron_5
++, dpkg
++, gtk3
++, glib
++, gsettings-desktop-schemas
++, wrapGAppsHook
++, withPandoc ? false
++, pandoc
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "typora";
+@@ -42,10 +54,11 @@ stdenv.mkDerivation rec {
+     makeWrapper ${electron_5}/bin/electron $out/bin/typora \
+       --add-flags $out/share/typora \
+       "''${gappsWrapperArgs[@]}" \
+-      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc ]}"
++      ${lib.optionalString withPandoc ''--prefix PATH : "${lib.makeBinPath [ pandoc ]}"''} \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc ]}"
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "A minimal Markdown reading & writing app";
+     homepage = https://typora.io;
+     license = licenses.unfree;
