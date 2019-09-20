@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono-zeroconf: remove broken package
-Date: Fri, 20 Sep 2019 12:34:19 +0000
-Message-ID: <69149.c533534443@nixpkgs.nixlore.dev>
-In-Reply-To: <69149@nixpkgs.nixlore.dev>
-References: <69149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmware-linux-nonfree: 2019-07-17 -> 2019-08-15
+Date: Fri, 20 Sep 2019 12:36:44 +0000
+Message-ID: <69133.c533535393@nixpkgs.nixlore.dev>
+In-Reply-To: <69133@nixpkgs.nixlore.dev>
+References: <69133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69149#issuecomment-533534443
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69133#issuecomment-533535393
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in ea623c7ef8ccc43b642cb7b81a5ce3379719c888
+Thanks! Already bumped in 6bbf9dc419c39189520ce5bcc68f2b071e71557d and backported to 19.09. Not sure why Github shows a diff but merging your branch manually into master doesn't turn up in any diff.
