@@ -1,38 +1,35 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imapfilter: 2.6.12 -> 2.6.13
-Date: Fri, 20 Sep 2019 07:41:05 +0000
-Message-ID: <69135.patch.c4f5faa2c061@nixpkgs.nixlore.dev>
-In-Reply-To: <69135@nixpkgs.nixlore.dev>
-References: <69135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onedrive: init at 2.3.9
+Date: Fri, 20 Sep 2019 07:56:34 +0000
+Message-ID: <69136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69135/commits/c4f5faa2c061ab30e1d636949781ea077367326e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69136
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/imapfilter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/imapfilter.nix b/pkgs/applications/networking/mailreaders/imapfilter.nix
-index 78b1aad03fbf..7d7972c3e582 100644
---- a/pkgs/applications/networking/mailreaders/imapfilter.nix
-+++ b/pkgs/applications/networking/mailreaders/imapfilter.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "imapfilter";
--  version = "2.6.12";
-+  version = "2.6.13";
- 
-   src = fetchFromGitHub {
-     owner = "lefcha";
-     repo = "imapfilter";
-     rev = "v${version}";
--    sha256 = "0vzpc54fjf5vb5vx5w0fl20xvx1k9cg6a3hbl86mm8kwsqf3wrab";
-+    sha256 = "02997rnnvid3rfkxmlgjpbspi4svdmq8r8wd2zvf25iadim3hxqi";
-   };
- 
-   makeFlagsArray = "PREFIX=$(out)";
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69136
+base-commit: 44755866216a07b076f45d000116f95b93d12424
