@@ -1,61 +1,56 @@
 From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] setup.sh: avoid subshells: mapOffset
-Date: Fri, 20 Sep 2019 03:53:15 +0000
-Message-ID: <69131.patch.d53920a5beb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] setup.sh: avoid subshells: type -t in _callImplicitHook
+Date: Fri, 20 Sep 2019 03:53:16 +0000
+Message-ID: <69131.patch.cf4e4820f629@nixpkgs.nixlore.dev>
 In-Reply-To: <69131@nixpkgs.nixlore.dev>
 References: <69131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69131/commits/d53920a5beb19541ce61107844ab2f5e27c19b44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69131/commits/cf4e4820f629326928a6b8fd179a3aa5dd6d4773
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/setup.sh | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 27 ++++++++++++---------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 60067a4051de..7e7f8739845b 100644
+index 7e7f8739845b..e25ea735a93c 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -403,6 +403,7 @@ findInputs() {
-     # The current package's host and target offset together
-     # provide a <=-preserving homomorphism from the relative
-     # offsets to current offset
-+    local -i mapOffsetResult
-     function mapOffset() {
-         local -ri inputOffset="$1"
-         if (( "$inputOffset" <= 0 )); then
-@@ -410,7 +411,7 @@ findInputs() {
-         else
-             local -ri outputOffset="$inputOffset - 1 + $targetOffset"
-         fi
--        echo "$outputOffset"
-+        mapOffsetResult="$outputOffset"
-     }
- 
-     # Host offset relative to that of the package whose immediate
-@@ -422,8 +423,8 @@ findInputs() {
- 
-         # Host offset relative to the package currently being
-         # built---as absolute an offset as will be used.
--        local -i hostOffsetNext
--        hostOffsetNext="$(mapOffset relHostOffset)"
-+        mapOffset relHostOffset
-+        local -i hostOffsetNext="$mapOffsetResult"
- 
-         # Ensure we're in bounds relative to the package currently
-         # being built.
-@@ -441,8 +442,8 @@ findInputs() {
- 
-             # Target offset relative to the package currently being
-             # built.
--            local -i targetOffsetNext
--            targetOffsetNext="$(mapOffset relTargetOffset)"
-+            mapOffset relTargetOffset
-+            local -i targetOffsetNext="$mapOffsetResult"
- 
-             # Once again, ensure we're in bounds relative to the
-             # package currently being built.
+@@ -73,21 +73,18 @@ _callImplicitHook() {
+     set -u
+     local def="$1"
+     local hookName="$2"
+-    case "$(type -t "$hookName")" in
+-        (function|alias|builtin)
+-            set +u
+-            "$hookName";;
+-        (file)
+-            set +u
+-            source "$hookName";;
+-        (keyword) :;;
+-        (*) if [ -z "${!hookName:-}" ]; then
+-                return "$def";
+-            else
+-                set +u
+-                eval "${!hookName}"
+-            fi;;
+-    esac
++    if declare -F "$hookName" > /dev/null; then
++        set +u
++        "$hookName"
++    elif type -p "$hookName" > /dev/null; then
++        set +u
++        source "$hookName"
++    elif [ -n "${!hookName:-}" ]; then
++        set +u
++        eval "${!hookName}"
++    else
++        return "$def"
++    fi
+     # `_eval` expects hook to need nounset disable and leave it
+     # disabled anyways, so Ok to to delegate. The alternative of a
+     # return trap is no good because it would affect nested returns.
