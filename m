@@ -1,22 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/misc/cups/drivers: add brother mfcl3770cdw
-Date: Fri, 20 Sep 2019 21:17:46 +0000
-Message-ID: <55531.c533711903@nixpkgs.nixlore.dev>
-In-Reply-To: <55531@nixpkgs.nixlore.dev>
-References: <55531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bamf: generate bamf-2.index
+Date: Fri, 20 Sep 2019 21:21:47 +0000
+Message-ID: <55470.rc326807471@nixpkgs.nixlore.dev>
+In-Reply-To: <55470.patch.5121e5ad079a@nixpkgs.nixlore.dev>
+References: <55470@nixpkgs.nixlore.dev> <55470.patch.5121e5ad079a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55531#issuecomment-533711903
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55470#discussion_r326807471
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this driver needs to follow the same form as `mfcl2740dwlpr`/`mfcl2740dwcupswrapper` and `mfcl8690cdwlpr`/`mfcl8690cdwcupswrapper`. If we later need to do the refactoring, we do it to all drivers at once.
+> diff --git a/pkgs/development/libraries/bamf/bamf-index.patch b/pkgs/development/libraries/bamf/bamf-index.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/src/bamf-matcher.c
+> ++++ b/src/bamf-matcher.c
+> +@@ -1405,7 +1405,7 @@ fill_desktop_file_table (BamfMatcher * self,
+> + 
+> +       bamf_matcher_add_new_monitored_directory (self, directory);
+> + 
+> +-      bamf_file = g_build_filename (directory, BAMF_INDEX_NAME, NULL);
+> ++      bamf_file = g_build_filename ("/run/current-system/sw/share/applications", BAMF_INDEX_NAME, NULL);
 
-Having said that, I see that the mentioned drivers set interpreter path in this way:
-https://github.com/NixOS/nixpkgs/blob/d484f2b7fc0834a068e8ace851faa449a03963f5/pkgs/misc/cups/drivers/mfcl8690cdwlpr/default.nix#L34
-https://github.com/NixOS/nixpkgs/blob/d484f2b7fc0834a068e8ace851faa449a03963f5/pkgs/misc/cups/drivers/mfcl8690cdwlpr/default.nix#L34
-So I believe that solving issue raised in https://github.com/NixOS/nixpkgs/pull/55531#discussion_r257425117 is not required to merge this PR.
-
-I propose we do the simple refactoring and merge this.
+Doesn't this break the package on other distros?
