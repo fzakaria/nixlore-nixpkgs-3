@@ -1,37 +1,36 @@
-From: "refnil" <refnil@users.noreply.github.com>
+From: "Martin Lavoie" <broemartino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fedpkg: fix build
-Date: Fri, 20 Sep 2019 01:15:11 +0000
-Message-ID: <69128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fedpkg: fix build
+Date: Fri, 20 Sep 2019 01:15:12 +0000
+Message-ID: <69128.patch.1ee3d8f3f537@nixpkgs.nixlore.dev>
+In-Reply-To: <69128@nixpkgs.nixlore.dev>
+References: <69128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69128/commits/1ee3d8f3f53773ec87352d3c9f04a1999e8810d4
 X-GitHub-Login: refnil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Zero Hydra Failures: 19.09 edition!
-
-###### Things done
-Add git in checkInputs for the package `fedpkg`.
-
-- [ X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69128
-base-commit: 889537352b5e208017dad66dd51b3923b7f2d23f
+ pkgs/development/tools/fedpkg/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/fedpkg/default.nix b/pkgs/development/tools/fedpkg/default.nix
+index 5548b20de83c..fb4bf988b993 100644
+--- a/pkgs/development/tools/fedpkg/default.nix
++++ b/pkgs/development/tools/fedpkg/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonApplication, buildPythonPackage, isPy3k, fetchurl, rpkg, offtrac, urlgrabber, pyopenssl, python_fedora }:
++{ stdenv, buildPythonApplication, buildPythonPackage, isPy3k, fetchurl, rpkg, offtrac, urlgrabber, pyopenssl, python_fedora, git }:
+ 
+ let
+   fedora_cert = buildPythonPackage rec {
+@@ -25,6 +25,7 @@ in buildPythonApplication rec {
+   };
+   patches = [ ./fix-paths.patch ];
+   propagatedBuildInputs = [ rpkg offtrac urlgrabber fedora_cert ];
++  checkInputs = [ git ];
+ 
+   meta = with stdenv.lib; {
+     description = "Subclass of the rpkg project for dealing with rpm packaging";
