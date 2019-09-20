@@ -1,29 +1,42 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.{websockets,_uvicorn,python-eng?= =?utf-8?q?ineio}:_bump_an=E2=80=A6?=
-Date: Fri, 20 Sep 2019 15:35:51 +0000
-Message-ID: <68939.c533604245@nixpkgs.nixlore.dev>
-In-Reply-To: <68939@nixpkgs.nixlore.dev>
-References: <68939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [WIP] djvulibre: adopt
+Date: Fri, 20 Sep 2019 15:55:36 +0000
+Message-ID: <69046.c533612053@nixpkgs.nixlore.dev>
+In-Reply-To: <69046@nixpkgs.nixlore.dev>
+References: <69046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68939#issuecomment-533604245
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69046#issuecomment-533612053
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[detached HEAD d3f56ac32a5] python3Packages.websockets: 7.0 -> 8.0.2
- Author: Jonathan Ringer <jonringer117@gmail.com>
- Date: Mon Sep 16 13:24:14 2019 -0700
- 1 file changed, 11 insertions(+), 9 deletions(-)
-Press Enter to continue
-[detached HEAD 91abf952f2e] python3Packages.uvicorn: 0.8.4 -> 0.9.0
- Author: Jonathan Ringer <jonringer117@gmail.com>
- Date: Mon Sep 16 15:07:28 2019 -0700
- 2 files changed, 16 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/development/python-modules/uvicorn/setup.patch
-Press Enter to continue
-[detached HEAD 6825f045df3] python3Packages.python-engineio: 3.4.3 -> 3.9.3
- Author: Jonathan Ringer <jonringer117@gmail.com>
- Date: Mon Sep 16 13:29:34 2019 -0700
- 1 file changed, 12 insertions(+), 14 deletions(-)
+What the heck.
+First time bot tagget it being no rebuild.
+Probably it is due to changes in upstream URL.
+I don't think that `homepage` change triggers recompilation.
+
+---
+
+I see:
+```fish
+pkgs/top-level/all-packages.nix
+pkgs/applications/kde/okular.nix
+pkgs/tools/typesetting/pdf2djvu/default.nix
+pkgs/tools/typesetting/djvu2pdf/default.nix
+pkgs/tools/graphics/pdfread/default.nix
+pkgs/applications/search/recoll/default.nix
+pkgs/applications/graphics/djview/default.nix
+pkgs/applications/graphics/gscan2pdf/default.nix
+pkgs/applications/misc/djvulibre/default.nix
+pkgs/applications/misc/gImageReader/default.nix
+pkgs/applications/graphics/ImageMagick/7.0.nix
+pkgs/applications/graphics/ImageMagick/default.nix
+pkgs/applications/misc/qpdfview/default.nix
+pkgs/applications/misc/k2pdfopt/default.nix
+pkgs/applications/misc/zathura/djvu/default.nix
+pkgs/desktops/gnome-3/core/evince/default.nix
+```
+
+I see, `ImageMagick` is _the_ dependency that triggers major cascade.
