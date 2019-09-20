@@ -1,37 +1,39 @@
-From: "thundergolfer" <thundergolfer@users.noreply.github.com>
+From: "Jonathon Belotti" <jonathon@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] argo: 2.2.1 -> 2.3.0
-Date: Fri, 20 Sep 2019 08:31:01 +0000
-Message-ID: <69139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] argo: 2.2.1 -> 2.3.0
+Date: Fri, 20 Sep 2019 08:31:02 +0000
+Message-ID: <69139.patch.83a5561b671d@nixpkgs.nixlore.dev>
+In-Reply-To: <69139@nixpkgs.nixlore.dev>
+References: <69139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69139/commits/83a5561b671d3ed14c41c60e1b23e61c1e9f9e64
 X-GitHub-Login: thundergolfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Make Argo's `2.3.0` available in Nixpkgs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @groodt
-
+bump version and sha in default.nix
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69139
-base-commit: a7f002ac41dd4127e811df8bc4edfbb034aa2861
+ pkgs/applications/networking/cluster/argo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
+index 92db34417f47..5275c386aace 100644
+--- a/pkgs/applications/networking/cluster/argo/default.nix
++++ b/pkgs/applications/networking/cluster/argo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "argo";
+-  version = "2.2.1";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo";
+     rev = "v${version}";
+-    sha256 = "0x3aizwbqkg2712021wcq4chmwjhw2df702wbr6zd2a2cdypwb67";
++    sha256 = "1m6d3z2fxw447zvm7v9yrmv1nys7051bn0scwgbwhk2vl81xyar6";
+   };
+ 
+   goDeps = ./deps.nix;
