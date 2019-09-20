@@ -1,529 +1,468 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos/all-udev-rules: move modules into enableAllUdevRules
-Date: Fri, 20 Sep 2019 21:22:16 +0000
-Message-ID: <69168.patch.5855e7422ea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/udev-rules: move opinionated modules back out
+Date: Fri, 20 Sep 2019 21:22:17 +0000
+Message-ID: <69168.patch.4e4953b4c54f@nixpkgs.nixlore.dev>
 In-Reply-To: <69168@nixpkgs.nixlore.dev>
 References: <69168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69168/commits/5855e7422ea419df75de9dceff2704fd4719828d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69168/commits/4e4953b4c54fb80ec42c3e30844d7756bb5816d9
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These options can now be merged into one big udev rules module.
+These are not necessarily useful to everyone. Better to leave them as
+is.
 ---
- nixos/modules/hardware/all-udev-rules.nix     | 30 +++++++--
- .../udev-rules/android-udev-rules.nix         | 29 ---------
- nixos/modules/hardware/udev-rules/android.nix | 25 ++++++++
- .../hardware/udev-rules/digitalbitbox.nix     | 26 --------
- nixos/modules/hardware/udev-rules/ledger.nix  | 57 +++++++----------
- .../modules/hardware/udev-rules/logitech.nix  | 50 ++++-----------
- .../modules/hardware/udev-rules/nitrokey.nix  | 64 ++++---------------
- nixos/modules/hardware/udev-rules/onlykey.nix | 38 -----------
- .../modules/hardware/udev-rules/usb-wwan.nix  | 26 --------
- nixos/modules/module-list.nix                 |  6 --
- .../programs/digitalbitbox/default.nix        |  2 +-
- nixos/modules/programs/digitalbitbox/doc.xml  |  2 +-
- nixos/modules/rename.nix                      | 10 +++
- 13 files changed, 107 insertions(+), 258 deletions(-)
- delete mode 100644 nixos/modules/hardware/udev-rules/android-udev-rules.nix
- create mode 100644 nixos/modules/hardware/udev-rules/android.nix
- delete mode 100644 nixos/modules/hardware/udev-rules/digitalbitbox.nix
- delete mode 100644 nixos/modules/hardware/udev-rules/onlykey.nix
- delete mode 100644 nixos/modules/hardware/udev-rules/usb-wwan.nix
+ nixos/modules/hardware/acpilight.nix          | 24 ++++++++
+ nixos/modules/hardware/bladeRF.nix            | 28 +++++++++
+ nixos/modules/hardware/brightnessctl.nix      | 31 ++++++++++
+ nixos/modules/hardware/pcmcia.nix             | 59 +++++++++++++++++++
+ nixos/modules/hardware/steam-hardware.nix     | 25 ++++++++
+ .../modules/hardware/udev-rules/acpilight.nix | 24 --------
+ nixos/modules/hardware/udev-rules/bladeRF.nix | 28 ---------
+ .../hardware/udev-rules/brightnessctl.nix     | 31 ----------
+ nixos/modules/hardware/udev-rules/pcmcia.nix  | 59 -------------------
+ .../hardware/udev-rules/steam-hardware.nix    | 25 --------
+ nixos/modules/module-list.nix                 | 10 ++--
+ 11 files changed, 172 insertions(+), 172 deletions(-)
+ create mode 100644 nixos/modules/hardware/acpilight.nix
+ create mode 100644 nixos/modules/hardware/bladeRF.nix
+ create mode 100644 nixos/modules/hardware/brightnessctl.nix
+ create mode 100644 nixos/modules/hardware/pcmcia.nix
+ create mode 100644 nixos/modules/hardware/steam-hardware.nix
+ delete mode 100644 nixos/modules/hardware/udev-rules/acpilight.nix
+ delete mode 100644 nixos/modules/hardware/udev-rules/bladeRF.nix
+ delete mode 100644 nixos/modules/hardware/udev-rules/brightnessctl.nix
+ delete mode 100644 nixos/modules/hardware/udev-rules/pcmcia.nix
+ delete mode 100644 nixos/modules/hardware/udev-rules/steam-hardware.nix
 
-diff --git a/nixos/modules/hardware/all-udev-rules.nix b/nixos/modules/hardware/all-udev-rules.nix
-index 821807738560..4af8b1c83190 100644
---- a/nixos/modules/hardware/all-udev-rules.nix
-+++ b/nixos/modules/hardware/all-udev-rules.nix
-@@ -3,7 +3,10 @@
- with lib;
- 
- let
--  android-udev-rules = pkgs.callPackage ./udev-rules/android-udev-rules.nix {};
-+  android-udev-rules = pkgs.callPackage ./udev-rules/android.nix {};
-+  ledger-udev-rules = pkgs.callPackage ./udev-rules/ledger.nix {};
-+  logitech-udev-rules = pkgs.callPackage ./udev-rules/logitech.nix {};
-+  nitrokey-udev-rules = pkgs.callPackage ./udev-rules/nitrokey.nix {};
- 
- in {
- 
-@@ -25,11 +28,24 @@ in {
-   ###### implementation
- 
-   config = mkIf config.hardware.enableAllUdevRules {
--    hardware.digitalbitbox.enable = true;
--    hardware.ledger.enable = true;
--    hardware.logitech.enable = true;
--    hardware.nitrokey.enable = true;
--    hardware.onlykey.enable = true;
--    hardware.usbWwan.enable = true;
-+    services.udev.extraRules = ''
-+      # digitalbitbox
-+      SUBSYSTEM=="usb", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="dbb%n", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2402"
-+      KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2402", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="dbbf%n"
-+
-+      # onlykey
-+      ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="60fc", ENV{ID_MM_DEVICE_IGNORE}="1"
-+      ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="60fc", ENV{MTP_NO_PROBE}="1"
-+      SUBSYSTEMS=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="60fc", MODE:="0666"
-+      KERNEL=="ttyACM*", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="60fc", MODE:="0666"
-+    '';
-+
-+    services.udev.packages = [
-+      android-udev-rules
-+      ledger-udev-rules
-+      logitech-udev-rules
-+      nitrokey-udev-rules
-+      pkgs.usb-modeswitch-data
-+    ];
-   };
- }
-diff --git a/nixos/modules/hardware/udev-rules/android-udev-rules.nix b/nixos/modules/hardware/udev-rules/android-udev-rules.nix
-deleted file mode 100644
-index aed0ed374a78..000000000000
---- a/nixos/modules/hardware/udev-rules/android-udev-rules.nix
-+++ /dev/null
-@@ -1,29 +0,0 @@
--{ stdenv, fetchFromGitHub }:
--
--## Usage
--# In NixOS, simply add this package to services.udev.packages:
--#   services.udev.packages = [ pkgs.android-udev-rules ];
--
--stdenv.mkDerivation rec {
--  pname = "android-udev-rules";
--  version = "20190315";
--
--  src = fetchFromGitHub {
--    owner = "M0Rf30";
--    repo = "android-udev-rules";
--    rev = version;
--    sha256 = "1w8zkww3cj6yzcsfzwvj1gkf4dfflhp1vd9fixnmlbm43kwkqrdr";
--  };
--
--  installPhase = ''
--    install -D 51-android.rules $out/lib/udev/rules.d/51-android.rules
--  '';
--
--  meta = with stdenv.lib; {
--    homepage = https://github.com/M0Rf30/android-udev-rules;
--    description = "Android udev rules list aimed to be the most comprehensive on the net";
--    platforms = platforms.linux;
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ abbradar ];
--  };
--}
-diff --git a/nixos/modules/hardware/udev-rules/android.nix b/nixos/modules/hardware/udev-rules/android.nix
+diff --git a/nixos/modules/hardware/acpilight.nix b/nixos/modules/hardware/acpilight.nix
 new file mode 100644
-index 000000000000..3c79ce54ad0c
+index 000000000000..34e8a2220965
 --- /dev/null
-+++ b/nixos/modules/hardware/udev-rules/android.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub }:
++++ b/nixos/modules/hardware/acpilight.nix
+@@ -0,0 +1,24 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "android-udev-rules";
-+  version = "20190315";
-+
-+  src = fetchFromGitHub {
-+    owner = "M0Rf30";
-+    repo = "android-udev-rules";
-+    rev = version;
-+    sha256 = "1w8zkww3cj6yzcsfzwvj1gkf4dfflhp1vd9fixnmlbm43kwkqrdr";
++with lib;
++let
++  cfg = config.hardware.acpilight;
++in
++{
++  options = {
++    hardware.acpilight = {
++      enable = mkOption {
++        default = false;
++        type = types.bool;
++        description = ''
++          Enable acpilight.
++          This will allow brightness control via xbacklight from users in the video group
++        '';
++      };
++    };
 +  };
 +
-+  installPhase = ''
-+    install -D 51-android.rules $out/lib/udev/rules.d/51-android.rules
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/M0Rf30/android-udev-rules;
-+    description = "Android udev rules list aimed to be the most comprehensive on the net";
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ abbradar ];
++  config = mkIf cfg.enable {
++    services.udev.packages = with pkgs; [ acpilight ];
 +  };
 +}
-diff --git a/nixos/modules/hardware/udev-rules/digitalbitbox.nix b/nixos/modules/hardware/udev-rules/digitalbitbox.nix
-deleted file mode 100644
-index 418dd3d7c4fd..000000000000
---- a/nixos/modules/hardware/udev-rules/digitalbitbox.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ config, lib, pkgs, ... }:
--
--with lib;
--
--let
--  cfg = config.hardware.digitalbitbox;
--in
--
--{
--  options.hardware.digitalbitbox = {
--    enable = mkOption {
--      type = types.bool;
--      default = false;
--      description = ''
--        Enables udev rules for Digital Bitbox devices.
--      '';
--    };
--  };
--
--  config = mkIf cfg.enable {
--    services.udev.extraRules = ''
--      SUBSYSTEM=="usb", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="dbb%n", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2402"
--      KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2402", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="dbbf%n"
--    '';
--  };
--}
-diff --git a/nixos/modules/hardware/udev-rules/ledger.nix b/nixos/modules/hardware/udev-rules/ledger.nix
-index bb72ec742fb5..96c60f6ea56e 100644
---- a/nixos/modules/hardware/udev-rules/ledger.nix
-+++ b/nixos/modules/hardware/udev-rules/ledger.nix
-@@ -1,42 +1,29 @@
--{ config, lib, pkgs, ... }:
-+{ stdenv, fetchFromGitHub }:
- 
--with lib;
-+stdenv.mkDerivation {
-+  pname = "ledger-udev-rules";
-+  version = "unstable-2019-02-13";
- 
--let
--  cfg = config.hardware.ledger;
--
--  ledger-rules = pkgs.stdenv.mkDerivation {
--    pname = "ledger-udev-rules";
--    version = "unstable-2019-02-13";
--
--    src = pkgs.fetchFromGitHub {
--      owner = "LedgerHQ";
--      repo = "udev-rules";
--      rev = "20cc1651eb551c4855aaa56628c77eaeb3031c22";
--      sha256 = "0riydkc4in10pv4qlrvbg3w78qsvxly5caa3zwyqcmsm5fmprqky";
--    };
--
--    dontBuild = true;
--    dontConfigure = true;
--
--    installPhase = ''
--      mkdir -p $out/lib/udev/rules.d
--      cp 20-hw1.rules $out/lib/udev/rules.d/20-ledger.rules
--    '';
--
--    meta = with pkgs.stdenv.lib; {
--      description = "udev rules for Ledger devices";
--      license = licenses.asl20;
--      maintainers = with maintainers; [ asymmetric ];
--      platforms = platforms.linux;
--      homepage = https://github.com/LedgerHQ/udev-rules;
--    };
-+  src = fetchFromGitHub {
-+    owner = "LedgerHQ";
-+    repo = "udev-rules";
-+    rev = "20cc1651eb551c4855aaa56628c77eaeb3031c22";
-+    sha256 = "0riydkc4in10pv4qlrvbg3w78qsvxly5caa3zwyqcmsm5fmprqky";
-   };
- 
--in {
--  options.hardware.ledger.enable = mkEnableOption "udev rules for Ledger devices";
-+  dontBuild = true;
-+  dontConfigure = true;
+diff --git a/nixos/modules/hardware/bladeRF.nix b/nixos/modules/hardware/bladeRF.nix
+new file mode 100644
+index 000000000000..925443477143
+--- /dev/null
++++ b/nixos/modules/hardware/bladeRF.nix
+@@ -0,0 +1,28 @@
++{ config, lib, pkgs, ... }:
 +
-+  installPhase = ''
-+    mkdir -p $out/lib/udev/rules.d
-+    cp 20-hw1.rules $out/lib/udev/rules.d/20-ledger.rules
-+  '';
- 
--  config = mkIf cfg.enable {
--    services.udev.packages = [ ledger-rules ];
-+  meta = with stdenv.lib; {
-+    description = "udev rules for Ledger devices";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ asymmetric ];
-+    platforms = platforms.linux;
-+    homepage = https://github.com/LedgerHQ/udev-rules;
-   };
- }
-diff --git a/nixos/modules/hardware/udev-rules/logitech.nix b/nixos/modules/hardware/udev-rules/logitech.nix
-index bb2b1b83e551..369f412fbfc5 100644
---- a/nixos/modules/hardware/udev-rules/logitech.nix
-+++ b/nixos/modules/hardware/udev-rules/logitech.nix
-@@ -1,43 +1,19 @@
--{ config, lib, pkgs, ... }:
-+{ stdenv, solaar }:
- 
--with lib;
-+# ltunifi and solaar both provide udev rules but solaar's rules are more
-+# up-to-date so we simply use that instead of having to maintain our own rules
- 
--let
--  cfg = config.hardware.logitech;
-+stdenv.mkDerivation {
-+  pname = "logitech-udev-rules";
-+  inherit (solaar) version;
- 
--  logitech-rules = pkgs.stdenv.mkDerivation {
--    pname = "logitech-udev-rules";
--    inherit (pkgs.solaar) version;
-+  buildCommand = ''
-+    install -Dm644 -t $out/etc/udev/rules.d ${solaar.src}/rules.d/*.rules
-+  '';
- 
--    buildCommand = ''
--      install -Dm644 -t $out/etc/udev/rules.d ${pkgs.solaar.src}/rules.d/*.rules
--    '';
--
--    meta = with pkgs.stdenv.lib; {
--      description = "udev rules for Logitech devices";
--      inherit (pkgs.solaar.meta) homepage license platforms;
--      maintainers = with maintainers; [ peterhoeg ];
--    };
--  };
--
--in {
--  options.hardware.logitech = {
--    enable = mkEnableOption "Logitech Devices";
--
--    enableGraphical = mkOption {
--      type = types.bool;
--      default = false;
--      description = "Enable graphical support applications.";
--    };
--  };
--
--  config = lib.mkIf cfg.enable {
--    environment.systemPackages = [
--      pkgs.ltunify
--    ] ++ lib.optional cfg.enableGraphical pkgs.solaar;
--
--    # ltunifi and solaar both provide udev rules but the most up-to-date have been split
--    # out into a dedicated derivation
--    services.udev.packages = [ logitech-rules ];
-+  meta = with stdenv.lib; {
-+    description = "udev rules for Logitech devices";
-+    inherit (solaar.meta) homepage license platforms;
-+    maintainers = with maintainers; [ peterhoeg ];
-   };
- }
-diff --git a/nixos/modules/hardware/udev-rules/nitrokey.nix b/nixos/modules/hardware/udev-rules/nitrokey.nix
-index ec6a34a29ee5..7fc1ee3cf189 100644
---- a/nixos/modules/hardware/udev-rules/nitrokey.nix
-+++ b/nixos/modules/hardware/udev-rules/nitrokey.nix
-@@ -1,59 +1,19 @@
--{ config, lib, pkgs, ... }:
-+{ stdenv, nitrokey-app }:
- 
--with lib;
-+stdenv.mkDerivation {
-+  name = "nitrokey-udev-rules-${stdenv.lib.getVersion nitrokey-app}";
- 
--let
-+  inherit (nitrokey-app) src;
- 
--  cfg = config.hardware.nitrokey;
-+  dontBuild = true;
- 
--  nitrokey-rules = pkgs.stdenv.mkDerivation {
--    name = "nitrokey-udev-rules-${pkgs.stdenv.lib.getVersion pkgs.nitrokey-app}";
-+  installPhase = ''
-+    mkdir -p $out/etc/udev/rules.d
-+    cp libnitrokey/data/41-nitrokey.rules $out/etc/udev/rules.d
-+  '';
- 
--    inherit (pkgs.nitrokey-app) src;
--
--    dontBuild = true;
--
--    patchPhase = ''
--      substituteInPlace libnitrokey/data/41-nitrokey.rules --replace plugdev "${cfg.group}"
--    '';
--
--    installPhase = ''
--      mkdir -p $out/etc/udev/rules.d
--      cp libnitrokey/data/41-nitrokey.rules $out/etc/udev/rules.d
--    '';
--
--    meta = {
--      description = "udev rules for Nitrokeys";
--      inherit (pkgs.nitrokey-app.meta) homepage license maintainers;
--    };
--  };
--
--in
--
--{
--  options.hardware.nitrokey = {
--    enable = mkOption {
--      type = types.bool;
--      default = false;
--      description = ''
--        Enables udev rules for Nitrokey devices. By default grants access
--        to users in the "nitrokey" group. You may want to install the
--        nitrokey-app package, depending on your device and needs.
--      '';
--    };
--
--    group = mkOption {
--      type = types.str;
--      default = "nitrokey";
--      example = "wheel";
--      description = ''
--        Grant access to Nitrokey devices to users in this group.
--      '';
--    };
--  };
--
--  config = mkIf cfg.enable {
--    services.udev.packages = [ nitrokey-rules ];
--    users.groups.${cfg.group} = {};
-+  meta = {
-+    description = "udev rules for Nitrokeys";
-+    inherit (nitrokey-app.meta) homepage license maintainers;
-   };
- }
-diff --git a/nixos/modules/hardware/udev-rules/onlykey.nix b/nixos/modules/hardware/udev-rules/onlykey.nix
++with lib;
++
++let
++  cfg = config.hardware.bladeRF;
++
++in
++
++{
++  options.hardware.bladeRF = {
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Enables udev rules for BladeRF devices. By default grants access
++        to users in the "bladerf" group. You may want to install the
++        libbladeRF package.
++      '';
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++    services.udev.packages = [ pkgs.libbladeRF ];
++    users.groups.bladerf = {};
++  };
++}
+\ No newline at end of file
+diff --git a/nixos/modules/hardware/brightnessctl.nix b/nixos/modules/hardware/brightnessctl.nix
+new file mode 100644
+index 000000000000..2d54398d10df
+--- /dev/null
++++ b/nixos/modules/hardware/brightnessctl.nix
+@@ -0,0 +1,31 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++let
++  cfg = config.hardware.brightnessctl;
++in
++{
++
++  options = {
++
++    hardware.brightnessctl = {
++
++      enable = mkOption {
++        default = false;
++        type = types.bool;
++        description = ''
++          Enable brightnessctl in userspace.
++          This will allow brightness control from users in the video group.
++        '';
++
++      };
++    };
++  };
++
++
++  config = mkIf cfg.enable {
++    services.udev.packages = with pkgs; [ brightnessctl ];
++    environment.systemPackages = with pkgs; [ brightnessctl ];
++  };
++
++}
+diff --git a/nixos/modules/hardware/pcmcia.nix b/nixos/modules/hardware/pcmcia.nix
+new file mode 100644
+index 000000000000..d7d002ae6c8a
+--- /dev/null
++++ b/nixos/modules/hardware/pcmcia.nix
+@@ -0,0 +1,59 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  pcmciaUtils = pkgs.pcmciaUtils.passthru.function {
++    inherit (config.hardware.pcmcia) firmware config;
++  };
++
++in
++
++
++{
++  ###### interface
++
++  options = {
++
++    hardware.pcmcia = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable this option to support PCMCIA card.
++        '';
++      };
++
++      firmware = mkOption {
++        type = types.listOf types.path;
++        default = [];
++        description = ''
++          List of firmware used to handle specific PCMCIA card.
++        '';
++      };
++
++      config = mkOption {
++        default = null;
++        description = ''
++          Path to the configuration file which maps the memory, IRQs
++          and ports used by the PCMCIA hardware.
++        '';
++      };
++    };
++
++  };
++
++  ###### implementation
++
++  config = mkIf config.hardware.pcmcia.enable {
++
++    boot.kernelModules = [ "pcmcia" ];
++
++    services.udev.packages = [ pcmciaUtils ];
++
++    environment.systemPackages = [ pcmciaUtils ];
++
++  };
++
++}
+diff --git a/nixos/modules/hardware/steam-hardware.nix b/nixos/modules/hardware/steam-hardware.nix
+new file mode 100644
+index 000000000000..378aeffe71b5
+--- /dev/null
++++ b/nixos/modules/hardware/steam-hardware.nix
+@@ -0,0 +1,25 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.hardware.steam-hardware;
++
++in
++
++{
++  options.hardware.steam-hardware = {
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Enable udev rules for Steam hardware such as the Steam Controller, other supported controllers and the HTC Vive";
++    };
++  };
++
++  config = mkIf cfg.enable {
++    services.udev.packages = [
++      pkgs.steamPackages.steam
++    ];
++  };
++}
+diff --git a/nixos/modules/hardware/udev-rules/acpilight.nix b/nixos/modules/hardware/udev-rules/acpilight.nix
 deleted file mode 100644
-index 837d9f8c8052..000000000000
---- a/nixos/modules/hardware/udev-rules/onlykey.nix
+index 34e8a2220965..000000000000
+--- a/nixos/modules/hardware/udev-rules/acpilight.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
--{ config, lib, ... }:
+@@ -1,24 +0,0 @@
+-{ config, lib, pkgs, ... }:
 -
 -with lib;
--
+-let
+-  cfg = config.hardware.acpilight;
+-in
 -{
--
--  ####### interface
--
 -  options = {
--
--    hardware.onlykey = {
+-    hardware.acpilight = {
 -      enable = mkOption {
--        type = types.bool;
 -        default = false;
+-        type = types.bool;
 -        description = ''
--          Enable OnlyKey device (https://crp.to/p/) support.
+-          Enable acpilight.
+-          This will allow brightness control via xbacklight from users in the video group
 -        '';
 -      };
 -    };
--
 -  };
 -
--  ## As per OnlyKey's documentation piece (hhttps://docs.google.com/document/d/1Go_Rs218fKUx-j_JKhddbSVTqY6P0vQO831t2MKCJC8),
--  ## it is important to add udev rule for OnlyKey for it to work on Linux
--
--  ####### implementation
--
--  config = mkIf config.hardware.onlykey.enable {
--    services.udev.extraRules = ''
--      ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789B]?", ENV{ID_MM_DEVICE_IGNORE}="1"
--      ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789A]?", ENV{MTP_NO_PROBE}="1"
--      SUBSYSTEMS=="usb", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789ABCD]?", GROUP+="plugdev"
--      KERNEL=="ttyACM*", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789B]?", GROUP+="plugdev"
--    '';
+-  config = mkIf cfg.enable {
+-    services.udev.packages = with pkgs; [ acpilight ];
 -  };
--
--
 -}
-diff --git a/nixos/modules/hardware/udev-rules/usb-wwan.nix b/nixos/modules/hardware/udev-rules/usb-wwan.nix
+diff --git a/nixos/modules/hardware/udev-rules/bladeRF.nix b/nixos/modules/hardware/udev-rules/bladeRF.nix
 deleted file mode 100644
-index 2d20421586a7..000000000000
---- a/nixos/modules/hardware/udev-rules/usb-wwan.nix
+index 925443477143..000000000000
+--- a/nixos/modules/hardware/udev-rules/bladeRF.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
+@@ -1,28 +0,0 @@
 -{ config, lib, pkgs, ... }:
 -
 -with lib;
+-
+-let
+-  cfg = config.hardware.bladeRF;
+-
+-in
+-
+-{
+-  options.hardware.bladeRF = {
+-    enable = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        Enables udev rules for BladeRF devices. By default grants access
+-        to users in the "bladerf" group. You may want to install the
+-        libbladeRF package.
+-      '';
+-    };
+-
+-  };
+-
+-  config = mkIf cfg.enable {
+-    services.udev.packages = [ pkgs.libbladeRF ];
+-    users.groups.bladerf = {};
+-  };
+-}
+\ No newline at end of file
+diff --git a/nixos/modules/hardware/udev-rules/brightnessctl.nix b/nixos/modules/hardware/udev-rules/brightnessctl.nix
+deleted file mode 100644
+index 2d54398d10df..000000000000
+--- a/nixos/modules/hardware/udev-rules/brightnessctl.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-let
+-  cfg = config.hardware.brightnessctl;
+-in
+-{
+-
+-  options = {
+-
+-    hardware.brightnessctl = {
+-
+-      enable = mkOption {
+-        default = false;
+-        type = types.bool;
+-        description = ''
+-          Enable brightnessctl in userspace.
+-          This will allow brightness control from users in the video group.
+-        '';
+-
+-      };
+-    };
+-  };
+-
+-
+-  config = mkIf cfg.enable {
+-    services.udev.packages = with pkgs; [ brightnessctl ];
+-    environment.systemPackages = with pkgs; [ brightnessctl ];
+-  };
+-
+-}
+diff --git a/nixos/modules/hardware/udev-rules/pcmcia.nix b/nixos/modules/hardware/udev-rules/pcmcia.nix
+deleted file mode 100644
+index d7d002ae6c8a..000000000000
+--- a/nixos/modules/hardware/udev-rules/pcmcia.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-
+-let
+-
+-  pcmciaUtils = pkgs.pcmciaUtils.passthru.function {
+-    inherit (config.hardware.pcmcia) firmware config;
+-  };
+-
+-in
+-
 -
 -{
 -  ###### interface
 -
 -  options = {
 -
--    hardware.usbWwan = {
+-    hardware.pcmcia = {
 -      enable = mkOption {
 -        type = types.bool;
 -        default = false;
 -        description = ''
--          Enable this option to support USB WWAN adapters.
+-          Enable this option to support PCMCIA card.
+-        '';
+-      };
+-
+-      firmware = mkOption {
+-        type = types.listOf types.path;
+-        default = [];
+-        description = ''
+-          List of firmware used to handle specific PCMCIA card.
+-        '';
+-      };
+-
+-      config = mkOption {
+-        default = null;
+-        description = ''
+-          Path to the configuration file which maps the memory, IRQs
+-          and ports used by the PCMCIA hardware.
 -        '';
 -      };
 -    };
+-
 -  };
 -
 -  ###### implementation
 -
--  config = mkIf config.hardware.usbWwan.enable {
--    services.udev.packages = with pkgs; [ usb-modeswitch-data ];
+-  config = mkIf config.hardware.pcmcia.enable {
+-
+-    boot.kernelModules = [ "pcmcia" ];
+-
+-    services.udev.packages = [ pcmciaUtils ];
+-
+-    environment.systemPackages = [ pcmciaUtils ];
+-
+-  };
+-
+-}
+diff --git a/nixos/modules/hardware/udev-rules/steam-hardware.nix b/nixos/modules/hardware/udev-rules/steam-hardware.nix
+deleted file mode 100644
+index 378aeffe71b5..000000000000
+--- a/nixos/modules/hardware/udev-rules/steam-hardware.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-
+-let
+-
+-  cfg = config.hardware.steam-hardware;
+-
+-in
+-
+-{
+-  options.hardware.steam-hardware = {
+-    enable = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = "Enable udev rules for Steam hardware such as the Steam Controller, other supported controllers and the HTC Vive";
+-    };
+-  };
+-
+-  config = mkIf cfg.enable {
+-    services.udev.packages = [
+-      pkgs.steamPackages.steam
+-    ];
 -  };
 -}
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c8a430d451f6..5931b7f05c7d 100644
+index 5931b7f05c7d..ac7652194249 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -58,14 +58,8 @@
-   ./hardware/udev-rules/acpilight.nix
-   ./hardware/udev-rules/bladeRF.nix
-   ./hardware/udev-rules/brightnessctl.nix
--  ./hardware/udev-rules/digitalbitbox.nix
--  ./hardware/udev-rules/ledger.nix
--  ./hardware/udev-rules/logitech.nix
--  ./hardware/udev-rules/nitrokey.nix
--  ./hardware/udev-rules/onlykey.nix
-   ./hardware/udev-rules/pcmcia.nix
-   ./hardware/udev-rules/steam-hardware.nix
--  ./hardware/udev-rules/usb-wwan.nix
+@@ -40,8 +40,11 @@
+   ./config/vpnc.nix
+   ./config/vte.nix
+   ./config/zram.nix
++  ./hardware/acpilight.nix
+   ./hardware/all-firmware.nix
+   ./hardware/all-udev-rules.nix
++  ./hardware/bladeRF.nix
++  ./hardware/brightnessctl.nix
+   ./hardware/ckb-next.nix
+   ./hardware/cpu/amd-microcode.nix
+   ./hardware/cpu/intel-microcode.nix
+@@ -53,13 +56,10 @@
+   ./hardware/network/intel-2200bg.nix
+   ./hardware/opengl.nix
+   ./hardware/openrazer.nix
++  ./hardware/pcmcia.nix
+   ./hardware/printers.nix
+   ./hardware/raid/hpsa.nix
+-  ./hardware/udev-rules/acpilight.nix
+-  ./hardware/udev-rules/bladeRF.nix
+-  ./hardware/udev-rules/brightnessctl.nix
+-  ./hardware/udev-rules/pcmcia.nix
+-  ./hardware/udev-rules/steam-hardware.nix
++  ./hardware/steam-hardware.nix
    ./hardware/video/amdgpu.nix
    ./hardware/video/amdgpu-pro.nix
    ./hardware/video/ati.nix
-diff --git a/nixos/modules/programs/digitalbitbox/default.nix b/nixos/modules/programs/digitalbitbox/default.nix
-index 3bb2ec82b38e..009697f98302 100644
---- a/nixos/modules/programs/digitalbitbox/default.nix
-+++ b/nixos/modules/programs/digitalbitbox/default.nix
-@@ -26,7 +26,7 @@ in
- 
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
--    hardware.digitalbitbox.enable = true;
-+    hardware.enableAllUdevRules = true;
-   };
- 
-   meta = {
-diff --git a/nixos/modules/programs/digitalbitbox/doc.xml b/nixos/modules/programs/digitalbitbox/doc.xml
-index 871abddca4c3..dc1356102c3a 100644
---- a/nixos/modules/programs/digitalbitbox/doc.xml
-+++ b/nixos/modules/programs/digitalbitbox/doc.xml
-@@ -40,7 +40,7 @@
-   <para>
-    The digitalbitbox hardware package enables the udev rules for Digital Bitbox devices and may be installed as follows:
- <programlisting>
--<xref linkend="opt-hardware.digitalbitbox.enable"/> = true;
-+<xref linkend="opt-hardware.enableAllUdevRules"/> = true;
- </programlisting>
-   </para>
- 
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 0c7c45a4708b..8768bf83c498 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -280,6 +280,16 @@ with lib;
-     (mkRemovedOptionModule [ "services" "redis" "appendOnlyFilename" ] "This option was never used.")
-     (mkRemovedOptionModule [ "services" "redis" "pidFile" ] "This option was removed.")
- 
-+    # Udev Rules
-+    (mkRenamedOptionModule [ "hardware" "digitalbitbox" "enable" ] [ "hardware" "enableAllUdevRules" ])
-+    (mkRenamedOptionModule [ "hardware" "ledger" "enable" ] [ "hardware" "enableAllUdevRules" ])
-+    (mkRenamedOptionModule [ "hardware" "logitech" "enable" ] [ "hardware" "enableAllUdevRules" ])
-+    (mkRemovedOptionModule [ "hardware" "logitech" "enableGraphical" ] "This option was removed.")
-+    (mkRenamedOptionModule [ "hardware" "nitrokey" "enable" ] [ "hardware" "enableAllUdevRules" ])
-+    (mkRemovedOptionModule [ "hardware" "nitrokey" "group" ] "This option was removed.")
-+    (mkRenamedOptionModule [ "hardware" "onlykey" "enable" ] [ "hardware" "enableAllUdevRules" ])
-+    (mkRenamedOptionModule [ "hardware" "usbWwan" "enable" ] [ "hardware" "enableAllUdevRules" ])
-+
-   ] ++ (forEach [ "blackboxExporter" "collectdExporter" "fritzboxExporter"
-                    "jsonExporter" "minioExporter" "nginxExporter" "nodeExporter"
-                    "snmpExporter" "unifiExporter" "varnishExporter" ]
