@@ -1,33 +1,36 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redo-apenwarr: fix source URL
-Date: Fri, 20 Sep 2019 20:31:57 +0000
-Message-ID: <69165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redo-apenwarr: fix source URL
+Date: Fri, 20 Sep 2019 20:31:58 +0000
+Message-ID: <69165.patch.ad4b97a2331e@nixpkgs.nixlore.dev>
+In-Reply-To: <69165@nixpkgs.nixlore.dev>
+References: <69165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69165/commits/ad4b97a2331e39481194124d1db9bc8bed3489ed
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes build regression from #65457
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69165
-base-commit: 6e4ed2ed0b116adaedeb71d3c9824e89d827dd60
+ .../tools/build-managers/redo-apenwarr/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/redo-apenwarr/default.nix b/pkgs/development/tools/build-managers/redo-apenwarr/default.nix
+index d25367c3e572..f08a2e563429 100644
+--- a/pkgs/development/tools/build-managers/redo-apenwarr/default.nix
++++ b/pkgs/development/tools/build-managers/redo-apenwarr/default.nix
+@@ -17,10 +17,10 @@ in stdenv.mkDerivation rec {
+   pname = "redo-apenwarr";
+   version = "0.42";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromGitHub rec {
+     owner = "apenwarr";
+-    repo = pname;
+-    rev = "${pname}-${version}";
++    repo = "redo";
++    rev = "${repo}-${version}";
+     sha256 = "1060yb7hrxm8c7bfvb0y4j0acpxsj6hbykw1d9549zpkxxr9nsgm";
+   };
+ 
