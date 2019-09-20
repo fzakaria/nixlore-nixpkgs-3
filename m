@@ -1,28 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassxc fails to start due to some Qt error on `unstable`
-Date: Fri, 20 Sep 2019 03:57:27 +0000
-Message-ID: <68853.c533394944@nixpkgs.nixlore.dev>
-In-Reply-To: <68853@nixpkgs.nixlore.dev>
-References: <68853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: init at 4.09.0
+Date: Fri, 20 Sep 2019 05:11:49 +0000
+Message-ID: <68769.c533408221@nixpkgs.nixlore.dev>
+In-Reply-To: <68769@nixpkgs.nixlore.dev>
+References: <68769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68853#issuecomment-533394944
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68769#issuecomment-533408221
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @l0b0, I'd be happy to help you.
-
-Putting this in your `configuration.nix` should work
-```nix
-nixpkgs.overlays =  [
-  (self: super: {
-    keepassxc = super.keepassxc.overrideAttrs(old: {
-      preFixup = ''
-        wrapQtApp $out/bin/keepassxc
-      '';
-    });
-  })
-];
-```
+@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_09.ocaml
