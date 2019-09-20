@@ -1,16 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "pespin" <pespin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 4.0.0 -> 4.1.0
-Date: Fri, 20 Sep 2019 08:22:09 +0000
-Message-ID: <66775.c533458839@nixpkgs.nixlore.dev>
-In-Reply-To: <66775@nixpkgs.nixlore.dev>
-References: <66775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmocore: 1.1.0 -> 1.2.0
+Date: Fri, 20 Sep 2019 10:37:56 +0000
+Message-ID: <66954.c533502337@nixpkgs.nixlore.dev>
+In-Reply-To: <66954@nixpkgs.nixlore.dev>
+References: <66954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66775#issuecomment-533458839
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66954#issuecomment-533502337
+X-GitHub-Login: pespin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With libvrit 4.6- 4.7 OS loading freezes- https://github.com/NixOS/nixpkgs/pull/66584#issuecomment-524780748
-No ideas how to fix it. I delete this script on my server.
+Hi, talking from osmocom here [1]. Are the build related issues you used to have gone now with libosmocore 1.2.0? If not, can you share somewhere if you have to apply any patch or something is failing? I would love receiving more feedback in upstream regarding the issues you are having, either by submitting patches or opening bug reports.
+
+[1] https://osmocom.org/issues/3722
