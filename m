@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mono-zeroconf: remove broken package
-Date: Fri, 20 Sep 2019 12:15:45 +0000
-Message-ID: <69149.rc326599935@nixpkgs.nixlore.dev>
-In-Reply-To: <69149.patch.21c92c4a1d60@nixpkgs.nixlore.dev>
-References: <69149@nixpkgs.nixlore.dev> <69149.patch.21c92c4a1d60@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2019 12:16:59 +0000
+Message-ID: <69149.rc326600356@nixpkgs.nixlore.dev>
+In-Reply-To: <69149.rc326599935@nixpkgs.nixlore.dev>
+References: <69149@nixpkgs.nixlore.dev> <69149.rc326599935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69149#discussion_r326599935
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69149#discussion_r326600356
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    module_init_tools = kmod; # added 2016-04-22
 > +  mono-zeroconf = throw "deprecated 2019-09-20: abandoned by upstream."
 
-```suggestion
-  mono-zeroconf = throw "deprecated 2019-09-20: abandoned by upstream.";
-```
+I wish git commit --amend would tell me when I've forgotten to git add the change :/ sorry.
