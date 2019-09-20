@@ -1,22 +1,17 @@
-From: "dbalan" <dbalan@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] idid: init at 2.1.0
-Date: Fri, 20 Sep 2019 09:12:27 +0000
-Message-ID: <68968.rc326539222@nixpkgs.nixlore.dev>
-In-Reply-To: <68968.rc326133700@nixpkgs.nixlore.dev>
-References: <68968@nixpkgs.nixlore.dev> <68968.rc326133700@nixpkgs.nixlore.dev>
+Subject: Re: Node.js 11 is EOL
+Date: Fri, 20 Sep 2019 10:16:08 +0000
+Message-ID: <69008.c533496386@nixpkgs.nixlore.dev>
+In-Reply-To: <69008@nixpkgs.nixlore.dev>
+References: <69008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68968#discussion_r326539222
-X-GitHub-Login: dbalan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69008#issuecomment-533496386
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1492,6 +1492,12 @@
->      githubId = 49904992;
->      name = "Dawid Sowa";
->    };
-> +  dbalan = {
+Yeah `php` is an example of dropping package which will EOL during a release.
 
-@mmahut Thanks for taking a look, I've split the change into two commits.
+Given the ease of adding oldstable to your channels I think generally it a good thing to drop software which will EOL during the life cycle of a release.
