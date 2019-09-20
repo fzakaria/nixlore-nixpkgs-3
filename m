@@ -1,52 +1,37 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix issues from review
-Date: Fri, 20 Sep 2019 11:45:29 +0000
-Message-ID: <69148.patch.6ed6b8ea8259@nixpkgs.nixlore.dev>
-In-Reply-To: <69148@nixpkgs.nixlore.dev>
-References: <69148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mono-zeroconf: remove broken package
+Date: Fri, 20 Sep 2019 11:48:53 +0000
+Message-ID: <69149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69148/commits/6ed6b8ea8259e8c8130be337ccdf56388e7feabc
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69149
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/komodo-python-dbgp/default.nix | 1 -
- pkgs/top-level/all-packages.nix                       | 4 ++--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/komodo-python-dbgp/default.nix b/pkgs/development/tools/komodo-python-dbgp/default.nix
-index 0eb47ed571c0..89267a10efc4 100644
---- a/pkgs/development/tools/komodo-python-dbgp/default.nix
-+++ b/pkgs/development/tools/komodo-python-dbgp/default.nix
-@@ -1,6 +1,5 @@
- {
-   stdenv,
--  fetchFromGitHub,
-   pythonPackages
- }:
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 92a70199f7cd..b70d94d9869e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18301,8 +18301,6 @@ in
- 
-   das_watchdog = callPackage ../tools/system/das_watchdog { };
- 
--  komodo-python-dbgp = callPackage ../development/tools/komodo-python-dbgp {};
--
-   dbvisualizer = callPackage ../applications/misc/dbvisualizer {};
- 
-   dd-agent = callPackage ../tools/networking/dd-agent/5.nix { };
-@@ -24549,6 +24547,8 @@ in
- 
-   kompose = callPackage ../applications/networking/cluster/kompose { };
- 
-+  komodo-python-dbgp = callPackage ../development/tools/komodo-python-dbgp {};
-+
-   kontemplate = callPackage ../applications/networking/cluster/kontemplate { };
- 
-   inherit (callPackage ../applications/networking/cluster/kops {})
+No dependencies within nixpkgs, and the package has not built successfully since 2018-04-29 according to Hydra[1]. Last upstream release was in 2009, and last upstream git commit in 2013.
+
+[1] https://hydra.nixos.org/build/100604053
+
+@NixOS/backports if you're interested for #68361
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69149
+base-commit: 965393309789cba82e863a019eb11e897539f3c7
