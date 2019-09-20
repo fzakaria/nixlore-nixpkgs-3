@@ -1,12 +1,12 @@
 From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] purple-slack: Init at 2019-08-18
-Date: Fri, 20 Sep 2019 19:28:11 +0000
-Message-ID: <68850.rc326771945@nixpkgs.nixlore.dev>
-In-Reply-To: <68850.rc326764914@nixpkgs.nixlore.dev>
-References: <68850@nixpkgs.nixlore.dev> <68850.rc326764914@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2019 19:28:17 +0000
+Message-ID: <68850.rc326771973@nixpkgs.nixlore.dev>
+In-Reply-To: <68850.rc326766170@nixpkgs.nixlore.dev>
+References: <68850@nixpkgs.nixlore.dev> <68850.rc326766170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68850#discussion_r326771945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68850#discussion_r326771973
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,9 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-slack/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-slack/default.nix
 > @@ -0,0 +1,27 @@
-> +{ stdenv, fetchFromGitHub, pidgin }:
+> [...]
 > +
-> +stdenv.mkDerivation {
-> +  pname = "purple-slack";
+> +  src = fetchFromGitHub {
+> +    owner = "dylex";
+> +    repo = "slack-libpurple";
+> +    rev = "be97802c7fd0b611722d2f551756e2a2672f6084";
+> +    sha256 = "0l6hwnnv6zzszxkk0a3nli88w5gijvlc9qgkkai0sb4v4c504y5v";
+> +  };
+> +
 
 Should be resolved in latest force push :)
