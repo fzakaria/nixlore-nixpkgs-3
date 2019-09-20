@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: 77.0.3865.75 -> 77.0.3865.90
-Date: Thu, 19 Sep 2019 22:01:06 +0000
-Message-ID: <69054.merged.1568930466@nixpkgs.nixlore.dev>
-In-Reply-To: <69054@nixpkgs.nixlore.dev>
-References: <69054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [WIP] djvulibre: adopt
+Date: Fri, 20 Sep 2019 02:59:10 +0000
+Message-ID: <69046.rc326455218@nixpkgs.nixlore.dev>
+In-Reply-To: <69046.r290934119@nixpkgs.nixlore.dev>
+References: <69046@nixpkgs.nixlore.dev> <69046.r290934119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69054
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69046#discussion_r326455218
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dbca5e3ca41787b3af3d3695062577f3b855a21.
+> diff --git a/pkgs/applications/misc/djvulibre/default.nix b/pkgs/applications/misc/djvulibre/default.nix
+> @@ -13,10 +13,10 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ libjpeg libtiff librsvg libiconv ];
+
+While at it, please also split name into pname and version.
