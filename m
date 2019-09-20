@@ -1,17 +1,22 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Ambrevar" <Ambrevar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Add Go 1.13
-Date: Fri, 20 Sep 2019 06:16:35 +0000
-Message-ID: <68135.c533422821@nixpkgs.nixlore.dev>
-In-Reply-To: <68135@nixpkgs.nixlore.dev>
-References: <68135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add the browser `next`
+Date: Fri, 20 Sep 2019 06:20:27 +0000
+Message-ID: <68453.c533423781@nixpkgs.nixlore.dev>
+In-Reply-To: <68453@nixpkgs.nixlore.dev>
+References: <68453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-533422821
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-533423781
+X-GitHub-Login: Ambrevar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like Go records the lookup/download time? Maybe we can mitigate that by making Go think we're at Unix epoch in `buildGoModule`?
+I also use EXWM.
 
-@c00w why downgrade `conftest` if it builds fine on go 1.13? Let's fix the non-determinism instead.
+The only WM-related dependency is D-Bus, but since you can start Next
+that's not your problem.
+
+Next has an all-in-one Makefile that grabs Quicklisp and fetches the
+deps for you.  You can type `make` and follow the instructions :)
+Don't hesitate to come back to me if you need more help.
