@@ -1,23 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [WIP] djvulibre: adopt
-Date: Fri, 20 Sep 2019 03:00:30 +0000
-Message-ID: <69046.rc326455393@nixpkgs.nixlore.dev>
-In-Reply-To: <69046.rc326455330@nixpkgs.nixlore.dev>
-References: <69046@nixpkgs.nixlore.dev> <69046.rc326455330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 0.12.8 -> 0.12.9
+Date: Fri, 20 Sep 2019 03:04:10 +0000
+Message-ID: <68996.merged.1568948650@nixpkgs.nixlore.dev>
+In-Reply-To: <68996@nixpkgs.nixlore.dev>
+References: <68996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69046#discussion_r326455393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68996
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/djvulibre/default.nix b/pkgs/applications/misc/djvulibre/default.nix
-> @@ -13,10 +13,10 @@ stdenv.mkDerivation rec {
->    buildInputs = [ libjpeg libtiff librsvg libiconv ];
->  
->    meta = with stdenv.lib; {
-> -    description = "A library and viewer for the DJVU file format for scanned images";
-> +    description = "The big set of CLI tools to make/modify/optimize/show/export DJVU files";
-
-By the way, it's great that you're adopting this!!
+Merged into master as 25544be8315ed41326da972bd5bc2191236883f2.
