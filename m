@@ -1,15 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sqldiff: init at 3.33.0
-Date: Fri, 20 Sep 2019 06:23:38 +0000
-Message-ID: <69112.c533424535@nixpkgs.nixlore.dev>
-In-Reply-To: <69112@nixpkgs.nixlore.dev>
-References: <69112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpie: add missing 'setuptools' to propagatedBuildInputs
+Date: Fri, 20 Sep 2019 06:28:00 +0000
+Message-ID: <69094.r290974296@nixpkgs.nixlore.dev>
+In-Reply-To: <69094@nixpkgs.nixlore.dev>
+References: <69094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69112#issuecomment-533424535
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69094#pullrequestreview-290974296
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks! I committed it, with you (@bdesham) as author. Can you please verify whether I didn't make any mistakes?
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
