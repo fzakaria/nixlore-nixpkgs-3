@@ -1,41 +1,70 @@
-From: "werner291" <werner291@users.noreply.github.com>
+From: "georgewhewell" <georgerw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] broadcom_sta: fix build on linux-5.1
-Date: Fri, 20 Sep 2019 20:59:33 +0000
-Message-ID: <69167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] broadcom_sta: fix build on linux-5.1
+Date: Fri, 20 Sep 2019 20:59:34 +0000
+Message-ID: <69167.patch.8cecc8e30819@nixpkgs.nixlore.dev>
+In-Reply-To: <69167@nixpkgs.nixlore.dev>
+References: <69167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69167/commits/8cecc8e3081917d7c988f5cb45cc78ff76ad6305
 X-GitHub-Login: werner291
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I tried to install kernel 5.2 onto my NixOS 19.03 machine to get my Ryzen 3400G's integrated GPU to work, but this failed due to incompatibilities with the broadcom-sta package.
-
-This should fix #68656
-
-###### Things done
-
-Cherry-picked https://github.com/NixOS/nixpkgs/commit/75a60db00e85589791cbc7db676415fe4beca05a onto release-19.03
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69167
-base-commit: 7086c810fd8a7fa450775fcd37e806810173641f
+ .../linux/broadcom-sta/default.nix            |  1 +
+ .../linux/broadcom-sta/linux-5.1.patch        | 32 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/broadcom-sta/linux-5.1.patch
+
+diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+index 541539522f85..93ac3fe5b745 100644
+--- a/pkgs/os-specific/linux/broadcom-sta/default.nix
++++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
+@@ -34,6 +34,7 @@ stdenv.mkDerivation {
+     # source: https://aur.archlinux.org/cgit/aur.git/tree/linux412.patch?h=broadcom-wl
+     ./linux-4.12.patch
+     ./linux-4.15.patch
++    ./linux-5.1.patch
+     ./null-pointer-fix.patch
+     ./gcc.patch
+   ];
+diff --git a/pkgs/os-specific/linux/broadcom-sta/linux-5.1.patch b/pkgs/os-specific/linux/broadcom-sta/linux-5.1.patch
+new file mode 100644
+index 000000000000..8f04a737cab8
+--- /dev/null
++++ b/pkgs/os-specific/linux/broadcom-sta/linux-5.1.patch
+@@ -0,0 +1,32 @@
++commit bcb06af629a36eb84f9a35ac599ec7e51e2d39fb
++Author: georgewhewell <georgerw@gmail.com>
++Date:   Sat May 18 21:22:37 2019 +0100
++
++    find src -type f -name \'*.c\' -exec sed -i "s/get_ds()/KERNEL_DS/g" {} \;
++
++diff --git a/src/wl/sys/wl_cfg80211_hybrid.c b/src/wl/sys/wl_cfg80211_hybrid.c
++index 7b606e0..51c81bc 100644
++--- a/src/wl/sys/wl_cfg80211_hybrid.c
+++++ b/src/wl/sys/wl_cfg80211_hybrid.c
++@@ -450,7 +450,7 @@ wl_dev_ioctl(struct net_device *dev, u32 cmd, void *arg, u32 len)
++ 	ifr.ifr_data = (caddr_t)&ioc;
++ 
++ 	fs = get_fs();
++-	set_fs(get_ds());
+++	set_fs(KERNEL_DS);
++ #if defined(WL_USE_NETDEV_OPS)
++ 	err = dev->netdev_ops->ndo_do_ioctl(dev, &ifr, SIOCDEVPRIVATE);
++ #else
++diff --git a/src/wl/sys/wl_iw.c b/src/wl/sys/wl_iw.c
++index c4c610b..9c3c74e 100644
++--- a/src/wl/sys/wl_iw.c
+++++ b/src/wl/sys/wl_iw.c
++@@ -117,7 +117,7 @@ dev_wlc_ioctl(
++ 	ifr.ifr_data = (caddr_t) &ioc;
++ 
++ 	fs = get_fs();
++-	set_fs(get_ds());
+++	set_fs(KERNEL_DS);
++ #if defined(WL_USE_NETDEV_OPS)
++ 	ret = dev->netdev_ops->ndo_do_ioctl(dev, &ifr, SIOCDEVPRIVATE);
++ #else
