@@ -1,19 +1,41 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedpkg: fix build
-Date: Fri, 20 Sep 2019 05:24:02 +0000
-Message-ID: <69128.c533410452@nixpkgs.nixlore.dev>
-In-Reply-To: <69128@nixpkgs.nixlore.dev>
-References: <69128@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.containers:_1.4_=E2=86=92_2.6.1,_and_?= =?utf-8?q?related_fixes?=
+Date: Fri, 20 Sep 2019 05:40:18 +0000
+Message-ID: <69132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69128#issuecomment-533410452
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69132
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on darwin.
+###### Motivation for this change
 
-```
-/nix/store/g2rm01l9fj099cbwhyd015izvvyi4v45-setuptools-check-hook/nix-support/setup-hook: line 4: 38426 Illegal instruction: 4  /nix/store/1i6rasgqkrbmjm6w9vdzsrq8v3w883hw-python-2.7.16/bin/python2.7 nix_run_setup test
-```
+Compatibility with OCaml 4.08
+
+The tests for `mdx` and `printbox` fail with OCaml 4.08: I’ve thus disabled them.
+
+The old `sequence` library is now named `iter`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @romildo (mdx, printbox).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69132
+base-commit: 25544be8315ed41326da972bd5bc2191236883f2
