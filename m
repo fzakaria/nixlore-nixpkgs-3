@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] purple-slack: Init at 2019-08-18
-Date: Fri, 20 Sep 2019 19:06:19 +0000
-Message-ID: <68850.rc326764914@nixpkgs.nixlore.dev>
-In-Reply-To: <68850.patch.a19182309643@nixpkgs.nixlore.dev>
-References: <68850@nixpkgs.nixlore.dev> <68850.patch.a19182309643@nixpkgs.nixlore.dev>
+Date: Fri, 20 Sep 2019 19:06:55 +0000
+Message-ID: <68850.rc326765092@nixpkgs.nixlore.dev>
+In-Reply-To: <68850.rc326764914@nixpkgs.nixlore.dev>
+References: <68850@nixpkgs.nixlore.dev> <68850.rc326764914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68850#discussion_r326764914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68850#discussion_r326765092
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation {
 > +  pname = "purple-slack";
 
-```suggestion
-  pname = "purple-slack-unstable";
-```
+See: https://github.com/NixOS/nixpkgs/issues/68531
