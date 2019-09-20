@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan9port: do not use which in builder.sh
-Date: Fri, 20 Sep 2019 10:34:09 +0000
-Message-ID: <68961.merged.1568975649@nixpkgs.nixlore.dev>
-In-Reply-To: <68961@nixpkgs.nixlore.dev>
-References: <68961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faudio, wine, vkd3d: add faudio 19.10 and vkd3d 1.1 to wine
+Date: Fri, 20 Sep 2019 10:40:19 +0000
+Message-ID: <68952.c533502981@nixpkgs.nixlore.dev>
+In-Reply-To: <68952@nixpkgs.nixlore.dev>
+References: <68952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68961
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68952#issuecomment-533502981
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92324d92a6151bc603ce94757b4d93e564f20271.
+@avnik I'll try but it may be harder due to that I'm really good with git history modification (I just uncommit the last commit with the undo button of atom)
