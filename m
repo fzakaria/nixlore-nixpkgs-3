@@ -1,15 +1,15 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages*.turbostat: init
-Date: Fri, 20 Sep 2019 10:43:03 +0000
-Message-ID: <68902.c533503720@nixpkgs.nixlore.dev>
-In-Reply-To: <68902@nixpkgs.nixlore.dev>
-References: <68902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enlightenment.enlightenment: add dependency on bc
+Date: Fri, 20 Sep 2019 12:39:37 +0000
+Message-ID: <69026.merged.1568983177@nixpkgs.nixlore.dev>
+In-Reply-To: <69026@nixpkgs.nixlore.dev>
+References: <69026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68902#issuecomment-533503720
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69026
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when we can expect turbostat to get merge into the main tree?
+Merged into master as 457e349423cf087612a0aa1e59b84772ebcfab98.
