@@ -1,15 +1,15 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS don't use CPUs full potential
-Date: Fri, 20 Sep 2019 01:25:35 +0000
-Message-ID: <67113.c533366362@nixpkgs.nixlore.dev>
-In-Reply-To: <67113@nixpkgs.nixlore.dev>
-References: <67113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixos/containers: add unprivileged option
+Date: Fri, 20 Sep 2019 09:08:52 +0000
+Message-ID: <67336.c533474401@nixpkgs.nixlore.dev>
+In-Reply-To: <67336@nixpkgs.nixlore.dev>
+References: <67336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67113#issuecomment-533366362
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67336#issuecomment-533474401
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#69048 fixed the problems on my E5-2650v4.
+Would it help to disable `DynamicUser` on `nscd`? We recently added that and we could revert that again.   Why this is not working is above me though. Franz and I will ask around with the systemd guys this weekend as we're meeting up with them.
