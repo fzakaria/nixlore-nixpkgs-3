@@ -1,15 +1,27 @@
-From: "werner291" <werner291@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 5.2 fails to build with broadcom_sta
-Date: Fri, 20 Sep 2019 20:25:54 +0000
-Message-ID: <68656.c533697464@nixpkgs.nixlore.dev>
-In-Reply-To: <68656@nixpkgs.nixlore.dev>
-References: <68656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ttyd: init
+Date: Fri, 20 Sep 2019 20:26:11 +0000
+Message-ID: <68604.rc326790497@nixpkgs.nixlore.dev>
+In-Reply-To: <68604.patch.6b3cc03b4550@nixpkgs.nixlore.dev>
+References: <68604@nixpkgs.nixlore.dev> <68604.patch.6b3cc03b4550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68656#issuecomment-533697464
-X-GitHub-Login: werner291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68604#discussion_r326790497
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, cherry-picked that commit onto release-19.03
+> diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +    assertions =
+> +      [ { assertion = cfg.enableSSL == true
+> +            -> cfg.certFile != null && cfg.keyFile != null && cfg.caFile != null;
+> +          message = "SSL is enabled for ttyd, but no certFile, keyFile or caFile has been specefied."; }
+> +        { assertion = ! (cfg.interface != null && cfg.socket != null);
+> +          message = "Cannot set both interface and socket for ttyd."; }
+> +        { assertion = (cfg.username != null -> cfg.password != null) &&
+> +                      (cfg.password != null -> cfg.username != null);
+
+Can be written as `(cfg.username != null) == (cfg.password != null)`
