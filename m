@@ -1,46 +1,29 @@
-From: "Shell Turner" <shell@alterednarrative.net>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustCrate: fix merging feature flags
-Date: Fri, 20 Sep 2019 22:14:26 +0000
-Message-ID: <69170.patch.24a37ae11068@nixpkgs.nixlore.dev>
-In-Reply-To: <69170@nixpkgs.nixlore.dev>
-References: <69170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] broadcom_sta: fix build on linux-5.1
+Date: Fri, 20 Sep 2019 22:39:12 +0000
+Message-ID: <69167.r291423707@nixpkgs.nixlore.dev>
+In-Reply-To: <69167@nixpkgs.nixlore.dev>
+References: <69167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69170/commits/24a37ae11068c9e67ef4b6873eb230db49b883e4
-X-GitHub-Login: VShell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69167#pullrequestreview-291423707
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cargo features are always enabled if at least one crate enables them in
-a dependency. Previously, updateFeatures would incorrectly allow a
-crate to disable a feature that had been enabled by another crate. By
-replacing recursiveUpdate with a new function mergeFeatures, once a
-feature has been enabled, it cannot be disabled, matching the behaviour
-of Cargo.
----
- pkgs/build-support/rust/build-rust-crate/helpers.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/build-support/rust/build-rust-crate/helpers.nix b/pkgs/build-support/rust/build-rust-crate/helpers.nix
-index 14d997b2d5cf..fc90f02c3f86 100644
---- a/pkgs/build-support/rust/build-rust-crate/helpers.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/helpers.nix
-@@ -1,9 +1,16 @@
- {stdenv, lib}:
-+let mergeFeatures =
-+  with lib;
-+  zipAttrsWith (key: values:
-+    if isAttrs (head values)
-+    then mergeFeatures values
-+    else any id values);
-+in
- {
-   kernel = stdenv.hostPlatform.parsed.kernel.name;
-   abi = stdenv.hostPlatform.parsed.abi.name;
-   cpu = stdenv.hostPlatform.parsed.cpu.name;
--   updateFeatures = f: up: functions: builtins.deepSeq f (lib.lists.foldl' (features: fun: fun features) (lib.attrsets.recursiveUpdate f up) functions);
-+   updateFeatures = f: up: functions: builtins.deepSeq f (lib.lists.foldl' (features: fun: fun features) (mergeFeatures [ f up ]) functions);
-    mapFeatures = features: map (fun: fun { features = features; });
-    mkFeatures = feat: lib.lists.foldl (features: featureName:
-      if feat.${featureName} or false then
+Passes nix-review on x86_64-linux:
+```
+2 package are marked as broken and were skipped:
+linuxPackages_hardkernel_4_14.broadcom_sta linuxPackages_hardkernel_latest.broadcom_sta
+
+1 package failed to build:
+linuxPackages-libre.broadcom_sta
+
+13 package were build:
+linuxPackages.broadcom_sta linuxPackages_4_14.broadcom_sta linuxPackages_4_4.broadcom_sta linuxPackages_4_9.broadcom_sta linuxPackages_5_1.broadcom_sta linuxPackages_5_2.broadcom_sta linuxPackages_hardened.broadcom_sta linuxPackages_latest-libre.broadcom_sta linuxPackages_latest_hardened.broadcom_sta linuxPackages_latest_xen_dom0.broadcom_sta linuxPackages_testing_bcachefs.broadcom_sta linuxPackages_testing_hardened.broadcom_sta linuxPackages_xen_dom0.broadcom_sta
+```
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
