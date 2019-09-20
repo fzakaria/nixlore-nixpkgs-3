@@ -1,54 +1,39 @@
 From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ycmd: install phase copies all dirs below 'third_party'
-Date: Fri, 20 Sep 2019 20:14:50 +0000
-Message-ID: <69163.patch.dfc7bdb1a350@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ycmd: update build to 2019-09-19
+Date: Fri, 20 Sep 2019 20:14:51 +0000
+Message-ID: <69163.patch.7d21d6a680ba@nixpkgs.nixlore.dev>
 In-Reply-To: <69163@nixpkgs.nixlore.dev>
 References: <69163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69163/commits/dfc7bdb1a350a735a0d57d741ade1196652884e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69163/commits/7d21d6a680ba42cdba181bd727f1935073e75b83
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copy _all_ of 'third_party'.
-Cherry-picking the contents of this dir is a fragile approach as
-they change in later commits (breaking this build).
-
-This approach continues to work on the current build,
-and will not break with later versions of the project.
-
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
 ---
- pkgs/development/tools/misc/ycmd/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/tools/misc/ycmd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/ycmd/default.nix b/pkgs/development/tools/misc/ycmd/default.nix
-index 12f0b13a6602..61f529e1108b 100644
+index 61f529e1108b..f4cb84beb8d2 100644
 --- a/pkgs/development/tools/misc/ycmd/default.nix
 +++ b/pkgs/development/tools/misc/ycmd/default.nix
-@@ -51,16 +51,17 @@ stdenv.mkDerivation {
+@@ -7,12 +7,12 @@
  
-     mkdir -p $out/lib/ycmd/third_party/{gocode,godef,racerd/target/release}
+ stdenv.mkDerivation {
+   pname = "ycmd";
+-  version = "2018-09-20";
++  version = "2019-09-19";
  
--    for p in jedi waitress frozendict bottle parso python-future requests; do
--      cp -r third_party/$p $out/lib/ycmd/third_party
--    done
-+    # Copy everything: the structure of third_party has been known to change.
-+    # When linking our own libraries below, do so with '-f'
-+    # to clobber anything we may have copied here.
-+    cp -r third_party/* $out/lib/ycmd/third_party/
+   src = fetchgit {
+     url = "https://github.com/Valloric/ycmd.git";
+-    rev = "bf658fd78722c517674c0aaf2381e199bca8f163";
+-    sha256 = "1lwa8xr76vapfpncvp81cn3m9219yw14fl7fzk5gnly60zkphbbl";
++    rev = "c6d360775b0c5c82e2513dce7b625f8bf3812702";
++    sha256 = "19rxlval20gg65xc5p7q9cnzfm9zw2j0m6vxxk0vqlalcyh0rnzd";
+   };
  
-   '' + lib.optionalString (gocode != null) ''
--    ln -s ${gocode}/bin/gocode $out/lib/ycmd/third_party/gocode
-+    ln -sf ${gocode}/bin/gocode $out/lib/ycmd/third_party/gocode
-   '' + lib.optionalString (godef != null) ''
--    ln -s ${godef}/bin/godef $out/lib/ycmd/third_party/godef
-+    ln -sf ${godef}/bin/godef $out/lib/ycmd/third_party/godef
-   '' + lib.optionalString (rustracerd != null) ''
--    ln -s ${rustracerd}/bin/racerd $out/lib/ycmd/third_party/racerd/target/release
-+    ln -sf ${rustracerd}/bin/racerd $out/lib/ycmd/third_party/racerd/target/release
-   '';
- 
-   # fixup the argv[0] and replace __file__ with the corresponding path so
+   nativeBuildInputs = [ cmake ];
