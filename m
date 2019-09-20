@@ -1,32 +1,37 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "thundergolfer" <thundergolfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `gitignoreSource` reproducibility issue
-Date: Fri, 20 Sep 2019 08:23:57 +0000
-Message-ID: <69138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] argo: 2.2.1 -> 2.3.0
+Date: Fri, 20 Sep 2019 08:31:01 +0000
+Message-ID: <69139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69138
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69139
+X-GitHub-Login: thundergolfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Issue
+##### Motivation for this change
 
-The output path name produced by `gitignoreSource` utility depends on the name of the imported directory. So, if the name of the directory to be imported is not stable, the output path will change and all reverse dependencies also.
+Make Argo's `2.3.0` available in Nixpkgs.
 
-### Example
+###### Things done
 
-This is especially true when Hydra fetches a repository:
-- on my machine, the repository directory is named `my-repository`. The produced output path lookgs like `/nix/store//nix/store/nd60zwhsq5hwqjywp1m1jjhiny2dy9sv-my-repository`.
-- when this repository is fetched by Hydra (as jobset input), the name of the repository will be something such as `/nix/store/cqpfbg9q7hhv078p8sdch5sb2wlwnm74-sysy2va0fr6qgikdgx9xsxa1af1dp5np-source`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note the content is however identical.
+###### Notify maintainers
 
-### Proposed solution
-
-`builtins.path` as a `name` attribute to explicitly set the name of the output path. It would be nice to have such kind of attribute for the `gitignoreSource` function as well. Maybe we just need to replace `builtins.filterSource` with `builtins.path` [here](https://github.com/NixOS/nixpkgs/blob/d8a7a01fecb4dd05dead58f70ea4bfd0b8336459/pkgs/build-support/nix-gitignore/default.nix#L159).
-
-cc @siers
+cc @groodt
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/69138
+GitHub: https://github.com/NixOS/nixpkgs/pull/69139
+base-commit: a7f002ac41dd4127e811df8bc4edfbb034aa2861
