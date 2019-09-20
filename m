@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csvs-to-sqlite: 0.9 -> 1.0
-Date: Fri, 20 Sep 2019 08:34:30 +0000
-Message-ID: <68965.c533462814@nixpkgs.nixlore.dev>
-In-Reply-To: <68965@nixpkgs.nixlore.dev>
-References: <68965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gigedit: 1.1.0 -> 1.1.1
+Date: Fri, 20 Sep 2019 09:06:02 +0000
+Message-ID: <68934.c533473448@nixpkgs.nixlore.dev>
+In-Reply-To: <68934@nixpkgs.nixlore.dev>
+References: <68934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68965#issuecomment-533462814
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68934#issuecomment-533473448
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Backported as 21be1354d29f17dde88acd547d642f8576118442.
+I've built this locally and confirmed the executable runs.
