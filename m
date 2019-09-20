@@ -1,16 +1,17 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Add Go 1.13
-Date: Fri, 20 Sep 2019 04:48:23 +0000
-Message-ID: <68135.c533403931@nixpkgs.nixlore.dev>
-In-Reply-To: <68135@nixpkgs.nixlore.dev>
-References: <68135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add the browser `next`
+Date: Fri, 20 Sep 2019 06:03:42 +0000
+Message-ID: <68453.c533419627@nixpkgs.nixlore.dev>
+In-Reply-To: <68453@nixpkgs.nixlore.dev>
+References: <68453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-533403931
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-533419627
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've downgraded prometheus and conftest to go 1.12 at https://github.com/c00w/nixpkgs/tree/go1_13_2
-At this point I believe all remaining failures (packetbeat, wal-g, and vault) are already broken in master for x64. I'll try to get a run off on aarch64, but I'll need to actually get my raspberry pi build cluster set up.
+@Ambrevar are you saying to build it from source outside of Nix tooling? I can try although I know nothing about quicklisp so I'm not sure I'll be able to. And unfortunately I don't have another Nix machine yet... I'll keep digging and see if I can figure out what's going on.
+
+I don't use a display manager or desktop environment, just EXWM via emacs as my window manager. Maybe there's some unmet dependency that everyone else is getting from their desktop environment?
