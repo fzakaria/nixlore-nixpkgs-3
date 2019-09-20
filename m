@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "werner291" <werner291@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ttyd: init
-Date: Fri, 20 Sep 2019 20:23:56 +0000
-Message-ID: <68604.rc326789745@nixpkgs.nixlore.dev>
-In-Reply-To: <68604.patch.6b3cc03b4550@nixpkgs.nixlore.dev>
-References: <68604@nixpkgs.nixlore.dev> <68604.patch.6b3cc03b4550@nixpkgs.nixlore.dev>
+Subject: Re: Kernel 5.2 fails to build with broadcom_sta
+Date: Fri, 20 Sep 2019 20:25:54 +0000
+Message-ID: <68656.c533697464@nixpkgs.nixlore.dev>
+In-Reply-To: <68656@nixpkgs.nixlore.dev>
+References: <68656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68604#discussion_r326789745
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68656#issuecomment-533697464
+X-GitHub-Login: werner291
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
-> @@ -0,0 +1,202 @@
-> [...]
-> +        description = "SSL CA file path for client certificate verification.";
-> +      };
-> +
-> +      logLevel = mkOption {
-> +        type = types.nullOr types.int;
-> +        default = null;
-> +        example = 7;
-> +        description = "Set log level (default: 7).";
-
-example -> default, no need for `nullOr` here either or for mentioning the default in the description.
+Yes, cherry-picked that commit onto release-19.03
