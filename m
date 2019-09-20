@@ -1,40 +1,32 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjdk8: add `setJavaClassPath`-hook to jdk as well
-Date: Fri, 20 Sep 2019 08:16:56 +0000
-Message-ID: <69137.patch.19f88062a6d0@nixpkgs.nixlore.dev>
-In-Reply-To: <69137@nixpkgs.nixlore.dev>
-References: <69137@nixpkgs.nixlore.dev>
+Subject: `gitignoreSource` reproducibility issue
+Date: Fri, 20 Sep 2019 08:23:57 +0000
+Message-ID: <69138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69137/commits/19f88062a6d055d00d76dc963b47aab93164188b
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69138
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hook got removed from JDK[1], however without this hook,
-the classpath in a Java-build isn't created anymore which caused
-several[2][3] broken packages.
+### Issue
 
-[1] https://github.com/NixOS/nixpkgs/pull/65247/files#r324459267
-[2] https://hydra.nixos.org/build/100896633
-[3] https://hydra.nixos.org/build/100895668
+The output path name produced by `gitignoreSource` utility depends on the name of the imported directory. So, if the name of the directory to be imported is not stable, the output path will change and all reverse dependencies also.
 
-ZHF #68361
+### Example
+
+This is especially true when Hydra fetches a repository:
+- on my machine, the repository directory is named `my-repository`. The produced output path lookgs like `/nix/store//nix/store/nd60zwhsq5hwqjywp1m1jjhiny2dy9sv-my-repository`.
+- when this repository is fetched by Hydra (as jobset input), the name of the repository will be something such as `/nix/store/cqpfbg9q7hhv078p8sdch5sb2wlwnm74-sysy2va0fr6qgikdgx9xsxa1af1dp5np-source`
+
+Note the content is however identical.
+
+### Proposed solution
+
+`builtins.path` as a `name` attribute to explicitly set the name of the output path. It would be nice to have such kind of attribute for the `gitignoreSource` function as well. Maybe we just need to replace `builtins.filterSource` with `builtins.path` [here](https://github.com/NixOS/nixpkgs/blob/d8a7a01fecb4dd05dead58f70ea4bfd0b8336459/pkgs/build-support/nix-gitignore/default.nix#L159).
+
+cc @siers
+
 ---
- pkgs/development/compilers/openjdk/8.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
-index 1d356945a4f1..1a5848cd1a68 100644
---- a/pkgs/development/compilers/openjdk/8.nix
-+++ b/pkgs/development/compilers/openjdk/8.nix
-@@ -219,6 +219,8 @@ let
-       ln -s $jre/lib/openjdk/jre $out/jre
-     '';
- 
-+    propagatedBuildInputs = [ setJavaClassPath ];
-+
-     preFixup = ''
-       # Propagate the setJavaClassPath setup hook from the JRE so that
-       # any package that depends on the JRE has $CLASSPATH set up
+GitHub: https://github.com/NixOS/nixpkgs/issues/69138
