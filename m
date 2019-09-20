@@ -1,15 +1,17 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] squashfsTools: 4.4dev_20180612 -> 4.4
-Date: Fri, 20 Sep 2019 08:43:02 +0000
-Message-ID: <68275.c533465441@nixpkgs.nixlore.dev>
-In-Reply-To: <68275@nixpkgs.nixlore.dev>
-References: <68275@nixpkgs.nixlore.dev>
+Subject: Re: `nc` doesnt' find system certificate store anymore
+Date: Fri, 20 Sep 2019 08:46:42 +0000
+Message-ID: <68286.c533466616@nixpkgs.nixlore.dev>
+In-Reply-To: <68286@nixpkgs.nixlore.dev>
+References: <68286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68275#issuecomment-533465441
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68286#issuecomment-533466616
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anything still need to be done here?
+Confirmed. Fixed on master :+1: 
+
+Thank you for your working on this!
