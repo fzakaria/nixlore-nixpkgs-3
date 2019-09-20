@@ -1,17 +1,15 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub efi fails on latest nixos-unstable
-Date: Thu, 19 Sep 2019 08:40:20 +0000
-Message-ID: <61718.c533030303@nixpkgs.nixlore.dev>
-In-Reply-To: <61718@nixpkgs.nixlore.dev>
-References: <61718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turses: switch back to python 3.7
+Date: Fri, 20 Sep 2019 13:51:56 +0000
+Message-ID: <61984.c533562507@nixpkgs.nixlore.dev>
+In-Reply-To: <61984@nixpkgs.nixlore.dev>
+References: <61984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-533030303
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61984#issuecomment-533562507
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem on debian:
-
-https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=931896
+@mmahut @FRidh I thought getting rid of older python builds is a motivation itself because it eventually allows to not ship / install older language stack + removes a special case in the `turses` package. But if it's not, then this should be closed.
