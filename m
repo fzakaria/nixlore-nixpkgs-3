@@ -1,23 +1,22 @@
-From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [request/idea] yakyak (hangouts app, electron)
-Date: Fri, 20 Sep 2019 08:06:17 +0000
-Message-ID: <55289.c533453943@nixpkgs.nixlore.dev>
-In-Reply-To: <55289@nixpkgs.nixlore.dev>
-References: <55289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/misc/cups/drivers: add brother mfcl3770cdw
+Date: Fri, 20 Sep 2019 21:17:46 +0000
+Message-ID: <55531.c533711903@nixpkgs.nixlore.dev>
+In-Reply-To: <55531@nixpkgs.nixlore.dev>
+References: <55531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55289#issuecomment-533453943
-X-GitHub-Login: sir4ur0n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55531#issuecomment-533711903
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, just wanted to drop by and see if anyone is still working on it?
-I'm pretty new to Nix[pkgs|OS] but I have the same need.
+I believe this driver needs to follow the same form as `mfcl2740dwlpr`/`mfcl2740dwcupswrapper` and `mfcl8690cdwlpr`/`mfcl8690cdwcupswrapper`. If we later need to do the refactoring, we do it to all drivers at once.
 
-I tried to write a naive derivation using the binary, but it fails with missing (I guess) runtime libraries.
-I also tried from source (NodeJS + Gulp project) but I have to admit it seems pretty complex for a noob to write such a derivation.
+Having said that, I see that the mentioned drivers set interpreter path in this way:
+https://github.com/NixOS/nixpkgs/blob/d484f2b7fc0834a068e8ace851faa449a03963f5/pkgs/misc/cups/drivers/mfcl8690cdwlpr/default.nix#L34
+https://github.com/NixOS/nixpkgs/blob/d484f2b7fc0834a068e8ace851faa449a03963f5/pkgs/misc/cups/drivers/mfcl8690cdwlpr/default.nix#L34
+So I believe that solving issue raised in https://github.com/NixOS/nixpkgs/pull/55531#discussion_r257425117 is not required to merge this PR.
 
-I can try again but I definitely need guidance :disappointed: 
-
-For the binary problem, I've read things around `patchELF` but this is pretty obscure to me, even with Nix doc on the matter :cry:
+I propose we do the simple refactoring and merge this.
