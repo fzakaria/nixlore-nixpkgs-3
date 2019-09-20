@@ -1,15 +1,17 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Add Go 1.13
-Date: Fri, 20 Sep 2019 19:16:09 +0000
-Message-ID: <68135.c533677849@nixpkgs.nixlore.dev>
-In-Reply-To: <68135@nixpkgs.nixlore.dev>
-References: <68135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Various: Add support for raspberry pi 4.
+Date: Fri, 20 Sep 2019 19:29:09 +0000
+Message-ID: <68265.r291355886@nixpkgs.nixlore.dev>
+In-Reply-To: <68265@nixpkgs.nixlore.dev>
+References: <68265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-533677849
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68265#pullrequestreview-291355886
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c00w already did that, see https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-533401277
+Approved.
+
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
