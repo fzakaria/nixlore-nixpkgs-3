@@ -1,17 +1,17 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add the browser `next`
-Date: Fri, 20 Sep 2019 06:03:42 +0000
-Message-ID: <68453.c533419627@nixpkgs.nixlore.dev>
-In-Reply-To: <68453@nixpkgs.nixlore.dev>
-References: <68453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Add Go 1.13
+Date: Fri, 20 Sep 2019 06:16:35 +0000
+Message-ID: <68135.c533422821@nixpkgs.nixlore.dev>
+In-Reply-To: <68135@nixpkgs.nixlore.dev>
+References: <68135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-533419627
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-533422821
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ambrevar are you saying to build it from source outside of Nix tooling? I can try although I know nothing about quicklisp so I'm not sure I'll be able to. And unfortunately I don't have another Nix machine yet... I'll keep digging and see if I can figure out what's going on.
+It seems like Go records the lookup/download time? Maybe we can mitigate that by making Go think we're at Unix epoch in `buildGoModule`?
 
-I don't use a display manager or desktop environment, just EXWM via emacs as my window manager. Maybe there's some unmet dependency that everyone else is getting from their desktop environment?
+@c00w why downgrade `conftest` if it builds fine on go 1.13? Let's fix the non-determinism instead.
