@@ -1,32 +1,30 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "Benjamin Esham" <benjamin@esham.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.pinboard-notes-backup: mark not broken
-Date: Sat, 21 Sep 2019 16:19:55 +0000
-Message-ID: <69215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.pinboard-notes-backup: mark not broken
+Date: Sat, 21 Sep 2019 16:19:56 +0000
+Message-ID: <69215.patch.600674bc267a@nixpkgs.nixlore.dev>
+In-Reply-To: <69215@nixpkgs.nixlore.dev>
+References: <69215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69215/commits/600674bc267ad89c60484488ec016f1d33842d0a
 X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Marks the pinboard-notes-backup Hackage package as not broken.
-
-I’m the maintainer of this package; it broke in the LTS Haskell 13 to 14 transition because its dependencies could no longer be satisfied. I updated the package and published the update to Hackage. That updated version is now in Nixpkgs master so this package can be marked as unbroken.
-
-###### Things done
-
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-
-###### Notify maintainers
-
-cc @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69215
-base-commit: b4a1ae811c604a88bf811f1750c5d7c74236a91d
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index d76fb9a95355..b56d2c7ae2d3 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -7824,7 +7824,6 @@ broken-packages:
+   - pier-core
+   - piet
+   - pig
+-  - pinboard-notes-backup
+   - pinchot
+   - ping
+   - pinpon
