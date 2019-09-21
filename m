@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
-Date: Sat, 21 Sep 2019 11:20:04 +0000
-Message-ID: <69175.c533790006@nixpkgs.nixlore.dev>
-In-Reply-To: <69175@nixpkgs.nixlore.dev>
-References: <69175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.algebraic-data-types: init at 0.1.1
+Date: Sat, 21 Sep 2019 11:52:30 +0000
+Message-ID: <69179.merged.1569066750@nixpkgs.nixlore.dev>
+In-Reply-To: <69179@nixpkgs.nixlore.dev>
+References: <69179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#issuecomment-533790006
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69179
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also this does not build with `WARNINGS_AS_ERRORS=ON`, since there's some shadowed variables, so I don't think I should enable that.
+Merged into master as 98c40b132d235b74ddd2271f7ffc43c2a42d0213.
