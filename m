@@ -1,17 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ambrevar" <Ambrevar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gtk3.setupHook: clear icon-theme.cache in preFixup
-Date: Sat, 21 Sep 2019 03:28:55 +0000
-Message-ID: <68552.r291448748@nixpkgs.nixlore.dev>
-In-Reply-To: <68552@nixpkgs.nixlore.dev>
-References: <68552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add the browser `next`
+Date: Sat, 21 Sep 2019 06:25:22 +0000
+Message-ID: <68453.c533772481@nixpkgs.nixlore.dev>
+In-Reply-To: <68453@nixpkgs.nixlore.dev>
+References: <68453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68552#pullrequestreview-291448748
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-533772481
+X-GitHub-Login: Ambrevar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@matthuszagh 
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Try running Next by exporting WEBKIT_FORCE_COMPOSITING_MODE=1 and the
+WEBKIT_DISABLE_COMPOSITING_MODE=1 environment variables (separately).
