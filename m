@@ -1,30 +1,15 @@
-From: "Jos van Bakel" <jos@codeaddict.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea: fix dump
-Date: Sat, 21 Sep 2019 07:42:30 +0000
-Message-ID: <69195.patch.86b83f37b8e7@nixpkgs.nixlore.dev>
-In-Reply-To: <69195@nixpkgs.nixlore.dev>
-References: <69195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zbar: disable Qt assertions
+Date: Sat, 21 Sep 2019 07:43:26 +0000
+Message-ID: <69181.merged.1569051806@nixpkgs.nixlore.dev>
+In-Reply-To: <69181@nixpkgs.nixlore.dev>
+References: <69181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69195/commits/86b83f37b8e70542287195a52dc1b3fd9c33143d
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69181
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitea.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 59c1c104b9b9..4992b13c9d4a 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -322,6 +322,7 @@ in
-       "d '${cfg.stateDir}/conf' - ${cfg.user} gitea - -"
-       "d '${cfg.stateDir}/custom' - ${cfg.user} gitea - -"
-       "d '${cfg.stateDir}/custom/conf' - ${cfg.user} gitea - -"
-+      "d '${cfg.stateDir}/log' - ${cfg.user} gitea - -"
-       "d '${cfg.repositoryRoot}' - ${cfg.user} gitea - -"
-       "Z '${cfg.stateDir}' - ${cfg.user} gitea - -"
- 
+Merged into master as 5b80b9a7b49e97a03ddd3ddac377be6bcc77a62a.
