@@ -1,31 +1,27 @@
-From: "Yorick" <yorick@yorickvanpelt.nl>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.license-expression: make patchShebangs more specific
-Date: Sat, 21 Sep 2019 13:11:21 +0000
-Message-ID: <69211.patch.b640dbd00877@nixpkgs.nixlore.dev>
-In-Reply-To: <69211@nixpkgs.nixlore.dev>
-References: <69211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offlineimap: 7.2.4 -> 7.3.0
+Date: Sat, 21 Sep 2019 13:25:45 +0000
+Message-ID: <69202.c533797932@nixpkgs.nixlore.dev>
+In-Reply-To: <69202@nixpkgs.nixlore.dev>
+References: <69202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69211/commits/b640dbd00877f51616750e347a32fbcb49d2968c
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69202#issuecomment-533797932
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/license-expression/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm getting the following error with 7.3.0 when trying to sync my email (and it works perfectly fine on master (87a9e5eb3107158cda34baf6fb9a7337e96d9372) with offlineimap 7.2.4):
 
-diff --git a/pkgs/development/python-modules/license-expression/default.nix b/pkgs/development/python-modules/license-expression/default.nix
-index 12d26cf6dd09..2bf204a9a628 100644
---- a/pkgs/development/python-modules/license-expression/default.nix
-+++ b/pkgs/development/python-modules/license-expression/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
-     rev = "v${version}";
-     sha256 = "0q8sha38w7ajg7ar0rmbqrwv0n58l8yzyl96cqwcbvp578fn3ir0";
-   };
--  postPatch = "patchShebangs .";
-+  postPatch = "patchShebangs ./configure";
- 
-   propagatedBuildInputs = [ boolean-py ];
- 
+```
+*** Processing account main
+ Establishing connection to mail.mbosch.me:993 (main-remote)
+ ERROR: While attempting to sync account 'main'
+  [Errno 107] Transport endpoint is not connected
+ *** Finished account 'main' in 0:00
+```
+
+Unfortunately I'm not too familiar with `offlineimap` internals, but do you know what's the issue here? (I can take a look at this as well, but this may take some time :))
+
+Oh and btw, feel free to add me (`maintainers.ma27`) to the maintainer's list as well, I'm probably not too familiar with the codebase (yet), but I use it quite heavily as well and I'm also interested in helping out as well :)
