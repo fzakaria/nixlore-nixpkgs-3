@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: simplify setupHook
-Date: Sat, 21 Sep 2019 12:30:01 +0000
-Message-ID: <68614.c533794364@nixpkgs.nixlore.dev>
-In-Reply-To: <68614@nixpkgs.nixlore.dev>
-References: <68614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z-lua: substitute lua+lfs for interpreter, fix lfs
+Date: Sat, 21 Sep 2019 12:35:25 +0000
+Message-ID: <68920.c533794676@nixpkgs.nixlore.dev>
+In-Reply-To: <68920@nixpkgs.nixlore.dev>
+References: <68920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68614#issuecomment-533794364
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68920#issuecomment-533794676
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice. It never used it's arguments so there was little point of it being an env hook to begin with.
+Sorry for the delay. I think we better wrap `LUA_CPATH` ourselves instead of using `withPackages`; would you mind trying https://github.com/marsam/nixpkgs/commit/27b119f92cc? this also fix an issue with darwin https://github.com/NixOS/nixpkgs/issues/23018
