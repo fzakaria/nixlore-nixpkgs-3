@@ -1,28 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwacom: 0.33 -> 1.1
-Date: Sat, 21 Sep 2019 03:24:15 +0000
-Message-ID: <69182.r291448582@nixpkgs.nixlore.dev>
-In-Reply-To: <69182@nixpkgs.nixlore.dev>
-References: <69182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libproxy: only wrap when pxgsettings exists
+Date: Sat, 21 Sep 2019 03:26:31 +0000
+Message-ID: <69184.rc326845167@nixpkgs.nixlore.dev>
+In-Reply-To: <69184.patch.60c62446e7eb@nixpkgs.nixlore.dev>
+References: <69184@nixpkgs.nixlore.dev> <69184.patch.60c62446e7eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69182#pullrequestreview-291448582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69184#discussion_r326845167
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+> @@ -67,8 +67,10 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    postFixup = ''
+> -    # config_gnome3 uses the helper to find GNOME proxy settings
+> -    wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
+> +    if [ -x "$out/libexec/pxgsettings" ]; then
 
-I'm seeing upstream uses the meson build system, can you port to using this?
-
-I know for sure we'll need to disable the tests.
+How about?
 ```
-mesonFlags = [
-  "-Dtests=false"
-];
-```
-
-Can you also add the udev rules to the wacom module?
-I believe it should be as simple as adding this package at
-https://github.com/NixOS/nixpkgs/blob/d8adf06d355e9f49c86089c7231202094f4ede05/nixos/modules/services/x11/hardware/wacom.nix#L41
+lib.optionalString stdenv.isLinux ''
+  # config_gnome3 uses the helper to find GNOME proxy settings
+   wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
+'';
