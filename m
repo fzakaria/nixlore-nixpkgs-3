@@ -1,42 +1,37 @@
-From: "Danielle Lancashire" <dani@builds.terrible.systems>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firecracker: 0.15.2 -> 0.18.0
-Date: Sat, 21 Sep 2019 09:42:55 +0000
-Message-ID: <69203.patch.269c55a4d5c1@nixpkgs.nixlore.dev>
-In-Reply-To: <69203@nixpkgs.nixlore.dev>
-References: <69203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cask: Fix cask usage
+Date: Sat, 21 Sep 2019 09:53:51 +0000
+Message-ID: <69204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69203/commits/269c55a4d5c10f94c46373a461a84103175011df
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69204
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/firecracker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Without python as a dependency I only get the following error:
+/usr/bin/env: ‘python’: No such file or directory
 
-diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
-index 45ec7383fc87..53ace1b5d8b4 100644
---- a/pkgs/applications/virtualization/firecracker/default.nix
-+++ b/pkgs/applications/virtualization/firecracker/default.nix
-@@ -1,7 +1,7 @@
- { fetchurl, stdenv }:
- 
- let
--  version = "0.15.2";
-+  version = "0.18.0";
-   baseurl = "https://github.com/firecracker-microvm/firecracker/releases/download";
- 
-   fetchbin = name: sha256: fetchurl {
-@@ -9,8 +9,8 @@ let
-     inherit sha256;
-   };
- 
--  firecracker-bin = fetchbin "firecracker" "11g0iz1krsm6gzhvf0fb4101c6qyk6bl8j3kjidbb52x9i4aqsxk";
--  jailer-bin      = fetchbin "jailer"      "0j1gc1cdsfsi82fkvvxla25791lcvk6vmp46i82f0ms9xm7xhswz";
-+  firecracker-bin = fetchbin "firecracker" "140g93z0k8yd9lr049ps4dj0psb9ac1v7g5zs7lzpws9rj8shmgh";
-+  jailer-bin      = fetchbin "jailer"      "0sk1zm1fx0zdy5il8vyygzads72ni2lcil42wv59j8b2bg8p7fwd";
- in
- stdenv.mkDerivation {
-   name = "firecracker-${version}";
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69204
+base-commit: f0fec244ca380b9d3e617ee7b419c59758c8b0f1
