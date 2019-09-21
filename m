@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: For Kernel 5.3 "nixos-rebuild switch" failing with no support for zfsonlinux
-Date: Sat, 21 Sep 2019 06:34:45 +0000
-Message-ID: <69187.closed.1569047685@nixpkgs.nixlore.dev>
-In-Reply-To: <69187@nixpkgs.nixlore.dev>
-References: <69187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cascadia-code: init at 1909.16
+Date: Sat, 21 Sep 2019 06:41:46 +0000
+Message-ID: <69071.merged.1569048106@nixpkgs.nixlore.dev>
+In-Reply-To: <69071@nixpkgs.nixlore.dev>
+References: <69071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69187
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69071
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 03888ff8de5da5bdb44232d5891cc4167d7fc428.
