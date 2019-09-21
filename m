@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "gyroninja" <gyroninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_5_2, linux_5_3: fixing nondeterminism
-Date: Sat, 21 Sep 2019 21:56:07 +0000
-Message-ID: <69222.c533832996@nixpkgs.nixlore.dev>
-In-Reply-To: <69222@nixpkgs.nixlore.dev>
-References: <69222@nixpkgs.nixlore.dev>
+Subject: Re: Emoji Fonts Crash st
+Date: Sat, 21 Sep 2019 22:02:46 +0000
+Message-ID: <69073.c533833343@nixpkgs.nixlore.dev>
+In-Reply-To: <69073@nixpkgs.nixlore.dev>
+References: <69073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69222#issuecomment-533832996
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69073#issuecomment-533833343
+X-GitHub-Login: gyroninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice: Alright, I can give it a try. Sounds like a sensible thing to do.
+I am going to close this since this is an upstream bug which is not present by default.
