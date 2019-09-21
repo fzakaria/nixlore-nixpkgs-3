@@ -1,20 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "atopuzov" <atopuzov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Node.js 11 is EOL
-Date: Sat, 21 Sep 2019 09:50:13 +0000
-Message-ID: <69008.c533784644@nixpkgs.nixlore.dev>
-In-Reply-To: <69008@nixpkgs.nixlore.dev>
-References: <69008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ttyd: init
+Date: Sat, 21 Sep 2019 10:42:57 +0000
+Message-ID: <68604.rc326855796@nixpkgs.nixlore.dev>
+In-Reply-To: <68604.rc326784340@nixpkgs.nixlore.dev>
+References: <68604@nixpkgs.nixlore.dev> <68604.rc326784340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69008#issuecomment-533784644
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68604#discussion_r326855796
+X-GitHub-Login: atopuzov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's relatively new `meta.knownVulnerabilities` attribute, causing packages to be unusable by default but people can explicitly override.  EDIT: we use this e.g. for old firefox branches like
-```nix
-{
-    meta.knownVulnerabilities = [ "Support ended in August 2018." ];
-}
-```
+> diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +         ++ optional cfg.enableIPv6 "--ipv6"
+> +         ++ optional cfg.enableSSL "--ssl-cert ${cfg.certFile} --ssl-key ${cfg.keyFile} --ssl-ca ${cfg.caFile}"
+> +         ++ optional (cfg.logLevel != null) "--debug ${toString cfg.logLevel}"
+> +
+> +  ;
+> +
+> +  # Command to start ttyd
+> +  cmd = "${pkgs.ttyd}/bin/ttyd ${concatStringsSep " " args} ${pkgs.shadow}/bin/login";
+
+Oh wow, this is so much better! Thanks. Fixed.
