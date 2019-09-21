@@ -1,15 +1,27 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boost headers: not recognized as "system"
-Date: Fri, 20 Sep 2019 15:47:29 +0000
-Message-ID: <15931.c533608993@nixpkgs.nixlore.dev>
-In-Reply-To: <15931@nixpkgs.nixlore.dev>
-References: <15931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: tiny cleanups
+Date: Sat, 21 Sep 2019 22:44:43 +0000
+Message-ID: <15560.rc326876747@nixpkgs.nixlore.dev>
+In-Reply-To: <15560.patch.1c7aaf227ce8@nixpkgs.nixlore.dev>
+References: <15560@nixpkgs.nixlore.dev> <15560.patch.1c7aaf227ce8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15931#issuecomment-533608993
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15560#discussion_r326876747
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This](https://github.com/NixOS/nixpkgs/blob/92a047a6c4d46a222e9c323ea85882d0a7a13af8/pkgs/development/libraries/boost/generic.nix#L155-L157) does currently also break coverage reports using gcov/lcov/gcovr where boost is a dependency, because gcov thinks it needs to search for `include/boost` in the local directory instead of in the nix-store.
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -12,15 +12,16 @@ let
+> [...]
+> -      ''hostname=${config.networking.hostName}''}
+>      ${optionalString (cfg.unmanaged != [])
+>        ''unmanaged-devices=${lib.concatStringsSep ";" cfg.unmanaged}''}
+>  
+>      [logging]
+> -    level=WARN
+> +    level=${cfg.logLevel}
+> +    audit=${if config.security.audit.enable then "true" else "false"}
+
+Looks like this patch has already been integrated into master. Except for this line.
