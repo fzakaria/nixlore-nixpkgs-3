@@ -1,52 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] spotifyd: 0.2.11 -> 0.2.14
-Date: Sat, 21 Sep 2019 07:18:49 +0000
-Message-ID: <69193.patch.53c3ad4fff82@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] spotifyd: fix build on darwin
+Date: Sat, 21 Sep 2019 07:18:50 +0000
+Message-ID: <69193.patch.695f04632d45@nixpkgs.nixlore.dev>
 In-Reply-To: <69193@nixpkgs.nixlore.dev>
 References: <69193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69193/commits/53c3ad4fff823de3246bb37dda9e58c2d51613c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69193/commits/695f04632d45518c6ce008ed05a3f18696b8d7c7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/spotifyd/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
-index 9035a2a73c57..7734a7f30674 100644
---- a/pkgs/applications/audio/spotifyd/default.nix
-+++ b/pkgs/applications/audio/spotifyd/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 830b1505370f..2d182586cec7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18735,7 +18735,7 @@ in
  
- rustPlatform.buildRustPackage rec {
-   pname = "spotifyd";
--  version = "0.2.11";
-+  version = "0.2.14";
- 
-   src = fetchFromGitHub {
-     owner = "Spotifyd";
-     repo = "spotifyd";
--    rev = version;
--    sha256 = "1iybk9xrrvhrcl2xl5r2xhyn1ydhrgwnnb8ldhsw5c16b32z03q1";
-+    rev = "v${version}";
-+    sha256 = "1hbcyc5rdrvdnvvsgaykqamq4i0yq8wqq5qjp6zjf4jlaxxif4nz";
+   spotifyd = callPackage ../applications/audio/spotifyd {
+     withALSA = stdenv.isLinux;
+-    withPulseAudio = config.pulseaudio or true;
++    withPulseAudio = config.pulseaudio or stdenv.isLinux;
+     withPortAudio = stdenv.isDarwin;
    };
  
--  cargoSha256 = "1dzg4sb95ixjfhx6n4w2rgrq4481vw01nsdrbm746mz7nm71csk3";
-+  cargoSha256 = "15gd8shg0mn4vsma2hckj6w8gkwr58iniyfw1vjrh4clw4x7ibb4";
- 
-   cargoBuildFlags = [
-     "--no-default-features"
-@@ -30,6 +30,8 @@ rustPlatform.buildRustPackage rec {
-     ++ stdenv.lib.optional withPulseAudio libpulseaudio
-     ++ stdenv.lib.optional withPortAudio portaudio;
- 
-+  doCheck = false;
-+
-   meta = with stdenv.lib; {
-     description = "An open source Spotify client running as a UNIX daemon";
-     homepage = "https://github.com/Spotifyd/spotifyd";
