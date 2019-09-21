@@ -1,27 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offlineimap: 7.2.4 -> 7.3.0
-Date: Sat, 21 Sep 2019 13:25:45 +0000
-Message-ID: <69202.c533797932@nixpkgs.nixlore.dev>
-In-Reply-To: <69202@nixpkgs.nixlore.dev>
-References: <69202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: switch default 9.6 -> 11
+Date: Sat, 21 Sep 2019 13:27:32 +0000
+Message-ID: <69194.c533798037@nixpkgs.nixlore.dev>
+In-Reply-To: <69194@nixpkgs.nixlore.dev>
+References: <69194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69202#issuecomment-533797932
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69194#issuecomment-533798037
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the following error with 7.3.0 when trying to sync my email (and it works perfectly fine on master (87a9e5eb3107158cda34baf6fb9a7337e96d9372) with offlineimap 7.2.4):
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-*** Processing account main
- Establishing connection to mail.mbosch.me:993 (main-remote)
- ERROR: While attempting to sync account 'main'
-  [Errno 107] Transport endpoint is not connected
- *** Finished account 'main' in 0:00
-```
-
-Unfortunately I'm not too familiar with `offlineimap` internals, but do you know what's the issue here? (I can take a look at this as well, but this may take some time :))
-
-Oh and btw, feel free to add me (`maintainers.ma27`) to the maintainer's list as well, I'm probably not too familiar with the codebase (yet), but I use it quite heavily as well and I'm also interested in helping out as well :)
+https://discourse.nixos.org/t/nixos-19-09-feature-freeze/3707/16
