@@ -1,37 +1,35 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mysql
-Date: Sat, 21 Sep 2019 13:07:43 +0000
-Message-ID: <69210.patch.a1c0e10564f9@nixpkgs.nixlore.dev>
-In-Reply-To: <69210@nixpkgs.nixlore.dev>
-References: <69210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.license-expression: fix build
+Date: Sat, 21 Sep 2019 13:11:19 +0000
+Message-ID: <69211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69210/commits/a1c0e10564f9a6281e14d7a7279b8589521e2c48
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69211
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/thc-hydra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/thc-hydra/default.nix b/pkgs/tools/security/thc-hydra/default.nix
-index aa36901e46b9..14fc89e91708 100644
---- a/pkgs/tools/security/thc-hydra/default.nix
-+++ b/pkgs/tools/security/thc-hydra/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, zlib, openssl, ncurses, libidn, pcre, libssh, libmysqlclient, postgresql
-+{ stdenv, lib, fetchFromGitHub, zlib, openssl, ncurses, libidn, pcre, libssh, mysql, postgresql
- , withGUI ? false, makeWrapper, pkgconfig, gtk2 }:
- 
- stdenv.mkDerivation rec {
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = lib.optionals withGUI [ pkgconfig makeWrapper ];
- 
-   buildInputs = [
--    zlib openssl ncurses libidn pcre libssh libmysqlclient postgresql
-+    zlib openssl ncurses libidn pcre libssh mysql.connector-c postgresql
-   ] ++ lib.optional withGUI gtk2;
- 
-   enableParallelBuilding = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @kirelagin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69211
+base-commit: 3a9cb10b2b88aefc6b6c25cdf14c206be174cc11
