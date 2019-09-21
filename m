@@ -1,38 +1,35 @@
 From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] palemoon: 28.7.0 -> 28.7.1
-Date: Sat, 21 Sep 2019 10:45:55 +0000
-Message-ID: <69206.patch.e987cd54a057@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] palemoon: switch to gcc7
+Date: Sat, 21 Sep 2019 10:45:56 +0000
+Message-ID: <69206.patch.de469b1ec503@nixpkgs.nixlore.dev>
 In-Reply-To: <69206@nixpkgs.nixlore.dev>
 References: <69206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69206/commits/e987cd54a0571e90cc71e3a5d7de60e320e2e082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69206/commits/de469b1ec503382dcd62d79033910f96fc109bd8
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Documentation for building Pale Moon 28 says that GCC7 is "strongly recommended".
 ---
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index 66b947946cdc..51fbaaafbb83 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -13,13 +13,13 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30944855831d..35b998365c80 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19859,8 +19859,9 @@ in
+   osquery = callPackage ../tools/system/osquery { };
  
- in stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "28.7.0";
-+  version = "28.7.1";
- 
-   src = fetchFromGitHub {
-     owner  = "MoonchildProductions";
-     repo   = "UXP";
-     rev    = "PM${version}_Release";
--    sha256 = "0i6fy1mvjy6vpqnvhh516mxbv4d2z73yghk3frln4ql8zavba7qq";
-+    sha256 = "0agxxz69y3qw9cjq0m817air5994pq1w3g62cdsd2bbrn7icik0a";
+   palemoon = callPackage ../applications/networking/browsers/palemoon {
+-    # https://forum.palemoon.org/viewtopic.php?f=57&t=15296#p111146
+-    stdenv = gcc49Stdenv;
++    # https://www.palemoon.org/sourcecode.shtml
++    # gcc7 preferred for version 28.x
++    stdenv = gcc7Stdenv;
    };
  
-   desktopItem = makeDesktopItem {
+   pamix = callPackage ../applications/audio/pamix { };
