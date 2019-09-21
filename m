@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ddevault" <ddevault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z-lua: substitute lua+lfs for interpreter, fix lfs
-Date: Sat, 21 Sep 2019 12:35:25 +0000
-Message-ID: <68920.c533794676@nixpkgs.nixlore.dev>
-In-Reply-To: <68920@nixpkgs.nixlore.dev>
-References: <68920@nixpkgs.nixlore.dev>
+Subject: Re: Node.js 11 is EOL
+Date: Sat, 21 Sep 2019 13:36:04 +0000
+Message-ID: <69008.c533798544@nixpkgs.nixlore.dev>
+In-Reply-To: <69008@nixpkgs.nixlore.dev>
+References: <69008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68920#issuecomment-533794676
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69008#issuecomment-533798544
+X-GitHub-Login: ddevault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay. I think we better wrap `LUA_CPATH` ourselves instead of using `withPackages`; would you mind trying https://github.com/marsam/nixpkgs/commit/27b119f92cc? this also fix an issue with darwin https://github.com/NixOS/nixpkgs/issues/23018
+Sourcehut has no special preference for any particular node version.
