@@ -1,15 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Firefox bin 69.0.1
-Date: Sat, 21 Sep 2019 07:30:28 +0000
-Message-ID: <69099.c533776060@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2019 07:30:33 +0000
+Message-ID: <69099.c533776067@nixpkgs.nixlore.dev>
 In-Reply-To: <69099@nixpkgs.nixlore.dev>
 References: <69099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69099#issuecomment-533776060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69099#issuecomment-533776067
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also built for me.
+[detached HEAD 61201f89da9] firefox-bin: 69.0 -> 69.0.1
+ Author: taku0 <mxxouy6x3m_github@tatapa.org>
+ Date: Thu Sep 19 21:43:32 2019 +0900
+ 1 file changed, 935 insertions(+), 935 deletions(-)
+ rewrite pkgs/applications/networking/browsers/firefox-bin/release_sources.nix (60%)
+Press Enter to continue
+[detached HEAD 1bf3db545cb] firefox: 69.0 -> 69.0.1
+ Author: taku0 <mxxouy6x3m_github@tatapa.org>
+ Date: Thu Sep 19 21:50:43 2019 +0900
+ 1 file changed, 2 insertions(+), 2 deletions(-)
