@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] gitlab: 12.1.6 -> 12.2.3
-Date: Sat, 21 Sep 2019 20:12:20 +0000
-Message-ID: <67770.c533827040@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2019 20:30:17 +0000
+Message-ID: <67770.c533828123@nixpkgs.nixlore.dev>
 In-Reply-To: <67770@nixpkgs.nixlore.dev>
 References: <67770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67770#issuecomment-533827040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67770#issuecomment-533828123
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test gitlab
+@test gitlab
