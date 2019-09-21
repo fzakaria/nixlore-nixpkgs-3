@@ -1,35 +1,31 @@
 From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] palemoon: switch to gcc7
-Date: Sat, 21 Sep 2019 10:45:56 +0000
-Message-ID: <69206.patch.de469b1ec503@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] palemoon: Silence build notification attempt
+Date: Sat, 21 Sep 2019 10:45:57 +0000
+Message-ID: <69206.patch.0d6c6901a9fb@nixpkgs.nixlore.dev>
 In-Reply-To: <69206@nixpkgs.nixlore.dev>
 References: <69206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69206/commits/de469b1ec503382dcd62d79033910f96fc109bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69206/commits/0d6c6901a9fba299f06c7af84d7d18630bafa96f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Documentation for building Pale Moon 28 says that GCC7 is "strongly recommended".
+Envvar MOZ_NOSPAM should stop attempts to do build notifications.
 ---
- pkgs/top-level/all-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/palemoon/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 30944855831d..35b998365c80 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19859,8 +19859,9 @@ in
-   osquery = callPackage ../tools/system/osquery { };
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 51fbaaafbb83..35fd750b9e02 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -55,6 +55,7 @@ in stdenv.mkDerivation rec {
+   configurePhase = ''
+     export MOZBUILD_STATE_PATH=$(pwd)/mozbuild
+     export MOZCONFIG=$(pwd)/mozconfig
++    export MOZ_NOSPAM=1
+     export builddir=$(pwd)/pmbuild
  
-   palemoon = callPackage ../applications/networking/browsers/palemoon {
--    # https://forum.palemoon.org/viewtopic.php?f=57&t=15296#p111146
--    stdenv = gcc49Stdenv;
-+    # https://www.palemoon.org/sourcecode.shtml
-+    # gcc7 preferred for version 28.x
-+    stdenv = gcc7Stdenv;
-   };
- 
-   pamix = callPackage ../applications/audio/pamix { };
+     echo > $MOZCONFIG "
