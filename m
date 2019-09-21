@@ -1,47 +1,36 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "man lsof" says can't open /run/current-system/sw/share/man/./version: No such file or directory
-Date: Sat, 21 Sep 2019 20:15:37 +0000
-Message-ID: <69225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomachine-client: 6.7.6 -> 6.8.1
+Date: Sat, 21 Sep 2019 20:15:51 +0000
+Message-ID: <69226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69225
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69226
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+#69092 cherry-picked for 19.03.
 
-```
-# man lsof
-/run/current-system/sw/bin/man: can't open /run/current-system/sw/share/man/./version: No such file or directory
-No manual entry for lsof
-```
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run release-19.09 branch
-2. Add lsof to systemPackages
-3. `man lsof`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
+###### Notify maintainers
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.72-hardened, NixOS, 19.09.git.b981b1c (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - nixpkgs: `/var/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
-cc @dezgeg
+cc @etu
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/69225
+GitHub: https://github.com/NixOS/nixpkgs/pull/69226
+base-commit: fdf5764e79c3539f97f623555defa7a600dadce1
