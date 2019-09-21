@@ -1,40 +1,41 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] cointop: use buildGoPackage
-Date: Sat, 21 Sep 2019 21:02:17 +0000
-Message-ID: <69229.patch.224dab14f33b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] kubeless: use buildGoPackage
+Date: Sat, 21 Sep 2019 21:02:18 +0000
+Message-ID: <69229.patch.2f87a2ef7ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <69229@nixpkgs.nixlore.dev>
 References: <69229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/224dab14f33bc56d17f325693507a05f536087ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/2f87a2ef7ef92a6cf1f1399db9eb03fe6bc22a19
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cointop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/kubeless/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/cointop/default.nix b/pkgs/applications/misc/cointop/default.nix
-index c29d8684c902..099b06c078d4 100644
---- a/pkgs/applications/misc/cointop/default.nix
-+++ b/pkgs/applications/misc/cointop/default.nix
+diff --git a/pkgs/applications/networking/cluster/kubeless/default.nix b/pkgs/applications/networking/cluster/kubeless/default.nix
+index a69dc8890a7b..aaf183ad6667 100644
+--- a/pkgs/applications/networking/cluster/kubeless/default.nix
++++ b/pkgs/applications/networking/cluster/kubeless/default.nix
 @@ -1,6 +1,6 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoPackage, fetchFromGitHub }:
+-{ stdenv, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoPackage, fetchFromGitHub }:
  
 -buildGoModule rec {
 +buildGoPackage rec {
-   pname = "cointop";
-   version = "1.3.4";
+   pname = "kubeless";
+   version = "1.0.4";
  
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "0nw6vzp0c5r8bwnlvgzj4hzdah44p5pp03d2bcr1lkw8np8fy65n";
+@@ -10,7 +10,8 @@ buildGoModule rec {
+     rev = "v${version}";
+     sha256 = "1f5w6kn9rsaxx9nf6kzyjkzm3s9ycy1c8h78hb61v4x915xd3040";
    };
+-  modSha256 = "1pw4pwb8z2kq474jjipjdivlrin5zvw8d2if4317b0w0wyp6isgd";
++
++  goPackagePath = "github.com/kubeless/kubeless";
  
--  modSha256 = "1fg5h689s6r79qa9qsmd8hcvyihfyzlvqrhhk0qyfl528ipi1zwg";
-+  goPackagePath = "github.com/miguelmota/cointop";
+   subPackages = [ "cmd/kubeless" ];
  
-   meta = with lib; {
-     description = "The fastest and most interactive terminal based UI application for tracking cryptocurrencies";
