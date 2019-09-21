@@ -1,25 +1,24 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to adjust laptop monitor brightness with plasma 5.16
-Date: Sat, 21 Sep 2019 04:39:15 +0000
-Message-ID: <69150.c533767077@nixpkgs.nixlore.dev>
-In-Reply-To: <69150@nixpkgs.nixlore.dev>
-References: <69150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Avoid subshells
+Date: Sat, 21 Sep 2019 04:45:23 +0000
+Message-ID: <69131.rc326847149@nixpkgs.nixlore.dev>
+In-Reply-To: <69131.rc326681869@nixpkgs.nixlore.dev>
+References: <69131@nixpkgs.nixlore.dev> <69131.rc326681869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69150#issuecomment-533767077
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69131#discussion_r326847149
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you have udev rule in place?
-I am using i3 and what worked for me is on Lenovo Thinkpad p53
+> diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+> @@ -24,7 +24,8 @@ bintoolsWrapper_addLDVars () {
+>          # Python and Haskell packages often only have directories like $out/lib/ghc-8.4.3/ or
+>          # $out/lib/python3.6/, so having them in LDFLAGS just makes the linker search unnecessary
+>          # directories and bloats the size of the environment variable space.
+> -        if [[ -n "$(echo $1/lib/lib*)" ]]; then
+> +        local -a glob=( $1/lib/lib* )
+> +        if [ "${#glob[*]}" -gt 0 ]; then
 
-```sh
-  #  environment.systemPackages = with pkgs; [ xorg.xbacklight ];
-    services.udev = {
-        extraRules = ''
-          ACTION=="add", SUBSYSTEM=="backlight", RUN+="${pkgs.coreutils}/bin/chgrp video %S%p/brightness", RUN+="${pkgs.coreutils}  /bin/chmod g+w %S%p/brightness"
-        '';
-    };   
-```
+Just my personal preference. In this case both can be used.
