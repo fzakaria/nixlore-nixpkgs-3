@@ -1,37 +1,31 @@
 From: "yvt" <i@yvt.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] nixos/do-agent: Update description
-Date: Sat, 21 Sep 2019 04:28:15 +0000
-Message-ID: <69186.patch.1745ab38a018@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] do-agent: Fix modSha256
+Date: Sat, 21 Sep 2019 04:28:16 +0000
+Message-ID: <69186.patch.4fd8034b7df4@nixpkgs.nixlore.dev>
 In-Reply-To: <69186@nixpkgs.nixlore.dev>
 References: <69186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69186/commits/1745ab38a0189299f15d0b31a9d1ddf85d871d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69186/commits/4fd8034b7df499b444542a278576259a69b74962
 X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/do-agent/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/servers/monitoring/do-agent/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/monitoring/do-agent/default.nix b/pkgs/servers/monitoring/do-agent/default.nix
-index 025aa2024d0d..9a180b24383d 100644
+index 9a180b24383d..572535b7fcd0 100644
 --- a/pkgs/servers/monitoring/do-agent/default.nix
 +++ b/pkgs/servers/monitoring/do-agent/default.nix
-@@ -19,9 +19,11 @@ buildGoModule rec {
-   modSha256 = "0ydjwxdkcz0blpzwapiaq66vh7nrcg4j91z6h7v4ynnw2rgp7pmy";
+@@ -16,7 +16,7 @@ buildGoModule rec {
+       -X main.version=${version}
+   '';
+ 
+-  modSha256 = "0ydjwxdkcz0blpzwapiaq66vh7nrcg4j91z6h7v4ynnw2rgp7pmy";
++  modSha256 = "164bwqg996097db399j7lar6gj9xpshjdmyapvzg7zh655xlkf3d";
  
    meta = with lib; {
--    description = ''
--      Collects system metrics from a DigitalOcean Droplet (on which the program
--      runs) and sends them to DigitalOcean
-+    description = "DigitalOcean droplet system metrics agent";
-+    longDescription = ''
-+      do-agent is a program provided by DigitalOcean that collects system
-+      metrics from a DigitalOcean Droplet (on which the program runs) and sends
-+      them to DigitalOcean to provide resource usage graphs and alerting.
-     '';
-     homepage = https://github.com/digitalocean/do-agent;
-     license = licenses.asl20;
+     description = "DigitalOcean droplet system metrics agent";
