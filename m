@@ -1,37 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libproxy: only wrap when pxgsettings exists
-Date: Sat, 21 Sep 2019 03:19:05 +0000
-Message-ID: <69184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libproxy: only wrap when pxgsettings exists
+Date: Sat, 21 Sep 2019 03:19:06 +0000
+Message-ID: <69184.patch.60c62446e7eb@nixpkgs.nixlore.dev>
+In-Reply-To: <69184@nixpkgs.nixlore.dev>
+References: <69184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69184/commits/60c62446e7ebb54adb221cac5b9db2b262166ea6
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://hydra.nixos.org/build/100220165
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69184
-base-commit: 7e43b4d0aee408c3742b84e89749c2c494f16cfe
+ pkgs/development/libraries/libproxy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+index 844d626f49e3..773acd035355 100644
+--- a/pkgs/development/libraries/libproxy/default.nix
++++ b/pkgs/development/libraries/libproxy/default.nix
+@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  postFixup = ''
++  postFixup = stdenv.lib.optionalString stdenv.isLinux ''
+     # config_gnome3 uses the helper to find GNOME proxy settings
+     wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
+   '';
