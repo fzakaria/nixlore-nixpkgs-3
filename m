@@ -1,15 +1,19 @@
-From: "Dehumanizer77" <Dehumanizer77@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox guest fails with latest kernel. Missing ttm library.
-Date: Fri, 20 Sep 2019 15:35:48 +0000
-Message-ID: <65689.c533604215@nixpkgs.nixlore.dev>
-In-Reply-To: <65689@nixpkgs.nixlore.dev>
-References: <65689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.43.0 -> 1.44.5
+Date: Sat, 21 Sep 2019 20:36:46 +0000
+Message-ID: <65670.c533828520@nixpkgs.nixlore.dev>
+In-Reply-To: <65670@nixpkgs.nixlore.dev>
+References: <65670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65689#issuecomment-533604215
-X-GitHub-Login: Dehumanizer77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65670#issuecomment-533828520
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the only way to work around this is not to use boot.kernelPackages = pkgs.linuxPackages_latest;
+Pango re-added the PangoFontsetSimple
+* https://gitlab.gnome.org/GNOME/pango/issues/417
+
+So hopefully pygtk can build with that commit now.
+(probably need to disable a lot of warnings)
