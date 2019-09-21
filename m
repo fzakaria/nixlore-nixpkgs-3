@@ -1,35 +1,40 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Uri Baghin" <uri@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.typed-ast: 1.3.5 -> 1.4.0, pythonPackages.mypy: 0.701 -> 0.711
-Date: Sat, 21 Sep 2019 00:31:58 +0000
-Message-ID: <69178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.typed-ast: 1.3.5 -> 1.4.0
+Date: Sat, 21 Sep 2019 00:31:59 +0000
+Message-ID: <69178.patch.33821c59bb34@nixpkgs.nixlore.dev>
+In-Reply-To: <69178@nixpkgs.nixlore.dev>
+References: <69178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69178/commits/33821c59bb34694745fdbfc25e6f181f0c01e703
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69178
-base-commit: 444597102572092c8ed50f33f0f08c7b4da9c6ec
+ .../development/python-modules/typed-ast/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
+index f540cf72877a..0514be0fb4d4 100644
+--- a/pkgs/development/python-modules/typed-ast/default.nix
++++ b/pkgs/development/python-modules/typed-ast/default.nix
+@@ -1,10 +1,12 @@
+-{ buildPythonPackage, fetchPypi, lib, pythonOlder }:
++{ buildPythonPackage, fetchFromGitHub, lib, pythonOlder }:
+ buildPythonPackage rec {
+   pname = "typed-ast";
+-  version = "1.3.5";
+-  src = fetchPypi{
+-    inherit pname version;
+-    sha256 = "1m7pr6qpana3cvqwiw7mlvrgvmw27ch5mx1592572xhlki8g85ak";
++  version = "1.4.0";
++  src = fetchFromGitHub{
++    owner = "python";
++    repo = "typed_ast";
++    rev = version;
++    sha256 = "0l0hz809f7i356kmqkvfsaswiidb98j9hs9rrjnfawzqcbffzgyb";
+   };
+   # Only works with Python 3.3 and newer;
+   disabled = pythonOlder "3.3";
