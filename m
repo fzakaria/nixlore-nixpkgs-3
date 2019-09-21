@@ -1,30 +1,33 @@
-From: "Benjamin Esham" <benjamin@esham.io>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.pinboard-notes-backup: mark not broken
-Date: Sat, 21 Sep 2019 16:19:56 +0000
-Message-ID: <69215.patch.600674bc267a@nixpkgs.nixlore.dev>
-In-Reply-To: <69215@nixpkgs.nixlore.dev>
-References: <69215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quake3e: init at 2019-09-09
+Date: Sat, 21 Sep 2019 16:24:44 +0000
+Message-ID: <69216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69215/commits/600674bc267ad89c60484488ec016f1d33842d0a
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69216
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index d76fb9a95355..b56d2c7ae2d3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -7824,7 +7824,6 @@ broken-packages:
-   - pier-core
-   - piet
-   - pig
--  - pinboard-notes-backup
-   - pinchot
-   - ping
-   - pinpon
+I wanted this package in nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69216
+base-commit: f51c0f66713c8ca5affc59385f2daa14d556b023
