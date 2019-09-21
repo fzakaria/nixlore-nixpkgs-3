@@ -1,40 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] lazydocker: use buildGoPackage
-Date: Sat, 21 Sep 2019 21:02:27 +0000
-Message-ID: <69229.patch.ffc69d201992@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] vault: use buildGoPackage
+Date: Sat, 21 Sep 2019 21:02:28 +0000
+Message-ID: <69229.patch.9db2a8154c5a@nixpkgs.nixlore.dev>
 In-Reply-To: <69229@nixpkgs.nixlore.dev>
 References: <69229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/ffc69d201992950ad37beb0a281fb73a5f5dcd69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/9db2a8154c5ae4447df7ea8ca517045c65fccb62
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lazydocker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/vault/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
-index 9ee494e1f868..3d9111b6a61a 100644
---- a/pkgs/tools/misc/lazydocker/default.nix
-+++ b/pkgs/tools/misc/lazydocker/default.nix
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index 7620fc9760d8..4d47e5d4134f 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
 @@ -1,6 +1,6 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
+-{ stdenv, fetchFromGitHub, buildGoModule }:
++{ stdenv, fetchFromGitHub, buildGoPackage }:
  
 -buildGoModule rec {
 +buildGoPackage rec {
-   pname = "lazydocker";
-   version = "0.7.4";
+   pname = "vault";
+   version = "1.2.3";
  
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "03l6gs4p9p8g0ai6wqg9024rp0pd13m0b9y3sy1ww5afwxb82br6";
+@@ -11,7 +11,9 @@ buildGoModule rec {
+     sha256 = "11zi12j09vi6j112a1n8f7sxwp15pbh0801bzh27ihcy01hlzdf8";
    };
  
--  modSha256 = "1hzrin8dfsfnxpc37szc1449s235w0dr24albswz06fjnl4bbs5y";
-+  goPackagePath = "github.com/jesseduffield/lazydocker";
+-  modSha256 = "10pr3piv6hrsc562qagpn1h5wckiziyfqraj13172hdglz3n2i7q";
++  goPackagePath = "github.com/hashicorp/vault";
++
++  subPackages = [ "." ];
  
-   subPackages = [ "." ];
+   buildFlagsArray = [
+     "-tags='vault'"
+@@ -19,8 +21,8 @@ buildGoModule rec {
+   ];
  
+   postInstall = ''
+-    mkdir -p $out/share/bash-completion/completions
+-    echo "complete -C $out/bin/vault vault" > $out/share/bash-completion/completions/vault
++    mkdir -p $bin/share/bash-completion/completions
++    echo "complete -C $bin/bin/vault vault" > $bin/share/bash-completion/completions/vault
+   '';
+ 
+   meta = with stdenv.lib; {
