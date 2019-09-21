@@ -1,41 +1,45 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] kubeless: use buildGoPackage
-Date: Sat, 21 Sep 2019 21:02:18 +0000
-Message-ID: <69229.patch.2f87a2ef7ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] rclone: use buildGoPackage
+Date: Sat, 21 Sep 2019 21:02:19 +0000
+Message-ID: <69229.patch.a727f4795b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <69229@nixpkgs.nixlore.dev>
 References: <69229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/2f87a2ef7ef92a6cf1f1399db9eb03fe6bc22a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/a727f4795b2b2862f118c9a00358e3bdc9e352a8
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kubeless/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/sync/rclone/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubeless/default.nix b/pkgs/applications/networking/cluster/kubeless/default.nix
-index a69dc8890a7b..aaf183ad6667 100644
---- a/pkgs/applications/networking/cluster/kubeless/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeless/default.nix
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+index aa0870ea8588..5e9945492de5 100644
+--- a/pkgs/applications/networking/sync/rclone/default.nix
++++ b/pkgs/applications/networking/sync/rclone/default.nix
 @@ -1,6 +1,6 @@
 -{ stdenv, buildGoModule, fetchFromGitHub }:
 +{ stdenv, buildGoPackage, fetchFromGitHub }:
  
 -buildGoModule rec {
 +buildGoPackage rec {
-   pname = "kubeless";
-   version = "1.0.4";
+   pname = "rclone";
+   version = "1.49.3";
  
-@@ -10,7 +10,8 @@ buildGoModule rec {
-     rev = "v${version}";
-     sha256 = "1f5w6kn9rsaxx9nf6kzyjkzm3s9ycy1c8h78hb61v4x915xd3040";
+@@ -11,11 +11,11 @@ buildGoModule rec {
+     sha256 = "0dd5xrbf62n4y77zzaai1rc069ism1ikvcw43hzja3mzwfa0sqqa";
    };
--  modSha256 = "1pw4pwb8z2kq474jjipjdivlrin5zvw8d2if4317b0w0wyp6isgd";
-+
-+  goPackagePath = "github.com/kubeless/kubeless";
  
-   subPackages = [ "cmd/kubeless" ];
+-  modSha256 = "158mpmy8q67dk1ks9p926n1670gsk7rhd0vpjh44f4g64ddnhk03";
++  goPackagePath = "github.com/rclone/rclone";
  
+   subPackages = [ "." ];
+ 
+-  outputs = [ "out" "man" ];
++  outputs = [ "bin" "out" "man" ];
+ 
+   postInstall = ''
+     install -D -m644 $src/rclone.1 $man/share/man/man1/rclone.1
