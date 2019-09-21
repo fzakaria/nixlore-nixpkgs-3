@@ -1,26 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firefox bin 69.0.1
-Date: Sat, 21 Sep 2019 07:31:41 +0000
-Message-ID: <69099.c533776149@nixpkgs.nixlore.dev>
-In-Reply-To: <69099@nixpkgs.nixlore.dev>
-References: <69099@nixpkgs.nixlore.dev>
+Subject: Re: Why is our default PostgreSQL version 9.6? Shouldn't it be version 11?
+Date: Sat, 21 Sep 2019 07:34:21 +0000
+Message-ID: <69141.c533776318@nixpkgs.nixlore.dev>
+In-Reply-To: <69141@nixpkgs.nixlore.dev>
+References: <69141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69099#issuecomment-533776149
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69141#issuecomment-533776318
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[detached HEAD 75fdf70a92d] firefox-bin: 69.0 -> 69.0.1
- Author: taku0 <mxxouy6x3m_github@tatapa.org>
- Date: Thu Sep 19 21:43:32 2019 +0900
- 1 file changed, 935 insertions(+), 935 deletions(-)
- rewrite pkgs/applications/networking/browsers/firefox-bin/release_sources.nix (60%)
-Press Enter to continue
-warning: inexact rename detection was skipped due to too many files.
-warning: you may want to set your merge.renamelimit variable to at least 2080 and retry the command.
-[detached HEAD d91b06e4362] firefox: 69.0 -> 69.0.1
- Author: taku0 <mxxouy6x3m_github@tatapa.org>
- Date: Thu Sep 19 21:50:43 2019 +0900
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Made a PR for that... If you think it's too rush to include it to 19.09, then I can delay it to 20.03
+
+As for `pkgs.postgresql`, it really shouldn't be used. It should be split to `server`, `client` and `libpq`, and `client`/`libpq` may be continuosly updated, but `server` should be used only with explicit version.
+
+But this server/client split is not straightforward, so it was not yet done.
