@@ -1,31 +1,38 @@
-From: "magenbluten" <magenbluten@users.noreply.github.com>
+From: "mb" <mb@codemonkey.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocksdb: 6.2.2 -> 6.2.4
-Date: Sat, 21 Sep 2019 11:13:45 +0000
-Message-ID: <69207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocksdb: 6.2.2 -> 6.2.4
+Date: Sat, 21 Sep 2019 11:13:46 +0000
+Message-ID: <69207.patch.b7c0a8ed3b88@nixpkgs.nixlore.dev>
+In-Reply-To: <69207@nixpkgs.nixlore.dev>
+References: <69207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69207/commits/b7c0a8ed3b8844c4c70664e50b81c65240d47f28
 X-GitHub-Login: magenbluten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69207
-base-commit: f0fec244ca380b9d3e617ee7b419c59758c8b0f1
+ pkgs/development/libraries/rocksdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+index 1b6b5b1b57bf..4f49e0158521 100644
+--- a/pkgs/development/libraries/rocksdb/default.nix
++++ b/pkgs/development/libraries/rocksdb/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rocksdb";
+-  version = "6.2.2";
++  version = "6.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0wz9rfj8gk6gyabh9anl67fqm5dw2z866y1a0k0j2lmcaag537r2";
++    sha256 = "08077agbimm7738xrknkw6fjw9f8jv6x3igp8b5pmsj9l954ywma";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
