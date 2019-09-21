@@ -1,24 +1,55 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Avoid subshells
-Date: Sat, 21 Sep 2019 04:45:23 +0000
-Message-ID: <69131.rc326847149@nixpkgs.nixlore.dev>
-In-Reply-To: <69131.rc326681869@nixpkgs.nixlore.dev>
-References: <69131@nixpkgs.nixlore.dev> <69131.rc326681869@nixpkgs.nixlore.dev>
+Subject: For Kernel 5.3 "nixos-rebuild switch" failing with no support for zfsonlinux
+Date: Sat, 21 Sep 2019 05:04:44 +0000
+Message-ID: <69187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69131#discussion_r326847149
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69187
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-> @@ -24,7 +24,8 @@ bintoolsWrapper_addLDVars () {
->          # Python and Haskell packages often only have directories like $out/lib/ghc-8.4.3/ or
->          # $out/lib/python3.6/, so having them in LDFLAGS just makes the linker search unnecessary
->          # directories and bloats the size of the environment variable space.
-> -        if [[ -n "$(echo $1/lib/lib*)" ]]; then
-> +        local -a glob=( $1/lib/lib* )
-> +        if [ "${#glob[*]}" -gt 0 ]; then
+**Describe the bug**
+After system NixOs was updated to latest Linux Kernel 5.3 can run anymore update on the system
 
-Just my personal preference. In this case both can be used.
+```sh
+nixos-rebuild switch --upgrade
+unpacking channels...
+building Nix...
+building the system configuration...
+error: Linux v5.3 is not yet supported by zfsonlinux v0.8.1.
+Try zfsUnstable or set the NixOS option boot.zfs.enableUnstable.
+
+(use '--show-trace' to show detailed location information)
+```
+Note: I am not using zfs or have any configuration referring to zfs
+Note 2: System is on the unstable channel
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. in configuration.nix
+boot.kernelPackages = pkgs.linuxPackages_latest;
+2. After kernel update run 
+nixos-rebuild switch --upgrade
+
+**Expected behavior**
+Update system with latest packages or update with changes done in a configuration files
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+```sh
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.0, NixOS, 20.03pre193701.262b328b0ba (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-20.03pre193781.d484f2b7fc0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69187
