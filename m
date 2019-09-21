@@ -1,16 +1,27 @@
-From: "Ambrevar" <Ambrevar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add the browser `next`
-Date: Sat, 21 Sep 2019 13:26:08 +0000
-Message-ID: <68453.c533797957@nixpkgs.nixlore.dev>
-In-Reply-To: <68453@nixpkgs.nixlore.dev>
-References: <68453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add cri-o service to modules
+Date: Sat, 21 Sep 2019 14:17:43 +0000
+Message-ID: <68153.rc326861489@nixpkgs.nixlore.dev>
+In-Reply-To: <68153.rc326242219@nixpkgs.nixlore.dev>
+References: <68153@nixpkgs.nixlore.dev> <68153.rc326242219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68453#issuecomment-533797957
-X-GitHub-Login: Ambrevar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68153#discussion_r326861489
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something is wrong between the Nvidia driver and Next, but if Epiphany
-can get it right, Next can too!
+> diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +
+> +      [crio.runtime]
+> +      conmon = "${pkgs.conmon}/bin/conmon"
+> +      log_level = "${cfg.logLevel}"
+> +      manage_network_ns_lifecycle = true
+> +    '';
+> +    environment.etc."containers/policy.json".text = ''
+> +      {"default": [{"type": "insecureAcceptAnything"}]}
+
+Seems like good default. It will behave just like docker where images can be pulled left and right. Let's start like this and then add a new nixos option later, if there is demand to configure it.
