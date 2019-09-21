@@ -1,15 +1,18 @@
-From: "ddevault" <ddevault@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Node.js 11 is EOL
-Date: Sat, 21 Sep 2019 13:36:04 +0000
-Message-ID: <69008.c533798544@nixpkgs.nixlore.dev>
-In-Reply-To: <69008@nixpkgs.nixlore.dev>
-References: <69008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konversation: make sure breeze-icons is in buildInputs
+Date: Sat, 21 Sep 2019 17:36:06 +0000
+Message-ID: <69010.c533816279@nixpkgs.nixlore.dev>
+In-Reply-To: <69010@nixpkgs.nixlore.dev>
+References: <69010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69008#issuecomment-533798544
-X-GitHub-Login: ddevault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69010#issuecomment-533816279
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sourcehut has no special preference for any particular node version.
+@cdepillabout Why don't you just install `breeze-icons` to your system?
+Users of Plasma5 module will never see this issue because their system is properly configured with an icon theme.
+
+See discussion at https://github.com/NixOS/nixpkgs/pull/43150#issuecomment-450060363, which it seems you were part at some point.
