@@ -1,17 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "magenbluten" <magenbluten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
-Date: Sat, 21 Sep 2019 11:13:25 +0000
-Message-ID: <69175.c533789589@nixpkgs.nixlore.dev>
-In-Reply-To: <69175@nixpkgs.nixlore.dev>
-References: <69175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocksdb: 6.2.2 -> 6.2.4
+Date: Sat, 21 Sep 2019 11:13:45 +0000
+Message-ID: <69207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#issuecomment-533789589
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69207
+X-GitHub-Login: magenbluten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the program allows running as a dedicated non root user you can use something like `serviceConfig.AmbientCapabilities = [ "cap_net_admin"` ...
+###### Motivation for this change
 
-I'm not familiar with the program though, so I'm not sure what they intend.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69207
+base-commit: f0fec244ca380b9d3e617ee7b419c59758c8b0f1
