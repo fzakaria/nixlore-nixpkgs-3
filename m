@@ -1,12 +1,12 @@
 From: "atopuzov" <atopuzov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ttyd: init
-Date: Sat, 21 Sep 2019 10:44:30 +0000
-Message-ID: <68604.rc326855845@nixpkgs.nixlore.dev>
-In-Reply-To: <68604.rc326789745@nixpkgs.nixlore.dev>
-References: <68604@nixpkgs.nixlore.dev> <68604.rc326789745@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2019 10:44:37 +0000
+Message-ID: <68604.rc326855849@nixpkgs.nixlore.dev>
+In-Reply-To: <68604.rc326790497@nixpkgs.nixlore.dev>
+References: <68604@nixpkgs.nixlore.dev> <68604.rc326790497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68604#discussion_r326855845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68604#discussion_r326855849
 X-GitHub-Login: atopuzov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
 > @@ -0,0 +1,202 @@
 > [...]
-> +        description = "SSL CA file path for client certificate verification.";
-> +      };
-> +
-> +      logLevel = mkOption {
-> +        type = types.nullOr types.int;
-> +        default = null;
-> +        example = 7;
-> +        description = "Set log level (default: 7).";
+> +    assertions =
+> +      [ { assertion = cfg.enableSSL == true
+> +            -> cfg.certFile != null && cfg.keyFile != null && cfg.caFile != null;
+> +          message = "SSL is enabled for ttyd, but no certFile, keyFile or caFile has been specefied."; }
+> +        { assertion = ! (cfg.interface != null && cfg.socket != null);
+> +          message = "Cannot set both interface and socket for ttyd."; }
+> +        { assertion = (cfg.username != null -> cfg.password != null) &&
+> +                      (cfg.password != null -> cfg.username != null);
 
-Set default to 7.
+Thanks! Fixed.
