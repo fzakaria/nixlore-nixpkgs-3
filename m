@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux_5_2 and linux_5_3 not reproducible
-Date: Sat, 21 Sep 2019 16:28:12 +0000
-Message-ID: <69100.c533811240@nixpkgs.nixlore.dev>
-In-Reply-To: <69100@nixpkgs.nixlore.dev>
-References: <69100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: allow pandoc to be in PATH
+Date: Sat, 21 Sep 2019 16:29:07 +0000
+Message-ID: <69129.merged.1569083347@nixpkgs.nixlore.dev>
+In-Reply-To: <69129@nixpkgs.nixlore.dev>
+References: <69129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69100#issuecomment-533811240
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69129
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I identified the exact source of nondeterminism. Currently trying out a small patch locally.
+Merged into master as 19b4d18893c507ebb8c0dc90ce72ec59773f96e6.
