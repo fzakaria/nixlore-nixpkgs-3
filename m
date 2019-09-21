@@ -1,32 +1,49 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <johnwchadwick@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwacom: 0.33 -> 1.1
-Date: Sat, 21 Sep 2019 02:28:04 +0000
-Message-ID: <69182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwacom: 0.33 -> 1.1
+Date: Sat, 21 Sep 2019 02:28:05 +0000
+Message-ID: <69182.patch.8c8f083e66c2@nixpkgs.nixlore.dev>
+In-Reply-To: <69182@nixpkgs.nixlore.dev>
+References: <69182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69182/commits/8c8f083e66c20a1be3c4837c7dde702184af475e
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Despite the version jump, as far as I can tell there are no incompatible or even large changes; just one new API and some bugfixes/added devices. This release also installs udev rules by default, which will aid in fixing #52490.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` (was previously checked, but it turns out I ran the wrong command, currently rerunning.)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I've ran the gnome3 NixOS test and I am using this build locally with SwayWM without issue.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69182
-base-commit: abbb9ea8485aa375be1c8c68916df7ca8aab5f40
+ pkgs/development/libraries/libwacom/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
+index a4f0a44e60bf..7d7dd94eff49 100644
+--- a/pkgs/development/libraries/libwacom/default.nix
++++ b/pkgs/development/libraries/libwacom/default.nix
+@@ -1,17 +1,22 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, glib, pkgconfig, udev, libgudev }:
++{ stdenv, fetchFromGitHub, meson, ninja, glib, pkgconfig, udev, libgudev }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libwacom";
+-  version = "0.33";
++  version = "1.1";
++
++  outputs = [ "out" "dev" ];
+ 
+   src = fetchFromGitHub {
+     owner = "linuxwacom";
+     repo = "libwacom";
+     rev = "libwacom-${version}";
+-    sha256 = "0np0a7rpnlm9iqw1i8ycz5mprin6bb99p4h522v9vjk4lhzsp34m";
++    sha256 = "037vnyfg7nim6h3f4m04w6a9pr6hi04df14qpys580kf5xnf87nz";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig autoreconfHook ];
++  nativeBuildInputs = [ pkgconfig meson ninja ];
++
++  mesonFlags = [ "-Dtests=false" ];
++
+   buildInputs = [ glib udev libgudev ];
+ 
+   meta = with stdenv.lib; {
