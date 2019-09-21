@@ -1,42 +1,40 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] wallutils: use buildGoPackage
-Date: Sat, 21 Sep 2019 21:02:26 +0000
-Message-ID: <69229.patch.f14caea16105@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] lazydocker: use buildGoPackage
+Date: Sat, 21 Sep 2019 21:02:27 +0000
+Message-ID: <69229.patch.ffc69d201992@nixpkgs.nixlore.dev>
 In-Reply-To: <69229@nixpkgs.nixlore.dev>
 References: <69229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/f14caea161057a9daf3690e81116a1f8d7f07215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/ffc69d201992950ad37beb0a281fb73a5f5dcd69
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/wallutils/default.nix | 6 +++---
+ pkgs/tools/misc/lazydocker/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/wallutils/default.nix b/pkgs/tools/graphics/wallutils/default.nix
-index 1b578628cafa..80b90e8e6b21 100644
---- a/pkgs/tools/graphics/wallutils/default.nix
-+++ b/pkgs/tools/graphics/wallutils/default.nix
-@@ -1,8 +1,8 @@
--{ buildGoModule, fetchFromGitHub, lib
-+{ buildGoPackage, fetchFromGitHub, lib
- , wayland, libX11, xbitmaps, libXcursor, libXmu, libXpm
- }:
+diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
+index 9ee494e1f868..3d9111b6a61a 100644
+--- a/pkgs/tools/misc/lazydocker/default.nix
++++ b/pkgs/tools/misc/lazydocker/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoPackage, fetchFromGitHub }:
  
 -buildGoModule rec {
 +buildGoPackage rec {
-   pname = "wallutils";
-   version = "5.8.2";
+   pname = "lazydocker";
+   version = "0.7.4";
  
-@@ -13,7 +13,7 @@ buildGoModule rec {
-     sha256 = "1ghvcxsy5prj8l38r4lg39imsqbwmvn1zmiv7004j6skmgpaaawh";
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "03l6gs4p9p8g0ai6wqg9024rp0pd13m0b9y3sy1ww5afwxb82br6";
    };
  
--  modSha256 = "0siw1g3fsk1xjri9k1pb03filax8an5sfza5db52krh80g9xasah";
-+  goPackagePath = "github.com/xyproto/wallutils";
+-  modSha256 = "1hzrin8dfsfnxpc37szc1449s235w0dr24albswz06fjnl4bbs5y";
++  goPackagePath = "github.com/jesseduffield/lazydocker";
  
-   patches = [ ./lscollection-Add-NixOS-paths-to-DefaultWallpaperDirectories.patch ];
+   subPackages = [ "." ];
  
