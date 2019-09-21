@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect packages names or versions according to repology
-Date: Sat, 21 Sep 2019 02:37:57 +0000
-Message-ID: <68531.c533760998@nixpkgs.nixlore.dev>
-In-Reply-To: <68531@nixpkgs.nixlore.dev>
-References: <68531@nixpkgs.nixlore.dev>
+Subject: Re: unstable part of version instead of pname
+Date: Sat, 21 Sep 2019 02:57:01 +0000
+Message-ID: <68518.c533761984@nixpkgs.nixlore.dev>
+In-Reply-To: <68518@nixpkgs.nixlore.dev>
+References: <68518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68531#issuecomment-533760998
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68518#issuecomment-533761984
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great summary @volth.
+@volth made a good summary comment about this https://github.com/NixOS/nixpkgs/issues/68531#issuecomment-533760929
