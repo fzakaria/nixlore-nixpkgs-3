@@ -1,39 +1,33 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "Jos van Bakel" <jos@codeaddict.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: fix dump
-Date: Sat, 21 Sep 2019 09:26:34 +0000
-Message-ID: <69201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: fix dump
+Date: Sat, 21 Sep 2019 09:26:35 +0000
+Message-ID: <69201.patch.fa177937ab6e@nixpkgs.nixlore.dev>
+In-Reply-To: <69201@nixpkgs.nixlore.dev>
+References: <69201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69201/commits/fa177937ab6ef095f25fbac5eb144176d217f08f
 X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86b83f37b8e70542287195a52dc1b3fd9c33143d)
-
-###### Motivation for this change
-
-see #69195
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @etu
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69201
-base-commit: 73aec98c72eb45917148cd1ee4ac7607a6ead507
+ nixos/modules/services/misc/gitea.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 6fd4183bd6b4..afc2a71ec4ac 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -289,8 +289,9 @@ in
+         runConfig = "${cfg.stateDir}/custom/conf/app.ini";
+         secretKey = "${cfg.stateDir}/custom/conf/secret_key";
+       in ''
+-        # Make sure that the stateDir exists, as well as the conf dir in there
++        # Make sure that the stateDir exists, as well as the conf and log dir in there
+         mkdir -p ${cfg.stateDir}/conf
++        mkdir -p ${cfg.stateDir}/log
+ 
+         # copy custom configuration and generate a random secret key if needed
+         ${optionalString (cfg.useWizard == false) ''
