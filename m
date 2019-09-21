@@ -1,53 +1,40 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] vault: use buildGoPackage
-Date: Sat, 21 Sep 2019 21:02:28 +0000
-Message-ID: <69229.patch.9db2a8154c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] elfinfo: use buildGoPackage
+Date: Sat, 21 Sep 2019 21:02:29 +0000
+Message-ID: <69229.patch.d02d88febabc@nixpkgs.nixlore.dev>
 In-Reply-To: <69229@nixpkgs.nixlore.dev>
 References: <69229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/9db2a8154c5ae4447df7ea8ca517045c65fccb62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69229/commits/d02d88febabc96c83c2cc2e825ec61f36f52d3a3
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vault/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/tools/misc/elfinfo/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 7620fc9760d8..4d47e5d4134f 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
+diff --git a/pkgs/development/tools/misc/elfinfo/default.nix b/pkgs/development/tools/misc/elfinfo/default.nix
+index cb127906c0bf..b1a51a771448 100644
+--- a/pkgs/development/tools/misc/elfinfo/default.nix
++++ b/pkgs/development/tools/misc/elfinfo/default.nix
 @@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, buildGoModule }:
-+{ stdenv, fetchFromGitHub, buildGoPackage }:
+-{ stdenv, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoPackage, fetchFromGitHub }:
  
 -buildGoModule rec {
 +buildGoPackage rec {
-   pname = "vault";
-   version = "1.2.3";
+   pname = "elfinfo";
+   version = "0.7.6";
  
-@@ -11,7 +11,9 @@ buildGoModule rec {
-     sha256 = "11zi12j09vi6j112a1n8f7sxwp15pbh0801bzh27ihcy01hlzdf8";
+@@ -12,8 +12,6 @@ buildGoModule rec {
+     sha256 = "0f6ik4d157assxdfslnyc91mg70kfh396rapikfv473znx2v2pg9";
    };
  
--  modSha256 = "10pr3piv6hrsc562qagpn1h5wckiziyfqraj13172hdglz3n2i7q";
-+  goPackagePath = "github.com/hashicorp/vault";
-+
-+  subPackages = [ "." ];
- 
-   buildFlagsArray = [
-     "-tags='vault'"
-@@ -19,8 +21,8 @@ buildGoModule rec {
-   ];
- 
-   postInstall = ''
--    mkdir -p $out/share/bash-completion/completions
--    echo "complete -C $out/bin/vault vault" > $out/share/bash-completion/completions/vault
-+    mkdir -p $bin/share/bash-completion/completions
-+    echo "complete -C $bin/bin/vault vault" > $bin/share/bash-completion/completions/vault
-   '';
- 
+-  modSha256 = "1xr0pylaqcb4f4g862120cgqdxp0bpwsk77zd6g7kk91lqdcvsdf";
+-
    meta = with stdenv.lib; {
+     description = "Small utility for showing information about ELF files";
+     homepage = https://elfinfo.roboticoverlords.org/;
