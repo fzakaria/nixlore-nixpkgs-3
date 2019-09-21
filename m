@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeModulesClosure referencing nonsensical modules
-Date: Mon, 16 Sep 2019 09:59:56 +0000
-Message-ID: <57421.c531713057@nixpkgs.nixlore.dev>
-In-Reply-To: <57421@nixpkgs.nixlore.dev>
-References: <57421@nixpkgs.nixlore.dev>
+Subject: Re: exfat-nofuse building failure for linux 5
+Date: Sat, 21 Sep 2019 23:44:42 +0000
+Message-ID: <57063.c533837740@nixpkgs.nixlore.dev>
+In-Reply-To: <57063@nixpkgs.nixlore.dev>
+References: <57063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57421#issuecomment-531713057
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57063#issuecomment-533837740
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not quite sure who to ping for that pr. shlevy or edolstra maybe?
+PR https://github.com/NixOS/nixpkgs/pull/68647 should fix this.
