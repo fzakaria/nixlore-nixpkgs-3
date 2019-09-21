@@ -1,40 +1,39 @@
 From: "Uri Baghin" <uri@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.typed-ast: 1.3.5 -> 1.4.0
-Date: Sat, 21 Sep 2019 00:31:59 +0000
-Message-ID: <69178.patch.33821c59bb34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.mypy: 0.701 -> 0.711
+Date: Sat, 21 Sep 2019 00:32:00 +0000
+Message-ID: <69178.patch.2b36da89917e@nixpkgs.nixlore.dev>
 In-Reply-To: <69178@nixpkgs.nixlore.dev>
 References: <69178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69178/commits/33821c59bb34694745fdbfc25e6f181f0c01e703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69178/commits/2b36da89917e4e313a6c5099b8f244e2b6f910db
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/typed-ast/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/mypy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
-index f540cf72877a..0514be0fb4d4 100644
---- a/pkgs/development/python-modules/typed-ast/default.nix
-+++ b/pkgs/development/python-modules/typed-ast/default.nix
-@@ -1,10 +1,12 @@
--{ buildPythonPackage, fetchPypi, lib, pythonOlder }:
-+{ buildPythonPackage, fetchFromGitHub, lib, pythonOlder }:
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index c5ca8e1f4b57..d4361baf903a 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -3,14 +3,14 @@
+ 
  buildPythonPackage rec {
-   pname = "typed-ast";
--  version = "1.3.5";
--  src = fetchPypi{
--    inherit pname version;
--    sha256 = "1m7pr6qpana3cvqwiw7mlvrgvmw27ch5mx1592572xhlki8g85ak";
-+  version = "1.4.0";
-+  src = fetchFromGitHub{
-+    owner = "python";
-+    repo = "typed_ast";
-+    rev = version;
-+    sha256 = "0l0hz809f7i356kmqkvfsaswiidb98j9hs9rrjnfawzqcbffzgyb";
+   pname = "mypy";
+-  version = "0.701";
++  version = "0.711";
+ 
+   # Tests not included in pip package.
+   doCheck = false;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "05479r3gbq17r22hyhxjg49smx5q864pgx8ayy23rsdj4w6z2r2p";
++    sha256 = "0s1kwi1dhrv55v0c9w7c1g6mq5d2dpw7x1jj5mcnniw77mclmvdv";
    };
-   # Only works with Python 3.3 and newer;
-   disabled = pythonOlder "3.3";
+ 
+   disabled = !isPy3k;
