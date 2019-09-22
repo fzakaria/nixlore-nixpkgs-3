@@ -1,13 +1,13 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] iosevka: Simplify custom build process
-Date: Sun, 22 Sep 2019 19:08:58 +0000
-Message-ID: <69219.rc326914997@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 19:17:48 +0000
+Message-ID: <69219.rc326915379@nixpkgs.nixlore.dev>
 In-Reply-To: <69219.rc326912605@nixpkgs.nixlore.dev>
 References: <69219@nixpkgs.nixlore.dev> <69219.rc326912605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69219#discussion_r326914997
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69219#discussion_r326915379
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  # See https://github.com/be5invis/Iosevka#build-your-own-style
 > -  design ? [], upright ? [], italic ? [], oblique ? [],
 
-I tried this by copying the [example](https://github.com/be5invis/Iosevka#build-your-own-style) build plan, but the build failed.
+How did you copy it? It should still be in object format, not a string. I can add an example if you like.
