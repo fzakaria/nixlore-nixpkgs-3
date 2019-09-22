@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: owncloud-client and nextcloud-client prompt for password despite that the keyring is unlocked
-Date: Mon, 02 Sep 2019 12:05:39 +0000
-Message-ID: <38266.c527123251@nixpkgs.nixlore.dev>
-In-Reply-To: <38266@nixpkgs.nixlore.dev>
-References: <38266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: `compose` and `pipe` functions
+Date: Sun, 22 Sep 2019 18:19:56 +0000
+Message-ID: <38422.c533905258@nixpkgs.nixlore.dev>
+In-Reply-To: <38422@nixpkgs.nixlore.dev>
+References: <38422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38266#issuecomment-527123251
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38422#issuecomment-533905258
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot really test it on anything other than unstable but for what it’s worth, it works here in GNOME.
+In my opinion neither of this is useful unless it's defined as a infix or used in laguage where it's possible to write binary functions as infix (like haskells ``` syntax).
