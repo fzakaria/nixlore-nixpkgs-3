@@ -1,31 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtc: fix Python support
-Date: Sun, 22 Sep 2019 08:38:25 +0000
-Message-ID: <69234.r291496133@nixpkgs.nixlore.dev>
-In-Reply-To: <69234@nixpkgs.nixlore.dev>
-References: <69234@nixpkgs.nixlore.dev>
+Subject: Try zfsUnstable or set the NixOS option boot.zfs.enableUnstable.
+Date: Sun, 22 Sep 2019 08:41:24 +0000
+Message-ID: <69240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69234#pullrequestreview-291496133
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69240
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+Tried to upgrade my nixos
 
-`nix-review` passes on NixOS (1 marked broken on master)
-diff LGTM
-executables seem to work
+**To Reproduce**
+Steps to reproduce the behavior:
+1. set boot.zfs.enableUnstable = true; in your config
+2. run  sudo nixos-rebuild --upgrade switch
 
-```
-[7 built, 37 copied (126.3 MiB), 42.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/69234
-1 package are marked as broken and were skipped:
-odroid-xu3-bootloader
+**Expected behavior**
+An upgrade
 
-5 package were build:
-diffoscope dtc fwts python37Packages.libfdt ubootTools
-```
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+
+[1 copied, 0.0 MiB DL]
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.2.16, NixOS, 19.03.173522.021d733ea3f (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(rndd): `""`
+ - channels(root): `"nixos-20.03pre193781.d484f2b7fc0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69240
