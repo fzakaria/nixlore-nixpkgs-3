@@ -1,30 +1,27 @@
-From: "Colin L Rice" <colin@daedrum.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_rpi: copy dtb so raspberry pi 3a+ boots
-Date: Sat, 21 Sep 2019 23:52:34 +0000
-Message-ID: <69231.patch.56d198b77574@nixpkgs.nixlore.dev>
-In-Reply-To: <69231@nixpkgs.nixlore.dev>
-References: <69231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
+Date: Sun, 22 Sep 2019 00:17:51 +0000
+Message-ID: <69175.rc326878326@nixpkgs.nixlore.dev>
+In-Reply-To: <69175.patch.e1fcb81f2c3a@nixpkgs.nixlore.dev>
+References: <69175@nixpkgs.nixlore.dev> <69175.patch.e1fcb81f2c3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69231/commits/56d198b7757499e09140f9ee3c3d3dc3eb16c722
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326878326
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-rpi.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
+> @@ -0,0 +1,219 @@
+> [...]
+> +      enabled=true
+> +    '' + cfg.extraConfig;
+> +  };
+> +in with lib; {
+> +  options.services.lokinet = {
+> +    enable = mkEnableOption "lokinet";
+> +
+> +    dataDir = mkOption {
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-index 1b4700a2e392..6c24311338ac 100644
---- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-@@ -54,6 +54,7 @@ lib.overrideDerivation (buildLinux (args // {
-     copyDTB bcm2709-rpi-2-b.dtb bcm2836-rpi-2-b.dtb
-   '' + lib.optionalString (lib.elem stdenv.hostPlatform.system ["armv7l-linux" "aarch64-linux"]) ''
-     copyDTB bcm2710-rpi-3-b.dtb bcm2837-rpi-3-b.dtb
-+    copyDTB bcm2710-rpi-3-b-plus.dtb bcm2837-rpi-3-a-plus.dtb
-     copyDTB bcm2710-rpi-3-b-plus.dtb bcm2837-rpi-3-b-plus.dtb
-     copyDTB bcm2710-rpi-cm3.dtb bcm2837-rpi-cm3.dtb
-   '';
+This option is problematic for a few reasons. Given the `example` you have provided you're likely to get errors along the lines of `Detected unsafe path transition xxx → yyy during canonicalization of zzz`. Note that the `StateDirectory` from `systemd` is the preferred way to provision state directories.
