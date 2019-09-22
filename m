@@ -1,31 +1,36 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.dependency-injector: 3.14.6 -> 3.14.10
-Date: Sun, 22 Sep 2019 08:42:55 +0000
-Message-ID: <69241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.dependency-injector: 3.14.6 -> 3.14.10
+Date: Sun, 22 Sep 2019 08:42:56 +0000
+Message-ID: <69241.patch.67430e7a05bb@nixpkgs.nixlore.dev>
+In-Reply-To: <69241@nixpkgs.nixlore.dev>
+References: <69241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69241/commits/67430e7a05bb2f7f3b98b30269b3fc740669c70d
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69241
-base-commit: f51c0f66713c8ca5affc59385f2daa14d556b023
+ .../python-modules/dependency-injector/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dependency-injector/default.nix b/pkgs/development/python-modules/dependency-injector/default.nix
+index af2607bca146..e135d8c7bc6a 100644
+--- a/pkgs/development/python-modules/dependency-injector/default.nix
++++ b/pkgs/development/python-modules/dependency-injector/default.nix
+@@ -9,11 +9,11 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "dependency-injector";
+-  version = "3.14.6";
++  version = "3.14.10";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2e1889a0981381f557b0d14cba900adf7476817c53c13bfb04e2a30b3db0f1d3";
++    sha256 = "1c475axh40f8s4n5dqm52qczx9g2g8b8wsy0qvghirk84ikpca5y";
+   };
+ 
+   propagatedBuildInputs = [ six ];
