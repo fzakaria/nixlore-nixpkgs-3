@@ -1,95 +1,114 @@
 From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] appcsxcad: init at unstable-2020-01-04
-Date: Sun, 22 Sep 2019 20:01:45 +0000
-Message-ID: <69262.patch.1fdd50e94aec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] openems: init at unstable-2020-02-15
+Date: Sun, 22 Sep 2019 20:01:46 +0000
+Message-ID: <69262.patch.762364baaee5@nixpkgs.nixlore.dev>
 In-Reply-To: <69262@nixpkgs.nixlore.dev>
 References: <69262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262/commits/1fdd50e94aec8649c2c81358b7817dabb9621c06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262/commits/762364baaee5ad42394c3a0e716d82b2eaa1bb33
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/electronics/appcsxcad/default.nix | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/science/electronics/appcsxcad/default.nix
+ .../science/electronics/openems/default.nix   | 75 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/openems/default.nix
 
-diff --git a/pkgs/applications/science/electronics/appcsxcad/default.nix b/pkgs/applications/science/electronics/appcsxcad/default.nix
+diff --git a/pkgs/applications/science/electronics/openems/default.nix b/pkgs/applications/science/electronics/openems/default.nix
 new file mode 100644
-index 000000000000..b744fe3a5b48
+index 000000000000..42016bc41de6
 --- /dev/null
-+++ b/pkgs/applications/science/electronics/appcsxcad/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/applications/science/electronics/openems/default.nix
+@@ -0,0 +1,75 @@
 +{ stdenv
-+, mkDerivation
 +, fetchFromGitHub
-+, cmake
 +, csxcad
-+, qcsxcad
-+, hdf5
-+, vtkWithQt5
-+, qtbase
-+, wrapQtAppsHook
 +, fparser
 +, tinyxml
-+, cgal
++, hdf5
++, vtk
 +, boost
++, zlib
++, cmake
++, octave
++, gl2ps
++, withQcsxcad ? true
++, withMPI ? false
++, withHyp2mat ? true
++, qcsxcad ? null
++, openmpi ? null
++, hyp2mat ? null
 +}:
 +
-+mkDerivation {
-+  pname = "appcsxcad";
-+  version = "unstable-2020-01-04";
++assert withQcsxcad -> qcsxcad != null;
++assert withMPI -> openmpi != null;
++assert withHyp2mat -> hyp2mat != null;
++
++stdenv.mkDerivation {
++  pname = "openems";
++  version = "unstable-2020-02-15";
 +
 +  src = fetchFromGitHub {
 +    owner = "thliebig";
-+    repo = "AppCSXCAD";
-+    rev = "de8c271ec8b57e80233cb2a432e3d7fd54d30876";
-+    sha256 = "0shnfa0if3w588a68gr82qi6k7ldg1j2921fnzji90mmay21birp";
++    repo = "openEMS";
++    rev = "ba793ac84e2f78f254d6d690bb5a4c626326bbfd";
++    sha256 = "1dca6b6ccy771irxzsj075zvpa3dlzv4mjb8xyg9d889dqlgyl45";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    wrapQtAppsHook
 +  ];
 +
++  cmakeFlags = stdenv.lib.optionals withMPI [ "-DWITH_MPI=ON" ];
++
 +  buildInputs = [
-+    csxcad
-+    qcsxcad
-+    hdf5
-+    vtkWithQt5
-+    qtbase
 +    fparser
 +    tinyxml
-+    cgal
++    hdf5
++    vtk
 +    boost
++    zlib
++    csxcad
++    (octave.override { inherit gl2ps hdf5; })
++    (if withQcsxcad then qcsxcad else null)
++    (if withMPI then openmpi else null)
++    (if withHyp2mat then hyp2mat else null)
 +  ];
++
++  postFixup = ''
++    substituteInPlace $out/share/openEMS/matlab/setup.m \
++      --replace /usr/lib ${hdf5}/lib \
++      --replace /usr/include ${hdf5}/include
++
++    ${octave}/bin/mkoctfile -L${hdf5}/lib -I${hdf5}/include \
++      -lhdf5 $out/share/openEMS/matlab/h5readatt_octave.cc \
++      -o $out/share/openEMS/matlab/h5readatt_octave.oct
++  '';
 +
 +  enableParallelBuilding = true;
 +
 +  meta = with stdenv.lib; {
-+    description = "Minimal Application using the QCSXCAD library";
-+    homepage = "https://github.com/thliebig/AppCSXCAD";
++    description = "Open Source Electromagnetic Field Solver";
++    homepage = http://openems.de/index.php/Main_Page.html;
 +    license = licenses.gpl3;
 +    maintainers = with maintainers; [ matthuszagh ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7dce38e2cd78..191b7d1e879e 100644
+index 191b7d1e879e..46eabfccc707 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25726,6 +25726,10 @@ in
+@@ -25772,6 +25772,8 @@ in
  
-   adms = callPackage ../applications/science/electronics/adms { };
+   ngspice = callPackage ../applications/science/electronics/ngspice { };
  
-+  appcsxcad = libsForQt5.callPackage ../applications/science/electronics/appcsxcad {
-+    inherit (qt5) qtbase wrapQtAppsHook;
-+  };
++  openems = callPackage ../applications/science/electronics/openems { };
 +
-   # Since version 8 Eagle requires an Autodesk account and a subscription
-   # in contrast to single payment for the charged editions.
-   # This is the last version with the old model.
+   pcb = callPackage ../applications/science/electronics/pcb { };
+ 
+   qcsxcad = libsForQt5.callPackage ../applications/science/electronics/qcsxcad {
