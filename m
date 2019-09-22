@@ -1,13 +1,13 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Init shiori
-Date: Sun, 22 Sep 2019 16:39:40 +0000
-Message-ID: <69255.rc326909569@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 16:41:30 +0000
+Message-ID: <69255.rc326909623@nixpkgs.nixlore.dev>
 In-Reply-To: <69255.rc326909458@nixpkgs.nixlore.dev>
 References: <69255@nixpkgs.nixlore.dev> <69255.rc326909458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69255#discussion_r326909569
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69255#discussion_r326909623
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildGoModule rec {
 
-I have tried with `buildGoPackage`, but it failed after compilation and tests succeeded :-/
+I have never used either so cannot really help. I just remembered seeing the pr I linked earlier
