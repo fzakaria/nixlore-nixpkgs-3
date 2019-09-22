@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sdk-cpp: fix libatomic detection
-Date: Sun, 22 Sep 2019 21:43:32 +0000
-Message-ID: <69268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sdk-cpp: fix libatomic detection
+Date: Sun, 22 Sep 2019 21:43:33 +0000
+Message-ID: <69268.patch.980c80c08d81@nixpkgs.nixlore.dev>
+In-Reply-To: <69268@nixpkgs.nixlore.dev>
+References: <69268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69268/commits/980c80c08d81d1647f3b80ba9369d437c52191e4
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,31 @@ Content-Transfer-Encoding: 8bit
 Needed for https://hydra.nixos.org/build/100470050
 
 /cc @lopsided98
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69268
-base-commit: 067b4dbb931bec94976a7660353ce8617d558b29
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index 1cc65b53b3e9..6bfb80d3a174 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, curl, openssl, zlib
++{ lib, stdenv, fetchFromGitHub, cmake, curl, openssl, zlib, fetchpatch
+ , aws-c-common, aws-c-event-stream, aws-checksums
+ , CoreAudio, AudioToolbox
+ , # Allow building a limited set of APIs, e.g. ["s3" "ec2"].
+@@ -50,6 +50,13 @@ stdenv.mkDerivation rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/aws/aws-sdk-cpp/commit/42991ab549087c81cb630e5d3d2413e8a9cf8a97.patch";
++      sha256 = "0myq5cm3lvl5r56hg0sc0zyn1clbkd9ys0wr95ghw6bhwpvfv8gr";
++    })
++  ];
++
+   meta = with lib; {
+     description = "A C++ interface for Amazon Web Services";
+     homepage = https://github.com/awslabs/aws-sdk-cpp;
