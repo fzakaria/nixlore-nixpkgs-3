@@ -1,15 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/modules-closure.sh: fix the modules closure
-Date: Sun, 22 Sep 2019 11:09:26 +0000
-Message-ID: <66235.c533872347@nixpkgs.nixlore.dev>
-In-Reply-To: <66235@nixpkgs.nixlore.dev>
-References: <66235@nixpkgs.nixlore.dev>
+Subject: Re: libdrm doesn't build against musl (regression)
+Date: Sun, 22 Sep 2019 23:02:28 +0000
+Message-ID: <66441.c533926639@nixpkgs.nixlore.dev>
+In-Reply-To: <66441@nixpkgs.nixlore.dev>
+References: <66441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66235#issuecomment-533872347
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66441#issuecomment-533926639
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also I had to touch that line some more, to place the comment somewhere sane. While doing that, I noticed, that I don't understand how the exit status test is supposed to work (even in the original version). I think its supposed to cover the case where `modprobe` exists with nonzero exit status, but that will get swallowed by the pipe.
+> @nh2 I'm still seeing this. Does [b577340](https://github.com/NixOS/nixpkgs/commit/b577340eb5bc3b72549f0544b50e2e37df78bf12) fix the issue? If so, we can apply it to master.
+
+Yes, it fixes it, and we should in your #69270.
