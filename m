@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 1.12.1 -> 1.12.2
-Date: Sun, 22 Sep 2019 08:58:57 +0000
-Message-ID: <69239.r291497060@nixpkgs.nixlore.dev>
-In-Reply-To: <69239@nixpkgs.nixlore.dev>
-References: <69239@nixpkgs.nixlore.dev>
+Subject: Re: Try zfsUnstable or set the NixOS option boot.zfs.enableUnstable.
+Date: Sun, 22 Sep 2019 09:11:22 +0000
+Message-ID: <69240.c533863604@nixpkgs.nixlore.dev>
+In-Reply-To: <69240@nixpkgs.nixlore.dev>
+References: <69240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69239#pullrequestreview-291497060
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69240#issuecomment-533863604
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested my workflow in mutt and all the executable.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Well, ok, will try to fix it youself
