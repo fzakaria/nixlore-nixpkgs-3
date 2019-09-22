@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd.service fails during 19.03 -> 19.09 upgrade
-Date: Sun, 22 Sep 2019 18:57:18 +0000
-Message-ID: <69258.c533908073@nixpkgs.nixlore.dev>
-In-Reply-To: <69258@nixpkgs.nixlore.dev>
-References: <69258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radeon-profile: 20170714 -> 20190903
+Date: Sun, 22 Sep 2019 18:59:51 +0000
+Message-ID: <69248.merged.1569178791@nixpkgs.nixlore.dev>
+In-Reply-To: <69248@nixpkgs.nixlore.dev>
+References: <69248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69258#issuecomment-533908073
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69248
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra This looks like the same issue as https://github.com/NixOS/nixpkgs/issues/64922. Apparently it is fixed in system 243.
+Merged into master as 1c0ea626a1ed700e0f2ddd92c70132bb1c528d02.
