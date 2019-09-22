@@ -1,12 +1,12 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Init shiori
-Date: Sun, 22 Sep 2019 16:41:30 +0000
-Message-ID: <69255.rc326909623@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 16:50:09 +0000
+Message-ID: <69255.rc326910003@nixpkgs.nixlore.dev>
 In-Reply-To: <69255.rc326909458@nixpkgs.nixlore.dev>
 References: <69255@nixpkgs.nixlore.dev> <69255.rc326909458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69255#discussion_r326909623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69255#discussion_r326910003
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildGoModule rec {
 
-I have never used either so cannot really help. I just remembered seeing the pr I linked earlier
+it seems lots of other prs are using buildGoModule, so I wouldn't worry about it unless someone else suggests changing it
