@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [WIP] djvulibre: adopt
-Date: Sun, 22 Sep 2019 05:39:01 +0000
-Message-ID: <69046.c533851737@nixpkgs.nixlore.dev>
-In-Reply-To: <69046@nixpkgs.nixlore.dev>
-References: <69046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bingrep: init at 0.7.0
+Date: Sun, 22 Sep 2019 08:37:25 +0000
+Message-ID: <69021.rc326889714@nixpkgs.nixlore.dev>
+In-Reply-To: <69021.rc326878216@nixpkgs.nixlore.dev>
+References: <69021@nixpkgs.nixlore.dev> <69021.rc326878216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69046#issuecomment-533851737
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69021#discussion_r326889714
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally this should indeed be split into a lib and a set of tools. Considering the rebuilding, we should target staging instead of master so if you have the time to do that split, we might as well do that first.
+> diff --git a/pkgs/development/tools/analysis/bingrep/default.nix b/pkgs/development/tools/analysis/bingrep/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    rev = "33d56a4b020c4a3c111294fe41c613d5e8e9c7af";
+> +    sha256 = "0lg92wqknr584b44i5v4f97js56j89z7n8p2zpm8j1pfhjmgcigs";
+> +  };
+> +
+> +  cargoSha256 = "1yxm7waldhilx7wh1ag79rkp8kypb9k1px4ynmzq11r72yl2p4m7";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Greps through binaries from various OSs and architectures, and colors them";
+
+Done!
