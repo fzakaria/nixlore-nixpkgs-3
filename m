@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
-Date: Sun, 22 Sep 2019 11:42:49 +0000
-Message-ID: <69175.rc326896461@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 11:42:54 +0000
+Message-ID: <69175.rc326896468@nixpkgs.nixlore.dev>
 In-Reply-To: <69175.patch.e1fcb81f2c3a@nixpkgs.nixlore.dev>
 References: <69175@nixpkgs.nixlore.dev> <69175.patch.e1fcb81f2c3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326896461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326896468
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
 > @@ -0,0 +1,219 @@
 > [...]
-> +    threads = {
-> +      type = types.int;
-> +      default = 4;
-> +      example = 8;
-> +      description = "The number of crypto worker threads.";
+> +    nickname = {
+> +      type = types.nullOr types.str;
+> +      default = null;
+> +      example = "lokinet";
+> +      description = "Sets router nickname to what you want.";
 > +    };
 > +
-> +    nickname = {
+> +    minRouters = {
 
 `mkOption`
