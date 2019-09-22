@@ -1,15 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 11.1.4 -> 11.3.0
-Date: Sun, 22 Sep 2019 11:40:03 +0000
-Message-ID: <69236.merged.1569152403@nixpkgs.nixlore.dev>
-In-Reply-To: <69236@nixpkgs.nixlore.dev>
-References: <69236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
+Date: Sun, 22 Sep 2019 11:42:08 +0000
+Message-ID: <69175.rc326896441@nixpkgs.nixlore.dev>
+In-Reply-To: <69175.patch.e1fcb81f2c3a@nixpkgs.nixlore.dev>
+References: <69175@nixpkgs.nixlore.dev> <69175.patch.e1fcb81f2c3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326896441
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24bf604013c69482826de760dd646dade1bdf45c.
+> diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
+> @@ -0,0 +1,219 @@
+> [...]
+> +
+> +    strictConnect = {
+> +      type = types.bool;
+> +      default = false;
+> +      description = "Add router with pubkey to list of routers we connect directly to.";
+> +    };
+> +
+> +    exitNode = {
+
+`mkOption`
