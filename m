@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
-Date: Sun, 22 Sep 2019 11:43:11 +0000
-Message-ID: <69175.rc326896482@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 11:43:17 +0000
+Message-ID: <69175.rc326896487@nixpkgs.nixlore.dev>
 In-Reply-To: <69175.patch.e1fcb81f2c3a@nixpkgs.nixlore.dev>
 References: <69175@nixpkgs.nixlore.dev> <69175.patch.e1fcb81f2c3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326896482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326896487
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
 > @@ -0,0 +1,219 @@
 > [...]
-> +    resolverUpstream = {
+> +    resolverBind = {
 > +      type = types.str;
-> +      default = "1.1.1.1";
-> +      example = "8.8.8.8";
-> +      description = "DNS resolver upstream address.";
+> +      default = "127.3.2.1:53";
+> +      example = "127.3.2.1:52";
+> +      description = "DNS resolver bind address.";
 > +    };
 > +
-> +    resolverBind = {
+> +    strictConnect = {
 
 `mkOption`
