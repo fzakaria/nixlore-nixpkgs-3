@@ -1,46 +1,91 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] openems: init at 0.35.0
-Date: Sun, 22 Sep 2019 20:01:43 +0000
-Message-ID: <69262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] qcsxcad: init at unstable-2020-01-04
+Date: Sun, 22 Sep 2019 20:01:44 +0000
+Message-ID: <69262.patch.e6ea26614f2a@nixpkgs.nixlore.dev>
+In-Reply-To: <69262@nixpkgs.nixlore.dev>
+References: <69262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262/commits/e6ea26614f2ac2882b61e98429fb40f742d365d0
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[OpenEMS](http://openems.de/index.php/Main_Page.html) is an open-source electromagnetic field solver that uses the FDTD method.
-
-This commit adds a number of related packages as dependencies for OpenEMS, including appcsxcad, csxcad, fparser, hyp2mat, and qcsxcad.
-
-Additionally, it makes a few changes to existing, dependent packages:
-
-1. Adds QT GUI support to VTK.
-2. Adds gl2ps as an optional dependency of octave, which is needed for certain OpenEMS plots.
-3. Adds openmpi C++ libraries.
-4. Makes cgal headers and libraries discoverable by OpenEMS.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69262
-base-commit: 44d841f758d943636b185f76f6a3f54e5e05a910
+ .../science/electronics/qcsxcad/default.nix   | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/qcsxcad/default.nix
+
+diff --git a/pkgs/applications/science/electronics/qcsxcad/default.nix b/pkgs/applications/science/electronics/qcsxcad/default.nix
+new file mode 100644
+index 000000000000..3dc4e0edb321
+--- /dev/null
++++ b/pkgs/applications/science/electronics/qcsxcad/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv
++, mkDerivation
++, fetchFromGitHub
++, cmake
++, csxcad
++, tinyxml
++, vtkWithQt5
++, wrapQtAppsHook
++, qtbase
++}:
++
++mkDerivation {
++  pname = "qcsxcad";
++  version = "unstable-2020-01-04";
++
++  src = fetchFromGitHub {
++    owner = "thliebig";
++    repo = "QCSXCAD";
++    rev = "0dabbaf2bc1190adec300871cf309791af842c8e";
++    sha256 = "11kbh0mxbdfh7s5azqin3i2alic5ihmdfj0jwgnrhlpjk4cbf9rn";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    wrapQtAppsHook
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
++    "-DCSXCAD_ROOT_DIR=${csxcad}"
++    "-DENABLE_RPATH=OFF"
++  ];
++
++  buildInputs = [
++    csxcad
++    tinyxml
++    vtkWithQt5
++    qtbase
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    description = "Qt-GUI for CSXCAD";
++    homepage = "https://github.com/thliebig/QCSXCAD";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ matthuszagh ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4672f58e183..7dce38e2cd78 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25770,6 +25770,10 @@ in
+ 
+   pcb = callPackage ../applications/science/electronics/pcb { };
+ 
++  qcsxcad = libsForQt5.callPackage ../applications/science/electronics/qcsxcad {
++    inherit (qt5) wrapQtAppsHook qtbase;
++  };
++
+   qucs = callPackage ../applications/science/electronics/qucs { };
+ 
+   xcircuit = callPackage ../applications/science/electronics/xcircuit { };
