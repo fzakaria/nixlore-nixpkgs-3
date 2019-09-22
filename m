@@ -1,19 +1,27 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Init shiori
-Date: Sun, 22 Sep 2019 17:56:15 +0000
-Message-ID: <69255.r291520077@nixpkgs.nixlore.dev>
-In-Reply-To: <69255@nixpkgs.nixlore.dev>
-References: <69255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] iosevka: Simplify custom build process
+Date: Sun, 22 Sep 2019 17:58:24 +0000
+Message-ID: <69219.rc326912563@nixpkgs.nixlore.dev>
+In-Reply-To: <69219.rc326893666@nixpkgs.nixlore.dev>
+References: <69219@nixpkgs.nixlore.dev> <69219.rc326893666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69255#pullrequestreview-291520077
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69219#discussion_r326912563
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+> @@ -1,83 +1,60 @@
+> [...]
+> -    (name: value: "mkdir -p node_modules/${name}\n cp -r ${value.outPath}/lib/node_modules/. node_modules")
+> -    nodePackages);
+> -in
+> +  inherit (src) version;
+>  
+> -stdenv.mkDerivation {
+> -  inherit name pname version src;
+> +  src = nodePackages."iosevka-https://github.com/be5invis/Iosevka/archive/v2.3.0.tar.gz";
 
-Builds and test passes with nix-review
-
-Reviewed-by: alexarice <alexarice@users.noreply.github.com>
+That's just to force version update. (He will not find dependency for next version)
