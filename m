@@ -1,49 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radeon-profile: 20170714 -> 20190903
-Date: Sun, 22 Sep 2019 14:22:21 +0000
-Message-ID: <69249.patch.21c6e12dc1b8@nixpkgs.nixlore.dev>
-In-Reply-To: <69249@nixpkgs.nixlore.dev>
-References: <69249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet: 1.2.0 -> 1.3.1
+Date: Sun, 22 Sep 2019 14:23:04 +0000
+Message-ID: <69237.c533886421@nixpkgs.nixlore.dev>
+In-Reply-To: <69237@nixpkgs.nixlore.dev>
+References: <69237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69249/commits/21c6e12dc1b868a47a8b68c23efd4b14828459c4
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69237#issuecomment-533886421
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 608b6b5b5ca008168b8cb1961c014da44449577e)
----
- pkgs/tools/misc/radeon-profile/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/misc/radeon-profile/default.nix b/pkgs/tools/misc/radeon-profile/default.nix
-index e687b30e8349..90498767c995 100644
---- a/pkgs/tools/misc/radeon-profile/default.nix
-+++ b/pkgs/tools/misc/radeon-profile/default.nix
-@@ -5,7 +5,7 @@
- mkDerivation rec {
- 
-   pname = "radeon-profile";
--  version = "20170714";
-+  version = "20190903";
- 
-   nativeBuildInputs = [ qmake ];
-   buildInputs = [ qtbase qtcharts libXrandr libdrm ];
-@@ -14,12 +14,12 @@ mkDerivation rec {
-     owner  = "marazmista";
-     repo   = "radeon-profile";
-     rev    = version;
--    sha256 = "08fv824iq00zbl9xk9zsfs8gkk8rsy6jlxbmszrjfx7ji28hansd";
-+    sha256 = "0ax5417q03xjwi3pn7yyjdb90ssaygdprfgb1pz9nkyk6773ckx5";
-   }) + "/radeon-profile";
- 
--  postInstall = ''
--    mkdir -p $out/bin
--    cp ./radeon-profile $out/bin/radeon-profile
-+  preConfigure = ''
-+    substituteInPlace radeon-profile.pro \
-+      --replace "/usr/" "$out/"
-   '';
- 
-   meta = with lib; {
+cc @ryantm has logs for the bot I think that answer that question.
