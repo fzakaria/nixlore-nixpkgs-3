@@ -1,39 +1,37 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wordpress: new package version, generate secrets locally
-Date: Sun, 22 Sep 2019 12:39:05 +0000
-Message-ID: <69247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wordpress: 5.2.2 -> 5.2.3
+Date: Sun, 22 Sep 2019 12:39:06 +0000
+Message-ID: <69247.patch.6a42202beb26@nixpkgs.nixlore.dev>
+In-Reply-To: <69247@nixpkgs.nixlore.dev>
+References: <69247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69247/commits/6a42202beb2637a9c2f70f2a1e462e9a53c9a496
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://wordpress.org/news/2019/09/wordpress-5-2-3-security-and-maintenance-release/
-
-The second commit also modifies the NixOS module to generate crypto keys locally instead of downloading them from https://api.wordpress.org/secret-key/1.1/salt/ which seems like bad security practice (although recommened by upstream). Feel free to merge just the package update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @aanderse @FPtje
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69247
-base-commit: 67202a95bafe821402b6b0c6486059faf2a0b2cb
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 4a9af9d329cc..9dbf060aa9a7 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wordpress";
+-  version = "5.2.2";
++  version = "5.2.3";
+ 
+   src = fetchurl {
+     url = "https://wordpress.org/${pname}-${version}.tar.gz";
+-    sha256 = "08iilbvf1gam2nmacj0a8fgldnd2gighmslf9sny8dsdlqlwjgvq";
++    sha256 = "07gqdzhnqivyfah386lwyz984y9k2bc0hmji1y2pbvv0a60r63wr";
+   };
+ 
+   installPhase = ''
