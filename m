@@ -1,17 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regressions due to patchelf: 0.9 -> 0.10
-Date: Sun, 22 Sep 2019 08:02:26 +0000
-Message-ID: <69213.c533859133@nixpkgs.nixlore.dev>
-In-Reply-To: <69213@nixpkgs.nixlore.dev>
-References: <69213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 1.12.1 -> 1.12.2
+Date: Sun, 22 Sep 2019 08:14:43 +0000
+Message-ID: <69239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69213#issuecomment-533859133
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69239
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`vscode`: the wrapping is the same, but binary gets corrupted by patchelf: https://github.com/NixOS/patchelf/issues/170#issuecomment-533856950  I find it likely that both regressions (and probably more) were caused by these.
+###### Motivation for this change
 
-For now I downgraded the default patchelf in 4e5b46505, so that we can immediately start integrating the rest of staging-next (security fixes, in particular).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69239
+base-commit: f51c0f66713c8ca5affc59385f2daa14d556b023
