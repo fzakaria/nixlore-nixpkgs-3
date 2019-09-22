@@ -1,36 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] afew: propagate setuptools
-Date: Sun, 22 Sep 2019 14:24:09 +0000
-Message-ID: <69250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] afew: propagate setuptools
+Date: Sun, 22 Sep 2019 14:24:10 +0000
+Message-ID: <69250.patch.acd7c02ea9d9@nixpkgs.nixlore.dev>
+In-Reply-To: <69250@nixpkgs.nixlore.dev>
+References: <69250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69250/commits/acd7c02ea9d913dd6275e6b0c4d4ff28fbe804aa
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-afew fails to run on current master, as setuptools isn't propagated anymore
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69250
-base-commit: 61e579b657a1ad882850a796cb739b76a2090a17
+ pkgs/applications/networking/mailreaders/afew/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/afew/default.nix b/pkgs/applications/networking/mailreaders/afew/default.nix
+index cd512e776130..85b73141966b 100644
+--- a/pkgs/applications/networking/mailreaders/afew/default.nix
++++ b/pkgs/applications/networking/mailreaders/afew/default.nix
+@@ -12,7 +12,7 @@ pythonPackages.buildPythonApplication rec {
+   nativeBuildInputs = with pythonPackages; [ sphinx setuptools_scm ];
+ 
+   propagatedBuildInputs = with pythonPackages; [
+-    pythonPackages.notmuch chardet dkimpy
++    pythonPackages.setuptools pythonPackages.notmuch chardet dkimpy
+   ] ++ stdenv.lib.optional (!pythonPackages.isPy3k) subprocess32;
+ 
+   makeWrapperArgs = [
