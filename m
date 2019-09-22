@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ldelelis" <ldelelis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: set POWERCAP and INTEL_RAPL
-Date: Sat, 21 Sep 2019 20:41:44 +0000
-Message-ID: <67268.c533828806@nixpkgs.nixlore.dev>
-In-Reply-To: <67268@nixpkgs.nixlore.dev>
-References: <67268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.defx-nvim: init at 2019-08-19
+Date: Sun, 22 Sep 2019 00:35:10 +0000
+Message-ID: <67160.c533839979@nixpkgs.nixlore.dev>
+In-Reply-To: <67160@nixpkgs.nixlore.dev>
+References: <67160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67268#issuecomment-533828806
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67160#issuecomment-533839979
+X-GitHub-Login: ldelelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/57
+Is this ok now? I've rebased to an updated master, amended my last commit to fix the init message, and force-pushed the result to my current branch
