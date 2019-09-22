@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radeon-profile: 20170714 -> 20190903
-Date: Sun, 22 Sep 2019 18:59:51 +0000
-Message-ID: <69248.merged.1569178791@nixpkgs.nixlore.dev>
-In-Reply-To: <69248@nixpkgs.nixlore.dev>
-References: <69248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] iosevka: Simplify custom build process
+Date: Sun, 22 Sep 2019 19:03:00 +0000
+Message-ID: <69219.r291522363@nixpkgs.nixlore.dev>
+In-Reply-To: <69219@nixpkgs.nixlore.dev>
+References: <69219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69248
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69219#pullrequestreview-291522363
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c0ea626a1ed700e0f2ddd92c70132bb1c528d02.
+Approved.
+
+Reviewed-by: babariviere <babariviere@users.noreply.github.com>
