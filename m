@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd.service fails during 19.03 -> 19.09 upgrade
-Date: Sun, 22 Sep 2019 20:41:33 +0000
-Message-ID: <69258.c533916827@nixpkgs.nixlore.dev>
-In-Reply-To: <69258@nixpkgs.nixlore.dev>
-References: <69258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] cask: Fix cask usage
+Date: Sun, 22 Sep 2019 20:42:11 +0000
+Message-ID: <69205.merged.1569184931@nixpkgs.nixlore.dev>
+In-Reply-To: <69205@nixpkgs.nixlore.dev>
+References: <69205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69258#issuecomment-533916827
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69205
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And setting `system.stateVersion` to 19.03 did fix it.
+Merged into release-19.09 as bf040d6240cf8da8fe519a7daeb9d369630827fe.
