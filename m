@@ -1,28 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
-Date: Sun, 22 Sep 2019 13:51:28 +0000
-Message-ID: <69175.rc326902294@nixpkgs.nixlore.dev>
-In-Reply-To: <69175.rc326896441@nixpkgs.nixlore.dev>
-References: <69175@nixpkgs.nixlore.dev> <69175.rc326896441@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 13:53:18 +0000
+Message-ID: <69175.rc326902443@nixpkgs.nixlore.dev>
+In-Reply-To: <69175.rc326878945@nixpkgs.nixlore.dev>
+References: <69175@nixpkgs.nixlore.dev> <69175.rc326878945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326902294
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326902443
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
-> @@ -0,0 +1,219 @@
+> diff --git a/pkgs/applications/networking/p2p/lokinet/default.nix b/pkgs/applications/networking/p2p/lokinet/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
 > +
-> +    strictConnect = {
-> +      type = types.bool;
-> +      default = false;
-> +      description = "Add router with pubkey to list of routers we connect directly to.";
-> +    };
+> +stdenv.mkDerivation rec {
+> +  pname = "lokinet";
+> +  version = "0.5.2";
 > +
-> +    exitNode = {
+> +  bootstrap = fetchurl {
+> +    url = "https://seed.lokinet.org/bootstrap.signed";
+> +    sha256 = "1bsgs4r42fkfjk6wh60ml330h73rfgqdr623l3wcg983znlyzf6c";
 
-Ah, this is embarrassing, I can't believe that flew over my head with how many times I looked over it.
-Thank you, ahaha.
+Yeah I really wasn't sure about this at the time. Thanks for clarifying.
+
+If this file changes do we need to update it?.If so we could remove the `test` and just unconditionally download+update it. Whatever is required to keep the service running, I guess :smile:
