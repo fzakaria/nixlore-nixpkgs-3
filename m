@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 11.1.4 -> 11.2.4
-Date: Sun, 22 Sep 2019 05:51:43 +0000
-Message-ID: <68017.closed.1569131503@nixpkgs.nixlore.dev>
-In-Reply-To: <68017@nixpkgs.nixlore.dev>
-References: <68017@nixpkgs.nixlore.dev>
+Subject: Re: Cannot update to vault-1.2.2 on OSX
+Date: Sun, 22 Sep 2019 16:14:47 +0000
+Message-ID: <67995.c533895319@nixpkgs.nixlore.dev>
+In-Reply-To: <67995@nixpkgs.nixlore.dev>
+References: <67995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68017
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67995#issuecomment-533895319
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fixed by https://github.com/NixOS/nixpkgs/pull/69229
