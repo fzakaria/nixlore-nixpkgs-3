@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
-Date: Sun, 22 Sep 2019 13:43:20 +0000
-Message-ID: <69175.rc326901785@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 13:47:49 +0000
+Message-ID: <69175.rc326901997@nixpkgs.nixlore.dev>
 In-Reply-To: <69175.rc326878326@nixpkgs.nixlore.dev>
 References: <69175@nixpkgs.nixlore.dev> <69175.rc326878326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326901785
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326901997
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    dataDir = mkOption {
 
-@Chiiruno I can appreciate your frustration on receiving conflicting direction on the matter. There isn't an official consensus so you run into people pushing their opinion on you.
-
-Specifically in this case I mention this to be problematic because `tmpfiles.d` will throw an error with the example you gave and the service won't be able to start. `tmpfiles.d` won't allow you to create a directory owned by `lokinet` inside a folder owned by `randomuser` as this is not considered safe.
+Okay, that makes sense.
+So I just get rid of `dataDir` and use `StateDirectory` in `ServiceConfig`, IIRC?
+Is there no way to still allow a user-defined directory with that?
