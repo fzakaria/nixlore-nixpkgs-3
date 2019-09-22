@@ -1,31 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] afew: propagate setuptools
-Date: Sun, 22 Sep 2019 14:24:10 +0000
-Message-ID: <69250.patch.acd7c02ea9d9@nixpkgs.nixlore.dev>
-In-Reply-To: <69250@nixpkgs.nixlore.dev>
-References: <69250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pdf2image: 1.4.2 -> 1.9.0
+Date: Sun, 22 Sep 2019 14:24:49 +0000
+Message-ID: <69244.merged.1569162289@nixpkgs.nixlore.dev>
+In-Reply-To: <69244@nixpkgs.nixlore.dev>
+References: <69244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69250/commits/acd7c02ea9d913dd6275e6b0c4d4ff28fbe804aa
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69244
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/afew/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/afew/default.nix b/pkgs/applications/networking/mailreaders/afew/default.nix
-index cd512e776130..85b73141966b 100644
---- a/pkgs/applications/networking/mailreaders/afew/default.nix
-+++ b/pkgs/applications/networking/mailreaders/afew/default.nix
-@@ -12,7 +12,7 @@ pythonPackages.buildPythonApplication rec {
-   nativeBuildInputs = with pythonPackages; [ sphinx setuptools_scm ];
- 
-   propagatedBuildInputs = with pythonPackages; [
--    pythonPackages.notmuch chardet dkimpy
-+    pythonPackages.setuptools pythonPackages.notmuch chardet dkimpy
-   ] ++ stdenv.lib.optional (!pythonPackages.isPy3k) subprocess32;
- 
-   makeWrapperArgs = [
+Merged into master as 7f6f51a8ddb8bf1737226a00efe60f508329e2ae.
