@@ -1,8 +1,8 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] drawio: 11.1.4 -> 11.3.0
-Date: Sun, 22 Sep 2019 11:32:46 +0000
-Message-ID: <69236.closed.1569151966@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 11:32:55 +0000
+Message-ID: <69236.reopened.1569151975@nixpkgs.nixlore.dev>
 In-Reply-To: <69236@nixpkgs.nixlore.dev>
 References: <69236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
