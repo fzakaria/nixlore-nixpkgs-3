@@ -1,27 +1,35 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bingrep: init at 0.7.0
-Date: Sun, 22 Sep 2019 08:37:25 +0000
-Message-ID: <69021.rc326889714@nixpkgs.nixlore.dev>
-In-Reply-To: <69021.rc326878216@nixpkgs.nixlore.dev>
-References: <69021@nixpkgs.nixlore.dev> <69021.rc326878216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: include pkgconfig files
+Date: Sun, 22 Sep 2019 08:38:25 +0000
+Message-ID: <68927.rc326889755@nixpkgs.nixlore.dev>
+In-Reply-To: <68927.rc326816753@nixpkgs.nixlore.dev>
+References: <68927@nixpkgs.nixlore.dev> <68927.rc326816753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69021#discussion_r326889714
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68927#discussion_r326889755
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/bingrep/default.nix b/pkgs/development/tools/analysis/bingrep/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -87,10 +109,4 @@ stdenvNoCC.mkDerivation (rec {
 > [...]
-> +    rev = "33d56a4b020c4a3c111294fe41c613d5e8e9c7af";
-> +    sha256 = "0lg92wqknr584b44i5v4f97js56j89z7n8p2zpm8j1pfhjmgcigs";
-> +  };
-> +
-> +  cargoSha256 = "1yxm7waldhilx7wh1ag79rkp8kypb9k1px4ynmzq11r72yl2p4m7";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Greps through binaries from various OSs and architectures, and colors them";
+>      maintainers = [ maintainers.bhipple ];
+>    };
+> - } // stdenvNoCC.lib.optionalAttrs stdenvNoCC.isLinux {
+> -  # Since on Linux binaries are unmodified, we can make them
+> -  # fixed-output derivations.
+> -	outputHashAlgo = "sha256";
+> -	outputHashMode = "recursive";
+> -	outputHash = "101krzh2mjbfx8kvxim2zphdvgg7iijhbf9xdz3ad3ncgybxbdvw";
 
-Done!
+I am not how to do this. When I use `fakeSha256`, I just get the error:
+
+```
+error: path '/nix/store/kf5853mw8lgvhzhq4cm1y3p7k30f2b0a-mkl-2019.3.199' is not valid
+```
+
+Not the expected/actual hash you normally get with an incorrect hash for a fixed-output derivation. If I remove the lines that install the pkgconfig files, I do actually get a hash mismatch again.
+
+As far as I understand, the difference is because it is not a fixed-output derivation anymore. The pkgconfig files contain the store path of the MKL library directory. Wouldn't these change with changes change to `stdenvNoCC`?
