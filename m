@@ -1,45 +1,49 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] radeon-profile: use Qt mkDerivation
-Date: Sun, 22 Sep 2019 14:22:20 +0000
-Message-ID: <69249.patch.fdffddd90ba5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] radeon-profile: 20170714 -> 20190903
+Date: Sun, 22 Sep 2019 14:22:21 +0000
+Message-ID: <69249.patch.21c6e12dc1b8@nixpkgs.nixlore.dev>
 In-Reply-To: <69249@nixpkgs.nixlore.dev>
 References: <69249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69249/commits/fdffddd90ba5efe2fee2ecdf59674f684e6a0e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69249/commits/21c6e12dc1b868a47a8b68c23efd4b14828459c4
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f93006638109877f10003898baa0bb1d0abf97f5)
-
-This solves the runtime error due to missing Qt libraries.
+(cherry picked from commit 608b6b5b5ca008168b8cb1961c014da44449577e)
 ---
- pkgs/tools/misc/radeon-profile/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/radeon-profile/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/misc/radeon-profile/default.nix b/pkgs/tools/misc/radeon-profile/default.nix
-index 613ad263ed34..e687b30e8349 100644
+index e687b30e8349..90498767c995 100644
 --- a/pkgs/tools/misc/radeon-profile/default.nix
 +++ b/pkgs/tools/misc/radeon-profile/default.nix
-@@ -1,6 +1,8 @@
--{ stdenv, fetchFromGitHub, qtbase, qtcharts, qmake, libXrandr, libdrm }:
-+{ lib, mkDerivation, fetchFromGitHub
-+, qtbase, qtcharts, qmake, libXrandr, libdrm
-+}:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
+@@ -5,7 +5,7 @@
+ mkDerivation rec {
  
    pname = "radeon-profile";
-   version = "20170714";
-@@ -20,7 +22,7 @@ stdenv.mkDerivation rec {
-     cp ./radeon-profile $out/bin/radeon-profile
+-  version = "20170714";
++  version = "20190903";
+ 
+   nativeBuildInputs = [ qmake ];
+   buildInputs = [ qtbase qtcharts libXrandr libdrm ];
+@@ -14,12 +14,12 @@ mkDerivation rec {
+     owner  = "marazmista";
+     repo   = "radeon-profile";
+     rev    = version;
+-    sha256 = "08fv824iq00zbl9xk9zsfs8gkk8rsy6jlxbmszrjfx7ji28hansd";
++    sha256 = "0ax5417q03xjwi3pn7yyjdb90ssaygdprfgb1pz9nkyk6773ckx5";
+   }) + "/radeon-profile";
+ 
+-  postInstall = ''
+-    mkdir -p $out/bin
+-    cp ./radeon-profile $out/bin/radeon-profile
++  preConfigure = ''
++    substituteInPlace radeon-profile.pro \
++      --replace "/usr/" "$out/"
    '';
  
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Application to read current clocks of AMD Radeon cards";
-     homepage    = https://github.com/marazmista/radeon-profile;
-     license     = licenses.gpl2Plus;
+   meta = with lib; {
