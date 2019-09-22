@@ -1,17 +1,33 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redo-apenwarr: update to release 0.42 and added docs and checks
-Date: Fri, 20 Sep 2019 20:33:12 +0000
-Message-ID: <65457.c533699512@nixpkgs.nixlore.dev>
-In-Reply-To: <65457@nixpkgs.nixlore.dev>
-References: <65457@nixpkgs.nixlore.dev>
+Subject: Re: podman doesn't work well
+Date: Sun, 22 Sep 2019 00:55:04 +0000
+Message-ID: <65202.c533840753@nixpkgs.nixlore.dev>
+In-Reply-To: <65202@nixpkgs.nixlore.dev>
+References: <65202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65457#issuecomment-533699512
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65202#issuecomment-533840753
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke the package build because the source URL does not exist. See https://hydra.nixos.org/build/100923596 . Fixing in #69165 
+I know most of you (if not all) are referring to `NixOS` here, but since the package is also available for Linux, I'm wondering if this should also cover running `podman` correctly as well under that operating system.
 
-I'm also slightly confused as to why beautifulsoup was copy-pasted for that package and not e.g. added in `pkgs/development/python-modules`.
+I just installed it and I'm getting something similar:
+
+```shell
+[x80486@uplink ~]$ uname -a
+Linux uplink 4.19.73-1-lts #1 SMP Mon Sep 16 17:15:25 CEST 2019 x86_64 GNU/Linux
+[x80486@uplink ~]$ podman version
+Version:            1.5.1
+RemoteAPI Version:  1
+Go Version:         go1.12.9
+OS/Arch:            linux/amd64
+[x80486@uplink ~]$ podman info
+Error: could not get runtime: could not find a working conmon binary (configured options: [/usr/libexec/podman/conmon /usr/local/lib/podman/conmon /usr/bin/conmon /usr/sbin/conmon /usr/local/bin/conmon /usr/local/sbin/conmon /run/current-system/sw/bin/conmon]): invalid argument
+WARN[0000] unable to find /home/x80486/.config/containers/registries.conf. some podman (image shortnames) commands may be limited
+[x80486@uplink ~]$ podman ps -a
+Error: could not get runtime: could not find a working conmon binary (configured options: [/usr/libexec/podman/conmon /usr/local/lib/podman/conmon /usr/bin/conmon /usr/sbin/conmon /usr/local/bin/conmon /usr/local/sbin/conmon /run/current-system/sw/bin/conmon]): invalid argument
+WARN[0000] unable to find /home/x80486/.config/containers/registries.conf. some podman (image shortnames) commands may be limited 
+```
