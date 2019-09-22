@@ -1,18 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "hkjn" <hkjn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argo: 2.2.1 -> 2.3.0
-Date: Sun, 22 Sep 2019 14:51:37 +0000
-Message-ID: <69139.c533888658@nixpkgs.nixlore.dev>
-In-Reply-To: <69139@nixpkgs.nixlore.dev>
-References: <69139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add ledger_agent, trezor_agent and keepkey_agent packages
+Date: Sun, 22 Sep 2019 14:52:41 +0000
+Message-ID: <69153.rc326905047@nixpkgs.nixlore.dev>
+In-Reply-To: <69153.rc326867726@nixpkgs.nixlore.dev>
+References: <69153@nixpkgs.nixlore.dev> <69153.rc326867726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69139#issuecomment-533888658
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69153#discussion_r326905047
+X-GitHub-Login: hkjn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get an build error, when trying to build this: 
-[argo.log](https://github.com/NixOS/nixpkgs/files/3639859/argo.log)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21695,6 +21695,8 @@ in
+>  
+>    jormungandr = callPackage ../applications/blockchains/jormungandr { };
+>  
+> +  ledgeragent = callPackage ../applications/misc/ledgeragent { };
 
-@GrahamcOfBorg build argo
+Thanks, good call. Done.
