@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
-Date: Sun, 22 Sep 2019 13:53:18 +0000
-Message-ID: <69175.rc326902443@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 13:59:35 +0000
+Message-ID: <69175.rc326902725@nixpkgs.nixlore.dev>
 In-Reply-To: <69175.rc326878945@nixpkgs.nixlore.dev>
 References: <69175@nixpkgs.nixlore.dev> <69175.rc326878945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326902443
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326902725
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    url = "https://seed.lokinet.org/bootstrap.signed";
 > +    sha256 = "1bsgs4r42fkfjk6wh60ml330h73rfgqdr623l3wcg983znlyzf6c";
 
-Yeah I really wasn't sure about this at the time. Thanks for clarifying.
-
-If this file changes do we need to update it?.If so we could remove the `test` and just unconditionally download+update it. Whatever is required to keep the service running, I guess :smile:
+Hm, well having the package download the bootstrap would ensure we download it while there is internet access instead of have it download every service start/restart, so if you think that's safe, let's go for it.
