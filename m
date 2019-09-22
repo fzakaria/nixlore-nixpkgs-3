@@ -1,28 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
-Date: Sun, 22 Sep 2019 13:50:11 +0000
-Message-ID: <69175.rc326902229@nixpkgs.nixlore.dev>
-In-Reply-To: <69175.rc326878945@nixpkgs.nixlore.dev>
-References: <69175@nixpkgs.nixlore.dev> <69175.rc326878945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_5_2, linux_5_3: fixing nondeterminism
+Date: Sun, 22 Sep 2019 13:50:25 +0000
+Message-ID: <69222.c533883658@nixpkgs.nixlore.dev>
+In-Reply-To: <69222@nixpkgs.nixlore.dev>
+References: <69222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#discussion_r326902229
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69222#issuecomment-533883658
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/lokinet/default.nix b/pkgs/applications/networking/p2p/lokinet/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "lokinet";
-> +  version = "0.5.2";
-> +
-> +  bootstrap = fetchurl {
-> +    url = "https://seed.lokinet.org/bootstrap.signed";
-> +    sha256 = "1bsgs4r42fkfjk6wh60ml330h73rfgqdr623l3wcg983znlyzf6c";
+I submitted a slightly modified patch covering the case of undefined timestamp for kernel builds not desiring reproducibility and got it a bit more in line with the kernel style guides; https://lkml.org/lkml/2019/9/22/69 
 
-It does download with `lokinet-bootstrap`, I though this was something that didn't change all the time, so we could use it as part of the package instead to minimize something being downloaded from a url without hash checking.
-I'll change it, as this is not the case.
+I updated the patch in this PR to reflect the patch submitted upstream - while for the nixos case we wouldn't really care much for the case of timestamp being undefined, maybe there is some merit in keeping it more in line until/if it lands in mainline.
+
+If reviewers are happy, I can squash them into one. Kept separately for clarity.
