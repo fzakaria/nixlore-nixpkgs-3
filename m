@@ -1,23 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitLab service doesn't work on 19.09 if deployed by NixOps
-Date: Sun, 22 Sep 2019 18:57:48 +0000
-Message-ID: <68841.c533908104@nixpkgs.nixlore.dev>
-In-Reply-To: <68841@nixpkgs.nixlore.dev>
-References: <68841@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.owee:_0.2_=E2=86=92_0.3;_spacetim?= =?utf-8?q?e=5Flib:_0.1.0_=E2=86=92_0.3.0?=
+Date: Sun, 22 Sep 2019 20:12:07 +0000
+Message-ID: <68878.merged.1569183127@nixpkgs.nixlore.dev>
+In-Reply-To: <68878@nixpkgs.nixlore.dev>
+References: <68878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68841#issuecomment-533908104
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68878
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting this!
-
-The migration issues should hopefully be fixed by #68721.
-
-The secret options are indeed changed and brakes upgrades by design. This, and some other changes, should probably be documented in the release notes, however.
-
-The requirement that `services.gitlab.user` and `services.gitlab.databaseUsername` be identical is only valid if peer authentication is used and thus shouldn't apply to you. You get this error because you have `services.gitlab.databaseCreateLocally` enabled, which also provisions a database for you automatically. However, it feels like this shouldn't be possible, since there's no reason to deploy a local database that we won't connect to.
-
-I'll address these issues in PRs I'm currently working on. :)
+Merged into master as 8e3d4ec5800ebf50ad7c5039fe973f3bcfad91e4.
