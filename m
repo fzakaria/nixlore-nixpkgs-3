@@ -1,49 +1,54 @@
 From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] qcsxcad: init at unstable-2020-01-04
-Date: Sun, 22 Sep 2019 20:01:44 +0000
-Message-ID: <69262.patch.e6ea26614f2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] appcsxcad: init at unstable-2020-01-04
+Date: Sun, 22 Sep 2019 20:01:45 +0000
+Message-ID: <69262.patch.1fdd50e94aec@nixpkgs.nixlore.dev>
 In-Reply-To: <69262@nixpkgs.nixlore.dev>
 References: <69262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262/commits/e6ea26614f2ac2882b61e98429fb40f742d365d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262/commits/1fdd50e94aec8649c2c81358b7817dabb9621c06
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/electronics/qcsxcad/default.nix   | 50 +++++++++++++++++++
+ .../science/electronics/appcsxcad/default.nix | 54 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/science/electronics/qcsxcad/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/appcsxcad/default.nix
 
-diff --git a/pkgs/applications/science/electronics/qcsxcad/default.nix b/pkgs/applications/science/electronics/qcsxcad/default.nix
+diff --git a/pkgs/applications/science/electronics/appcsxcad/default.nix b/pkgs/applications/science/electronics/appcsxcad/default.nix
 new file mode 100644
-index 000000000000..3dc4e0edb321
+index 000000000000..b744fe3a5b48
 --- /dev/null
-+++ b/pkgs/applications/science/electronics/qcsxcad/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/applications/science/electronics/appcsxcad/default.nix
+@@ -0,0 +1,54 @@
 +{ stdenv
 +, mkDerivation
 +, fetchFromGitHub
 +, cmake
 +, csxcad
-+, tinyxml
++, qcsxcad
++, hdf5
 +, vtkWithQt5
-+, wrapQtAppsHook
 +, qtbase
++, wrapQtAppsHook
++, fparser
++, tinyxml
++, cgal
++, boost
 +}:
 +
 +mkDerivation {
-+  pname = "qcsxcad";
++  pname = "appcsxcad";
 +  version = "unstable-2020-01-04";
 +
 +  src = fetchFromGitHub {
 +    owner = "thliebig";
-+    repo = "QCSXCAD";
-+    rev = "0dabbaf2bc1190adec300871cf309791af842c8e";
-+    sha256 = "11kbh0mxbdfh7s5azqin3i2alic5ihmdfj0jwgnrhlpjk4cbf9rn";
++    repo = "AppCSXCAD";
++    rev = "de8c271ec8b57e80233cb2a432e3d7fd54d30876";
++    sha256 = "0shnfa0if3w588a68gr82qi6k7ldg1j2921fnzji90mmay21birp";
 +  };
 +
 +  nativeBuildInputs = [
@@ -51,41 +56,40 @@ index 000000000000..3dc4e0edb321
 +    wrapQtAppsHook
 +  ];
 +
-+  cmakeFlags = [
-+    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
-+    "-DCSXCAD_ROOT_DIR=${csxcad}"
-+    "-DENABLE_RPATH=OFF"
-+  ];
-+
 +  buildInputs = [
 +    csxcad
-+    tinyxml
++    qcsxcad
++    hdf5
 +    vtkWithQt5
 +    qtbase
++    fparser
++    tinyxml
++    cgal
++    boost
 +  ];
 +
 +  enableParallelBuilding = true;
 +
 +  meta = with stdenv.lib; {
-+    description = "Qt-GUI for CSXCAD";
-+    homepage = "https://github.com/thliebig/QCSXCAD";
++    description = "Minimal Application using the QCSXCAD library";
++    homepage = "https://github.com/thliebig/AppCSXCAD";
 +    license = licenses.gpl3;
 +    maintainers = with maintainers; [ matthuszagh ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b4672f58e183..7dce38e2cd78 100644
+index 7dce38e2cd78..191b7d1e879e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25770,6 +25770,10 @@ in
+@@ -25726,6 +25726,10 @@ in
  
-   pcb = callPackage ../applications/science/electronics/pcb { };
+   adms = callPackage ../applications/science/electronics/adms { };
  
-+  qcsxcad = libsForQt5.callPackage ../applications/science/electronics/qcsxcad {
-+    inherit (qt5) wrapQtAppsHook qtbase;
++  appcsxcad = libsForQt5.callPackage ../applications/science/electronics/appcsxcad {
++    inherit (qt5) qtbase wrapQtAppsHook;
 +  };
 +
-   qucs = callPackage ../applications/science/electronics/qucs { };
- 
-   xcircuit = callPackage ../applications/science/electronics/xcircuit { };
+   # Since version 8 Eagle requires an Autodesk account and a subscription
+   # in contrast to single payment for the charged editions.
+   # This is the last version with the old model.
