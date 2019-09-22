@@ -1,37 +1,35 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: 5.2.2 -> 5.2.3
-Date: Sun, 22 Sep 2019 15:56:51 +0000
-Message-ID: <69254.patch.d03904fd9fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <69254@nixpkgs.nixlore.dev>
-References: <69254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init shiori
+Date: Sun, 22 Sep 2019 15:57:42 +0000
+Message-ID: <69255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69254/commits/d03904fd9fb39309db9ff77c098761bb94729773
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69255
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://wordpress.org/news/2019/09/wordpress-5-2-3-security-and-maintenance-release/
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index 4a9af9d329cc..9dbf060aa9a7 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wordpress";
--  version = "5.2.2";
-+  version = "5.2.3";
- 
-   src = fetchurl {
-     url = "https://wordpress.org/${pname}-${version}.tar.gz";
--    sha256 = "08iilbvf1gam2nmacj0a8fgldnd2gighmslf9sny8dsdlqlwjgvq";
-+    sha256 = "07gqdzhnqivyfah386lwyz984y9k2bc0hmji1y2pbvv0a60r63wr";
-   };
- 
-   installPhase = ''
+[Shiori](https://github.com/go-shiori/shiori/), the simple bookmarks manager. I don't know much about the Go programming lanuage, and much less how to package it. Please tell me if there could be improvements.
+
+This PR comes with a module and a test for the module
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69255
+base-commit: 083c3b9251f2fcd41d3081f3185731e1f231c9f1
