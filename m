@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordpress: new package version, generate secrets locally
-Date: Sun, 22 Sep 2019 14:23:21 +0000
-Message-ID: <69247.merged.1569162201@nixpkgs.nixlore.dev>
-In-Reply-To: <69247@nixpkgs.nixlore.dev>
-References: <69247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet: 1.2.0 -> 1.3.1
+Date: Sun, 22 Sep 2019 14:23:43 +0000
+Message-ID: <69237.merged.1569162223@nixpkgs.nixlore.dev>
+In-Reply-To: <69237@nixpkgs.nixlore.dev>
+References: <69237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69247
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69237
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25efd6cd588e324cb97bce6b7417202fc76da2d3.
+Merged into master as 60f1a0554f681a63394a523bd86c3d2847dc38cf.
