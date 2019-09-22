@@ -1,49 +1,23 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "DavidDudson" <DavidDudson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdrm: Add patch to fix musl build. Fixes #66441
-Date: Sun, 22 Sep 2019 22:06:11 +0000
-Message-ID: <69270.patch.23399ff01270@nixpkgs.nixlore.dev>
-In-Reply-To: <69270@nixpkgs.nixlore.dev>
-References: <69270@nixpkgs.nixlore.dev>
+Subject: Re: Try zfsUnstable or set the NixOS option boot.zfs.enableUnstable.
+Date: Sun, 22 Sep 2019 22:49:26 +0000
+Message-ID: <69240.c533925878@nixpkgs.nixlore.dev>
+In-Reply-To: <69240@nixpkgs.nixlore.dev>
+References: <69240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69270/commits/23399ff0127093081f51100068b1e412617a48e1
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69240#issuecomment-533925878
+X-GitHub-Login: DavidDudson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b577340eb5bc3b72549f0544b50e2e37df78bf12)
+This is the real problem.
 
-Co-authored-by: Matthew Bauer <mjbauer95@gmail.com>
----
- pkgs/development/libraries/libdrm/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+https://github.com/zfsonlinux/zfs/issues/9332
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 11fb21fe52e2..d5cbbccba015 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, pkgconfig, meson, ninja, libpthreadstubs, libpciaccess
--, withValgrind ? valgrind-light.meta.available, valgrind-light
-+, withValgrind ? valgrind-light.meta.available, valgrind-light, fetchpatch
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,7 +17,15 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libpthreadstubs libpciaccess ]
-     ++ lib.optional withValgrind valgrind-light;
- 
--  patches = [ ./cross-build-nm-path.patch ];
-+  patches = [ ./cross-build-nm-path.patch ] ++
-+    lib.optionals stdenv.hostPlatform.isMusl [
-+      # Fix tests not building on musl because they use the glibc-specific
-+      # (non-POSIX) `ioctl()` type signature. See #66441.
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/openembedded/openembedded-core/30a2af80f5f8c8ddf0f619e4f50451b02baa22dd/meta/recipes-graphics/drm/libdrm/musl-ioctl.patch";
-+        sha256 = "0rdmh4k5kb80hhk1sdhlil30yf0s8d8w0fnq0hzyvw3ir1mki3by";
-+      })
-+    ];
- 
-   postPatch = ''
-     for a in */*-symbol-check ; do
+We need patches for Linux 5.3 for zfs to work.
+
+Apparently this is the fix, but we will need to wait for the merge.
+
+https://github.com/zfsonlinux/zfs/pull/9161
