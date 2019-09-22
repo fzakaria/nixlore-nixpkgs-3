@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.picos: init at 1.2.0
-Date: Sun, 22 Sep 2019 01:15:26 +0000
-Message-ID: <64529.merged.1569114926@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2019 10:47:41 +0000
+Message-ID: <64529.c533870466@nixpkgs.nixlore.dev>
 In-Reply-To: <64529@nixpkgs.nixlore.dev>
 References: <64529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64529
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64529#issuecomment-533870466
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed9745e096852ed812d322c25ced48001e984b8e.
+Thank you !
