@@ -1,31 +1,43 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-release: 0.10.5 -> 0.12.4
-Date: Sun, 22 Sep 2019 08:43:45 +0000
-Message-ID: <69245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-release: 0.10.5 -> 0.12.4
+Date: Sun, 22 Sep 2019 08:43:46 +0000
+Message-ID: <69245.patch.08e1ce73f593@nixpkgs.nixlore.dev>
+In-Reply-To: <69245@nixpkgs.nixlore.dev>
+References: <69245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69245/commits/08e1ce73f593d9caeacf7eb41ebb8805d66563e5
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69245
-base-commit: f51c0f66713c8ca5affc59385f2daa14d556b023
+ pkgs/tools/package-management/cargo-release/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/package-management/cargo-release/default.nix b/pkgs/tools/package-management/cargo-release/default.nix
+index 0251e6acf81a..eb3977e84e61 100644
+--- a/pkgs/tools/package-management/cargo-release/default.nix
++++ b/pkgs/tools/package-management/cargo-release/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-release";
+-  version = "0.10.5";
++  version = "0.12.4";
+ 
+   src = fetchFromGitHub {
+     owner = "sunng87";
+     repo = "cargo-release";
+-    rev = version;
+-    sha256 = "14l5znr1nl69v2v3mdrlas85krq9jn280ssflmd0dz7i4fxiaflc";
++    rev = "v${version}";
++    sha256 = "02rx25dd3klprwr1qmn5vn4vz4244amk2ky4nqfmi4vq3ygrhd1c";
+   };
+ 
+-  cargoSha256 = "1l1rvd3i3d7jn3crwc194i5qm3f0jaw7ksb4bvqn3v8rf44chmrs";
++  cargoSha256 = "18nbmq8j58jlka1lsrx2y0bhb9l5f3wyvcr1zmmda3hvc3vm7kla";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
