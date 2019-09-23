@@ -1,15 +1,26 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cairocffi: v1.0.2 -> v.1.1.0
-Date: Mon, 23 Sep 2019 18:31:57 +0000
-Message-ID: <69256.c534226651@nixpkgs.nixlore.dev>
-In-Reply-To: <69256@nixpkgs.nixlore.dev>
-References: <69256@nixpkgs.nixlore.dev>
+Subject: Re: Unable to adjust laptop monitor brightness with plasma 5.16
+Date: Mon, 23 Sep 2019 18:35:45 +0000
+Message-ID: <69150.c534228135@nixpkgs.nixlore.dev>
+In-Reply-To: <69150@nixpkgs.nixlore.dev>
+References: <69150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69256#issuecomment-534226651
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69150#issuecomment-534228135
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw folks, I like to  simplify _LIBS content to  "@cairo@", and try to offer patch to upstream (with fallback to cffi.find_library if it still starts from "@". It can be useful by other distros, where library location is pre-known.
+I see there is external monitor seems connected. At least - there is definitely setup for it. Maybe it is related to that, it should be relayted to some kind of a hardware state.
+
+I used to debug X11 Desktop issues, by looking into `jounalctl -b`, `jounalctl -f` logs, maybe filtering by syslog message severity levels `-p 0...7`, filter by `-g X`, `-g xsession` `-g powerdevil`.
+
+...
+
+Well. I found a cause. It is an upstream issue:
+https://bugs.kde.org/show_bug.cgi?id=398890
+
+And also there CLI workaround command provided.
+
+Somebody - mark it `upstream` and discussion should happen in that old bug tracker.
