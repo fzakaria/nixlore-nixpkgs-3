@@ -1,26 +1,35 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to adjust laptop monitor brightness with plasma 5.16
-Date: Mon, 23 Sep 2019 08:36:07 +0000
-Message-ID: <69150.c534007154@nixpkgs.nixlore.dev>
-In-Reply-To: <69150@nixpkgs.nixlore.dev>
-References: <69150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 0.68.131 -> 0.69.128
+Date: Mon, 23 Sep 2019 08:36:25 +0000
+Message-ID: <69283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69150#issuecomment-534007154
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69283
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here. Dell Latitude 5490, Intel UHD Graphics 620. It works with GNOME but not with KDE (5.16). It previously worked fine, stopped working a few days ago when I switched from 19.03 to nixos-unstable. All people with this laptop experience the same issue. I was actually waiting for someone to come up with the issue since I thought it might be affecting only that precise laptop type. I've even tried to fallback to stable kernel (was using latest).
+###### Motivation for this change
 
-Metadata:
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.74, NixOS, 20.03pre193781.d484f2b7fc0 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-20.03pre193781.d484f2b7fc0"`
- - channels(nh): `"unstable-19.09pre182429.98e3b90b6c8"`
- - channels(b1000101): `"unstable-19.09pre192418.e19054ab3cd"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @uskudnik
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69283
+base-commit: fbfdaed2105a2ae32fe4ca2d1a5a68e7d78b2b8e
