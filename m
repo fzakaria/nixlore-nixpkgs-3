@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] mate.mate-media: 1.22.1 -> 1.22.2
-Date: Mon, 23 Sep 2019 13:15:02 +0000
-Message-ID: <69293.patch.04d27b980465@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] mate.mate-menus: 1.22.0 -> 1.22.1
+Date: Mon, 23 Sep 2019 13:15:03 +0000
+Message-ID: <69293.patch.7900da21b3eb@nixpkgs.nixlore.dev>
 In-Reply-To: <69293@nixpkgs.nixlore.dev>
 References: <69293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/04d27b9804652e499ce14149b85e10c79b212808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/7900da21b3eba4091c714daa481d25c2aa923b11
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-media/default.nix | 4 ++--
+ pkgs/desktops/mate/mate-menus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-media/default.nix b/pkgs/desktops/mate/mate-media/default.nix
-index 93c765a99533..ca1d78678070 100644
---- a/pkgs/desktops/mate/mate-media/default.nix
-+++ b/pkgs/desktops/mate/mate-media/default.nix
+diff --git a/pkgs/desktops/mate/mate-menus/default.nix b/pkgs/desktops/mate/mate-menus/default.nix
+index e37a270f9dca..3788c2d4894e 100644
+--- a/pkgs/desktops/mate/mate-menus/default.nix
++++ b/pkgs/desktops/mate/mate-menus/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "mate-media";
--  version = "1.22.1";
-+  version = "1.22.2";
+   pname = "mate-menus";
+-  version = "1.22.0";
++  version = "1.22.1";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "13g1n2ddgr1yxgl4fsqj3sgb9344b756kam9v3sq6vh0bxlr4yf2";
-+    sha256 = "0m8q2rqbxzvh82yj63syd8sbfjrc8y4a8caa42zs66j9x60d1agw";
+-    sha256 = "1lkakbf2f1815c146z4xp5f0h4lim6jzr02681wbvzalc6k97v5c";
++    sha256 = "0kh6y76f1rhp3nr22rp93bx77wcgqnygag2ir076cqkppayjc3c0";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [ pkgconfig intltool gobject-introspection ];
