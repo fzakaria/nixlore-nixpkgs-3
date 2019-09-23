@@ -1,40 +1,33 @@
 From: "Filipe Regadas" <filiperegadas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Update sbt to 1.3.2
-Date: Mon, 23 Sep 2019 21:43:16 +0000
-Message-ID: <69327.patch.fbd3e7b9e5d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Updated list of urls
+Date: Mon, 23 Sep 2019 21:43:17 +0000
+Message-ID: <69327.patch.5cd72ae5c4bf@nixpkgs.nixlore.dev>
 In-Reply-To: <69327@nixpkgs.nixlore.dev>
 References: <69327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327/commits/fbd3e7b9e5d09c94d1ff44105770139e209ac538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327/commits/5cd72ae5c4bf765eeaa986c5a715d7008563d68f
 X-GitHub-Login: regadas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/build-managers/sbt/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index d32eba51ce17..52c5f42c15df 100644
+index 52c5f42c15df..7d5e6b7aa34f 100644
 --- a/pkgs/development/tools/build-managers/sbt/default.nix
 +++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sbt";
--  version = "1.2.8";
-+  version = "1.3.2";
+@@ -6,9 +6,8 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      urls = [
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+-      "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${pname}-${version}.tgz"
++      "https://piccolo.link/sbt-${version}.tgz",
        "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
-       "https://cocl.us/sbt-${version}.tgz"
+-      "https://cocl.us/sbt-${version}.tgz"
      ];
--    sha256 = "0n7yghnb1q3lyjpv721znvslk5lwib7y84mxwz66yv8p84jj3fcv";
-+    sha256 = "1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b";
+     sha256 = "1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b";
    };
- 
-   patchPhase = ''
