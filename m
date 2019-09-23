@@ -1,37 +1,39 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pynac: 0.7.25 -> 0.7.26
-Date: Mon, 23 Sep 2019 20:10:17 +0000
-Message-ID: <69322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pynac: 0.7.25 -> 0.7.26
+Date: Mon, 23 Sep 2019 20:10:18 +0000
+Message-ID: <69322.patch.995a728684f1@nixpkgs.nixlore.dev>
+In-Reply-To: <69322@nixpkgs.nixlore.dev>
+References: <69322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69322/commits/995a728684f13c3e69b6b13e9bb5cf3910fc534b
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Needed for sage 8.9 (https://trac.sagemath.org/ticket/28219).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69322
-base-commit: 81a53e3171002e050afe8143d70d1083dbe3481a
+ pkgs/applications/science/math/pynac/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/pynac/default.nix b/pkgs/applications/science/math/pynac/default.nix
+index 05c0c0e8ec62..4022383dbc7d 100644
+--- a/pkgs/applications/science/math/pynac/default.nix
++++ b/pkgs/applications/science/math/pynac/default.nix
+@@ -9,14 +9,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.25";
++  version = "0.7.26";
+   pname = "pynac";
+ 
+   src = fetchFromGitHub {
+     owner = "pynac";
+     repo = "pynac";
+     rev = "pynac-${version}";
+-    sha256 = "0nnifvg6kzx0lq6gz7znind8g30v3d2pjfwgsdiks3vv9kv9nbj3";
++    sha256 = "09d2p74x1arkydlxy6pw4p4byi7r8q7f29w373h4d8a215kadc6d";
+   };
+ 
+   buildInputs = [
