@@ -1,15 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtbase depends on mariadb-server
-Date: Mon, 23 Sep 2019 01:23:24 +0000
-Message-ID: <69257.c533937166@nixpkgs.nixlore.dev>
-In-Reply-To: <69257@nixpkgs.nixlore.dev>
-References: <69257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-vendor: drop
+Date: Mon, 23 Sep 2019 01:23:33 +0000
+Message-ID: <69274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69257#issuecomment-533937166
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69274
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still building to confirm, but something like b128dc0fb6c29c43d7b30a7ad16d0997ffc8af30 might do the trick?
+Cargo 1.37 imported `cargo-vendor` as built-in command [1]
+
+[1] https://github.com/rust-lang/cargo/pull/6869
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69274
+base-commit: ad22b9084df5c8f436f1b7b17e80e21e24d8ab4b
