@@ -1,39 +1,20 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "romanz" <romanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pynac: 0.7.25 -> 0.7.26
-Date: Mon, 23 Sep 2019 20:10:18 +0000
-Message-ID: <69322.patch.995a728684f1@nixpkgs.nixlore.dev>
-In-Reply-To: <69322@nixpkgs.nixlore.dev>
-References: <69322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add ledger_agent, trezor_agent and keepkey_agent packages
+Date: Mon, 23 Sep 2019 20:27:45 +0000
+Message-ID: <69153.c534270460@nixpkgs.nixlore.dev>
+In-Reply-To: <69153@nixpkgs.nixlore.dev>
+References: <69153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69322/commits/995a728684f13c3e69b6b13e9bb5cf3910fc534b
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69153#issuecomment-534270460
+X-GitHub-Login: romanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/pynac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> cc @romanz, would it be possible to publish the latest release to pypi.org as well?
 
-diff --git a/pkgs/applications/science/math/pynac/default.nix b/pkgs/applications/science/math/pynac/default.nix
-index 05c0c0e8ec62..4022383dbc7d 100644
---- a/pkgs/applications/science/math/pynac/default.nix
-+++ b/pkgs/applications/science/math/pynac/default.nix
-@@ -9,14 +9,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.7.25";
-+  version = "0.7.26";
-   pname = "pynac";
- 
-   src = fetchFromGitHub {
-     owner = "pynac";
-     repo = "pynac";
-     rev = "pynac-${version}";
--    sha256 = "0nnifvg6kzx0lq6gz7znind8g30v3d2pjfwgsdiks3vv9kv9nbj3";
-+    sha256 = "09d2p74x1arkydlxy6pw4p4byi7r8q7f29w373h4d8a215kadc6d";
-   };
- 
-   buildInputs = [
+The latest versions of specific agents' packages should be on PyPI, albeit under different versions than the `libagent` package (which contains the common library code).
+For example, https://pypi.org/project/trezor-agent/ has 0.10.0 - which is the latest TREZOR agent release (see [agents/trezor/setup.py](https://github.com/romanz/trezor-agent/blob/513b1259c4d7aca5f88cd958edc11828d0712f1b/agents/trezor/setup.py#L6)).
+
+Please let me know if I can fix the versioning to be more consistent and easier to follow :)
