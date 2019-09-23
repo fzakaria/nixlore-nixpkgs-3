@@ -1,27 +1,39 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] iosevka: Simplify custom build process
-Date: Mon, 23 Sep 2019 19:52:24 +0000
-Message-ID: <69219.rc327299035@nixpkgs.nixlore.dev>
-In-Reply-To: <69219.rc326912605@nixpkgs.nixlore.dev>
-References: <69219@nixpkgs.nixlore.dev> <69219.rc326912605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services.emacs: fx: do not set EDITOR = [ ]
+Date: Mon, 23 Sep 2019 19:54:07 +0000
+Message-ID: <69318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69219#discussion_r327299035
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69318
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-> @@ -1,83 +1,60 @@
-> [...]
-> -  fetchFromGitHub, fetchurl,
-> -  nodejs, ttfautohint-nox, otfcc,
-> +{ stdenv, lib, pkgs
-> +, nodejs, remarshal, ttfautohint-nox, otfcc
->  
-> -  # Custom font set options.
-> -  # See https://github.com/be5invis/Iosevka#build-your-own-style
-> -  design ? [], upright ? [], italic ? [], oblique ? [],
+reverts a slip in cc125810cb4f305c5bcee937648ff3704f13c472 commit
 
-@ttuegel do you still have a problem with this? I could add something like this to the header comment to make things clearer
+###### Motivation for this change
+
+This is my first PR to the modules, so please be merciless.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69318
+base-commit: da90a46591cb590886892928bae598cb0a41a2a6
