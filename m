@@ -1,15 +1,24 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radeon-profile: 20170714 -> 20190903 [19.09 backport]
-Date: Mon, 23 Sep 2019 13:21:48 +0000
-Message-ID: <69249.merged.1569244908@nixpkgs.nixlore.dev>
-In-Reply-To: <69249@nixpkgs.nixlore.dev>
-References: <69249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: 1.3.0 -> 1.11.1
+Date: Mon, 23 Sep 2019 13:22:50 +0000
+Message-ID: <69279.rc327110625@nixpkgs.nixlore.dev>
+In-Reply-To: <69279.patch.a2ea9714f19d@nixpkgs.nixlore.dev>
+References: <69279@nixpkgs.nixlore.dev> <69279.patch.a2ea9714f19d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69249
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69279#discussion_r327110625
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as dc8111b85db6e40c684d61abf5977d0459cd3cd0.
+> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+> @@ -76,6 +76,11 @@ in stdenv.mkDerivation (fBuildAttrs // {
+>        # For example, in Tensorflow-gpu build:
+>        # platforms -> NIX_BUILD_TOP/tmp/install/35282f5123611afa742331368e9ae529/_embedded_binaries/platforms
+>        find $bazelOut/external -maxdepth 1 -type l | while read symlink; do
+> +        # There is a top level symlink that points to the source directory, we need to keep that
+> +        target="$(readlink "$symlink")"
+> +        if [[ "$target" == "$NIX_BUILD_TOP/source" ]]; then
+
+Not all projects have `source` directory. Interesting that it's needed, maybe we need to filter `/tmp` symlinks instead?
