@@ -1,22 +1,17 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitlab: Add gnutar and gzip to gitlab-sidekiq's path
-Date: Mon, 23 Sep 2019 04:40:33 +0000
-Message-ID: <68908.rc326947331@nixpkgs.nixlore.dev>
-In-Reply-To: <68908.rc324728345@nixpkgs.nixlore.dev>
-References: <68908@nixpkgs.nixlore.dev> <68908.rc324728345@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2019 04:40:45 +0000
+Message-ID: <68908.r291561600@nixpkgs.nixlore.dev>
+In-Reply-To: <68908@nixpkgs.nixlore.dev>
+References: <68908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68908#discussion_r326947331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68908#pullrequestreview-291561600
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -673,6 +673,8 @@ in {
->          openssh
->          nodejs
->          gnupg
-> +        gnutar
+Approved.
 
-Yes, thanks!
+Reviewed-by: flokli <flokli@users.noreply.github.com>
