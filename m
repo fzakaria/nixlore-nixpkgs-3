@@ -1,59 +1,37 @@
-From: "hauleth" <hauleth@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No local socket support in Erlang
-Date: Mon, 23 Sep 2019 13:47:43 +0000
-Message-ID: <69298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyperv-daemons: fix binary location to stop error log spam
+Date: Mon, 23 Sep 2019 13:51:43 +0000
+Message-ID: <69299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69298
-X-GitHub-Login: hauleth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69299
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+###### Motivation for this change
 
-OTP built with Nix on non-NixOS machines do not support Unix sockets in `socket` module. Tested on macOS and Fedora.
+Due to incorrect paths, we get a lot of log spam - this fixes that.
 
-## Reproduction
+###### Things done
 
-```
-$ nix-shell -p erlang --run "erl -eval 'io:format(\"~p~n\",[socket:supports(local)]),init:stop().'"
-Eshell V10.4.3  (abort with ^G)
-false
-1> 
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-## Expected
+###### Notify maintainers
 
-```
-$ nix-shell -p erlang --run "erl -eval 'io:format(\"~p~n\",[socket:supports(local)]),init:stop().'"
-Eshell V10.4.3  (abort with ^G)
-true
-1> 
-```
-
-## Additional metadata
-
-The check is compile time check whether the `AF_LOCAL` macro is defined. For whatever reason there is, this value seems to be unset when building Erlang.
-
-## Metadata
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.7.0, macOS 10.14.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2.2`
- - channels(hauleth): `"darwin, nixpkgs-20.03pre193309.c4196cca9ac"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/hauleth/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - erlang
-  - erlangR22
-  # and all related Elixir versions
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/69298
+GitHub: https://github.com/NixOS/nixpkgs/pull/69299
+base-commit: 8025787c745694552ad24afa8ab69dfb3c00cabb
