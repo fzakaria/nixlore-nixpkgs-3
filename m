@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] mate.mate-panel: 1.22.1 -> 1.22.2
-Date: Mon, 23 Sep 2019 13:15:05 +0000
-Message-ID: <69293.patch.e713dc320337@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] mate.mate-power-manager: 1.22.1 -> 1.22.2
+Date: Mon, 23 Sep 2019 13:15:06 +0000
+Message-ID: <69293.patch.a5dc2603286e@nixpkgs.nixlore.dev>
 In-Reply-To: <69293@nixpkgs.nixlore.dev>
 References: <69293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/e713dc32033722a1c5f70cab0c41e7b9a2188474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/a5dc2603286ebb6ec9454bb5cc44206d483d39d3
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-panel/default.nix | 4 ++--
+ pkgs/desktops/mate/mate-power-manager/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
-index 39d2c1812cbc..db45dc9c4725 100644
---- a/pkgs/desktops/mate/mate-panel/default.nix
-+++ b/pkgs/desktops/mate/mate-panel/default.nix
+diff --git a/pkgs/desktops/mate/mate-power-manager/default.nix b/pkgs/desktops/mate/mate-power-manager/default.nix
+index 6ba6ac205ce1..df7223e22880 100644
+--- a/pkgs/desktops/mate/mate-power-manager/default.nix
++++ b/pkgs/desktops/mate/mate-power-manager/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "mate-panel";
+   pname = "mate-power-manager";
 -  version = "1.22.1";
 +  version = "1.22.2";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0pb9dpgsfjp6gsldg4ad2jz23xdvjfarmz4cjwkpakygkq5i6dma";
-+    sha256 = "1sm0fniywcxg8rbakhhc37bamwq1x3jqqyaqcvqwxvm6jg1hc97y";
+-    sha256 = "06vs2w44l1s25j0mifkid02yncw0nvdxw8r4pp2jm18kxan4frms";
++    sha256 = "12pnj7y01k1fhfhswxmf6q9yyb0772am5anm338hzfhjp0lcxlbn";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [
