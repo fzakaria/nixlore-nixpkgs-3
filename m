@@ -1,41 +1,63 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualboxGuestAdditions: Fix clipboard integration.
-Date: Mon, 23 Sep 2019 16:20:10 +0000
-Message-ID: <69306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualboxGuestAdditions: Fix clipboard integration.
+Date: Mon, 23 Sep 2019 16:20:11 +0000
+Message-ID: <69306.patch.7dcef37ef8e1@nixpkgs.nixlore.dev>
+In-Reply-To: <69306@nixpkgs.nixlore.dev>
+References: <69306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69306/commits/7dcef37ef8e1551abbcfe4e926c38aa9cb91b6f3
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`VBoxClient` needs a `RUNPATH` entry to dlopen libXfixes successfully. Otherwise `VBoxClient --clipboard` just exits silently.
+VBoxClient needs a RUNPATH entry to dlopen libXfixes successfully.
 
-Theoretically it would be possible to test this and other integration features in the automated tests, but it would need quite some setup because currently the tests don't even try a graphical guest and I don't see a readily available mechanism to execute commands in the VirtualBox guest.
-
-###### Motivation for this change
-
-Make clipboard integration work (https://github.com/NixOS/nixpkgs/issues/65542).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Fixes https://github.com/NixOS/nixpkgs/issues/65542
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69306
-base-commit: bc2b3ea358de23ea09b6becf59c6e72b5880bc2a
+ .../virtualbox/guest-additions/default.nix    | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+index ad860b07bdf6..08b6fa63e84c 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+@@ -12,9 +12,16 @@ let
+   # It's likely to work again in some future update.
+   xserverABI = let abi = xserverVListFunc 0 + xserverVListFunc 1;
+     in if abi == "119" || abi == "120" then "118" else abi;
+-in
+ 
+-stdenv.mkDerivation {
++  # Specifies how to patch binaries to make sure that libraries loaded using
++  # dlopen are found. We grep binaries for specific library names and patch
++  # RUNPATH in matching binaries to contain the needed library paths.
++  dlopenLibs = [
++    { name = "libdbus-1.so"; pkg = dbus; }
++    { name = "libXfixes.so"; pkg = xorg.libXfixes; }
++  ];
++
++in stdenv.mkDerivation {
+   name = "VirtualBox-GuestAdditions-${version}-${kernel.version}";
+ 
+   src = fetchurl {
+@@ -134,13 +141,13 @@ stdenv.mkDerivation {
+   # Stripping breaks these binaries for some reason.
+   dontStrip = true;
+ 
+-  # Some code dlopen() libdbus, patch RUNPATH in fixupPhase so it isn't stripped.
+-  postFixup = ''
+-    for i in $(grep -F libdbus-1.so -l -r $out/{lib,bin}); do
++  # Patch RUNPATH according to dlopenLibs (see the comment there).
++  postFixup = lib.concatMapStrings (library: ''
++    for i in $(grep -F ${lib.escapeShellArg library.name} -l -r $out/{lib,bin}); do
+       origRpath=$(patchelf --print-rpath "$i")
+-      patchelf --set-rpath "$origRpath:${lib.makeLibraryPath [ dbus ]}" "$i"
++      patchelf --set-rpath "$origRpath:${lib.makeLibraryPath [ library.pkg ]}" "$i"
+     done
+-  '';
++  '') dlopenLibs;
+ 
+   meta = {
+     description = "Guest additions for VirtualBox";
