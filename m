@@ -1,938 +1,645 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] Build gitlab-workhorse with buildGoPackage
-Date: Mon, 23 Sep 2019 21:03:07 +0000
-Message-ID: <69325.patch.2694054d97a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] gitlab-shell
+Date: Mon, 23 Sep 2019 21:03:08 +0000
+Message-ID: <69325.patch.ea370c139666@nixpkgs.nixlore.dev>
 In-Reply-To: <69325@nixpkgs.nixlore.dev>
 References: <69325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69325/commits/2694054d97a9da24fa2af9465836dfbc45e9761b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69325/commits/ea370c139666037d44c52a5eacfc7781684649f9
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gitlab/gitlab-workhorse/default.nix       |   9 +-
- .../gitlab/gitlab-workhorse/deps.nix          | 885 ++++++++++++++++++
- 2 files changed, 891 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/version-management/gitlab/gitlab-workhorse/deps.nix
+ .../gitlab/gitlab-shell/default.nix           |  15 +-
+ .../gitlab/gitlab-shell/rubyEnv/Gemfile       |  12 +
+ .../gitlab/gitlab-shell/rubyEnv/Gemfile.lock  | 109 +++++
+ .../gitlab/gitlab-shell/rubyEnv/gemset.nix    | 451 ++++++++++++++++++
+ 4 files changed, 585 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/Gemfile
+ create mode 100644 pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/Gemfile.lock
+ create mode 100644 pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/gemset.nix
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index f7d6fb8a190e..4bd52e8d14e4 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitLab, git, go }:
-+{ stdenv, fetchFromGitLab, buildGoPackage, git, go }:
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+index e3adf81d3c40..636bbd0ef31a 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+@@ -1,4 +1,15 @@
+-{ stdenv, ruby, bundler, fetchFromGitLab, go }:
++{ stdenv, ruby, bundlerEnv, rubocop, rake, fetchFromGitLab, go }:
++
++let
++  rubyEnv = bundlerEnv rec {
++    name = "gitlab-shell-env";
++    inherit ruby;
++    gemdir = ./rubyEnv;
++    groups = [
++      "default" "test"
++    ];
++  };
++in
  
--stdenv.mkDerivation rec {
-+buildGoPackage rec {
-   pname = "gitlab-workhorse";
- 
-   version = "8.10.0";
-@@ -12,9 +12,12 @@ stdenv.mkDerivation rec {
-     sha256 = "11cfhh48dga5ghfcijb68gbx0nfr5bs3vvp2j1gam9ac37fpvk0x";
+ stdenv.mkDerivation rec {
+   version = "10.0.0";
+@@ -11,7 +22,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0n1llkb0jrqxm10l9wqmqxjycydqphgz0chbbf395d8pywyz826x";
    };
  
-+  goPackagePath= "gitlab.com/gitlab-org/";
-+  goDeps = ./deps.nix;
-+
-   buildInputs = [ git go ];
+-  buildInputs = [ ruby bundler go ];
++  buildInputs = [ rubyEnv rubyEnv.wrappedRuby rubyEnv.bundler go rubocop ];
  
--  makeFlags = [ "PREFIX=$(out)" "VERSION=${version}" "GOCACHE=$(TMPDIR)/go-cache" ];
-+  #makeFlags = [ "PREFIX=$(out)" "VERSION=${version}" "GOCACHE=$(TMPDIR)/go-cache" ];
+   patches = [ ./remove-hardcoded-locations.patch ];
  
-   meta = with stdenv.lib; {
-     homepage = http://www.gitlab.com/;
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/deps.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/deps.nix
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/Gemfile b/pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/Gemfile
 new file mode 100644
-index 000000000000..ec47945fe21a
+index 000000000000..cabe4079df19
 --- /dev/null
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/deps.nix
-@@ -0,0 +1,885 @@
-+# file generated from go.mod using vgo2nix (https://github.com/adisbladis/vgo2nix)
-+[
-+  {
-+    goPackagePath = "cloud.google.com/go";
-+    fetch = {
-+      type = "git";
-+      url = "https://code.googlesource.com/gocloud";
-+      rev = "v0.26.0";
-+      sha256 = "149v3ci17g6wd2pm18mzcncq5qpl9hwdjnz3rlbn5rfidyn46la1";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/BurntSushi/toml";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/BurntSushi/toml";
-+      rev = "v0.3.1";
-+      sha256 = "1fjdwwfzyzllgiwydknf1pwjvy49qxfsczqx5gz3y0izs7as99j6";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/FZambia/sentinel";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/FZambia/sentinel";
-+      rev = "v1.0.0";
-+      sha256 = "14cfngdy0n5rg7nrvxg1ydcjd18v0s8h33jx9wkln5ms0d59kfly";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/alecthomas/template";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/alecthomas/template";
-+      rev = "a0175ee3bccc";
-+      sha256 = "0qjgvvh26vk1cyfq9fadyhfgdj36f1iapbmr5xp6zqipldz8ffxj";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/alecthomas/units";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/alecthomas/units";
-+      rev = "2efee857e7cf";
-+      sha256 = "1j65b91qb9sbrml9cpabfrcf07wmgzzghrl7809hjjhrmbzri5bl";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/beorn7/perks";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/beorn7/perks";
-+      rev = "v1.0.0";
-+      sha256 = "1i1nz1f6g55xi2y3aiaz5kqfgvknarbfl4f0sx4nyyb4s7xb1z9x";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/certifi/gocertifi";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/certifi/gocertifi";
-+      rev = "ee1a9a0726d2";
-+      sha256 = "08l6lqaw83pva6fa0aafmhmy1mhb145av21772zfh3ij809a37i4";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/client9/misspell";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/client9/misspell";
-+      rev = "v0.3.4";
-+      sha256 = "1vwf33wsc4la25zk9nylpbp9px3svlmldkm0bha4hp56jws4q9cs";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/client9/reopen";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/client9/reopen";
-+      rev = "v1.0.0";
-+      sha256 = "0f0dpdbmvk7w518c6zjhlmp65y55vvx47x4lq9pgzvcbsvjsf18s";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/cloudflare/tableflip";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/cloudflare/tableflip";
-+      rev = "8392f1641731";
-+      sha256 = "0by5hk8s0bhhl3kiw658p5g53zvc61k4q2wxnh1w64p5ghd1rfn8";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/codahale/hdrhistogram";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/codahale/hdrhistogram";
-+      rev = "3a0bb77429bd";
-+      sha256 = "1zampgfjbxy192cbwdi7g86l1idxaam96d834wncnpfdwgh5kl57";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/davecgh/go-spew";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/davecgh/go-spew";
-+      rev = "v1.1.1";
-+      sha256 = "0hka6hmyvp701adzag2g26cxdj47g21x6jz4sc6jjz1mn59d474y";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/dgrijalva/jwt-go";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/dgrijalva/jwt-go";
-+      rev = "v3.2.0";
-+      sha256 = "08m27vlms74pfy5z79w67f9lk9zkx6a9jd68k3c4msxy75ry36mp";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/fsnotify/fsnotify";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/fsnotify/fsnotify";
-+      rev = "v1.4.7";
-+      sha256 = "07va9crci0ijlivbb7q57d2rz9h27zgn2fsm60spjsqpdbvyrx4g";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/getsentry/raven-go";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/getsentry/raven-go";
-+      rev = "v0.1.2";
-+      sha256 = "1dl80kar4lzdcfl3w6jssi1ld6bv0rmx6sp6bz6rzysfr9ilm02z";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/go-kit/kit";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/go-kit/kit";
-+      rev = "v0.8.0";
-+      sha256 = "1rcywbc2pvab06qyf8pc2rdfjv7r6kxdv2v4wnpqnjhz225wqvc0";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/go-logfmt/logfmt";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/go-logfmt/logfmt";
-+      rev = "v0.3.0";
-+      sha256 = "1gkgh3k5w1xwb2qbjq52p6azq3h1c1rr6pfwjlwj1zrijpzn2xb9";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/go-stack/stack";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/go-stack/stack";
-+      rev = "v1.8.0";
-+      sha256 = "0wk25751ryyvxclyp8jdk5c3ar0cmfr8lrjb66qbg4808x66b96v";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/gogo/protobuf";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/gogo/protobuf";
-+      rev = "v1.1.1";
-+      sha256 = "1525pq7r6h3s8dncvq8gxi893p2nq8dxpzvq0nfl5b4p6mq0v1c2";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/golang/gddo";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/golang/gddo";
-+      rev = "af0f2af80721";
-+      sha256 = "0ja0xwgg31i2fyqn0b9sf1rjsqkw34kwrr0k0iczzn19mhhc3m7j";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/golang/glog";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/golang/glog";
-+      rev = "23def4e6c14b";
-+      sha256 = "0jb2834rw5sykfr937fxi8hxi2zy80sj2bdn9b3jb4b26ksqng30";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/golang/lint";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/golang/lint";
-+      rev = "06c8688daad7";
-+      sha256 = "0xi94dwvz50a66bq1hp9fyqkym5mcpdxdb1hrfvicldgjf37lc47";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/golang/mock";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/golang/mock";
-+      rev = "v1.1.1";
-+      sha256 = "0ap8wb6pdl6ccmdb43advjll2ly4sz26wsc3axw0hbrjrybybzgy";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/golang/protobuf";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/golang/protobuf";
-+      rev = "v1.3.1";
-+      sha256 = "15am4s4646qy6iv0g3kkqq52rzykqjhm4bf08dk0fy2r58knpsyl";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/gomodule/redigo";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/gomodule/redigo";
-+      rev = "v2.0.0";
-+      sha256 = "1kg7s8027b4g1sfw0v3nh30c15j407kv684s53gg281r807dnfpk";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/google/go-cmp";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/google/go-cmp";
-+      rev = "v0.3.1";
-+      sha256 = "1caw49i0plkjxir7kdf5qhwls3krqwfmi7g4h392rdfwi3kfahx1";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/google/renameio";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/google/renameio";
-+      rev = "v0.1.0";
-+      sha256 = "1ki2x5a9nrj17sn092d6n4zr29lfg5ydv4xz5cp58z6cw8ip43jx";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/google/uuid";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/google/uuid";
-+      rev = "v1.1.1";
-+      sha256 = "0hfxcf9frkb57k6q0rdkrmnfs78ms21r1qfk9fhlqga2yh5xg8zb";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/gopherjs/gopherjs";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/gopherjs/gopherjs";
-+      rev = "0766667cb4d1";
-+      sha256 = "13pfc9sxiwjky2lm1xb3i3lcisn8p6mgjk2d927l7r92ysph8dmw";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/gorilla/websocket";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/gorilla/websocket";
-+      rev = "v1.4.0";
-+      sha256 = "00i4vb31nsfkzzk7swvx3i75r2d960js3dri1875vypk3v2s0pzk";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/grpc-ecosystem/go-grpc-middleware";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/grpc-ecosystem/go-grpc-middleware";
-+      rev = "v1.0.0";
-+      sha256 = "0lwgxih021xfhfb1xb9la5f98bpgpaiz63sbllx77qwwl2rmhrsp";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/grpc-ecosystem/go-grpc-prometheus";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/grpc-ecosystem/go-grpc-prometheus";
-+      rev = "v1.2.0";
-+      sha256 = "1lzk54h7np32b3acidg1ggbn8ppbnns0m71gcg9d1qkkdh8zrijl";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/hpcloud/tail";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/hpcloud/tail";
-+      rev = "v1.0.0";
-+      sha256 = "1njpzc0pi1acg5zx9y6vj9xi6ksbsc5d387rd6904hy6rh2m6kn0";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/jfbus/httprs";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/jfbus/httprs";
-+      rev = "b0af8319bb15";
-+      sha256 = "05cg9a27i9g92n3bivqrrqznccl5lfadlk97sp9izmd368dl5qvc";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/jpillora/backoff";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/jpillora/backoff";
-+      rev = "8eab2debe79d";
-+      sha256 = "1m5z0703094vhbbmp6s7n6kk7ci5s1pfjq466mz14zp8d1w0yn3x";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/json-iterator/go";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/json-iterator/go";
-+      rev = "v1.1.6";
-+      sha256 = "08caswxvdn7nvaqyj5kyny6ghpygandlbw9vxdj7l5vkp7q0s43r";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/jtolds/gls";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/jtolds/gls";
-+      rev = "v4.20.0";
-+      sha256 = "1k7xd2q2ysv2xsh373qs801v6f359240kx0vrl0ydh7731lngvk6";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/julienschmidt/httprouter";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/julienschmidt/httprouter";
-+      rev = "v1.2.0";
-+      sha256 = "1k8bylc9s4vpvf5xhqh9h246dl1snxrzzz0614zz88cdh8yzs666";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/kelseyhightower/envconfig";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/kelseyhightower/envconfig";
-+      rev = "v1.3.0";
-+      sha256 = "1zcq480ig7wbg4378qcfxznp2gzqmk7x6rbxizflvg9v2f376vrw";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/kisielk/gotool";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/kisielk/gotool";
-+      rev = "v1.0.0";
-+      sha256 = "14af2pa0ssyp8bp2mvdw184s5wcysk6akil3wzxmr05wwy951iwn";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/konsorten/go-windows-terminal-sequences";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/konsorten/go-windows-terminal-sequences";
-+      rev = "v1.0.2";
-+      sha256 = "09mn209ika7ciy87xf2x31dq5fnqw39jidgaljvmqxwk7ff1hnx7";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/kr/logfmt";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/kr/logfmt";
-+      rev = "b84e30acd515";
-+      sha256 = "02ldzxgznrfdzvghfraslhgp19la1fczcbzh7wm2zdc6lmpd1qq9";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/kr/pretty";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/kr/pretty";
-+      rev = "v0.1.0";
-+      sha256 = "18m4pwg2abd0j9cn5v3k2ksk9ig4vlwxmlw9rrglanziv9l967qp";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/kr/pty";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/kr/pty";
-+      rev = "v1.1.1";
-+      sha256 = "0383f0mb9kqjvncqrfpidsf8y6ns5zlrc91c6a74xpyxjwvzl2y6";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/kr/text";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/kr/text";
-+      rev = "v0.1.0";
-+      sha256 = "1gm5bsl01apvc84bw06hasawyqm4q84vx1pm32wr9jnd7a8vjgj1";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/libgit2/git2go";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/libgit2/git2go";
-+      rev = "ecaeb7a21d47";
-+      sha256 = "1sh30jnzjag7ddhr4if65j8vpcpj4rw93sf1g033jf91flrzyx23";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/lightstep/lightstep-tracer-go";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/lightstep/lightstep-tracer-go";
-+      rev = "v0.15.6";
-+      sha256 = "0g5bh3xdrsz30npk79h5ia340xyw97424xfrfzv3acqw3qg2sqn8";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/matttproud/golang_protobuf_extensions";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/matttproud/golang_protobuf_extensions";
-+      rev = "v1.0.1";
-+      sha256 = "1d0c1isd2lk9pnfq2nk0aih356j30k3h1gi2w0ixsivi5csl7jya";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/mitchellh/copystructure";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/mitchellh/copystructure";
-+      rev = "v1.0.0";
-+      sha256 = "05njg92w1088v4yl0js0zdrpfq6k37i9j14mxkr3p90p5yd9rrrr";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/mitchellh/reflectwalk";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/mitchellh/reflectwalk";
-+      rev = "v1.0.0";
-+      sha256 = "0wzkp0fdx22n8f7y9y37dgmnlrlfsv9zjdb48cbx7rsqsbnny7l0";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/modern-go/concurrent";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/modern-go/concurrent";
-+      rev = "bacd9c7ef1dd";
-+      sha256 = "0s0fxccsyb8icjmiym5k7prcqx36hvgdwl588y0491gi18k5i4zs";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/modern-go/reflect2";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/modern-go/reflect2";
-+      rev = "v1.0.1";
-+      sha256 = "06a3sablw53n1dqqbr2f53jyksbxdmmk8axaas4yvnhyfi55k4lf";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/mwitkow/go-conntrack";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/mwitkow/go-conntrack";
-+      rev = "cc309e4a2223";
-+      sha256 = "0nbrnpk7bkmqg9mzwsxlm0y8m7s9qd9phr1q30qlx2qmdmz7c1mf";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/onsi/ginkgo";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/onsi/ginkgo";
-+      rev = "v1.7.0";
-+      sha256 = "14wgpdrvpc35rdz3859bz53sc1g4vpr1fysy15wy3ff9gmqs14yg";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/onsi/gomega";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/onsi/gomega";
-+      rev = "v1.4.3";
-+      sha256 = "1c8rqg5i2hz3snmq7s41yar1zjnzilb0fyiyhkg83v97afcfx79v";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/opentracing/opentracing-go";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/opentracing/opentracing-go";
-+      rev = "v1.0.2";
-+      sha256 = "0i0ghg94dg8lk05mw5n23983wq04yjvkjmdkc9z5y1f3508938h9";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/philhofer/fwd";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/philhofer/fwd";
-+      rev = "v1.0.0";
-+      sha256 = "1pg84khadh79v42y8sjsdgfb54vw2kzv7hpapxkifgj0yvcp30g2";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/pkg/errors";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/pkg/errors";
-+      rev = "v0.8.0";
-+      sha256 = "001i6n71ghp2l6kdl3qq1v2vmghcz3kicv9a5wgcihrzigm75pp5";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/pmezard/go-difflib";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/pmezard/go-difflib";
-+      rev = "v1.0.0";
-+      sha256 = "0c1cn55m4rypmscgf0rrb88pn58j3ysvc2d0432dp3c6fqg6cnzw";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/prometheus/client_golang";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/prometheus/client_golang";
-+      rev = "v1.0.0";
-+      sha256 = "1f03ndyi3jq7zdxinnvzimz3s4z2374r6dikkc8i42xzb6d1bli6";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/prometheus/client_model";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/prometheus/client_model";
-+      rev = "fd36f4220a90";
-+      sha256 = "1bs5d72k361llflgl94c22n0w53j30rsfh84smgk8mbjbcmjsaa5";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/prometheus/common";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/prometheus/common";
-+      rev = "v0.4.1";
-+      sha256 = "0sf4sjdckblz1hqdfvripk3zyp8xq89w7q75kbsyg4c078af896s";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/prometheus/procfs";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/prometheus/procfs";
-+      rev = "v0.0.2";
-+      sha256 = "0s7pvs7fgnfpmym3cd0k219av321h9sf3yvdlnn3qy0ps280lg7k";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/rafaeljusto/redigomock";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/rafaeljusto/redigomock";
-+      rev = "257e089e14a1";
-+      sha256 = "1k572vsda7q5l42s1kn5bjkfb30jshsbc96dz4cnghg43qylyd6h";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/rogpeppe/go-internal";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/rogpeppe/go-internal";
-+      rev = "v1.3.0";
-+      sha256 = "0mcdh1licgnnahwml9y2iq6xy5x9xmjw5frcnds2s3wpjyqrl216";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/sebest/xff";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/sebest/xff";
-+      rev = "6c115e0ffa35";
-+      sha256 = "0l11d8mc870vxzgi74cc9dqr7kgxjmbfkfi53gc30rsyx877jx4h";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/sirupsen/logrus";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/sirupsen/logrus";
-+      rev = "v1.3.0";
-+      sha256 = "0ib7k8cwxn53dyxd3af1g81z018n77n6q64pm4miznirf7c2c9gk";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/smartystreets/assertions";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/smartystreets/assertions";
-+      rev = "b2de0cb4f26d";
-+      sha256 = "1i7ldgavgl35c7gk25p7bvdr282ckng090zr4ch9mk1705akx09y";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/smartystreets/goconvey";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/smartystreets/goconvey";
-+      rev = "505e41936337";
-+      sha256 = "07zjxwszayal88z1j2bwnqrsa32vg8l4nivks5yfr9j8xfsw7n6m";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/stretchr/objx";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/stretchr/objx";
-+      rev = "v0.1.1";
-+      sha256 = "0iph0qmpyqg4kwv8jsx6a56a7hhqq8swrazv40ycxk9rzr0s8yls";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/stretchr/testify";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/stretchr/testify";
-+      rev = "v1.3.0";
-+      sha256 = "0wjchp2c8xbgcbbq32w3kvblk6q6yn533g78nxl6iskq6y95lxsy";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/tinylib/msgp";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/tinylib/msgp";
-+      rev = "v1.1.0";
-+      sha256 = "08ha23sn14071ywrgxlyj7r523vzdwx1i83dcp1mqa830glgqaff";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/uber-go/atomic";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/uber-go/atomic";
-+      rev = "v1.3.2";
-+      sha256 = "11pzvjys5ddjjgrv94pgk9pnip9yyb54z7idf33zk7p7xylpnsv6";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/uber/jaeger-client-go";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/uber/jaeger-client-go";
-+      rev = "v2.15.0";
-+      sha256 = "1qvqkf20dp5fyfg7qd3jc29q1yv0qjz2mkxa02j1v3n8ka134rff";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/uber/jaeger-lib";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/uber/jaeger-lib";
-+      rev = "v1.5.0";
-+      sha256 = "113fwpn80ylx970w8h7nfqnhh18dpx1jadbk7rbr8k68q4di4y0q";
-+    };
-+  }
-+  {
-+    goPackagePath = "gitlab.com/gitlab-org/gitaly";
-+    fetch = {
-+      type = "git";
-+      url = "https://gitlab.com/gitlab-org/gitaly.git";
-+      rev = "v1.57.0";
-+      sha256 = "0mgawp5afcv9s4y8fq3mc4dn6hhdg1shbns8vmjwklh9bia988cy";
-+    };
-+  }
-+  {
-+    goPackagePath = "gitlab.com/gitlab-org/labkit";
-+    fetch = {
-+      type = "git";
-+      url = "https://gitlab.com/gitlab-org/labkit.git";
-+      rev = "905271af7abb";
-+      sha256 = "144w5dikd82wz53drml9khlx39pmp6kgqccc5c0xfzpijbj7krbd";
-+    };
-+  }
-+  {
-+    goPackagePath = "go.uber.org/atomic";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/uber-go/atomic";
-+      rev = "v1.3.2";
-+      sha256 = "11pzvjys5ddjjgrv94pgk9pnip9yyb54z7idf33zk7p7xylpnsv6";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/crypto";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/crypto";
-+      rev = "20be4c3c3ed5";
-+      sha256 = "1ph7y8v30hc95h1dwr7vrhg1nzs47a261qin6zg8mhf12g5k2lxb";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/lint";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/lint";
-+      rev = "06c8688daad7";
-+      sha256 = "0xi94dwvz50a66bq1hp9fyqkym5mcpdxdb1hrfvicldgjf37lc47";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/mod";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/mod";
-+      rev = "4bf6d317e70e";
-+      sha256 = "19lg1ly3j31anx92p0hynic1gjk417wwxphfdrb2cq1c19kj3r17";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/net";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/net";
-+      rev = "d28f0bde5980";
-+      sha256 = "18xj31h70m7xxb7gc86n9i21w6d7djbjz67zfaljm4jqskz6hxkf";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/oauth2";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/oauth2";
-+      rev = "d2e6202438be";
-+      sha256 = "0wbn75fd10485nb93bm4kqldqifdim5xqy4v7r5sdvimvf3fyhn7";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/sync";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/sync";
-+      rev = "112230192c58";
-+      sha256 = "05i2k43j2d0llq768hg5pf3hb2yhfzp9la1w5wp0rsnnzblr0lfn";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/sys";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/sys";
-+      rev = "953cdadca894";
-+      sha256 = "0gkha4whk8xkcv3isigbs250akag99isxnd3v9xmy0kl3g88hxy1";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/text";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/text";
-+      rev = "v0.3.0";
-+      sha256 = "0r6x6zjzhr8ksqlpiwm5gdd7s209kwk5p4lw54xjvz10cs3qlq19";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/tools";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/tools";
-+      rev = "6e04913cbbac";
-+      sha256 = "1314j8r4cp69a12nqdaljd06r6hmh3b1v4xyrz8prw6gx5jg7h3q";
-+    };
-+  }
-+  {
-+    goPackagePath = "google.golang.org/appengine";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/golang/appengine";
-+      rev = "v1.1.0";
-+      sha256 = "1pz202zszg8f35dk5pfhwgcdi3r6dx1l4yk6x6ly7nb4j45zi96x";
-+    };
-+  }
-+  {
-+    goPackagePath = "google.golang.org/genproto";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/google/go-genproto";
-+      rev = "bd91e49a0898";
-+      sha256 = "1f5q04h03q6fksbfkhz13ai5849rkkb8xrmmi7cxs4lzsi6ixkg8";
-+    };
-+  }
-+  {
-+    goPackagePath = "google.golang.org/grpc";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/grpc/grpc-go";
-+      rev = "v1.16.0";
-+      sha256 = "0a9xl6c5j7lvsb4q6ry5p892rjm86p47d4f8xrf0r8lxblf79qbg";
-+    };
-+  }
-+  {
-+    goPackagePath = "gopkg.in/DataDog/dd-trace-go.v1";
-+    fetch = {
-+      type = "git";
-+      url = "https://gopkg.in/DataDog/dd-trace-go.v1";
-+      rev = "v1.7.0";
-+      sha256 = "0j45skiiayfsaw8id4g20k51zfr0raj47a03q2icka5xrh3qj6yq";
-+    };
-+  }
-+  {
-+    goPackagePath = "gopkg.in/alecthomas/kingpin.v2";
-+    fetch = {
-+      type = "git";
-+      url = "https://gopkg.in/alecthomas/kingpin.v2";
-+      rev = "v2.2.6";
-+      sha256 = "0mndnv3hdngr3bxp7yxfd47cas4prv98sqw534mx7vp38gd88n5r";
-+    };
-+  }
-+  {
-+    goPackagePath = "gopkg.in/check.v1";
-+    fetch = {
-+      type = "git";
-+      url = "https://gopkg.in/check.v1";
-+      rev = "788fd7840127";
-+      sha256 = "0v3bim0j375z81zrpr5qv42knqs0y2qv2vkjiqi5axvb78slki1a";
-+    };
-+  }
-+  {
-+    goPackagePath = "gopkg.in/errgo.v2";
-+    fetch = {
-+      type = "git";
-+      url = "https://gopkg.in/errgo.v2";
-+      rev = "v2.1.0";
-+      sha256 = "065mbihiy7q67wnql0bzl9y1kkvck5ivra68254zbih52jxwrgr2";
-+    };
-+  }
-+  {
-+    goPackagePath = "gopkg.in/fsnotify.v1";
-+    fetch = {
-+      type = "git";
-+      url = "https://gopkg.in/fsnotify.v1";
-+      rev = "v1.4.7";
-+      sha256 = "07va9crci0ijlivbb7q57d2rz9h27zgn2fsm60spjsqpdbvyrx4g";
-+    };
-+  }
-+  {
-+    goPackagePath = "gopkg.in/tomb.v1";
-+    fetch = {
-+      type = "git";
-+      url = "https://gopkg.in/tomb.v1";
-+      rev = "dd632973f1e7";
-+      sha256 = "1lqmq1ag7s4b3gc3ddvr792c5xb5k6sfn0cchr3i2s7f1c231zjv";
-+    };
-+  }
-+  {
-+    goPackagePath = "gopkg.in/yaml.v2";
-+    fetch = {
-+      type = "git";
-+      url = "https://gopkg.in/yaml.v2";
-+      rev = "v2.2.2";
-+      sha256 = "01wj12jzsdqlnidpyjssmj0r4yavlqy7dwrg7adqd8dicjc4ncsa";
-+    };
-+  }
-+  {
-+    goPackagePath = "honnef.co/go/tools";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/dominikh/go-tools";
-+      rev = "v0.0.1-2019.2.2";
-+      sha256 = "1vndpwg797z2gw9h9378iq99aqy7nalqx82lgvcsaqnkypdmppnd";
-+    };
-+  }
-+]
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/Gemfile
+@@ -0,0 +1,12 @@
++source 'https://rubygems.org'
++
++group :development, :test do
++  gem 'listen', '~> 0.5.0'
++  gem 'pry', '~> 0.12.2'
++  gem 'rspec', '~> 3.8.0'
++  gem 'rspec-parameterized', '~> 0.4.0'
++  gem 'rubocop', '0.49.1', require: false
++  gem 'simplecov', '~> 0.9.0', require: false
++  gem 'vcr', '~> 4.0.0'
++  gem 'webmock', '~> 3.4.0'
++end
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/Gemfile.lock
+new file mode 100644
+index 000000000000..b178b2c07ad9
+--- /dev/null
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/Gemfile.lock
+@@ -0,0 +1,109 @@
++GEM
++  remote: https://rubygems.org/
++  specs:
++    abstract_type (0.0.7)
++    adamantium (0.2.0)
++      ice_nine (~> 0.11.0)
++      memoizable (~> 0.4.0)
++    addressable (2.5.2)
++      public_suffix (>= 2.0.2, < 4.0)
++    ast (2.4.0)
++    binding_of_caller (0.8.0)
++      debug_inspector (>= 0.0.1)
++    coderay (1.1.2)
++    concord (0.1.5)
++      adamantium (~> 0.2.0)
++      equalizer (~> 0.0.9)
++    crack (0.4.3)
++      safe_yaml (~> 1.0.0)
++    debug_inspector (0.0.3)
++    diff-lcs (1.3)
++    docile (1.1.5)
++    equalizer (0.0.11)
++    hashdiff (0.3.7)
++    ice_nine (0.11.2)
++    listen (0.5.3)
++    memoizable (0.4.2)
++      thread_safe (~> 0.3, >= 0.3.1)
++    method_source (0.9.2)
++    multi_json (1.13.1)
++    parallel (1.12.1)
++    parser (2.5.1.2)
++      ast (~> 2.4.0)
++    powerpack (0.1.2)
++    proc_to_ast (0.1.0)
++      coderay
++      parser
++      unparser
++    procto (0.0.3)
++    pry (0.12.2)
++      coderay (~> 1.1.0)
++      method_source (~> 0.9.0)
++    public_suffix (3.0.3)
++    rainbow (2.2.2)
++      rake
++    rake (12.3.3)
++    rspec (3.8.0)
++      rspec-core (~> 3.8.0)
++      rspec-expectations (~> 3.8.0)
++      rspec-mocks (~> 3.8.0)
++    rspec-core (3.8.0)
++      rspec-support (~> 3.8.0)
++    rspec-expectations (3.8.1)
++      diff-lcs (>= 1.2.0, < 2.0)
++      rspec-support (~> 3.8.0)
++    rspec-mocks (3.8.0)
++      diff-lcs (>= 1.2.0, < 2.0)
++      rspec-support (~> 3.8.0)
++    rspec-parameterized (0.4.0)
++      binding_of_caller
++      parser
++      proc_to_ast
++      rspec (>= 2.13, < 4)
++      unparser
++    rspec-support (3.8.0)
++    rubocop (0.49.1)
++      parallel (~> 1.10)
++      parser (>= 2.3.3.1, < 3.0)
++      powerpack (~> 0.1)
++      rainbow (>= 1.99.1, < 3.0)
++      ruby-progressbar (~> 1.7)
++      unicode-display_width (~> 1.0, >= 1.0.1)
++    ruby-progressbar (1.9.0)
++    safe_yaml (1.0.4)
++    simplecov (0.9.2)
++      docile (~> 1.1.0)
++      multi_json (~> 1.0)
++      simplecov-html (~> 0.9.0)
++    simplecov-html (0.9.0)
++    thread_safe (0.3.6)
++    unicode-display_width (1.4.0)
++    unparser (0.2.8)
++      abstract_type (~> 0.0.7)
++      adamantium (~> 0.2.0)
++      concord (~> 0.1.5)
++      diff-lcs (~> 1.3)
++      equalizer (~> 0.0.9)
++      parser (>= 2.3.1.2, < 2.6)
++      procto (~> 0.0.2)
++    vcr (4.0.0)
++    webmock (3.4.2)
++      addressable (>= 2.3.6)
++      crack (>= 0.3.2)
++      hashdiff
++
++PLATFORMS
++  ruby
++
++DEPENDENCIES
++  listen (~> 0.5.0)
++  pry (~> 0.12.2)
++  rspec (~> 3.8.0)
++  rspec-parameterized (~> 0.4.0)
++  rubocop (= 0.49.1)
++  simplecov (~> 0.9.0)
++  vcr (~> 4.0.0)
++  webmock (~> 3.4.0)
++
++BUNDLED WITH
++   1.16.3
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/gemset.nix b/pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/gemset.nix
+new file mode 100644
+index 000000000000..665c21feb1bd
+--- /dev/null
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/rubyEnv/gemset.nix
+@@ -0,0 +1,451 @@
++{
++  abstract_type = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "09330cmhrc2wmfhdj9zzg82sv6cdhm3qgdkva5ni5xfjril2pf14";
++      type = "gem";
++    };
++    version = "0.0.7";
++  };
++  adamantium = {
++    dependencies = ["ice_nine" "memoizable"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0165r2ikgfwv2rm8dzyijkp74fvg0ni72hpdx8ay2v7cj08dqyak";
++      type = "gem";
++    };
++    version = "0.2.0";
++  };
++  addressable = {
++    dependencies = ["public_suffix"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0viqszpkggqi8hq87pqp0xykhvz60g99nwmkwsb0v45kc2liwxvk";
++      type = "gem";
++    };
++    version = "2.5.2";
++  };
++  ast = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "184ssy3w93nkajlz2c70ifm79jp3j737294kbc5fjw69v1w0n9x7";
++      type = "gem";
++    };
++    version = "2.4.0";
++  };
++  binding_of_caller = {
++    dependencies = ["debug_inspector"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "05syqlks7463zsy1jdfbbdravdhj9hpj5pv2m74blqpv8bq4vv5g";
++      type = "gem";
++    };
++    version = "0.8.0";
++  };
++  coderay = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "15vav4bhcc2x3jmi3izb11l4d9f3xv8hp2fszb7iqmpsccv1pz4y";
++      type = "gem";
++    };
++    version = "1.1.2";
++  };
++  concord = {
++    dependencies = ["adamantium" "equalizer"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1b6cdn0fg4n9gzbdr7zyf4jq40y6h0c0g9cra7wk9hhmsylk91bg";
++      type = "gem";
++    };
++    version = "0.1.5";
++  };
++  crack = {
++    dependencies = ["safe_yaml"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0abb0fvgw00akyik1zxnq7yv391va148151qxdghnzngv66bl62k";
++      type = "gem";
++    };
++    version = "0.4.3";
++  };
++  debug_inspector = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0vxr0xa1mfbkfcrn71n7c4f2dj7la5hvphn904vh20j3x4j5lrx0";
++      type = "gem";
++    };
++    version = "0.0.3";
++  };
++  diff-lcs = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "18w22bjz424gzafv6nzv98h0aqkwz3d9xhm7cbr1wfbyas8zayza";
++      type = "gem";
++    };
++    version = "1.3";
++  };
++  docile = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0m8j31whq7bm5ljgmsrlfkiqvacrw6iz9wq10r3gwrv5785y8gjx";
++      type = "gem";
++    };
++    version = "1.1.5";
++  };
++  equalizer = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1kjmx3fygx8njxfrwcmn7clfhjhb6bvv3scy2lyyi0wqyi3brra4";
++      type = "gem";
++    };
++    version = "0.0.11";
++  };
++  hashdiff = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0yj5l2rw8i8jc725hbcpc4wks0qlaaimr3dpaqamfjkjkxl0hjp9";
++      type = "gem";
++    };
++    version = "0.3.7";
++  };
++  ice_nine = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1nv35qg1rps9fsis28hz2cq2fx1i96795f91q4nmkm934xynll2x";
++      type = "gem";
++    };
++    version = "0.11.2";
++  };
++  listen = {
++    groups = ["development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0inlw7vix61170vjr87h9izhjm5dbby8rbfrf1iryiv7b3kyvkxl";
++      type = "gem";
++    };
++    version = "0.5.3";
++  };
++  memoizable = {
++    dependencies = ["thread_safe"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0v42bvghsvfpzybfazl14qhkrjvx0xlmxz0wwqc960ga1wld5x5c";
++      type = "gem";
++    };
++    version = "0.4.2";
++  };
++  method_source = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1pviwzvdqd90gn6y7illcdd9adapw8fczml933p5vl739dkvl3lq";
++      type = "gem";
++    };
++    version = "0.9.2";
++  };
++  multi_json = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1rl0qy4inf1mp8mybfk56dfga0mvx97zwpmq5xmiwl5r770171nv";
++      type = "gem";
++    };
++    version = "1.13.1";
++  };
++  parallel = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "01hj8v1qnyl5ndrs33g8ld8ibk0rbcqdpkpznr04gkbxd11pqn67";
++      type = "gem";
++    };
++    version = "1.12.1";
++  };
++  parser = {
++    dependencies = ["ast"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1zp89zg7iypncszxsjp8kiccrpbdf728jl449g6cnfkz990fyb5k";
++      type = "gem";
++    };
++    version = "2.5.1.2";
++  };
++  powerpack = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1r51d67wd467rpdfl6x43y84vwm8f5ql9l9m85ak1s2sp3nc5hyv";
++      type = "gem";
++    };
++    version = "0.1.2";
++  };
++  proc_to_ast = {
++    dependencies = ["coderay" "parser" "unparser"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "14c65w48bbzp5lh1cngqd1y25kqvfnq1iy49hlzshl12dsk3z9wj";
++      type = "gem";
++    };
++    version = "0.1.0";
++  };
++  procto = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "13imvg1x50rz3r0yyfbhxwv72lbf7q28qx9l9nfbb91h2n9ch58c";
++      type = "gem";
++    };
++    version = "0.0.3";
++  };
++  pry = {
++    dependencies = ["coderay" "method_source"];
++    groups = ["development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "00rm71x0r1jdycwbs83lf9l6p494m99asakbvqxh8rz7zwnlzg69";
++      type = "gem";
++    };
++    version = "0.12.2";
++  };
++  public_suffix = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "08q64b5br692dd3v0a9wq9q5dvycc6kmiqmjbdxkxbfizggsvx6l";
++      type = "gem";
++    };
++    version = "3.0.3";
++  };
++  rainbow = {
++    dependencies = ["rake"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "08w2ghc5nv0kcq5b257h7dwjzjz1pqcavajfdx2xjyxqsvh2y34w";
++      type = "gem";
++    };
++    version = "2.2.2";
++  };
++  rake = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1cvaqarr1m84mhc006g3l1vw7sa5qpkcw0138lsxlf769zdllsgp";
++      type = "gem";
++    };
++    version = "12.3.3";
++  };
++  rspec = {
++    dependencies = ["rspec-core" "rspec-expectations" "rspec-mocks"];
++    groups = ["development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "15ppasvb9qrscwlyjz67ppw1lnxiqnkzx5vkx1bd8x5n3dhikxc3";
++      type = "gem";
++    };
++    version = "3.8.0";
++  };
++  rspec-core = {
++    dependencies = ["rspec-support"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1p1s5bnbqp3sxk67y0fh0x884jjym527r0vgmhbm81w7aq6b7l4p";
++      type = "gem";
++    };
++    version = "3.8.0";
++  };
++  rspec-expectations = {
++    dependencies = ["diff-lcs" "rspec-support"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0vfqqcjmhdq25jrc8rd7nx4n8xid7s1ynv65ph06bk2xafn3rgll";
++      type = "gem";
++    };
++    version = "3.8.1";
++  };
++  rspec-mocks = {
++    dependencies = ["diff-lcs" "rspec-support"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "06y508cjqycb4yfhxmb3nxn0v9xqf17qbd46l1dh4xhncinr4fyp";
++      type = "gem";
++    };
++    version = "3.8.0";
++  };
++  rspec-parameterized = {
++    dependencies = ["binding_of_caller" "parser" "proc_to_ast" "rspec" "unparser"];
++    groups = ["development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0arynbr6cfjhccwc8gy2xf87nybdnncsnmfwknnh8s7d4mj730p0";
++      type = "gem";
++    };
++    version = "0.4.0";
++  };
++  rspec-support = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0p3m7drixrlhvj2zpc38b11x145bvm311x6f33jjcxmvcm0wq609";
++      type = "gem";
++    };
++    version = "3.8.0";
++  };
++  rubocop = {
++    dependencies = ["parallel" "parser" "powerpack" "rainbow" "ruby-progressbar" "unicode-display_width"];
++    groups = ["development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1mqyylfzch0967w7nfnqza84sqhljijd9y4bnq8hcmrscch75cxw";
++      type = "gem";
++    };
++    version = "0.49.1";
++  };
++  ruby-progressbar = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1igh1xivf5h5g3y5m9b4i4j2mhz2r43kngh4ww3q1r80ch21nbfk";
++      type = "gem";
++    };
++    version = "1.9.0";
++  };
++  safe_yaml = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1hly915584hyi9q9vgd968x2nsi5yag9jyf5kq60lwzi5scr7094";
++      type = "gem";
++    };
++    version = "1.0.4";
++  };
++  simplecov = {
++    dependencies = ["docile" "multi_json" "simplecov-html"];
++    groups = ["development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1a3wy9zlmfwl3f47cibnxyxrgfz16y6fmy0dj1vyidzyys4mvy12";
++      type = "gem";
++    };
++    version = "0.9.2";
++  };
++  simplecov-html = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0jv9pmpaxihrcsgcf6mgl3qg7rhf9scl5l2k67d768w9cz63xgvc";
++      type = "gem";
++    };
++    version = "0.9.0";
++  };
++  thread_safe = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0nmhcgq6cgz44srylra07bmaw99f5271l0dpsvl5f75m44l0gmwy";
++      type = "gem";
++    };
++    version = "0.3.6";
++  };
++  unicode-display_width = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0040bsdpcmvp8w31lqi2s9s4p4h031zv52401qidmh25cgyh4a57";
++      type = "gem";
++    };
++    version = "1.4.0";
++  };
++  unparser = {
++    dependencies = ["abstract_type" "adamantium" "concord" "diff-lcs" "equalizer" "parser" "procto"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0rh1649846ac17av30x0b0v9l45v0x1j2y1i8m1a7xdd0v4sld0z";
++      type = "gem";
++    };
++    version = "0.2.8";
++  };
++  vcr = {
++    groups = ["development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0qh7lkj9b0shph84dw1wsrlaprl0jn1i4339fpsfy99402290zrr";
++      type = "gem";
++    };
++    version = "4.0.0";
++  };
++  webmock = {
++    dependencies = ["addressable" "crack" "hashdiff"];
++    groups = ["development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "03994dxs4xayvkxqp01dd1ivhg4xxx7z35f7cxw7y2mwj3xn24ib";
++      type = "gem";
++    };
++    version = "3.4.2";
++  };
++}
+\ No newline at end of file
