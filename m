@@ -1,41 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nixos/zabbixServer:_move_pid_file_from_default_(/tm?= =?utf-8?q?p)_to_/run/zabbix_=E2=80=A6?=
-Date: Mon, 23 Sep 2019 13:44:15 +0000
-Message-ID: <69297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zabbixServer: move pid file from default (/tmp) to /run/zabbix to avoid issues with PrivateTmp=true
+Date: Mon, 23 Sep 2019 13:44:16 +0000
+Message-ID: <69297.patch.32a38d50bb2c@nixpkgs.nixlore.dev>
+In-Reply-To: <69297@nixpkgs.nixlore.dev>
+References: <69297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69297/commits/32a38d50bb2c70358b2ccef901c174b93b5d4372
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…to avoid issues with PrivateTmp=true
-
-###### Motivation for this change
-```
-sudo -u zabbix /nix/store/c2byq8pqcka13mgzj38cnapvsl8f0byh-zabbix-server-4.2.3/sbin/zabbix_server -R log_level_increase="http poller"
-zabbix_server [110889]: cannot open PID file [/tmp/zabbix_server.pid]: [2] No such file or directory
-```
-Due to usage of `PrivateTmp=true` in the `systemd` service `zabbix` behavior cannot be modified at runtime.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69297
-base-commit: 38bb1c373fbe11f75e9cad929bce6cdfc0ddbee4
+ nixos/modules/services/monitoring/zabbix-server.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/monitoring/zabbix-server.nix b/nixos/modules/services/monitoring/zabbix-server.nix
+index 4b4049ed360e..e9f1590760a4 100644
+--- a/nixos/modules/services/monitoring/zabbix-server.nix
++++ b/nixos/modules/services/monitoring/zabbix-server.nix
+@@ -30,6 +30,7 @@ let
+     DBUser = ${cfg.database.user}
+     ${optionalString (cfg.database.passwordFile != null) "Include ${passwordFile}"}
+     ${optionalString (mysqlLocal && cfg.database.socket != null) "DBSocket = ${cfg.database.socket}"}
++    PidFile = ${runtimeDir}/zabbix_server.pid
+     SocketDir = ${runtimeDir}
+     FpingLocation = /run/wrappers/bin/fping
+     ${optionalString (cfg.modules != {}) "LoadModulePath = ${moduleEnv}/lib"}
