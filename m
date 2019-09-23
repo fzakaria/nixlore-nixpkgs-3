@@ -1,35 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] systemd: make sysinit.target depend on local-fs.target again [backport]
-Date: Mon, 23 Sep 2019 08:47:49 +0000
-Message-ID: <69285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd: make sysinit.target depend on local-fs.target again
+Date: Mon, 23 Sep 2019 08:47:50 +0000
+Message-ID: <69285.patch.9bc836c5a83b@nixpkgs.nixlore.dev>
+In-Reply-To: <69285@nixpkgs.nixlore.dev>
+References: <69285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69285/commits/9bc836c5a83b48025e1aab4441b86985ea63fe31
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This change was re-introduced when updating to systemd 243.
+Also see: https://github.com/NixOS/nixpkgs/pull/67858
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 53fb1c512aa2f56f1791eddfc2f0670089ab5e6f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69285
-base-commit: 2ae5f1f03b356691a6c9ab9eb5c57f3cd69fe2d6
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 90b33e183cef..12fd706aef7d 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -27,8 +27,8 @@ in stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "systemd";
+-    rev = "7019836a26ebdc1ba20c03d06dbb3a613833bd0f";
+-    sha256 = "0ywaq5jfy177k4q5hwr43v66sz62l1bqhgyxs2vk9m1d5kvrjwk6";
++    rev = "ccec67cab6c0fda85a1762eee7aeea422a0dc15e";
++    sha256 = "12nq2ah33amhyfma464a4ssf90wh2ai8c7w55j381cks8jliny40";
+   };
+ 
+   outputs = [ "out" "lib" "man" "dev" ];
