@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 75: openssl-1.1.1c: 3 advisories
-Date: Mon, 23 Sep 2019 08:07:30 +0000
-Message-ID: <68580.closed.1569226050@nixpkgs.nixlore.dev>
-In-Reply-To: <68580@nixpkgs.nixlore.dev>
-References: <68580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: 2.5.5 -> 2.5.6
+Date: Mon, 23 Sep 2019 08:15:16 +0000
+Message-ID: <69036.merged.1569226516@nixpkgs.nixlore.dev>
+In-Reply-To: <69036@nixpkgs.nixlore.dev>
+References: <69036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68580
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69036
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as fbfdaed2105a2ae32fe4ca2d1a5a68e7d78b2b8e.
