@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] mate.mate-settings-daemon: 1.22.0 -> 1.22.1
-Date: Mon, 23 Sep 2019 13:15:09 +0000
-Message-ID: <69293.patch.4e245f9ea5a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] mate.mate-system-monitor: 1.22.1 -> 1.22.2
+Date: Mon, 23 Sep 2019 13:15:10 +0000
+Message-ID: <69293.patch.5dec68172036@nixpkgs.nixlore.dev>
 In-Reply-To: <69293@nixpkgs.nixlore.dev>
 References: <69293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/4e245f9ea5a9249682d849832925a171b03c01d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/5dec681720364cb0234cb5462c05cf261aa18f61
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-settings-daemon/default.nix | 4 ++--
+ pkgs/desktops/mate/mate-system-monitor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-settings-daemon/default.nix b/pkgs/desktops/mate/mate-settings-daemon/default.nix
-index 5ee995402ecd..10c77304a8fc 100644
---- a/pkgs/desktops/mate/mate-settings-daemon/default.nix
-+++ b/pkgs/desktops/mate/mate-settings-daemon/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/desktops/mate/mate-system-monitor/default.nix b/pkgs/desktops/mate/mate-system-monitor/default.nix
+index 6f5993cfc353..12818d206a8f 100644
+--- a/pkgs/desktops/mate/mate-system-monitor/default.nix
++++ b/pkgs/desktops/mate/mate-system-monitor/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "mate-settings-daemon";
--  version = "1.22.0";
-+  version = "1.22.1";
+   pname = "mate-system-monitor";
+-  version = "1.22.1";
++  version = "1.22.2";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0yr5v6b9hdk20j29smbw1k4fkyg82i5vlflmgly0vi5whgc74gym";
-+    sha256 = "0idw02z0iig0pfxvlhc4dq4sr7kl1w50xscvg0jzzswnxid2l4ip";
+-    sha256 = "0yh1sh5snd7ivchh6l9rbn1s7ia4j5ihhzhqkyjnhr8ln59dvcbm";
++    sha256 = "1d4l5rv01343jf8bk2j5hxvrbp3d705nd4v2pdrjn4h5dw8nxsl1";
    };
  
    nativeBuildInputs = [
