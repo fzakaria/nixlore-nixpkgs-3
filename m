@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-deps: remove
-Date: Mon, 23 Sep 2019 12:22:38 +0000
-Message-ID: <68469.c534075203@nixpkgs.nixlore.dev>
-In-Reply-To: <68469@nixpkgs.nixlore.dev>
-References: <68469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dante: add darwin support
+Date: Mon, 23 Sep 2019 12:25:11 +0000
+Message-ID: <68418.c534076054@nixpkgs.nixlore.dev>
+In-Reply-To: <68418@nixpkgs.nixlore.dev>
+References: <68418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68469#issuecomment-534075203
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68418#issuecomment-534076054
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Figured if we're not agree on removing it, or adding a throw, might as well update it and fix it.
+@GrahamcOfBorg build dante
