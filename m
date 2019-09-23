@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: pick more upstream tmpfiles confs
-Date: Mon, 23 Sep 2019 17:24:23 +0000
-Message-ID: <69295.r291934397@nixpkgs.nixlore.dev>
-In-Reply-To: <69295@nixpkgs.nixlore.dev>
-References: <69295@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser: cannot open shared object file: Operation not permitted
+Date: Mon, 23 Sep 2019 17:24:53 +0000
+Message-ID: <69281.c534199854@nixpkgs.nixlore.dev>
+In-Reply-To: <69281@nixpkgs.nixlore.dev>
+References: <69281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69295#pullrequestreview-291934397
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69281#issuecomment-534199854
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine for me, thanks!
+I found this is a bug in webengine. If I turn off the chrome sandbox it loads the plugin just fine from any location. When sandbox is on, it only loads the plugin if its in one of the hardcoded locations it looks for it when no specified on command line. Which means that webengine must not load the widevinecdm plugin into the sandbox unless it exists in one of the predefined locations. I'll file a bug upsteam.
