@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.exfat-nofuse: 2018-04-16 -> 2019-09-06
-Date: Mon, 23 Sep 2019 08:18:27 +0000
-Message-ID: <68647.c534001763@nixpkgs.nixlore.dev>
-In-Reply-To: <68647@nixpkgs.nixlore.dev>
-References: <68647@nixpkgs.nixlore.dev>
+Subject: Re: /dev/fuse permissions are too restrictive
+Date: Mon, 23 Sep 2019 08:37:02 +0000
+Message-ID: <68792.c534007427@nixpkgs.nixlore.dev>
+In-Reply-To: <68792@nixpkgs.nixlore.dev>
+References: <68792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68647#issuecomment-534001763
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68792#issuecomment-534007427
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build linuxPackages.exfat-nofuse linuxPackages_4_14.exfat-nofuse linuxPackages_4_19.exfat-nofuse linuxPackages_5_2.exfat-nofuse linuxPackages_5_1.exfat-nofuse linuxPackages_xen_dom0.exfat-nofuse
+Strangely, on my 19.09 system `/dev/fuse` does have 666 permission, despite `/run/tmpfiles.d/static-nodes.conf` containing a line `c! /dev/fuse 0600 - - - 10:229`.
