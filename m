@@ -1,15 +1,15 @@
-From: "mat8913" <mat8913@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /dev/fuse permissions are too restrictive
-Date: Mon, 23 Sep 2019 08:47:15 +0000
-Message-ID: <68792.c534010707@nixpkgs.nixlore.dev>
-In-Reply-To: <68792@nixpkgs.nixlore.dev>
-References: <68792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Neovim: 0.3.8 -> 0.4.2
+Date: Mon, 23 Sep 2019 09:43:24 +0000
+Message-ID: <68882.c534029059@nixpkgs.nixlore.dev>
+In-Reply-To: <68882@nixpkgs.nixlore.dev>
+References: <68882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68792#issuecomment-534010707
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68882#issuecomment-534029059
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the permission is automatically set to 666 by udev rules when the fuse module is loaded.
+So what still needs to be done to merge this?
