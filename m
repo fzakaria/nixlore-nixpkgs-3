@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscan2pdf: 2.5.5 -> 2.5.6
-Date: Mon, 23 Sep 2019 08:15:16 +0000
-Message-ID: <69036.merged.1569226516@nixpkgs.nixlore.dev>
-In-Reply-To: <69036@nixpkgs.nixlore.dev>
-References: <69036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.exfat-nofuse: 2018-04-16 -> 2019-09-06
+Date: Mon, 23 Sep 2019 08:18:13 +0000
+Message-ID: <68647.c534001688@nixpkgs.nixlore.dev>
+In-Reply-To: <68647@nixpkgs.nixlore.dev>
+References: <68647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69036
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68647#issuecomment-534001688
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbfdaed2105a2ae32fe4ca2d1a5a68e7d78b2b8e.
+builds timed out, not sure what happened there. let me retry
