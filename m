@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.exfat-nofuse: 2018-04-16 -> 2019-09-06
-Date: Mon, 23 Sep 2019 14:39:31 +0000
-Message-ID: <68647.c534129031@nixpkgs.nixlore.dev>
-In-Reply-To: <68647@nixpkgs.nixlore.dev>
-References: <68647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerApp: avoid unecessary rebuilds when gemdir changes
+Date: Mon, 23 Sep 2019 14:50:34 +0000
+Message-ID: <68641.c534134071@nixpkgs.nixlore.dev>
+In-Reply-To: <68641@nixpkgs.nixlore.dev>
+References: <68641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68647#issuecomment-534129031
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68641#issuecomment-534134071
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  mh seems to try to compile all the kernels(tm).
++1 to removal
