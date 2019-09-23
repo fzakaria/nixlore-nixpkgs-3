@@ -1,29 +1,27 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SPAdes: init at 3.13.1
-Date: Fri, 20 Sep 2019 07:49:39 +0000
-Message-ID: <63082.rc326509141@nixpkgs.nixlore.dev>
-In-Reply-To: <63082.rc319728792@nixpkgs.nixlore.dev>
-References: <63082@nixpkgs.nixlore.dev> <63082.rc319728792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macse: init at 2.03
+Date: Mon, 23 Sep 2019 21:37:24 +0000
+Message-ID: <63117.rc327340895@nixpkgs.nixlore.dev>
+In-Reply-To: <63117.patch.e4108becbe72@nixpkgs.nixlore.dev>
+References: <63117@nixpkgs.nixlore.dev> <63117.patch.e4108becbe72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63082#discussion_r326509141
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63117#discussion_r327340895
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/spades/default.nix b/pkgs/applications/science/biology/spades/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/applications/science/biology/macse/default.nix b/pkgs/applications/science/biology/macse/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +  nativeBuildInputs = [ cmake ];
+> +    runHook preInstall
+> +    mkdir -p $out/share/java
+> +    cp -s $src $out/share/java/macse.jar
+> +    makeWrapper ${jre}/bin/java $out/bin/macse --add-flags "-jar $out/share/java/macse.jar"
+> +    runHook postInstall
+> +  '';
 > +
-> +  buildInputs = [ zlib bzip2 ];
-> +
-> +  doCheck = true;
-> +
-> +  postUnpack = ''
-> +    sourceRoot=''${sourceRoot}/src
+> +  meta = with stdenv.lib; {
 
-Like that?
-`sourceRoot="${pname}-${version}/src";`
-It works, but we have to literally define it. Is there a simpler way to set sourceRoot as `<guessed sourceRoot>/src`?
+Please include `platforms`.
