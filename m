@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] mate.eom: 1.22.1 -> 1.22.2
-Date: Mon, 23 Sep 2019 13:14:53 +0000
-Message-ID: <69293.patch.17b54d60f60d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] mate.libmateweather: 1.22.0 -> 1.22.1
+Date: Mon, 23 Sep 2019 13:14:54 +0000
+Message-ID: <69293.patch.1ab384a29994@nixpkgs.nixlore.dev>
 In-Reply-To: <69293@nixpkgs.nixlore.dev>
 References: <69293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/17b54d60f60d4998ad7cd66d64e180ec16d802ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/1ab384a29994bbb3161f46bcc6dca9a1d1c63122
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/eom/default.nix | 4 ++--
+ pkgs/desktops/mate/libmateweather/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/eom/default.nix b/pkgs/desktops/mate/eom/default.nix
-index cc683ab2db21..2d32d8301c96 100644
---- a/pkgs/desktops/mate/eom/default.nix
-+++ b/pkgs/desktops/mate/eom/default.nix
+diff --git a/pkgs/desktops/mate/libmateweather/default.nix b/pkgs/desktops/mate/libmateweather/default.nix
+index e4976f71ae68..c22c849a165e 100644
+--- a/pkgs/desktops/mate/libmateweather/default.nix
++++ b/pkgs/desktops/mate/libmateweather/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "eom";
--  version = "1.22.1";
-+  version = "1.22.2";
+   pname = "libmateweather";
+-  version = "1.22.0";
++  version = "1.22.1";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "03lpxqvyaqhz4wmi07nxcyn5q73ym3dzm41cdid53f2dp9lk1mv4";
-+    sha256 = "0za1lw4awg1i0ls0r9iw0ail2hqa34y1dx65b50bw9kx9kbfyl9l";
+-    sha256 = "1ribgcwl4ncfbcf9bkcbxrgc7yzajdnxg12837psngymkqswlp6a";
++    sha256 = "1y3z82ymc7q6z8ly9f6nys0hbs373fjnvr6j7zwlgf6zc88f71h3";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ pkgconfig intltool ];
