@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpie: run tests
-Date: Mon, 23 Sep 2019 16:07:28 +0000
-Message-ID: <69303.merged.1569254848@nixpkgs.nixlore.dev>
-In-Reply-To: <69303@nixpkgs.nixlore.dev>
-References: <69303@nixpkgs.nixlore.dev>
+Subject: wafHook imports python2
+Date: Mon, 23 Sep 2019 16:13:13 +0000
+Message-ID: <69305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69303
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69305
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc2b3ea358de23ea09b6becf59c6e72b5880bc2a.
+wafHook imports python2 in a way that is slightly obfuscated (my progrma relied on python3 but wafHook pulled a python2 interpreter), should we move it to pythonPackages instead to make the interpreter more explicit ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69305
