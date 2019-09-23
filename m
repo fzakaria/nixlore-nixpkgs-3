@@ -1,15 +1,16 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc cross aarch64-linux fails to build with gcc 8
-Date: Sun, 22 Sep 2019 19:06:57 +0000
-Message-ID: <68395.closed.1569179217@nixpkgs.nixlore.dev>
-In-Reply-To: <68395@nixpkgs.nixlore.dev>
-References: <68395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Add Go 1.13
+Date: Mon, 23 Sep 2019 00:20:40 +0000
+Message-ID: <68135.c533932189@nixpkgs.nixlore.dev>
+In-Reply-To: <68135@nixpkgs.nixlore.dev>
+References: <68135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68395
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-533932189
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I rebased on master and fixed documize-community  https://github.com/NixOS/nixpkgs/compare/master...marsam:pr/68135
+do you mind if I push my changes to this PR? or you prefer cherry picking them?
