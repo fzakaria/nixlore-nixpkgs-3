@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove outdated overrides for haskellPackages.PyF and haskellPackages.MemoTrie
-Date: Mon, 23 Sep 2019 11:22:19 +0000
-Message-ID: <69246.merged.1569237739@nixpkgs.nixlore.dev>
-In-Reply-To: <69246@nixpkgs.nixlore.dev>
-References: <69246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: remove local-fs.target, which was accidentially added to systemd 243
+Date: Mon, 23 Sep 2019 11:35:19 +0000
+Message-ID: <69253.c534061278@nixpkgs.nixlore.dev>
+In-Reply-To: <69253@nixpkgs.nixlore.dev>
+References: <69253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69246
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69253#issuecomment-534061278
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as b255309469a4a0e7980a09d3907d8db63ff70ae1.
+With https://github.com/NixOS/nixpkgs/pull/69284 and https://github.com/NixOS/nixpkgs/pull/69285 merged in, let's close this PR.
+
+I'll reopen a rebased PR similar to this one, gradually reducing the amount of patches - We can then decide on whether we'll merge that in as-is to keep the history, or squash together.
