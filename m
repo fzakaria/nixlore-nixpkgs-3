@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: pick more upstream tmpfiles confs
-Date: Mon, 23 Sep 2019 13:30:40 +0000
-Message-ID: <69295.c534099439@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2019 13:33:53 +0000
+Message-ID: <69295.merged.1569245633@nixpkgs.nixlore.dev>
 In-Reply-To: <69295@nixpkgs.nixlore.dev>
 References: <69295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69295#issuecomment-534099439
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69295
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the direct link to the tmpfiles for easier review: https://github.com/NixOS/systemd/tree/nixos-v243/tmpfiles.d
+Merged into master as 38bb1c373fbe11f75e9cad929bce6cdfc0ddbee4.
