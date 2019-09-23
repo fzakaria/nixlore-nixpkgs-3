@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] mate.mate-system-monitor: 1.22.1 -> 1.22.2
-Date: Mon, 23 Sep 2019 13:15:10 +0000
-Message-ID: <69293.patch.5dec68172036@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] mate.mate-user-guide: 1.22.2 -> 1.22.3
+Date: Mon, 23 Sep 2019 13:15:11 +0000
+Message-ID: <69293.patch.0b3268026909@nixpkgs.nixlore.dev>
 In-Reply-To: <69293@nixpkgs.nixlore.dev>
 References: <69293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/5dec681720364cb0234cb5462c05cf261aa18f61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/0b3268026909dcfb9c58ef37a13f04ca8dab3ae9
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-system-monitor/default.nix | 4 ++--
+ pkgs/desktops/mate/mate-user-guide/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-system-monitor/default.nix b/pkgs/desktops/mate/mate-system-monitor/default.nix
-index 6f5993cfc353..12818d206a8f 100644
---- a/pkgs/desktops/mate/mate-system-monitor/default.nix
-+++ b/pkgs/desktops/mate/mate-system-monitor/default.nix
+diff --git a/pkgs/desktops/mate/mate-user-guide/default.nix b/pkgs/desktops/mate/mate-user-guide/default.nix
+index a9a0e1712312..72330317bc41 100644
+--- a/pkgs/desktops/mate/mate-user-guide/default.nix
++++ b/pkgs/desktops/mate/mate-user-guide/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "mate-system-monitor";
--  version = "1.22.1";
-+  version = "1.22.2";
+   pname = "mate-user-guide";
+-  version = "1.22.2";
++  version = "1.22.3";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0yh1sh5snd7ivchh6l9rbn1s7ia4j5ihhzhqkyjnhr8ln59dvcbm";
-+    sha256 = "1d4l5rv01343jf8bk2j5hxvrbp3d705nd4v2pdrjn4h5dw8nxsl1";
+-    sha256 = "01kcszsjiriqp4hf1k4fhazi2yfqlkn415sfgx0jw0p821bzqf2h";
++    sha256 = "0zv8arsxnbab0qk3ck9i1wp3d4gfclcv6vq6nh5i8zjz6rpp9cjs";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ itstool intltool libxml2 ];
