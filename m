@@ -1,46 +1,26 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 6.3.5 -> 6.3.6
-Date: Mon, 23 Sep 2019 12:03:42 +0000
-Message-ID: <69290.patch.c846b0a52fcd@nixpkgs.nixlore.dev>
-In-Reply-To: <69290@nixpkgs.nixlore.dev>
-References: <69290@nixpkgs.nixlore.dev>
+Subject: linuxPackages_5_1.rtlwifi_new fails to build
+Date: Mon, 23 Sep 2019 12:06:15 +0000
+Message-ID: <69291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69290/commits/c846b0a52fcde16daf498f9f5216c0677dcdad9a
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69291
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+The packages rtwifi_new do not build for the 5.x Kernel. Which is a bummer because I can't use an older Kernel because of driver issues https://github.com/NixOS/nixpkgs/issues/69289
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 615edeb81ec1..3d61961321d4 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "grafana";
--  version = "6.3.5";
-+  version = "6.3.6";
- 
-   goPackagePath = "github.com/grafana/grafana";
- 
-@@ -12,12 +12,12 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "0qimqdlxkvh31n730gp1wl1va0bza69bw90nyzrmfb34733pmni2";
-+    sha256 = "1dxsd32ny7wcpfyhhdf5m6anzgs0mkyvlrha7ps5pfyiix7brrlk";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "1rw2ws610ba2vl5kv3yay8s69xkqzisrl6q27zxa5kj48khvy101";
-+    sha256 = "0cz6bg8q8lxxvqh9nb2b64rr5brkmbvpvvg4x7dykc04vcjivf6n";
-   };
- 
-   postPatch = ''
+**To Reproduce**
+```
+boot.extraModulePackages = [ pkgs.linuxPackages_5.1.rtlwifi_new ];
+boot.kernelPackages = pkgs.linuxPackages_5_1;
+```
+$ nixos-rebuild switch
+
+@Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69291
