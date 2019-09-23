@@ -1,88 +1,44 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mucommander: 0.9.2 -> 0.9.3-3
-Date: Mon, 23 Sep 2019 07:03:08 +0000
-Message-ID: <69280.patch.308617eb7e3e@nixpkgs.nixlore.dev>
-In-Reply-To: <69280@nixpkgs.nixlore.dev>
-References: <69280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: remove local-fs.target, which was accidentially added to systemd 243
+Date: Mon, 23 Sep 2019 07:55:47 +0000
+Message-ID: <69253.c533995188@nixpkgs.nixlore.dev>
+In-Reply-To: <69253@nixpkgs.nixlore.dev>
+References: <69253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69280/commits/308617eb7e3e7d68891c877ceaf30dae9184377a
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69253#issuecomment-533995188
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mucommander 0.9.3-3 was released in January 2019.
+Heya all. Just to give some context to this patch. It was a result of the Systemd Hackathon that I, @flokli, fpletz, globin and more attended.   First of all, note that it consists of two things. Making sure `local-fs.target` is part of `DefaultDependencies=` again,  and moving to a patchset instead of a fork.  I think we can all agree that number one is desirable, as currently services on master might be started up before the local file system is ready; which is not ideal.
 
-* comment out `proguard.enabled = ...` in build.gradle
-* use Gradle 4.10 (upstream uses 4.8)
-* fix version in build.gradle
----
- pkgs/applications/misc/mucommander/default.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+About the second commit:
 
-diff --git a/pkgs/applications/misc/mucommander/default.nix b/pkgs/applications/misc/mucommander/default.nix
-index d6153d2268b6..12a0720e4473 100644
---- a/pkgs/applications/misc/mucommander/default.nix
-+++ b/pkgs/applications/misc/mucommander/default.nix
-@@ -1,21 +1,23 @@
--{ stdenv, fetchFromGitHub, gradle_3_5, perl, makeWrapper, jre, gsettings-desktop-schemas }:
-+{ stdenv, fetchFromGitHub, gradle_4_10, perl, makeWrapper, jre, gsettings-desktop-schemas }:
- 
- let
--  version = "0.9.2";
-+  version = "0.9.3-3";
-   name = "mucommander-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "mucommander";
-     repo = "mucommander";
-     rev = version;
--    sha256 = "1fvij0yjjz56hsyddznx7mdgq1zm25fkng3axl03iyrij976z7b8";
-+    sha256 = "1zhglsx3b5k6np3ppfkkrqz9wg0j7ip598xxfgn75gjl020w0can";
-   };
- 
-   postPatch = ''
-     # there is no .git anyway
-     substituteInPlace build.gradle \
-       --replace "git = org.ajoberstar.grgit.Grgit.open(file('.'))"  "" \
--      --replace "revision = git.head().id"                          "revision = 'abcdefgh'"
-+      --replace "revision = git.head().id"                          "revision = 'abcdefgh'" \
-+      --replace "proguard.enabled =" "// proguard.enabled =" \
-+      --replace "version = '0.9.4'" "version = '${version}'"
- 
-     # disable gradle plugins with native code and their targets
-     perl -i.bak1 -pe "s#(^\s*id '.+' version '.+'$)#// \1#" build.gradle
-@@ -34,7 +36,7 @@ let
-   deps = stdenv.mkDerivation {
-     name = "${name}-deps";
-     inherit src postPatch;
--    nativeBuildInputs = [ gradle_3_5 perl ];
-+    nativeBuildInputs = [ gradle_4_10 perl ];
-     buildPhase = ''
-       export GRADLE_USER_HOME=$(mktemp -d)
-       gradle --no-daemon build
-@@ -47,12 +49,12 @@ let
-     '';
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "199a9rc1pp9jjwpy83743qhjczfz0d1mkbic6si9bh8l62nw8qc7";
-+    outputHash = "1v5a76pvk7llbyv2rg50wlxc2wf468l2cslz1vi20aihycbyky7j";
-   };
- 
- in stdenv.mkDerivation {
-   inherit name src postPatch;
--  nativeBuildInputs = [ gradle_3_5 perl makeWrapper ];
-+  nativeBuildInputs = [ gradle_4_10 perl makeWrapper ];
- 
-   buildPhase = ''
-     export GRADLE_USER_HOME=$(mktemp -d)
-@@ -63,7 +65,7 @@ in stdenv.mkDerivation {
-                                 repositories { mavenLocal(); maven { url '${deps}' } }
-                                #" {} \;
- 
--    gradle --offline --no-daemon build
-+    gradle --offline --no-daemon distTar
-   '';
- 
-   installPhase = ''
+We had a long discussion with the core maintainers about some bugs we're facing with systemd (e.g. the machinectl stuff, and predictible interfaces names) but we  also went through all our commits that we have one by one and discussed them pretty thoroughly.   They convinced us that many of these patches can either be upstreamed or dropped because there is behaviour in systemd that we didn't know of that can actually implement the semantics we want. 
+
+To give some examples:
+
+* We have a few patches that patch up upstream systemd units, but those can (we think) all be replaced with drop-in units in the NixOS module system. At least, we couldn't find a good reason why that wouldn't be possible.
+
+* We have a patch that makes sure not to get `/nix/store` remounted during boot. However, lennart showed us that we can  add `DefaultDependencies=no` and some other options  to its `nix-store.mount` unit to achieve the same behaviour. 
+
+* The patch that adds `factorypkgconfdir` to the `meson.build` they were not opposed to upstreaming.
+
+* The patch that adds `ROOTPREFIX` the lookup path  can with quite some likelihood be upstreamed.
+
+
+* Patches that don't enumerate certain directories such as `/usr/lib` they advised us on dropping wherever possible because we missed some places in the codebase anyway where we're still doing the enumeration and in almost all places where this happens the absence of the enumerated directories is not fatal. 
+
+
+All in all this can drastically decrease the amount of patches that we maintain on top of systemd - probably to the point it is only one or two patches - and will make it a lot easier to follow `systemd-stable` as our base repository. I think this will make life for the maintainer easier.
+
+ Flokli introduced this change because he had to touch the systemd codebase, and this seemed like an easy way to introduce both his desired `local-fs` change, and experiment with having a patchset on top of systemd, and hackathon was limited time so this was the fastest for us to experiment with both goals
+
+Whether we want to do this now,  or whether we want to discuss the patchset part more thoroughly and remove that for now, is both fine to me.
+
+@andir if you're more comfortable with not having the "move to patchset" part in this PR, then I think we should remove it for now and rebase our changes to `nixos/systemd`, as I think getting the `local-fs` change, which currently is important to get `19.09` in a stable shape, is more important than bikeshedding about release processes.  However we should make this decision quickly, as 19.09 is right around the corner and we do need the `local-fs` change in.
+
+P.S.
+You remark about "wanting to get removed from the maintainer list" made me feel morally obliged to also add myself to this list so that the systemd package has a bit more bandwidth. Regardless of whether you decide to leave it or not =)  I think others are willing to add themselves to it too. I didn't realise the list was so small.
