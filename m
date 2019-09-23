@@ -1,15 +1,15 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] iosevka: Simplify custom build process
-Date: Mon, 23 Sep 2019 09:11:36 +0000
-Message-ID: <69219.c534018611@nixpkgs.nixlore.dev>
-In-Reply-To: <69219@nixpkgs.nixlore.dev>
-References: <69219@nixpkgs.nixlore.dev>
+Subject: Re: Unable to adjust laptop monitor brightness with plasma 5.16
+Date: Mon, 23 Sep 2019 09:18:46 +0000
+Message-ID: <69150.c534020900@nixpkgs.nixlore.dev>
+In-Reply-To: <69150@nixpkgs.nixlore.dev>
+References: <69150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69219#issuecomment-534018611
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69150#issuecomment-534020900
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went ahead and pushed the change up, let me know if there are any objections to this :)
+Is brightness sliders present in "Settings -> Power Management -> Energy saving"?
