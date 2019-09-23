@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.sanic: 19.3.1 -> 19.6.3 (and fix websockets and other issues)
-Date: Mon, 23 Sep 2019 19:51:11 +0000
-Message-ID: <68321.c534256655@nixpkgs.nixlore.dev>
-In-Reply-To: <68321@nixpkgs.nixlore.dev>
-References: <68321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fira-code: 1.207 -> 2
+Date: Mon, 23 Sep 2019 20:22:21 +0000
+Message-ID: <68396.c534268306@nixpkgs.nixlore.dev>
+In-Reply-To: <68396@nixpkgs.nixlore.dev>
+References: <68396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68321#issuecomment-534256655
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68396#issuecomment-534268306
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks there is a conflict again.
+https://emacs.stackexchange.com/questions/52793/how-can-someone-set-emacs-spacemacs-to-prefer-otf-font-over-ttf-font-when-both
