@@ -1,32 +1,37 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_gmp:_don=E2=80=99t_disable_assembly_on_x86?=
-Date: Mon, 23 Sep 2019 17:41:58 +0000
-Message-ID: <69309.patch.699fae259deb@nixpkgs.nixlore.dev>
-In-Reply-To: <69309@nixpkgs.nixlore.dev>
-References: <69309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on_pyt?= =?utf-8?q?hon?=
+Date: Mon, 23 Sep 2019 17:48:46 +0000
+Message-ID: <69310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69309/commits/699fae259deb8ee121fc9e539e71285d60666126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should always work, even on android / iOS toolchains
----
- pkgs/development/libraries/gmp/6.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Uses python as fallback when it is not in the environment.
 
-diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
-index de31128e5a67..d9ea5a71dd30 100644
---- a/pkgs/development/libraries/gmp/6.x.nix
-+++ b/pkgs/development/libraries/gmp/6.x.nix
-@@ -37,7 +37,7 @@ let self = stdenv.mkDerivation rec {
-     "--build=${stdenv.buildPlatform.config}"
-   ] ++ optional (cxx && stdenv.isDarwin) "CPPFLAGS=-fexceptions"
-     ++ optional (stdenv.isDarwin && stdenv.is64bit) "ABI=64"
--    ++ optional (with stdenv.hostPlatform; useAndroidPrebuilt || useiOSPrebuilt) "--disable-assembly"
-+    ++ optional (with stdenv.hostPlatform; (useAndroidPrebuilt || useiOSPrebuilt) && !isx86) "--disable-assembly"
-     ;
- 
-   doCheck = true; # not cross;
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69310
+base-commit: c8bc18bcc21c14e3d64f4c7b8f44c36e188efc1f
