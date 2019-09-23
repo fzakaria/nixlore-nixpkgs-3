@@ -1,31 +1,17 @@
-From: "Filipe Regadas" <filiperegadas@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fixup! Updated list of urls
-Date: Mon, 23 Sep 2019 21:43:19 +0000
-Message-ID: <69327.patch.4e990b2ff58e@nixpkgs.nixlore.dev>
-In-Reply-To: <69327@nixpkgs.nixlore.dev>
-References: <69327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplenote: 1.1.3 -> 1.8.0
+Date: Mon, 23 Sep 2019 21:43:41 +0000
+Message-ID: <69266.r292071440@nixpkgs.nixlore.dev>
+In-Reply-To: <69266@nixpkgs.nixlore.dev>
+References: <69266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327/commits/4e990b2ff58ee46193183bb9a0a71322bc225a40
-X-GitHub-Login: regadas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69266#pullrequestreview-292071440
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/sbt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index 01a003fb482a..9c5543cff580 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-       "https://piccolo.link/sbt-${version}.tgz"
-       "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
-     ];
--    sha256 = "1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b";
-+    sha256 = "0vrj9wlw5kf6w7nzhf58dyik0n7rnc9aivjpsz85m299j4wyz37d";
-   };
- 
-   patchPhase = ''
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
