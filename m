@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Duplicated XDG_DATA_DIRS in Qt applications
-Date: Mon, 23 Sep 2019 10:54:47 +0000
-Message-ID: <69277.c534050123@nixpkgs.nixlore.dev>
-In-Reply-To: <69277@nixpkgs.nixlore.dev>
-References: <69277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Mon, 23 Sep 2019 10:59:15 +0000
+Message-ID: <69224.merged.1569236355@nixpkgs.nixlore.dev>
+In-Reply-To: <69224@nixpkgs.nixlore.dev>
+References: <69224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69277#issuecomment-534050123
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69224
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The responsible setup hook [specifically checks](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh#L79) that it is not adding duplicate paths, so I don't understand why this happens.
+Merged into master as 82fe35cd29b848a3dd5f6de50f62b0ed9e4f5866.
