@@ -1,54 +1,72 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] networking.useDHCP: add release notes and docs
-Date: Mon, 23 Sep 2019 14:53:37 +0000
-Message-ID: <69302.patch.e862dd637350@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos-generate-config: add useDHCP per interface
+Date: Mon, 23 Sep 2019 14:53:38 +0000
+Message-ID: <69302.patch.5ee383ea8c31@nixpkgs.nixlore.dev>
 In-Reply-To: <69302@nixpkgs.nixlore.dev>
 References: <69302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69302/commits/e862dd637350ddd1812a6c1fb5811c6464e74ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69302/commits/5ee383ea8c31cd7c8489c2b076aac9c51f63b55c
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This sets networking.useDHCP to false and for all interfaces found the
+per-interface useDHCP to true. This replicates the current default
+behaviour and prepares for the switch to networkd.
 ---
- nixos/doc/manual/release-notes/rl-1909.xml | 8 ++++++++
- nixos/modules/tasks/network-interfaces.nix | 5 +++++
- 2 files changed, 13 insertions(+)
+ .../installer/tools/nixos-generate-config.pl  | 20 +++++++++++++++++++
+ nixos/modules/installer/tools/tools.nix       |  1 +
+ 2 files changed, 21 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 58ab7207f533..012c2e4f9929 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -484,6 +484,14 @@
-        (<literal>citrix_workspace</literal>).
-      </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The <option>networking.useDHCP</option> option is unsupported in combination with
-+      <option>networking.useNetworkd</option> in anticipation of defaulting to it by default.
-+      It has to be set to <literal>false</literal> and enabled per
-+      interface with <option>networking.interfaces.&lt;name&gt;.useDHCP = true;</option>
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index cfdbdaabf5c5..f2ffe61c42cb 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -563,6 +563,24 @@ $fsAndSwap
+ ${\join "", (map { "  $_\n" } (uniq @attrs))}}
+ EOF
  
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 5bf7b0d227f0..834ce758410d 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -903,6 +903,11 @@ in
-         Whether to use DHCP to obtain an IP address and other
-         configuration for all network interfaces that are not manually
-         configured.
++sub generateNetworkingDhcpConfig {
++    my $config = <<EOF;
++  # The global useDHCP flag is deprecated, therefore explicitly set to false here.
++  # Per-interface useDHCP will be mandatory in the future, so this generated config
++  # replicates the default behaviour.
++  networking.useDHCP = false;
++EOF
 +
-+        Using this option is highly discouraged and also incompatible with
-+        <option>networking.useNetworkd</option>. Please use
-+        <option>networking.interfaces.&lt;name&gt;.useDHCP</option> instead
-+        and set this to false.
-       '';
-     };
++    foreach my $path (glob "/sys/class/net/*") {
++        my $dev = basename($path);
++        if ($dev ne "lo") {
++            $config .= "  networking.interfaces.$dev.useDHCP = true;\n";
++        }
++    }
++
++    return $config;
++}
++
  
+ if ($showHardwareConfig) {
+     print STDOUT $hwConfig;
+@@ -606,6 +624,8 @@ EOF
+ EOF
+         }
+ 
++        my $networkingDhcpConfig = generateNetworkingDhcpConfig();
++
+         write_file($fn, <<EOF);
+ @configuration@
+ EOF
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index 05add59117d1..329260059598 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -96,6 +96,7 @@ in
+         # networking.hostName = "nixos"; # Define your hostname.
+         # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+ 
++      $networkingDhcpConfig
+         # Configure network proxy if necessary
+         # networking.proxy.default = "http://user:password\@proxy:port/";
+         # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
