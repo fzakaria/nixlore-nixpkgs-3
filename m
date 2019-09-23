@@ -1,19 +1,33 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkd: disallow useDHCP
-Date: Mon, 23 Sep 2019 19:43:14 +0000
-Message-ID: <69302.c534253723@nixpkgs.nixlore.dev>
-In-Reply-To: <69302@nixpkgs.nixlore.dev>
-References: <69302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakounePlugins.kak-plumb: init at 0.1.1
+Date: Mon, 23 Sep 2019 19:48:44 +0000
+Message-ID: <69317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69302#issuecomment-534253723
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69317
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth Thanks for the hint. I would prefer to add a `boot.initrd.network.useDHCP` or something under `boot.initrd.network.udhcpc.` for that use case if needed. But are you really running networkd with `networking.useDHCP` enabled so that this becomes a real issue?
+###### Motivation for this change
 
-Note that this module already invokes udhcpc for interfaces that have `useDHCP` explicitly set, which is also the way we plan to move forward.
+New plugin for Kakoune
 
-Also note that initrd-network does neither use our scripted networking nor dhcpcd as we do later in the running system anyway. So for now I see no immediate reason to change the initrd-network to networkd even if we switch to it by default in stage2.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69317
+base-commit: f65db057f503a29dda22001b5176918ba84c966e
