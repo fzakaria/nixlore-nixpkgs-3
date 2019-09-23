@@ -1,25 +1,27 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vcard
-Date: Mon, 23 Sep 2019 18:52:52 +0000
-Message-ID: <69288.rc327274937@nixpkgs.nixlore.dev>
-In-Reply-To: <69288.patch.058ec02b83ca@nixpkgs.nixlore.dev>
-References: <69288@nixpkgs.nixlore.dev> <69288.patch.058ec02b83ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] iosevka: Simplify custom build process
+Date: Mon, 23 Sep 2019 18:57:00 +0000
+Message-ID: <69219.rc327276877@nixpkgs.nixlore.dev>
+In-Reply-To: <69219.rc327082209@nixpkgs.nixlore.dev>
+References: <69219@nixpkgs.nixlore.dev> <69219.rc327082209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69288#discussion_r327274937
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69219#discussion_r327276877
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3674,6 +3674,16 @@
->      githubId = 689294;
->      name = "Daiderd Jordan";
->    };
-> +  l0b0 = {
-> +    email = "victor.engmark@gmail.com";
-> +    github = "l0b0";
-> +    # gitlab = "victor-engmark";
+> diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+> @@ -1,83 +1,61 @@
+> [...]
+> -  name = "${pname}-${version}";
+> +
+>    src = fetchFromGitHub {
+>      owner = "be5invis";
+> -    repo ="Iosevka";
+> -    rev = "v${version}";
+> +    repo = "Iosevka";
+> +    rev = version;
 
-We don't use this attribute, please remove.
+Yes, it's a fixed output derivation, so it won't be rebuilt if a derivation with the correct hash already exists in your Nix store.
