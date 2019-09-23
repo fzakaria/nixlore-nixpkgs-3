@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] mate.caja-extensions: 1.22.0 -> 1.22.1
-Date: Mon, 23 Sep 2019 13:14:52 +0000
-Message-ID: <69293.patch.5c4872d6e5ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] mate.eom: 1.22.1 -> 1.22.2
+Date: Mon, 23 Sep 2019 13:14:53 +0000
+Message-ID: <69293.patch.17b54d60f60d@nixpkgs.nixlore.dev>
 In-Reply-To: <69293@nixpkgs.nixlore.dev>
 References: <69293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/5c4872d6e5ec5ddbd218d9c94311ff6490ee1d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293/commits/17b54d60f60d4998ad7cd66d64e180ec16d802ea
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/caja-extensions/default.nix | 4 ++--
+ pkgs/desktops/mate/eom/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/caja-extensions/default.nix b/pkgs/desktops/mate/caja-extensions/default.nix
-index ba21cb00d35d..74b184d2cb09 100644
---- a/pkgs/desktops/mate/caja-extensions/default.nix
-+++ b/pkgs/desktops/mate/caja-extensions/default.nix
+diff --git a/pkgs/desktops/mate/eom/default.nix b/pkgs/desktops/mate/eom/default.nix
+index cc683ab2db21..2d32d8301c96 100644
+--- a/pkgs/desktops/mate/eom/default.nix
++++ b/pkgs/desktops/mate/eom/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "caja-extensions";
--  version = "1.22.0";
-+  version = "1.22.1";
+   pname = "eom";
+-  version = "1.22.1";
++  version = "1.22.2";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1h866jmdd3qpjzi7wjj11krwiaadnlf21844g1zqfb4jgrzj773p";
-+    sha256 = "0xzhphzvaxbwyyp242pnhl5zjrkiznj90i0xjmy7pvi155pmp16h";
+-    sha256 = "03lpxqvyaqhz4wmi07nxcyn5q73ym3dzm41cdid53f2dp9lk1mv4";
++    sha256 = "0za1lw4awg1i0ls0r9iw0ail2hqa34y1dx65b50bw9kx9kbfyl9l";
    };
  
    nativeBuildInputs = [
