@@ -1,36 +1,36 @@
-From: "Anton-Latukha" <anton.latukha@gmail.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] services.emacs: fx do not set EDITOR = [ ] in the else case
-Date: Mon, 23 Sep 2019 19:54:08 +0000
-Message-ID: <69318.patch.87caa08bbd0e@nixpkgs.nixlore.dev>
-In-Reply-To: <69318@nixpkgs.nixlore.dev>
-References: <69318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy: add setuptools to propagatedBuildInputs
+Date: Mon, 23 Sep 2019 19:59:33 +0000
+Message-ID: <69319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69318/commits/87caa08bbd0e172e8710347d1b0d855e27ff5e69
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69319
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts a slip in cc125810cb4f305c5bcee937648ff3704f13c472 commit
----
- nixos/modules/services/editors/emacs.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Mopidy fails to start with ```ImportError: No module named pkg_resources```
 
-diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
-index d791b387665f..8650ecd64713 100644
---- a/nixos/modules/services/editors/emacs.nix
-+++ b/nixos/modules/services/editors/emacs.nix
-@@ -95,8 +95,10 @@ in {
- 
-     environment.systemPackages = [ cfg.package editorScript desktopApplicationFile ];
- 
--    environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "${editorScript}/bin/emacseditor");
--  };
-+  } // (if cfg.defaultEditor then {
-+    ## Touch EDITOR var only if `cfg.defaultEditor`
-+    environment.variables.EDITOR = mkOverride 900 "${editorScript}/bin/emacseditor";
-+  } else {});
- 
-   meta.doc = ./emacs.xml;
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69319
+base-commit: 981177e4ddaa8dfcb14e87285d8dfdce30d7daba
