@@ -1,35 +1,63 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] httpie: run tests
-Date: Mon, 23 Sep 2019 14:58:55 +0000
-Message-ID: <69303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] httpie: run tests
+Date: Mon, 23 Sep 2019 14:58:56 +0000
+Message-ID: <69303.patch.8e255982d411@nixpkgs.nixlore.dev>
+In-Reply-To: <69303@nixpkgs.nixlore.dev>
+References: <69303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69303/commits/8e255982d41108b3da6e09674f7bfcdcf5c6e611
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69303
-base-commit: 30591314e5d819b7cf0ba8caa82adb8e8fa5068e
+ pkgs/tools/networking/httpie/default.nix | 28 +++++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/httpie/default.nix b/pkgs/tools/networking/httpie/default.nix
+index cf3c173e1b22..4230762d9466 100644
+--- a/pkgs/tools/networking/httpie/default.nix
++++ b/pkgs/tools/networking/httpie/default.nix
+@@ -1,17 +1,35 @@
+-{ stdenv, fetchurl, python3Packages }:
++{ stdenv, fetchFromGitHub, python3Packages, docutils, }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "httpie";
+   version = "1.0.3";
+ 
+-  src = python3Packages.fetchPypi {
+-    inherit pname version;
+-    sha256 = "103fcigpxf4nqmrdqjnyz7d9n4n16906slwmmqqc0gkxv8hnw6vd";
++  src = fetchFromGitHub {
++    owner = "jakubroztocil";
++    repo = "httpie";
++    rev = version;
++    sha256 = "0y30sp0x3nmgzi4dqw1rc3705hnn36ij0zlyyx7g6fqdq8bd8p5q";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [ pygments requests setuptools ];
++  dontUseSetuptoolsCheck = true;
+ 
+-  doCheck = false;
++  disabledTests = [
++    "test_current_version"
++    "test_error"
++  ];
++
++  checkInputs = with python3Packages; [
++    mock
++    pytest
++    pytest-httpbin
++    pytestCheckHook
++  ];
++
++  # the tests call rst2pseudoxml.py from docutils
++  preCheck = ''
++    export PATH=${docutils}/bin:$PATH
++  '';
+ 
+   meta = {
+     description = "A command line HTTP client whose goal is to make CLI human-friendly";
