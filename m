@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pytest-check: init at 0.3.5
-Date: Mon, 23 Sep 2019 04:59:55 +0000
-Message-ID: <68722.rc326949235@nixpkgs.nixlore.dev>
-In-Reply-To: <68722.rc325284916@nixpkgs.nixlore.dev>
-References: <68722@nixpkgs.nixlore.dev> <68722.rc325284916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gigedit: 1.1.0 -> 1.1.1
+Date: Mon, 23 Sep 2019 05:53:48 +0000
+Message-ID: <68934.merged.1569218028@nixpkgs.nixlore.dev>
+In-Reply-To: <68934@nixpkgs.nixlore.dev>
+References: <68934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68722#discussion_r326949235
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68934
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-check/default.nix b/pkgs/development/python-modules/pytest-check/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "11wb4f4sp4cr5mzqdakrbycwgfr2p1sx1l91fa6525wnfvgc0qy3";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
-> +
-> +  propagatedBuildInputs = [
-> +    pytest
-
-Updated the PR. Didn't know about `pytestCheckHook`, thanks!
+Merged into master as 57649e8d635ad11446dc62ba68804d00fa6325cf.
