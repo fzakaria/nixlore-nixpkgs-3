@@ -1,37 +1,51 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on_pyt?= =?utf-8?q?hon?=
-Date: Mon, 23 Sep 2019 17:48:46 +0000
-Message-ID: <69310@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_wafHook:_don=E2=80=99t_depend_directly_on_python?=
+Date: Mon, 23 Sep 2019 17:48:47 +0000
+Message-ID: <69310.patch.2adb73a20144@nixpkgs.nixlore.dev>
+In-Reply-To: <69310@nixpkgs.nixlore.dev>
+References: <69310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310/commits/2adb73a20144841fd4c812c640e538d20f28187a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses python as fallback when it is not in the environment.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69310
-base-commit: c8bc18bcc21c14e3d64f4c7b8f44c36e188efc1f
+ pkgs/development/tools/build-managers/wafHook/default.nix   | 4 ++--
+ pkgs/development/tools/build-managers/wafHook/setup-hook.sh | 5 +++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/wafHook/default.nix b/pkgs/development/tools/build-managers/wafHook/default.nix
+index 4184bd5fe8cd..16fe3809b97e 100644
+--- a/pkgs/development/tools/build-managers/wafHook/default.nix
++++ b/pkgs/development/tools/build-managers/wafHook/default.nix
+@@ -1,9 +1,9 @@
+-{ lib, stdenv, pkgs, python, makeSetupHook, waf }:
++{ lib, stdenv, pkgs, python3, makeSetupHook, waf }:
+ 
+ makeSetupHook {
+-  deps = [ python ];
+   substitutions = {
+     inherit waf;
++    python = python3;
+     crossFlags = lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system)
+       ''--cross-compile "--cross-execute=${stdenv.targetPlatform.emulator pkgs}"'';
+   };
+diff --git a/pkgs/development/tools/build-managers/wafHook/setup-hook.sh b/pkgs/development/tools/build-managers/wafHook/setup-hook.sh
+index 3da86d3201f5..d911b28f751f 100644
+--- a/pkgs/development/tools/build-managers/wafHook/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/wafHook/setup-hook.sh
+@@ -10,6 +10,11 @@ wafConfigurePhase() {
+         wafConfigureFlags="${prefixKey:---prefix=}$prefix $wafConfigureFlags"
+     fi
+ 
++    if ! command -v python >/dev/null 2>&1; then
++	echo "Adding python to path"
++        PATH="@python@/bin:$PATH"
++    fi
++
+     local flagsArray=(
+         @crossFlags@
+         "${flagsArray[@]}"
