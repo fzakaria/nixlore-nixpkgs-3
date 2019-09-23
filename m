@@ -1,17 +1,37 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkd: disallow useDHCP
-Date: Mon, 23 Sep 2019 20:46:49 +0000
-Message-ID: <69302.c534277590@nixpkgs.nixlore.dev>
-In-Reply-To: <69302@nixpkgs.nixlore.dev>
-References: <69302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] peepdf: init at 0.4.2
+Date: Mon, 23 Sep 2019 20:46:57 +0000
+Message-ID: <69324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69302#issuecomment-534277590
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69324
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin @andir Regarding https://github.com/NixOS/nixpkgs/pull/68096/commits/2b605e96c289b5f43fc31f3c177d6622a2767142, with this change we also can remove the `99-main.network` hack altogether.
+###### Motivation for this change
 
-As mentioned elsewhere this functionality is inherently broken without manually poking around some other network units anyway; for example to make stuff like `network-online.target` work if you have more than one interface on your system (e.g. `RequiredForOnline=`).
+Packaged peepdf for pdf forensics
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69324
+base-commit: da90a46591cb590886892928bae598cb0a41a2a6
