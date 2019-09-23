@@ -1,17 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.emacs.{enable, install} do not work
-Date: Mon, 23 Sep 2019 10:08:46 +0000
-Message-ID: <69287.c534037209@nixpkgs.nixlore.dev>
-In-Reply-To: <69287@nixpkgs.nixlore.dev>
-References: <69287@nixpkgs.nixlore.dev>
+Subject: Re: Qt wrapper causes closure bloat
+Date: Mon, 23 Sep 2019 10:20:15 +0000
+Message-ID: <69272.c534040571@nixpkgs.nixlore.dev>
+In-Reply-To: <69272@nixpkgs.nixlore.dev>
+References: <69272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69287#issuecomment-534037209
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69272#issuecomment-534040571
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently I am rebuilding into the previous commit, which is before marked above `emacs` options change. The prior `master` state is 5669b062356b5d5b8019ecc706a70d75ec30da0f.
-...
-`pycairo` failed the build. Better lack next time.
+The wrapper specifically targets host inputs, so I think this is just a matter of some packages leaking build tools out of `nativeBuildInputs`, and a revert would not be necessary.
