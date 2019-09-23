@@ -1,15 +1,17 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nvidia: prime render offload
-Date: Mon, 23 Sep 2019 21:55:04 +0000
-Message-ID: <66601.c534300650@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2019 21:58:46 +0000
+Message-ID: <66601.c534301746@nixpkgs.nixlore.dev>
 In-Reply-To: <66601@nixpkgs.nixlore.dev>
 References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-534300650
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-534301746
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like that's a dependency for render offload since looking at prime sync it works fine without libdrm. Anyway, try the current commit, working for me. Thanks for the work debugging it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nvidia-optimus-via-prime-on-laptop-not-working/4124/8
