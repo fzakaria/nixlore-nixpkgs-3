@@ -1,49 +1,19 @@
 From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services.emacs: fx: do not set EDITOR = [ ]
-Date: Mon, 23 Sep 2019 22:08:08 +0000
-Message-ID: <69318.c534304414@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2019 22:12:51 +0000
+Message-ID: <69318.c534305691@nixpkgs.nixlore.dev>
 In-Reply-To: <69318@nixpkgs.nixlore.dev>
 References: <69318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69318#issuecomment-534304414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69318#issuecomment-534305691
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know, man (I am a dude Lebowski),
+Maybe the `mkIf` was changed itself, maybe I remember something of that sort, I don't know.
 
-look:
+But what I know - I believe what recursive evaluation of current `master` shows me.
 
-Going into any derivation:
-```shell
-> nix-shell {/home/pyro/src/nix/pkgs} -A bash
-
-$ nix repl
-````
-
-Now REPL:
-```nix
-nix-repl> lib = import <nixpkgs/lib>
-               SET = with lib; {
-               EDITOR = [ "VAL" ];
-               } // {
-               EDITOR = lib.mkIf false [ "TRUE" ];
-               }
-
-
-# :p <expr>     Evaluate and print expression recursively
-
-# Evaluating, printing result:
-
-nix-repl> :p SET           
-{ EDITOR = { _type = "if"; condition = false; content = [ "TRUE" ]; }; }
-
-nix-repl> :p SET.EDITOR
-{ _type = "if"; condition = false; content = [ "TRUE" ]; }
-
-```
-`mkIf false` should result in the `else` case, isn't it? So if you are right, the `EDITOR` must have `[ VAL ]`, is't it?
-
-As I see it, there is no mentioning `[ "VAL" ]` in recursive evaluation of expression.
+And I may some time look strange at the manual, but I tend to believe the commits and the code in the main `lib`, especially in `modules`, since that is where where all the devs are looking at the stuff.
