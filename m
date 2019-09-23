@@ -1,22 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: 1.4.7 -> 1.4.9
-Date: Mon, 23 Sep 2019 02:34:32 +0000
-Message-ID: <69067.rc326936159@nixpkgs.nixlore.dev>
-In-Reply-To: <69067.patch.239aafea6971@nixpkgs.nixlore.dev>
-References: <69067@nixpkgs.nixlore.dev> <69067.patch.239aafea6971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: Add patch to fix musl build. Fixes #66441
+Date: Mon, 23 Sep 2019 02:57:49 +0000
+Message-ID: <69270.merged.1569207469@nixpkgs.nixlore.dev>
+In-Reply-To: <69270@nixpkgs.nixlore.dev>
+References: <69270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69067#discussion_r326936159
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69270
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -158,16 +167,7 @@ in pythonPackages.buildPythonApplication rec {
->    ];
->  
->    patches = [
-> -    ./replaygain-default-bs1770gain.patch
-
-What's the reason for removing this patch?
+Merged into master as 783f92573cadff25047ee5000eb1bc2be62d92d4.
