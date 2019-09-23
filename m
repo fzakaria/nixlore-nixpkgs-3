@@ -1,27 +1,51 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osxsnarf: init at 0.1.0
-Date: Mon, 23 Sep 2019 19:20:39 +0000
-Message-ID: <69304.rc327286467@nixpkgs.nixlore.dev>
-In-Reply-To: <69304.rc327231065@nixpkgs.nixlore.dev>
-References: <69304@nixpkgs.nixlore.dev> <69304.rc327231065@nixpkgs.nixlore.dev>
+Subject: Re: services.emacs.{enable, install} do not work
+Date: Mon, 23 Sep 2019 19:23:05 +0000
+Message-ID: <69287.c534246344@nixpkgs.nixlore.dev>
+In-Reply-To: <69287@nixpkgs.nixlore.dev>
+References: <69287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69304#discussion_r327286467
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69287#issuecomment-534246344
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/osxsnarf/default.nix b/pkgs/os-specific/darwin/osxsnarf/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    repo = "osxsnarf";
-> +    rev = "v${version}";
-> +    sha256 = "1vpg39mpc5avnv1j0yfx0x2ncvv38slmm83zv6nmm7alfwfjr2ss";
-> +  };
-> +
-> +  buildInputs = [ plan9port darwin.apple_sdk.frameworks.Carbon ];
-> +
-> +  installPhase = ''
+Seems I found the effect.
+Look at the full code replaced:
+```nix
+    environment.variables = {
+      # This is required so that GTK applications launched from Emacs
+      # get properly themed:
+      GTK_DATA_PREFIX = "${config.system.path}";
+    } // (if cfg.defaultEditor then {
+        EDITOR = mkOverride 900 "${editorScript}/bin/emacseditor";
+      } else {});
+```
 
-Thanks, fixed
+That means that to:
+```
+{
+      # This is required so that GTK applications launched from Emacs
+      # get properly themed:
+      GTK_DATA_PREFIX = "${config.system.path}";
+    }
+```
+`if` default editor is `emacs` `=>` `EDITOR = mkOverride 900 "${editorScript}/bin/emacseditor"`
+Else - add to the set `{}`, aka add `Nothing`.
+
+What got inserted:
+```nix
+environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "${editorScript}/bin/emacseditor");
+```
+If `cfg.defaultEditor` - `EDITOR = mkOverride 900 "${editorScript}/bin/emacseditor"`
+Else - force `EDITOR = [ ]`, aka force `EDITOR = Empty list`.
+
+So before in `else` case - `EDITOR` war was not touched. And after this commit in `else` `EDITOR` becomes empty.
+
+Since:
+https://github.com/NixOS/nixpkgs/blob/c277a508fceb086eb4e71682957d731447d08b74/lib/modules.nix#L408
+Pam-pam pam.
+
+So, seems like new code always modifies the EDITOR variable, it is or Emacs or nothing. Which I am keen for that BTW :slightly_smiling_face:. Or do I not know the Nix enough, and there some very strange case that the `EDITOR = [ ]` does not declare an empty value of a variable.
