@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.license-expression: fix build
-Date: Mon, 23 Sep 2019 12:23:18 +0000
-Message-ID: <69211.c534075417@nixpkgs.nixlore.dev>
-In-Reply-To: <69211@nixpkgs.nixlore.dev>
-References: <69211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] iosevka: Simplify custom build process
+Date: Mon, 23 Sep 2019 12:36:45 +0000
+Message-ID: <69219.c534079689@nixpkgs.nixlore.dev>
+In-Reply-To: <69219@nixpkgs.nixlore.dev>
+References: <69219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69211#issuecomment-534075417
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69219#issuecomment-534079689
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[detached HEAD 82e1d6fc19b] pythonPackages.license-expression: fix build
- Author: Yorick <yorick@yorickvanpelt.nl>
- Date: Sat Sep 21 15:10:41 2019 +0200
- 1 file changed, 1 insertion(+)
-Press Enter to continue
-[detached HEAD 05f275f4510] pythonPackages.license-expression: make patchShebangs more specific
- Author: Yorick <yorick@yorickvanpelt.nl>
- Date: Mon Sep 23 13:50:31 2019 +0200
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Very good, this would be the way I would do it. It also locks iosevka's npm dependencies in 1 build dependency. So when bumping this package, it will be a ceremony to compare the package.json files and re-generate the node-packages. But ofc I recommend using node2nix locally for development. The only wart in this process is the fact that the package-name takes the relative local path, other than that, looks good to me :D
