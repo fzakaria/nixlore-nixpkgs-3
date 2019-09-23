@@ -1,27 +1,37 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meli: init at pre-alpha-0.3.2
-Date: Mon, 23 Sep 2019 10:25:45 +0000
-Message-ID: <69169.rc327042451@nixpkgs.nixlore.dev>
-In-Reply-To: <69169.rc326911600@nixpkgs.nixlore.dev>
-References: <69169@nixpkgs.nixlore.dev> <69169.rc326911600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Vcard
+Date: Mon, 23 Sep 2019 10:44:39 +0000
+Message-ID: <69288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69169#discussion_r327042451
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69288
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/meli/default.nix b/pkgs/applications/networking/mailreaders/meli/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  version = "pre-alpha-0.3.0";
-> +
-> +  src = fetchgit {
-> +    url = "https://git.meli.delivery/meli/meli.git";
-> +    rev = "${version}";
-> +    sha256 = "0slg9gz3800lxhfdqwlzqk3j9yi2yq7yl53dcyj6vhzk6kgz8lc2";
-> +  };
-> +  cargoPatches = [ ./cargo-lock.patch ];
+###### Motivation for this change
 
-Updated.
+Add vCard validator.
+
+###### Things done
+
+- [x] Tested using sandboxing on NixOS
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) (Not applicable AFAICT)
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` (Not applicable)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after *(before and after building? How to do this if I was not aware of this package before building?)*)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @l0b0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69288
+base-commit: a2be11b1f74dfd3575221bd20f035347b5cf63c3
