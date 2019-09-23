@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql-wal-receiver: remove restart limit
-Date: Mon, 23 Sep 2019 19:51:26 +0000
-Message-ID: <67857.merged.1569268286@nixpkgs.nixlore.dev>
-In-Reply-To: <67857@nixpkgs.nixlore.dev>
-References: <67857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gitlab: 12.1.6 -> 12.2.3
+Date: Mon, 23 Sep 2019 21:04:50 +0000
+Message-ID: <67770.c534284061@nixpkgs.nixlore.dev>
+In-Reply-To: <67770@nixpkgs.nixlore.dev>
+References: <67770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67857
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67770#issuecomment-534284061
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 981177e4ddaa8dfcb14e87285d8dfdce30d7daba.
+I have pushed a continuation of this work to #69325.
