@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bamf: generate bamf-2.index
-Date: Fri, 20 Sep 2019 21:38:41 +0000
-Message-ID: <55470.rc326811784@nixpkgs.nixlore.dev>
-In-Reply-To: <55470.rc326807471@nixpkgs.nixlore.dev>
-References: <55470@nixpkgs.nixlore.dev> <55470.rc326807471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] mdlt: init at 0.0.4
+Date: Mon, 23 Sep 2019 06:38:43 +0000
+Message-ID: <55329.closed.1569220723@nixpkgs.nixlore.dev>
+In-Reply-To: <55329@nixpkgs.nixlore.dev>
+References: <55329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55470#discussion_r326811784
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55329
+X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bamf/bamf-index.patch b/pkgs/development/libraries/bamf/bamf-index.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/src/bamf-matcher.c
-> ++++ b/src/bamf-matcher.c
-> +@@ -1405,7 +1405,7 @@ fill_desktop_file_table (BamfMatcher * self,
-> + 
-> +       bamf_matcher_add_new_monitored_directory (self, directory);
-> + 
-> +-      bamf_file = g_build_filename (directory, BAMF_INDEX_NAME, NULL);
-> ++      bamf_file = g_build_filename ("/run/current-system/sw/share/applications", BAMF_INDEX_NAME, NULL);
-
-I also have no motivation to support bamf on non-nixos linux.
+Closed without merging.
