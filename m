@@ -1,19 +1,16 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] xandikos: init at 0.0.6
-Date: Fri, 06 Sep 2019 15:52:57 +0000
-Message-ID: <31096.c528910302@nixpkgs.nixlore.dev>
-In-Reply-To: <31096@nixpkgs.nixlore.dev>
-References: <31096@nixpkgs.nixlore.dev>
+Subject: Re: Failed to start Network Time Synchronization.
+Date: Mon, 23 Sep 2019 08:22:52 +0000
+Message-ID: <31540.c534003044@nixpkgs.nixlore.dev>
+In-Reply-To: <31540@nixpkgs.nixlore.dev>
+References: <31540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31096#issuecomment-528910302
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31540#issuecomment-534003044
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the author, reviewers, and committers: this PR was scanned and appears to add a use of the deprecated `types.string`, which emits a warning as of #66346. Before merging, please change this to another type, possibly:
-
-- `types.str` for a single string where merging does not make sense, or cannot work
-- `types.lines` for multi-line configuration or scripts where merging is possible
-- `types.listOf types.str` for a mergeable list of strings
+I upgraded from 19.03 to 19.09 and ran into this issue. The `rm -rf` from above fixed it.
+Why are we only running the upgrade script when older than `19.09` since it seems to be wrong?
