@@ -1,39 +1,53 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/gitlab: Update release notes and documentation
-Date: Mon, 23 Sep 2019 18:24:25 +0000
-Message-ID: <69313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gitlab: Mention secret option transition in release notes
+Date: Mon, 23 Sep 2019 18:24:26 +0000
+Message-ID: <69313.patch.7e325c2251cd@nixpkgs.nixlore.dev>
+In-Reply-To: <69313@nixpkgs.nixlore.dev>
+References: <69313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69313/commits/7e325c2251cd9d21f5d7010add19c14f6b7badae
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Mention the switch from literal secrets to file-based ones in the release notes
-- Document the restriction imposed on `services.gitlab.statePath` in both its description and the release notes
-
-This addresses issues raised in #68841 and #68972. This should be pulled into 19.09.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @globin @flokli @aanderse @schneefux @mawis
-
+Document the breaking secret option transition from literal secrets to
+file-based ones.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69313
-base-commit: c8bc18bcc21c14e3d64f4c7b8f44c36e188efc1f
+ nixos/doc/manual/release-notes/rl-1909.xml | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 58ab7207f533..19062bbc9d80 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -484,6 +484,28 @@
+        (<literal>citrix_workspace</literal>).
+      </para>
+    </listitem>
++   <listitem>
++     <para>
++       The <literal>services.gitlab</literal> module has had its literal secret options (<option>services.gitlab.smtp.password</option>,
++       <option>services.gitlab.databasePassword</option>,
++       <option>services.gitlab.initialRootPassword</option>,
++       <option>services.gitlab.secrets.secret</option>,
++       <option>services.gitlab.secrets.db</option>,
++       <option>services.gitlab.secrets.otp</option> and
++       <option>services.gitlab.secrets.jws</option>) replaced by file-based versions (<option>services.gitlab.smtp.passwordFile</option>,
++       <option>services.gitlab.databasePasswordFile</option>,
++       <option>services.gitlab.initialRootPasswordFile</option>,
++       <option>services.gitlab.secrets.secretFile</option>,
++       <option>services.gitlab.secrets.dbFile</option>,
++       <option>services.gitlab.secrets.otpFile</option> and
++       <option>services.gitlab.secrets.jwsFile</option>). This was done so that secrets aren't stored
++       in the world-readable nix store, but means that for each option you'll have to create a file with
++       the same exact string, add "File" to the end of the option name, and change the definition to a
++       string pointing to the corresponding file; e.g. <literal>services.gitlab.databasePassword = "supersecurepassword"</literal>
++       becomes <literal>services.gitlab.databasePasswordFile = "/path/to/secret_file"</literal> where the
++       file <literal>secret_file</literal> contains the string <literal>supersecurepassword</literal>.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
