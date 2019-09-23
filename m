@@ -1,17 +1,17 @@
-From: "mawis" <mawis@users.noreply.github.com>
+From: "sfultong" <sfultong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitLab service doesn't work on 19.09 if deployed by NixOps
-Date: Mon, 23 Sep 2019 17:57:40 +0000
-Message-ID: <68841.c534213121@nixpkgs.nixlore.dev>
-In-Reply-To: <68841@nixpkgs.nixlore.dev>
-References: <68841@nixpkgs.nixlore.dev>
+Subject: Re: Get navi10 (RX 5700 XT) amdgpu working
+Date: Mon, 23 Sep 2019 18:47:11 +0000
+Message-ID: <68809.c534232501@nixpkgs.nixlore.dev>
+In-Reply-To: <68809@nixpkgs.nixlore.dev>
+References: <68809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68841#issuecomment-534213121
-X-GitHub-Login: mawis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68809#issuecomment-534232501
+X-GitHub-Login: sfultong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed it could be that I had the message of having different `user` and `databaseUsername`at the beginning and addressed that first. Changing the database back to `127.0.0.1` probably was at a later step and I just kept the changed username at that later stage.
+Thanks for posting your branch! I'm going to try it with my own RX 5700 XT.
 
-Thanks for the feedback.
+Are you going to try to get this into 19.09?
