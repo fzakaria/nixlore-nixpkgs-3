@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dynd: fix build
-Date: Mon, 23 Sep 2019 13:59:52 +0000
-Message-ID: <68864.c534112054@nixpkgs.nixlore.dev>
-In-Reply-To: <68864@nixpkgs.nixlore.dev>
-References: <68864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.exfat-nofuse: 2018-04-16 -> 2019-09-06
+Date: Mon, 23 Sep 2019 14:39:31 +0000
+Message-ID: <68647.c534129031@nixpkgs.nixlore.dev>
+In-Reply-To: <68647@nixpkgs.nixlore.dev>
+References: <68647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68864#issuecomment-534112054
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68647#issuecomment-534129031
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dynd
+  mh seems to try to compile all the kernels(tm).
