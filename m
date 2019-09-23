@@ -1,36 +1,32 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Thinkpad E495 does not shutdown
-Date: Mon, 23 Sep 2019 11:53:29 +0000
-Message-ID: <69289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 6.3.5 -> 6.3.6
+Date: Mon, 23 Sep 2019 12:03:41 +0000
+Message-ID: <69290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69289
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69290
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The Thinkpad E495 does not shutdown properly after a normal Nixos installation. The OS
-shuts down but a lit screen and a working keyoard is still there.
+###### Motivation for this change
+New patch release: https://github.com/grafana/grafana/releases/tag/v6.3.6
 
-**To Reproduce**
-Just follow a normal NixOS install guide on a Thinkpad E495
+###### Things done
 
-**Metadata**
-system: "x86_64-linux"
-channels: "nixos-19.03"
-Kernel: 4.2
-CPU: AMD Ryzen 7 3700U
-
-**Solution**
-A Kernel newer then 5.x has to be used and redistributable firmware has to be enabled.
-```
-hardware.enableRedistributableFirmware = true;
-boot.kernelPackages = pkgs.linuxPackages_5_2;
-```
-
-@Mic92
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/69289
+GitHub: https://github.com/NixOS/nixpkgs/pull/69290
+base-commit: 82fe35cd29b848a3dd5f6de50f62b0ed9e4f5866
