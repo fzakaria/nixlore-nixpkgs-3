@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fira-code: 1.207 -> 2
-Date: Mon, 23 Sep 2019 02:49:46 +0000
-Message-ID: <68396.c533945704@nixpkgs.nixlore.dev>
-In-Reply-To: <68396@nixpkgs.nixlore.dev>
-References: <68396@nixpkgs.nixlore.dev>
+Subject: Re: Dolphin "Unable to create io-slave. klauncher said: Unknown protocol 'baloosearch'."
+Date: Mon, 23 Sep 2019 02:58:11 +0000
+Message-ID: <68174.closed.1569207491@nixpkgs.nixlore.dev>
+In-Reply-To: <68174@nixpkgs.nixlore.dev>
+References: <68174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68396#issuecomment-533945704
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68174
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NVM, just noticed that since my system default monospace font is Fira Code Retina and emacs didn't find the "FiraCode-Retina.otf" font it defaulted to that monospace font however the issue remains.
+Closed.
