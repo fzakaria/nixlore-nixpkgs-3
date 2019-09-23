@@ -1,15 +1,21 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Update some mate packages patch version
-Date: Mon, 23 Sep 2019 18:42:46 +0000
-Message-ID: <69293.c534230863@nixpkgs.nixlore.dev>
-In-Reply-To: <69293@nixpkgs.nixlore.dev>
-References: <69293@nixpkgs.nixlore.dev>
+Subject: Replace Non Pam variables in sessionVariables
+Date: Mon, 23 Sep 2019 18:43:52 +0000
+Message-ID: <69316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69293#issuecomment-534230863
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69316
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mate.caja-extensions mate.eom mate.libmateweather mate.marco mate.mate-applets mate.mate-calc mate.mate-control-center mate.mate-desktop mate.mate-icon-theme mate.mate-indicator-applet mate.mate-media mate.mate-menus mate.mate-notification-daemon mate.mate-panel mate.mate-power-manager mate.mate-screensaver mate.mate-session-manager mate.mate-settings-daemon mate.mate-system-monitor mate.mate-user-guide
+**Describe the bug**
+When I did https://github.com/NixOS/nixpkgs/commit/b3f4ce351e6e34ad5bcffe0d308701570e445739 we assumed that variables like `$HOME` and `$USER` would be replaced with `"@{HOME}` or `@{PAM_USER}`.
+
+This is not true and in the pam configuration we have `$HOME` variables.
+
+cc @rycee
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69316
