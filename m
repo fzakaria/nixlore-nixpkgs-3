@@ -1,40 +1,112 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "William Kral" <william.kral@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: Temporary fix for kernel >= 5.3
-Date: Mon, 23 Sep 2019 20:36:16 +0000
-Message-ID: <69323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: Temporary fix for kernel >= 5.3
+Date: Mon, 23 Sep 2019 20:36:17 +0000
+Message-ID: <69323.patch.2f2da824edd9@nixpkgs.nixlore.dev>
+In-Reply-To: <69323@nixpkgs.nixlore.dev>
+References: <69323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69323/commits/2f2da824edd957aabff97529d55cdfd8da6f8f72
 X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-VirtualBox does not build with kernel 5.3 which is default with linuxPackages_latest.
-
-###### Things done
-
-Found a fix that hasn't yet been released for VirutalBox at https://www.virtualbox.org/ticket/18911 and added as a patch to the build.
-
-Running nix-review but it's compiling several kernel versions at once so it may take a while.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @flokli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69323
-base-commit: 81a53e3171002e050afe8143d70d1083dbe3481a
+ .../virtualization/virtualbox/default.nix     |  3 +
+ .../virtualbox/kernel-5.3-fix.patch           | 72 +++++++++++++++++++
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/virtualbox/kernel-5.3-fix.patch
+
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index ac52b83e43d2..633f047be5a0 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -92,6 +92,9 @@ in stdenv.mkDerivation {
+     })
+   ++ [
+     ./qtx11extras.patch
++    # Kernel 5.3 fix, should be fixed with VirtualBox 6.0.14
++    # https://www.virtualbox.org/ticket/18911
++    ./kernel-5.3-fix.patch
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/applications/virtualization/virtualbox/kernel-5.3-fix.patch b/pkgs/applications/virtualization/virtualbox/kernel-5.3-fix.patch
+new file mode 100644
+index 000000000000..ba9c7c941db9
+--- /dev/null
++++ b/pkgs/applications/virtualization/virtualbox/kernel-5.3-fix.patch
+@@ -0,0 +1,72 @@
++--- a/src/VBox/HostDrivers/VBoxNetFlt/linux/VBoxNetFlt-linux.c
+++++ b/src/VBox/HostDrivers/VBoxNetFlt/linux/VBoxNetFlt-linux.c
++@@ -2123,7 +2123,9 @@
++ #endif
++     if (in_dev != NULL)
++     {
++-        for_ifa(in_dev) {
+++        struct in_ifaddr *ifa;
+++
+++        for (ifa = in_dev->ifa_list; ifa; ifa = ifa->ifa_next) {
++             if (VBOX_IPV4_IS_LOOPBACK(ifa->ifa_address))
++                 return NOTIFY_OK;
++
++@@ -2137,7 +2139,7 @@
++
++             pThis->pSwitchPort->pfnNotifyHostAddress(pThis->pSwitchPort,
++                 /* :fAdded */ true, kIntNetAddrType_IPv4, &ifa->ifa_address);
++-        } endfor_ifa(in_dev);
+++        }
++     }
++
++     /*
++--- a/src/VBox/Runtime/r0drv/linux/mp-r0drv-linux.c
+++++ a/src/VBox/Runtime/r0drv/linux/mp-r0drv-linux.c
++@@ -283,12 +283,15 @@
++     if (RTCpuSetCount(&OnlineSet) > 1)
++     {
++         /* Fire the function on all other CPUs without waiting for completion. */
++-# if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 27)
+++# if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 3, 0)
+++        smp_call_function(rtmpLinuxAllWrapper, &Args, 0 /* wait */);
+++# elif LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 27)
++         int rc = smp_call_function(rtmpLinuxAllWrapper, &Args, 0 /* wait */);
+++        Assert(!rc); NOREF(rc);
++ # else
++         int rc = smp_call_function(rtmpLinuxAllWrapper, &Args, 0 /* retry */, 0 /* wait */);
++-# endif
++         Assert(!rc); NOREF(rc);
+++# endif
++     }
++ #endif
++
++@@ -326,7 +329,6 @@
++ {
++ #ifdef CONFIG_SMP
++     IPRT_LINUX_SAVE_EFL_AC();
++-    int rc;
++     RTMPARGS Args;
++
++     RTTHREADPREEMPTSTATE PreemptState = RTTHREADPREEMPTSTATE_INITIALIZER;
++@@ -337,14 +339,17 @@
++     Args.cHits = 0;
++
++     RTThreadPreemptDisable(&PreemptState);
++-# if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 27)
++-    rc = smp_call_function(rtmpLinuxWrapper, &Args, 1 /* wait */);
+++# if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 3, 0)
+++    smp_call_function(rtmpLinuxWrapper, &Args, 1 /* wait */);
+++# elif LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 27)
+++    int rc = smp_call_function(rtmpLinuxWrapper, &Args, 1 /* wait */);
+++    Assert(rc == 0); NOREF(rc);
++ # else /* older kernels */
++-    rc = smp_call_function(rtmpLinuxWrapper, &Args, 0 /* retry */, 1 /* wait */);
+++    int rc = smp_call_function(rtmpLinuxWrapper, &Args, 0 /* retry */, 1 /* wait */);
+++    Assert(rc == 0); NOREF(rc);
++ # endif /* older kernels */
++     RTThreadPreemptRestore(&PreemptState);
++
++-    Assert(rc == 0); NOREF(rc);
++     IPRT_LINUX_RESTORE_EFL_AC();
++ #else
++     RT_NOREF(pfnWorker, pvUser1, pvUser2);
