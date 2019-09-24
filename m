@@ -1,35 +1,30 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/memcached: Switch to a system user
-Date: Tue, 24 Sep 2019 18:15:37 +0000
-Message-ID: <69371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/memcached: Switch to a system user
+Date: Tue, 24 Sep 2019 18:15:38 +0000
+Message-ID: <69371.patch.aa27c1c6644e@nixpkgs.nixlore.dev>
+In-Reply-To: <69371@nixpkgs.nixlore.dev>
+References: <69371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69371/commits/aa27c1c6644e4df5c8163ce3a735889443b4f963
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69371
-base-commit: a7bf8161fa834a602278c15fcbdd955656b3aed8
+ nixos/modules/services/databases/memcached.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/databases/memcached.nix b/nixos/modules/services/databases/memcached.nix
+index 84d2c8674f4e..d1dfdb41bf40 100644
+--- a/nixos/modules/services/databases/memcached.nix
++++ b/nixos/modules/services/databases/memcached.nix
+@@ -67,6 +67,7 @@ in
+     users.users = optional (cfg.user == "memcached") {
+       name = "memcached";
+       description = "Memcached server user";
++      isSystemUser = true;
+     };
+ 
+     environment.systemPackages = [ memcached ];
