@@ -1,31 +1,36 @@
-From: "volth" <volth@volth.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] 'udev' needs absolute path to 'echo'
-Date: Tue, 24 Sep 2019 21:45:29 +0000
-Message-ID: <69389.patch.8b93e5c8a4b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] mate.caja: 1.22.1 -> 1.22.2
+Date: Tue, 24 Sep 2019 21:45:30 +0000
+Message-ID: <69389.patch.fe7f8abceed8@nixpkgs.nixlore.dev>
 In-Reply-To: <69389@nixpkgs.nixlore.dev>
 References: <69389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/8b93e5c8a4b57431b76f2f634cda11ceffc0f107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/fe7f8abceed8764ef255913771ed6baf020d3290
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/network-interfaces.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/mate/caja/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 43a1c0fe9026..7351f8b6b7e1 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -1092,7 +1092,7 @@ in
-         destination = "/etc/udev/rules.d/98-${name}";
-         text = ''
-           # enable and prefer IPv6 privacy addresses by default
--          ACTION=="add", SUBSYSTEM=="net", RUN+="echo 2 > /proc/sys/net/ipv6/conf/%k/use_tempaddr"
-+          ACTION=="add", SUBSYSTEM=="net", RUN+="${pkgs.coreutils}/bin/echo 2 > /proc/sys/net/ipv6/conf/%k/use_tempaddr"
-         '';
-       })
-       (pkgs.writeTextFile rec {
+diff --git a/pkgs/desktops/mate/caja/default.nix b/pkgs/desktops/mate/caja/default.nix
+index 667a73eb6307..265b0b922226 100644
+--- a/pkgs/desktops/mate/caja/default.nix
++++ b/pkgs/desktops/mate/caja/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "caja";
+-  version = "1.22.1";
++  version = "1.22.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "10b7yjimblymp1fpsrl4jb2k7kbhla2izsj3njfmg2n6fv9fy9iv";
++    sha256 = "1c5yr4b8pzd7nz7g7ln9jwp4fx6qgq8vgbv4spfryy53il3gv75h";
+   };
+ 
+   nativeBuildInputs = [
