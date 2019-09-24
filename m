@@ -1,15 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "gyroninja" <gyroninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxPackages.tor-browser: 8.5.4 -> 8.5.6
-Date: Tue, 24 Sep 2019 04:57:16 +0000
-Message-ID: <69335.merged.1569301036@nixpkgs.nixlore.dev>
-In-Reply-To: <69335@nixpkgs.nixlore.dev>
-References: <69335@nixpkgs.nixlore.dev>
+Subject: Re: Emoji Fonts Crash st
+Date: Tue, 24 Sep 2019 05:07:27 +0000
+Message-ID: <69073.c534390645@nixpkgs.nixlore.dev>
+In-Reply-To: <69073@nixpkgs.nixlore.dev>
+References: <69073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69335
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69073#issuecomment-534390645
+X-GitHub-Login: gyroninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb5f43a486f4d2bed0741b867c90b79a0c38e912.
+https://github.com/googlefonts/noto-emoji/blob/master/README.md
+>**B/W emoji font**
+>The black-and-white emoji font is not under active development. Its repertoire of emoji is now several years old, and the design does not reflect the current color emoji design. Currently we have no plans to update this font.
+
+Perhaps NixOS should use an emoji font which actually supports a black and white version of emoji characters.
