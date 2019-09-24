@@ -1,37 +1,38 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] pythonPackages.cmd2: 0.9.16 -> 0.9.17
+Subject: [PATCH 2/2] retroarch: 1.7.5 -> 1.7.8.4
 Date: Tue, 24 Sep 2019 21:46:12 +0000
-Message-ID: <69389.patch.7d7bd8aa331c@nixpkgs.nixlore.dev>
-In-Reply-To: <69389@nixpkgs.nixlore.dev>
-References: <69389@nixpkgs.nixlore.dev>
+Message-ID: <69390.patch.169121064b72@nixpkgs.nixlore.dev>
+In-Reply-To: <69390@nixpkgs.nixlore.dev>
+References: <69390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/7d7bd8aa331c4f2447649d12dbfc86a02d32c297
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69390/commits/169121064b72732091cf367c0e8a2ec594b65002
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog https://github.com/python-cmd2/cmd2/blob/master/CHANGELOG.md
+Fixes missing GUI elements.
 ---
- pkgs/development/python-modules/cmd2/default.nix | 4 ++--
+ pkgs/misc/emulators/retroarch/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
-index 7d78abd075de..d2b3076d28e1 100644
---- a/pkgs/development/python-modules/cmd2/default.nix
-+++ b/pkgs/development/python-modules/cmd2/default.nix
-@@ -6,11 +6,11 @@
- }:
- buildPythonPackage rec {
-   pname = "cmd2";
--  version = "0.9.16";
-+  version = "0.9.17";
+diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
+index f26769cd28dd..3b55c44d173e 100644
+--- a/pkgs/misc/emulators/retroarch/default.nix
++++ b/pkgs/misc/emulators/retroarch/default.nix
+@@ -27,12 +27,12 @@ let
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ggvh38mc1kkrlqdicjz5a16j5v6f6z0nwmcvv8i3y5gaffkfy2b";
-+    sha256 = "0sp4m5xg8ms3ikps0c6qd51f9cab4ca9byl865bklm9vxc1adgkp";
+ in stdenv.mkDerivation rec {
+   pname = "retroarch-bare";
+-  version = "1.7.5";
++  version = "1.7.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "RetroArch";
+-    sha256 = "1jfpgl34jjxn3dvxd1kd564swkw7v98hnn562v998b7vllz3dxdm";
++    sha256 = "1i3i23xwvmck8k2fpalr49np7xjzfg507243mybqrljawlnbxvph";
+     rev = "v${version}";
    };
  
-   LC_ALL="en_US.UTF-8";
