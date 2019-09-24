@@ -1,29 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/orangefs: init at 2.9.7, add modules and test
-Date: Tue, 24 Sep 2019 06:09:17 +0000
-Message-ID: <67591.rc327440346@nixpkgs.nixlore.dev>
-In-Reply-To: <67591.patch.8b4ce06e63eb@nixpkgs.nixlore.dev>
-References: <67591@nixpkgs.nixlore.dev> <67591.patch.8b4ce06e63eb@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2019 06:17:59 +0000
+Message-ID: <67591.rc327442542@nixpkgs.nixlore.dev>
+In-Reply-To: <67591.rc327438722@nixpkgs.nixlore.dev>
+References: <67591@nixpkgs.nixlore.dev> <67591.rc327438722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#discussion_r327440346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#discussion_r327442542
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/orangefs/server.nix b/nixos/modules/services/network-filesystems/orangefs/server.nix
-> @@ -0,0 +1,225 @@
+> diff --git a/nixos/modules/services/network-filesystems/orangefs/client.nix b/nixos/modules/services/network-filesystems/orangefs/client.nix
+> @@ -0,0 +1,103 @@
 > [...]
-> +            rootHandle = mkOption {
-> +              type = types.int;
-> +              default = 3;
-> +              description = "File system root ID.";
-> +            };
+> +      requires = [ "network-online.target" ];
+> +      after = [ "network-online.target" ];
 > +
-> +            extraConf = mkOption {
-> +              type = types.str;
+> +      # Let service settle after network is online
+> +      # and before mounts are done.
+> +      # Otherwise client daemon may hang.
+> +      preStart = "sleep 1";
+> +      postStart = "sleep 1";
 
-```suggestion
-              type = types.lines;
-```
+This is what fedora uses: https://src.fedoraproject.org/rpms/orangefs/blob/master/f/orangefs-client.service
