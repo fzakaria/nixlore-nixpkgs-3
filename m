@@ -1,43 +1,45 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epson-escpr2: 1.0.29 -> 1.1.1
-Date: Tue, 24 Sep 2019 20:01:45 +0000
-Message-ID: <69376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epson-escpr2: 1.0.29 -> 1.1.1
+Date: Tue, 24 Sep 2019 20:01:46 +0000
+Message-ID: <69376.patch.e33810594d96@nixpkgs.nixlore.dev>
+In-Reply-To: <69376@nixpkgs.nixlore.dev>
+References: <69376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69376/commits/e33810594d9689f693774694086e69ace787f7ca
 X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The build was failing because the source rpm does not exist
 on epsons servers anymore.
 
 Thus bumping it to an existing version
 https://hydra.nixos.org/build/101990975/nixlog/5
-
-Related: https://github.com/NixOS/nixpkgs/issues/68361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ma9e
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69376
-base-commit: 13ccc86f4ea710f2e85571f2ff2598da017432ce
+ pkgs/misc/drivers/epson-escpr2/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/drivers/epson-escpr2/default.nix b/pkgs/misc/drivers/epson-escpr2/default.nix
+index 2110de6e4c11..96399b9cd975 100644
+--- a/pkgs/misc/drivers/epson-escpr2/default.nix
++++ b/pkgs/misc/drivers/epson-escpr2/default.nix
+@@ -2,11 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "epson-inkjet-printer-escpr2";
+-  version = "1.0.29";
++  version = "1.1.1";
+ 
+   src = fetchurl {
+-    url = "https://download3.ebz.epson.net/dsc/f/03/00/09/02/31/a332507b6398c6e2e007c05477dd6c3d5a8e50eb/${pname}-${version}-1lsb3.2.src.rpm";
+-    sha256 = "064br52akpw5yrxb2wqw2klv4jrvyipa7w0rjj974xgyi781lqs5";
++    # To find new versions, visit http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
++    # and search for some printer like for instance "WF-7210" to get to the most recent version.
++    # NOTE: keep in mind that many parts of the URL change and not just version.
++    url = "https://download3.ebz.epson.net/dsc/f/03/00/09/72/04/c6d928e83e558c4ba1e7e8bcb5c1fe080b8095eb/${pname}-${version}-1lsb3.2.src.rpm";
++    sha256 = "02vdlhvinsx6vsjq172b2c1vrfzkg0w9j5lbsnjvj6yq3yqz5b5q";
+   };
+ 
+   patches = [ ./cups-filter-ppd-dirs.patch ];
