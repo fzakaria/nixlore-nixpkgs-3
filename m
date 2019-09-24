@@ -1,19 +1,24 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] do-agent: init at 3.5.6
-Date: Tue, 24 Sep 2019 09:25:23 +0000
-Message-ID: <69186.r292287493@nixpkgs.nixlore.dev>
-In-Reply-To: <69186@nixpkgs.nixlore.dev>
-References: <69186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Replace uses of splitString for splitting version strings
+Date: Tue, 24 Sep 2019 09:32:37 +0000
+Message-ID: <69345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69186#pullrequestreview-292287493
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69345
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Quoting from the splitString docstring:
 
-Builds with nix-review though I can't really comment on the module
+   > NOTE: this function is not performant and should never be used.
 
-Reviewed-by: alexarice <alexarice@users.noreply.github.com>
+This replaces trivial uses of splitString for splitting version
+strings with the (potentially builtin) splitVersion.
+
+I believe all the substitutions to be equivalent but have yet to verify.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69345
+base-commit: 458a7885c88e538568519a69c6297064db92e5cc
