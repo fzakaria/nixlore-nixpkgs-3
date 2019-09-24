@@ -1,45 +1,47 @@
-From: "Dima" <dgoldin+github@protonmail.ch>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epson-escpr2: 1.0.29 -> 1.1.1
-Date: Tue, 24 Sep 2019 20:01:46 +0000
-Message-ID: <69376.patch.e33810594d96@nixpkgs.nixlore.dev>
-In-Reply-To: <69376@nixpkgs.nixlore.dev>
-References: <69376@nixpkgs.nixlore.dev>
+Subject: {standard, lib, doc}: What the hell is happening with `priority` properties
+Date: Tue, 24 Sep 2019 20:04:52 +0000
+Message-ID: <69377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69376/commits/e33810594d9689f693774694086e69ace787f7ca
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69377
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build was failing because the source rpm does not exist
-on epsons servers anymore.
+**Describe the bug**
 
-Thus bumping it to an existing version
-https://hydra.nixos.org/build/101990975/nixlog/5
+_(in the hall of opera many things placed and lay in its wast space, couple of people appear)_
+- _(the scholar says)_ ... So, we have:
+https://github.com/NixOS/nix/blob/84de8210040580ce7189332b43038d52c56a9689/doc/manual/command-ref/nix-env.xml#L337-L344
+
+_(scholar continues)_ ... so default `priority` for things is `0`, and values of priorities are inverse to the level of priority. So we use reverse logic and for us `0 > 100`, I got accustomed to seeing such things, especially in medieval period.
+
+ - _(the knowledgeable person)_ But also remember that:
+
+https://github.com/NixOS/nixpkgs/blob/a7bf8161fa834a602278c15fcbdd955656b3aed8/lib/modules.nix#L519
+
+for less default settings, they have priority `1000`. Ok?
+
+- But, wait _(says Deus ex machina from the cloud appeared from the nowhere in the middle of the room near them)_:
+
+https://github.com/NixOS/nixpkgs/blob/a7bf8161fa834a602278c15fcbdd955656b3aed8/lib/modules.nix#L535-L536
+
+_(and Deus ex machina quickly changes all things to have the default priority of `100`)._
+
+- But, wait. _(says scholar to disappearing Deus ex machina)_:
+https://github.com/NixOS/nixpkgs/blob/a7bf8161fa834a602278c15fcbdd955656b3aed8/doc/meta.xml#L203
+... `10` is said to be a low `priority`, while it is higher priority to `100`, (since `10 > 100` - please remember that). What should we do!?
+
+- Do nothing!, I only appeared to change all things, and not to do documentations in manual _(says Deus ex machina disappearing)_
+
+- _(scolar & the knowledgeable people)_ Well, anyway. What we do now?
+
+_... (silence is being silent in the air)_
+
+_(sudden roar & rushing from the darkness of the balcony of the 2nd tier)_
+  - Nobody expects the Spanish Inquisition! All `priorities` now are always ignored by decree https://github.com/NixOS/nixpkgs/issues/7425 & and at the same time by the `buildEnv` all your default `priorities` are long ago should be `5` - deal with that: https://github.com/NixOS/nixpkgs/blob/a7bf8161fa834a602278c15fcbdd955656b3aed8/pkgs/build-support/buildenv/default.nix#L53-L71
+
 ---
- pkgs/misc/drivers/epson-escpr2/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/misc/drivers/epson-escpr2/default.nix b/pkgs/misc/drivers/epson-escpr2/default.nix
-index 2110de6e4c11..96399b9cd975 100644
---- a/pkgs/misc/drivers/epson-escpr2/default.nix
-+++ b/pkgs/misc/drivers/epson-escpr2/default.nix
-@@ -2,11 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.0.29";
-+  version = "1.1.1";
- 
-   src = fetchurl {
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/09/02/31/a332507b6398c6e2e007c05477dd6c3d5a8e50eb/${pname}-${version}-1lsb3.2.src.rpm";
--    sha256 = "064br52akpw5yrxb2wqw2klv4jrvyipa7w0rjj974xgyi781lqs5";
-+    # To find new versions, visit http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
-+    # and search for some printer like for instance "WF-7210" to get to the most recent version.
-+    # NOTE: keep in mind that many parts of the URL change and not just version.
-+    url = "https://download3.ebz.epson.net/dsc/f/03/00/09/72/04/c6d928e83e558c4ba1e7e8bcb5c1fe080b8095eb/${pname}-${version}-1lsb3.2.src.rpm";
-+    sha256 = "02vdlhvinsx6vsjq172b2c1vrfzkg0w9j5lbsnjvj6yq3yqz5b5q";
-   };
- 
-   patches = [ ./cups-filter-ppd-dirs.patch ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/69377
