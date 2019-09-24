@@ -1,36 +1,40 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Daniel Albert" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] mate.mate-user-guide: 1.22.2 -> 1.22.3
-Date: Tue, 24 Sep 2019 21:45:50 +0000
-Message-ID: <69389.patch.0b3268026909@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] curaengine: 4.2.1 -> 4.3.0
+Date: Tue, 24 Sep 2019 21:45:51 +0000
+Message-ID: <69389.patch.55e5c32425a4@nixpkgs.nixlore.dev>
 In-Reply-To: <69389@nixpkgs.nixlore.dev>
 References: <69389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/0b3268026909dcfb9c58ef37a13f04ca8dab3ae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/55e5c32425a47d7e8c68b4f840efea230cbb60fa
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://ultimaker.com/learn/ultimaker-cura-4-3-available-now for
+more info.
 ---
- pkgs/desktops/mate/mate-user-guide/default.nix | 4 ++--
+ pkgs/applications/misc/curaengine/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-user-guide/default.nix b/pkgs/desktops/mate/mate-user-guide/default.nix
-index a9a0e1712312..72330317bc41 100644
---- a/pkgs/desktops/mate/mate-user-guide/default.nix
-+++ b/pkgs/desktops/mate/mate-user-guide/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
+index 3e4c77aafc6a..06c5d1585652 100644
+--- a/pkgs/applications/misc/curaengine/default.nix
++++ b/pkgs/applications/misc/curaengine/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "mate-user-guide";
--  version = "1.22.2";
-+  version = "1.22.3";
+   pname = "curaengine";
+-  version = "4.2.0";
++  version = "4.3.0";
  
-   src = fetchurl {
-     url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "01kcszsjiriqp4hf1k4fhazi2yfqlkn415sfgx0jw0p821bzqf2h";
-+    sha256 = "0zv8arsxnbab0qk3ck9i1wp3d4gfclcv6vq6nh5i8zjz6rpp9cjs";
+   src = fetchFromGitHub {
+     owner = "Ultimaker";
+     repo = "CuraEngine";
+     rev = version;
+-    sha256 = "13hbzsx4fwrbwviyhh8z04gs9b0m8fjl8a31ci7gr2dfdmgjs6pd";
++    sha256 = "074qcaj1v2ri9wppx9lr066nlidkrsp9m1rrrk2hs2b61x0340ff";
    };
  
-   nativeBuildInputs = [ itstool intltool libxml2 ];
+   nativeBuildInputs = [ cmake ];
