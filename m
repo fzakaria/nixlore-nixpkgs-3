@@ -1,15 +1,19 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP go-1.12: trying to fix build on i686
-Date: Tue, 24 Sep 2019 16:10:44 +0000
-Message-ID: <69359.closed.1569341444@nixpkgs.nixlore.dev>
-In-Reply-To: <69359@nixpkgs.nixlore.dev>
-References: <69359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.emacs: fx: do not set EDITOR = [ ]
+Date: Tue, 24 Sep 2019 16:28:48 +0000
+Message-ID: <69318.c534638379@nixpkgs.nixlore.dev>
+In-Reply-To: <69318@nixpkgs.nixlore.dev>
+References: <69318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69359
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69318#issuecomment-534638379
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@matthewbauer
+Please, just merge this, or ask for changes, or reject, please do not draw more attention.
+
+BTW I tested this - and while this is true fix - it only trully fixes what is stated in the name.
+It does not fixes the disappearance of user `emacs.service` (bug report PR is derived from). So there must be other thing that caused the absence of the service.
