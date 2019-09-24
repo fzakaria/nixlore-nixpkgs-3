@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoom-us SSO open empty browser page
-Date: Tue, 24 Sep 2019 15:59:48 +0000
-Message-ID: <69352.c534626361@nixpkgs.nixlore.dev>
-In-Reply-To: <69352@nixpkgs.nixlore.dev>
-References: <69352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitlab: Update release notes and documentation
+Date: Tue, 24 Sep 2019 16:05:02 +0000
+Message-ID: <69313.r292537452@nixpkgs.nixlore.dev>
+In-Reply-To: <69313@nixpkgs.nixlore.dev>
+References: <69313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69352#issuecomment-534626361
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69313#pullrequestreview-292537452
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @danbst @tadfisher
+👍
