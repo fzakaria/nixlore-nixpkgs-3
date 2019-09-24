@@ -1,15 +1,38 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: Temporary fix for kernel >= 5.3
-Date: Tue, 24 Sep 2019 11:37:51 +0000
-Message-ID: <69323.c534518469@nixpkgs.nixlore.dev>
-In-Reply-To: <69323@nixpkgs.nixlore.dev>
-References: <69323@nixpkgs.nixlore.dev>
+Subject: Zoom-us SSO open empty browser page
+Date: Tue, 24 Sep 2019 11:39:37 +0000
+Message-ID: <69352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69323#issuecomment-534518469
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69352
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As `linuxPackages_latest` points to `linuxPackages_5_3;` in `19.09 aswell, backported to there in 805dcabd26e88193cd6482d22f89b9c55b652181.
+**Describe the bug**
+zoom-us package for Single Sign On opening empty web browser page browser tested Firefox and Chromium with the same result.
+
+**To Reproduce**
+1. Start zoom-us
+2. Try to login with "Sign in with Google" or "Sign in with Facebook"
+
+**Expected behavior**
+Clicking the link for SSO should open the web page where user can be selected Ex. Google
+
+**Additional context**
+Tested in Archlinux with the same version of zoom and SSO work fine
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.0, NixOS, 19.09beta317.88f32cca5a4 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09beta317.88f32cca5a4, unstable-20.03pre193781.d484f2b7fc0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69352
