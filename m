@@ -1,15 +1,27 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] do-agent: init at 3.5.6
-Date: Tue, 24 Sep 2019 13:14:00 +0000
-Message-ID: <69186.c534552365@nixpkgs.nixlore.dev>
-In-Reply-To: <69186@nixpkgs.nixlore.dev>
-References: <69186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manticore: 2018.09.29 -> 2019.09.20
+Date: Tue, 24 Sep 2019 13:23:08 +0000
+Message-ID: <69350.rc327610913@nixpkgs.nixlore.dev>
+In-Reply-To: <69350.patch.400431a0de94@nixpkgs.nixlore.dev>
+References: <69350@nixpkgs.nixlore.dev> <69350.patch.400431a0de94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69186#issuecomment-534552365
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69350#discussion_r327610913
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module is working for me with defaults at least. Thanks!
+> diff --git a/pkgs/development/compilers/manticore/default.nix b/pkgs/development/compilers/manticore/default.nix
+> @@ -1,15 +1,15 @@
+>  { stdenv, fetchFromGitHub, coreutils, autoreconfHook, smlnj }:
+>  
+>  let
+> -  rev= "47273c463fc3c5d0a0ae655cf75a4700bdb020b4";
+> +  rev= "4528ccacdfd53d36f5959c005b27cd7ab6175b83";
+>  in stdenv.mkDerivation {
+>    pname = "manticore";
+
+```suggestion
+  pname = "manticore-unstable";
+```
