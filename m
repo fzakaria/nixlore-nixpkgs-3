@@ -1,15 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: {standard, lib, doc}: What the hell is happening with `priority` properties
-Date: Tue, 24 Sep 2019 20:06:13 +0000
-Message-ID: <69377.c534725896@nixpkgs.nixlore.dev>
-In-Reply-To: <69377@nixpkgs.nixlore.dev>
-References: <69377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: 0.20.2 -> 1.0.0
+Date: Tue, 24 Sep 2019 20:07:19 +0000
+Message-ID: <69362.c534726295@nixpkgs.nixlore.dev>
+In-Reply-To: <69362@nixpkgs.nixlore.dev>
+References: <69362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69377#issuecomment-534725896
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69362#issuecomment-534726295
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_(Now! Somebody!, - please save the people from the Spanish Inquisition!)_
+Looks good - thanks. Can I trouble you to remove me as a maintainer as part of this please?
