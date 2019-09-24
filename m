@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] gitlab: 12.1.6 -> 12.3.0
-Date: Tue, 24 Sep 2019 11:59:47 +0000
-Message-ID: <69325.c534525462@nixpkgs.nixlore.dev>
-In-Reply-To: <69325@nixpkgs.nixlore.dev>
-References: <69325@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_5_1.rtlwifi_new fails to build
+Date: Tue, 24 Sep 2019 12:04:10 +0000
+Message-ID: <69291.c534526905@nixpkgs.nixlore.dev>
+In-Reply-To: <69291@nixpkgs.nixlore.dev>
+References: <69291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69325#issuecomment-534525462
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69291#issuecomment-534526905
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bgamari do you think we can workaround the upstream vendored/non-vendored grpc issue? I'd really like to have ship a version containing all CVE-related fixes to 19.09…
+Yes it does!
