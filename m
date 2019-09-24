@@ -1,30 +1,15 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] r-ucminf: fix build on Darwin
-Date: Tue, 24 Sep 2019 00:41:14 +0000
-Message-ID: <69333.patch.8d64b03b0c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <69333@nixpkgs.nixlore.dev>
-References: <69333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] gitlab: 12.1.6 -> 12.3.0
+Date: Tue, 24 Sep 2019 01:25:55 +0000
+Message-ID: <69325.c534347630@nixpkgs.nixlore.dev>
+In-Reply-To: <69325@nixpkgs.nixlore.dev>
+References: <69325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69333/commits/8d64b03b0c8e9e65467a69b58a7895283495313e
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69325#issuecomment-534347630
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 1616eacffc65..35eddb6caca0 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -448,6 +448,7 @@ let
-     phangorn = [ pkgs.libiconv ];
-     quadprog = [ pkgs.libiconv ];
-     sundialr = [ pkgs.libiconv ];
-+    ucminf = [ pkgs.libiconv ];
-   };
- 
-   packagesRequireingX = [
+This appears to be broken due to https://gitlab.com/gitlab-org/gitlab-shell/issues/211.
