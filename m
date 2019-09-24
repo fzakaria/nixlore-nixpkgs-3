@@ -1,12 +1,12 @@
 From: "Daniel Albert" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] curaengine: 4.2.1 -> 4.3.0
-Date: Tue, 24 Sep 2019 21:45:51 +0000
-Message-ID: <69389.patch.55e5c32425a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] cura: 4.2.1 -> 4.3.0
+Date: Tue, 24 Sep 2019 21:45:52 +0000
+Message-ID: <69389.patch.d27f4bf0a103@nixpkgs.nixlore.dev>
 In-Reply-To: <69389@nixpkgs.nixlore.dev>
 References: <69389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/55e5c32425a47d7e8c68b4f840efea230cbb60fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/d27f4bf0a103b4a1aae6068df7bf5d1b8a585c85
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +15,30 @@ Content-Transfer-Encoding: 8bit
 See https://ultimaker.com/learn/ultimaker-cura-4-3-available-now for
 more info.
 ---
- pkgs/applications/misc/curaengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/cura/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
-index 3e4c77aafc6a..06c5d1585652 100644
---- a/pkgs/applications/misc/curaengine/default.nix
-+++ b/pkgs/applications/misc/curaengine/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
+index 084881f75d97..04cf627b2818 100644
+--- a/pkgs/applications/misc/cura/default.nix
++++ b/pkgs/applications/misc/cura/default.nix
+@@ -2,7 +2,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "curaengine";
--  version = "4.2.0";
+ mkDerivation rec {
+   pname = "cura";
+-  version = "4.2.1";
 +  version = "4.3.0";
  
    src = fetchFromGitHub {
      owner = "Ultimaker";
-     repo = "CuraEngine";
-     rev = version;
--    sha256 = "13hbzsx4fwrbwviyhh8z04gs9b0m8fjl8a31ci7gr2dfdmgjs6pd";
-+    sha256 = "074qcaj1v2ri9wppx9lr066nlidkrsp9m1rrrk2hs2b61x0340ff";
+@@ -14,8 +14,8 @@ mkDerivation rec {
+   materials = fetchFromGitHub {
+     owner = "Ultimaker";
+     repo = "fdm_materials";
+-    rev = "4.2.0"; # TODO: change back to `version` after 4.2.1
+-    sha256 = "17x43v0np58qbdfk3wz1k7i9pl0plndx9gmf7y0n23nl9f1qzb0m";
++    rev = version;
++    sha256 = "141cv1f2pv2pznhgj32zg8bw3kmw9002g6rx16jq7lhclr0x3xls";
    };
  
-   nativeBuildInputs = [ cmake ];
+   buildInputs = [ qtbase qtquickcontrols2 qtgraphicaleffects ];
