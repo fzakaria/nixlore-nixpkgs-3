@@ -1,17 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on?= =?utf-8?q?_python?=
-Date: Tue, 24 Sep 2019 11:30:28 +0000
-Message-ID: <69310.r292351417@nixpkgs.nixlore.dev>
-In-Reply-To: <69310@nixpkgs.nixlore.dev>
-References: <69310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Replace uses of splitString for splitting version strings
+Date: Tue, 24 Sep 2019 11:34:15 +0000
+Message-ID: <69345.c534517321@nixpkgs.nixlore.dev>
+In-Reply-To: <69345@nixpkgs.nixlore.dev>
+References: <69345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310#pullrequestreview-292351417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69345#issuecomment-534517321
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Losely related https://github.com/NixOS/nixpkgs/issues/68951
