@@ -1,40 +1,40 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver: 6.1.5 -> 6.2.1
-Date: Tue, 24 Sep 2019 13:00:16 +0000
-Message-ID: <69354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver: 6.1.5 -> 6.2.1
+Date: Tue, 24 Sep 2019 13:00:17 +0000
+Message-ID: <69354.patch.0f5fc1e2d53e@nixpkgs.nixlore.dev>
+In-Reply-To: <69354@nixpkgs.nixlore.dev>
+References: <69354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69354/commits/0f5fc1e2d53ec16c4904f30c6584300b744fa549
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://dbeaver.io/2019/09/22/dbeaver-6-2-1/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/347dly05pdz2s97mgmspbqj4cfmw2ipl-dbeaver-ce-6.1.5	 1166813088
-/nix/store/nyy86md6cxyharg0xx3skvcnm5g5bljn-dbeaver-ce-6.2.1	 1167142536
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69354
-base-commit: cb256b72de01776e82fa3dd93c94302eb603f3c8
+ pkgs/applications/misc/dbeaver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index 2e8217012160..ffa9b4d071b1 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbeaver-ce";
+-  version = "6.1.5";
++  version = "6.2.1";
+ 
+   desktopItem = makeDesktopItem {
+     name = "dbeaver";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
+-    sha256 = "0lkycm1152wd56i1hjq7q3sd05h51fyz99qr2n65lwi33vz2qk9m";
++    sha256 = "1ix6isahpk7zk741wdx5cf4i13wc5gp0j1gj4ja80bzfswbc38na";
+   };
+ 
+   installPhase = ''
