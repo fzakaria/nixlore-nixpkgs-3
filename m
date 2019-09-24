@@ -1,27 +1,27 @@
 From: "mmai" <mmai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] funkwhale: init at 0.20.0
-Date: Tue, 24 Sep 2019 18:25:00 +0000
-Message-ID: <53416.rc327767486@nixpkgs.nixlore.dev>
-In-Reply-To: <53416.rc322144136@nixpkgs.nixlore.dev>
-References: <53416@nixpkgs.nixlore.dev> <53416.rc322144136@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2019 18:25:13 +0000
+Message-ID: <53416.rc327767578@nixpkgs.nixlore.dev>
+In-Reply-To: <53416.rc322145864@nixpkgs.nixlore.dev>
+References: <53416@nixpkgs.nixlore.dev> <53416.rc322145864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416#discussion_r327767486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416#discussion_r327767578
 X-GitHub-Login: mmai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymemoize/default.nix b/pkgs/development/python-modules/pymemoize/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/python-modules/django-versatileimagefield/default.nix b/pkgs/development/python-modules/django-versatileimagefield/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
 > +  };
+> +  propagatedBuildInputs = [ pillow ];
 > +
 > +  # tests not included with pypi release
 > +  doCheck = false;
 > +
 > +  meta = with stdenv.lib; {
-> +    description = "Simple Python cache and memoizing module";
-> +    homepage = "http://github.com/mikeboers/PyMemoize";
+> +    description = "A drop-in replacement for django's ImageField that provides a flexible, intuitive and easily-extensible interface for creating new images from the one assigned to the field";
 
 fixed
