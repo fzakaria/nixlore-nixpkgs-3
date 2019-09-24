@@ -1,29 +1,15 @@
-From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tamarin-prover: mark as broken because upstream is broken
-Date: Tue, 24 Sep 2019 13:34:19 +0000
-Message-ID: <69356.patch.815d940e5246@nixpkgs.nixlore.dev>
-In-Reply-To: <69356@nixpkgs.nixlore.dev>
-References: <69356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rider: fix on darwin
+Date: Tue, 24 Sep 2019 13:45:05 +0000
+Message-ID: <69349.merged.1569332705@nixpkgs.nixlore.dev>
+In-Reply-To: <69349@nixpkgs.nixlore.dev>
+References: <69349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69356/commits/815d940e524624ec78651617b928ba58eecd6699
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69349
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/tamarin-prover/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
-index 40378f8c04d5..9b87b8c899e5 100644
---- a/pkgs/applications/science/logic/tamarin-prover/default.nix
-+++ b/pkgs/applications/science/logic/tamarin-prover/default.nix
-@@ -104,4 +104,6 @@ mkDerivation (common "tamarin-prover" src // {
-           tamarin-prover-term
-           tamarin-prover-theory
-         ];
-+
-+  broken = true;
- })
+Merged into master as f7f356a9c91644fc81de42482cac85be4fa1b8d5.
