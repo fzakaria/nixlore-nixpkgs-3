@@ -1,28 +1,28 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dotnet-runtime: init at 3.0.0
-Date: Tue, 24 Sep 2019 21:02:28 +0000
-Message-ID: <69382.patch.182abba18464@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dotnet-runtime_2: init at 2.2.7
+Date: Tue, 24 Sep 2019 21:02:29 +0000
+Message-ID: <69382.patch.b5ada772b07a@nixpkgs.nixlore.dev>
 In-Reply-To: <69382@nixpkgs.nixlore.dev>
 References: <69382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69382/commits/182abba184641185003ac6851bac8b5a52a4ce5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69382/commits/b5ada772b07a803d4bfe878256b0a63a4f3ac3c2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/dotnet/runtime/default.nix          | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/tools/dotnet/runtime/default.nix
+ pkgs/development/tools/dotnet/runtime/2.nix | 53 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/tools/dotnet/runtime/2.nix
 
-diff --git a/pkgs/development/tools/dotnet/runtime/default.nix b/pkgs/development/tools/dotnet/runtime/default.nix
+diff --git a/pkgs/development/tools/dotnet/runtime/2.nix b/pkgs/development/tools/dotnet/runtime/2.nix
 new file mode 100644
-index 000000000000..710f62635c10
+index 000000000000..70ae62fd9ea8
 --- /dev/null
-+++ b/pkgs/development/tools/dotnet/runtime/default.nix
++++ b/pkgs/development/tools/dotnet/runtime/2.nix
 @@ -0,0 +1,53 @@
 +{ stdenv, fetchurl
 +, autoPatchelfHook
@@ -35,11 +35,11 @@ index 000000000000..710f62635c10
 +
 +stdenv.mkDerivation rec {
 +  pname = "dotnet-runtime";
-+  version = "3.0.0";
++  version = "2.2.7";
 +
 +  src = fetchurl {
-+    url = "https://download.visualstudio.microsoft.com/download/pr/a5ff9cbb-d558-49d1-9fd2-410cb1c8b095/a940644f4133b81446cb3733a620983a/dotnet-runtime-${version}-linux-x64.tar.gz";
-+    sha256 = "18gz9xa79scdfglxyy1yy0ag5nvv6h0abff4yd1c00mi7jf7p86y";
++    url = "https://download.visualstudio.microsoft.com/download/pr/dc8dd18d-e165-4f58-a821-d657eea08bf1/efd846172658c27dde2d9eafa7d0082e/dotnet-runtime-${version}-linux-x64.tar.gz";
++    sha256 = "11zcikd38k6x0paszfp582pzhsfzvj5kn7yl25n1m09wpp8yhqwd";
 +  };
 +
 +  sourceRoot = ".";
@@ -78,16 +78,14 @@ index 000000000000..710f62635c10
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ccd80a920918..d83e53a4b8e8 100644
+index d83e53a4b8e8..dae25ba014de 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -211,6 +211,10 @@ in
+@@ -215,6 +215,8 @@ in
  
-   dotnetbuildhelpers = callPackage ../build-support/dotnetbuildhelpers { };
+   dotnet-runtime_3 = callPackage ../development/tools/dotnet/runtime/default.nix { };
  
-+  dotnet-runtime = dotnet-runtime_3;
-+
-+  dotnet-runtime_3 = callPackage ../development/tools/dotnet/runtime/default.nix { };
++  dotnet-runtime_2 = callPackage ../development/tools/dotnet/runtime/2.nix { };
 +
    dotnet-sdk = callPackage ../development/compilers/dotnet/sdk { };
  
