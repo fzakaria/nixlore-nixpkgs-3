@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tks: init at 1.0.32
-Date: Tue, 24 Sep 2019 12:13:47 +0000
-Message-ID: <69341.rc327578437@nixpkgs.nixlore.dev>
-In-Reply-To: <69341.patch.b707da142553@nixpkgs.nixlore.dev>
-References: <69341@nixpkgs.nixlore.dev> <69341.patch.b707da142553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network: replace deprecated DHCP=both by DHCP=yes
+Date: Tue, 24 Sep 2019 12:14:31 +0000
+Message-ID: <69346.merged.1569327271@nixpkgs.nixlore.dev>
+In-Reply-To: <69346@nixpkgs.nixlore.dev>
+References: <69346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69341#discussion_r327578437
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69346
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/tks/default.nix b/pkgs/applications/office/tks/default.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +    url = "https://debian.catalyst.net.nz/catalyst/dists/stable/catalyst/binary-amd64/tks_${version}_all.deb";
-> +    sha256 = "b4e288fd1068adbe0cbef12e0a916df20a785d90f7773e862b3c9f3b9528afb6";
-> +  };
-> +
-> +  nativeBuildInputs = [ dpkg makeWrapper ];
-> +  buildInputs = [ perlEnv ];
-> +
-> +  unpackPhase = "dpkg-deb -x ${src} .";
-
-Was it not possible to build it from source?
+Merged into master as 6b87fb6df22a0e9527cc862965d63efed8a1d042.
