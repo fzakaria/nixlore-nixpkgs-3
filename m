@@ -1,36 +1,29 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tamarin-prover: mark as broken because upstream is broken
-Date: Tue, 24 Sep 2019 13:34:18 +0000
-Message-ID: <69356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tamarin-prover: mark as broken because upstream is broken
+Date: Tue, 24 Sep 2019 13:34:19 +0000
+Message-ID: <69356.patch.815d940e5246@nixpkgs.nixlore.dev>
+In-Reply-To: <69356@nixpkgs.nixlore.dev>
+References: <69356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69356/commits/815d940e524624ec78651617b928ba58eecd6699
 X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-tamarin-prover is packaged twice in nixpkgs: the first one taken from hackage (`haskellPackages.tamarin-prover`), the second one taken from its github repository (`tamarin-prover`). So apparently, they broke their newest release (1.4.1). The corresponding haskellPackages package is already marked as broken whereas the package from github is not. This makes hydra try evaluating it and fail.
-
-@NixOS/backports #68361
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-cc @thoughtpolice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69356
-base-commit: a7e1051f62ed13f7147826f99e441183d17bb231
+ pkgs/applications/science/logic/tamarin-prover/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
+index 40378f8c04d5..9b87b8c899e5 100644
+--- a/pkgs/applications/science/logic/tamarin-prover/default.nix
++++ b/pkgs/applications/science/logic/tamarin-prover/default.nix
+@@ -104,4 +104,6 @@ mkDerivation (common "tamarin-prover" src // {
+           tamarin-prover-term
+           tamarin-prover-theory
+         ];
++
++  broken = true;
+ })
