@@ -1,31 +1,27 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/network: replace deprecated DHCP=both by DHCP=yes
-Date: Tue, 24 Sep 2019 09:40:58 +0000
-Message-ID: <69346.patch.a0a3675bdf20@nixpkgs.nixlore.dev>
-In-Reply-To: <69346@nixpkgs.nixlore.dev>
-References: <69346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sbt: 1.2.8 -> 1.3.2
+Date: Tue, 24 Sep 2019 09:51:20 +0000
+Message-ID: <69327.rc327525259@nixpkgs.nixlore.dev>
+In-Reply-To: <69327.rc327408390@nixpkgs.nixlore.dev>
+References: <69327@nixpkgs.nixlore.dev> <69327.rc327408390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69346/commits/a0a3675bdf2065a8305020f30dc157138bdfe4f1
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327#discussion_r327525259
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces-systemd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+> @@ -2,15 +2,15 @@
+> [...]
+>    src = fetchurl {
+>      urls = [
+>        "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${pname}-${version}.tgz"
+>        "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
+>        "https://cocl.us/sbt-${version}.tgz"
+>      ];
+> -    sha256 = "0n7yghnb1q3lyjpv721znvslk5lwib7y84mxwz66yv8p84jj3fcv";
+> +    sha256 = "1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b";
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 34e270667151..7c6604922cf7 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -12,7 +12,7 @@ let
-     i.ipv4.addresses
-     ++ optionals cfg.enableIPv6 i.ipv6.addresses;
- 
--  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "both" else "no";
-+  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "yes" else "no";
- 
-   slaves =
-     concatLists (map (bond: bond.interfaces) (attrValues cfg.bonds))
+@regadas is it possible that the bintray archive is different from the github one?
