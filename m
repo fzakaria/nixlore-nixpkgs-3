@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/common-config: enable SCHED_DEBUG
-Date: Tue, 24 Sep 2019 20:31:03 +0000
-Message-ID: <69378.c534735248@nixpkgs.nixlore.dev>
-In-Reply-To: <69378@nixpkgs.nixlore.dev>
-References: <69378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.NetPrometheus: init at 0.07 (and StructDumb at 0.09)
+Date: Tue, 24 Sep 2019 20:33:36 +0000
+Message-ID: <69379.c534736113@nixpkgs.nixlore.dev>
+In-Reply-To: <69379@nixpkgs.nixlore.dev>
+References: <69379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69378#issuecomment-534735248
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69379#issuecomment-534736113
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I force-pushed and changed the base branch to staging, sorry about GitHub adding all the reviewers.
+Updated, nice catch, thank you!
