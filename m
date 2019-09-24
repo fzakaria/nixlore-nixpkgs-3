@@ -1,35 +1,49 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dxx-rebirth: build with gcc6 as gcc8 is not supported
-Date: Tue, 24 Sep 2019 20:30:33 +0000
-Message-ID: <69380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dxx-rebirth: build with gcc6 as gcc8 is not supported
+Date: Tue, 24 Sep 2019 20:30:34 +0000
+Message-ID: <69380.patch.fe8b82f557a2@nixpkgs.nixlore.dev>
+In-Reply-To: <69380@nixpkgs.nixlore.dev>
+References: <69380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69380/commits/fe8b82f557a265c1069f8a48233e3aaf7c0df1dc
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-building with gcc8 is not supported by upstream so fix it to gcc6 to at least make things run again.
-
-Needed for #68361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69380
-base-commit: a7bf8161fa834a602278c15fcbdd955656b3aed8
+ pkgs/games/dxx-rebirth/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/dxx-rebirth/default.nix b/pkgs/games/dxx-rebirth/default.nix
+index 518b63ed483c..82806c7521cf 100644
+--- a/pkgs/games/dxx-rebirth/default.nix
++++ b/pkgs/games/dxx-rebirth/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchpatch, scons, pkgconfig
++{ gcc6Stdenv, fetchurl, fetchpatch, scons, pkgconfig
+ , SDL, SDL_mixer, libGLU_combined, physfs
+ }:
+ 
+@@ -8,7 +8,7 @@ let
+     sha256 = "05mz77vml396mff43dbs50524rlm4fyds6widypagfbh5hc55qdc";
+   };
+ 
+-in stdenv.mkDerivation rec {
++in gcc6Stdenv.mkDerivation rec {
+   pname = "dxx-rebirth";
+   version = "0.59.100";
+ 
+@@ -44,9 +44,9 @@ in stdenv.mkDerivation rec {
+     install -Dm644 -t $out/share/doc/dxx-rebirth *.txt
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with gcc6Stdenv.lib; {
+     description = "Source Port of the Descent 1 and 2 engines";
+-    homepage = https://www.dxx-rebirth.com/;
++    homepage = "https://www.dxx-rebirth.com/";
+     license = licenses.free;
+     maintainers = with maintainers; [ peterhoeg ];
+     platforms = with platforms; linux;
