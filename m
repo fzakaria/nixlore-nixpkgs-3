@@ -1,38 +1,67 @@
 From: "Christine Koppelt" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] thinkfan: 1.0.1 -> 1.0.2
-Date: Tue, 24 Sep 2019 19:33:32 +0000
-Message-ID: <69375.patch.482a9537b271@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] addressing remarks from @peterhoeg ( thinkfan: 0.9.3 -> 1.0.2)
+Date: Tue, 24 Sep 2019 19:33:33 +0000
+Message-ID: <69375.patch.c3a562f3e2af@nixpkgs.nixlore.dev>
 In-Reply-To: <69375@nixpkgs.nixlore.dev>
 References: <69375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69375/commits/482a9537b2718300455544ef482432501ba87fa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69375/commits/c3a562f3e2affed5b583230a63841fe9191cd193
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/thinkfan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/thinkfan/default.nix | 24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/tools/system/thinkfan/default.nix b/pkgs/tools/system/thinkfan/default.nix
-index 22bee93cb958..f5a8a48c9f2e 100644
+index f5a8a48c9f2e..60d47dab20e6 100644
 --- a/pkgs/tools/system/thinkfan/default.nix
 +++ b/pkgs/tools/system/thinkfan/default.nix
-@@ -3,13 +3,13 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmakeCurses, libyamlcpp, pkgconfig
++{ stdenv, fetchFromGitHub, cmake, libyamlcpp, pkgconfig
+ , smartSupport ? false, libatasmart }:
  
  stdenv.mkDerivation rec {
-   pname = "thinkfan";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "vmatare";
-     repo = "thinkfan";
-     rev = version;
--    sha256 = "1983p8aryfgpyhflh5r5xz27y136a4vvm7plgrg44q4aicqbcp8j";
-+    sha256 = "107vw0962hrwva3wra9n3hxlbfzg82ldc10qssv3dspja88g8psr";
+@@ -12,18 +12,14 @@ stdenv.mkDerivation rec {
+     sha256 = "107vw0962hrwva3wra9n3hxlbfzg82ldc10qssv3dspja88g8psr";
    };
  
-   configureFlags = [
+-  configureFlags = [
++  cmakeFlags = [
+     "-DCMAKE_INSTALL_DOCDIR=share/doc/${pname}"
+     "-DUSE_NVML=OFF"
+-    "-DUSE_ATASMART=ON"
+-    "-DUSE_YAML=ON"
+-  ];
++  ] ++ stdenv.lib.optional smartSupport "-DUSE_ATASMART=ON";
+ 
+-  nativeBuildInputs = [ cmakeCurses pkgconfig ];
++  nativeBuildInputs = [ cmake pkgconfig ];
+ 
+-  buildInputs = [libyamlcpp] ++ stdenv.lib.optional smartSupport libatasmart;
+-
+-  cmakeFlags = stdenv.lib.optional smartSupport "-DUSE_ATASMART=ON";
++  buildInputs = [ libyamlcpp ] ++ stdenv.lib.optional smartSupport libatasmart;
+ 
+   installPhase = ''
+     install -Dm755 {.,$out/bin}/thinkfan
+@@ -34,10 +30,10 @@ stdenv.mkDerivation rec {
+     install -Dm644 {src,$out/share/man/man1}/thinkfan.1
+   '';
+ 
+-  meta = {
+-    license = stdenv.lib.licenses.gpl3;
+-    homepage = https://github.com/vmatare/thinkfan;
+-    maintainers = with stdenv.lib.maintainers; [ domenkozar ];
+-    platforms = stdenv.lib.platforms.linux;
++  meta = with stdenv.lib; {
++    license = licenses.gpl3;
++    homepage = "https://github.com/vmatare/thinkfan";
++    maintainers = with maintainers; [ domenkozar ];
++    platforms = platforms.linux;
+   };
+ }
