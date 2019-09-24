@@ -1,49 +1,15 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dxx-rebirth: build with gcc6 as gcc8 is not supported
-Date: Tue, 24 Sep 2019 20:30:34 +0000
-Message-ID: <69380.patch.fe8b82f557a2@nixpkgs.nixlore.dev>
-In-Reply-To: <69380@nixpkgs.nixlore.dev>
-References: <69380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable SCHED_DEBUG
+Date: Tue, 24 Sep 2019 20:31:03 +0000
+Message-ID: <69378.c534735248@nixpkgs.nixlore.dev>
+In-Reply-To: <69378@nixpkgs.nixlore.dev>
+References: <69378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69380/commits/fe8b82f557a265c1069f8a48233e3aaf7c0df1dc
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69378#issuecomment-534735248
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/dxx-rebirth/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/games/dxx-rebirth/default.nix b/pkgs/games/dxx-rebirth/default.nix
-index 518b63ed483c..82806c7521cf 100644
---- a/pkgs/games/dxx-rebirth/default.nix
-+++ b/pkgs/games/dxx-rebirth/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, scons, pkgconfig
-+{ gcc6Stdenv, fetchurl, fetchpatch, scons, pkgconfig
- , SDL, SDL_mixer, libGLU_combined, physfs
- }:
- 
-@@ -8,7 +8,7 @@ let
-     sha256 = "05mz77vml396mff43dbs50524rlm4fyds6widypagfbh5hc55qdc";
-   };
- 
--in stdenv.mkDerivation rec {
-+in gcc6Stdenv.mkDerivation rec {
-   pname = "dxx-rebirth";
-   version = "0.59.100";
- 
-@@ -44,9 +44,9 @@ in stdenv.mkDerivation rec {
-     install -Dm644 -t $out/share/doc/dxx-rebirth *.txt
-   '';
- 
--  meta = with stdenv.lib; {
-+  meta = with gcc6Stdenv.lib; {
-     description = "Source Port of the Descent 1 and 2 engines";
--    homepage = https://www.dxx-rebirth.com/;
-+    homepage = "https://www.dxx-rebirth.com/";
-     license = licenses.free;
-     maintainers = with maintainers; [ peterhoeg ];
-     platforms = with platforms; linux;
+I force-pushed and changed the base branch to staging, sorry about GitHub adding all the reviewers.
