@@ -1,19 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alsa: allow 'sound.mediaKeys.enable' to work even when 'hardware.pulseaudio.enable' is used
-Date: Tue, 24 Sep 2019 00:23:16 +0000
-Message-ID: <67227.c534335578@nixpkgs.nixlore.dev>
-In-Reply-To: <67227@nixpkgs.nixlore.dev>
-References: <67227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
+Date: Tue, 24 Sep 2019 01:18:57 +0000
+Message-ID: <67187.c534346338@nixpkgs.nixlore.dev>
+In-Reply-To: <67187@nixpkgs.nixlore.dev>
+References: <67187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67227#issuecomment-534335578
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-534346338
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just did a force push to use pactl instead of pamixer. I didn't realize that you could use @DEFAULT_SINK@ for pactl until today (its not in the manpage). 
-
-This simplifies the PR a bit as I no longer needed to modify the volumeStep type so this should be much less intrusive. Should work with all existing configurations. I checked everything again just to be sure it still works and its good to go.
-
-Any takers?
+Yes I'm also running ZFS. Do you think tiledb doesn't work on ZFS/Ryzen?
