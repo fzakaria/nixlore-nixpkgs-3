@@ -1,33 +1,39 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor.engmark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tks: init at 1.0.32
-Date: Tue, 24 Sep 2019 08:58:34 +0000
-Message-ID: <69341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Maintainers: add l0b0
+Date: Tue, 24 Sep 2019 08:58:35 +0000
+Message-ID: <69341.patch.46285a8efdad@nixpkgs.nixlore.dev>
+In-Reply-To: <69341@nixpkgs.nixlore.dev>
+References: <69341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69341/commits/46285a8efdad5d8fcbf608bd42e19d31654cc251
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add TKS, a command line tool and more for managing time sheets for work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) *N/A*
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` *N/A*
-- [x] Tested execution of all binary files (usually in `./result/bin/`). `tks-weekly-prep` does not run due to a missing Scriptalicious.pm, but that can be fixed at a later time.
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69341
-base-commit: c5daa2cb3b77a138feefdad3833f390331cd781e
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7a27263275a8..d01bb9487bd3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3754,6 +3754,16 @@
+     githubId = 689294;
+     name = "Daiderd Jordan";
+   };
++  l0b0 = {
++    email = "victor.engmark@gmail.com";
++    github = "l0b0";
++    # gitlab = "victor-engmark";
++    name = "Victor Engmark";
++    keys = [{
++      longkeyid = "rsa4096/0xEC92D395260D3194";
++      fingerprint = "E5D2 3A00 D8C6 93B4 C2AC  D93C EC92 D395 260D 3194";
++    }];
++  };
+   lo1tuma = {
+     email = "schreck.mathias@gmail.com";
+     github = "lo1tuma";
