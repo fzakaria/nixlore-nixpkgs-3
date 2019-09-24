@@ -1,31 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyrsistent: 0.15.2 -> 0.15.4
-Date: Tue, 24 Sep 2019 21:06:38 +0000
-Message-ID: <69364.r292708000@nixpkgs.nixlore.dev>
-In-Reply-To: <69364@nixpkgs.nixlore.dev>
-References: <69364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dxx-rebirth: build with gcc6 as gcc8 is not supported
+Date: Tue, 24 Sep 2019 21:07:32 +0000
+Message-ID: <69383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69364#pullrequestreview-292708000
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69383
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-`nix-review` passes on NixOS (poetry broken on master)
-diff LGTM
+###### Motivation for this change
 
-```
-[5 built (2 failed), 95 copied (42.0 MiB), 10.0 MiB DL]
-error: build of '/nix/store/w29gj5b8lww70q0yy3y7izb78lmdhv8a-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/69364
-2 package failed to build:
-poetry python27Packages.poetry
+Fix the build.
 
-2 package were build:
-python27Packages.pyrsistent python37Packages.pyrsistent
-```
+https://github.com/NixOS/nixpkgs/pull/69380
+https://github.com/NixOS/nixpkgs/issues/68361
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69383
+base-commit: 9c0c769bfa71537bb315e7c834e804eb20dd1fe1
