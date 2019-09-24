@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] check-openvpn: init at 0.0.1
-Date: Tue, 24 Sep 2019 06:53:22 +0000
-Message-ID: <69301.merged.1569308002@nixpkgs.nixlore.dev>
-In-Reply-To: <69301@nixpkgs.nixlore.dev>
-References: <69301@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlformat:_0.8_=E2=86=92_0.11.0?=
+Date: Tue, 24 Sep 2019 07:09:38 +0000
+Message-ID: <69337.r292214467@nixpkgs.nixlore.dev>
+In-Reply-To: <69337@nixpkgs.nixlore.dev>
+References: <69337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69301
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69337#pullrequestreview-292214467
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5426932f7c664a8765d6904af20ef21310e95d4f.
+Approved.
+
+Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
