@@ -1,50 +1,32 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] pythonPackages.pyrsistent: 0.15.2 -> 0.15.4
-Date: Tue, 24 Sep 2019 21:46:58 +0000
-Message-ID: <69389.patch.0f8d1129b151@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] pythonPackages.poetry: Fix build
+Date: Tue, 24 Sep 2019 21:46:59 +0000
+Message-ID: <69389.patch.b8ff7bc09231@nixpkgs.nixlore.dev>
 In-Reply-To: <69389@nixpkgs.nixlore.dev>
 References: <69389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/0f8d1129b151ea8174863cff5bc69d6960e4a4dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/b8ff7bc092315cc2950837b5844a2b3b1688c754
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrsistent/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/poetry/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
-index cabb96d22565..74c3724aa194 100644
---- a/pkgs/development/python-modules/pyrsistent/default.nix
-+++ b/pkgs/development/python-modules/pyrsistent/default.nix
-@@ -2,23 +2,23 @@
- , buildPythonPackage
- , fetchPypi
- , six
--, pytest
-+, pytest_4
- , hypothesis
- , pytestrunner
- }:
+diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
+index d7e2a1db2ffb..226e71c13ccc 100644
+--- a/pkgs/development/python-modules/poetry/default.nix
++++ b/pkgs/development/python-modules/poetry/default.nix
+@@ -43,7 +43,8 @@ in buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace setup.py --replace \
+       "requests-toolbelt>=0.8.0,<0.9.0" \
+-      "requests-toolbelt>=0.8.0,<0.10.0"
++      "requests-toolbelt>=0.8.0,<0.10.0" \
++      --replace 'pyrsistent>=0.14.2,<0.15.0' 'pyrsistent>=0.14.2,<0.16.0'
+   '';
  
- buildPythonPackage rec {
-   pname = "pyrsistent";
--  version = "0.15.2";
-+  version = "0.15.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0fjwnxg7q1b02j7hk1wqm5xdn7wck9j2g3ggkkizab6l77kjws8n";
-+    sha256 = "0cv5xvhfhlj88pb0ghdwivkfcmgi6503qjwxx4r6n06nd6hpzd1l";
-   };
- 
-   propagatedBuildInputs = [ six ];
- 
--  checkInputs = [ pytestrunner pytest hypothesis ];
-+  checkInputs = [ pytestrunner pytest_4 hypothesis ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://github.com/tobgu/pyrsistent/;
+   format = "pyproject";
