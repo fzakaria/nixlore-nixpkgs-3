@@ -1,39 +1,136 @@
 From: "Victor Engmark" <victor.engmark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Maintainers: add l0b0
-Date: Tue, 24 Sep 2019 08:58:35 +0000
-Message-ID: <69341.patch.46285a8efdad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tks: init at 1.0.32
+Date: Tue, 24 Sep 2019 08:58:36 +0000
+Message-ID: <69341.patch.b707da142553@nixpkgs.nixlore.dev>
 In-Reply-To: <69341@nixpkgs.nixlore.dev>
 References: <69341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69341/commits/46285a8efdad5d8fcbf608bd42e19d31654cc251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69341/commits/b707da1425539458bbca2f1027b17c156a866db6
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Timekeeping sucks, TKS makes it suck less. You can keep track of your
+time in a human-readable file, then run a script to import the data
+straight into your timekeeping system.
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/office/tks/default.nix | 94 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 96 insertions(+)
+ create mode 100644 pkgs/applications/office/tks/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7a27263275a8..d01bb9487bd3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3754,6 +3754,16 @@
-     githubId = 689294;
-     name = "Daiderd Jordan";
-   };
-+  l0b0 = {
-+    email = "victor.engmark@gmail.com";
-+    github = "l0b0";
-+    # gitlab = "victor-engmark";
-+    name = "Victor Engmark";
-+    keys = [{
-+      longkeyid = "rsa4096/0xEC92D395260D3194";
-+      fingerprint = "E5D2 3A00 D8C6 93B4 C2AC  D93C EC92 D395 260D 3194";
-+    }];
+diff --git a/pkgs/applications/office/tks/default.nix b/pkgs/applications/office/tks/default.nix
+new file mode 100644
+index 000000000000..c3f90fcce736
+--- /dev/null
++++ b/pkgs/applications/office/tks/default.nix
+@@ -0,0 +1,94 @@
++{ dpkg, fetchurl, makeWrapper, perl, stdenv }:
++
++let
++  perlEnv = perl.withPackages (p: with p; [
++    CarpClan
++    ClassLoad
++    ClassLoadXS
++    ClassMethodMaker
++    ConfigIniFiles
++    DataOptList
++    DateCalc
++    DBDSQLite
++    DBI
++    DevelGlobalDestruction
++    DevelOverloadInfo
++    EncodeLocale
++    EvalClosure
++    ExporterTiny
++    FileSlurp
++    HTMLForm
++    HTMLParser
++    HTMLTagset
++    HTTPCookies
++    HTTPDate
++    HTTPMessage
++    IPCSystemSimple
++    JSON
++    JSONXS
++    ListMoreUtils
++    LWP
++    LWPProtocolHttps
++    ModernPerl
++    ModuleImplementation
++    ModuleRuntime
++    Moose
++    MROCompat
++    PackageDeprecationManager
++    PackageStash
++    ParamsUtil
++    SubExporter
++    SubExporterProgressive
++    SubIdentify
++    SubInstall
++    SubName
++    TermProgressBar
++    TermReadKey
++    TermReadLineGnu
++    TimeDate
++    TryTiny
++    URI
++    WWWMechanize
++    XMLLibXML
++    XMLSAXBase
++  ]);
++in
++
++stdenv.mkDerivation rec {
++  pname = "tks";
++  version = "1.0.32";
++
++  src = fetchurl {
++    url = "https://debian.catalyst.net.nz/catalyst/dists/stable/catalyst/binary-amd64/tks_${version}_all.deb";
++    sha256 = "b4e288fd1068adbe0cbef12e0a916df20a785d90f7773e862b3c9f3b9528afb6";
 +  };
-   lo1tuma = {
-     email = "schreck.mathias@gmail.com";
-     github = "lo1tuma";
++
++  nativeBuildInputs = [ dpkg makeWrapper ];
++  buildInputs = [ perlEnv ];
++
++  unpackPhase = "dpkg-deb -x ${src} .";
++
++  preConfigure = ''
++    patchShebangs usr/bin/*
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/${perl.libPrefix}
++
++    cp -r usr/bin $out/
++    cp -r usr/share/perl5/TKS $out/${perl.libPrefix}
++
++    sed -i "s|.\+bin/perl|#!${perlEnv}/bin/perl -I $out/${perl.libPrefix}|" $out/bin/*
++    sed -i "s|/usr/bin|$out/bin|g" $out/bin/*
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Timekeeping sucks, TKS makes it suck less";
++    license = stdenv.lib.licenses.gpl3;
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.l0b0 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f60d86a23d0..160a333c5abc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6519,6 +6519,8 @@ in
+ 
+   tio = callPackage ../tools/misc/tio { };
+ 
++  tks = callPackage ../applications/office/tks { };
++
+   tldr = callPackage ../tools/misc/tldr { };
+ 
+   tldr-hs = haskellPackages.tldr;
