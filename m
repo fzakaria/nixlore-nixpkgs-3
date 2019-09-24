@@ -1,27 +1,39 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Matomo (module, package) updates
-Date: Tue, 24 Sep 2019 10:17:29 +0000
-Message-ID: <69342.rc327535906@nixpkgs.nixlore.dev>
-In-Reply-To: <69342.patch.6ea626d3e256@nixpkgs.nixlore.dev>
-References: <69342@nixpkgs.nixlore.dev> <69342.patch.6ea626d3e256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] graylog: 3.1.0 -> 3.1.2
+Date: Tue, 24 Sep 2019 10:18:32 +0000
+Message-ID: <69348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69342#discussion_r327535906
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69348
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
-> @@ -233,15 +213,24 @@ in {
-> [...]
-> +          "pm" = "dynamic";
-> +          "pm.max_children" = 75;
-> +          "pm.start_servers" = 10;
-> +          "pm.min_spare_servers" = 5;
-> +          "pm.max_spare_servers" = 20;
-> +          "pm.max_requests" = 500;
-> +          "catch_workers_output" = true;
-> +          "env[PIWIK_USER_PATH]" = "${dataDir}" ;
+###### Motivation for this change
+New Graylog release containing bugfixes
+(fixes the issue that dashboard widget editing was not possible due to problems focusing the input field!)
 
--> `phpEnv.PIWIK_USER_PATH = dataDir;`
+###### Things done
+* Bump Graylog
+* Bump SSO plugin (forgot to do this when updating Graylog to 3.1.x)
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69348
+base-commit: 94bd70825288f57a8c90f52471db803ed2a97a25
