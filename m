@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
-Date: Tue, 24 Sep 2019 01:18:57 +0000
-Message-ID: <67187.c534346338@nixpkgs.nixlore.dev>
-In-Reply-To: <67187@nixpkgs.nixlore.dev>
-References: <67187@nixpkgs.nixlore.dev>
+Subject: Re: ocrmypdf doesn't find tesseract4 ghostscript unpaper qpdf
+Date: Tue, 24 Sep 2019 04:55:12 +0000
+Message-ID: <67497.c534388271@nixpkgs.nixlore.dev>
+In-Reply-To: <67497@nixpkgs.nixlore.dev>
+References: <67497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-534346338
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67497#issuecomment-534388271
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I'm also running ZFS. Do you think tiledb doesn't work on ZFS/Ryzen?
+This should be fixed as of the upgrade I did to 9.0.3. @ivan would you mind testing it to confirm it truly is fixed? It's in nixos-unstable now. After that we can close this! :D
