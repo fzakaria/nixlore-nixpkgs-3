@@ -1,39 +1,41 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Nathan van Doorn" <nathan@myrtlesoftware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manticore: 2018.09.29 -> 2019.09.20
-Date: Tue, 24 Sep 2019 11:23:10 +0000
-Message-ID: <69350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] manticore: 2018.09.29 -> 2019.09.20
+Date: Tue, 24 Sep 2019 11:23:11 +0000
+Message-ID: <69350.patch.400431a0de94@nixpkgs.nixlore.dev>
+In-Reply-To: <69350@nixpkgs.nixlore.dev>
+References: <69350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69350/commits/400431a0de941c8dc12e2ff959bf5caef33c8a2c
 X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`manticore` wasn't building on master or 19.09. This upgrade fixes that.
-
-Connected to #68361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69350
-base-commit: e813eb2b653bdf4d932cfc83474ae1c27a405dab
+ pkgs/development/compilers/manticore/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/manticore/default.nix b/pkgs/development/compilers/manticore/default.nix
+index 6e0716659c79..1e9b77cfb79b 100644
+--- a/pkgs/development/compilers/manticore/default.nix
++++ b/pkgs/development/compilers/manticore/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, fetchFromGitHub, coreutils, autoreconfHook, smlnj }:
+ 
+ let
+-  rev= "47273c463fc3c5d0a0ae655cf75a4700bdb020b4";
++  rev= "4528ccacdfd53d36f5959c005b27cd7ab6175b83";
+ in stdenv.mkDerivation {
+   pname = "manticore";
+-  version = "2018.09.29";
++  version = "2019.09.20";
+  
+   src = fetchFromGitHub {
+     owner = "ManticoreProject";
+     repo = "manticore";
+-    sha256 = "1prrgp7ldkdnrdbj224qqkirw8bj72460ix97c96fy264j9c97cn";
++    sha256 = "1xz7msiq5x2c56zjxydbxlj6r001mm5zszcda6f6v5qfmmd1bakz";
+     inherit rev;
+   };
+ 
