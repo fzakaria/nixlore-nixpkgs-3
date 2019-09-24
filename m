@@ -1,47 +1,43 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: {standard, lib, doc}: What the hell is happening with `priority` properties
-Date: Tue, 24 Sep 2019 20:04:52 +0000
-Message-ID: <69377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel/common-config: enable SCHED_DEBUG
+Date: Tue, 24 Sep 2019 20:06:06 +0000
+Message-ID: <69378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69377
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69378
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-_(in the hall of opera many things placed and lay in its wast space, couple of people appear)_
-- _(the scholar says)_ ... So, we have:
-https://github.com/NixOS/nix/blob/84de8210040580ce7189332b43038d52c56a9689/doc/manual/command-ref/nix-env.xml#L337-L344
+This makes `/proc/sys/kernel/sched_migration_cost_ns` and [other tunables](https://github.com/torvalds/linux/blob/5184d449600f501a8688069f35c138c6b3bf8b94/kernel/sysctl.c#L326) available for configuring the scheduler. These tunables are mentioned in many places around the web, and it is surprising to not have them in NixOS. I checked the Debian kernel and it enables this option. I also confirmed that the oldest kernel that nixpkgs carries (4.4) has this option.
 
-_(scholar continues)_ ... so default `priority` for things is `0`, and values of priorities are inverse to the level of priority. So we use reverse logic and for us `0 > 100`, I got accustomed to seeing such things, especially in medieval period.
+###### Things done
 
- - _(the knowledgeable person)_ But also remember that:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-https://github.com/NixOS/nixpkgs/blob/a7bf8161fa834a602278c15fcbdd955656b3aed8/lib/modules.nix#L519
+I booted into a 4.19 kernel with this option enabled and it seemed to work fine. `/proc/sys/kernel/sched_migration_cost_ns` became available.
 
-for less default settings, they have priority `1000`. Ok?
+###### Notify maintainers
 
-- But, wait _(says Deus ex machina from the cloud appeared from the nowhere in the middle of the room near them)_:
+cc @thoughtpolice
 
-https://github.com/NixOS/nixpkgs/blob/a7bf8161fa834a602278c15fcbdd955656b3aed8/lib/modules.nix#L535-L536
+@delroth may also want this
 
-_(and Deus ex machina quickly changes all things to have the default priority of `100`)._
-
-- But, wait. _(says scholar to disappearing Deus ex machina)_:
-https://github.com/NixOS/nixpkgs/blob/a7bf8161fa834a602278c15fcbdd955656b3aed8/doc/meta.xml#L203
-... `10` is said to be a low `priority`, while it is higher priority to `100`, (since `10 > 100` - please remember that). What should we do!?
-
-- Do nothing!, I only appeared to change all things, and not to do documentations in manual _(says Deus ex machina disappearing)_
-
-- _(scolar & the knowledgeable people)_ Well, anyway. What we do now?
-
-_... (silence is being silent in the air)_
-
-_(sudden roar & rushing from the darkness of the balcony of the 2nd tier)_
-  - Nobody expects the Spanish Inquisition! All `priorities` now are always ignored by decree https://github.com/NixOS/nixpkgs/issues/7425 & and at the same time by the `buildEnv` all your default `priorities` are long ago should be `5` - deal with that: https://github.com/NixOS/nixpkgs/blob/a7bf8161fa834a602278c15fcbdd955656b3aed8/pkgs/build-support/buildenv/default.nix#L53-L71
+If accepted, please cherry-pick to staging-19.09 or let me know you want a backport PR.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/69377
+GitHub: https://github.com/NixOS/nixpkgs/pull/69378
+base-commit: d3f474e8d05ff7a933ee4683360e312282db49c2
