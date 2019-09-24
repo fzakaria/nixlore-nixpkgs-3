@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.xml2rfc: 2.18.0 -> 2.27.1 (and dependency updates)
-Date: Tue, 24 Sep 2019 14:55:51 +0000
-Message-ID: <68802.c534597654@nixpkgs.nixlore.dev>
-In-Reply-To: <68802@nixpkgs.nixlore.dev>
-References: <68802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nettle: 3.4.1 -> 3.5.1
+Date: Tue, 24 Sep 2019 15:10:18 +0000
+Message-ID: <68593.c534604356@nixpkgs.nixlore.dev>
+In-Reply-To: <68593@nixpkgs.nixlore.dev>
+References: <68593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68802#issuecomment-534597654
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68593#issuecomment-534604356
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR has conflicts
+Thanks @globin!
