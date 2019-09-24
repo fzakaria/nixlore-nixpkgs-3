@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghcjs86: Bump ghc-8.6 branch, fix build.
-Date: Tue, 24 Sep 2019 08:25:48 +0000
-Message-ID: <68989.c534450857@nixpkgs.nixlore.dev>
-In-Reply-To: <68989@nixpkgs.nixlore.dev>
-References: <68989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decred: 1.1.2 -> 1.5.0
+Date: Tue, 24 Sep 2019 09:47:59 +0000
+Message-ID: <68798.c534482384@nixpkgs.nixlore.dev>
+In-Reply-To: <68798@nixpkgs.nixlore.dev>
+References: <68798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68989#issuecomment-534450857
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68798#issuecomment-534482384
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does meta.hydraPlatforms = [] here prevent it from being built?
-
-Yes.
+Can you rebase your commit on master?
