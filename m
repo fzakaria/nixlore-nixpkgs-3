@@ -1,19 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.emacs: fx: do not set EDITOR = [ ]
-Date: Tue, 24 Sep 2019 16:28:48 +0000
-Message-ID: <69318.c534638379@nixpkgs.nixlore.dev>
-In-Reply-To: <69318@nixpkgs.nixlore.dev>
-References: <69318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] idrisPackages.heyting-algebra: remove because superseded
+Date: Tue, 24 Sep 2019 16:30:11 +0000
+Message-ID: <69358.c534638943@nixpkgs.nixlore.dev>
+In-Reply-To: <69358@nixpkgs.nixlore.dev>
+References: <69358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69318#issuecomment-534638379
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69358#issuecomment-534638943
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer
-Please, just merge this, or ask for changes, or reject, please do not draw more attention.
-
-BTW I tested this - and while this is true fix - it only trully fixes what is stated in the name.
-It does not fixes the disappearance of user `emacs.service` (bug report PR is derived from). So there must be other thing that caused the absence of the service.
+Shouldn't we remove the package then?
