@@ -1,66 +1,42 @@
-From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@gmail.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] idrisPackages.heyting-algebra: remove
-Date: Tue, 24 Sep 2019 15:06:47 +0000
-Message-ID: <69358.patch.8eb0413c05df@nixpkgs.nixlore.dev>
-In-Reply-To: <69358@nixpkgs.nixlore.dev>
-References: <69358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP go-1.12: trying to fix build on i686
+Date: Tue, 24 Sep 2019 15:13:09 +0000
+Message-ID: <69359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69358/commits/8eb0413c05df225fa697d3d413bfa25158d753ce
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69359
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/idris-modules/default.nix    |  2 --
- .../idris-modules/heyting-algebra.nix         | 27 -------------------
- 2 files changed, 29 deletions(-)
- delete mode 100644 pkgs/development/idris-modules/heyting-algebra.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/idris-modules/default.nix b/pkgs/development/idris-modules/default.nix
-index 47c6998a587d..074a260b8169 100644
---- a/pkgs/development/idris-modules/default.nix
-+++ b/pkgs/development/idris-modules/default.nix
-@@ -103,8 +103,6 @@
- 
-     html = callPackage ./html.nix {};
- 
--    heyting-algebra = callPackage ./heyting-algebra.nix {};
--
-     hezarfen = callPackage ./hezarfen.nix {};
- 
-     hrtime = callPackage ./hrtime.nix {};
-diff --git a/pkgs/development/idris-modules/heyting-algebra.nix b/pkgs/development/idris-modules/heyting-algebra.nix
-deleted file mode 100644
-index e6656545cbe9..000000000000
---- a/pkgs/development/idris-modules/heyting-algebra.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ build-idris-package
--, fetchFromGitHub
--, contrib
--, lib
--}:
--build-idris-package  {
--  name = "heyting-algebra";
--  version = "2017-08-18";
--
--  idrisDeps = [ contrib ];
--
--  src = fetchFromGitHub {
--    owner = "Risto-Stevcev";
--    repo = "idris-heyting-algebra";
--    rev = "2c814c48246a5e19bff66e64a753208c7d59d397";
--    sha256 = "199cvhxiimlhchvsc66zwn0dls78f9lamam256ad65mv4cjmxv40";
--  };
--
--  meta = {
--    description = "Interfaces for heyting algebras and verified bounded join and meet semilattices";
--    homepage = https://github.com/Risto-Stevcev/idris-heyting-algebra;
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.brainrape ];
--  };
--
--  broken = true;
--}
+There seems to be a flakey test for GC that fails on hydra
+and is hard to reproduce. This upstream fix looks like it might
+be addressing this issue.
+
+I was unable to reproduce the issue locally, so this is a WIP
+to test on hydra.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69359
+base-commit: 9c0c769bfa71537bb315e7c834e804eb20dd1fe1
