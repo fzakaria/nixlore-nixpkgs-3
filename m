@@ -1,17 +1,15 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] iosevka: Simplify custom build process
-Date: Tue, 24 Sep 2019 12:34:28 +0000
-Message-ID: <69219.r292384024@nixpkgs.nixlore.dev>
-In-Reply-To: <69219@nixpkgs.nixlore.dev>
-References: <69219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djvulibre: {adopt, clean-up, upd description}
+Date: Tue, 24 Sep 2019 12:41:02 +0000
+Message-ID: <69271.c534539608@nixpkgs.nixlore.dev>
+In-Reply-To: <69271@nixpkgs.nixlore.dev>
+References: <69271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69219#pullrequestreview-292384024
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69271#issuecomment-534539608
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: babariviere <babariviere@users.noreply.github.com>
+@GrahamcOfBorg eval
