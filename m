@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update-users-groups.pl is broken when running NixOS tests interactively
-Date: Tue, 24 Sep 2019 16:38:49 +0000
-Message-ID: <69365.c534642331@nixpkgs.nixlore.dev>
-In-Reply-To: <69365@nixpkgs.nixlore.dev>
-References: <69365@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on?= =?utf-8?q?_python?=
+Date: Tue, 24 Sep 2019 16:42:36 +0000
+Message-ID: <69310.c534643921@nixpkgs.nixlore.dev>
+In-Reply-To: <69310@nixpkgs.nixlore.dev>
+References: <69310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69365#issuecomment-534642331
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310#issuecomment-534643921
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be the same issue as https://github.com/NixOS/nixpkgs/issues/26788 . Where are these files supposed to come from? I would assume `/var/lib/nixos/uid-map` doesn't exist when you first start up a Nixos test vm... so why is there nul-bytes inside that file?
+@veprbl `python-packages.nix` is for *libraries*, not for anything for which we happen to want to have a version per interpreter.
