@@ -1,15 +1,17 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "cstich" <cstich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yggdrasil: init at 0.3.8 and add service module
-Date: Mon, 23 Sep 2019 18:00:18 +0000
-Message-ID: <63863.c534214165@nixpkgs.nixlore.dev>
-In-Reply-To: <63863@nixpkgs.nixlore.dev>
-References: <63863@nixpkgs.nixlore.dev>
+Subject: Re: mopidy-gmusic: failed with exit code 25
+Date: Tue, 24 Sep 2019 12:43:40 +0000
+Message-ID: <63861.c534540627@nixpkgs.nixlore.dev>
+In-Reply-To: <63861@nixpkgs.nixlore.dev>
+References: <63861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63863#issuecomment-534214165
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63861#issuecomment-534540627
+X-GitHub-Login: cstich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yggdrasil 0.3.8 does not build on Go 1.13, which is pull request #68135.  This will be fixed in yggdrasil 0.3.9.
+> Mopidy-GMusic 3.0.0 doesn't work due to API changes, and 4.0.0 isn't on PyPi. We should either remove it or update it to master.
+
+Maybe I am missing something but how can `nix-shell --pure -p mopidy mopidy-mopify mopidy-gmusic --run mopidy` work?
