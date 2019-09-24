@@ -1,15 +1,29 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubico-pam: unstable-2019-03-19 -> unstable-2019-07-01
-Date: Tue, 24 Sep 2019 02:33:23 +0000
-Message-ID: <67747.merged.1569292403@nixpkgs.nixlore.dev>
-In-Reply-To: <67747@nixpkgs.nixlore.dev>
-References: <67747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/orangefs: init at 2.9.7, add modules and test
+Date: Tue, 24 Sep 2019 06:00:03 +0000
+Message-ID: <67591.rc327438246@nixpkgs.nixlore.dev>
+In-Reply-To: <67591.patch.8b4ce06e63eb@nixpkgs.nixlore.dev>
+References: <67591@nixpkgs.nixlore.dev> <67591.patch.8b4ce06e63eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#discussion_r327438246
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74bfecb7ee35a9eedb200ec8c6ae9f6f737d6b0c.
+> diff --git a/nixos/modules/services/network-filesystems/orangefs/client.nix b/nixos/modules/services/network-filesystems/orangefs/client.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  ###### interface
+> +
+> +  options = {
+> +    services.orangefs.client = {
+> +      enable = mkEnableOption "OrangeFS client daemon";
+> +
+> +      extraOptions = mkOption {
+> +        type = types.str;
+
+```suggestion
+        type = types.listOf types.str;
+```
