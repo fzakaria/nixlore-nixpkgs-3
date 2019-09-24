@@ -1,27 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/common-config: enable INET_{TCP,UDP,RAW}_DIAG and INET_DIAG_DESTROY
-Date: Tue, 24 Sep 2019 21:41:42 +0000
-Message-ID: <69388.rc327847021@nixpkgs.nixlore.dev>
-In-Reply-To: <69388.patch.6df3156696f2@nixpkgs.nixlore.dev>
-References: <69388@nixpkgs.nixlore.dev> <69388.patch.6df3156696f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] kicad: 5.1.2 -> 5.1.4 [WIP]
+Date: Tue, 24 Sep 2019 21:45:26 +0000
+Message-ID: <69389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69388#discussion_r327847021
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -149,6 +149,13 @@ let
-> [...]
->        NF_TABLES_BRIDGE            = whenBetween "4.17" "5.3" yes;
-> +
-> +      # needed for ss
-> +      INET_DIAG         = yes;
-> +      INET_TCP_DIAG     = module;
-> +      INET_UDP_DIAG     = module;
-> +      INET_RAW_DIAG     = whenAtLeast "4.14" module;
-> +      INET_DIAG_DESTROY = whenAtLeast "4.9" yes;
+###### Motivation for this change
 
-Do these DIAG options incur a performance penalty we need to be aware of?
+Update kicad to current version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69389
+base-commit: c455adcc42f9b2b62376b9fee99a0c5004a52425
