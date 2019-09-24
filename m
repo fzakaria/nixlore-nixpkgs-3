@@ -1,50 +1,50 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] pythonPackages.pipBuildHook: Add wheel dependency
-Date: Tue, 24 Sep 2019 21:46:57 +0000
-Message-ID: <69389.patch.2b2c6e0bc44f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] pythonPackages.pyrsistent: 0.15.2 -> 0.15.4
+Date: Tue, 24 Sep 2019 21:46:58 +0000
+Message-ID: <69389.patch.0f8d1129b151@nixpkgs.nixlore.dev>
 In-Reply-To: <69389@nixpkgs.nixlore.dev>
 References: <69389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/2b2c6e0bc44f0701d1e7c159eca539a4eefedf42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/0f8d1129b151ea8174863cff5bc69d6960e4a4dc
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And remove missing "options"
 ---
- pkgs/development/interpreters/python/hooks/default.nix       | 4 ++--
- pkgs/development/interpreters/python/hooks/pip-build-hook.sh | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyrsistent/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index 3a4b4a0ccadb..861cb38c0607 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -20,10 +20,10 @@ in rec {
-       };
-     } ./flit-build-hook.sh) {};
+diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
+index cabb96d22565..74c3724aa194 100644
+--- a/pkgs/development/python-modules/pyrsistent/default.nix
++++ b/pkgs/development/python-modules/pyrsistent/default.nix
+@@ -2,23 +2,23 @@
+ , buildPythonPackage
+ , fetchPypi
+ , six
+-, pytest
++, pytest_4
+ , hypothesis
+ , pytestrunner
+ }:
  
--  pipBuildHook = callPackage ({ pip }:
-+  pipBuildHook = callPackage ({ pip, wheel }:
-     makeSetupHook {
-       name = "pip-build-hook.sh";
--      deps = [ pip ];
-+      deps = [ pip wheel ];
-       substitutions = {
-         inherit pythonInterpreter pythonSitePackages;
-       };
-diff --git a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
-index 6796d3efd0a1..c297bfffb1e2 100644
---- a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
-@@ -7,7 +7,7 @@ pipBuildPhase() {
+ buildPythonPackage rec {
+   pname = "pyrsistent";
+-  version = "0.15.2";
++  version = "0.15.4";
  
-     mkdir -p dist
-     echo "Creating a wheel..."
--    @pythonInterpreter@ -m pip wheel --no-index --no-deps --no-clean --no-build-isolation --wheel-dir dist "$options" .
-+    @pythonInterpreter@ -m pip wheel --no-index --no-deps --no-clean --no-build-isolation --wheel-dir dist .
-     echo "Finished creating a wheel..."
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0fjwnxg7q1b02j7hk1wqm5xdn7wck9j2g3ggkkizab6l77kjws8n";
++    sha256 = "0cv5xvhfhlj88pb0ghdwivkfcmgi6503qjwxx4r6n06nd6hpzd1l";
+   };
  
-     runHook postBuild
+   propagatedBuildInputs = [ six ];
+ 
+-  checkInputs = [ pytestrunner pytest hypothesis ];
++  checkInputs = [ pytestrunner pytest_4 hypothesis ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/tobgu/pyrsistent/;
