@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-escpr2: 1.0.29 -> 1.1.1
-Date: Tue, 24 Sep 2019 21:54:54 +0000
-Message-ID: <69376.c534764368@nixpkgs.nixlore.dev>
-In-Reply-To: <69376@nixpkgs.nixlore.dev>
-References: <69376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djvulibre: {adopt, clean-up, upd description}
+Date: Tue, 24 Sep 2019 21:55:35 +0000
+Message-ID: <69271.c534764580@nixpkgs.nixlore.dev>
+In-Reply-To: <69271@nixpkgs.nixlore.dev>
+References: <69271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69376#issuecomment-534764368
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69271#issuecomment-534764580
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@furrycatherder: Btw, are you by any chance able to try this driver out, if you still happen to have such a device?
+The plan was to avoid another big rebuild when the split goes in.
