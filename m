@@ -1,44 +1,45 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.StructDumb: init at 0.09
-Date: Tue, 24 Sep 2019 20:47:31 +0000
-Message-ID: <69381.patch.e757e397b517@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.NetPrometheus: init at 0.07
+Date: Tue, 24 Sep 2019 20:47:32 +0000
+Message-ID: <69381.patch.24771272388f@nixpkgs.nixlore.dev>
 In-Reply-To: <69381@nixpkgs.nixlore.dev>
 References: <69381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69381/commits/e757e397b5173e098fdce4c0a7c980ac7ee0af6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69381/commits/24771272388f1d74cb294c4e1135f0f637796d73
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd7ed820a09a2de82e606beb6c51f010ca271d83)
+(cherry picked from commit 9005bdd4609dd26a49f7d08644f5685290d01fea)
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8b1e7943fb6e..6bc878725d3d 100644
+index 6bc878725d3d..047ef07746a8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15736,6 +15736,20 @@ let
+@@ -12665,6 +12665,21 @@ let
      };
    };
  
-+  StructDumb = buildPerlModule {
-+    pname = "Struct-Dumb";
-+    version = "0.09";
++  NetPrometheus = buildPerlModule {
++    pname = "Net-Prometheus";
++    version = "0.07";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/P/PE/PEVANS/Struct-Dumb-0.09.tar.gz;
-+      sha256 = "0g9rziaqxkm00vh30g1yfwzq3b1xl23p8fbm4rszqsp641wr2z9k";
++      url = mirror://cpan/authors/id/P/PE/PEVANS/Net-Prometheus-0.07.tar.gz;
++      sha256 = "1dh498b26wdaip053hw52317jjmb2n2r5209a1zv5yfrlxpblqm7";
 +    };
++    propagatedBuildInputs = [ RefUtil StructDumb ];
 +    buildInputs = [ TestFatal ];
 +    meta = {
-+      description = "make simple lightweight record-like structures";
++      description = "export monitoring metrics for F<prometheus>";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   SubExporter = buildPerlPackage {
-     pname = "Sub-Exporter";
-     version = "0.987";
+   NetSCP = buildPerlPackage {
+     pname = "Net-SCP";
+     version = "0.08.reprise";
