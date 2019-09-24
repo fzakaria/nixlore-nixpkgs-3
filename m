@@ -1,39 +1,63 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.py-wmi-client: init at unstable-20160601
-Date: Tue, 24 Sep 2019 02:40:25 +0000
-Message-ID: <69336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.impacket: init at 0.9.15
+Date: Tue, 24 Sep 2019 02:40:26 +0000
+Message-ID: <69336.patch.f82334b97f70@nixpkgs.nixlore.dev>
+In-Reply-To: <69336@nixpkgs.nixlore.dev>
+References: <69336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69336/commits/f82334b97f70bc4a84494c88a880655c879b6a8e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-wmic client written in python for use by check-wmiplus.
-
-Also includes the required impacket dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69336
-base-commit: 43c6c753ee6db8562d9da3263e6f64bdfb036b74
+ .../python-modules/impacket/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/impacket/default.nix
+
+diff --git a/pkgs/development/python-modules/impacket/default.nix b/pkgs/development/python-modules/impacket/default.nix
+new file mode 100644
+index 000000000000..e4e14cf7bbf8
+--- /dev/null
++++ b/pkgs/development/python-modules/impacket/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, isPy3k }:
++
++buildPythonPackage rec {
++  pname = "impacket";
++  version = "0.9.15";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1sq1698g7wqj731h24f7gr4lc0fz0mxrqv6mm3j4hm2j6h3rrbr6";
++  };
++
++  disabled = isPy3k;
++
++  # no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Network protocols Constructors and Dissectors";
++    homepage = "https://github.com/CoreSecurity/impacket";
++    # Modified Apache Software License, Version 1.1
++    license = licenses.free;
++    maintainers = with maintainers; [ peterhoeg ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f9f0d6627c0..1c5aae216d06 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1898,6 +1898,8 @@ in {
+ 
+   eth-utils = callPackage ../development/python-modules/eth-utils { };
+ 
++  impacket = callPackage ../development/python-modules/impacket { };
++
+   jsonrpc-async = callPackage ../development/python-modules/jsonrpc-async { };
+ 
+   jsonrpc-base = callPackage ../development/python-modules/jsonrpc-base { };
