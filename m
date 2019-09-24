@@ -1,39 +1,15 @@
-From: "Christine Koppelt" <cko@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] addressing remarks from @peterhoeg ( thinkfan: 0.9.3 -> 1.0.2)
-Date: Tue, 24 Sep 2019 19:33:35 +0000
-Message-ID: <69375.patch.e00ce8c983c7@nixpkgs.nixlore.dev>
-In-Reply-To: <69375@nixpkgs.nixlore.dev>
-References: <69375@nixpkgs.nixlore.dev>
+Subject: Re: ghc-8.6.5 fails to install on aarch64 (Ubuntu 18.04.2 LTS)
+Date: Tue, 24 Sep 2019 19:36:24 +0000
+Message-ID: <69372.c534715474@nixpkgs.nixlore.dev>
+In-Reply-To: <69372@nixpkgs.nixlore.dev>
+References: <69372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69375/commits/e00ce8c983c71f554eac2a755206bb4651ed6bba
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69372#issuecomment-534715474
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/thinkfan/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/tools/system/thinkfan/default.nix b/pkgs/tools/system/thinkfan/default.nix
-index e0a061a45b88..f3b4ab8440e3 100644
---- a/pkgs/tools/system/thinkfan/default.nix
-+++ b/pkgs/tools/system/thinkfan/default.nix
-@@ -22,12 +22,16 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libyamlcpp ] ++ stdenv.lib.optional smartSupport libatasmart;
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     install -Dm755 {.,$out/bin}/thinkfan
- 
-     cd "$NIX_BUILD_TOP"; cd "$sourceRoot" # attempt to be a bit robust
-     install -Dm644 {.,$out/share/doc/thinkfan}/README
-     cp -R examples $out/share/doc/thinkfan
-     install -Dm644 {src,$out/share/man/man1}/thinkfan.1
-+
-+    runHook postInstall
-   '';
- 
-   meta = with stdenv.lib; {
+To me it looks like GHC does not support aarch64 (in obvious way at least) => https://github.com/ghc/ghc/blob/b2d475362b0a3d4bc8411835494a6899a8b40f4c/rts/Libdw.c#L334
