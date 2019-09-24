@@ -1,63 +1,64 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.impacket: init at 0.9.15
-Date: Tue, 24 Sep 2019 02:40:26 +0000
-Message-ID: <69336.patch.f82334b97f70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] py-wmi-client: init at unstable-20160601
+Date: Tue, 24 Sep 2019 02:40:27 +0000
+Message-ID: <69336.patch.ffe12af49a1d@nixpkgs.nixlore.dev>
 In-Reply-To: <69336@nixpkgs.nixlore.dev>
 References: <69336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69336/commits/f82334b97f70bc4a84494c88a880655c879b6a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69336/commits/ffe12af49a1dfa8a9b18cddb665b1b824736493d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/impacket/default.nix       | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/impacket/default.nix
+ .../networking/py-wmi-client/default.nix      | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/networking/py-wmi-client/default.nix
 
-diff --git a/pkgs/development/python-modules/impacket/default.nix b/pkgs/development/python-modules/impacket/default.nix
+diff --git a/pkgs/tools/networking/py-wmi-client/default.nix b/pkgs/tools/networking/py-wmi-client/default.nix
 new file mode 100644
-index 000000000000..e4e14cf7bbf8
+index 000000000000..7a2774002891
 --- /dev/null
-+++ b/pkgs/development/python-modules/impacket/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy3k }:
++++ b/pkgs/tools/networking/py-wmi-client/default.nix
+@@ -0,0 +1,25 @@
++{ lib, pythonPackages, fetchFromGitHub }:
 +
-+buildPythonPackage rec {
-+  pname = "impacket";
-+  version = "0.9.15";
++pythonPackages.buildPythonApplication rec {
++  pname = "py-wmi-client";
++  version = "unstable-20160601";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1sq1698g7wqj731h24f7gr4lc0fz0mxrqv6mm3j4hm2j6h3rrbr6";
++  src = fetchFromGitHub {
++    owner = "dlundgren";
++    repo = pname;
++    rev = "9702b036df85c3e0ecdde84a753b353069f58208";
++    sha256 = "1kd12gi1knqv477f1shzqr0h349s5336vzp3fpfp3xl0b502ld8d";
 +  };
 +
-+  disabled = isPy3k;
++  propagatedBuildInputs = with pythonPackages; [ impacket natsort pyasn1 pycrypto ];
 +
 +  # no tests
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Network protocols Constructors and Dissectors";
-+    homepage = "https://github.com/CoreSecurity/impacket";
-+    # Modified Apache Software License, Version 1.1
-+    license = licenses.free;
++    description = "Python WMI Client implementation";
++    homepage = "https://github.com/dlundgren/py-wmi-client";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ peterhoeg ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f9f0d6627c0..1c5aae216d06 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1898,6 +1898,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 69b87aaf383d..2e58b34c01a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24211,6 +24211,8 @@ in
  
-   eth-utils = callPackage ../development/python-modules/eth-utils { };
+   qMasterPassword = libsForQt5.callPackage ../applications/misc/qMasterPassword { };
  
-+  impacket = callPackage ../development/python-modules/impacket { };
++  py-wmi-client = callPackage ../tools/networking/py-wmi-client { };
 +
-   jsonrpc-async = callPackage ../development/python-modules/jsonrpc-async { };
+   redprl = callPackage ../applications/science/logic/redprl { };
  
-   jsonrpc-base = callPackage ../development/python-modules/jsonrpc-base { };
+   retroarchBare = callPackage ../misc/emulators/retroarch {
