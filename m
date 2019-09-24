@@ -1,47 +1,31 @@
-From: "sebeaumont" <sebeaumont@users.noreply.github.com>
+From: "mtetreault" <mtetreault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghc-8.6.5 fails to install on aarch64 (Ubuntu 18.04.2 LTS)
-Date: Tue, 24 Sep 2019 18:45:05 +0000
-Message-ID: <69372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breeze-plymouth: allow usage of custom logo
+Date: Tue, 24 Sep 2019 19:01:25 +0000
+Message-ID: <69357.rc327783181@nixpkgs.nixlore.dev>
+In-Reply-To: <69357.rc327747531@nixpkgs.nixlore.dev>
+References: <69357@nixpkgs.nixlore.dev> <69357.rc327747531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69372
-X-GitHub-Login: sebeaumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69357#discussion_r327783181
+X-GitHub-Login: mtetreault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-attempt to install ghc (ghc-8.6.5) fails with:
+> diff --git a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
+> @@ -8,37 +8,40 @@
+> [...]
+> +  '' + lib.optionalString (logoFile != null) ''
+> +      cp ${logoFile} breeze/images/${logoName}.logo.png
+>  
+>        # conversion for 16bit taken from the breeze-plymouth readme
+> -      convert ${nixos-icons}/share/icons/hicolor/128x128/apps/nix-snowflake.png -alpha Background -background "#000000" -fill "#000000" -flatten tmp.png
+> -      pngtopnm tmp.png | pnmquant 16 | pnmtopng > breeze/images/16bit/${logoName}.logo.png
+> +      convert ${logoFile} -alpha Background -background "#000000" -fill "#000000" -flatten tmp.png
+> +      pngtopnm tmp.png | pnmquant 16 | pnmtopng > ${logoName}.logo.png
 
-rts/Libdw.c: error "Please implement set_initial_registers() for your arch"
+> Very sensible, I like it. Not sure why I didn't do this to begin with...
+> 
+> Given that the logo file gets copied into `etc` in the main module, do we actually need to put it into the theme? I think we do, which is the reason I did it, but worth checking whether we need both.
 
-
-**To Reproduce**
-1. nix-env -i ghc-8.6.5
-2. ...
-3. ...
-
-**Expected behavior**
-Expected ghc-8.6.5 to be built and available
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
- nix run nixpkgs.nix-info -c nix-info -m
-error: attribute 'nixpkgs' in selection path 'nixpkgs.nix-info' not found
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/69372
+I am not sure, I somewhat assumed it was required. Nice find for the 16bit image! I'll fix this. Should I amend this commit?
