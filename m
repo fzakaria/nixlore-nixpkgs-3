@@ -1,32 +1,44 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Backport: perlPackages.NetPrometheus: init at 0.07 (and StructDumb at 0.09) #69379
-Date: Tue, 24 Sep 2019 20:47:30 +0000
-Message-ID: <69381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.StructDumb: init at 0.09
+Date: Tue, 24 Sep 2019 20:47:31 +0000
+Message-ID: <69381.patch.e757e397b517@nixpkgs.nixlore.dev>
+In-Reply-To: <69381@nixpkgs.nixlore.dev>
+References: <69381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69381/commits/e757e397b5173e098fdce4c0a7c980ac7ee0af6d
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding these packages to add support for Prometheus in Hydra. Should
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit cd7ed820a09a2de82e606beb6c51f010ca271d83)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69381
-base-commit: 9c0c769bfa71537bb315e7c834e804eb20dd1fe1
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8b1e7943fb6e..6bc878725d3d 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -15736,6 +15736,20 @@ let
+     };
+   };
+ 
++  StructDumb = buildPerlModule {
++    pname = "Struct-Dumb";
++    version = "0.09";
++    src = fetchurl {
++      url = mirror://cpan/authors/id/P/PE/PEVANS/Struct-Dumb-0.09.tar.gz;
++      sha256 = "0g9rziaqxkm00vh30g1yfwzq3b1xl23p8fbm4rszqsp641wr2z9k";
++    };
++    buildInputs = [ TestFatal ];
++    meta = {
++      description = "make simple lightweight record-like structures";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   SubExporter = buildPerlPackage {
+     pname = "Sub-Exporter";
+     version = "0.987";
