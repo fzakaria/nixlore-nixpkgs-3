@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/orangefs: init at 2.9.7, add modules and test
-Date: Tue, 24 Sep 2019 06:07:13 +0000
-Message-ID: <67591.rc327439824@nixpkgs.nixlore.dev>
+Date: Tue, 24 Sep 2019 06:08:03 +0000
+Message-ID: <67591.rc327440006@nixpkgs.nixlore.dev>
 In-Reply-To: <67591.patch.8b4ce06e63eb@nixpkgs.nixlore.dev>
 References: <67591@nixpkgs.nixlore.dev> <67591.patch.8b4ce06e63eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#discussion_r327439824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#discussion_r327440006
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,225 @@
 > [...]
 > +
-> +      extraConfDefaults = mkOption {
-> +        type = types.str;
-> +        default = "";
-> +        description = "Extra config for <literal>&lt;Defaults&gt;</literal> section.";
-> +      };
+> +            troveSyncData = mkOption {
+> +              type = types.bool;
+> +              default = false;
+> +              description = "Sync data.";
+> +            };
 > +
-> +      extraConf = mkOption {
+> +            extraConfStorageHints = mkOption {
 
 ```suggestion
-      extraConfig = mkOption {
+            extraStorageHints = mkOption {
 ```
