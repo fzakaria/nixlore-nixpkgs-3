@@ -1,38 +1,43 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] retroarch: 1.7.5 -> 1.7.8.4
-Date: Tue, 24 Sep 2019 21:46:12 +0000
-Message-ID: <69390.patch.169121064b72@nixpkgs.nixlore.dev>
-In-Reply-To: <69390@nixpkgs.nixlore.dev>
-References: <69390@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] pastel: 0.5.3 -> 0.6.1
+Date: Tue, 24 Sep 2019 21:46:13 +0000
+Message-ID: <69389.patch.85f58c8aedf8@nixpkgs.nixlore.dev>
+In-Reply-To: <69389@nixpkgs.nixlore.dev>
+References: <69389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69390/commits/169121064b72732091cf367c0e8a2ec594b65002
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/85f58c8aedf892a1b01c4d54c44e05dee12bdae9
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes missing GUI elements.
+Signed-off-by: David Wood <david@davidtw.co>
 ---
- pkgs/misc/emulators/retroarch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/pastel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
-index f26769cd28dd..3b55c44d173e 100644
---- a/pkgs/misc/emulators/retroarch/default.nix
-+++ b/pkgs/misc/emulators/retroarch/default.nix
-@@ -27,12 +27,12 @@ let
+diff --git a/pkgs/applications/misc/pastel/default.nix b/pkgs/applications/misc/pastel/default.nix
+index eac6d131b35b..8499ad0880c0 100644
+--- a/pkgs/applications/misc/pastel/default.nix
++++ b/pkgs/applications/misc/pastel/default.nix
+@@ -2,16 +2,16 @@
  
- in stdenv.mkDerivation rec {
-   pname = "retroarch-bare";
--  version = "1.7.5";
-+  version = "1.7.8.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "pastel";
+-  version = "0.5.3";
++  version = "0.6.1";
  
    src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "RetroArch";
--    sha256 = "1jfpgl34jjxn3dvxd1kd564swkw7v98hnn562v998b7vllz3dxdm";
-+    sha256 = "1i3i23xwvmck8k2fpalr49np7xjzfg507243mybqrljawlnbxvph";
+     owner = "sharkdp";
+     repo = pname;
      rev = "v${version}";
+-    sha256 = "0f54p3pzfp7xrwlqn61l7j41vmgcfph3bhq2khxh5apfwwdx9nng";
++    sha256 = "1c47bph1qraq3g0g5bp23jqlz7qdn4f8vh264y937jz17avvacx5";
    };
+ 
+-  cargoSha256 = "05yvlm7z3zfn8qd8nb9zpch9xsfzidrpyrgg2vij3h3q095mdm66";
++  cargoSha256 = "1pfhwqj9kxm9p0mpdw7qyvivgby2bmah05kavf0a5zhzvq4v4sg0";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
  
