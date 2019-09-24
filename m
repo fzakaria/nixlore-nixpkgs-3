@@ -1,38 +1,15 @@
-From: "Langston Barrett" <langston.barrett@gmail.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] pythonPackages.python-language-server: 0.28.1 -> 0.28.3
-Date: Tue, 24 Sep 2019 21:46:20 +0000
-Message-ID: <69389.patch.ac4922ed12fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] Merge pull request #68112 from langston-barrett/pyls-jedi
+Date: Tue, 24 Sep 2019 21:46:21 +0000
+Message-ID: <69389.patch.3d1195f16222@nixpkgs.nixlore.dev>
 In-Reply-To: <69389@nixpkgs.nixlore.dev>
 References: <69389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/ac4922ed12facfc6d22afacfa94e797e43f414b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69389/commits/3d1195f162221c7524dd12ad1284c3308c83efd7
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-language-server/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
-index 76508d1ec96f..4bf482b9ae49 100644
---- a/pkgs/development/python-modules/python-language-server/default.nix
-+++ b/pkgs/development/python-modules/python-language-server/default.nix
-@@ -21,13 +21,13 @@ in
- 
- buildPythonPackage rec {
-   pname = "python-language-server";
--  version = "0.28.1";
-+  version = "0.28.3";
- 
-   src = fetchFromGitHub {
-     owner = "palantir";
-     repo = "python-language-server";
-     rev = version;
--    sha256 = "0xa0zw7hlfqqa305ic4csgfmlbxhklb5xzx72mfkcz8gcc0f5qwd";
-+    sha256 = "16d8i43r75h0cijggkkmmpnycn29wlbjp63mgg3s4nbrxfa96x2k";
-   };
- 
-   # The tests require all the providers, disable otherwise.
+[nixlore: commit 3d1195f162221c7524dd12ad1284c3308c83efd7 is a merge and has no patch of its own.]
