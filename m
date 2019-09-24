@@ -1,16 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manticore: 2018.09.29 -> 2019.09.20
-Date: Tue, 24 Sep 2019 12:18:04 +0000
-Message-ID: <69350.c534531520@nixpkgs.nixlore.dev>
-In-Reply-To: <69350@nixpkgs.nixlore.dev>
-References: <69350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] networkd: disallow useDHCP
+Date: Tue, 24 Sep 2019 12:28:18 +0000
+Message-ID: <69302.rc327584987@nixpkgs.nixlore.dev>
+In-Reply-To: <69302.rc327549868@nixpkgs.nixlore.dev>
+References: <69302@nixpkgs.nixlore.dev> <69302.rc327549868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69350#issuecomment-534531520
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69302#discussion_r327584987
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also seems to install its source: `/nix/store/xh6vh4zhy32ri9c4hlhq4j6y4qlizk3g-manticore-2019.09.20/repo_checkout/src`
-Is this supposed to happen?
+> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+> @@ -72,6 +72,7 @@ let
+>    testCases = {
+>      loopback = {
+>        name = "Loopback";
+> +      machine.networking.useDHCP = false;
+
+Fair - I misread and assumed these change networkd-based tests…
+
+I meant to refer to any networkd-based tests hardcoding `machine.networking.useDHCP`.
