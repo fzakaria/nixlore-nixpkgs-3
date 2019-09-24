@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meli: init at pre-alpha-0.3.2
-Date: Tue, 24 Sep 2019 06:49:26 +0000
-Message-ID: <69169.r292206205@nixpkgs.nixlore.dev>
-In-Reply-To: <69169@nixpkgs.nixlore.dev>
-References: <69169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-openvpn: init at 0.0.1
+Date: Tue, 24 Sep 2019 06:53:22 +0000
+Message-ID: <69301.merged.1569308002@nixpkgs.nixlore.dev>
+In-Reply-To: <69301@nixpkgs.nixlore.dev>
+References: <69301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69169#pullrequestreview-292206205
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69301
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem to build on aarch so maybe `platforms` should be changed
+Merged into master as 5426932f7c664a8765d6904af20ef21310e95d4f.
