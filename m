@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "NefixEstrada" <NefixEstrada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd fails at step STATE_DIRECTORY on semi-clean install
-Date: Tue, 24 Sep 2019 19:14:31 +0000
-Message-ID: <64922.c534707456@nixpkgs.nixlore.dev>
-In-Reply-To: <64922@nixpkgs.nixlore.dev>
-References: <64922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chronograf: init at 1.7.11
+Date: Wed, 25 Sep 2019 06:28:24 +0000
+Message-ID: <64703.c534874427@nixpkgs.nixlore.dev>
+In-Reply-To: <64703@nixpkgs.nixlore.dev>
+References: <64703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64922#issuecomment-534707456
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64703#issuecomment-534874427
+X-GitHub-Login: NefixEstrada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would assume not. We could remove the workaround in that case.
+It's both the git history and the fact that the `package.json` shouldn't be in nixpkgs
