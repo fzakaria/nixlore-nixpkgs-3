@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implement NixOS container networking with networkd
-Date: Wed, 25 Sep 2019 10:34:54 +0000
-Message-ID: <69414.c534961044@nixpkgs.nixlore.dev>
-In-Reply-To: <69414@nixpkgs.nixlore.dev>
-References: <69414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tamarin-prover: mark as broken because upstream is broken
+Date: Wed, 25 Sep 2019 10:39:26 +0000
+Message-ID: <69356.merged.1569407966@nixpkgs.nixlore.dev>
+In-Reply-To: <69356@nixpkgs.nixlore.dev>
+References: <69356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69414#issuecomment-534961044
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69356
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why this was labelled  `kind: bug`. could someone remove that for me? :)
+Merged into master as 74f63cace8c7db43bed938264e5996e6e8b3ed26.
