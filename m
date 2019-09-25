@@ -1,32 +1,44 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Enno Lohmeier" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_030/100]_gmp:_don=E2=80=99t_disable_assembly_on_x86?=
-Date: Wed, 25 Sep 2019 22:34:04 +0000
-Message-ID: <69439.patch.699fae259deb@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] goaccess: fix geoip database configuration
+Date: Wed, 25 Sep 2019 22:34:05 +0000
+Message-ID: <69439.patch.b3b95bc86d26@nixpkgs.nixlore.dev>
 In-Reply-To: <69439@nixpkgs.nixlore.dev>
 References: <69439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/699fae259deb8ee121fc9e539e71285d60666126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/b3b95bc86d2640936d271c368a2cf721a226fd75
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should always work, even on android / iOS toolchains
 ---
- pkgs/development/libraries/gmp/6.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/goaccess/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
-index de31128e5a67..d9ea5a71dd30 100644
---- a/pkgs/development/libraries/gmp/6.x.nix
-+++ b/pkgs/development/libraries/gmp/6.x.nix
-@@ -37,7 +37,7 @@ let self = stdenv.mkDerivation rec {
-     "--build=${stdenv.buildPlatform.config}"
-   ] ++ optional (cxx && stdenv.isDarwin) "CPPFLAGS=-fexceptions"
-     ++ optional (stdenv.isDarwin && stdenv.is64bit) "ABI=64"
--    ++ optional (with stdenv.hostPlatform; useAndroidPrebuilt || useiOSPrebuilt) "--disable-assembly"
-+    ++ optional (with stdenv.hostPlatform; (useAndroidPrebuilt || useiOSPrebuilt) && !isx86) "--disable-assembly"
-     ;
+diff --git a/pkgs/tools/misc/goaccess/default.nix b/pkgs/tools/misc/goaccess/default.nix
+index 6fad9829d799..0fe9001fcdbe 100644
+--- a/pkgs/tools/misc/goaccess/default.nix
++++ b/pkgs/tools/misc/goaccess/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, geoipWithDatabase, ncurses, glib }:
++{ stdenv, fetchurl, pkgconfig, ncurses, glib, libmaxminddb }:
  
-   doCheck = true; # not cross;
+ stdenv.mkDerivation rec {
+   version = "1.3";
+@@ -10,13 +10,13 @@ stdenv.mkDerivation rec {
+   };
+ 
+   configureFlags = [
+-    "--enable-geoip"
++    "--enable-geoip=mmdb"
+     "--enable-utf8"
+   ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+-    geoipWithDatabase
++    libmaxminddb
+     ncurses
+     glib
+   ];
