@@ -1,31 +1,36 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] ibus: Use multiple outputs to reduce closure size
-Date: Wed, 25 Sep 2019 19:22:27 +0000
-Message-ID: <69427.patch.a663d8fe4985@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] kate: No propagatedBuildInputs
+Date: Wed, 25 Sep 2019 19:22:28 +0000
+Message-ID: <69427.patch.3212486ceb7b@nixpkgs.nixlore.dev>
 In-Reply-To: <69427@nixpkgs.nixlore.dev>
 References: <69427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69427/commits/a663d8fe4985f31dbc4900684c35f13ebf90e9eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69427/commits/3212486ceb7ba7525e1a25de37368526030e7a62
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+kate does not have a `dev` output, so it should not have
+`propagatedBuildInputs`, as this propagates other `dev` outputs into the user
+environment.
 ---
- pkgs/tools/inputmethods/ibus/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/kde/kate.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
-index a6c2404ef347..c2bcc2adfc05 100644
---- a/pkgs/tools/inputmethods/ibus/default.nix
-+++ b/pkgs/tools/inputmethods/ibus/default.nix
-@@ -98,6 +98,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/applications/kde/kate.nix b/pkgs/applications/kde/kate.nix
+index 95ff6cf198b2..f01a57a55d4d 100644
+--- a/pkgs/applications/kde/kate.nix
++++ b/pkgs/applications/kde/kate.nix
+@@ -15,8 +15,8 @@ mkDerivation {
+   };
  
-+  outputs = [ "out" "dev" ];
-+
-   postPatch = ''
-     echo \#!${runtimeShell} > data/dconf/make-dconf-override-db.sh
-     cp ${buildPackages.gtk-doc}/share/gtk-doc/data/gtk-doc.make .
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+-  buildInputs = [ libgit2 ];
+-  propagatedBuildInputs = [
++  buildInputs = [
++    libgit2
+     kactivities ki18n kio ktexteditor kwindowsystem plasma-framework
+     qtscript kconfig kcrash kguiaddons kiconthemes kinit kjobwidgets kparts
+     kxmlgui kdbusaddons kwallet kitemmodels knotifications threadweaver
