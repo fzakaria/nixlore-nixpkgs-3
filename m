@@ -1,27 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/fancontrol: init
-Date: Wed, 25 Sep 2019 15:41:25 +0000
-Message-ID: <69398.rc328197962@nixpkgs.nixlore.dev>
-In-Reply-To: <69398.rc328184950@nixpkgs.nixlore.dev>
-References: <69398@nixpkgs.nixlore.dev> <69398.rc328184950@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_ocamlPackages.patience=5Fdiff:_init_at_0.12.0_for_O?= =?utf-8?q?Caml_=E2=89=A5_4.07_and_related_additions?=
+Date: Wed, 25 Sep 2019 15:42:37 +0000
+Message-ID: <69420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69398#discussion_r328197962
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69420
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +let
-> +  cfg = config.hardware.fancontrol;
-> +  configFile = pkgs.writeText "fan.conf" cfg.config;
-> +
-> +in {
-> +
-> +  options.hardware.fancontrol = {
-> +    enable = mkEnableOption "fancontrol (requires fancontrol.config)";
+###### Motivation for this change
 
-Once you look under nixos.org/nixos/options.html for `hardware.fancontrol` you will see two options. To me that would be obvious(?) but it is also OK to leave the hint there.
+Dependencies of `patdiff` at version 0.12.0, compatible with OCaml ≥ 4.07
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69420
+base-commit: d4212d66a8c793413bdb317a3af5f70f10c1f60c
