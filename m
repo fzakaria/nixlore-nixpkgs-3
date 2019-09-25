@@ -1,24 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Emacs: Package updates
-Date: Wed, 25 Sep 2019 18:09:19 +0000
-Message-ID: <69212.c535143851@nixpkgs.nixlore.dev>
-In-Reply-To: <69212@nixpkgs.nixlore.dev>
-References: <69212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: 0.20.2 -> 1.0.0
+Date: Wed, 25 Sep 2019 18:29:14 +0000
+Message-ID: <69362.c535152286@nixpkgs.nixlore.dev>
+In-Reply-To: <69362@nixpkgs.nixlore.dev>
+References: <69362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69212#issuecomment-535143851
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69362#issuecomment-535152286
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have broken several packages due to several errors such as this:
-```
-error: No space left on device
-```
-
-Example of broken packages:
-- `cmake-mode`
-- `erlang`
-
-Just search for `No space left on device`. I would suggest reverting this change until they are updated or update again if it is quick.
+@GrahamcOfBorg build nim
