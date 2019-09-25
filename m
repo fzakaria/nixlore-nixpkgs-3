@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM doesn't get global NixOS environment
-Date: Wed, 25 Sep 2019 06:16:42 +0000
-Message-ID: <68383.closed.1569392202@nixpkgs.nixlore.dev>
-In-Reply-To: <68383@nixpkgs.nixlore.dev>
-References: <68383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: allow iwd as Wi-Fi backend
+Date: Wed, 25 Sep 2019 17:38:32 +0000
+Message-ID: <68147.c535131393@nixpkgs.nixlore.dev>
+In-Reply-To: <68147@nixpkgs.nixlore.dev>
+References: <68147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68383
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68147#issuecomment-535131393
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Indeed with internal `dhcp` everything works just fine.
