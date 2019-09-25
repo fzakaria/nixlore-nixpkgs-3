@@ -1,39 +1,36 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] hdf5: Use multiple outputs to reduce closure size
-Date: Wed, 25 Sep 2019 19:05:04 +0000
-Message-ID: <69426.patch.6cbf0b4bd220@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] spandsp: Use multiple outputs to reduce closure size
+Date: Wed, 25 Sep 2019 19:05:05 +0000
+Message-ID: <69426.patch.9d35ea756e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <69426@nixpkgs.nixlore.dev>
 References: <69426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69426/commits/6cbf0b4bd22017f11f25d4b44e7cfaa02f3029dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69426/commits/9d35ea756e0f3e16adc56d857f32cb42569bde29
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/hdf5/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/spandsp/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-index 336010718dda..3296c0a4f928 100644
---- a/pkgs/tools/misc/hdf5/default.nix
-+++ b/pkgs/tools/misc/hdf5/default.nix
-@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
-     inherit mpi;
+diff --git a/pkgs/development/libraries/spandsp/default.nix b/pkgs/development/libraries/spandsp/default.nix
+index c2dc20cc3927..da73e5ab9315 100644
+--- a/pkgs/development/libraries/spandsp/default.nix
++++ b/pkgs/development/libraries/spandsp/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+     url = "https://www.soft-switch.org/downloads/spandsp/spandsp-${version}.tar.gz";
+     sha256 = "0rclrkyspzk575v8fslzjpgp4y2s4x7xk3r55ycvpi4agv33l1fc";
    };
- 
+-  buildInputs = [];
 +  outputs = [ "out" "dev" ];
-+
-   nativeBuildInputs = [ removeReferencesTo ];
- 
-   buildInputs = []
-@@ -51,6 +53,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
-+    moveToOutput bin/h5cc "''${!outputDev}"
-   '';
- 
+   propagatedBuildInputs = [audiofile libtiff];
    meta = {
+     homepage = http://www.creytiv.com/baresip.html;
+@@ -18,4 +18,3 @@ stdenv.mkDerivation rec {
+     updateWalker = true;
+   };
+ }
+-
