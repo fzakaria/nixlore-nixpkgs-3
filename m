@@ -1,15 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: init at 1.6.3
-Date: Wed, 25 Sep 2019 01:22:17 +0000
-Message-ID: <69384.c534810353@nixpkgs.nixlore.dev>
-In-Reply-To: <69384@nixpkgs.nixlore.dev>
-References: <69384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 0.96.2 -> 0.99.2
+Date: Wed, 25 Sep 2019 01:39:06 +0000
+Message-ID: <69395.r292789875@nixpkgs.nixlore.dev>
+In-Reply-To: <69395@nixpkgs.nixlore.dev>
+References: <69395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69384#issuecomment-534810353
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69395#pullrequestreview-292789875
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should collaborate with @tyrion who recently opened https://github.com/NixOS/nixpkgs/pull/69027.
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
+leaf packge
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
