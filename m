@@ -1,48 +1,39 @@
 From: "Daniel Albert" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libarcus: 4.2.0 -> 4.3.0
-Date: Wed, 25 Sep 2019 20:59:05 +0000
-Message-ID: <69435.patch.ad17ced30338@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libsavitar: 4.2.0 -> 4.3.0
+Date: Wed, 25 Sep 2019 20:59:06 +0000
+Message-ID: <69435.patch.4efe58c23d4a@nixpkgs.nixlore.dev>
 In-Reply-To: <69435@nixpkgs.nixlore.dev>
 References: <69435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69435/commits/ad17ced303380c6b5599fc333d65c85157ce1494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69435/commits/4efe58c23d4a0ffd0d39c397653bbfc4fe6c59b9
 X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libarcus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/libsavitar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
-index 54d9193c25b4..495fb42c3025 100644
---- a/pkgs/development/python-modules/libarcus/default.nix
-+++ b/pkgs/development/python-modules/libarcus/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/development/python-modules/libsavitar/default.nix b/pkgs/development/python-modules/libsavitar/default.nix
+index 657df2dfb7cd..7ec89c569dd4 100644
+--- a/pkgs/development/python-modules/libsavitar/default.nix
++++ b/pkgs/development/python-modules/libsavitar/default.nix
+@@ -2,14 +2,14 @@
  
  buildPythonPackage rec {
-   pname = "libarcus";
+   pname = "libsavitar";
 -  version = "4.2.0";
 +  version = "4.3.0";
    format = "other";
  
    src = fetchFromGitHub {
      owner = "Ultimaker";
-     repo = "libArcus";
+     repo = "libSavitar";
      rev = version;
--    sha256 = "0pk0g80ay9aghzmb8gfpqh0chl9rk47jh0ziicpianhklxx2jb44";
-+    sha256 = "1x06daijxbrqj0dlxmi2zn7ap74zf6hih3krmkwhvarm2nr052g4";
+-    sha256 = "0cqskd8rcg7pih8nj3s2i137lwxpibmdmym6f8hii14ashny73i1";
++    sha256 = "0sm8945icbdxvyj7yiq9yhkk17ww3gjkpsbk7875qijzlgfs60j8";
    };
  
-   disabled = pythonOlder "3.4.0";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   buildInputs = [ protobuf ];
- 
    postPatch = ''
--    sed -i 's#''${Python3_SITEARCH}#${placeholder "out"}/${python.sitePackages}#' cmake/SIPMacros.cmake
-+    sed -i 's#''${Python3_SITELIB}#${placeholder "out"}/${python.sitePackages}#' cmake/SIPMacros.cmake
-   '';
- 
-   meta = with stdenv.lib; {
