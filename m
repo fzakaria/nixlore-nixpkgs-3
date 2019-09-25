@@ -1,15 +1,30 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multipath-tools: 0.6.2 -> 0.8.1 (cont. https://github.com/NixOS/nixpkgs/pull/61824)
-Date: Tue, 24 Sep 2019 14:54:32 +0000
-Message-ID: <61828.c534597022@nixpkgs.nixlore.dev>
-In-Reply-To: <61828@nixpkgs.nixlore.dev>
-References: <61828@nixpkgs.nixlore.dev>
+Subject: Re: grub efi fails on latest nixos-unstable
+Date: Wed, 25 Sep 2019 17:53:09 +0000
+Message-ID: <61718.c535136893@nixpkgs.nixlore.dev>
+In-Reply-To: <61718@nixpkgs.nixlore.dev>
+References: <61718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61828#issuecomment-534597022
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-535136893
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it already has been integrated somehow ;)
+I just had the same issue after switching to 19.09 and switching back to 19.03.
+
+Timeline:
+
+- `nix-channel --remove nixos`
+- `nix-channel add https://nixos.org/channels/nixos-19.09 nixos`
+- `nixos-rebuild switch`
+- `reboot now`
+- booted fine, but there was an unrelated problem, so decided to rollback
+- `nixos-rebuild switch --rollback`
+- `reboot now`
+- got the `error: symbol 'grub_file_filters' not found"` error
+
+I don't use EFI.
+
+Solved it by reinstalling the bootloader with a usb stick.
