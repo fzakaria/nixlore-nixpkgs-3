@@ -1,37 +1,57 @@
-From: "Samuel Leathers" <samuel.leathers@iohk.io>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] linuxPackages.ply: add rsync to native build inputs
-Date: Wed, 25 Sep 2019 22:33:44 +0000
-Message-ID: <69439.patch.48c0062fe928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_011/100]_ocamlPackages.mdx:_disable_tests_for_OCaml_?= =?utf-8?q?=E2=89=A5_4.08?=
+Date: Wed, 25 Sep 2019 22:33:45 +0000
+Message-ID: <69439.patch.011dd72d6a79@nixpkgs.nixlore.dev>
 In-Reply-To: <69439@nixpkgs.nixlore.dev>
 References: <69439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/48c0062fe92852ae0a77c1355793f81c43f3c40e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/011dd72d6a792e1992e3b1166bee7e59b598b260
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Don’t strip for OCaml 4.04
 ---
- pkgs/os-specific/linux/ply/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/mdx/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
-index 24213cd2fb5a..42739e53fdac 100644
---- a/pkgs/os-specific/linux/ply/default.nix
-+++ b/pkgs/os-specific/linux/ply/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, p7zip }:
-+{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, p7zip, rsync }:
+diff --git a/pkgs/development/ocaml-modules/mdx/default.nix b/pkgs/development/ocaml-modules/mdx/default.nix
+index 29fee1b63184..0b43cf461e01 100644
+--- a/pkgs/development/ocaml-modules/mdx/default.nix
++++ b/pkgs/development/ocaml-modules/mdx/default.nix
+@@ -1,11 +1,9 @@
+-{ stdenv, fetchFromGitHub, buildDunePackage, astring, cmdliner, cppo, fmt, logs, ocaml-migrate-parsetree, ocaml_lwt, pandoc, re }:
++{ lib, fetchFromGitHub, buildDunePackage, ocaml, astring, cmdliner, cppo, fmt, logs, ocaml-migrate-parsetree, ocaml_lwt, pandoc, re }:
  
- assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "4.0";
+ buildDunePackage rec {
+   pname = "mdx";
+   version = "1.4.0";
  
-@@ -7,7 +7,7 @@ let
- in stdenv.mkDerivation {
-   pname = "ply";
-   inherit version;
--  nativeBuildInputs = [ autoreconfHook flex yacc p7zip ];
-+  nativeBuildInputs = [ autoreconfHook flex yacc p7zip rsync ];
- 
+-  minimumOCamlVersion = "4.05";
+-
    src = fetchFromGitHub {
-     owner = "iovisor";
+     owner = "realworldocaml";
+     repo = pname;
+@@ -15,14 +13,16 @@ buildDunePackage rec {
+ 
+   nativeBuildInputs = [ cppo ];
+   buildInputs = [ astring cmdliner fmt logs ocaml-migrate-parsetree re ];
+-  checkInputs = [ ocaml_lwt pandoc ];
++  checkInputs = lib.optionals doCheck [ ocaml_lwt pandoc ];
++
++  doCheck = !lib.versionAtLeast ocaml.version "4.08";
+ 
+-  doCheck = true;
++  dontStrip = lib.versions.majorMinor ocaml.version == "4.04";
+ 
+   meta = {
+     homepage = https://github.com/realworldocaml/mdx;
+     description = "Executable OCaml code blocks inside markdown files";
+-    license = stdenv.lib.licenses.isc;
+-    maintainers = [ stdenv.lib.maintainers.romildo ];
++    license = lib.licenses.isc;
++    maintainers = [ lib.maintainers.romildo ];
+   };
+ }
