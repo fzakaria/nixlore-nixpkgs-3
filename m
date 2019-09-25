@@ -1,65 +1,45 @@
-From: "lambdafu" <lambdafu@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustc has two versions of librand
-Date: Wed, 25 Sep 2019 19:41:22 +0000
-Message-ID: <69430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamspeak-client: fix stuck build
+Date: Wed, 25 Sep 2019 19:43:02 +0000
+Message-ID: <69431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69430
-X-GitHub-Login: lambdafu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69431
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to build a simple hello world example using the rand crate, I get the following error:
+###### Motivation for this change
 
-```
-error[E0464]: multiple matching crates for `rand`
- --> src/main.rs:1:1
-  |
-1 | extern crate rand;
-  | ^^^^^^^^^^^^^^^^^^
-  |
-  = note: candidates:
-          crate `rand`: /nix/store/jhraifz3073g9pxjzxamwv3m2k7lxr75-rustc-1.32.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librand-ed8b00ec44b9c80d.rlib
-          crate `rand`: /nix/store/jhraifz3073g9pxjzxamwv3m2k7lxr75-rustc-1.32.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librand-e5fd4dcd76ee47ca.rlib
+The `teamspeak-client` build gets stuck waiting for user input. When the installer gets executed via `echo -e 'q\ny' | sh -xe $src`, it displays the license to the user through `less`, which doesn't receive the `q` properly and stays alive.
 
-error[E0463]: can't find crate for `rand`
- --> src/main.rs:1:1
-  |
-1 | extern crate rand;
-  | ^^^^^^^^^^^^^^^^^^ can't find crate
+To not modify the installer the `less` command will be replaced by a script that only calls `cat` to output the license.
 
-error: aborting due to 2 previous errors
+~Shortly after pushing this I realized there was a `read` before the `less` command in the installer, so a missing `\n` was all it took to fix the build.~
 
-Some errors occurred: E0463, E0464.
-For more information about an error, try `rustc --explain E0463`.
-error: Could not compile `hello`.
+Turns out, the first try was the correct fix and using overlays while testing is a bad idea (need to figure out how to disable them temporarily).
 
-To learn more, run the command again with --verbose.
-```
+Fixes #69415
 
-This is the program:
-```
-extern crate rand;
+###### Things done
 
-use rand::Rng;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` (no depend pkgs)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-fn main() {
-    let mut rng = rand::thread_rng();
+###### Notify maintainers
 
-    for y in 1..25 {
-        for x in 1..80 {
-            let n1: u8 = rng.gen_range(0, 2);
-            if (n1 == 0) {
-                print!("\\");
-            } else {
-                print!("/");
-            }
-        }
-    print!("\n");
-    }
-}
-```
+cc @nathanielbaxter
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/69430
+GitHub: https://github.com/NixOS/nixpkgs/pull/69431
+base-commit: 99b12cfc0818892f74d2f7fe22b9f34b93014915
