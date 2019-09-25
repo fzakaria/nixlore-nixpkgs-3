@@ -1,36 +1,62 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] spandsp: Use multiple outputs to reduce closure size
-Date: Wed, 25 Sep 2019 19:05:05 +0000
-Message-ID: <69426.patch.9d35ea756e0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] SDL: Do not propagate -dev outputs at runtime
+Date: Wed, 25 Sep 2019 19:05:06 +0000
+Message-ID: <69426.patch.315a049f0b96@nixpkgs.nixlore.dev>
 In-Reply-To: <69426@nixpkgs.nixlore.dev>
 References: <69426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69426/commits/9d35ea756e0f3e16adc56d857f32cb42569bde29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69426/commits/315a049f0b96bfc990816fe192de4fe41ac0d5f2
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/spandsp/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/SDL/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/spandsp/default.nix b/pkgs/development/libraries/spandsp/default.nix
-index c2dc20cc3927..da73e5ab9315 100644
---- a/pkgs/development/libraries/spandsp/default.nix
-+++ b/pkgs/development/libraries/spandsp/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
-     url = "https://www.soft-switch.org/downloads/spandsp/spandsp-${version}.tar.gz";
-     sha256 = "0rclrkyspzk575v8fslzjpgp4y2s4x7xk3r55ycvpi4agv33l1fc";
-   };
--  buildInputs = [];
-+  outputs = [ "out" "dev" ];
-   propagatedBuildInputs = [audiofile libtiff];
-   meta = {
-     homepage = http://www.creytiv.com/baresip.html;
-@@ -18,4 +18,3 @@ stdenv.mkDerivation rec {
-     updateWalker = true;
-   };
- }
--
+diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
+index 610f1b768f24..61609a90dd02 100644
+--- a/pkgs/development/libraries/SDL/default.nix
++++ b/pkgs/development/libraries/SDL/default.nix
+@@ -13,6 +13,16 @@
+ 
+ with stdenv.lib;
+ 
++let
++  extraPropagatedBuildInputs = [ ]
++    ++ optionals x11Support [ libXext libICE libXrandr ]
++    ++ optionals openglSupport [ libGL libGLU ]
++    ++ optional alsaSupport alsaLib
++    ++ optional pulseaudioSupport libpulseaudio
++    ++ optional stdenv.isDarwin Cocoa;
++  rpath = makeLibraryPath extraPropagatedBuildInputs;
++in
++
+ stdenv.mkDerivation rec {
+   pname = "SDL";
+   version = "1.2.15";
+@@ -31,12 +41,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ]
+     ++ optional stdenv.isLinux libcap;
+ 
+-  propagatedBuildInputs = [ libiconv ]
+-    ++ optionals x11Support [ libXext libICE libXrandr ]
+-    ++ optionals openglSupport [ libGL libGLU ]
+-    ++ optional alsaSupport alsaLib
+-    ++ optional pulseaudioSupport libpulseaudio
+-    ++ optional stdenv.isDarwin Cocoa;
++  propagatedBuildInputs = [ libiconv ] ++ extraPropagatedBuildInputs;
+ 
+   buildInputs = [ ]
+     ++ optional (!stdenv.hostPlatform.isMinGW && alsaSupport) audiofile
+@@ -108,7 +113,7 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     for lib in $out/lib/*.so* ; do
+       if [[ -L "$lib" ]]; then
+-        patchelf --set-rpath "$(patchelf --print-rpath $lib):${makeLibraryPath propagatedBuildInputs}" "$lib"
++        patchelf --set-rpath "$(patchelf --print-rpath $lib):${rpath}" "$lib"
+       fi
+     done
+   '';
