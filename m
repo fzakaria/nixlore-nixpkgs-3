@@ -1,55 +1,39 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] pythonPackage.pycurl2: fix build
-Date: Wed, 25 Sep 2019 22:33:41 +0000
-Message-ID: <69439.patch.cc7c778bf143@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] maintainers: Add `davidtwco`
+Date: Wed, 25 Sep 2019 22:33:42 +0000
+Message-ID: <69439.patch.c8c6d91b22ac@nixpkgs.nixlore.dev>
 In-Reply-To: <69439@nixpkgs.nixlore.dev>
 References: <69439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/cc7c778bf143fd5651034d88bc5b9db7bba1e91b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/c8c6d91b22ac9e7ade783662d41111c0e55147d2
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pycurl2/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pycurl2/default.nix b/pkgs/development/python-modules/pycurl2/default.nix
-index 01428d41b7d2..478f4451cf7a 100644
---- a/pkgs/development/python-modules/pycurl2/default.nix
-+++ b/pkgs/development/python-modules/pycurl2/default.nix
-@@ -1,6 +1,4 @@
--{ stdenv
--, buildPythonPackage
--, fetchgit
-+{ lib, buildPythonPackage, fetchFromGitHub
- , isPy3k
- , simplejson
- , unittest2
-@@ -13,8 +11,9 @@ buildPythonPackage {
-   version = "7.20.0";
-   disabled = isPy3k;
- 
--  src = fetchgit {
--    url = "https://github.com/Lispython/pycurl.git";
-+  src = fetchFromGitHub {
-+    owner = "Lispython";
-+    repo = "pycurl";
-     rev = "0f00109950b883d680bd85dc6e8a9c731a7d0d13";
-     sha256 = "1qmw3cm93kxj94s71a8db9lwv2cxmr2wjv7kp1r8zildwdzhaw7j";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 058561eb624a..6ba7937211d2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1480,6 +1480,16 @@
+     github = "davidrusu";
+     name = "David Rusu";
    };
-@@ -22,9 +21,10 @@ buildPythonPackage {
-   # error: (6, "Couldn't resolve host 'h.wrttn.me'")
-   doCheck = false;
- 
--  buildInputs = [ pkgs.curl simplejson unittest2 nose ];
-+  nativeBuildInputs = [ pkgs.curl.dev ];
-+  buildInputs = [ simplejson unittest2 nose ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = https://pypi.python.org/pypi/pycurl2;
-     description = "A fork from original PycURL library that no maintained from 7.19.0";
-     license = licenses.mit;
++  davidtwco = {
++    email = "nix@david.davidtw.co";
++    github = "davidtwco";
++    githubId = 1295100;
++    name = "David Wood";
++    keys = [{
++      longkeyid = "rsa4096/0x01760B4F9F53F154";
++      fingerprint = "5B08 313C 6853 E5BF FA91  A817 0176 0B4F 9F53 F154";
++    }];
++  };
+   davorb = {
+     email = "davor@davor.se";
+     github = "davorb";
