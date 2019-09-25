@@ -1,35 +1,41 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kops_1_13: 1.13.0 -> 1.13.1
-Date: Wed, 25 Sep 2019 08:02:30 +0000
-Message-ID: <69407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kops_1_13: 1.13.0 -> 1.13.1
+Date: Wed, 25 Sep 2019 08:02:31 +0000
+Message-ID: <69407.patch.23db16c9efb2@nixpkgs.nixlore.dev>
+In-Reply-To: <69407@nixpkgs.nixlore.dev>
+References: <69407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69407/commits/23db16c9efb2f3514a5b860895916ea04524817b
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @zimbatm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69407
-base-commit: 2436c27541b2f52deea3a4c1691216a02152e729
+ pkgs/applications/networking/cluster/kops/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index c8b95baf2f39..f7336c346bb1 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -43,7 +43,7 @@ let
+           description = "Easiest way to get a production Kubernetes up and running";
+           homepage = https://github.com/kubernetes/kops;
+           license = licenses.asl20;
+-          maintainers = with maintainers; [offline zimbatm];
++          maintainers = with maintainers; [offline zimbatm kampka];
+           platforms = platforms.unix;
+         };
+       } // attrs';
+@@ -57,7 +57,7 @@ in rec {
+   };
+ 
+   kops_1_13 = mkKops {
+-    version = "1.13.0";
+-    sha256 = "04kbbg3gqzwzzzq1lmnpw2gqky3pfwfk7pc0laxv2yssk9wac5k1";
++    version = "1.13.1";
++    sha256 = "0knypbrpipxplgdg6r0r6ycsj7w46virmzwn5s4sdim0y8d2ppyb";
+   };
+ }
