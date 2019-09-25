@@ -1,19 +1,23 @@
-From: "thundergolfer" <thundergolfer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argo: 2.2.1 -> 2.3.0
-Date: Wed, 25 Sep 2019 03:53:35 +0000
-Message-ID: <69139.c534839769@nixpkgs.nixlore.dev>
-In-Reply-To: <69139@nixpkgs.nixlore.dev>
-References: <69139@nixpkgs.nixlore.dev>
+Subject: lightlocker: broken on second lock activation with systemd 243
+Date: Wed, 25 Sep 2019 04:14:02 +0000
+Message-ID: <69399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69139#issuecomment-534839769
-X-GitHub-Login: thundergolfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69399
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 No it ran `dep2nix`, and ran it on the correct branch. 
+**Describe the bug**
+There is an issue upstream https://github.com/the-cavalry/light-locker/issues/146.
+This makes desktop use for users of lightdm and lightlocker unusable.
+Currently Pantheon DE will mostly be affected as it's the default screenlocker.
 
-I've since discovered that bumping `colinmarc/hdfs` in the `Gopkg.toml` to the next commit, which no longer vendors deps, fixes the issue.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `light-locker-command -l` (do this twice)
 
-I'll stick up a PR on argoproj/argo for that, but don't know why this is happening.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69399
