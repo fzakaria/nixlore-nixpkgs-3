@@ -1,10 +1,12 @@
-From: "bjpbakker" <bjpbakker@users.noreply.github.com>
+From: "Bart Bakker" <bart@thesoftwarecraft.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia: blacklist i2c_nvidia_gpu
-Date: Wed, 25 Sep 2019 19:38:52 +0000
-Message-ID: <69429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia: blacklist i2c_nvidia_gpu
+Date: Wed, 25 Sep 2019 19:38:53 +0000
+Message-ID: <69429.patch.1be5ea31ee75@nixpkgs.nixlore.dev>
+In-Reply-To: <69429@nixpkgs.nixlore.dev>
+References: <69429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69429/commits/1be5ea31ee75495aaa18ca7af583879d86de4dde
 X-GitHub-Login: bjpbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Loading kernel module i2c_nvidia_gpu causes a long delay (timeout on
 udev-settle) on kernel 5.x.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69429
-base-commit: a28f136bdb445890a5a71da4409b1ddd3690d12d
+ nixos/modules/hardware/video/nvidia.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 3ab2afc97407..becd441d000e 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -203,7 +203,7 @@ in
+         KERNEL=="nvidia_uvm", RUN+="${pkgs.runtimeShell} -c 'mknod -m 666 /dev/nvidia-uvm c $(grep nvidia-uvm /proc/devices | cut -d \  -f 1) 0'"
+       '';
+ 
+-    boot.blacklistedKernelModules = [ "nouveau" "nvidiafb" ];
++    boot.blacklistedKernelModules = [ "nouveau" "nvidiafb" "i2c_nvidia_gpu" ];
+ 
+     services.acpid.enable = true;
+ 
