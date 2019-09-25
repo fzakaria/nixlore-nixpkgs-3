@@ -1,15 +1,17 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: 0.20.2 -> 1.0.0
-Date: Wed, 25 Sep 2019 18:29:14 +0000
-Message-ID: <69362.c535152286@nixpkgs.nixlore.dev>
-In-Reply-To: <69362@nixpkgs.nixlore.dev>
-References: <69362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-syntax: add vim plugin
+Date: Wed, 25 Sep 2019 18:30:24 +0000
+Message-ID: <69418.r293279328@nixpkgs.nixlore.dev>
+In-Reply-To: <69418@nixpkgs.nixlore.dev>
+References: <69418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69362#issuecomment-535152286
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69418#pullrequestreview-293279328
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nim
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
