@@ -1,36 +1,31 @@
-From: "dawidsowa" <dawidsowa@users.noreply.github.com>
+From: "dawidsowa" <49904992+dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] calibre: add feedparser to dependencies
-Date: Wed, 25 Sep 2019 22:20:42 +0000
-Message-ID: <69437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] calibre: add feedparser to dependencies
+Date: Wed, 25 Sep 2019 22:20:43 +0000
+Message-ID: <69437.patch.8b2497219270@nixpkgs.nixlore.dev>
+In-Reply-To: <69437@nixpkgs.nixlore.dev>
+References: <69437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69437/commits/8b24972192703b38a65452a62979e53af766736f
 X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Calibre needs feedparser to fetch news using rss.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69437
-base-commit: 672b0b940c05d254852b81d10101b1628fd20fba
+ pkgs/applications/misc/calibre/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index c82b00e66e80..a29c012da16b 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -41,7 +41,7 @@ mkDerivation rec {
+     poppler_utils libpng imagemagick libjpeg
+     fontconfig podofo qtbase chmlib icu sqlite libusb1 libmtp xdg_utils
+   ] ++ (with python2Packages; [
+-    apsw cssselect css-parser dateutil dnspython html5-parser lxml mechanize netifaces pillow
++    apsw cssselect css-parser dateutil dnspython feedparser html5-parser lxml mechanize netifaces pillow
+     python pyqt5_with_qtwebkit sip
+     regex msgpack beautifulsoup4
+     # the following are distributed with calibre, but we use upstream instead
