@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsStable: don't throw with incompatible kernels
-Date: Wed, 25 Sep 2019 07:38:48 +0000
-Message-ID: <69400.c534895117@nixpkgs.nixlore.dev>
-In-Reply-To: <69400@nixpkgs.nixlore.dev>
-References: <69400@nixpkgs.nixlore.dev>
+Subject: Re: nixos/dbus: snapper CLI fails because of failed dbus system-service discovery
+Date: Wed, 25 Sep 2019 07:39:00 +0000
+Message-ID: <69404.c534895200@nixpkgs.nixlore.dev>
+In-Reply-To: <69404@nixpkgs.nixlore.dev>
+References: <69404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69400#issuecomment-534895117
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69404#issuecomment-534895200
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have never used/enabled zfs. To reproduce it should be enough to remove zfs configuration, and set   `boot.kernelPackages = pkgs.linuxPackagesFor pkgs.linux_latest;` on a recent nixos-unstable (as long as linux_latest stands for linux 5.3)
+Also, in `/etc/dbus-1/session.conf` or `system.conf` do you see entries with `snapper` in it?
