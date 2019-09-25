@@ -1,33 +1,39 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Lohmeier" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.fints: add implicit setuptools dependency
-Date: Wed, 25 Sep 2019 09:11:24 +0000
-Message-ID: <69411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.fints: add implicit setuptools dependency
+Date: Wed, 25 Sep 2019 09:11:25 +0000
+Message-ID: <69411.patch.685ebc905f05@nixpkgs.nixlore.dev>
+In-Reply-To: <69411@nixpkgs.nixlore.dev>
+References: <69411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69411/commits/685ebc905f058243fbbc8ced40db1718868c22b9
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I've noticed the fints package uses modules from the setuptools package, which is not explicitly referenced in the setup.py.
-
-###### Things done
-Added setuptools to the propagatedBuildInputs.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69411
-base-commit: a82ae1470a0f49bcb26fd97afbbb09753e3146b5
+ pkgs/development/python-modules/fints/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/fints/default.nix b/pkgs/development/python-modules/fints/default.nix
+index f780c76fd6d5..a9867eac6181 100644
+--- a/pkgs/development/python-modules/fints/default.nix
++++ b/pkgs/development/python-modules/fints/default.nix
+@@ -4,6 +4,7 @@
+ , pytest
+ , requests
+ , sepaxml
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,7 +24,7 @@ buildPythonPackage rec {
+       --replace 'sepaxml==2.0.*' 'sepaxml~=2.0'
+   '';
+ 
+-  propagatedBuildInputs = [ requests mt-940 sepaxml bleach ];
++  propagatedBuildInputs = [ requests mt-940 sepaxml bleach setuptools ];
+ 
+   checkInputs = [ pytest ];
+ 
