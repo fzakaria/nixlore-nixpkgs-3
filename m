@@ -1,63 +1,26 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fflas-ffpack_1: remove
-Date: Wed, 25 Sep 2019 09:25:23 +0000
-Message-ID: <69412.patch.030d44f69347@nixpkgs.nixlore.dev>
-In-Reply-To: <69412@nixpkgs.nixlore.dev>
-References: <69412@nixpkgs.nixlore.dev>
+Subject: Re: nixos/dbus: snapper CLI fails because of failed dbus system-service discovery
+Date: Wed, 25 Sep 2019 09:28:53 +0000
+Message-ID: <69404.c534936385@nixpkgs.nixlore.dev>
+In-Reply-To: <69404@nixpkgs.nixlore.dev>
+References: <69404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69412/commits/030d44f6934767ffbb70e66cad06d6fd87f2dea0
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69404#issuecomment-534936385
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer used in nixpkgs, so we can clean it up.
----
- pkgs/development/libraries/fflas-ffpack/1.nix | 24 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 2 files changed, 25 deletions(-)
- delete mode 100644 pkgs/development/libraries/fflas-ffpack/1.nix
+> Also, in /etc/dbus-1/session.conf or system.conf do you see entries with snapper in it?
 
-diff --git a/pkgs/development/libraries/fflas-ffpack/1.nix b/pkgs/development/libraries/fflas-ffpack/1.nix
-deleted file mode 100644
-index 4a276db12c02..000000000000
---- a/pkgs/development/libraries/fflas-ffpack/1.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{stdenv, fetchurl, autoreconfHook, givaro_3_7, pkgconfig, openblas, gmpxx}:
--stdenv.mkDerivation rec {
--  pname = "fflas-ffpack";
--  version = "1.6.0";
--  src = fetchurl {
--    url = "http://linalg.org/fflas-ffpack-${version}.tar.gz";
--    sha256 = "02fr675278c65hfiy1chb903j4ix9i8yni1xc2g5nmsjcaf9vra9";
--  };
--  nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ givaro_3_7 openblas gmpxx];
--  configureFlags = [
--    "--with-blas=-lopenblas"
--    "--with-gmp=${gmpxx.dev}"
--    "--with-givaro=${givaro_3_7}"
--  ];
--  meta = {
--    inherit version;
--    description = ''Finite Field Linear Algebra Subroutines'';
--    license = stdenv.lib.licenses.lgpl21Plus;
--    maintainers = [stdenv.lib.maintainers.raskin];
--    platforms = stdenv.lib.platforms.linux;
--    homepage = https://linbox-team.github.io/fflas-ffpack/;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd3bc17f4f0b..2d1df5b66dde 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10715,7 +10715,6 @@ in
-     blas = if stdenv.isDarwin then blas else openblas;
-   };
- 
--  fflas-ffpack_1 = callPackage ../development/libraries/fflas-ffpack/1.nix {};
-   linbox = callPackage ../development/libraries/linbox {
-     # We need to use blas instead of openblas on darwin, see
-     # https://github.com/NixOS/nixpkgs/pull/45013 and
+Yes, when I inspect test everything looks OK:
+* ` /etc/dbus-1/session.conf` mentions snapper includes
+* even `/etc/dbus-1/system.d` contains the snapper file.
+
+> Perhaps try this commit 5e55f20? (in staging)
+
+Unfortunately that commit does not resolve the problem. The snapper test is still broken on staging (broken at HEAD de034181c95b6ee3e1b7086e724e0808df0728dc, for 5e55f20 testing is broken in general since it can't find `/dev/vda`).
+
+EDIT: cherry picking 5e55f20, to master does not resolve the problem either, still the same:
+`Failure (org.freedesktop.DBus.Error.Spawn.ServiceNotFound)`
