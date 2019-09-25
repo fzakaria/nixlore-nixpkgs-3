@@ -1,36 +1,40 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "Daniel Albert" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Cura update
-Date: Wed, 25 Sep 2019 20:59:02 +0000
-Message-ID: <69435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] curaengine: 4.2.1 -> 4.3.0
+Date: Wed, 25 Sep 2019 20:59:03 +0000
+Message-ID: <69435.patch.55e5c32425a4@nixpkgs.nixlore.dev>
+In-Reply-To: <69435@nixpkgs.nixlore.dev>
+References: <69435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69435/commits/55e5c32425a47d7e8c68b4f840efea230cbb60fa
 X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version 4.3.0 of the Cura slicer [has been released](https://ultimaker.com/learn/ultimaker-cura-4-3-available-now). This change updates the version available in the nixpkgs repo.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @abbradar @gebner
-
+See https://ultimaker.com/learn/ultimaker-cura-4-3-available-now for
+more info.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69435
-base-commit: 29fe84cac7eaedecd670847d775394b061064e00
+ pkgs/applications/misc/curaengine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
+index 3e4c77aafc6a..06c5d1585652 100644
+--- a/pkgs/applications/misc/curaengine/default.nix
++++ b/pkgs/applications/misc/curaengine/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "curaengine";
+-  version = "4.2.0";
++  version = "4.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Ultimaker";
+     repo = "CuraEngine";
+     rev = version;
+-    sha256 = "13hbzsx4fwrbwviyhh8z04gs9b0m8fjl8a31ci7gr2dfdmgjs6pd";
++    sha256 = "074qcaj1v2ri9wppx9lr066nlidkrsp9m1rrrk2hs2b61x0340ff";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
