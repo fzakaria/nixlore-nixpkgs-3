@@ -1,31 +1,37 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "hauleth" <hauleth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] calibre: add feedparser to deps
-Date: Wed, 25 Sep 2019 22:20:45 +0000
-Message-ID: <69437.patch.7251b36a52d8@nixpkgs.nixlore.dev>
-In-Reply-To: <69437@nixpkgs.nixlore.dev>
-References: <69437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update Erlang OTP to 22.1
+Date: Wed, 25 Sep 2019 22:26:21 +0000
+Message-ID: <69438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69437/commits/7251b36a52d8765671070005f0669e90a465ea07
-X-GitHub-Login: dawidsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69438
+X-GitHub-Login: hauleth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 9c31e44347a8..9701db3c0b79 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -47,7 +47,7 @@ mkDerivation rec {
-     poppler_utils libpng imagemagick libjpeg
-     fontconfig podofo qtbase chmlib icu sqlite libusb1 libmtp xdg_utils
-   ] ++ (with pypkgs; [
--    apsw cssselect css-parser dateutil dnspython feedparser html5-parser lxml mechanize netifaces pillow
-+    apsw cssselect css-parser dateutil dnspython feedparser html5-parser lxml markdown netifaces pillow
-     python pyqt5_with_qtwebkit sip
-     regex msgpack beautifulsoup4 html2text
-     # the following are distributed with calibre, but we use upstream instead
+Update version to newest Erlang release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @the-kenny @sjmackenzie @couchemar @gleber
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69438
+base-commit: 96ac71d680fe8d07e51fa979b0818b9aae06e1ec
