@@ -1,53 +1,15 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamspeak-client: fix stuck build
-Date: Wed, 25 Sep 2019 19:43:03 +0000
-Message-ID: <69431.patch.7ddc19ba8cb5@nixpkgs.nixlore.dev>
-In-Reply-To: <69431@nixpkgs.nixlore.dev>
-References: <69431@nixpkgs.nixlore.dev>
+Subject: Re: rustc has two versions of librand
+Date: Wed, 25 Sep 2019 19:48:37 +0000
+Message-ID: <69430.c535182926@nixpkgs.nixlore.dev>
+In-Reply-To: <69430@nixpkgs.nixlore.dev>
+References: <69430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69431/commits/7ddc19ba8cb57c5941827e0bd40d4418fb6d8d2c
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69430#issuecomment-535182926
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/teamspeak/client.nix    | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-index 3c532fa506a5..eaf9a8f47e51 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, makeWrapper, makeDesktopItem, zlib, glib, libpng, freetype, openssl
- , xorg, fontconfig, qtbase, qtwebengine, qtwebchannel, qtsvg, xkeyboard_config, alsaLib
--, libpulseaudio ? null, libredirect, quazip, less, which, unzip, llvmPackages
-+, libpulseaudio ? null, libredirect, quazip, which, unzip, llvmPackages, writeShellScriptBin
- }:
- 
- let
-@@ -26,6 +26,8 @@ let
-     categories = "Network";
-   };
- 
-+  fakeLess = writeShellScriptBin "less" "cat";
-+
- in
- 
- stdenv.mkDerivation rec {
-@@ -46,11 +48,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1bywmdj54glzd0kffvr27r84n4dsd0pskkbmh59mllbxvj0qwy7f";
-   };
- 
--  buildInputs = [ makeWrapper less which unzip ];
-+  nativeBuildInputs = [ makeWrapper fakeLess which unzip ];
- 
-   unpackPhase =
-     ''
--      echo -e 'q\ny' | sh -xe $src
-+      echo -e '\ny' | sh -xe $src
-       cd TeamSpeak*
-     '';
- 
+How does one reproduce this issue? Is this a problem with rustc in nixpkgs or with your Cargo project?
