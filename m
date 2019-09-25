@@ -1,54 +1,44 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_011/100]_ocamlPackages.mdx:_disable_tests_for_OCaml_?= =?utf-8?q?=E2=89=A5_4.08?=
-Date: Wed, 25 Sep 2019 22:33:45 +0000
-Message-ID: <69439.patch.011dd72d6a79@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_012/100]_ocamlPackages.printbox:_disable_tests_for_OCaml?= =?utf-8?q?_=E2=89=A5_4.08?=
+Date: Wed, 25 Sep 2019 22:33:46 +0000
+Message-ID: <69439.patch.59a07abdb2ce@nixpkgs.nixlore.dev>
 In-Reply-To: <69439@nixpkgs.nixlore.dev>
 References: <69439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/011dd72d6a792e1992e3b1166bee7e59b598b260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/59a07abdb2ce466d37c745e3daa19649e35c2f86
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don’t strip for OCaml 4.04
 ---
- pkgs/development/ocaml-modules/mdx/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/ocaml-modules/printbox/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mdx/default.nix b/pkgs/development/ocaml-modules/mdx/default.nix
-index 29fee1b63184..0b43cf461e01 100644
---- a/pkgs/development/ocaml-modules/mdx/default.nix
-+++ b/pkgs/development/ocaml-modules/mdx/default.nix
-@@ -1,11 +1,9 @@
--{ stdenv, fetchFromGitHub, buildDunePackage, astring, cmdliner, cppo, fmt, logs, ocaml-migrate-parsetree, ocaml_lwt, pandoc, re }:
-+{ lib, fetchFromGitHub, buildDunePackage, ocaml, astring, cmdliner, cppo, fmt, logs, ocaml-migrate-parsetree, ocaml_lwt, pandoc, re }:
+diff --git a/pkgs/development/ocaml-modules/printbox/default.nix b/pkgs/development/ocaml-modules/printbox/default.nix
+index b4b733ed7d84..50866e1d9691 100644
+--- a/pkgs/development/ocaml-modules/printbox/default.nix
++++ b/pkgs/development/ocaml-modules/printbox/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, buildDunePackage, mdx }:
++{ lib, fetchFromGitHub, buildDunePackage, ocaml, mdx }:
  
  buildDunePackage rec {
-   pname = "mdx";
-   version = "1.4.0";
+   pname = "printbox";
+@@ -13,14 +13,14 @@ buildDunePackage rec {
+     sha256 = "16nwwpp13hzlcm9xqfxc558afm3i5s802dkj69l9s2vp04lgms5n";
+   };
  
--  minimumOCamlVersion = "4.05";
--
-   src = fetchFromGitHub {
-     owner = "realworldocaml";
-     repo = pname;
-@@ -15,14 +13,16 @@ buildDunePackage rec {
- 
-   nativeBuildInputs = [ cppo ];
-   buildInputs = [ astring cmdliner fmt logs ocaml-migrate-parsetree re ];
--  checkInputs = [ ocaml_lwt pandoc ];
-+  checkInputs = lib.optionals doCheck [ ocaml_lwt pandoc ];
-+
-+  doCheck = !lib.versionAtLeast ocaml.version "4.08";
+-  checkInputs = [ mdx ];
++  checkInputs = lib.optional doCheck mdx;
  
 -  doCheck = true;
-+  dontStrip = lib.versions.majorMinor ocaml.version == "4.04";
++  doCheck = !lib.versionAtLeast ocaml.version "4.08";
  
    meta = {
-     homepage = https://github.com/realworldocaml/mdx;
-     description = "Executable OCaml code blocks inside markdown files";
+     homepage = https://github.com/c-cube/printbox/;
+     description = "Allows to print nested boxes, lists, arrays, tables in several formats";
 -    license = stdenv.lib.licenses.isc;
 -    maintainers = [ stdenv.lib.maintainers.romildo ];
 +    license = lib.licenses.isc;
