@@ -1,25 +1,37 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl-gui: init at 0.4
-Date: Wed, 25 Sep 2019 00:05:34 +0000
-Message-ID: <69343.c534794398@nixpkgs.nixlore.dev>
-In-Reply-To: <69343@nixpkgs.nixlore.dev>
-References: <69343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: 0.96.2 -> 0.99.2
+Date: Wed, 25 Sep 2019 00:14:36 +0000
+Message-ID: <69395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69343#issuecomment-534794398
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69395
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to run the program, add URLs to download, but when i hit start,
+###### Motivation for this change
 
-it "download latest youtube-dl" (should use packaged) and tries to download the videos. That fails.
+https://www.home-assistant.io/blog/2019/09/18/release-99/
 
-![Screenshot from 2019-09-25 02-00-35](https://user-images.githubusercontent.com/91113/65558901-c0f5af00-df38-11e9-8386-88b4a0f383ef.png)
+###### Things done
 
-![Screenshot from 2019-09-25 02-05-05](https://user-images.githubusercontent.com/91113/65558938-e84c7c00-df38-11e9-8b11-ce3142a16779.png)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-When i hit reload, the download begins sucessfully!
+###### Notify maintainers
 
-![Screenshot from 2019-09-25 02-08-50](https://user-images.githubusercontent.com/91113/65559106-98ba8000-df39-11e9-8834-211097408de9.png)
+cc @dotlambda
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69395
+base-commit: d8376c4cc758c201e12a2c34a0f24fd13a1870d8
