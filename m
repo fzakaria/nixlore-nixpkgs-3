@@ -1,15 +1,29 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio, wine, vkd3d: add faudio 19.10 and vkd3d 1.1 to wine
-Date: Wed, 25 Sep 2019 10:12:42 +0000
-Message-ID: <68952.c534953415@nixpkgs.nixlore.dev>
-In-Reply-To: <68952@nixpkgs.nixlore.dev>
-References: <68952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.xml2rfc: 2.18.0 -> 2.27.1 (and dependency updates)
+Date: Wed, 25 Sep 2019 10:49:02 +0000
+Message-ID: <68802.c534965334@nixpkgs.nixlore.dev>
+In-Reply-To: <68802@nixpkgs.nixlore.dev>
+References: <68802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68952#issuecomment-534953415
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68802#issuecomment-534965334
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg's meta checks worth to be fixed as well
+@globin Can you please explain your fix?
+```diff
+-  # ignore failing test cases
++  # excluded test needs the Ahem font
+   checkPhase = ''
+     runHook preCheck
+-    pytest -k 'not test_table_vertical_align and not test_text_overflow_ellipsis and not test_text_overflow_clip'
++    pytest -k 'not test_font_stretch'
+     runHook postCheck
+   '';
+
+```
+
+Are the other tests succeeding for you?
+On my machine `test_font_stretch` doesn't fail, but the others do.
