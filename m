@@ -1,37 +1,43 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_015/100]_ocamlPackages.camlp5:_7.08_=E2=86=92_7.10?=
-Date: Wed, 25 Sep 2019 22:33:49 +0000
-Message-ID: <69439.patch.0c0e63d211df@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] grpcui: 0.2.0 -> 0.2.1
+Date: Wed, 25 Sep 2019 22:33:50 +0000
+Message-ID: <69439.patch.39b4852972d9@nixpkgs.nixlore.dev>
 In-Reply-To: <69439@nixpkgs.nixlore.dev>
 References: <69439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/0c0e63d211dff458040ec40b357f12ef41d74bc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/39b4852972d959c0a4c61ace29e42cf4c0b9bdde
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/camlp5/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/grpcui/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-index 19432843218c..4dd216713251 100644
---- a/pkgs/development/tools/ocaml/camlp5/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp5/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/networking/grpcui/default.nix b/pkgs/tools/networking/grpcui/default.nix
+index b256b5b37d93..58e698ed7081 100644
+--- a/pkgs/tools/networking/grpcui/default.nix
++++ b/pkgs/tools/networking/grpcui/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation {
+ buildGoModule rec {
+   pname = "grpcui";
+-  version = "0.2.0";
++  version = "0.2.1";
  
--  name = "camlp5-7.08";
-+  name = "camlp5-7.10";
- 
-   src = fetchzip {
--    url = "https://github.com/camlp5/camlp5/archive/rel708.tar.gz";
--    sha256 = "0b39bvr1aa7kzjhbyycmvcrwil2yjbxc84cb43zfzahx4p2aqr76";
-+    url = "https://github.com/camlp5/camlp5/archive/rel710.tar.gz";
-+    sha256 = "1a1lgsc8350afdwmsznsys7m0c0cks4nw6irqz2f92g8g4vkk9b7";
+   src = fetchFromGitHub {
+     owner = "fullstorydev";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0h4xpyd6phj3svjzxh6nd98ym81x4a2v6jxcnqj4psjinwd4p3md";
++    sha256 = "0dcah6bamjqyp9354qrd1cykdr5k5l93hh7qcy5b4nkag9531gl0";
    };
+-  
+-  modSha256 = "1hsq2gfhscl4wvld346xrp018sb1g3xvga3d8chlbgw93rmhhszb";
++
++  modSha256 = "1yq8484cjxad72nqsrim3zppr8hmn7dc6f8rgkw8fg952lqy5jjb";
  
-   buildInputs = [ ocaml ];
+   meta = with lib; {
+     description = "An interactive web UI for gRPC, along the lines of postman";
