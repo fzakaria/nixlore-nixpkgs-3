@@ -1,17 +1,37 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/dbus: snapper CLI fails because of failed dbus system-service discovery
-Date: Wed, 25 Sep 2019 20:45:10 +0000
-Message-ID: <69404.c535213213@nixpkgs.nixlore.dev>
-In-Reply-To: <69404@nixpkgs.nixlore.dev>
-References: <69404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbus: set datadir again
+Date: Wed, 25 Sep 2019 20:48:13 +0000
+Message-ID: <69434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69404#issuecomment-535213213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69434
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, after reading dbus source code and how it looks through directories... Pretty sure this was used so we always use the configs at `/etc` even if they're legacy, and I think for `system-services` it doesn't use `XDG_DATA_DIRS`? The embedded configs already include those legacy configs, so probably why it didn't appear immediately broken.
+Fixes #69404
 
-I think I'll just revert that, any other intricacy I won't have the time to help ATM.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69434
+base-commit: 99b12cfc0818892f74d2f7fe22b9f34b93014915
