@@ -1,17 +1,15 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KiCad 5 Simulator Fails to run
-Date: Tue, 24 Sep 2019 14:11:44 +0000
-Message-ID: <63798.c534577254@nixpkgs.nixlore.dev>
-In-Reply-To: <63798@nixpkgs.nixlore.dev>
-References: <63798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add intel-compute-runtime / Intel NEO driver stack
+Date: Wed, 25 Sep 2019 09:00:21 +0000
+Message-ID: <63705.c534925102@nixpkgs.nixlore.dev>
+In-Reply-To: <63705@nixpkgs.nixlore.dev>
+References: <63705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63798#issuecomment-534577254
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63705#issuecomment-534925102
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a bit of testing. If the wrapper adjusts the LD_LIBRARY_PATH to include libngspice, the SPICE GUI opens, but running a simulation immediately crashes kicad again:
-`wrapProgram "$out/bin/kicad" "''${gappsWrapperArgs[@]}" --prefix LD_LIBRARY_PATH : "${libngspice}/lib"`
-There is nothing obvious I can find in the strace output, so I'm not sure what exactly is breaking there.
+I'm really excited to see this in nixpkgs! Is there anything stopping this from getting merged?
