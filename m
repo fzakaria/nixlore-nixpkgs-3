@@ -1,26 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/dbus: snapper CLI fails because of failed dbus system-service discovery
-Date: Wed, 25 Sep 2019 09:28:53 +0000
-Message-ID: <69404.c534936385@nixpkgs.nixlore.dev>
-In-Reply-To: <69404@nixpkgs.nixlore.dev>
-References: <69404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fflas-ffpack: disable all avx versions by default
+Date: Wed, 25 Sep 2019 09:38:01 +0000
+Message-ID: <69412.c534939918@nixpkgs.nixlore.dev>
+In-Reply-To: <69412@nixpkgs.nixlore.dev>
+References: <69412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69404#issuecomment-534936385
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69412#issuecomment-534939918
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, in /etc/dbus-1/session.conf or system.conf do you see entries with snapper in it?
-
-Yes, when I inspect test everything looks OK:
-* ` /etc/dbus-1/session.conf` mentions snapper includes
-* even `/etc/dbus-1/system.d` contains the snapper file.
-
-> Perhaps try this commit 5e55f20? (in staging)
-
-Unfortunately that commit does not resolve the problem. The snapper test is still broken on staging (broken at HEAD de034181c95b6ee3e1b7086e724e0808df0728dc, for 5e55f20 testing is broken in general since it can't find `/dev/vda`).
-
-EDIT: cherry picking 5e55f20, to master does not resolve the problem either, still the same:
-`Failure (org.freedesktop.DBus.Error.Spawn.ServiceNotFound)`
+@7c6f434c should we remove `fflas-ffpack_1` that you added in 9cb0a7b33d00ac26509a709d947a02efcb781919? There is no current use of it in nixpkgs, you probably added it in some old attempt to get sage running right?
