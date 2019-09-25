@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
-Date: Wed, 25 Sep 2019 08:23:14 +0000
-Message-ID: <67232.c534910771@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2019 09:16:46 +0000
+Message-ID: <67232.c534931683@nixpkgs.nixlore.dev>
 In-Reply-To: <67232@nixpkgs.nixlore.dev>
 References: <67232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#issuecomment-534910771
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#issuecomment-534931683
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz what happens if you run this as `sudo systemd-nspawn -bD /var/lib/machines/nixos` ?  If this works then I'm happy merging this as is. As the bug that seems to be stopping us is an upstream systemd issue; not something that is inherently wrong with the image
+@arianvp This will work (already tried it) but the attached documentation is misleading. Since we're not targeting 19.09 anymore this seems fine to me but we have to ensure we fix the documentation if this isn't fixed in systemd before 20.03.
