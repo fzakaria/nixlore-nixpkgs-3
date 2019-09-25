@@ -1,31 +1,38 @@
 From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] nixos/network: replace deprecated DHCP=both by DHCP=yes
-Date: Wed, 25 Sep 2019 22:34:22 +0000
-Message-ID: <69439.patch.a0a3675bdf20@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] all-packages: fix libcanberra-gtk{2,3}
+Date: Wed, 25 Sep 2019 22:34:23 +0000
+Message-ID: <69439.patch.ee49498004c1@nixpkgs.nixlore.dev>
 In-Reply-To: <69439@nixpkgs.nixlore.dev>
 References: <69439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/a0a3675bdf2065a8305020f30dc157138bdfe4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/ee49498004c133b09dc08843b250a8038a6981f2
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/network-interfaces-systemd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 34e270667151..7c6604922cf7 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -12,7 +12,7 @@ let
-     i.ipv4.addresses
-     ++ optionals cfg.enableIPv6 i.ipv6.addresses;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 336408961b67..ace21c49295d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11637,11 +11637,11 @@ in
+   libcanberra = callPackage ../development/libraries/libcanberra {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+-  libcanberra-gtk3 = pkgs.libcanberra.override {
+-    gtk = gtk3.override { x11Support = true; };
++  libcanberra-gtk2 = pkgs.libcanberra.override {
++    gtk = gtk2-x11;
+   };
+-  libcanberra-gtk2 = pkgs.libcanberra-gtk3.override {
+-    gtk = gtk2.override { gdktarget = "x11"; };
++  libcanberra-gtk3 = pkgs.libcanberra.override {
++    gtk = gtk3-x11;
+   };
  
--  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "both" else "no";
-+  dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "yes" else "no";
- 
-   slaves =
-     concatLists (map (bond: bond.interfaces) (attrValues cfg.bonds))
+   libcanberra_kde = if (config.kde_runtime.libcanberraWithoutGTK or true)
