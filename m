@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk: 2.2.401 -> 2.2.402
-Date: Wed, 25 Sep 2019 08:04:01 +0000
-Message-ID: <69391.c534903698@nixpkgs.nixlore.dev>
-In-Reply-To: <69391@nixpkgs.nixlore.dev>
-References: <69391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert systemd interface version to 2 [19.09 backport]
+Date: Wed, 25 Sep 2019 08:08:58 +0000
+Message-ID: <69267.merged.1569398938@nixpkgs.nixlore.dev>
+In-Reply-To: <69267@nixpkgs.nixlore.dev>
+References: <69267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69391#issuecomment-534903698
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69267
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did `fsharp41` and `msbuild` failed before?
+Merged into release-19.09 as d95875231140e0996f6f9637a0fb7727cfea3af2.
