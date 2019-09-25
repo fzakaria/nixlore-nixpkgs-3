@@ -1,29 +1,27 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/orangefs: init at 2.9.7, add modules and test
-Date: Wed, 25 Sep 2019 13:06:28 +0000
-Message-ID: <67591.rc328109929@nixpkgs.nixlore.dev>
-In-Reply-To: <67591.rc327438722@nixpkgs.nixlore.dev>
-References: <67591@nixpkgs.nixlore.dev> <67591.rc327438722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] targetcli: 2.1.fb49 -> 2.1.51
+Date: Wed, 25 Sep 2019 14:07:14 +0000
+Message-ID: <67749.rc328143557@nixpkgs.nixlore.dev>
+In-Reply-To: <67749.rc327443884@nixpkgs.nixlore.dev>
+References: <67749@nixpkgs.nixlore.dev> <67749.rc327443884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#discussion_r328109929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67749#discussion_r328143557
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/orangefs/client.nix b/nixos/modules/services/network-filesystems/orangefs/client.nix
-> @@ -0,0 +1,103 @@
+> diff --git a/nixos/tests/iscsi.nix b/nixos/tests/iscsi.nix
+> @@ -0,0 +1,94 @@
 > [...]
-> +      requires = [ "network-online.target" ];
-> +      after = [ "network-online.target" ];
+> +    $server->succeed("targetcli iscsi/${targetName}/tpg1/acls/ create ${initiatorName}");
 > +
-> +      # Let service settle after network is online
-> +      # and before mounts are done.
-> +      # Otherwise client daemon may hang.
-> +      preStart = "sleep 1";
-> +      postStart = "sleep 1";
+> +    $server->succeed("targetcli iscsi/${targetName}/tpg1/luns create storage_object=/backstores/fileio/image1");
+> +    $server->succeed("targetcli iscsi/${targetName}/tpg1/luns create storage_object=/backstores/block/image2");
+> +
+> +    # Check client login
+> +    $client->waitForUnit("multi-user.target");
+> +    $client->succeed("iscsistart -i ${initiatorName} -t ${targetName} -g 1 -a server");
 
-Calling the client core directly may solve the problem and remove the internal startup delay.
-
-The service creates a unix datagram socket. Is there a way to track that with systemd?
+Thanks that seems to work.
