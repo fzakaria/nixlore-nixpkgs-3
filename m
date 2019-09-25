@@ -1,28 +1,30 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: FreeCAD segmentation fault
-Date: Fri, 20 Sep 2019 00:05:04 +0000
-Message-ID: <42790.c533352699@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2019 22:08:05 +0000
+Message-ID: <42790.c535242494@nixpkgs.nixlore.dev>
 In-Reply-To: <42790@nixpkgs.nixlore.dev>
 References: <42790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42790#issuecomment-533352699
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42790#issuecomment-535242494
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This seems like it maybe just a nixos build issue... it's not reproducible on manjaro 0.18.3 build
+
 ```
-OS: NixOS 19.09.git.3b071913413M (Loris)
+OS: Manjaro Linux
 Word size of OS: 64-bit
 Word size of FreeCAD: 64-bit
-Version: 0.18.Unknown
+Version: 0.18.16131 (Git)
 Build type: Release
-Python version: 3.7.4
-Qt version: 5.12.3
+Branch: makepkg
+Hash: 3129ae4296e40ed20e7b3d460b86e6969acbe1c3
+Python version: 3.7.3
+Qt version: 5.13.0
 Coin version: 4.0.0a
 OCC version: 7.3.0
-Locale: English/Singapore (en_SG)
+Locale: English/United States (en_US)
 ```
-
-I see that the version shows as `0.18.Unknown` but it is in fact `0.18.3`. I'll take a look at fixing the version detection later.
