@@ -1,29 +1,24 @@
-From: "mtetreault" <mtetreault@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breeze-plymouth: allow usage of custom logo
-Date: Wed, 25 Sep 2019 17:55:38 +0000
-Message-ID: <69357.rc328260133@nixpkgs.nixlore.dev>
-In-Reply-To: <69357.rc328114117@nixpkgs.nixlore.dev>
-References: <69357@nixpkgs.nixlore.dev> <69357.rc328114117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Emacs: Package updates
+Date: Wed, 25 Sep 2019 18:09:19 +0000
+Message-ID: <69212.c535143851@nixpkgs.nixlore.dev>
+In-Reply-To: <69212@nixpkgs.nixlore.dev>
+References: <69212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69357#discussion_r328260133
-X-GitHub-Login: mtetreault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69212#issuecomment-535143851
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
-> @@ -8,37 +8,41 @@
-> [...]
->    patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
-> -  cmakeFlags = lib.optionals nixosBranding [
-> -    "-DDISTRO_NAME=${nixosName}"
-> -    "-DDISTRO_VERSION=${nixosVersion}"
-> +  cmakeFlags = [
-> +    "-DDISTRO_NAME=${osName}"
-> +    "-DDISTRO_VERSION=${osVersion}"
->      "-DDISTRO_LOGO=${logoName}"
+This seems to have broken several packages due to several errors such as this:
+```
+error: No space left on device
+```
 
-I could set the default logoName to plasma and override it to nixos innixos/modules/system/boot/plymouth.nix
+Example of broken packages:
+- `cmake-mode`
+- `erlang`
 
-What do you think?
+Just search for `No space left on device`. I would suggest reverting this change until they are updated or update again if it is quick.
