@@ -1,44 +1,30 @@
-From: "Riley Inman" <rileyminman@gmail.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] iosevka: Merge node dependencies into nodePackages
-Date: Wed, 25 Sep 2019 22:33:56 +0000
-Message-ID: <69439.patch.64accf2edf17@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] nixos/zabbixServer: move pid file from default (/tmp) to /run/zabbix to avoid issues with PrivateTmp=true
+Date: Wed, 25 Sep 2019 22:33:57 +0000
+Message-ID: <69439.patch.32a38d50bb2c@nixpkgs.nixlore.dev>
 In-Reply-To: <69439@nixpkgs.nixlore.dev>
 References: <69439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/64accf2edf17efc6854792524557edc4f0f59b5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/32a38d50bb2c70358b2ccef901c174b93b5d4372
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/iosevka/default.nix           |   20 +-
- pkgs/data/fonts/iosevka/generate.sh           |   10 -
- .../fonts/iosevka/node-packages-generated.nix | 3761 -----------------
- pkgs/data/fonts/iosevka/node-packages.json    |    3 -
- pkgs/data/fonts/iosevka/node-packages.nix     |   17 -
- pkgs/data/fonts/iosevka/package.json          |   26 +
- .../node-packages/node-packages-v10.json      |    1 +
- .../node-packages/node-packages-v10.nix       | 1869 ++++++--
- .../node-packages/node-packages-v12.nix       |   20 +-
- 9 files changed, 1468 insertions(+), 4259 deletions(-)
- delete mode 100755 pkgs/data/fonts/iosevka/generate.sh
- delete mode 100644 pkgs/data/fonts/iosevka/node-packages-generated.nix
- delete mode 100644 pkgs/data/fonts/iosevka/node-packages.json
- delete mode 100644 pkgs/data/fonts/iosevka/node-packages.nix
- create mode 100644 pkgs/data/fonts/iosevka/package.json
+ nixos/modules/services/monitoring/zabbix-server.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-[nixlore: this patch is 278167 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-diff --git a/pkgs/data/fonts/iosevka/generate.sh b/pkgs/data/fonts/iosevka/generate.sh
-diff --git a/pkgs/data/fonts/iosevka/node-packages-generated.nix b/pkgs/data/fonts/iosevka/node-packages-generated.nix
-diff --git a/pkgs/data/fonts/iosevka/node-packages.json b/pkgs/data/fonts/iosevka/node-packages.json
-diff --git a/pkgs/data/fonts/iosevka/node-packages.nix b/pkgs/data/fonts/iosevka/node-packages.nix
-diff --git a/pkgs/data/fonts/iosevka/package.json b/pkgs/data/fonts/iosevka/package.json
-diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
-diff --git a/pkgs/development/node-packages/node-packages-v12.nix b/pkgs/development/node-packages/node-packages-v12.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/64accf2edf17efc6854792524557edc4f0f59b5f.patch
+diff --git a/nixos/modules/services/monitoring/zabbix-server.nix b/nixos/modules/services/monitoring/zabbix-server.nix
+index 4b4049ed360e..e9f1590760a4 100644
+--- a/nixos/modules/services/monitoring/zabbix-server.nix
++++ b/nixos/modules/services/monitoring/zabbix-server.nix
+@@ -30,6 +30,7 @@ let
+     DBUser = ${cfg.database.user}
+     ${optionalString (cfg.database.passwordFile != null) "Include ${passwordFile}"}
+     ${optionalString (mysqlLocal && cfg.database.socket != null) "DBSocket = ${cfg.database.socket}"}
++    PidFile = ${runtimeDir}/zabbix_server.pid
+     SocketDir = ${runtimeDir}
+     FpingLocation = /run/wrappers/bin/fping
+     ${optionalString (cfg.modules != {}) "LoadModulePath = ${moduleEnv}/lib"}
