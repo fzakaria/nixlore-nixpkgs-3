@@ -1,13 +1,13 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/fancontrol: init
-Date: Wed, 25 Sep 2019 15:28:23 +0000
-Message-ID: <69398.rc328191035@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2019 15:41:25 +0000
+Message-ID: <69398.rc328197962@nixpkgs.nixlore.dev>
 In-Reply-To: <69398.rc328184950@nixpkgs.nixlore.dev>
 References: <69398@nixpkgs.nixlore.dev> <69398.rc328184950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69398#discussion_r328191035
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69398#discussion_r328197962
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  options.hardware.fancontrol = {
 > +    enable = mkEnableOption "fancontrol (requires fancontrol.config)";
 
-i don't usually read the actual module but use nixos.org/nixos/options.html, it doesn't seem obvious to me in that context, neither is the error when not providing a config
+Once you look under nixos.org/nixos/options.html for `hardware.fancontrol` you will see two options. To me that would be obvious(?) but it is also OK to leave the hint there.
