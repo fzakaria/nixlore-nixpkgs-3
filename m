@@ -1,43 +1,56 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: Make machinectl work with NixOS
-Date: Wed, 25 Sep 2019 16:29:37 +0000
-Message-ID: <69422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: Make machinectl work with NixOS
+Date: Wed, 25 Sep 2019 16:29:38 +0000
+Message-ID: <69422.patch.7058b0ad1242@nixpkgs.nixlore.dev>
+In-Reply-To: <69422@nixpkgs.nixlore.dev>
+References: <69422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69422/commits/7058b0ad124279cce4ff28e627c59afac87f0dec
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Images generated with nixos-install will be supported by machinectl
 problem is that systemd-nspawn's private usersns feature clashes
 with DynamicUser and RuntimeDirectory features, which causes NixOS
 images to not boot. There is an upstream issue for this
 https://github.com/systemd/systemd/issues/13622
-
-Fixing this by running nspawn images without the user namespaces flag enabled
-by default. People can still opt in to it manually by setting `PrivateUsers=yes` in their `.nspawn` file
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @fpletz @flokli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69422
-base-commit: d4212d66a8c793413bdb317a3af5f70f10c1f60c
+ nixos/modules/system/boot/systemd-nspawn.nix | 24 ++++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd-nspawn.nix b/nixos/modules/system/boot/systemd-nspawn.nix
+index db6e06b41072..3ddd45b13482 100644
+--- a/nixos/modules/system/boot/systemd-nspawn.nix
++++ b/nixos/modules/system/boot/systemd-nspawn.nix
+@@ -113,11 +113,21 @@ in {
+   config =
+     let
+       units = mapAttrs' (n: v: let nspawnFile = "${n}.nspawn"; in nameValuePair nspawnFile (instanceToUnit nspawnFile v)) cfg;
+-    in mkIf (cfg != {}) {
+-
+-      environment.etc."systemd/nspawn".source = generateUnits "nspawn" units [] [];
+-
+-      systemd.targets.multi-user.wants = [ "machines.target" ];
+-  };
+-
++    in 
++      mkMerge [
++        (mkIf (cfg != {}) { 
++          environment.etc."systemd/nspawn".source = mkIf (cfg != {}) (generateUnits "nspawn" units [] []);
++        })
++        {
++          systemd.targets.multi-user.wants = [ "machines.target" ];
++
++          # Workaround for https://github.com/NixOS/nixpkgs/pull/67232#issuecomment-531315437 and https://github.com/systemd/systemd/issues/13622
++          # Once systemd fixes this upstream, we can re-enable -U
++          systemd.services."systemd-nspawn@".serviceConfig.ExecStart = [ 
++            ""  # deliberately empty. signals systemd to override the ExecStart
++            # Only difference between upstream is that we do not pass the -U flag
++            "${pkgs.systemd}/bin/systemd-nspawn --quiet --keep-unit --boot --link-journal=try-guest --network-veth --settings=override --machine=%i"
++          ];
++        }
++      ];
+ }
