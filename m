@@ -1,34 +1,77 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solo-python: init at 0.0.15
-Date: Wed, 25 Sep 2019 20:29:24 +0000
-Message-ID: <69433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solo-python: init at 0.0.15
+Date: Wed, 25 Sep 2019 20:29:25 +0000
+Message-ID: <69433.patch.7a5edf07bddb@nixpkgs.nixlore.dev>
+In-Reply-To: <69433@nixpkgs.nixlore.dev>
+References: <69433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69433/commits/7a5edf07bddb6e5d3087397af1b0dd134d7d91a3
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Support for solokeys U2F tokens
-
-###### Motivation for this change
-I got one of these tokens and wanted to tinker around with it. Unfortunately, their tool was not part of nixpkgs yet.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69433
-base-commit: ccc06a7e01bfd9a59a56c2303202bf48e6385f17
+ .../python-modules/solo-python/default.nix    | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/solo-python/default.nix
+
+diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
+new file mode 100644
+index 000000000000..7b2b578eed8c
+--- /dev/null
++++ b/pkgs/development/python-modules/solo-python/default.nix
+@@ -0,0 +1,37 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, click, ecdsa, fido2, intelhex, pyserial, pyusb, requests}:
++
++ buildPythonPackage rec {
++  pname = "solo-python";
++  version = "0.0.15";
++  format = "flit";
++
++  src = fetchFromGitHub {
++    owner = "solokeys";
++    repo = pname;
++    rev = version;
++    sha256 = "14na9s65hxzx141bdv0j7rx1wi3cv85jzpdivsq1rwp6hdhiazr1";
++  };
++
++  # TODO: remove ASAP
++  patchPhase = ''
++    substituteInPlace pyproject.toml --replace "fido2 == 0.7.0" "fido2 >= 0.7.0"
++  '';
++
++  propagatedBuildInputs = [
++    click
++    ecdsa
++    fido2
++    intelhex
++    pyserial
++    pyusb
++    requests
++  ];
++
++  meta = with lib; {
++    description = "Python tool and library for SoloKeys";
++    homepage = "https://github.com/solokeys/solo-python";
++    maintainers = with maintainers; [ wucke13 ];
++    license = with licenses; [ asl20 mit ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7f0a597d22b4..4478b4e39dbf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6036,6 +6036,8 @@ in {
+ 
+   yarl = callPackage ../development/python-modules/yarl { };
+ 
++  solo-python = disabledIf (! pythonAtLeast "3.6") (callPackage ../development/python-modules/solo-python { });
++
+   suseapi = callPackage ../development/python-modules/suseapi { };
+ 
+   typed-ast = callPackage ../development/python-modules/typed-ast { };
