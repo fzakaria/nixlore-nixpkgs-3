@@ -1,19 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: 0.20.2 -> 1.0.0
-Date: Wed, 25 Sep 2019 02:24:29 +0000
-Message-ID: <69362.r292799521@nixpkgs.nixlore.dev>
-In-Reply-To: <69362@nixpkgs.nixlore.dev>
-References: <69362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gajim: add missing setuptools dependency
+Date: Wed, 25 Sep 2019 02:26:42 +0000
+Message-ID: <69366.r292799949@nixpkgs.nixlore.dev>
+In-Reply-To: <69366@nixpkgs.nixlore.dev>
+References: <69366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69362#pullrequestreview-292799521
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69366#pullrequestreview-292799949
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks fine, my only comment is that I think Nimble should be build seperately (99c24c5c71215559b0ae67bf411be408928cd7a0), but thats another issue ( #67878).
+`nix-review` passes on NixOS
+diff LGTM
+executables seem to work
+leaf package
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+only criticism is that all of the commands seem to be double wrapped:
+```
+$ la ./results/gajim/bin/
+..gajim-history-manager-wrapped-wrapped  .gajim-history-manager-wrapped  gajim
+..gajim-remote-wrapped-wrapped           .gajim-remote-wrapped           gajim-history-manager
+..gajim-wrapped-wrapped                  .gajim-wrapped                  gajim-remote
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
