@@ -1,112 +1,68 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] hyperv-daemons: fix binary location to stop error log spam
-Date: Wed, 25 Sep 2019 22:34:12 +0000
-Message-ID: <69439.patch.a5872e8bde58@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_039/100]_ocamlformat:_0.8_=E2=86=92_0.11.0?=
+Date: Wed, 25 Sep 2019 22:34:13 +0000
+Message-ID: <69439.patch.9c427a0c1e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <69439@nixpkgs.nixlore.dev>
 References: <69439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/a5872e8bde58efe529357260a083933fcac6ac39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69439/commits/9c427a0c1e5b0384fe02919c96bc3d3199cbd93e
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/hyperv-daemons/default.nix          | 37 +++++++++++--------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+ .../tools/ocaml/ocamlformat/default.nix       | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hyperv-daemons/default.nix b/pkgs/os-specific/linux/hyperv-daemons/default.nix
-index a209f1ab4bb9..1a111a295a42 100644
---- a/pkgs/os-specific/linux/hyperv-daemons/default.nix
-+++ b/pkgs/os-specific/linux/hyperv-daemons/default.nix
-@@ -1,7 +1,10 @@
--{ stdenv, lib, python, kernel, makeWrapper, writeText }:
-+{ stdenv, lib, python, kernel, makeWrapper, writeText
-+, gawk, iproute }:
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+index 694f4b6e89a0..4eb1cc858ad0 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+@@ -1,35 +1,33 @@
+-{ stdenv, fetchFromGitHub, ocamlPackages }:
++{ lib, fetchFromGitHub, ocamlPackages }:
  
- let
--  daemons = stdenv.mkDerivation {
-+  libexec = "libexec/hypervkvpd";
-+
-+  daemons = stdenv.mkDerivation rec {
-     pname = "hyperv-daemons-bin";
-     inherit (kernel) src version;
+ with ocamlPackages; buildDunePackage rec {
+   pname = "ocamlformat";
+-  version = "0.8";
++  version = "0.11.0";
  
-@@ -10,10 +13,15 @@ let
-     # as of 4.9 compilation will fail due to -Werror=format-security
-     hardeningDisable = [ "format" ];
+-  minimumOCamlVersion = "4.05";
++  minimumOCamlVersion = "4.06";
  
--    preConfigure = ''
-+    postPatch = ''
-       cd tools/hv
-+      substituteInPlace hv_kvp_daemon.c \
-+        --replace /usr/libexec/hypervkvpd/ $out/${libexec}/
-     '';
- 
-+    # We don't actually need the hv_get_{dhcp,dns}_info scripts on NixOS in
-+    # their current incarnation but with them in place, we stop the spam of
-+    # errors in the log.
-     installPhase = ''
-       runHook preInstall
- 
-@@ -21,7 +29,9 @@ let
-         install -Dm755 hv_''${f}_daemon -t $out/bin
-       done
- 
--      install -Dm755 hv_get_dns_info.sh lsvmbus -t $out/bin
-+      install -Dm755 lsvmbus             $out/bin/lsvmbus
-+      install -Dm755 hv_get_dhcp_info.sh $out/${libexec}/hv_get_dhcp_info
-+      install -Dm755 hv_get_dns_info.sh  $out/${libexec}/hv_get_dns_info
- 
-       # I don't know why this isn't being handled automatically by fixupPhase
-       substituteInPlace $out/bin/lsvmbus \
-@@ -31,8 +41,8 @@ let
-     '';
- 
-     postFixup = ''
--      # kvp needs to be able to find the script(s)
--      wrapProgram $out/bin/hv_kvp_daemon --prefix PATH : $out/bin
-+      wrapProgram $out/bin/hv_kvp_daemon \
-+        --prefix PATH : $out/bin:${lib.makeBinPath [ gawk iproute ]}
-     '';
+   src = fetchFromGitHub {
+     owner = "ocaml-ppx";
+     repo = pname;
+     rev = version;
+-    sha256 = "1i7rsbs00p43362yv7z7dw0qsnv7vjf630qk676qvfg7kg422w6j";
++    sha256 = "0zvjn71jd4d3znnpgh0yphb2w8ggs457b6bl6cg1fmpdgxnds6yx";
    };
  
-@@ -56,24 +66,19 @@ let
+   buildInputs = [
+-    base
+     cmdliner
+     fpath
+     ocaml-migrate-parsetree
++    odoc
++    re
+     stdio
++    uuseg
++    uutf
+   ];
  
- in stdenv.mkDerivation {
-   pname = "hyperv-daemons";
+-  configurePhase = ''
+-    patchShebangs tools/gen_version.sh
+-    tools/gen_version.sh src/Version.ml version
+-  '';
 -
-   inherit (kernel) version;
- 
-   # we just stick the bins into out as well as it requires "out"
-   outputs = [ "bin" "lib" "out" ];
- 
--  phases = [ "installPhase" ];
--
-   buildInputs = [ daemons ];
- 
--  installPhase = ''
-+  buildCommand = ''
-     system=$lib/lib/systemd/system
- 
--    mkdir -p $system
--
--    cp ${service "fcopy" "file copy (FCOPY)" "hv_fcopy" } $system/hv-fcopy.service
--    cp ${service "kvp"   "key-value pair (KVP)"     ""  } $system/hv-kvp.service
--    cp ${service "vss"   "volume shadow copy (VSS)" ""  } $system/hv-vss.service
-+    install -Dm444 ${service "fcopy" "file copy (FCOPY)" "hv_fcopy" } $system/hv-fcopy.service
-+    install -Dm444 ${service "kvp"   "key-value pair (KVP)"     ""  } $system/hv-kvp.service
-+    install -Dm444 ${service "vss"   "volume shadow copy (VSS)" ""  } $system/hv-vss.service
- 
-     cat > $system/hyperv-daemons.target <<EOF
-     [Unit]
-@@ -102,7 +107,7 @@ in stdenv.mkDerivation {
-       Microsoft calls their guest agents "Integration Services" which is why
-       we use that name here.
-     '';
--    homepage = https://kernel.org;
-+    homepage = "https://kernel.org";
-     maintainers = with maintainers; [ peterhoeg ];
-     platforms = kernel.meta.platforms;
+   meta = {
+     inherit (src.meta) homepage;
+     description = "Auto-formatter for OCaml code";
+-    maintainers = [ stdenv.lib.maintainers.Zimmi48 ];
+-    license = stdenv.lib.licenses.mit;
++    maintainers = [ lib.maintainers.Zimmi48 ];
++    license = lib.licenses.mit;
    };
+ }
