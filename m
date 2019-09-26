@@ -1,39 +1,49 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [19.03] signal-desktop: 1.27.2 -> 1.27.3 (backport)
-Date: Thu, 26 Sep 2019 18:09:18 +0000
-Message-ID: <69565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] signal-desktop: Document the build "expiration"
+Date: Thu, 26 Sep 2019 18:09:19 +0000
+Message-ID: <69565.patch.47729d027e08@nixpkgs.nixlore.dev>
+In-Reply-To: <69565@nixpkgs.nixlore.dev>
+References: <69565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69565/commits/47729d027e08f0414b1b7b2c56f986733fc20442
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reason: Avoid an expired (unusable) release in the stable release
-(Signal-Desktop releases expire after 90 days).
+This adds a comment why it's important to always backport any updates as
+suggested in #68232. I've als included a few more details to document
+the behaviour.
 
-**Note: This will be the last backport for 19.03.
-The build will expire on `Tue Dec 24 21:29:17 UTC 2019`.**
+Sources:
+- Default build lifetime [0]
+- asar - Electron Archive [1]
 
-###### Things done
+[0]: https://github.com/signalapp/Signal-Desktop/blob/d3d2b0ec529ffd5ad74deb17831005a1acacc949/Gruntfile.js#L222
+[1]: https://github.com/electron/asar
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 5d1abc68e7b1025e90f993711319aa3058ac70d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69565
-base-commit: ebdc4419310d2c6fe901ed7c7355a344b87dadeb
+ .../instant-messengers/signal-desktop/default.nix         | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index cfd1ef043525..d002d33bc5bd 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -58,7 +58,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "signal-desktop-${version}";
+-  version = "1.27.2";
++  version = "1.27.2"; # Please backport all updates to the stable channel.
++  # All releases have a limited lifetime and "expire" 90 days after the release.
++  # When releases "expire" the application becomes unusable until an update is
++  # applied. The expiration date for the current release can be extracted with:
++  # $ grep -a "^{\"buildExpiration" "${signal-desktop}/libexec/resources/app.asar"
++  # (Alternatively we could try to patch the asar archive, but that requires a
++  # few additional steps and might not be the best idea.)
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
