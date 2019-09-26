@@ -1,30 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solo-python: init at 0.0.15
-Date: Thu, 26 Sep 2019 00:23:31 +0000
-Message-ID: <69433.rc328391544@nixpkgs.nixlore.dev>
-In-Reply-To: <69433.patch.7a5edf07bddb@nixpkgs.nixlore.dev>
-References: <69433@nixpkgs.nixlore.dev> <69433.patch.7a5edf07bddb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl-gui: init at 0.4
+Date: Thu, 26 Sep 2019 00:30:51 +0000
+Message-ID: <69343.c535277211@nixpkgs.nixlore.dev>
+In-Reply-To: <69343@nixpkgs.nixlore.dev>
+References: <69343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69433#discussion_r328391544
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69343#issuecomment-535277211
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  # Try "nix_run_setup --help" for help.
-> +  #
-> +  # Error: No such command "test".
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Python tool and library for SoloKeys";
-> +    homepage = https://github.com/solokeys/solo-python;
+The best solution would be an upstream solution to disable automatic updates at buildtime since we want always our packaged version. I will create an issue there.
 
-RFC 45
-```suggestion
-    homepage = "https://github.com/solokeys/solo-python";
-```
+I think this state is usable and can be merged. It can later be improved.
+
+Thanks for your work!
