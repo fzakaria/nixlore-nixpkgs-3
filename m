@@ -1,35 +1,37 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jormungandr: 0.5.0 -> 0.5.2
-Date: Thu, 26 Sep 2019 16:50:30 +0000
-Message-ID: <69553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jormungandr: 0.5.0 -> 0.5.1
+Date: Thu, 26 Sep 2019 16:50:31 +0000
+Message-ID: <69553.patch.8da4f1ac883f@nixpkgs.nixlore.dev>
+In-Reply-To: <69553@nixpkgs.nixlore.dev>
+References: <69553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69553/commits/8da4f1ac883fa0be670194b5771a447b05d82875
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/input-output-hk/jormungandr/compare/v0.5.0..v0.5.2
-
-#### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69553
-base-commit: b8ff7bc092315cc2950837b5844a2b3b1688c754
+ pkgs/applications/blockchains/jormungandr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/jormungandr/default.nix b/pkgs/applications/blockchains/jormungandr/default.nix
+index bde73ec16c8d..4a6cc4c254db 100644
+--- a/pkgs/applications/blockchains/jormungandr/default.nix
++++ b/pkgs/applications/blockchains/jormungandr/default.nix
+@@ -10,12 +10,12 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jormungandr";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src = fetchgit {
+     url = "https://github.com/input-output-hk/${pname}";
+     rev = "v${version}";
+-    sha256 = "19jqnja4mxyfgg79m4ak4815wjxvkg6qn04gk21c15xl3i8b4zf6";
++    sha256 = "1zdy0yymsipk0a5kcjnkpnzllnx27xvd6331a4w231azj5x1gif2";
+     fetchSubmodules = true;
+   };
+ 
