@@ -1,45 +1,125 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.virtualboxGuestAdditions: apply mp-r0drv-linux.c patch
-Date: Thu, 26 Sep 2019 10:03:37 +0000
-Message-ID: <69500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.virtualboxGuestAdditions: apply mp-r0drv-linux.c patch
+Date: Thu, 26 Sep 2019 10:03:38 +0000
+Message-ID: <69500.patch.61f0f8d607af@nixpkgs.nixlore.dev>
+In-Reply-To: <69500@nixpkgs.nixlore.dev>
+References: <69500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69500/commits/61f0f8d607af1ab00d2f07eedd5893f7c2b98815
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These don't use a the virtualbox sources, but an iso as `src`, and we need
+These don't use a the virtualbox sources, but an iso as src, and we need
 to add the kernel 5.3 patch aswell.
 
 As for some reason the source files are present on the .iso with Windows
-Line endings (sic!), call `dos2unix` first.
+Line endings (sic!), call dos2unix first.
 
-Unfortunately, we can't use the same `kernel-5.3-fix.patch` as `virtualbox`
+Unfortunately, we can't use the same kernel-5.3-fix.patch as virtualbox
 itself, as some files are missing and paths are different.
-
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/65689.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @wkral @ambrop72
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69500
-base-commit: 3702a4b833db1d76fa4e4e9979b6812624ef83aa
+ .../virtualbox/guest-additions/default.nix    | 14 ++++--
+ .../guest-additions/kernel-5.3-fix.patch      | 50 +++++++++++++++++++
+ 2 files changed, 59 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/applications/virtualization/virtualbox/guest-additions/kernel-5.3-fix.patch
+
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+index 08b6fa63e84c..e20fbf73190e 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, lib, patchelf, cdrkit, kernel, which, makeWrapper
+-, zlib, xorg, dbus, virtualbox }:
++, zlib, xorg, dbus, virtualbox, dos2unix }:
+ 
+ let
+   version = virtualbox.version;
+@@ -32,9 +32,6 @@ in stdenv.mkDerivation {
+   KERN_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+   KERN_INCL = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/source/include";
+ 
+-  # If you add a patch you probably need this.
+-  #patchFlags = [ "-p1" "-d" "install/src/vboxguest-${version}" ];
+-
+   hardeningDisable = [ "pic" ];
+ 
+   NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration";
+@@ -42,11 +39,18 @@ in stdenv.mkDerivation {
+   nativeBuildInputs = [ patchelf makeWrapper ];
+   buildInputs = [ cdrkit ] ++ kernel.moduleBuildDependencies;
+ 
+-  postPatch = ''
++
++  prePatch = ''
+     substituteInPlace src/vboxguest-${version}/vboxvideo/vbox_ttm.c \
+       --replace "<ttm/" "<drm/ttm/"
++    ${dos2unix}/bin/dos2unix src/vboxguest-${version}/vboxguest/r0drv/linux/mp-r0drv-linux.c
+   '';
+ 
++  patchFlags = [ "-p1" "-d" "src/vboxguest-${version}" ];
++  # Kernel 5.3 fix, should be fixed with VirtualBox 6.0.14
++  # https://www.virtualbox.org/ticket/18911
++  patches = [ ./kernel-5.3-fix.patch ];
++
+   unpackPhase = ''
+     ${if stdenv.hostPlatform.system == "i686-linux" || stdenv.hostPlatform.system == "x86_64-linux" then ''
+         isoinfo -J -i $src -x /VBoxLinuxAdditions.run > ./VBoxLinuxAdditions.run
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/kernel-5.3-fix.patch b/pkgs/applications/virtualization/virtualbox/guest-additions/kernel-5.3-fix.patch
+new file mode 100644
+index 000000000000..0bdd9ec10563
+--- /dev/null
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/kernel-5.3-fix.patch
+@@ -0,0 +1,50 @@
++--- a/vboxguest/r0drv/linux/mp-r0drv-linux.c
+++++ a/vboxguest/r0drv/linux/mp-r0drv-linux.c
++@@ -283,12 +283,15 @@
++     if (RTCpuSetCount(&OnlineSet) > 1)
++     {
++         /* Fire the function on all other CPUs without waiting for completion. */
++-# if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 27)
+++# if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 3, 0)
+++        smp_call_function(rtmpLinuxAllWrapper, &Args, 0 /* wait */);
+++# elif LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 27)
++         int rc = smp_call_function(rtmpLinuxAllWrapper, &Args, 0 /* wait */);
+++        Assert(!rc); NOREF(rc);
++ # else
++         int rc = smp_call_function(rtmpLinuxAllWrapper, &Args, 0 /* retry */, 0 /* wait */);
++-# endif
++         Assert(!rc); NOREF(rc);
+++# endif
++     }
++ #endif
++
++@@ -326,7 +329,6 @@
++ {
++ #ifdef CONFIG_SMP
++     IPRT_LINUX_SAVE_EFL_AC();
++-    int rc;
++     RTMPARGS Args;
++
++     RTTHREADPREEMPTSTATE PreemptState = RTTHREADPREEMPTSTATE_INITIALIZER;
++@@ -337,14 +339,17 @@
++     Args.cHits = 0;
++
++     RTThreadPreemptDisable(&PreemptState);
++-# if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 27)
++-    rc = smp_call_function(rtmpLinuxWrapper, &Args, 1 /* wait */);
+++# if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 3, 0)
+++    smp_call_function(rtmpLinuxWrapper, &Args, 1 /* wait */);
+++# elif LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 27)
+++    int rc = smp_call_function(rtmpLinuxWrapper, &Args, 1 /* wait */);
+++    Assert(rc == 0); NOREF(rc);
++ # else /* older kernels */
++-    rc = smp_call_function(rtmpLinuxWrapper, &Args, 0 /* retry */, 1 /* wait */);
+++    int rc = smp_call_function(rtmpLinuxWrapper, &Args, 0 /* retry */, 1 /* wait */);
+++    Assert(rc == 0); NOREF(rc);
++ # endif /* older kernels */
++     RTThreadPreemptRestore(&PreemptState);
++
++-    Assert(rc == 0); NOREF(rc);
++     IPRT_LINUX_RESTORE_EFL_AC();
++ #else
++     RT_NOREF(pfnWorker, pvUser1, pvUser2);
