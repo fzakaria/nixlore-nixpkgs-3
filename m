@@ -1,65 +1,34 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.flit: fix tests
-Date: Thu, 26 Sep 2019 15:57:59 +0000
-Message-ID: <69546.patch.ab368f9d95a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python: fix flit setup hook
+Date: Thu, 26 Sep 2019 15:58:00 +0000
+Message-ID: <69546.patch.acfcec992a4d@nixpkgs.nixlore.dev>
 In-Reply-To: <69546@nixpkgs.nixlore.dev>
 References: <69546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69546/commits/ab368f9d95a91e6ac231ccfd46f4027adfdbc882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69546/commits/acfcec992a4dc16a060eca83858a9fb94377bd86
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flit/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/interpreters/python/hooks/flit-build-hook.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flit/default.nix b/pkgs/development/python-modules/flit/default.nix
-index 64decd9c41c8..22bba39ff010 100644
---- a/pkgs/development/python-modules/flit/default.nix
-+++ b/pkgs/development/python-modules/flit/default.nix
-@@ -7,7 +7,7 @@
- , requests_download
- , zipfile36
- , pythonOlder
--, pytest
-+, pytest_4
- , testpath
- , responses
- , pytoml
-@@ -21,17 +21,17 @@
- buildPythonPackage rec {
-   pname = "flit";
-   version = "1.3";
-+  disabled = !isPy3k;
+diff --git a/pkgs/development/interpreters/python/hooks/flit-build-hook.sh b/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
+index faa3f6e3075f..48295dc36430 100644
+--- a/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
+@@ -3,9 +3,9 @@ echo "Sourcing flit-build-hook"
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "6f6f0fb83c51ffa3a150fa41b5ac118df9ea4a87c2c06dff4ebf9adbe7b52b36";
-   };
- 
--  disabled = !isPy3k;
-   propagatedBuildInputs = [ docutils requests requests_download pytoml ]
-     ++ lib.optional (pythonOlder "3.6") zipfile36;
- 
--  checkInputs = [ pytest testpath responses ];
-+  checkInputs = [ pytest_4 testpath responses ];
- 
-   # Disable test that needs some ini file.
-   # Disable test that wants hg
-@@ -39,10 +39,10 @@ buildPythonPackage rec {
-     HOME=$(mktemp -d) pytest -k "not test_invalid_classifier and not test_build_sdist"
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "A simple packaging tool for simple packages";
-     homepage = https://github.com/takluyver/flit;
--    license = lib.licenses.bsd3;
--    maintainers = [ lib.maintainers.fridh ];
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.fridh ];
-   };
+ flitBuildPhase () {
+     echo "Executing flitBuildPhase"
+-    preBuild
++    runHook preBuild
+     @pythonInterpreter@ -m flit build --format wheel
+-    postBuild
++    runHook postBuild
+     echo "Finished executing flitBuildPhase"
  }
+ 
