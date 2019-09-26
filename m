@@ -1,15 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-cash: use wrapQtApp
-Date: Thu, 26 Sep 2019 14:35:31 +0000
-Message-ID: <69533.c535532674@nixpkgs.nixlore.dev>
-In-Reply-To: <69533@nixpkgs.nixlore.dev>
-References: <69533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclib: 20190226 -> 20190909
+Date: Thu, 26 Sep 2019 14:36:28 +0000
+Message-ID: <69519.r293772396@nixpkgs.nixlore.dev>
+In-Reply-To: <69519@nixpkgs.nixlore.dev>
+References: <69519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69533#issuecomment-535532674
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69519#pullrequestreview-293772396
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 055810902dd941a90fba5cf5317518d5798afd7a
+Changes requested.
+
+Need to look into the sage interface issue.
