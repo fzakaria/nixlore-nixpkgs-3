@@ -1,27 +1,37 @@
-From: "regadas" <regadas@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sbt: 1.2.8 -> 1.3.2
-Date: Thu, 26 Sep 2019 08:48:27 +0000
-Message-ID: <69327.rc328503362@nixpkgs.nixlore.dev>
-In-Reply-To: <69327.rc327408390@nixpkgs.nixlore.dev>
-References: <69327@nixpkgs.nixlore.dev> <69327.rc327408390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lsd2dsl: init at 0.4.1
+Date: Thu, 26 Sep 2019 08:49:26 +0000
+Message-ID: <69487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327#discussion_r328503362
-X-GitHub-Login: regadas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69487
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-> @@ -2,15 +2,15 @@
-> [...]
->    src = fetchurl {
->      urls = [
->        "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${pname}-${version}.tgz"
->        "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
->        "https://cocl.us/sbt-${version}.tgz"
->      ];
-> -    sha256 = "0n7yghnb1q3lyjpv721znvslk5lwib7y84mxwz66yv8p84jj3fcv";
-> +    sha256 = "1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b";
+###### Motivation for this change
 
-I'll have a better look at this later ... looks like smth else might be broken?
+**[lsd2dsl](https://rcebits.com/lsd2dsl/)** is a decompiler for ABBYY Lingvo’s proprietary dictionaries.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```sh
+$ nix path-info -Sh /nix/store/4cqj9g0hpm1q0kkjyzg8ll6nnjsqbza8-lsd2dsl-0.4.1/
+/nix/store/4cqj9g0hpm1q0kkjyzg8ll6nnjsqbza8-lsd2dsl-0.4.1	 543.6M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69487
+base-commit: 954220b34171114e616be2cc7eb33c3119a92922
