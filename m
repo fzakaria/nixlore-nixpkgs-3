@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/common-config: enable INET_{TCP,UDP,RAW}_DIAG and INET_DIAG_DESTROY
-Date: Thu, 26 Sep 2019 07:50:55 +0000
-Message-ID: <69388.merged.1569484255@nixpkgs.nixlore.dev>
-In-Reply-To: <69388@nixpkgs.nixlore.dev>
-References: <69388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sbt: 1.2.8 -> 1.3.2
+Date: Thu, 26 Sep 2019 07:54:37 +0000
+Message-ID: <69327.c535386055@nixpkgs.nixlore.dev>
+In-Reply-To: <69327@nixpkgs.nixlore.dev>
+References: <69327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327#issuecomment-535386055
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 827f8a33f70a3927ce152a186c1053d7e539b7c6.
+@GrahamcOfBorg build sbt
