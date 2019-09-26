@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tks: init at 1.0.32
-Date: Thu, 26 Sep 2019 13:38:23 +0000
-Message-ID: <69341.rc328617631@nixpkgs.nixlore.dev>
-In-Reply-To: <69341.rc327578437@nixpkgs.nixlore.dev>
-References: <69341@nixpkgs.nixlore.dev> <69341.rc327578437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck: 2019.06.17.01 -> 2019.09.12.01
+Date: Thu, 26 Sep 2019 13:38:57 +0000
+Message-ID: <69508.merged.1569505137@nixpkgs.nixlore.dev>
+In-Reply-To: <69508@nixpkgs.nixlore.dev>
+References: <69508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69341#discussion_r328617631
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69508
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/tks/default.nix b/pkgs/applications/office/tks/default.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +    url = "https://debian.catalyst.net.nz/catalyst/dists/stable/catalyst/binary-amd64/tks_${version}_all.deb";
-> +    sha256 = "b4e288fd1068adbe0cbef12e0a916df20a785d90f7773e862b3c9f3b9528afb6";
-> +  };
-> +
-> +  nativeBuildInputs = [ dpkg makeWrapper ];
-> +  buildInputs = [ perlEnv ];
-> +
-> +  unpackPhase = "dpkg-deb -x ${src} .";
-
-Sources: https://github.com/shoptime/tks
+Merged into master as 8a6c8f904f52e19db01f017929aa782aa546981d.
