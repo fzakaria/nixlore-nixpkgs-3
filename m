@@ -1,99 +1,58 @@
-From: "Jason Miller" <jcmiller@pdtpartners.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tensorflow: bugfix for bazel settings (intel mkl, dnnl)
-Date: Thu, 26 Sep 2019 05:27:29 +0000
-Message-ID: <69454.patch.4a4b44803cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <69454@nixpkgs.nixlore.dev>
-References: <69454@nixpkgs.nixlore.dev>
+Subject: Gtk2 themes don't work in KDE unless gtk2 package is installed explicitly
+Date: Thu, 26 Sep 2019 05:39:11 +0000
+Message-ID: <69455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69454/commits/4a4b44803cdc5c1bd4458d77aec71cb9e374d837
-X-GitHub-Login: jmillerpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69455
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tensorflow/1/default.nix | 8 +++++++-
- pkgs/development/python-modules/tensorflow/2/default.nix | 8 +++++++-
- 2 files changed, 14 insertions(+), 2 deletions(-)
+**Describe the bug**
+After update to nixos-unstable Gtk2 themes that use pixbuf engine (breeze-gtk, adwaiita) don't work in KDE unless gtk2 package is installed explicitly.
 
-diff --git a/pkgs/development/python-modules/tensorflow/1/default.nix b/pkgs/development/python-modules/tensorflow/1/default.nix
-index 78843c612ee1..1b7c338d2a12 100644
---- a/pkgs/development/python-modules/tensorflow/1/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/1/default.nix
-@@ -18,6 +18,7 @@
- # it would also make the default tensorflow package unfree. See
- # https://groups.google.com/a/tensorflow.org/forum/#!topic/developers/iRCt5m4qUz0
- , cudaSupport ? false, nvidia_x11 ? null, cudatoolkit ? null, cudnn ? null, nccl ? null
-+, mklSupport ? false, mkl ? null
- # XLA without CUDA is broken
- , xlaSupport ? cudaSupport
- # Default from ./configure script
-@@ -36,6 +37,8 @@ assert cudaSupport -> nvidia_x11 != null
- # unsupported combination
- assert ! (stdenv.isDarwin && cudaSupport);
- 
-+assert mklSupport -> mkl != null;
-+
- let
-   withTensorboard = pythonOlder "3.6";
- 
-@@ -167,6 +170,8 @@ let
-       cudatoolkit
-       cudnn
-       nvidia_x11
-+    ] ++ lib.optionals mklSupport [
-+      mkl
-     ] ++ lib.optionals stdenv.isDarwin [
-       Foundation
-       Security
-@@ -284,7 +289,8 @@ let
-     ];
-     bazelBuildFlags = [
-       "--config=opt" # optimize using the flags set in the configure phase
--    ];
-+    ]
-+    ++ lib.optionals (mklSupport) [ "--config=mkl" ];
- 
-     bazelTarget = "//tensorflow/tools/pip_package:build_pip_package //tensorflow/tools/lib_package:libtensorflow";
- 
-diff --git a/pkgs/development/python-modules/tensorflow/2/default.nix b/pkgs/development/python-modules/tensorflow/2/default.nix
-index 294303230847..2867308f9c43 100644
---- a/pkgs/development/python-modules/tensorflow/2/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/2/default.nix
-@@ -18,6 +18,7 @@
- # it would also make the default tensorflow package unfree. See
- # https://groups.google.com/a/tensorflow.org/forum/#!topic/developers/iRCt5m4qUz0
- , cudaSupport ? false, nvidia_x11 ? null, cudatoolkit ? null, cudnn ? null, nccl ? null
-+, mklSupport ? false, mkl ? null
- # XLA without CUDA is broken
- , xlaSupport ? cudaSupport
- # Default from ./configure script
-@@ -36,6 +37,8 @@ assert cudaSupport -> nvidia_x11 != null
- # unsupported combination
- assert ! (stdenv.isDarwin && cudaSupport);
- 
-+assert mklSupport -> mkl != null;
-+
- let
-   withTensorboard = pythonOlder "3.6";
- 
-@@ -163,6 +166,8 @@ let
-       cudatoolkit
-       cudnn
-       nvidia_x11
-+    ] ++ lib.optionals mklSupport [
-+      mkl
-     ] ++ lib.optionals stdenv.isDarwin [
-       Foundation
-       Security
-@@ -278,7 +283,8 @@ let
-     ];
-     bazelBuildFlags = [
-       "--config=opt" # optimize using the flags set in the configure phase
--    ];
-+    ]
-+    ++ lib.optionals (mklSupport) [ "--config=mkl" ];
- 
-     bazelTarget = "//tensorflow/tools/pip_package:build_pip_package //tensorflow/tools/lib_package:libtensorflow";
- 
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install gtk2 theme that uses pixbuf engine. I tried both breeze-gtk and adwaitta
+2. Select installed theme as gtk2 theme. I tried both KDE's GTK application style module and lxappearance
+3. Selected theme is not working. Instead default motif-like theme  is used.
+4. When running lxappearance from console we can see warnings like
+```
+(lxappearance:17802): Gtk-WARNING **: 08:18:34.629: Unable to locate theme engine in module_path: "pixmap",
+```
+
+**Expected behavior**
+Gtk2 themes should work correctly.
+
+**Screenshots**
+![Screenshot_20190926_082529](https://user-images.githubusercontent.com/321946/65660513-9a6a6d80-e037-11e9-9abf-0848fbba9a7c.png)
+
+![Screenshot_20190926_082629](https://user-images.githubusercontent.com/321946/65660535-a8b88980-e037-11e9-98ae-734dca12a3a0.png)
+
+**Additional context**
+Explicit installation of `gtk2` package solves this issue. 
+Issue was not present in nixos-19.03pre version until recent update to nixos-unstable.
+
+**Metadata**
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.3.0, NixOS, 20.03pre193829.f0fec244ca3 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-20.03pre193829.f0fec244ca3"`
+ - channels(alapshin): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - gtk2
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69455
