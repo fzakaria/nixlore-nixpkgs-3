@@ -1,28 +1,42 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 1.4.2 -> 1.4.3
-Date: Thu, 26 Sep 2019 17:48:00 +0000
-Message-ID: <69556.r293896169@nixpkgs.nixlore.dev>
-In-Reply-To: <69556@nixpkgs.nixlore.dev>
-References: <69556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flyway: 5.2.4 -> 6.1.0
+Date: Thu, 26 Sep 2019 17:50:08 +0000
+Message-ID: <69561.r293897400@nixpkgs.nixlore.dev>
+In-Reply-To: <69561@nixpkgs.nixlore.dev>
+References: <69561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69556#pullrequestreview-293896169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69561#pullrequestreview-293897400
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-executables seems to work
-
+don't merge, regression:
 ```
-[16 built, 269 copied (1014.3 MiB), 187.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/69556
-7 package were build:
-discover flatpak flatpak-builder gnome-builder gnome3.gnome-software xdg-desktop-portal xdg-desktop-portal-gtk
-```
+# master
+$ ./result/bin/flyway --help
+... usage statement ...
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+# PR
+$ ./results/flyway/bin/flyway --help
+Exception in thread "main" java.lang.NoClassDefFoundError: org/fusesource/jansi/AnsiConsole
+        at org.flywaydb.commandline.ColorizedConsoleLog.install(ColorizedConsoleLog.java:32)
+        at org.flywaydb.commandline.ConsoleLogCreator.createLogger(ConsoleLogCreator.java:45)
+        at org.flywaydb.core.api.logging.LogFactory.getLog(LogFactory.java:80)
+        at org.flywaydb.core.internal.util.ClassUtils.<clinit>(ClassUtils.java:35)
+        at org.flywaydb.core.internal.util.FeatureDetector.isSlf4jAvailable(FeatureDetector.java:91)
+        at org.flywaydb.core.internal.logging.LogCreatorFactory.getLogCreator(LogCreatorFactory.java:39)
+        at org.flywaydb.core.api.logging.LogFactory.getLog(LogFactory.java:77)
+        at org.flywaydb.core.internal.util.FeatureDetector.<clinit>(FeatureDetector.java:25)
+        at org.flywaydb.core.internal.logging.LogCreatorFactory.getLogCreator(LogCreatorFactory.java:35)
+        at org.flywaydb.core.api.logging.LogFactory.getLog(LogFactory.java:77)
+        at org.flywaydb.commandline.Main.initLogging(Main.java:59)
+        at org.flywaydb.commandline.Main.main(Main.java:69)
+Caused by: java.lang.ClassNotFoundException: org.fusesource.jansi.AnsiConsole
+        at java.net.URLClassLoader.findClass(URLClassLoader.java:382)
+        at java.lang.ClassLoader.loadClass(ClassLoader.java:424)
+        at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:349)
+        at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
+        ... 12 more
+```
