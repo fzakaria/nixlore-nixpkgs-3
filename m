@@ -1,15 +1,22 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] signal-desktop: 1.27.2 -> 1.27.3 (backport)
-Date: Thu, 26 Sep 2019 22:02:12 +0000
-Message-ID: <69586.merged.1569535332@nixpkgs.nixlore.dev>
-In-Reply-To: <69586@nixpkgs.nixlore.dev>
-References: <69586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkacat: 1.4.0 -> 1.5.0
+Date: Thu, 26 Sep 2019 22:06:38 +0000
+Message-ID: <69589.r294030004@nixpkgs.nixlore.dev>
+In-Reply-To: <69589@nixpkgs.nixlore.dev>
+References: <69589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69586
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69589#pullrequestreview-294030004
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as bf949a8e80ebff6e25c757ff17df90023ecd739f.
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
+leaf package
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
