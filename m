@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solo-python: init at 0.0.15
-Date: Thu, 26 Sep 2019 00:21:58 +0000
-Message-ID: <69433.rc328391214@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2019 00:23:31 +0000
+Message-ID: <69433.rc328391544@nixpkgs.nixlore.dev>
 In-Reply-To: <69433.patch.7a5edf07bddb@nixpkgs.nixlore.dev>
 References: <69433@nixpkgs.nixlore.dev> <69433.patch.7a5edf07bddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69433#discussion_r328391214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69433#discussion_r328391544
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
 > @@ -0,0 +1,38 @@
 > [...]
-> +    inherit pname version;
-> +    sha256 = "12s5lv2n02an8nscspv8s1gknh593l7mqljqvxpnbkzfjf6icfvc";
-> +  };
+> +  # Try "nix_run_setup --help" for help.
+> +  #
+> +  # Error: No such command "test".
+> +  doCheck = false;
 > +
-> +  propagatedBuildInputs = [
-> +    click
-> +    ecdsa
-> +    fido2
+> +  meta = with lib; {
+> +    description = "Python tool and library for SoloKeys";
+> +    homepage = https://github.com/solokeys/solo-python;
 
+RFC 45
 ```suggestion
-    fido2
+    homepage = "https://github.com/solokeys/solo-python";
 ```
