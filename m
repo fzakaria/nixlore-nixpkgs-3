@@ -1,37 +1,41 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "Charles Duffy" <charles@dyfis.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] curaLulzbot: 3.6.18 -> 3.6.21
-Date: Thu, 26 Sep 2019 01:02:23 +0000
-Message-ID: <69442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] curaLulzbot: 3.6.18 -> 3.6.20
+Date: Thu, 26 Sep 2019 01:02:24 +0000
+Message-ID: <69442.patch.ff4e64573999@nixpkgs.nixlore.dev>
+In-Reply-To: <69442@nixpkgs.nixlore.dev>
+References: <69442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69442/commits/ff4e645739990d7ee13109ce802b672f0f3850d0
 X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates numerous material profiles for recent machines (TAZ Pro, TAZ Workhorse), and fixes some other minor bugs.  No changes to slicer engine, firmware, or other dependencies.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-(Author is maintainer).
-
+Updates numerous material profiles for recent machines (TAZ Pro, TAZ
+Workhorse), and fixes some other minor bugs.  No changes to slicer
+engine, firmware, or other dependencies.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69442
-base-commit: 28a7e8fb753c82c579a6505053e2a683857c1a5c
+ pkgs/applications/misc/cura/lulzbot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/cura/lulzbot/default.nix b/pkgs/applications/misc/cura/lulzbot/default.nix
+index 2d32d1895f9b..81ce949823d9 100644
+--- a/pkgs/applications/misc/cura/lulzbot/default.nix
++++ b/pkgs/applications/misc/cura/lulzbot/default.nix
+@@ -27,12 +27,12 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   name = "cura-lulzbot-${version}";
+-  version = "3.6.18";
++  version = "3.6.20";
+ 
+   src = fetchgit {
+     url = https://code.alephobjects.com/source/cura-lulzbot.git;
+-    rev = "71f1ac5a2b9f535175a3858a565930348358a9ca";
+-    sha256 = "0by06fpxvdgy858lwhsccbmvkdq67j2s1cz8v6jnrnjrsxk7vzka";
++    rev = "df5f905482114194eb1cfb85a7aed851b4a6d32a";
++    sha256 = "1xkqf89anxmy2aw0vr604ln7qsibacgk9l2g8jlf467hja8f0dzq";
+   };
+ 
+   format = "other"; # using cmake to build
