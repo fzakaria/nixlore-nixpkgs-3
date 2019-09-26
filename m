@@ -1,72 +1,39 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 2 network manager services linked - network manager does not start
-Date: Thu, 26 Sep 2019 15:58:27 +0000
-Message-ID: <69547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] generic-extlinux-compatible: generate build-time and host-time extlinux builders
+Date: Thu, 26 Sep 2019 16:00:55 +0000
+Message-ID: <69548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69547
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69548
+X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-There seems to be a bug with the network manager on the latest unstable channel, which prevents the network manager service from startup
+##### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. boot the system
-2. systemctl status network-manager
-```
-● network-manager.service - Network Manager
-   Loaded: error (Reason: Unit network-manager.service failed to load properly: File exists.)
-   Active: inactive (dead)
-     Docs: man:NetworkManager(8)
+When cross compiling NixOS one cannot build extlinux bootloaders. This change creates a second script called `installBootLoaderNative` that is able to run on the build platform and does the boot loader install during cross compilation. `installBootLoader` is still done with the host's package set.
 
-Sep 26 17:47:17 foo systemd[1]: network-manager.service: Two services allocated for the same bus name org.freedesktop.NetworkManager, refusing operation.
+###### Things done
 
-```
-**Expected behavior**
-The network manager starts.
+Tested both versions by making an image for my BeagleBone green and updating it via NixOps (thus creating a new bootloader entry). Not sure if `installBootLoaderNative` is a good name or not.
 
-**Additional context**
-relevant entries in nix conf:
-```nix
-    networkmanager = { 
-      # enable the network manager
-      enable = true; 
-      appendNameservers = [ "censored1" "censored2" ];
-      unmanaged = [ 
-        "interface-name:usbbr0"
-        "interface-name:virbr*"
-        "interface-name:vnet*"
-        "interface-name:ve-*"
-        "interface-name:inetVL*"
-      ];  
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    };  
-```
+###### Notify maintainers
 
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.2.16, NixOS, 20.03pre193829.f0fec244ca3 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(foo): `""`
- - channels(root): `"nixos-20.03pre193829.f0fec244ca3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- networkmanager
-
-```
+cc  @dezgeg
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/69547
+GitHub: https://github.com/NixOS/nixpkgs/pull/69548
+base-commit: a741510cd667e15a039e3adb34060c429716af4a
