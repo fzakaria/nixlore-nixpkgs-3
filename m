@@ -1,35 +1,112 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Unset unused variables in setup.sh
-Date: Thu, 26 Sep 2019 22:50:10 +0000
-Message-ID: <69603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] generic/setup.sh: Unset locally defined variables
+Date: Thu, 26 Sep 2019 22:50:11 +0000
+Message-ID: <69603.patch.1601a7fcce38@nixpkgs.nixlore.dev>
+In-Reply-To: <69603@nixpkgs.nixlore.dev>
+References: <69603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69603/commits/1601a7fcce389ae3f1b1b36676fd5545035566af
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+setup.sh adds a bunch of variables that only it needs. To avoid
+polluting environments, we should unset these as soon as we are done
+with them.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69603
-base-commit: c0cba22090c6fda2d47458cfa9a5a61e3aafcfef
+ pkgs/stdenv/generic/setup.sh | 35 ++++++++++++++++++++++-------------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 311292169ecd..95aef80fe7e8 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -280,6 +280,8 @@ for i in $initialPath; do
+     fi
+ done
+ 
++unset i
++
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+     echo "initial path: $PATH"
+ fi
+@@ -309,11 +311,11 @@ declare -a pkgsBuildBuild pkgsBuildHost pkgsBuildTarget
+ declare -a pkgsHostHost pkgsHostTarget
+ declare -a pkgsTargetTarget
+ 
+-declare -ra pkgBuildAccumVars=(pkgsBuildBuild pkgsBuildHost pkgsBuildTarget)
+-declare -ra pkgHostAccumVars=(pkgsHostHost pkgsHostTarget)
+-declare -ra pkgTargetAccumVars=(pkgsTargetTarget)
++declare -a pkgBuildAccumVars=(pkgsBuildBuild pkgsBuildHost pkgsBuildTarget)
++declare -a pkgHostAccumVars=(pkgsHostHost pkgsHostTarget)
++declare -a pkgTargetAccumVars=(pkgsTargetTarget)
+ 
+-declare -ra pkgAccumVarVars=(pkgBuildAccumVars pkgHostAccumVars pkgTargetAccumVars)
++declare -a pkgAccumVarVars=(pkgBuildAccumVars pkgHostAccumVars pkgTargetAccumVars)
+ 
+ 
+ # Hooks
+@@ -322,11 +324,11 @@ declare -a envBuildBuildHooks envBuildHostHooks envBuildTargetHooks
+ declare -a envHostHostHooks envHostTargetHooks
+ declare -a envTargetTargetHooks
+ 
+-declare -ra pkgBuildHookVars=(envBuildBuildHook envBuildHostHook envBuildTargetHook)
+-declare -ra pkgHostHookVars=(envHostHostHook envHostTargetHook)
+-declare -ra pkgTargetHookVars=(envTargetTargetHook)
++declare -a pkgBuildHookVars=(envBuildBuildHook envBuildHostHook envBuildTargetHook)
++declare -a pkgHostHookVars=(envHostHostHook envHostTargetHook)
++declare -a pkgTargetHookVars=(envTargetTargetHook)
+ 
+-declare -ra pkgHookVarVars=(pkgBuildHookVars pkgHostHookVars pkgTargetHookVars)
++declare -a pkgHookVarVars=(pkgBuildHookVars pkgHostHookVars pkgTargetHookVars)
+ 
+ # Add env hooks for all sorts of deps with the specified host offset.
+ addEnvHooks() {
+@@ -342,26 +344,26 @@ addEnvHooks() {
+ 
+ # Propagated dep files
+ 
+-declare -ra propagatedBuildDepFiles=(
++declare -a propagatedBuildDepFiles=(
+     propagated-build-build-deps
+     propagated-native-build-inputs # Legacy name for back-compat
+     propagated-build-target-deps
+ )
+-declare -ra propagatedHostDepFiles=(
++declare -a propagatedHostDepFiles=(
+     propagated-host-host-deps
+     propagated-build-inputs # Legacy name for back-compat
+ )
+-declare -ra propagatedTargetDepFiles=(
++declare -a propagatedTargetDepFiles=(
+     propagated-target-target-deps
+ )
+-declare -ra propagatedDepFilesVars=(
++declare -a propagatedDepFilesVars=(
+     propagatedBuildDepFiles
+     propagatedHostDepFiles
+     propagatedTargetDepFiles
+ )
+ 
+ # Platform offsets: build = -1, host = 0, target = 1
+-declare -ra allPlatOffsets=(-1 0 1)
++declare -a allPlatOffsets=(-1 0 1)
+ 
+ 
+ # Mutually-recursively find all build inputs. See the dependency section of the
+@@ -605,6 +607,13 @@ _addToEnv() {
+ _addToEnv
+ 
+ 
++# Unset setup-specific declared variables
++unset allPlatOffsets
++unset pkgBuildAccumVars pkgHostAccumVars pkgTargetAccumVars pkgAccumVarVars
++unset pkgBuildHookVars pkgHostHookVars pkgTargetHookVars pkgHookVarVars
++unset propagatedBuildDepFiles propagatedHostDepFiles propagatedTargetDepFiles propagatedDepFilesVars
++
++
+ _addRpathPrefix "$out"
+ 
+ 
