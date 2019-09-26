@@ -1,28 +1,27 @@
-From: "Travis Whitaker" <pi.boy.travis@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] GHCJS: Build on Hydra
-Date: Thu, 26 Sep 2019 00:04:24 +0000
-Message-ID: <69441.patch.5641dedb3a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <69441@nixpkgs.nixlore.dev>
-References: <69441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solo-python: init at 0.0.15
+Date: Thu, 26 Sep 2019 00:21:54 +0000
+Message-ID: <69433.rc328391201@nixpkgs.nixlore.dev>
+In-Reply-To: <69433.patch.7a5edf07bddb@nixpkgs.nixlore.dev>
+References: <69433@nixpkgs.nixlore.dev> <69433.patch.7a5edf07bddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69441/commits/5641dedb3a2bececfdec2c50fb8498170667d172
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69433#discussion_r328391201
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghcjs-ng/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  # test failes with:
+> +  #
+> +  # running build_ext
+> +  # Usage: nix_run_setup [OPTIONS] COMMAND [ARGS]...
+> +  # Try "nix_run_setup --help" for help.
+> +  #
+> +  # Error: No such command "test".
+> +  doCheck = false;
 
-diff --git a/pkgs/development/compilers/ghcjs-ng/default.nix b/pkgs/development/compilers/ghcjs-ng/default.nix
-index e668be8e0740..747ea5cf77f4 100644
---- a/pkgs/development/compilers/ghcjs-ng/default.nix
-+++ b/pkgs/development/compilers/ghcjs-ng/default.nix
-@@ -104,5 +104,4 @@ in stdenv.mkDerivation {
- 
-     meta.platforms = passthru.bootPkgs.ghc.meta.platforms;
-     meta.maintainers = [lib.maintainers.elvishjerricco];
--    meta.hydraPlatforms = [];
-   }
+They don't package their tests are part of the sdist. I would pull from their github, tests are important to make sure the package doesn't get broken when upstream dependencies get updated
