@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: allow iwd as Wi-Fi backend
-Date: Thu, 26 Sep 2019 16:07:20 +0000
-Message-ID: <68147.c535574826@nixpkgs.nixlore.dev>
-In-Reply-To: <68147@nixpkgs.nixlore.dev>
-References: <68147@nixpkgs.nixlore.dev>
+Subject: Re: Can't automatically login to KDE wallet
+Date: Thu, 26 Sep 2019 16:10:27 +0000
+Message-ID: <68316.c535576014@nixpkgs.nixlore.dev>
+In-Reply-To: <68316@nixpkgs.nixlore.dev>
+References: <68316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68147#issuecomment-535574826
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68316#issuecomment-535576014
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OT: what's the advantage of using iwd as a NM backend as opposed to just using `iwctl`?
+This looks like it's not happening anymore on my system. Probably fixed by either f62222edf895a4b6d11c954775e46ef6f251c468 or 1f4cd317c006e1a7c550ee448a3154e238416b2d
