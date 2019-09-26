@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't automatically login to KDE wallet
-Date: Thu, 26 Sep 2019 17:27:12 +0000
-Message-ID: <68316.reopened.1569518832@nixpkgs.nixlore.dev>
-In-Reply-To: <68316@nixpkgs.nixlore.dev>
-References: <68316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macvim: fix compatibility with Xcode 11
+Date: Thu, 26 Sep 2019 18:13:42 +0000
+Message-ID: <68534.c535624259@nixpkgs.nixlore.dev>
+In-Reply-To: <68534@nixpkgs.nixlore.dev>
+References: <68534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68316
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68534#issuecomment-535624259
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Xcode 11 is fully out and I would really like to get this merged
