@@ -1,15 +1,19 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Visual Studio Code C# Extension cannot find Mono
-Date: Thu, 26 Sep 2019 01:03:24 +0000
-Message-ID: <44999.closed.1569459804@nixpkgs.nixlore.dev>
-In-Reply-To: <44999@nixpkgs.nixlore.dev>
-References: <44999@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.adb (Android Debug Bridge) fails to build
+Date: Thu, 26 Sep 2019 16:26:14 +0000
+Message-ID: <45037.c535581978@nixpkgs.nixlore.dev>
+In-Reply-To: <45037@nixpkgs.nixlore.dev>
+References: <45037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44999
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45037#issuecomment-535581978
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I managed to install with
+```nix-env -f channel:nixos-16.03 -iA haskellPackages.adb```
+
+Unfortunately there is no adb binary n my path, and no bin directory in the adb store path.
+Any ideas what is going on?
