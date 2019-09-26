@@ -1,17 +1,27 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager fails to autoconnect on login
-Date: Thu, 26 Sep 2019 14:44:18 +0000
-Message-ID: <69368.c535537291@nixpkgs.nixlore.dev>
-In-Reply-To: <69368@nixpkgs.nixlore.dev>
-References: <69368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breeze-plymouth: allow usage of custom logo
+Date: Thu, 26 Sep 2019 14:44:45 +0000
+Message-ID: <69357.rc328655848@nixpkgs.nixlore.dev>
+In-Reply-To: <69357.rc328618385@nixpkgs.nixlore.dev>
+References: <69357@nixpkgs.nixlore.dev> <69357.rc328618385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69368#issuecomment-535537291
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69357#discussion_r328655848
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaverdh Thanks, that indeed fixes the issue. Weird. :slightly_smiling_face: 
+> diff --git a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
+> @@ -8,37 +8,40 @@
+> [...]
+> +  ;
+> +  
+>    postPatch = ''
+>        substituteInPlace cmake/FindPlymouth.cmake --subst-var out
+> -  '' + lib.optionalString nixosBranding ''
+> -      cp ${nixos-icons}/share/icons/hicolor/128x128/apps/nix-snowflake.png breeze/images/${logoName}.logo.png
+> +  '' + lib.optionalString (logoFile != null) ''
+> +      cp ${logoFile} breeze/images/${logoName}.logo.png
 
-Not sure if I should thus close this issue or is there still some underlying bug that needs fixing and this was just a workaround to avoid it.
+Hm, perhaps we could just use the basename of `logoFile`?
