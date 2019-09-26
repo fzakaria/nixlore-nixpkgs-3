@@ -1,36 +1,43 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pastel: 0.5.3 -> 0.6.1
-Date: Thu, 26 Sep 2019 09:55:17 +0000
-Message-ID: <69498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pastel: 0.5.3 -> 0.6.1
+Date: Thu, 26 Sep 2019 09:55:18 +0000
+Message-ID: <69498.patch.85f58c8aedf8@nixpkgs.nixlore.dev>
+In-Reply-To: <69498@nixpkgs.nixlore.dev>
+References: <69498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69498/commits/85f58c8aedf892a1b01c4d54c44e05dee12bdae9
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version of pastel was released.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-me!
-
+Signed-off-by: David Wood <david@davidtw.co>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69498
-base-commit: 7d7bd8aa331c4f2447649d12dbfc86a02d32c297
+ pkgs/applications/misc/pastel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/pastel/default.nix b/pkgs/applications/misc/pastel/default.nix
+index eac6d131b35b..8499ad0880c0 100644
+--- a/pkgs/applications/misc/pastel/default.nix
++++ b/pkgs/applications/misc/pastel/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pastel";
+-  version = "0.5.3";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sharkdp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0f54p3pzfp7xrwlqn61l7j41vmgcfph3bhq2khxh5apfwwdx9nng";
++    sha256 = "1c47bph1qraq3g0g5bp23jqlz7qdn4f8vh264y937jz17avvacx5";
+   };
+ 
+-  cargoSha256 = "05yvlm7z3zfn8qd8nb9zpch9xsfzidrpyrgg2vij3h3q095mdm66";
++  cargoSha256 = "1pfhwqj9kxm9p0mpdw7qyvivgby2bmah05kavf0a5zhzvq4v4sg0";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
