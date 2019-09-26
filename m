@@ -1,52 +1,65 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.flit: fix tests and packaging
-Date: Thu, 26 Sep 2019 15:57:58 +0000
-Message-ID: <69546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.flit: fix tests
+Date: Thu, 26 Sep 2019 15:57:59 +0000
+Message-ID: <69546.patch.ab368f9d95a9@nixpkgs.nixlore.dev>
+In-Reply-To: <69546@nixpkgs.nixlore.dev>
+References: <69546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69546/commits/ab368f9d95a91e6ac231ccfd46f4027adfdbc882
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed during #69433 that we couldn't build a flit package because this package was broken.
-
-For one of the tests, it uses `str(exception)` which isn't compatible with pytest5
-
-For the flit setup-hook, i needed to add `runHook` before calling the hooks, otherwise they failed if someone actually used them (e.g. python3Packages.bash_kernel)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @zimbatm (python3Packages.bash_kernel got fixed)
-```
-$ nix build -f . python3Packages.flit python35Packages.flit python36Packages.flit
-[43 built, 127 copied (211.5 MiB), 74.5 MiB DL]
-```
-nix-review failed on creating the nix-shell "env", because it tried to execute the flitBuildHook
-```
-[7 built (1 failed), 20 copied (12.0 MiB), 7.7 MiB DL]
-error: build of '/nix/store/p6qdqk77nd6qappspfrz658lq61lm32b-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/69546
-3 package were build:
-python37Packages.bash_kernel python37Packages.flit python37Packages.flitBuildHook
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69546
-base-commit: a741510cd667e15a039e3adb34060c429716af4a
+ pkgs/development/python-modules/flit/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flit/default.nix b/pkgs/development/python-modules/flit/default.nix
+index 64decd9c41c8..22bba39ff010 100644
+--- a/pkgs/development/python-modules/flit/default.nix
++++ b/pkgs/development/python-modules/flit/default.nix
+@@ -7,7 +7,7 @@
+ , requests_download
+ , zipfile36
+ , pythonOlder
+-, pytest
++, pytest_4
+ , testpath
+ , responses
+ , pytoml
+@@ -21,17 +21,17 @@
+ buildPythonPackage rec {
+   pname = "flit";
+   version = "1.3";
++  disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "6f6f0fb83c51ffa3a150fa41b5ac118df9ea4a87c2c06dff4ebf9adbe7b52b36";
+   };
+ 
+-  disabled = !isPy3k;
+   propagatedBuildInputs = [ docutils requests requests_download pytoml ]
+     ++ lib.optional (pythonOlder "3.6") zipfile36;
+ 
+-  checkInputs = [ pytest testpath responses ];
++  checkInputs = [ pytest_4 testpath responses ];
+ 
+   # Disable test that needs some ini file.
+   # Disable test that wants hg
+@@ -39,10 +39,10 @@ buildPythonPackage rec {
+     HOME=$(mktemp -d) pytest -k "not test_invalid_classifier and not test_build_sdist"
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A simple packaging tool for simple packages";
+     homepage = https://github.com/takluyver/flit;
+-    license = lib.licenses.bsd3;
+-    maintainers = [ lib.maintainers.fridh ];
++    license = licenses.bsd3;
++    maintainers = [ maintainers.fridh ];
+   };
+ }
