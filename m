@@ -1,58 +1,38 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "regadas" <regadas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setuptools-build-hook: fix the develop mode
-Date: Thu, 26 Sep 2019 08:42:26 +0000
-Message-ID: <69486.patch.b438a05b2bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <69486@nixpkgs.nixlore.dev>
-References: <69486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sbt: 1.2.8 -> 1.3.2
+Date: Thu, 26 Sep 2019 08:46:37 +0000
+Message-ID: <69327.rc328502489@nixpkgs.nixlore.dev>
+In-Reply-To: <69327.rc327408390@nixpkgs.nixlore.dev>
+References: <69327@nixpkgs.nixlore.dev> <69327.rc327408390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69486/commits/b438a05b2bfbe2bb2f50a916d5abc4abe5a42de0
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327#discussion_r328502489
+X-GitHub-Login: regadas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested with several packages and develop mode would
-systematically trigger.
+> diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+> @@ -2,15 +2,15 @@
+> [...]
+>    src = fetchurl {
+>      urls = [
+>        "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${pname}-${version}.tgz"
+>        "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
+>        "https://cocl.us/sbt-${version}.tgz"
+>      ];
+> -    sha256 = "0n7yghnb1q3lyjpv721znvslk5lwib7y84mxwz66yv8p84jj3fcv";
+> +    sha256 = "1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b";
 
-these paths will be fetched (0.02 MiB download, 0.16 MiB unpacked):
-  /nix/store/j7bms8a3r2pxl31x7nq9hzjzxzkfkwfk-source
-copying path '/nix/store/j7bms8a3r2pxl31x7nq9hzjzxzkfkwfk-source' from 'https://cache.nixos.org'...
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Using setuptoolsShellHook
-Sourcing pip-install-hook
-Using pipInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing setuptools-check-hook
-Using setuptoolsCheckPhase
-Executing setuptoolsShellHook
+@Mic92 hmm,
 
-Usage:
-  /nix/store/k0igqpz995nmxwf6piyd5jjpcc7gcnyc-python3-3.7.4/bin/python3.7 -m pip <command> [options]
+```
+nix-prefetch-url --unpack https://piccolo.link/sbt-1.3.2.tgz    unpacking...
+path is '/nix/store/2mvik6xvnas8s3i8c78lmlljq15a2g3l-sbt-1.3.2.tgz'
+1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b
 
-no such option: -e
-Finished executing setuptoolsShellHook
-
-There doesn't seem to be a need for eval in the setuptools-build-hook, especially as
-other hooks don't have it.
----
- .../interpreters/python/hooks/setuptools-build-hook.sh          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-index db3e4225d293..2476bd45b4ad 100644
---- a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-@@ -29,7 +29,7 @@ setuptoolsShellHook() {
-         export PATH="$tmp_path/bin:$PATH"
-         export PYTHONPATH="@pythonSitePackages@:$PYTHONPATH"
-         mkdir -p "$tmp_path/@pythonSitePackages@"
--        eval "@pythonInterpreter@ -m pip -e . --prefix $tmp_path >&2"
-+        @pythonInterpreter@ -m pip -e . --prefix $tmp_path >&2
-     fi
- 
-     runHook postShellHook
+nix-prefetch-url --unpack https://github.com/sbt/sbt/releases/download/v1.3.2/sbt-1.3.2.tgz      
+unpacking...
+path is '/nix/store/2mvik6xvnas8s3i8c78lmlljq15a2g3l-sbt-1.3.2.tgz'
+1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b
+```
