@@ -1,38 +1,65 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] U/ratbag
-Date: Thu, 26 Sep 2019 14:43:40 +0000
-Message-ID: <69536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libratbag: 0.9.905 -> 0.10
+Date: Thu, 26 Sep 2019 14:43:41 +0000
+Message-ID: <69536.patch.7c7ab17db770@nixpkgs.nixlore.dev>
+In-Reply-To: <69536@nixpkgs.nixlore.dev>
+References: <69536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69536/commits/7c7ab17db770671276f2403b79618342e2e2368a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Supports my mouse!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69536
-base-commit: 6faf2a0ec7defc8d90d6a3348cb46aef905c652f
+ pkgs/os-specific/linux/libratbag/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/libratbag/default.nix b/pkgs/os-specific/linux/libratbag/default.nix
+index a09bb2a6ceb4..262105af40e7 100644
+--- a/pkgs/os-specific/linux/libratbag/default.nix
++++ b/pkgs/os-specific/linux/libratbag/default.nix
+@@ -1,23 +1,23 @@
+-{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig
+-, glib, systemd, udev, libevdev, gitMinimal, check, valgrind, swig, python3 }:
++{ stdenv, fetchFromGitHub, cmake, meson, ninja, pkgconfig
++, glib, systemd, udev, libevdev, check, json-glib, libunistring, valgrind, swig, python3 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libratbag";
+-  version = "0.9.905";
++  version = "0.10";
+ 
+   src = fetchFromGitHub {
+     owner  = "libratbag";
+     repo   = "libratbag";
+     rev    = "v${version}";
+-    sha256 = "0bh1nf9sv7wka0vh5bz9krf2cfxz0rr64hrpdm7imsb6cn39k01y";
++    sha256 = "10hahpv2n48b5z35d2draka7cz1a9vw53rvwfmpp5dibwnmi81jb";
+   };
+ 
+   nativeBuildInputs = [
+-    meson ninja pkgconfig gitMinimal swig check valgrind
++    cmake meson ninja pkgconfig swig check valgrind
+   ];
+ 
+   buildInputs = [
+-    glib systemd udev libevdev
++    glib json-glib libunistring systemd udev libevdev
+     (python3.withPackages (ps: with ps; [ evdev pygobject3 ]))
+   ];
+ 
+@@ -25,9 +25,11 @@ stdenv.mkDerivation rec {
+     "-Dsystemd-unit-dir=./lib/systemd/system/"
+   ];
+ 
++  dontUseCmakeConfigure = true;
++
+   meta = with stdenv.lib; {
+     description = "Configuration library for gaming mice";
+-    homepage    = https://github.com/libratbag/libratbag;
++    homepage    = "https://github.com/libratbag/libratbag";
+     license     = licenses.mit;
+     maintainers = with maintainers; [ mvnetbiz ];
+     platforms   = platforms.linux;
