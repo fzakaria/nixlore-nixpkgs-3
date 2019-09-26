@@ -1,35 +1,38 @@
-From: "jkarni" <jkarni@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wifi issues with NixOS USB installation on new XPS 13 7390 (mid 2019)
-Date: Thu, 26 Sep 2019 20:34:51 +0000
-Message-ID: <69583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kicad: 5.1.2 -> 5.1.4
+Date: Thu, 26 Sep 2019 20:35:44 +0000
+Message-ID: <69584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69583
-X-GitHub-Login: jkarni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69584
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Cannot connect to WiFI after booting into 20.03 unstable (nixos-20.03pre193829.f0fec244ca3) image.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Create 20.03 USB
-2. Boot into it
-3. Run `iwconfig`
+Update kicad and provide a partial fix for the ngspice issue.
+With this the ngspice gui in eeschema Tools -> Simulation will open.
 
-Result: `lo no wireless extensions`. Trying to use `wpa_supplicant` as suggested in the guide of course doesn't work
+###### Things done
 
-**Expected behavior**
-I expect other interfaces besides `lo`, and for `wpa_supplicant to work.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-`ifconfig`/`ip addr show` also only shows loopback. `dmesg | grep wifi` is empty.
+###### Notify maintainers
 
-Now, 20.03 isn't released yet, so why use it? Well, 19.03 (and 18.03) *don't boot at all*. I don't even get to the GRUB screen - when I select the USB to boot from, I just see the Dell screen forever. This is fairly new hardware (the new XPS 13, with Comet Lake and Killer Wi-Fi 6 AX1650) so I thought I'd try fairly new *software*, and that got me to at least boot.
-
-It seems (from the [discussion on the Arch linux forum](https://bbs.archlinux.org/viewtopic.php?id=247705)) that I should use a kernel >= 5.2.2, but I don't really know how to do that - the way I know of updating the kernel (`boot.kernelPackages`) requires internet. I guess I could try building my own ISO image with that kernel, but the only *other* computer I currently have access to is not going to handle a nixpkgs install.
+cc @berce
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/69583
+GitHub: https://github.com/NixOS/nixpkgs/pull/69584
+base-commit: 1c40ee6fc44f7eb474c69ea070a43247a1a2c83c
