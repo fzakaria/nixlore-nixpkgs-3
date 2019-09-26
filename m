@@ -1,35 +1,68 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rustc: 1.37.0 -> 1.38.0
-Date: Thu, 26 Sep 2019 14:37:06 +0000
-Message-ID: <69534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "rustc: Provide compiler-rt sources"
+Date: Thu, 26 Sep 2019 14:37:07 +0000
+Message-ID: <69534.patch.adb15c3a63fd@nixpkgs.nixlore.dev>
+In-Reply-To: <69534@nixpkgs.nixlore.dev>
+References: <69534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69534/commits/adb15c3a63fd96edcf7585394b8ccbeb1ceee336
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+This reverts commit b7a828031238b0962cd91131eba50844ef401b93. It's no
+longer needed with Rust 1.38.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69534
-base-commit: 6faf2a0ec7defc8d90d6a3348cb46aef905c652f
+ pkgs/development/compilers/rust/rustc.nix | 22 ++++++----------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index daf7af1babdc..78d276c1f16e 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -1,6 +1,6 @@
+ { stdenv, removeReferencesTo, pkgsBuildBuild, pkgsBuildHost, pkgsBuildTarget
+ , fetchurl, file, python2, tzdata, ps
+-, llvmPackages_7, darwin, git, cmake, rustPlatform
++, llvm_7, darwin, git, cmake, rustPlatform
+ , which, libffi, gdb
+ , withBundledLLVM ? false
+ }:
+@@ -9,17 +9,13 @@ let
+   inherit (stdenv.lib) optional optionalString;
+   inherit (darwin.apple_sdk.frameworks) Security;
+ 
+-  llvmPackages = llvmPackages_7;
+-
+-  llvmSharedForBuild = pkgsBuildBuild.llvmPackages.llvm.override { enableSharedLibraries = true; };
+-  llvmSharedForHost = pkgsBuildHost.llvmPackages.llvm.override { enableSharedLibraries = true; };
+-  llvmSharedForTarget = pkgsBuildTarget.llvmPackages.llvm.override { enableSharedLibraries = true; };
++  llvmSharedForBuild = pkgsBuildBuild.llvm_7.override { enableSharedLibraries = true; };
++  llvmSharedForHost = pkgsBuildHost.llvm_7.override { enableSharedLibraries = true; };
++  llvmSharedForTarget = pkgsBuildTarget.llvm_7.override { enableSharedLibraries = true; };
+ 
+   # For use at runtime
+-  llvmShared = llvmPackages.llvm.override { enableSharedLibraries = true; };
+-in
+-
+-stdenv.mkDerivation rec {
++  llvmShared = llvm_7.override { enableSharedLibraries = true; };
++in stdenv.mkDerivation rec {
+   pname = "rustc";
+   version = "1.37.0";
+ 
+@@ -28,12 +24,6 @@ stdenv.mkDerivation rec {
+     sha256 = "1hrqprybhkhs6d9b5pjskfnc5z9v2l2gync7nb39qjb5s0h703hj";
+   };
+ 
+-  # Provide the compiler-rt sources needed for profiling.
+-  preConfigure = ''
+-    mkdir src/llvm-project/compiler-rt
+-    tar xf ${llvmPackages.compiler-rt.src} -C src/llvm-project/compiler-rt --strip-components=1
+-  '';
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   # rustc complains about modified source files otherwise
