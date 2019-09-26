@@ -1,33 +1,15 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron-cash: use wrapQtApp
-Date: Thu, 26 Sep 2019 14:32:55 +0000
-Message-ID: <69533.patch.0838bc0ed571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-cash: use wrapQtApp
+Date: Thu, 26 Sep 2019 14:34:11 +0000
+Message-ID: <69533.merged.1569508451@nixpkgs.nixlore.dev>
 In-Reply-To: <69533@nixpkgs.nixlore.dev>
 References: <69533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69533/commits/0838bc0ed5718658538453f58b3698341bdc1b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69533
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electron-cash/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
-index 913afd766d3d..d0429d135d75 100644
---- a/pkgs/applications/misc/electron-cash/default.nix
-+++ b/pkgs/applications/misc/electron-cash/default.nix
-@@ -56,6 +56,10 @@ python3Packages.buildPythonApplication rec {
-       --replace "Exec=electron-cash" "Exec=$out/bin/electron-cash"
-   '';
- 
-+  postFixup = ''
-+    wrapQtApp $out/bin/electron-cash
-+  '';
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     $out/bin/electron-cash help >/dev/null
+Merged into master as 6faf2a0ec7defc8d90d6a3348cb46aef905c652f.
