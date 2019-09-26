@@ -1,31 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "regadas" <regadas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl-gui: init at 0.4
-Date: Thu, 26 Sep 2019 22:20:14 +0000
-Message-ID: <69343.c535707682@nixpkgs.nixlore.dev>
-In-Reply-To: <69343@nixpkgs.nixlore.dev>
-References: <69343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sbt: 1.2.8 -> 1.3.2
+Date: Thu, 26 Sep 2019 22:36:32 +0000
+Message-ID: <69327.rc328853952@nixpkgs.nixlore.dev>
+In-Reply-To: <69327.rc327408390@nixpkgs.nixlore.dev>
+References: <69327@nixpkgs.nixlore.dev> <69327.rc327408390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69343#issuecomment-535707682
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327#discussion_r328853952
+X-GitHub-Login: regadas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->MrS0m30n3/youtube-dl-gui#380 is worrying.
+> diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+> @@ -2,15 +2,15 @@
+> [...]
+>    src = fetchurl {
+>      urls = [
+>        "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${pname}-${version}.tgz"
+>        "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
+>        "https://cocl.us/sbt-${version}.tgz"
+>      ];
+> -    sha256 = "0n7yghnb1q3lyjpv721znvslk5lwib7y84mxwz66yv8p84jj3fcv";
+> +    sha256 = "1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b";
 
-oh no. then we might not add an unmaintained package with issue.
-
-I hope there will be an active fork or another GUI.
-
->did you manage to test the ffmpeg stuff?
-
-no. but i did now.
-
-I selected "mp3" as format and added a youtube video. It was downloaded 100% as webm and then status error. I can play the webm, but it has no image, just audio. Same with vorbis and m4a.
-
-When selecting webm, the video has no audio.
-
-mp4 works. it is the default.
-
-maybe the ffmpeg package is missing codecs?
+Ahh ok! i thought it would check the content ... good to know 👍
