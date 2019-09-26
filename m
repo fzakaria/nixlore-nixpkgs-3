@@ -1,37 +1,75 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsd2dsl: init at 0.4.1
-Date: Thu, 26 Sep 2019 08:49:26 +0000
-Message-ID: <69487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsd2dsl: init at 0.4.1
+Date: Thu, 26 Sep 2019 08:49:27 +0000
+Message-ID: <69487.patch.6d4a015d6568@nixpkgs.nixlore.dev>
+In-Reply-To: <69487@nixpkgs.nixlore.dev>
+References: <69487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69487/commits/6d4a015d6568688e15dad6144e121787aee73af4
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-**[lsd2dsl](https://rcebits.com/lsd2dsl/)** is a decompiler for ABBYY Lingvo’s proprietary dictionaries.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```sh
-$ nix path-info -Sh /nix/store/4cqj9g0hpm1q0kkjyzg8ll6nnjsqbza8-lsd2dsl-0.4.1/
-/nix/store/4cqj9g0hpm1q0kkjyzg8ll6nnjsqbza8-lsd2dsl-0.4.1	 543.6M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69487
-base-commit: 954220b34171114e616be2cc7eb33c3119a92922
+ pkgs/applications/misc/lsd2dsl/default.nix | 36 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/misc/lsd2dsl/default.nix
+
+diff --git a/pkgs/applications/misc/lsd2dsl/default.nix b/pkgs/applications/misc/lsd2dsl/default.nix
+new file mode 100644
+index 000000000000..5dd5fa0f5122
+--- /dev/null
++++ b/pkgs/applications/misc/lsd2dsl/default.nix
+@@ -0,0 +1,36 @@
++{ mkDerivation, lib, fetchFromGitHub, cmake
++, boost, libvorbis, libsndfile, minizip, gtest }:
++
++mkDerivation rec {
++  pname = "lsd2dsl";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "nongeneric";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "15xjp5xxvl0qc4zp553n7djrbvdp63sfjw406idgxqinfmkqkqdr";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ boost libvorbis libsndfile minizip gtest ];
++
++  NIX_CFLAGS_COMPILE = "-Wno-error=unused-result";
++
++  installPhase = ''
++    install -Dm755 lsd2dsl $out/bin/lsd2dsl
++    install -m755 qtgui/lsd2dsl-qtgui $out/bin/lsd2dsl-qtgui
++  '';
++
++  meta = with lib; {
++    homepage = "https://rcebits.com/lsd2dsl/";
++    description = "Lingvo dictionaries decompiler";
++    longDescription = ''
++      A decompiler for ABBYY Lingvo’s proprietary dictionaries.
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ sikmir ];
++    platforms = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9aabb3a0b8fd..29833887ffd4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19246,6 +19246,8 @@ in
+ 
+   loxodo = callPackage ../applications/misc/loxodo { };
+ 
++  lsd2dsl = libsForQt5.callPackage ../applications/misc/lsd2dsl { };
++
+   lrzsz = callPackage ../tools/misc/lrzsz { };
+ 
+   lsp-plugins = callPackage ../applications/audio/lsp-plugins { };
