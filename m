@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.xml2rfc: 2.18.0 -> 2.27.1 (and dependency updates)
-Date: Thu, 26 Sep 2019 19:49:32 +0000
-Message-ID: <68802.c535659618@nixpkgs.nixlore.dev>
-In-Reply-To: <68802@nixpkgs.nixlore.dev>
-References: <68802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Flake support
+Date: Thu, 26 Sep 2019 22:07:12 +0000
+Message-ID: <68897.rc328846810@nixpkgs.nixlore.dev>
+In-Reply-To: <68897.rc324730079@nixpkgs.nixlore.dev>
+References: <68897@nixpkgs.nixlore.dev> <68897.rc324730079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68802#issuecomment-535659618
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#discussion_r328846810
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-19.09 seems the same for me ATM. (I don't know if Robin fixed it or it was OK already.)
+> diff --git a/flake.nix b/flake.nix
+> @@ -0,0 +1,50 @@
+> +{
+> +  epoch = 201909;
+> +
+> +  description = "A collection of packages for the Nix package manager";
+> +
+> +  outputs = { self }:
+> +    let
+> +      pkgs = import ./. { system = "x86_64-linux"; };
+
+Can't we use builtins.currentSystem?
