@@ -1,38 +1,28 @@
-From: "regadas" <regadas@users.noreply.github.com>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sbt: 1.2.8 -> 1.3.2
-Date: Thu, 26 Sep 2019 08:46:37 +0000
-Message-ID: <69327.rc328502489@nixpkgs.nixlore.dev>
-In-Reply-To: <69327.rc327408390@nixpkgs.nixlore.dev>
-References: <69327@nixpkgs.nixlore.dev> <69327.rc327408390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Cura update
+Date: Thu, 26 Sep 2019 08:47:31 +0000
+Message-ID: <69435.c535405667@nixpkgs.nixlore.dev>
+In-Reply-To: <69435@nixpkgs.nixlore.dev>
+References: <69435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327#discussion_r328502489
-X-GitHub-Login: regadas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69435#issuecomment-535405667
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-> @@ -2,15 +2,15 @@
-> [...]
->    src = fetchurl {
->      urls = [
->        "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${pname}-${version}.tgz"
->        "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
->        "https://cocl.us/sbt-${version}.tgz"
->      ];
-> -    sha256 = "0n7yghnb1q3lyjpv721znvslk5lwib7y84mxwz66yv8p84jj3fcv";
-> +    sha256 = "1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b";
+Oh, I already had the library updates committed when I ran `nix-review wip`.
+I'll try to debug the libarcus build fail.
 
-@Mic92 hmm,
+Okay, I get the following build output from `libarcus`:
 
+Build output
+```text
+  CMake Error at cmake_install.cmake:55 (file):
+    file INSTALL cannot copy file "/build/source/build/Arcus.so" to
+    "/nix/store/k0igqpz995nmxwf6piyd5jjpcc7gcnyc-python3-3.7.4/lib/python3.7/site-packages/Arcus.so".
 ```
-nix-prefetch-url --unpack https://piccolo.link/sbt-1.3.2.tgz    unpacking...
-path is '/nix/store/2mvik6xvnas8s3i8c78lmlljq15a2g3l-sbt-1.3.2.tgz'
-1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b
+I'm new to nixos, so I'm not sure yet, how to fix the problem, although it is not obvious to me, how (or whether at all) the commit you linked and the build fail are related.
 
-nix-prefetch-url --unpack https://github.com/sbt/sbt/releases/download/v1.3.2/sbt-1.3.2.tgz      
-unpacking...
-path is '/nix/store/2mvik6xvnas8s3i8c78lmlljq15a2g3l-sbt-1.3.2.tgz'
-1ncjc4yrnhp2kc5xw3ismnyx5n71541760rzs81hxi8x8vi36x5b
-```
+Do you have any ideas how to fix it?
