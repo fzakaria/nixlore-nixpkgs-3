@@ -1,112 +1,63 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] generic/setup.sh: Unset locally defined variables
-Date: Thu, 26 Sep 2019 22:50:11 +0000
-Message-ID: <69603.patch.1601a7fcce38@nixpkgs.nixlore.dev>
-In-Reply-To: <69603@nixpkgs.nixlore.dev>
-References: <69603@nixpkgs.nixlore.dev>
+Subject: Can't build python37.pytorchWithCuda with nix-build
+Date: Thu, 26 Sep 2019 22:51:53 +0000
+Message-ID: <69604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69603/commits/1601a7fcce389ae3f1b1b36676fd5545035566af
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69604
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setup.sh adds a bunch of variables that only it needs. To avoid
-polluting environments, we should unset these as soon as we are done
-with them.
----
- pkgs/stdenv/generic/setup.sh | 35 ++++++++++++++++++++++-------------
- 1 file changed, 22 insertions(+), 13 deletions(-)
+**Describe the bug**
+I tried to build pytorch with CUDA on my computer to find a way to patch #69424.
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 311292169ecd..95aef80fe7e8 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -280,6 +280,8 @@ for i in $initialPath; do
-     fi
- done
- 
-+unset i
-+
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
-     echo "initial path: $PATH"
- fi
-@@ -309,11 +311,11 @@ declare -a pkgsBuildBuild pkgsBuildHost pkgsBuildTarget
- declare -a pkgsHostHost pkgsHostTarget
- declare -a pkgsTargetTarget
- 
--declare -ra pkgBuildAccumVars=(pkgsBuildBuild pkgsBuildHost pkgsBuildTarget)
--declare -ra pkgHostAccumVars=(pkgsHostHost pkgsHostTarget)
--declare -ra pkgTargetAccumVars=(pkgsTargetTarget)
-+declare -a pkgBuildAccumVars=(pkgsBuildBuild pkgsBuildHost pkgsBuildTarget)
-+declare -a pkgHostAccumVars=(pkgsHostHost pkgsHostTarget)
-+declare -a pkgTargetAccumVars=(pkgsTargetTarget)
- 
--declare -ra pkgAccumVarVars=(pkgBuildAccumVars pkgHostAccumVars pkgTargetAccumVars)
-+declare -a pkgAccumVarVars=(pkgBuildAccumVars pkgHostAccumVars pkgTargetAccumVars)
- 
- 
- # Hooks
-@@ -322,11 +324,11 @@ declare -a envBuildBuildHooks envBuildHostHooks envBuildTargetHooks
- declare -a envHostHostHooks envHostTargetHooks
- declare -a envTargetTargetHooks
- 
--declare -ra pkgBuildHookVars=(envBuildBuildHook envBuildHostHook envBuildTargetHook)
--declare -ra pkgHostHookVars=(envHostHostHook envHostTargetHook)
--declare -ra pkgTargetHookVars=(envTargetTargetHook)
-+declare -a pkgBuildHookVars=(envBuildBuildHook envBuildHostHook envBuildTargetHook)
-+declare -a pkgHostHookVars=(envHostHostHook envHostTargetHook)
-+declare -a pkgTargetHookVars=(envTargetTargetHook)
- 
--declare -ra pkgHookVarVars=(pkgBuildHookVars pkgHostHookVars pkgTargetHookVars)
-+declare -a pkgHookVarVars=(pkgBuildHookVars pkgHostHookVars pkgTargetHookVars)
- 
- # Add env hooks for all sorts of deps with the specified host offset.
- addEnvHooks() {
-@@ -342,26 +344,26 @@ addEnvHooks() {
- 
- # Propagated dep files
- 
--declare -ra propagatedBuildDepFiles=(
-+declare -a propagatedBuildDepFiles=(
-     propagated-build-build-deps
-     propagated-native-build-inputs # Legacy name for back-compat
-     propagated-build-target-deps
- )
--declare -ra propagatedHostDepFiles=(
-+declare -a propagatedHostDepFiles=(
-     propagated-host-host-deps
-     propagated-build-inputs # Legacy name for back-compat
- )
--declare -ra propagatedTargetDepFiles=(
-+declare -a propagatedTargetDepFiles=(
-     propagated-target-target-deps
- )
--declare -ra propagatedDepFilesVars=(
-+declare -a propagatedDepFilesVars=(
-     propagatedBuildDepFiles
-     propagatedHostDepFiles
-     propagatedTargetDepFiles
- )
- 
- # Platform offsets: build = -1, host = 0, target = 1
--declare -ra allPlatOffsets=(-1 0 1)
-+declare -a allPlatOffsets=(-1 0 1)
- 
- 
- # Mutually-recursively find all build inputs. See the dependency section of the
-@@ -605,6 +607,13 @@ _addToEnv() {
- _addToEnv
- 
- 
-+# Unset setup-specific declared variables
-+unset allPlatOffsets
-+unset pkgBuildAccumVars pkgHostAccumVars pkgTargetAccumVars pkgAccumVarVars
-+unset pkgBuildHookVars pkgHostHookVars pkgTargetHookVars pkgHookVarVars
-+unset propagatedBuildDepFiles propagatedHostDepFiles propagatedTargetDepFiles propagatedDepFilesVars
-+
-+
- _addRpathPrefix "$out"
- 
- 
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `git clone https://github.com/NixOS/nixpkgs`
+2. `cd nixpkgs`
+3. `nix-build --verbose -A python37Packages.pytorchWithCuda`
+
+**Expected behavior**
+Pytorch should build the same way as if I did  `nix-env -iA python37Packages.pytorchWithCuda`, but instead I have:
+```
+...
+-- Build files have been written to: /build/source/build
+cmake: enabled parallel building
+building
+Executing setuptoolsBuildPhase
+Traceback (most recent call last):
+  File "nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "/nix/store/k0igqpz995nmxwf6piyd5jjpcc7gcnyc-python3-3.7.4/lib/python3.7/tokenize.py", line 447, in open
+    buffer = _builtin_open(filename, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'setup.py'
+builder for '/nix/store/fqbxsjmp0lh5760h6khabhzydsqi755b-python3.7-pytorch-1.0.0.drv' failed with exit code 1
+error: build of '/nix/store/fqbxsjmp0lh5760h6khabhzydsqi755b-python3.7-pytorch-1.0.0.drv' failed
+```
+**Additional context**
+
+I'm a noob here, sorry if this is just basic nixpkgs things that I'm doing wrong.
+
+**Metadata**
+```
+❯ nix run nixpkgs.nix-info -c nix-info -m                                                                         ⏎
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.69, NixOS, 19.03.173426.541d9cce8af (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(arsleust): `"home-manager-19.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69604
