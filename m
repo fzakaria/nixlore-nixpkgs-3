@@ -1,15 +1,23 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox: Unable to do a "Detachable" or "Headless" start of the first VM
-Date: Thu, 26 Sep 2019 16:55:56 +0000
-Message-ID: <69408.c535593385@nixpkgs.nixlore.dev>
-In-Reply-To: <69408@nixpkgs.nixlore.dev>
-References: <69408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-trezor: 0.11.4 -> 0.11.5
+Date: Thu, 26 Sep 2019 17:07:32 +0000
+Message-ID: <69545.rc328727153@nixpkgs.nixlore.dev>
+In-Reply-To: <69545.rc328703763@nixpkgs.nixlore.dev>
+References: <69545@nixpkgs.nixlore.dev> <69545.rc328703763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69408#issuecomment-535593385
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69545#discussion_r328727153
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try `VirtualBoxVM --startvm 'VM_NAME' --separate`? This seems to be the same thing as detachable start from the GUI.
+> diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+> @@ -33,7 +33,7 @@ buildPythonPackage rec {
+>    # disable test_tx_api.py as it requires being online
+>    checkPhase = ''
+>      runHook preCheck
+> -    ${python.interpreter} -m pytest --pyargs trezorlib.tests.unit_tests --ignore trezorlib/tests/unit_tests/test_tx_api.py
+> +    ${python.interpreter} -m pytest --pyargs tests --ignore tests/test_tx_api.py
+
+Thanks!
