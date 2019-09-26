@@ -1,38 +1,40 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ceph: 14.2.3 -> 14.2.4
-Date: Thu, 26 Sep 2019 12:54:54 +0000
-Message-ID: <69518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceph: 14.2.3 -> 14.2.4
+Date: Thu, 26 Sep 2019 12:54:55 +0000
+Message-ID: <69518.patch.7a61cd29bda1@nixpkgs.nixlore.dev>
+In-Reply-To: <69518@nixpkgs.nixlore.dev>
+References: <69518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69518/commits/7a61cd29bda1fdbae148a95b593f18fa2e0ccb9f
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-According to https://ceph.com/releases/v14-2-4-nautilus-released/ , as serious regression has been fixed.
-
-The ceph NixOS test run without errors locally.
-
-**please backport to 19.09**
-cc @srhb
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69518
-base-commit: 29b0879e7c44c52232a369db3cfed82b0c9746fa
+ pkgs/tools/filesystems/ceph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 1755ef625f5a..141d21951a88 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -89,7 +89,7 @@ let
+     ps.six
+   ]);
+ 
+-  version = "14.2.3";
++  version = "14.2.4";
+ in rec {
+   ceph = stdenv.mkDerivation {
+     pname = "ceph";
+@@ -97,7 +97,7 @@ in rec {
+ 
+     src = fetchurl {
+       url = "http://download.ceph.com/tarballs/ceph-${version}.tar.gz";
+-      sha256 = "1pa8czb205pz4vjfh82gsgickj3cdjrx51mcx7acsyqgp3dfvl33";
++      sha256 = "1y6hixh6srd5aswhzq0sf0dbygwhx0ardx3w3f7qazf5rapvd03i";
+     };
+ 
+     patches = [
