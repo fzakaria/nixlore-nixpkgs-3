@@ -1,47 +1,99 @@
-From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
+From: "Jason Miller" <jcmiller@pdtpartners.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.tensorflow: fix for bazel settings for intel mkl, dnnl
-Date: Thu, 26 Sep 2019 05:27:28 +0000
-Message-ID: <69454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tensorflow: bugfix for bazel settings (intel mkl, dnnl)
+Date: Thu, 26 Sep 2019 05:27:29 +0000
+Message-ID: <69454.patch.4a4b44803cdc@nixpkgs.nixlore.dev>
+In-Reply-To: <69454@nixpkgs.nixlore.dev>
+References: <69454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69454/commits/4a4b44803cdc5c1bd4458d77aec71cb9e374d837
 X-GitHub-Login: jmillerpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-	modified:   pkgs/development/python-modules/tensorflow/default.nix
-
-###### Motivation for this change
-
-Nix Tensorflow does not support optionally using the Intel provided optimizations for Intel MKL, which must be enabled through additional compile flags.
-
-On modern Intel processors, this will generally provide improved performance and is  recommended in [Tensorflow's performance guide](https://www.tensorflow.org/guide/performance/overview).
-
-NOTE: This change depends on MKL-DNN, the open PR found here: #68014
-
-I've tested the changes on Linux with the above mentioned PR applied, both with an without Intel MKL enabled to confirm it works in both cases.  I do not have access to test on darwin, but believe that redirects to binary versions.  I would appreciate if someone could test with cuda, as this may need to be disabled when cudaSupport is enabled (I can make the change, but not test that myself).
-
-With MKL enabled tensorflow.python.framework.test_util.IsMklEnabled() returns _True_
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jyp @abbradar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69454
-base-commit: c6590b206361e3a07d84bf572102e472c8027162
+ pkgs/development/python-modules/tensorflow/1/default.nix | 8 +++++++-
+ pkgs/development/python-modules/tensorflow/2/default.nix | 8 +++++++-
+ 2 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow/1/default.nix b/pkgs/development/python-modules/tensorflow/1/default.nix
+index 78843c612ee1..1b7c338d2a12 100644
+--- a/pkgs/development/python-modules/tensorflow/1/default.nix
++++ b/pkgs/development/python-modules/tensorflow/1/default.nix
+@@ -18,6 +18,7 @@
+ # it would also make the default tensorflow package unfree. See
+ # https://groups.google.com/a/tensorflow.org/forum/#!topic/developers/iRCt5m4qUz0
+ , cudaSupport ? false, nvidia_x11 ? null, cudatoolkit ? null, cudnn ? null, nccl ? null
++, mklSupport ? false, mkl ? null
+ # XLA without CUDA is broken
+ , xlaSupport ? cudaSupport
+ # Default from ./configure script
+@@ -36,6 +37,8 @@ assert cudaSupport -> nvidia_x11 != null
+ # unsupported combination
+ assert ! (stdenv.isDarwin && cudaSupport);
+ 
++assert mklSupport -> mkl != null;
++
+ let
+   withTensorboard = pythonOlder "3.6";
+ 
+@@ -167,6 +170,8 @@ let
+       cudatoolkit
+       cudnn
+       nvidia_x11
++    ] ++ lib.optionals mklSupport [
++      mkl
+     ] ++ lib.optionals stdenv.isDarwin [
+       Foundation
+       Security
+@@ -284,7 +289,8 @@ let
+     ];
+     bazelBuildFlags = [
+       "--config=opt" # optimize using the flags set in the configure phase
+-    ];
++    ]
++    ++ lib.optionals (mklSupport) [ "--config=mkl" ];
+ 
+     bazelTarget = "//tensorflow/tools/pip_package:build_pip_package //tensorflow/tools/lib_package:libtensorflow";
+ 
+diff --git a/pkgs/development/python-modules/tensorflow/2/default.nix b/pkgs/development/python-modules/tensorflow/2/default.nix
+index 294303230847..2867308f9c43 100644
+--- a/pkgs/development/python-modules/tensorflow/2/default.nix
++++ b/pkgs/development/python-modules/tensorflow/2/default.nix
+@@ -18,6 +18,7 @@
+ # it would also make the default tensorflow package unfree. See
+ # https://groups.google.com/a/tensorflow.org/forum/#!topic/developers/iRCt5m4qUz0
+ , cudaSupport ? false, nvidia_x11 ? null, cudatoolkit ? null, cudnn ? null, nccl ? null
++, mklSupport ? false, mkl ? null
+ # XLA without CUDA is broken
+ , xlaSupport ? cudaSupport
+ # Default from ./configure script
+@@ -36,6 +37,8 @@ assert cudaSupport -> nvidia_x11 != null
+ # unsupported combination
+ assert ! (stdenv.isDarwin && cudaSupport);
+ 
++assert mklSupport -> mkl != null;
++
+ let
+   withTensorboard = pythonOlder "3.6";
+ 
+@@ -163,6 +166,8 @@ let
+       cudatoolkit
+       cudnn
+       nvidia_x11
++    ] ++ lib.optionals mklSupport [
++      mkl
+     ] ++ lib.optionals stdenv.isDarwin [
+       Foundation
+       Security
+@@ -278,7 +283,8 @@ let
+     ];
+     bazelBuildFlags = [
+       "--config=opt" # optimize using the flags set in the configure phase
+-    ];
++    ]
++    ++ lib.optionals (mklSupport) [ "--config=mkl" ];
+ 
+     bazelTarget = "//tensorflow/tools/pip_package:build_pip_package //tensorflow/tools/lib_package:libtensorflow";
+ 
