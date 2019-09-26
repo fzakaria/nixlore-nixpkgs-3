@@ -1,27 +1,35 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breeze-plymouth: allow usage of custom logo
-Date: Thu, 26 Sep 2019 14:44:45 +0000
-Message-ID: <69357.rc328655848@nixpkgs.nixlore.dev>
-In-Reply-To: <69357.rc328618385@nixpkgs.nixlore.dev>
-References: <69357@nixpkgs.nixlore.dev> <69357.rc328618385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 19.1.5 -> 19.2.0
+Date: Thu, 26 Sep 2019 14:45:15 +0000
+Message-ID: <69537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69357#discussion_r328655848
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69537
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
-> @@ -8,37 +8,40 @@
-> [...]
-> +  ;
-> +  
->    postPatch = ''
->        substituteInPlace cmake/FindPlymouth.cmake --subst-var out
-> -  '' + lib.optionalString nixosBranding ''
-> -      cp ${nixos-icons}/share/icons/hicolor/128x128/apps/nix-snowflake.png breeze/images/${logoName}.logo.png
-> +  '' + lib.optionalString (logoFile != null) ''
-> +      cp ${logoFile} breeze/images/${logoName}.logo.png
+###### Motivation for this change
 
-Hm, perhaps we could just use the basename of `logoFile`?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69537
+base-commit: a2e3bef2e5505ebf8f21eeef88620509cd0c654a
