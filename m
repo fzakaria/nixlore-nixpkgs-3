@@ -1,27 +1,15 @@
-From: "mtetreault" <mtetreault@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breeze-plymouth: allow usage of custom logo
-Date: Thu, 26 Sep 2019 20:39:06 +0000
-Message-ID: <69357.rc328815881@nixpkgs.nixlore.dev>
-In-Reply-To: <69357.rc328618385@nixpkgs.nixlore.dev>
-References: <69357@nixpkgs.nixlore.dev> <69357.rc328618385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.flit: fix tests and packaging
+Date: Thu, 26 Sep 2019 21:09:03 +0000
+Message-ID: <69546.merged.1569532143@nixpkgs.nixlore.dev>
+In-Reply-To: <69546@nixpkgs.nixlore.dev>
+References: <69546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69357#discussion_r328815881
-X-GitHub-Login: mtetreault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69546
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
-> @@ -8,37 +8,40 @@
-> [...]
-> +  ;
-> +  
->    postPatch = ''
->        substituteInPlace cmake/FindPlymouth.cmake --subst-var out
-> -  '' + lib.optionalString nixosBranding ''
-> -      cp ${nixos-icons}/share/icons/hicolor/128x128/apps/nix-snowflake.png breeze/images/${logoName}.logo.png
-> +  '' + lib.optionalString (logoFile != null) ''
-> +      cp ${logoFile} breeze/images/${logoName}.logo.png
-
-That would make sense. done.
+Merged into master as 28af6ac647861bc7ac5968029f89eec2a01bbce7.
