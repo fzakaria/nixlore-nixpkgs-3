@@ -1,12 +1,12 @@
 From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.labelbox: init at 2.1
-Date: Thu, 26 Sep 2019 02:32:17 +0000
-Message-ID: <68097.rc328412897@nixpkgs.nixlore.dev>
-In-Reply-To: <68097.patch.4791521864c6@nixpkgs.nixlore.dev>
-References: <68097@nixpkgs.nixlore.dev> <68097.patch.4791521864c6@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2019 02:34:00 +0000
+Message-ID: <68097.rc328413168@nixpkgs.nixlore.dev>
+In-Reply-To: <68097.rc328412897@nixpkgs.nixlore.dev>
+References: <68097@nixpkgs.nixlore.dev> <68097.rc328412897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68097#discussion_r328412897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68097#discussion_r328413168
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  checkInputs = [ pytest ];
 > +  doCheck = false;
 
-Put in a comment as to why you are disabling the tests.
+Since the tests aren't working from the Github source anyway, maybe we can revert back to PyPi? @jonringer.
