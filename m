@@ -1,15 +1,19 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUPS Printers not found in GTK applications
-Date: Thu, 26 Sep 2019 18:43:46 +0000
-Message-ID: <69559.c535635403@nixpkgs.nixlore.dev>
-In-Reply-To: <69559@nixpkgs.nixlore.dev>
-References: <69559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: 1.4.2 -> 1.4.3
+Date: Thu, 26 Sep 2019 18:47:04 +0000
+Message-ID: <69556.c535636609@nixpkgs.nixlore.dev>
+In-Reply-To: <69556@nixpkgs.nixlore.dev>
+References: <69556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69559#issuecomment-535635403
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69556#issuecomment-535636609
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some further information, I just rebooted into the last configuration I had for NixOS 19.09 on the unstable channel and printing is working again. So this seems to be related to the update to 20.03. Perhaps there was a GTK upgrade or something else major introduced in that time?
+Other things we should probably update at the same time (IIRC the tests are broken here for flatpak too)
+
+https://github.com/flatpak/xdg-dbus-proxy/releases/tag/0.1.2
+https://github.com/flatpak/flatpak-builder/releases/tag/1.0.9
+https://github.com/ostreedev/ostree/releases/tag/v2019.3
