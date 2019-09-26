@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: 1.1.4 -> 1.1.5
-Date: Thu, 26 Sep 2019 17:38:01 +0000
-Message-ID: <69544.r293890502@nixpkgs.nixlore.dev>
-In-Reply-To: <69544@nixpkgs.nixlore.dev>
-References: <69544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Reduce closure size of Qt applications
+Date: Thu, 26 Sep 2019 17:49:56 +0000
+Message-ID: <69426.c535615066@nixpkgs.nixlore.dev>
+In-Reply-To: <69426@nixpkgs.nixlore.dev>
+References: <69426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69544#pullrequestreview-293890502
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69426#issuecomment-535615066
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-executables seem to work
-leaf package
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@jonringer Where do you see that? Qt 5.11 should not even exist in `staging`.
