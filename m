@@ -1,17 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustc: 1.37.0 -> 1.38.0
-Date: Thu, 26 Sep 2019 16:22:06 +0000
-Message-ID: <69534.c535580381@nixpkgs.nixlore.dev>
-In-Reply-To: <69534@nixpkgs.nixlore.dev>
-References: <69534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc: compile with DWARF support by default
+Date: Thu, 26 Sep 2019 16:29:53 +0000
+Message-ID: <69552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69534#issuecomment-535580381
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69552
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `postPatch` phase needs an update on macOS: https://logs.nix.ci/?key=nixos/nixpkgs.69534&attempt_id=c1862a45-c16f-48d0-91e3-7b97d04d13b9
+~This is blocked by https://gitlab.haskell.org/ghc/ghc/issues/17255~
 
-Since it does not look like we would get the test suite running again, how about removing all test-related patch commands in `postPatch`?
+# Commit
+
+This allows our GHCs to build programs with DWARF debug information
+when -g is passed, see https://ghc.haskell.org/trac/ghc/wiki/DWARF.
+
+Compiling with debug symbols is off by default until GHC ticket
+https://gitlab.haskell.org/ghc/ghc/issues/15960
+(Using -g causes differences in generated core) is fixed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69552
+base-commit: 2bb4191613390c1e44018c317b028447595e8fe9
