@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.18.0 -> 0.19.0
-Date: Thu, 26 Sep 2019 11:07:50 +0000
-Message-ID: <69501.merged.1569496070@nixpkgs.nixlore.dev>
-In-Reply-To: <69501@nixpkgs.nixlore.dev>
-References: <69501@nixpkgs.nixlore.dev>
+Subject: Re: Gtk2 themes don't work in KDE unless gtk2 package is installed explicitly
+Date: Thu, 26 Sep 2019 11:09:29 +0000
+Message-ID: <69455.c535455160@nixpkgs.nixlore.dev>
+In-Reply-To: <69455@nixpkgs.nixlore.dev>
+References: <69455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69501
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69455#issuecomment-535455160
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ea96eebb87be79eec61a55744a47064c7f69c40.
+Hmmm, what do you see if you do `env | grep PIXBUF`?
+
+My spider senses wonder whether this could be related to https://github.com/NixOS/nixpkgs/pull/68492. As a complete shot in the dark, I wonder if https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/gdk-pixbuf.nix#L42 needs to be changed to be a `sessionVariable`.
+
+cc @worldofpeace
