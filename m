@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.09 edition
-Date: Thu, 26 Sep 2019 20:58:35 +0000
-Message-ID: <68361.c535683543@nixpkgs.nixlore.dev>
-In-Reply-To: <68361@nixpkgs.nixlore.dev>
-References: <68361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macvim: fix compatibility with Xcode 11
+Date: Thu, 26 Sep 2019 21:22:47 +0000
+Message-ID: <68534.merged.1569532967@nixpkgs.nixlore.dev>
+In-Reply-To: <68534@nixpkgs.nixlore.dev>
+References: <68534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-535683543
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68534
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Eval report for 1544918](https://gist.github.com/Ma27/09a7f1e5d8f14639e1673f106a56f283)
+Merged into master as 05a92768f27da5c66dd6ab8239df5c758921516f.
