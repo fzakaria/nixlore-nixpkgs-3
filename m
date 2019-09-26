@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Moving tt-rss root after setting up service fails because of existing role
-Date: Tue, 24 Sep 2019 06:12:40 +0000
-Message-ID: <66260.closed.1569305560@nixpkgs.nixlore.dev>
-In-Reply-To: <66260@nixpkgs.nixlore.dev>
-References: <66260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/modules-closure.sh: fix the modules closure
+Date: Thu, 26 Sep 2019 11:45:13 +0000
+Message-ID: <66235.c535466227@nixpkgs.nixlore.dev>
+In-Reply-To: <66235@nixpkgs.nixlore.dev>
+References: <66235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66260
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66235#issuecomment-535466227
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I opened a separate [pr](https://github.com/NixOS/nixpkgs/pull/69511) which should fix the check for missing modules as well.
