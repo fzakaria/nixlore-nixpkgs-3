@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] setuptools-build-hook: fix the develop mode
-Date: Thu, 26 Sep 2019 08:42:25 +0000
-Message-ID: <69486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] setuptools-build-hook: fix the develop mode
+Date: Thu, 26 Sep 2019 08:42:26 +0000
+Message-ID: <69486.patch.b438a05b2bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <69486@nixpkgs.nixlore.dev>
+References: <69486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69486/commits/b438a05b2bfbe2bb2f50a916d5abc4abe5a42de0
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -37,27 +39,20 @@ Finished executing setuptoolsShellHook
 
 There doesn't seem to be a need for eval in the setuptools-build-hook, especially as
 other hooks don't have it.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @FRidh
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69486
-base-commit: 954220b34171114e616be2cc7eb33c3119a92922
+ .../interpreters/python/hooks/setuptools-build-hook.sh          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+index db3e4225d293..2476bd45b4ad 100644
+--- a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+@@ -29,7 +29,7 @@ setuptoolsShellHook() {
+         export PATH="$tmp_path/bin:$PATH"
+         export PYTHONPATH="@pythonSitePackages@:$PYTHONPATH"
+         mkdir -p "$tmp_path/@pythonSitePackages@"
+-        eval "@pythonInterpreter@ -m pip -e . --prefix $tmp_path >&2"
++        @pythonInterpreter@ -m pip -e . --prefix $tmp_path >&2
+     fi
+ 
+     runHook postShellHook
