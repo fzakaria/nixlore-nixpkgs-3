@@ -1,21 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
-Date: Thu, 26 Sep 2019 05:58:34 +0000
-Message-ID: <67760.r293498011@nixpkgs.nixlore.dev>
-In-Reply-To: <67760@nixpkgs.nixlore.dev>
-References: <67760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Trojita: PGP decryption support
+Date: Thu, 26 Sep 2019 13:34:34 +0000
+Message-ID: <67932.rc328615544@nixpkgs.nixlore.dev>
+In-Reply-To: <67932.patch.6d03ad2fec92@nixpkgs.nixlore.dev>
+References: <67932@nixpkgs.nixlore.dev> <67932.patch.6d03ad2fec92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760#pullrequestreview-293498011
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67932#discussion_r328615544
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11494,6 +11494,8 @@ in
+>      automake = automake111x;
+>    };
+>  
+> +  kf5gpgmepp = callPackage ../development/libraries/kf5gpgmepp { };
 
-`nix-review` passes on NixOS
-diff LGTM
-leaf package
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+this should be ```libsForQt5.callPackage```
