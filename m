@@ -1,15 +1,15 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "mjhoy" <mjhoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drumstick: 1.1.2 -> 1.1.3
-Date: Thu, 26 Sep 2019 21:30:58 +0000
-Message-ID: <69513.c535693876@nixpkgs.nixlore.dev>
-In-Reply-To: <69513@nixpkgs.nixlore.dev>
-References: <69513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-hakyll: remove outdated patch.
+Date: Thu, 26 Sep 2019 21:36:35 +0000
+Message-ID: <69095.c535695514@nixpkgs.nixlore.dev>
+In-Reply-To: <69095@nixpkgs.nixlore.dev>
+References: <69095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69513#issuecomment-535693876
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69095#issuecomment-535695514
+X-GitHub-Login: mjhoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really know how to test this, but you could look at its reverse dependencies like Minuet. I originally intended to package & maintain Minuet, too, but someone beat me to it, and otherwise I had no use for drumstick on its own.
+i have a somewhat tangential question about this PR, feel free to ignore. if i'm on the `nixpkgs-19.09-darwin` channel, which doesn't appear to have this commit yet, how might i override my `hakyll` in my `config.nix` to adopt the changes here, to fix my hakyll build?
