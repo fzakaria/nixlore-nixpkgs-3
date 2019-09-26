@@ -1,34 +1,72 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python: fix flit setup hook
-Date: Thu, 26 Sep 2019 15:58:00 +0000
-Message-ID: <69546.patch.acfcec992a4d@nixpkgs.nixlore.dev>
-In-Reply-To: <69546@nixpkgs.nixlore.dev>
-References: <69546@nixpkgs.nixlore.dev>
+Subject: 2 network manager services linked - network manager does not start
+Date: Thu, 26 Sep 2019 15:58:27 +0000
+Message-ID: <69547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69546/commits/acfcec992a4dc16a060eca83858a9fb94377bd86
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69547
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/hooks/flit-build-hook.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+There seems to be a bug with the network manager on the latest unstable channel, which prevents the network manager service from startup
 
-diff --git a/pkgs/development/interpreters/python/hooks/flit-build-hook.sh b/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
-index faa3f6e3075f..48295dc36430 100644
---- a/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
-@@ -3,9 +3,9 @@ echo "Sourcing flit-build-hook"
- 
- flitBuildPhase () {
-     echo "Executing flitBuildPhase"
--    preBuild
-+    runHook preBuild
-     @pythonInterpreter@ -m flit build --format wheel
--    postBuild
-+    runHook postBuild
-     echo "Finished executing flitBuildPhase"
- }
- 
+**To Reproduce**
+Steps to reproduce the behavior:
+1. boot the system
+2. systemctl status network-manager
+```
+● network-manager.service - Network Manager
+   Loaded: error (Reason: Unit network-manager.service failed to load properly: File exists.)
+   Active: inactive (dead)
+     Docs: man:NetworkManager(8)
+
+Sep 26 17:47:17 foo systemd[1]: network-manager.service: Two services allocated for the same bus name org.freedesktop.NetworkManager, refusing operation.
+
+```
+**Expected behavior**
+The network manager starts.
+
+**Additional context**
+relevant entries in nix conf:
+```nix
+    networkmanager = { 
+      # enable the network manager
+      enable = true; 
+      appendNameservers = [ "censored1" "censored2" ];
+      unmanaged = [ 
+        "interface-name:usbbr0"
+        "interface-name:virbr*"
+        "interface-name:vnet*"
+        "interface-name:ve-*"
+        "interface-name:inetVL*"
+      ];  
+
+    };  
+```
+
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.2.16, NixOS, 20.03pre193829.f0fec244ca3 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(foo): `""`
+ - channels(root): `"nixos-20.03pre193829.f0fec244ca3"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- networkmanager
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/69547
