@@ -1,46 +1,15 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccls: 0.20190823 -> 0.20190823.3
-Date: Thu, 26 Sep 2019 11:19:32 +0000
-Message-ID: <69507.patch.2963c8811e91@nixpkgs.nixlore.dev>
-In-Reply-To: <69507@nixpkgs.nixlore.dev>
-References: <69507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clib: 1.8.1 -> 1.11.2
+Date: Thu, 26 Sep 2019 11:22:19 +0000
+Message-ID: <69491.c535459274@nixpkgs.nixlore.dev>
+In-Reply-To: <69491@nixpkgs.nixlore.dev>
+References: <69491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69507/commits/2963c8811e91d0441d04dcebee74753720b3464d
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69491#issuecomment-535459274
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/ccls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/ccls/default.nix b/pkgs/development/tools/misc/ccls/default.nix
-index e42c3e58db8e..8f805fcb759e 100644
---- a/pkgs/development/tools/misc/ccls/default.nix
-+++ b/pkgs/development/tools/misc/ccls/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ccls";
--  version = "0.20190823";
-+  version = "0.20190823.3";
- 
-   src = fetchFromGitHub {
-     owner = "MaskRay";
-     repo = "ccls";
-     rev = version;
--    sha256 = "1qy1kf83mrvbhwl8m0h7ralwd3sid8y8fpk7pmy81y1nq8f1cf6f";
-+    sha256 = "1sx31zp6q2qc6fz3r78rx34zp2x4blrqzxwbpww71vb6lp1clmdm";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -45,6 +45,6 @@ stdenv.mkDerivation rec {
-     homepage    = https://github.com/MaskRay/ccls;
-     license     = licenses.asl20;
-     platforms   = platforms.linux ++ platforms.darwin;
--    maintainers = [ maintainers.mic92 ];
-+    maintainers = with maintainers; [ mic92 tobim ];
-   };
- }
+Backported as db73b295caca06b784087c4c49c293f413db7b82.
