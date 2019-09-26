@@ -1,15 +1,28 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipgrab: 3.8.4 -> 3.8.5
-Date: Thu, 26 Sep 2019 18:02:58 +0000
-Message-ID: <69504.merged.1569520978@nixpkgs.nixlore.dev>
-In-Reply-To: <69504@nixpkgs.nixlore.dev>
-References: <69504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fio: 3.15 -> 3.16
+Date: Thu, 26 Sep 2019 18:04:53 +0000
+Message-ID: <69538.r293905952@nixpkgs.nixlore.dev>
+In-Reply-To: <69538@nixpkgs.nixlore.dev>
+References: <69538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69504
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69538#pullrequestreview-293905952
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14cea2ffe0e5f442182564728f6a00f6f703c649.
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executables seem to work
+
+```
+[5 built, 14 copied (26.4 MiB), 5.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/69538
+2 package were build:
+fio xfstests
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
