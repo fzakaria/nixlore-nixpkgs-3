@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pastel: 0.5.3 -> 0.6.1
-Date: Thu, 26 Sep 2019 11:04:59 +0000
-Message-ID: <69498.c535453674@nixpkgs.nixlore.dev>
-In-Reply-To: <69498@nixpkgs.nixlore.dev>
-References: <69498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.18.0 -> 0.19.0
+Date: Thu, 26 Sep 2019 11:07:50 +0000
+Message-ID: <69501.merged.1569496070@nixpkgs.nixlore.dev>
+In-Reply-To: <69501@nixpkgs.nixlore.dev>
+References: <69501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69498#issuecomment-535453674
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69501
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-(not backporting for now: the bump itself would be fine, but the package isn't available on release atm)
+Merged into master as 0ea96eebb87be79eec61a55744a47064c7f69c40.
