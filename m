@@ -1,42 +1,33 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron-cash: use wrapQtApp
-Date: Thu, 26 Sep 2019 14:32:54 +0000
-Message-ID: <69533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron-cash: use wrapQtApp
+Date: Thu, 26 Sep 2019 14:32:55 +0000
+Message-ID: <69533.patch.0838bc0ed571@nixpkgs.nixlore.dev>
+In-Reply-To: <69533@nixpkgs.nixlore.dev>
+References: <69533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69533/commits/0838bc0ed5718658538453f58b3698341bdc1b2e
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-fish: “./result/bin/electron-cash” terminated by signal SIGABRT (Abort)
-```
-I'll also backport this to 19.09.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Lassulus @nyanloutre
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69533
-base-commit: 5484f0f95b6f8fdb700cd5b4980c2ba08dc0a192
+ pkgs/applications/misc/electron-cash/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
+index 913afd766d3d..d0429d135d75 100644
+--- a/pkgs/applications/misc/electron-cash/default.nix
++++ b/pkgs/applications/misc/electron-cash/default.nix
+@@ -56,6 +56,10 @@ python3Packages.buildPythonApplication rec {
+       --replace "Exec=electron-cash" "Exec=$out/bin/electron-cash"
+   '';
+ 
++  postFixup = ''
++    wrapQtApp $out/bin/electron-cash
++  '';
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     $out/bin/electron-cash help >/dev/null
