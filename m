@@ -1,83 +1,39 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kwallet doesn't unlock on login
-Date: Fri, 27 Sep 2019 05:41:40 +0000
-Message-ID: <69632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mucommander: 0.9.2 -> 0.9.3-3
+Date: Fri, 27 Sep 2019 06:14:07 +0000
+Message-ID: <69633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69632
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69633
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-I've set Kwallet to unlock automatically on login but it doesn't unlock.
+backport for #69280 
 
-I'm **not** using KDE but my own i3-based environment, but I tested that this happens on Xfce too. I've tried SDDM and LightDM as my display manager, both fail to unlock the wallet.
+Ref. #68361
 
-I'm using recent nixos-unstable so I have the fix from this issue: #62045 That was supposed to fix on LightDM but the wallet still isn't unlocking with LightDM either.
+###### Things done
 
-This issue is related to KDE: #68316 But perhaps it's the same issue.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**To Reproduce**
+###### Notify maintainers
 
-Key parts in `configuration.nix`:
-
-```
-    services.xserver = {
-      enable = true;
-      displayManager.sddm.enable = true; # or lightdm
-      desktopManager.xfce.enable = true;
-    };
-
-    security.pam.services = {
-      gdm.enableKwallet = true;
-      kdm.enableKwallet = true;
-      lightdm.enableKwallet = true;
-      sddm.enableKwallet = true;
-      slim.enableKwallet = true;
-    };
-
-    environment.systemPackages = with pkgs; [
-      kdeFrameworks.kwallet
-      kdeApplications.kwalletmanager
-    ];
-
-```
-
-Note: Kwallet must have the same password as the user login.
-
-Steps to reproduce the behavior:
-
-0. (Log out and restart the display manager?)
-1. Log in to Xfce.
-2. Open `kwalletmanager5`.
-3. The wallet is locked.
-
-**Expected behavior**
-
-The wallet should be unlocked.
-
-**Metadata**
-
-```
-]$ nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.74, NixOS, 20.03.git.0adcf14 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - nixpkgs: `/etc/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @NixOS/backports
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/69632
+GitHub: https://github.com/NixOS/nixpkgs/pull/69633
+base-commit: bf949a8e80ebff6e25c757ff17df90023ecd739f
