@@ -1,19 +1,15 @@
-From: "mjhoy" <mjhoy@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-hakyll: remove outdated patch.
-Date: Fri, 27 Sep 2019 10:50:40 +0000
-Message-ID: <69095.c535890993@nixpkgs.nixlore.dev>
-In-Reply-To: <69095@nixpkgs.nixlore.dev>
-References: <69095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epson-escpr2: 1.0.29 -> 1.1.1
+Date: Fri, 27 Sep 2019 11:20:48 +0000
+Message-ID: <69376.c535899181@nixpkgs.nixlore.dev>
+In-Reply-To: <69376@nixpkgs.nixlore.dev>
+References: <69376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69095#issuecomment-535890993
-X-GitHub-Login: mjhoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69376#issuecomment-535899181
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout thanks! i did not know about `haskell.lib.markUnbroken` which gets me part of the way there. i still have trouble because it seems i actually need to _remove_ the appended patch, as i run into this error:
-
-`hash 'sha256-F59WHt52LOKGsGoaD3LAIZFEMe9s9WHfGxQgSh9Q8uQ=' has wrong length for hash type 'sha256'`
-
-@erictapen cool, for whatever reason i couldn't _find_ this commit, maybe commits from `haskell-updates` get squashed periodically or something? but applying the patch from this PR, and also marking unbroken with `hakyll = haskell.lib.markUnbroken super.hakyll` in my `haskellOverrides` worked (otherwise it still was marked as broken and refused to evaluate).
+I sent epson (there is a linux-printing@ address provided in the README or so) a mail asking them if they could also sign the source archive, to make it easier for us wrt trust. But I dont have too high hopes. I'd suggest that if the PR is otherwise OK, we should probably merge it, including backport for 19.09, and open a follow-up issue to figure out the mirror part.
