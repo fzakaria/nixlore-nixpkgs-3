@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate mixxx to Qt5 in version 2.1.6 or 2.2
-Date: Thu, 19 Sep 2019 07:27:08 +0000
-Message-ID: <53643.closed.1568878028@nixpkgs.nixlore.dev>
-In-Reply-To: <53643@nixpkgs.nixlore.dev>
-References: <53643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] WIP: Sign systemd boot EFI images for secure booting.
+Date: Fri, 27 Sep 2019 19:12:46 +0000
+Message-ID: <53901.c536064160@nixpkgs.nixlore.dev>
+In-Reply-To: <53901@nixpkgs.nixlore.dev>
+References: <53901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53643
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#issuecomment-536064160
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any progress on this?
