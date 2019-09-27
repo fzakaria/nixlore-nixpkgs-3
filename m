@@ -1,42 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lammps-cython: fix tests
-Date: Fri, 27 Sep 2019 17:55:09 +0000
-Message-ID: <69678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lammps-cython: fix tests
+Date: Fri, 27 Sep 2019 17:55:10 +0000
+Message-ID: <69678.patch.2aaea01b2be8@nixpkgs.nixlore.dev>
+In-Reply-To: <69678@nixpkgs.nixlore.dev>
+References: <69678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69678/commits/2aaea01b2be8e60bd52d79f2ec1d15bc027b7505
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken while reviewing another package of mine.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[2 built, 1 copied (22.8 MiB), 4.2 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/69678
-2 package were build:
-python37Packages.dftfit python37Packages.lammps-cython
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69678
-base-commit: 8706d9c4a3cb9138847179222c589708e897dbad
+ pkgs/development/python-modules/lammps-cython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lammps-cython/default.nix b/pkgs/development/python-modules/lammps-cython/default.nix
+index 501e4adc21d6..df2a122d0681 100644
+--- a/pkgs/development/python-modules/lammps-cython/default.nix
++++ b/pkgs/development/python-modules/lammps-cython/default.nix
+@@ -9,7 +9,7 @@
+ , pymatgen
+ , ase
+ , pytestrunner
+-, pytest
++, pytest_4
+ , pytestcov
+ , isPy3k
+ , openssh
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   };
+ 
+   buildInputs = [ cython pytestrunner ];
+-  checkInputs = [ pytest pytestcov openssh ];
++  checkInputs = [ pytest_4 pytestcov openssh ];
+   propagatedBuildInputs = [ mpi4py pymatgen ase numpy ];
+ 
+   preBuild = ''
