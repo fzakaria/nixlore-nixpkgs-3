@@ -1,10 +1,12 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libX11: adds upstream patch to fix cross-compilation
-Date: Fri, 27 Sep 2019 21:15:45 +0000
-Message-ID: <69700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libX11: adds upstream patch to fix cross-compilation
+Date: Fri, 27 Sep 2019 21:15:46 +0000
+Message-ID: <69700.patch.85f97f2d0198@nixpkgs.nixlore.dev>
+In-Reply-To: <69700@nixpkgs.nixlore.dev>
+References: <69700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69700/commits/85f97f2d01982cc53f9b4e73cfd59557a53e23ad
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,33 +17,26 @@ platforms works as it did previously.
 
 See their commit for more explanation:
 
-
  * https://cgit.freedesktop.org/xorg/lib/libX11/commit/?id=0327c427d62f671eced067c6d9b69f4e216a8cac
-
-
-###### Motivation for this change
-
-
-###### Things done
-
-☑️ Verified that it builds the nixos sd image using [this configuration](https://github.com/samueldr/cross-system).
-
-- ☑️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ☑️ NixOS
-   - 🔲 macOS
-   - 🔲 other Linux distributions
-- 🔲 Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- 🔲 Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- 🔲 Tested execution of all binary files (usually in `./result/bin/`)
-- 🔲 Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ☑️ Ensured that relevant documentation is up to date
-- ☑️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dtzWill author of the upgrade #68072
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69700
-base-commit: c0cba22090c6fda2d47458cfa9a5a61e3aafcfef
+ pkgs/servers/x11/xorg/overrides.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 7e081b664b33..4dc96ddd91b6 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -79,6 +79,13 @@ self: super:
+ 
+   libX11 = super.libX11.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" "man" ];
++    patches = [
++      # Fixes an issue that happens when cross-compiling for us.
++      (fetchpatch {
++        url = "https://cgit.freedesktop.org/xorg/lib/libX11/patch/?id=0327c427d62f671eced067c6d9b69f4e216a8cac";
++        sha256 = "11k2mx56hjgw886zf1cdf2nhv7052d5rggimfshg6lq20i38vpza";
++      })
++    ];
+     configureFlags = attrs.configureFlags or []
+       ++ malloc0ReturnsNullCrossFlag;
+     depsBuildBuild = [ buildPackages.stdenv.cc ];
