@@ -1,51 +1,43 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] riot-desktop: 1.3.5 -> 1.4.0
-Date: Fri, 27 Sep 2019 13:41:50 +0000
-Message-ID: <69645.patch.ec0d11a72f01@nixpkgs.nixlore.dev>
-In-Reply-To: <69645@nixpkgs.nixlore.dev>
-References: <69645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add autochanger support to bacula-sd & improving the module in general
+Date: Fri, 27 Sep 2019 14:40:03 +0000
+Message-ID: <69646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69645/commits/ec0d11a72f014d3934e2e5b527aed8cd1f154636
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69646
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/riot/riot-desktop-package.json         | 2 +-
- .../networking/instant-messengers/riot/riot-desktop.nix       | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
++ Fixing interrupted descriptions
++ Added more verbose descriptions
++ Added `<literal>`s to the descriptions
++ uniformly reformated descriptions to break at 80 chars
 
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-index b9017c12d60b..cfc38fb4ae7e 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "riot-web",
-   "productName": "Riot",
-   "main": "src/electron-main.js",
--  "version": "1.3.5",
-+  "version": "1.4.0",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "New Vector Ltd.",
-   "dependencies": {
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-index 1fde990e4a87..885e90a98c44 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-@@ -6,12 +6,12 @@
- 
- let
-   executableName = "riot-desktop";
--  version = "1.3.5";
-+  version = "1.4.0";
-   riot-web-src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "riot-web";
-     rev = "v${version}";
--    sha256 = "05xwp6062lvjsy539swa6dxj3k3dw1667nkx8ffwdl1dg17wphy8";
-+    sha256 = "1p8bl7v2214shywn53fpcb27vvvdjrs3kcys3f045v2l5fg5xhsa";
-   };
- 
- in yarn2nix-moretea.mkYarnPackage rec {
+###### Motivation for this change
+
+I'm not satisfied with the current state of the bacula module. I have almost no expertise on nixos modules and my hope is, that this PR motivates others to help improving the module. Also, this may solve https://github.com/NixOS/nixpkgs/issues/65805.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @bobvanderlinden @ericsagnes @proteansec
+Please give feedback and/or suggestions on how to improve this!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69646
+base-commit: 879339018534bad1e11955cc7b51bf9e7a721cd4
