@@ -1,40 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gdm: update description
-Date: Fri, 27 Sep 2019 21:44:29 +0000
-Message-ID: <69706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gdm: update description
+Date: Fri, 27 Sep 2019 21:44:30 +0000
+Message-ID: <69706.patch.e4cce87fbaff@nixpkgs.nixlore.dev>
+In-Reply-To: <69706@nixpkgs.nixlore.dev>
+References: <69706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69706/commits/e4cce87fbaff0c6f13ca391f5c1d0c4760e31648
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 GDM isn't dangerous anymore in NixOS.
-
-###### Motivation for this change
-This doesn't make NixOS look very good  :rofl:
-
-For sure backporting.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69706
-base-commit: af5176b430f22ce35934b62814c3485ed8c34c37
+ nixos/modules/services/x11/display-managers/gdm.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index 0a5d52e319ec..6c7853966139 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -42,10 +42,7 @@ in
+     services.xserver.displayManager.gdm = {
+ 
+       enable = mkEnableOption ''
+-        GDM as the display manager.
+-        <emphasis>GDM in NixOS is not well-tested with desktops other
+-        than GNOME, so use with caution, as it could render the
+-        system unusable.</emphasis>
++        GDM, the GNOME Display Manager
+       '';
+ 
+       debug = mkEnableOption ''
