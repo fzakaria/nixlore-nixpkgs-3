@@ -1,15 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Various: Add support for raspberry pi 4.
-Date: Fri, 27 Sep 2019 19:54:04 +0000
-Message-ID: <68265.c536075666@nixpkgs.nixlore.dev>
-In-Reply-To: <68265@nixpkgs.nixlore.dev>
-References: <68265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] FOSS FPGA toolchain: bump versions and enable tests
+Date: Fri, 27 Sep 2019 20:14:19 +0000
+Message-ID: <68107.c536081598@nixpkgs.nixlore.dev>
+In-Reply-To: <68107@nixpkgs.nixlore.dev>
+References: <68107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68265#issuecomment-536075666
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68107#issuecomment-536081598
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for this, just as i'm about to setup my pi4 this hit the repo, so i can go for a nix setup - made my day - you are awesome
+(@thoughtpolice commas broke it and you missed off glasgow ^^; )
