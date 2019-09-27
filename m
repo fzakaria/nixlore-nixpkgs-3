@@ -1,26 +1,29 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 3.1.0 -> 3.2.0
-Date: Fri, 27 Sep 2019 07:14:32 +0000
-Message-ID: <69621.rc328940026@nixpkgs.nixlore.dev>
-In-Reply-To: <69621.patch.a9a8dba0d75f@nixpkgs.nixlore.dev>
-References: <69621@nixpkgs.nixlore.dev> <69621.patch.a9a8dba0d75f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] innoextract: 1.7 -> 1.8
+Date: Fri, 27 Sep 2019 07:31:36 +0000
+Message-ID: <69599.r294155323@nixpkgs.nixlore.dev>
+In-Reply-To: <69599@nixpkgs.nixlore.dev>
+References: <69599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69621#discussion_r328940026
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69599#pullrequestreview-294155323
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
-> @@ -2,8 +2,8 @@
->  
->  buildGoModule rec {
->    pname = "kustomize";
-> -  version = "3.1.0";
-> -  # rev is the 3.1.0 commit, mainly for kustomize version command output
-> +  version = "3.2.0";
-> +  # rev is the 3.2.0 commit, mainly for kustomize version command output
->    rev = "95f3303493fdea243ae83b767978092396169baf";
+Approved.
 
-We need to change this commit hash too (otherwise the `kustomize version` output will be incoherent)
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
+
+```
+[3 built (1 failed), 1 copied (0.0 MiB), 0.0 MiB DL]
+error: build of '/nix/store/nb9m8f9zhvx0v996k1qwvdjg957wkmk7-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/69599
+2 package were build:
+gogUnpackHook innoextract
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
