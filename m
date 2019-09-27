@@ -1,37 +1,37 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hdf5: Fix dependencies and flavors with multiple outputs
-Date: Fri, 27 Sep 2019 10:56:54 +0000
-Message-ID: <69642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] netcdf4: Fix build with multiple hdf5 outputs
+Date: Fri, 27 Sep 2019 10:56:55 +0000
+Message-ID: <69642.patch.e7ae9ded9eb7@nixpkgs.nixlore.dev>
+In-Reply-To: <69642@nixpkgs.nixlore.dev>
+References: <69642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69642/commits/e7ae9ded9eb78b09b52e488e8981263b3fabc7e1
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In #69427, I made `hdf5` use multiple outputs to reduce closure size. This broke a few Python packages which depend on `hdf5`. Some flavors of `hdf5` were also broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69642
-base-commit: 19430287867c666b5ce710d001b36d278805ce4e
+ pkgs/development/python-modules/netcdf4/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
+index d3a1cfe3907c..db31e177586a 100644
+--- a/pkgs/development/python-modules/netcdf4/default.nix
++++ b/pkgs/development/python-modules/netcdf4/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPyPy, pytest
++{ stdenv, lib, buildPythonPackage, fetchPypi, isPyPy, pytest
+ , numpy, zlib, netcdf, hdf5, curl, libjpeg, cython, cftime
+ }:
+ buildPythonPackage rec {
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+ 
+   # Variables used to configure the build process
+   USE_NCCONFIG="0";
+-  HDF5_DIR=hdf5;
++  HDF5_DIR = lib.getDev hdf5;
+   NETCDF4_DIR=netcdf;
+   CURL_DIR=curl.dev;
+   JPEG_DIR=libjpeg.dev;
