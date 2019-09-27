@@ -1,37 +1,34 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tables: Fix build with multiple hdf5 outputs
-Date: Fri, 27 Sep 2019 10:56:56 +0000
-Message-ID: <69642.patch.475c9de274f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] hdf5: Fix flavored builds with multiple outputs
+Date: Fri, 27 Sep 2019 10:56:57 +0000
+Message-ID: <69642.patch.eeb6ee96eff2@nixpkgs.nixlore.dev>
 In-Reply-To: <69642@nixpkgs.nixlore.dev>
 References: <69642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69642/commits/475c9de274f0e121bcfe2ad324f742da875d48d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69642/commits/eeb6ee96eff2423aa99c39abd243821e903233e8
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tables/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/hdf5/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
-index 7b1b4f7c36f3..b366a8311746 100644
---- a/pkgs/development/python-modules/tables/default.nix
-+++ b/pkgs/development/python-modules/tables/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchPypi, python, buildPythonPackage
-+{ stdenv, lib, fetchPypi, python, buildPythonPackage
- , cython, bzip2, lzo, numpy, numexpr, hdf5, six, c-blosc, mock }:
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 3296c0a4f928..332938601901 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -53,7 +53,10 @@ stdenv.mkDerivation rec {
  
- buildPythonPackage rec {
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   # The setup script complains about missing run-paths, but they are
-   # actually set.
-   setupPyBuildFlags =
--    [ "--hdf5=${hdf5}"
-+    [ "--hdf5=${lib.getDev hdf5}"
-       "--lzo=${lzo}"
-       "--bzip2=${bzip2.dev}"
-       "--blosc=${c-blosc}"
+   postInstall = ''
+     find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
+-    moveToOutput bin/h5cc "''${!outputDev}"
++    moveToOutput 'bin/h5cc' "''${!outputDev}"
++    moveToOutput 'bin/h5c++' "''${!outputDev}"
++    moveToOutput 'bin/h5fc' "''${!outputDev}"
++    moveToOutput 'bin/h5pcc' "''${!outputDev}"
+   '';
+ 
+   meta = {
