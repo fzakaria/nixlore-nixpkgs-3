@@ -1,20 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Clarify wireless examples
-Date: Thu, 26 Sep 2019 23:19:59 +0000
-Message-ID: <66652.r294050992@nixpkgs.nixlore.dev>
-In-Reply-To: <66652@nixpkgs.nixlore.dev>
-References: <66652@nixpkgs.nixlore.dev>
+Subject: Re: Wireless Documention is Unclear and Ambiguous
+Date: Fri, 27 Sep 2019 02:56:20 +0000
+Message-ID: <66650.closed.1569552980@nixpkgs.nixlore.dev>
+In-Reply-To: <66650@nixpkgs.nixlore.dev>
+References: <66650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66652#pullrequestreview-294050992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66650
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Can we have the example in the manual have the same ap names as the options?
-
-So the hidden example in the option has `echelon =` while in the manual it's `echelonHidden`.
-Similar with the `free.wifi` and `freeWiFi`.
+Closed.
