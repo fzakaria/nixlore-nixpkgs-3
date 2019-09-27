@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add intel-compute-runtime / Intel NEO driver stack
-Date: Fri, 27 Sep 2019 10:53:01 +0000
-Message-ID: <63705.c535891635@nixpkgs.nixlore.dev>
-In-Reply-To: <63705@nixpkgs.nixlore.dev>
-References: <63705@nixpkgs.nixlore.dev>
+Subject: Re: Steam + Bumblebee?
+Date: Fri, 27 Sep 2019 12:22:39 +0000
+Message-ID: <63940.c535916425@nixpkgs.nixlore.dev>
+In-Reply-To: <63940@nixpkgs.nixlore.dev>
+References: <63940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63705#issuecomment-535891635
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63940#issuecomment-535916425
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closing. There is no much need for bumblebee, since nvidia finally implemented prime solution and there is a working PR https://github.com/NixOS/nixpkgs/pull/66601
