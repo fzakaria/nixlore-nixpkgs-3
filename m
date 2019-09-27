@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add useOzone and 'chromiumOzone' variant
-Date: Fri, 27 Sep 2019 13:22:55 +0000
-Message-ID: <61008.c535936783@nixpkgs.nixlore.dev>
-In-Reply-To: <61008@nixpkgs.nixlore.dev>
-References: <61008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add mastodon package and module
+Date: Fri, 27 Sep 2019 22:42:02 +0000
+Message-ID: <60788.rc329274172@nixpkgs.nixlore.dev>
+In-Reply-To: <60788.rc319766691@nixpkgs.nixlore.dev>
+References: <60788@nixpkgs.nixlore.dev> <60788.rc319766691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61008#issuecomment-535936783
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r329274172
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @zimbatm as a wayland user.
+> diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    ln -s ${mastodon-assets}/public/packs public/packs
+> +
+> +    for b in $(ls ${mastodon-gems}/bin/)
+> +    do
+> +      rm -f bin/$b
+> +      ln -s ${mastodon-gems}/bin/$b bin/$b
+> +    done
+> +
+
+What happens with `patchShebangs`?
