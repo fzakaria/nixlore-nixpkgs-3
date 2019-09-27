@@ -1,30 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] FOSS FPGA toolchain: bump versions and enable tests
-Date: Fri, 27 Sep 2019 15:24:00 +0000
-Message-ID: <68107.c535985893@nixpkgs.nixlore.dev>
-In-Reply-To: <68107@nixpkgs.nixlore.dev>
-References: <68107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos-option C++ rewrite with --all
+Date: Fri, 27 Sep 2019 16:30:01 +0000
+Message-ID: <68193.rc329154697@nixpkgs.nixlore.dev>
+In-Reply-To: <68193.rc322355192@nixpkgs.nixlore.dev>
+References: <68193@nixpkgs.nixlore.dev> <68193.rc322355192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68107#issuecomment-535985893
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193#discussion_r329154697
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All tests should be passing now, including on Darwin, and Glasgow's tests should now run successfully too, thanks to some more version bumps. Having now received my Glasgow revC1, I can confirm that the toolchain works end-to-end :)
+> diff --git a/nixos/modules/installer/tools/nixos-option/nixos-option.cc b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
+> @@ -0,0 +1,599 @@
+> [...]
+> +            // in the list or attribute set that doesn't name an option -- the "root" in "users.users.root.name".
+> +        } else if (v.type != tAttrs) {
+> +            throw Error("attribute '%s' in path '%s' attempts to index a value that should be a set but is %s", attr,
+> +                        path, showType(v));
+> +        } else {
+> +            auto const & next = v.attrs->find(ctx->state->symbols.create(attr));
+> +            if (next == v.attrs->end()) {
+> +                throw Error("attribute '%s' in path '%s' not found", attr, path);
 
-```
-[emily@yukari:~/src/nixpkgs]$ sudo glasgow run benchmark
-Please touch the device.
-I: g.device.hardware: building bitstream ID a92c784613f4e3ff9d79b5a993b0ef4b
-I: g.cli: running handler for applet 'benchmark'
-I: g.applet.internal.benchmark: running benchmark mode source for 8.000 MiB
-I: g.applet.internal.benchmark: mode source: 43.18 MiB/s (345.47 Mb/s)
-I: g.applet.internal.benchmark: running benchmark mode sink for 8.000 MiB
-I: g.applet.internal.benchmark: mode sink: 38.17 MiB/s (305.36 Mb/s)
-I: g.applet.internal.benchmark: running benchmark mode loopback for 8.000 MiB
-I: g.applet.internal.benchmark: mode loopback: 44.33 MiB/s (354.64 Mb/s)
-I: g.applet.internal.benchmark: running benchmark mode latency for 8.000 MiB
-I: g.applet.internal.benchmark: mode latency: 457.55 µs stddev: 111.84 µs
-```
+Seems to be fixed in the current version, thanks!
