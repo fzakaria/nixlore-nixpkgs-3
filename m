@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: Add libssh2 as dependency to support sftp inputs
-Date: Fri, 27 Sep 2019 01:59:09 +0000
-Message-ID: <69394.c535751695@nixpkgs.nixlore.dev>
-In-Reply-To: <69394@nixpkgs.nixlore.dev>
-References: <69394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webmacs: init at version 0.8
+Date: Fri, 27 Sep 2019 02:13:33 +0000
+Message-ID: <69088.c535755173@nixpkgs.nixlore.dev>
+In-Reply-To: <69088@nixpkgs.nixlore.dev>
+References: <69088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69394#issuecomment-535751695
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69088#issuecomment-535755173
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to play a stream over `sftp` and got this error: `sftp stream error: Host uses unrecognized session-key algorithm`
-
-Any ideas? Has anyone successfully tested this?
+@GrahamcOfBorg build webmacs
