@@ -1,35 +1,36 @@
-From: "cw789" <cw789@users.noreply.github.com>
+From: "cw" <789@webuhu.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 16.0.5 -> 17.0.0
-Date: Fri, 27 Sep 2019 08:13:05 +0000
-Message-ID: <69636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 16.0.5 -> 17.0.0
+Date: Fri, 27 Sep 2019 08:13:06 +0000
+Message-ID: <69636.patch.ad3f51f737d4@nixpkgs.nixlore.dev>
+In-Reply-To: <69636@nixpkgs.nixlore.dev>
+References: <69636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69636/commits/ad3f51f737d4022e1cf9539ce0649a38d4fb1daf
 X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @schneefux @bachp @globin @fpletz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69636
-base-commit: 81487f73eb5ecc1bb4d3ce5a3a2d97799c8ae127
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index c99ccc6e3cc4..3b994337e9ce 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nextcloud";
+-  version = "16.0.5";
++  version = "17.0.0";
+ 
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${pname}-${version}.tar.bz2";
+-    sha256 = "0lg5zaakfdngrh0ida0qbq76jbiab5fv46jziqf77zbnlx7wc2c7";
++    sha256 = "19j2l4qxkqsxcw75gvkinjqawia07wx2kcmzn8q33nzc6cdl50b0";
+   };
+ 
+   installPhase = ''
