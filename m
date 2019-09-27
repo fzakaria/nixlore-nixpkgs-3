@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macvim: fix compatibility with Xcode 11
-Date: Thu, 26 Sep 2019 21:24:32 +0000
-Message-ID: <68534.c535691962@nixpkgs.nixlore.dev>
-In-Reply-To: <68534@nixpkgs.nixlore.dev>
-References: <68534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editorconfig-checker: init at 2.0.2
+Date: Fri, 27 Sep 2019 00:47:53 +0000
+Message-ID: <68476.c535737229@nixpkgs.nixlore.dev>
+In-Reply-To: <68476@nixpkgs.nixlore.dev>
+References: <68476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68534#issuecomment-535691962
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68476#issuecomment-535737229
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[detached HEAD 5851328a8eb] macvim: fix compatibility with Xcode 11
- Author: Lily Ballard <lily@sb.org>
- Date: Wed Sep 11 20:13:36 2019 -0700
- 2 files changed, 30 insertions(+)
-Press Enter to continue
+ping @dochang @FRidh @costrouc @kalbasit
