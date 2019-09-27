@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Matomo (module, package) updates
-Date: Fri, 27 Sep 2019 11:47:13 +0000
-Message-ID: <69342.c535906244@nixpkgs.nixlore.dev>
-In-Reply-To: <69342@nixpkgs.nixlore.dev>
-References: <69342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avocode: 3.9.2 -> 3.9.3
+Date: Fri, 27 Sep 2019 11:47:44 +0000
+Message-ID: <69466.merged.1569584864@nixpkgs.nixlore.dev>
+In-Reply-To: <69466@nixpkgs.nixlore.dev>
+References: <69466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69342#issuecomment-535906244
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69466
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to have an in-depth look on Sunday. Ahead: Just properly referencing the option instead of the value seems to be a good solution for the `phpSocket` issue.
+Merged into master as da4a34feb99fd020ef354bea3c82a3804be6bd92.
