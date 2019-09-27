@@ -1,26 +1,15 @@
-From: "teal77" <teal77@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updated Realtek wifi codes (rtlwifi_new-extended)
-Date: Fri, 27 Sep 2019 11:09:57 +0000
-Message-ID: <65435.c535896271@nixpkgs.nixlore.dev>
-In-Reply-To: <65435@nixpkgs.nixlore.dev>
-References: <65435@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy390 fails to build with linux_latest
+Date: Fri, 27 Sep 2019 21:53:45 +0000
+Message-ID: <65219.c536108413@nixpkgs.nixlore.dev>
+In-Reply-To: <65219@nixpkgs.nixlore.dev>
+References: <65219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65435#issuecomment-535896271
-X-GitHub-Login: teal77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65219#issuecomment-536108413
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-(linuxPackages.rtlwifi_new.overrideAttrs (oldAttrs: rec {
-      src = fetchFromGitHub {
-    owner = "lwfinger";
-    repo = "rtlwifi_new";
-    rev = "83fc4fc1245e672e9dc9240c668175ae09b753d5";
-    sha256 = "09pnv2scamlnb80kpj4kfizhb18fs4gp58ld4pxy0png7fcwssvz";
-  };
-    }))
-```
-
-I tried to override src attribute to point to a commit in extended branch. I can see it build the driver I want in logs, but the build outputs don't get copied to kernel module dir.
+Same error (but no solution provided) happened recently with nvidia-x11 418.74 and linux 5.2.17.
