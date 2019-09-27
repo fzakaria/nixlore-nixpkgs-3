@@ -1,55 +1,67 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] clar-oui: init with clarissa.src
-Date: Fri, 27 Sep 2019 15:48:24 +0000
-Message-ID: <69660.patch.3ca2ae5d5832@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] clar: init with clarissa.src
+Date: Fri, 27 Sep 2019 15:48:25 +0000
+Message-ID: <69660.patch.8224c8d13b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <69660@nixpkgs.nixlore.dev>
 References: <69660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69660/commits/3ca2ae5d5832e7a6427f5a6762fd301ea78f2321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69660/commits/8224c8d13b2dc55a068409d683e299e35f14ff04
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/clarissa/oui.nix | 32 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/networking/clarissa/oui.nix
+ pkgs/tools/networking/clarissa/clar.nix | 44 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/networking/clarissa/clar.nix
 
-diff --git a/pkgs/tools/networking/clarissa/oui.nix b/pkgs/tools/networking/clarissa/oui.nix
+diff --git a/pkgs/tools/networking/clarissa/clar.nix b/pkgs/tools/networking/clarissa/clar.nix
 new file mode 100644
-index 000000000000..06d1baad2aaa
+index 000000000000..af68c922952a
 --- /dev/null
-+++ b/pkgs/tools/networking/clarissa/oui.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/tools/networking/clarissa/clar.nix
+@@ -0,0 +1,44 @@
 +{ lib, stdenv
 +, clarissa
-+, wget
-+, cacert
++, clar-oui
++, asciidoctor
++, dnsutils
++, makeWrapper
 +}:
 +
 +stdenv.mkDerivation rec {
 +
-+  pname = "clar-oui";
++  pname = "clar";
 +  version = clarissa.version;
 +
 +  src = clarissa.src;
 +
-+  outputHashMode = "recursive";
-+  outputHashAlgo = "sha256";
-+  outputHash = "07b9gpjknrgyb0a9fr1sr3mkm3cgr566zjd1jz1iyy2fxb5a3ik5";
++  nativeBuildInputs = [ asciidoctor makeWrapper ];
 +
-+  nativeBuildInputs = [ wget cacert ];
++  outputs = [ "out" "man" ];
 +
 +  makeFlags = [ "DESTDIR=${placeholder "out"}" "PREFIX=" ];
 +
 +  dontBuild = true;
-+  installTargets = [ "clean" "install-oui" ];
++  installTargets = [ "install-clar" ];
++  postInstall = ''
++    wrapProgram $out/bin/clar \
++      --prefix PATH : ${lib.makeBinPath [ clarissa dnsutils ]} \
++      --set CLAR_OUI ${clar-oui}/share/misc/clar_OUI.csv
++  '';
 +
 +  meta = with lib; {
-+    description = "Organizationally Unique Identifier (OUI) file for use with the clar utility";
++    description = "Utility for using clarissa's output";
++    longDescription = ''
++      This utility uses clarissa's output to provide a variety of formats and functions.
++      Such as: presenting the MAC and IP addresses along with an associated domain name
++      and the MAC vendor ID,
++      provide a near instantaneous arp-scan like output
++      and accessing clarissa's output without installing the daemon in the environment.
++    '';
 +    homepage = "https://gitlab.com/evils/clarissa";
 +    license = licenses.bsd3;
 +    platforms = platforms.unix;
@@ -57,15 +69,15 @@ index 000000000000..06d1baad2aaa
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 83577e9c1d99..c798666d88e8 100644
+index c798666d88e8..21e057e4d58b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1855,6 +1855,8 @@ with pkgs;
+@@ -1854,7 +1854,7 @@ with pkgs;
+   };
  
    clarissa = callPackage ../tools/networking/clarissa { };
+-
++  clar = callPackage ../tools/networking/clarissa/clar.nix { };
+   clar-oui = callPackage ../tools/networking/clarissa/oui.nix { };
  
-+  clar-oui = callPackage ../tools/networking/clarissa/oui.nix { };
-+
    fedora-backgrounds = callPackage ../data/misc/fedora-backgrounds { };
- 
-   coconut = with python3Packages; toPythonApplication coconut;
