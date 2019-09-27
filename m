@@ -1,22 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kwallet doesn't unlock on login
+Subject: [PATCH 0/1] librseq: init at 0.1pre54_1526001
 Date: Fri, 27 Sep 2019 17:36:40 +0000
-Message-ID: <69632.c536032198@nixpkgs.nixlore.dev>
-In-Reply-To: <69632@nixpkgs.nixlore.dev>
-References: <69632@nixpkgs.nixlore.dev>
+Message-ID: <69674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69632#issuecomment-536032198
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69674
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's the same as #68316, you should see a core for kwalletd like this:
+###### Things done
 
-```
-$ coredumpctl
-...
-Thu 2019-09-26 13:42:07 EDT    2336  1000   100   6 missing   /nix/store/38w20yz66bzkmrw6l2ml8x0alj1mkzxq-kwallet-5.61.0-bin/bin/.kwalletd5-wrapped
-...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] other Linux distributions
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69674
+base-commit: 8706d9c4a3cb9138847179222c589708e897dbad
