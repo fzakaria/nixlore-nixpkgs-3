@@ -1,33 +1,85 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Clarissa: init at 1.0-80-g00c2581
-Date: Fri, 27 Sep 2019 15:48:21 +0000
-Message-ID: <69660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] clarissa: init at 1.0-80-g00c2581
+Date: Fri, 27 Sep 2019 15:48:22 +0000
+Message-ID: <69660.patch.ecf448c64b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <69660@nixpkgs.nixlore.dev>
+References: <69660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69660/commits/ecf448c64b7bfa150b46ef698bf7c692c01a55fc
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want to share my tool.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - `36910136`
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69660
-base-commit: 212dcb403ee725448288fd36548cbb3a43496d94
+ pkgs/tools/networking/clarissa/default.nix | 46 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/networking/clarissa/default.nix
+
+diff --git a/pkgs/tools/networking/clarissa/default.nix b/pkgs/tools/networking/clarissa/default.nix
+new file mode 100644
+index 000000000000..0ac0f624e680
+--- /dev/null
++++ b/pkgs/tools/networking/clarissa/default.nix
+@@ -0,0 +1,46 @@
++{ lib, stdenv
++, fetchFromGitLab
++, libpcap, perl
++, asciidoctor
++}:
++
++stdenv.mkDerivation rec {
++
++  pname = "clarissa";
++  version = "1.0-80-g00c2581";
++
++  outputs = [ "out" "man" ];
++  separateDebugInfo = true;
++
++  src = fetchFromGitLab {
++    owner = "evils";
++    repo = "clarissa";
++    rev = "00c258184642f62d7ce151bcf7ce5e13e72ce681";
++    hash = "sha256-YQzsZ9rooCTUaGG7GVAmN0aTmNHzPHARHWhwXSgWUHU=";
++  };
++
++  nativeBuildInputs = [ asciidoctor ];
++  buildInputs = [ libpcap ];
++
++  installTargets = "install-clarissa";
++
++  checkInputs = [ perl ];
++  makeFlags = [ "DESTDIR=${placeholder "out"}" "PREFIX=" ];
++
++  checkTarget = "test";
++  doCheck = true;
++
++  dontBuild = true;
++
++  meta = with lib; {
++    description = "Near-real-time network census daemon";
++    longDescription = ''
++      Clarissa is a daemon which keeps track of connected MAC addresses on a network.
++      It can report these with sub-second resolution and can monitor passively.
++    '';
++    homepage = "https://gitlab.com/evils/clarissa";
++    license = licenses.bsd3;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.evils ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15d61c44a95e..83577e9c1d99 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1853,6 +1853,8 @@ with pkgs;
+     withDriver = false;
+   };
+ 
++  clarissa = callPackage ../tools/networking/clarissa { };
++
+   fedora-backgrounds = callPackage ../data/misc/fedora-backgrounds { };
+ 
+   coconut = with python3Packages; toPythonApplication coconut;
