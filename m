@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enhancing `lib.makeScope`
-Date: Fri, 27 Sep 2019 18:49:43 +0000
-Message-ID: <68967.c536056763@nixpkgs.nixlore.dev>
-In-Reply-To: <68967@nixpkgs.nixlore.dev>
-References: <68967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decred: 1.1.2 -> 1.5.0
+Date: Fri, 27 Sep 2019 19:32:02 +0000
+Message-ID: <68798.c536069517@nixpkgs.nixlore.dev>
+In-Reply-To: <68798@nixpkgs.nixlore.dev>
+References: <68798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68967#issuecomment-536056763
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68798#issuecomment-536069517
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hehe it may be clever, but that doesn't make me hate it any less!
-
-Good luck mulling it over :)
+@GrahamcOfBorg build dcrd dcrwallet
