@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fryfrog" <fryfrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chronograf: init at 1.7.11
-Date: Wed, 25 Sep 2019 06:29:58 +0000
-Message-ID: <64703.c534874831@nixpkgs.nixlore.dev>
-In-Reply-To: <64703@nixpkgs.nixlore.dev>
-References: <64703@nixpkgs.nixlore.dev>
+Subject: Re: Update export_kernel_fpu_functions.patch for 5.2?
+Date: Fri, 27 Sep 2019 21:16:54 +0000
+Message-ID: <64613.c536099330@nixpkgs.nixlore.dev>
+In-Reply-To: <64613@nixpkgs.nixlore.dev>
+References: <64613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64703#issuecomment-534874831
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64613#issuecomment-536099330
+X-GitHub-Login: fryfrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For grafana we ended up taking the javascript assets from the binary package and only building the go project itself. Might be a viable option here to avoid the dependency hell.
+Nooooo, 0.8.2 pulled the work-a-round because it caused problems in older kernels. See https://github.com/zfsonlinux/zfs/issues/9346 for details.
