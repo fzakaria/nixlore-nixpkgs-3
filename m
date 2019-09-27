@@ -1,36 +1,60 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] add pdfrw and pagelabels
-Date: Fri, 27 Sep 2019 08:18:51 +0000
-Message-ID: <69637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pdfrw: init at 0.4.0
+Date: Fri, 27 Sep 2019 08:18:52 +0000
+Message-ID: <69637.patch.972df3c37c15@nixpkgs.nixlore.dev>
+In-Reply-To: <69637@nixpkgs.nixlore.dev>
+References: <69637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69637/commits/972df3c37c15d309b01c5589dcec8fe89f40a4bc
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want to package https://github.com/dsanson/termpdf.py (I have but there is an issue when importing fitz so termpdf.py update will be delayed until I fix it).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69637
-base-commit: 69831fcda3cc3f3eee50f45fff7a4e9603e3e54b
+ .../python-modules/pdfrw/default.nix          | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pdfrw/default.nix
+
+diff --git a/pkgs/development/python-modules/pdfrw/default.nix b/pkgs/development/python-modules/pdfrw/default.nix
+new file mode 100644
+index 000000000000..15b8a8dc8d6b
+--- /dev/null
++++ b/pkgs/development/python-modules/pdfrw/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "pdfrw";
++  version = "0.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1x1yp63lg3jxpg9igw8lh5rc51q353ifsa1bailb4qb51r54kh0d";
++  };
++
++  # tests require the extra download of github.com/pmaupin/static_pdfs
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "pdfrw is a pure Python library that reads and writes PDFs.";
++    homepage = "https://github.com/pmaupin/pdfrw";
++    maintainers = with maintainers; [ teto ];
++    license =  licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0f16f8c3afd0..838e0e94cab0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4890,6 +4890,8 @@ in {
+ 
+   pdfkit = callPackage ../development/python-modules/pdfkit { };
+ 
++  pdfrw = callPackage ../development/python-modules/pdfrw { };
++
+   periodictable = callPackage ../development/python-modules/periodictable { };
+ 
+   pgcli = callPackage ../development/tools/database/pgcli {};
