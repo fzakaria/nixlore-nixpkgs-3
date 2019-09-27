@@ -1,48 +1,29 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cabal2nix: fix build
-Date: Fri, 27 Sep 2019 10:20:47 +0000
-Message-ID: <69640.patch.e7eb269d455d@nixpkgs.nixlore.dev>
-In-Reply-To: <69640@nixpkgs.nixlore.dev>
-References: <69640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtile: FIX No module named 'pkg_resources'
+Date: Fri, 27 Sep 2019 10:27:51 +0000
+Message-ID: <69641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69640/commits/e7eb269d455d7afa0fd7abb211036f721b7afc78
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69641
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, the build fails with:
+###### Things done
 
-```
-Warning:
-    This package indirectly depends on multiple versions of the same package. This is very likely to cause a compile failure.
-      package hackage-db (hackage-db-2.0.1-AliTRXEJBGFAEMpONOEnbV) requires Cabal-2.4.0.1
-      package hpack (hpack-0.32.0-1iJuukTWmC4EGkYhAiFeII) requires Cabal-3.0.0.0-CD1INMNwoxXIKVgcu1nec5
-      package distribution-nixpkgs (distribution-nixpkgs-1.3.1-82Z2DCdLAUs8Q2gjtlPLz5) requires Cabal-3.0.0.0-CD1INMNwoxXIKVgcu1nec5
-      package cabal2nix (cabal2nix-2.15.0) requires Cabal-3.0.0.0-CD1INMNwoxXIKVgcu1nec5
-      package cabal2nix (cabal2nix-2.15.0) requires Cabal-3.0.0.0-CD1INMNwoxXIKVgcu1nec5
-      package cabal2nix (cabal2nix-2.15.0) requires Cabal-3.0.0.0-CD1INMNwoxXIKVgcu1nec5
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../haskell-modules/configuration-ghc-8.6.x.nix           | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index 455b2358da77..41b6177efef6 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -95,7 +95,11 @@ self: super: {
-   # Newer versions don't compile.
-   resolv = self.resolv_0_1_1_2;
- 
--  # cabal2nix needs the latest version of Cabal.
--  cabal2nix = super.cabal2nix.overrideScope (self: super: { Cabal = self.Cabal_3_0_0_0; });
-+  # cabal2nix needs the latest version of Cabal, and the one
-+  # hackage-db uses must match, so take the latest
-+  cabal2nix = super.cabal2nix.overrideScope (self: super: {
-+    Cabal = self.Cabal_3_0_0_0;
-+    hackage-db = self.hackage-db_2_1_0;
-+  });
- 
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/69641
+base-commit: 6cf6a22a9fbb30c2c577a8e72ac1553587cc1ca9
