@@ -1,15 +1,17 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-escpr2: 1.0.29 -> 1.1.1
-Date: Fri, 27 Sep 2019 11:20:48 +0000
-Message-ID: <69376.c535899181@nixpkgs.nixlore.dev>
-In-Reply-To: <69376@nixpkgs.nixlore.dev>
-References: <69376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Matomo (module, package) updates
+Date: Fri, 27 Sep 2019 11:36:09 +0000
+Message-ID: <69342.c535903300@nixpkgs.nixlore.dev>
+In-Reply-To: <69342@nixpkgs.nixlore.dev>
+References: <69342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69376#issuecomment-535899181
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69342#issuecomment-535903300
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I sent epson (there is a linux-printing@ address provided in the README or so) a mail asking them if they could also sign the source archive, to make it easier for us wrt trust. But I dont have too high hopes. I'd suggest that if the PR is otherwise OK, we should probably merge it, including backport for 19.09, and open a follow-up issue to figure out the mirror part.
+> @Kiwi please post configuration you are testing with.
+
+(Already has it from IRC but for anyone else that may want it) [minimal example](https://gist.github.com/Kiwi/f6629f5aa8c6d25e6f7fed611ee84d6e)
