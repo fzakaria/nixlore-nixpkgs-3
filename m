@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closurecompiler: 20190215 -> 20190909
-Date: Fri, 27 Sep 2019 13:46:00 +0000
-Message-ID: <69482.merged.1569591960@nixpkgs.nixlore.dev>
-In-Reply-To: <69482@nixpkgs.nixlore.dev>
-References: <69482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.virtualboxGuestAdditions: apply mp-r0drv-linux.c patch
+Date: Fri, 27 Sep 2019 13:46:56 +0000
+Message-ID: <69500.merged.1569592016@nixpkgs.nixlore.dev>
+In-Reply-To: <69500@nixpkgs.nixlore.dev>
+References: <69500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69482
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69500
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f524175e3063f1061441b07746883951cd862709.
+Merged into master as 8058883badfc41600ffdb1d389e41c54debde2d8.
