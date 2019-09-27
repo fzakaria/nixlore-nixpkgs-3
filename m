@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sbt: 1.2.8 -> 1.3.2
-Date: Fri, 27 Sep 2019 08:57:27 +0000
-Message-ID: <69327.merged.1569574647@nixpkgs.nixlore.dev>
-In-Reply-To: <69327@nixpkgs.nixlore.dev>
-References: <69327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 19.1.5 -> 19.2.0
+Date: Fri, 27 Sep 2019 09:03:17 +0000
+Message-ID: <69537.c535857624@nixpkgs.nixlore.dev>
+In-Reply-To: <69537@nixpkgs.nixlore.dev>
+References: <69537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69327
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69537#issuecomment-535857624
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ec88c7b5da47db906c3fe3d31793588ca6709b6.
+Can iris be used for X/Glamor easily now?
