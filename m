@@ -1,15 +1,20 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: use runCommand to generate wrapper
-Date: Fri, 27 Sep 2019 11:58:39 +0000
-Message-ID: <69045.merged.1569585519@nixpkgs.nixlore.dev>
-In-Reply-To: <69045@nixpkgs.nixlore.dev>
-References: <69045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/pantheon: use Pantheon's greeter
+Date: Fri, 27 Sep 2019 12:18:17 +0000
+Message-ID: <68729.c535915042@nixpkgs.nixlore.dev>
+In-Reply-To: <68729@nixpkgs.nixlore.dev>
+References: <68729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69045
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68729#issuecomment-535915042
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17a388d9dddb0c07984e5e936651e4118bf4e62d.
+Would it be possible to move these changes to release branch 19.09 as well? I'm affected by https://github.com/NixOS/nixpkgs/issues/60651 but for now when I manually enable the pantheon gtk's greater for lightdm (I'm using xfce as DE), I get a warning:
+
+    trace: warning: The Pantheon greeter is suboptimal in NixOS and can possibly put you in
+    a situation where you cannot start a session when switching desktopManagers.
+
+Thanks!
