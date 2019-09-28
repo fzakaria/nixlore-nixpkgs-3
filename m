@@ -1,12 +1,12 @@
 From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Sat, 28 Sep 2019 11:22:54 +0000
-Message-ID: <68608.rc329306979@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2019 11:52:22 +0000
+Message-ID: <68608.rc329307714@nixpkgs.nixlore.dev>
 In-Reply-To: <68608.rc329283894@nixpkgs.nixlore.dev>
 References: <68608@nixpkgs.nixlore.dev> <68608.rc329283894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#discussion_r329306979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#discussion_r329307714
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://gitlab.gnome.org/GNOME/gnome-session/commit/b7b24627485c520f873db4e918e217a76ededd8c.patch";
 
-Not entirely sure. This happens after [`bin/gnome-session`](https://gitlab.gnome.org/GNOME/gnome-session/blob/master/gnome-session/gnome-session.in), which sets up the environment.  So at that point we want `__NIXOS_SET_ENVIRONMENT_DONE` to be propagated (eg. when running shells inside the session).
+Yeah, I'm unable to reproduce the problem by logging in and out from gnome-shell while keeping `systemd --user` alive.
