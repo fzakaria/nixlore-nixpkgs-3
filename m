@@ -1,12 +1,12 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] zsh-history: init at unstable-2019-08-29
-Date: Sat, 28 Sep 2019 07:52:21 +0000
-Message-ID: <67670.rc329301445@nixpkgs.nixlore.dev>
-In-Reply-To: <67670.patch.0bfefb091376@nixpkgs.nixlore.dev>
-References: <67670@nixpkgs.nixlore.dev> <67670.patch.0bfefb091376@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2019 08:02:47 +0000
+Message-ID: <67670.rc329301729@nixpkgs.nixlore.dev>
+In-Reply-To: <67670.rc329301445@nixpkgs.nixlore.dev>
+References: <67670@nixpkgs.nixlore.dev> <67670.rc329301445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67670#discussion_r329301445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67670#discussion_r329301729
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    install -d $out/share
 
-Is this and the below line, necessary?
+Oh, it's just for installing the shell completions?
