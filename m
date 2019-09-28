@@ -1,38 +1,32 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "Nicolas Mattia" <nicolas@nmattia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] niv: mark as not broken
-Date: Sat, 28 Sep 2019 16:32:46 +0000
-Message-ID: <69870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] niv: mark as not broken
+Date: Sat, 28 Sep 2019 16:32:47 +0000
+Message-ID: <69870.patch.3867b4574515@nixpkgs.nixlore.dev>
+In-Reply-To: <69870@nixpkgs.nixlore.dev>
+References: <69870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69870/commits/3867b4574515deeb107233f5100e6b7a6e77d74b
 X-GitHub-Login: nmattia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package used to depend on the "broken" `github` library. This
-dependency was dropped and the package now builds.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-@basvandijk @peti is this the right way to unbreak a Haskell package? I followed the instructions here but might have missed something: https://www.youtube.com/watch?v=KLhkAEk8I20
-
+`niv` used to depend on the broken `github`. The dependency was removed
+and `niv` builds fine.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69870
-base-commit: 2590a85189c5fbcd7bdf2d76e27e74c396447ab2
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 0c92abbd0a2d..e1ae29382824 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -7461,7 +7461,6 @@ broken-packages:
+   - Ninjas
+   - nirum
+   - nitro
+-  - niv
+   - nixfromnpm
+   - nkjp
+   - nlp-scores
