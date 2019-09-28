@@ -1,44 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python37Packages.pyscard: remove darwin version patch
-Date: Sat, 28 Sep 2019 11:50:33 +0000
-Message-ID: <69831.patch.be620532dbd9@nixpkgs.nixlore.dev>
-In-Reply-To: <69831@nixpkgs.nixlore.dev>
-References: <69831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skim: 0.6.8 -> 0.6.9
+Date: Sat, 28 Sep 2019 11:56:55 +0000
+Message-ID: <69832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69831/commits/be620532dbd986021d59f288ed29ae341ff65b0b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69832
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed upstream https://github.com/LudovicRousseau/pyscard/commit/62e675028086c75656444cc21d563d9f08ebf8e7
----
- pkgs/development/python-modules/pyscard/default.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
-index 1ea5830c62b6..ddd8b0ce2954 100644
---- a/pkgs/development/python-modules/pyscard/default.nix
-+++ b/pkgs/development/python-modules/pyscard/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchPypi, fetchpatch, buildPythonPackage, swig, pcsclite, PCSC }:
-+{ stdenv, fetchPypi, buildPythonPackage, swig, pcsclite, PCSC }:
- 
- let
-   # Package does not support configuring the pcsc library.
-@@ -30,14 +30,6 @@ buildPythonPackage rec {
-   NIX_CFLAGS_COMPILE = optionalString (! withApplePCSC)
-     "-I ${getDev pcsclite}/include/PCSC";
- 
--  # The error message differs depending on the macOS host version.
--  # Since Nix reports a constant host version, but proxies to the
--  # underlying library, it's not possible to determine the correct
--  # expected error message.  This patch allows both errors to be
--  # accepted.
--  # See: https://github.com/LudovicRousseau/pyscard/issues/77
--  patches = optionals withApplePCSC [ ./ignore-macos-bug.patch ];
--
-   propagatedBuildInputs = if withApplePCSC then [ PCSC ] else [ pcsclite ];
-   nativeBuildInputs = [ swig ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69832
+base-commit: a005d2e63aa3811c637061ee21e1ec7f36c83ea7
