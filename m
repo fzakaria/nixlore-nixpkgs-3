@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: set datadir again
-Date: Sat, 28 Sep 2019 20:11:19 +0000
-Message-ID: <69434.closed.1569701479@nixpkgs.nixlore.dev>
-In-Reply-To: <69434@nixpkgs.nixlore.dev>
-References: <69434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ecs-cli: 1.15.1 -> 1.16.0
+Date: Sat, 28 Sep 2019 20:56:14 +0000
+Message-ID: <69449.merged.1569704174@nixpkgs.nixlore.dev>
+In-Reply-To: <69449@nixpkgs.nixlore.dev>
+References: <69449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69434
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69449
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 357e9ac224cb8d49f78a4c61c97f38365e35384e.
