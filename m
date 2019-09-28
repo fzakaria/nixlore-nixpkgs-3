@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.premailer: 3.3.0 -> 3.6.1
-Date: Sat, 28 Sep 2019 19:06:17 +0000
-Message-ID: <69879.merged.1569697577@nixpkgs.nixlore.dev>
-In-Reply-To: <69879@nixpkgs.nixlore.dev>
-References: <69879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.mox3: 0.26.0 -> 0.28.0
+Date: Sat, 28 Sep 2019 19:08:12 +0000
+Message-ID: <69878.merged.1569697692@nixpkgs.nixlore.dev>
+In-Reply-To: <69878@nixpkgs.nixlore.dev>
+References: <69878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69878
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2d9fb1d504bbed1055d7cf1f13d86d13ead526c.
+Merged into master as 147d0b3c21d8d28eb209cee66f92a070aaa06859.
