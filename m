@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: remove symlink to kitty-deref-symlink
-Date: Sat, 28 Sep 2019 18:23:30 +0000
-Message-ID: <69815.merged.1569695010@nixpkgs.nixlore.dev>
-In-Reply-To: <69815@nixpkgs.nixlore.dev>
-References: <69815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.portalocker: 1.5.0 -> 1.5.1
+Date: Sat, 28 Sep 2019 18:25:48 +0000
+Message-ID: <69876.merged.1569695148@nixpkgs.nixlore.dev>
+In-Reply-To: <69876@nixpkgs.nixlore.dev>
+References: <69876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69815
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69876
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7821baaa496580130e7c08cc9970068e5a106d94.
+Merged into master as 32ab45b8d0efed629e7d587aea342bfe9d87e58a.
