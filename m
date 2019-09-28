@@ -1,36 +1,73 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "Riley Inman" <rileyminman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noto-fonts-emoji-blob-bin: init at 2019-06-14-Emoji-12
-Date: Sat, 28 Sep 2019 01:19:50 +0000
-Message-ID: <69734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noto-fonts-emoji-blob-bin: init at 2019-06-14-Emoji-12
+Date: Sat, 28 Sep 2019 01:19:51 +0000
+Message-ID: <69734.patch.27e52af5a5d5@nixpkgs.nixlore.dev>
+In-Reply-To: <69734@nixpkgs.nixlore.dev>
+References: <69734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69734/commits/27e52af5a5d5b5a6e2951b114f38482fe995882a
 X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I like the blob emoji more than the new Noto style (and I know some other people do too!) and having this fork available seems like a good idea :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Mathnerd314
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69734
-base-commit: 85c90b91b67f19b32d89d3741e18c35017f64b6b
+ pkgs/data/fonts/noto-fonts/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +-
+ 2 files changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+index 9681bb50efac..ebf7c8b5aebc 100644
+--- a/pkgs/data/fonts/noto-fonts/default.nix
++++ b/pkgs/data/fonts/noto-fonts/default.nix
+@@ -2,6 +2,7 @@
+ , stdenvNoCC
+ , lib
+ , fetchFromGitHub
++, fetchurl
+ , fetchzip
+ , optipng
+ , cairo
+@@ -146,4 +147,28 @@ in
+       maintainers = with maintainers; [ mathnerd314 ];
+     };
+   };
++
++  noto-fonts-emoji-blob-bin = stdenv.mkDerivation rec {
++    pname = "noto-fonts-emoji-blob-bin";
++    version = "2019-06-14-Emoji-12";
++
++    src = fetchurl {
++      url = "https://github.com/C1710/blobmoji/releases/download/v${version}/Blobmoji.ttf";
++      sha256 = "0snvymglmvpnfgsriw2cnnqm0f4llav0jvzir6mpd17mqqhhabbh";
++    };
++
++    dontUnpack = true;
++
++    installPhase = ''
++      install -D $src $out/share/fonts/blobmoji/Blobmoji.ttf
++    '';
++
++    meta = with stdenv.lib; {
++      description = "Noto Emoji with extended Blob support";
++      homepage = https://github.com/C1710/blobmoji;
++      license = with licenses; [ ofl asl20 ];
++      platforms = platforms.all;
++      maintainers = with maintainers; [ rileyinman ];
++    };
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04eacccf2c11..aa90c027d929 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17806,7 +17806,7 @@ in
+   nordic-polar = callPackage ../data/themes/nordic-polar { };
+ 
+   inherit (callPackages ../data/fonts/noto-fonts {})
+-    noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra;
++    noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-emoji-blob-bin noto-fonts-extra;
+ 
+   nullmailer = callPackage ../servers/mail/nullmailer {
+     stdenv = gccStdenv;
