@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "JakeStanger" <JakeStanger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niv: mark as not broken
-Date: Sat, 28 Sep 2019 17:41:04 +0000
-Message-ID: <69870.merged.1569692464@nixpkgs.nixlore.dev>
-In-Reply-To: <69870@nixpkgs.nixlore.dev>
-References: <69870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofi-mpd: init at 1.1.0
+Date: Sat, 28 Sep 2019 17:42:47 +0000
+Message-ID: <69877.rc329319439@nixpkgs.nixlore.dev>
+In-Reply-To: <69877.rc329319365@nixpkgs.nixlore.dev>
+References: <69877@nixpkgs.nixlore.dev> <69877.rc329319365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69870
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69877#discussion_r329319439
+X-GitHub-Login: JakeStanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 0ef1b75f6eaba16c8c30fef1b6ec2b56f5c640e6.
+> diff --git a/pkgs/applications/audio/rofi-mpd/default.nix b/pkgs/applications/audio/rofi-mpd/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    description = "A rofi menu for interacting with MPD written in Python";
+> +    homepage = "https://github.com/JakeStanger/Rofi_MPD";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ jakestanger ];
+> +    platforms = platforms.all;
+> +  };
+> +
+> +  doCheck = false;
+
+When `unittest` runs it passes arguments to `argparse` which throws up that the arguments are invalid and returns code 2.
