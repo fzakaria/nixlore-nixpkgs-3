@@ -1,91 +1,35 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: 1.12.0 -> 1.15.0
-Date: Sat, 28 Sep 2019 16:09:49 +0000
-Message-ID: <69867.patch.3ceb8d59909b@nixpkgs.nixlore.dev>
-In-Reply-To: <69867@nixpkgs.nixlore.dev>
-References: <69867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-daemon: Prevent network warning when checking config
+Date: Sat, 28 Sep 2019 16:10:31 +0000
+Message-ID: <69868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69867/commits/3ceb8d59909b2a57a91b6735ad16b4ed81891049
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69868
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-built with appimageTools.wrapType2 instead of wrapping appimage-run
----
- .../ledger-live-desktop/default.nix           | 50 +++++++------------
- 1 file changed, 17 insertions(+), 33 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index 0417d2913de5..88b35dd78a64 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -1,50 +1,34 @@
--{ stdenv, fetchurl, makeDesktopItem, makeWrapper, appimage-run }:
-+{ stdenv, fetchurl, makeDesktopItem, appimageTools }:
- 
--stdenv.mkDerivation rec {
-+let
-   pname = "ledger-live-desktop";
--  version = "1.12.0";
-+  version = "1.15.0";
-+  name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/LedgerHQ/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
--    sha256 = "0sn0ri8kqvy36d6vjwsb0mh54nwic58416m6q5drl1schsn6wyvj";
-+    sha256 = "0r7gm7q7gj39v36jd5xz20931za94nf2fpf3clbghkhlbrm0kbnq";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ appimage-run ];
--
--  desktopIcon = fetchurl {
--    url = "https://raw.githubusercontent.com/LedgerHQ/${pname}/v${version}/build/icon.png";
--    sha256 = "1mmfaf0yk7xf1kgbs3ka8wsbz1qgh60xj6z91ica1i7lw2qbdd5h";
--  };
--
--  desktopItem = makeDesktopItem {
--    name = pname;
--    exec = "${placeholder "out"}/bin/${pname}";
--    icon = pname;
--    desktopName = "Ledger Live";
--    categories = "Utility;";
-+  appimageContents = appimageTools.extractType2 {
-+    inherit name src;
-   };
--
--  unpackPhase = ":";
--
--  installPhase = ''
--    runHook preInstall
--
--    ${desktopItem.buildCommand}
--    install -D $src $out/share/${src.name}
--    install -Dm -x ${desktopIcon} \
--      $out/share/icons/hicolor/1024x1024/apps/${pname}.png
--    makeWrapper ${appimage-run}/bin/appimage-run $out/bin/${pname} \
--      --add-flags $out/share/${src.name}
--
--    runHook postInstall
-+in appimageTools.wrapType2 rec {
-+  inherit name src;
-+
-+  extraInstallCommands = ''
-+    mv $out/bin/${name} $out/bin/${pname}
-+    install -m 444 -D ${appimageContents}/ledger-live-desktop.desktop $out/share/applications/ledger-live-desktop.desktop
-+    install -m 444 -D ${appimageContents}/ledger-live-desktop.png $out/share/icons/hicolor/1024x1024/apps/ledger-live-desktop.png
-+    substituteInPlace $out/share/applications/ledger-live-desktop.desktop \
-+      --replace 'Exec=AppRun' 'Exec=${pname}'
-   '';
- 
-   meta = with stdenv.lib; {
-     description = "Wallet app for Ledger Nano S and Ledger Blue";
-     homepage = "https://www.ledger.com/live";
-     license = licenses.mit;
--    maintainers = with maintainers; [ thedavidmeister ];
-+    maintainers = with maintainers; [ thedavidmeister nyanloutre ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+Since version 2.3 (https://github.com/NixOS/nix/pull/2949 which was
+cherry-picked to master) Nix issues a warning when --no-net wasn't
+passed and there is no network interface. This commit adds the --no-net
+flag to the nix.conf check such that no warning is issued.
+
+For reference, the warning is
+```
+warning: you don't have Internet access; disabling some network-dependent features
+```
+This is a purely cosmetic change.
+
+Ping @edolstra @volth
+
+###### Things done
+
+- [x] Checked with `nix-build nixos -A 'config.environment.etc."nix/nix.conf".source'` that no warning is issued anymore
+- [x] Checked with `nix-build nixos -A 'config.environment.etc."nix/nix.conf".source' --arg configuration '{ pkgs, ... }: { nix.package = pkgs.nix.overrideAttrs (old: rec { name = "nix-${version}"; version = "2.2.2"; src = pkgs.fetchurl { url = "https://nixos.org/releases/nix/${name}/${name}.tar.xz"; sha256 = "f80a1b4f9837a8d33209f0b7769d5038335459ff4303eccf3e9217a9eca8594c"; }; }); }'` that an version <2.3 still works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69868
+base-commit: 1f56d679f4012a906b9288c27ab4ff4de1405ee3
