@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ptmap:_2.0.3_=E2=86=92_2.0.4?=
-Date: Sat, 28 Sep 2019 16:40:01 +0000
-Message-ID: <69160.merged.1569688801@nixpkgs.nixlore.dev>
-In-Reply-To: <69160@nixpkgs.nixlore.dev>
-References: <69160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jotta-cli: init at 0.6.18626
+Date: Sat, 28 Sep 2019 16:52:51 +0000
+Message-ID: <69326.r294645196@nixpkgs.nixlore.dev>
+In-Reply-To: <69326@nixpkgs.nixlore.dev>
+References: <69326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69160
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69326#pullrequestreview-294645196
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 718b6d980f0a1b6841e464e8b25bf06a57be6c7f.
+Approved.
+
+:+1:
+
+Reviewed-by: hedning <hedning@users.noreply.github.com>
