@@ -1,53 +1,33 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/30] cachix&niv: use separate bin output
-Date: Sat, 28 Sep 2019 18:12:54 +0000
-Message-ID: <69886.patch.3a59830c446b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/30] haskellPackages.amazonka*: fix build
+Date: Sat, 28 Sep 2019 18:12:55 +0000
+Message-ID: <69886.patch.5dd11ebb4afa@nixpkgs.nixlore.dev>
 In-Reply-To: <69886@nixpkgs.nixlore.dev>
 References: <69886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69886/commits/3a59830c446b6e55dbe0d44022eee79d780f19d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69886/commits/5dd11ebb4afa37b1cf092d02c61bc2252b3eaa88
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 8 +++-----
- pkgs/top-level/all-packages.nix                        | 4 +++-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 2f815d8a5f18..3ef96ca41382 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -94,11 +94,9 @@ self: super: builtins.intersectAttrs super {
-   # Won't find it's header files without help.
-   sfml-audio = appendConfigureFlag super.sfml-audio "--extra-include-dirs=${pkgs.openal}/include/AL";
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index e9d0593314a4..a30b4f1c1e2f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1227,10 +1227,4 @@ self: super: {
+   # The LTS-14.x version of optparse-applicative is too old.
+   cabal-plan = super.cabal-plan.override { optparse-applicative = self.optparse-applicative_0_15_1_0; };
  
--  cachix = overrideCabal (addBuildTools (enableSeparateBinOutput super.cachix) [pkgs.boost]) (drv: {
--    postPatch = (drv.postPatch or "") + ''
--      substituteInPlace cachix.cabal --replace "c++14" "c++17"
--    '';
--  });
-+  cachix = addBuildTools (enableSeparateBinOutput super.cachix) [pkgs.boost];
-+
-+  niv = enableSeparateBinOutput super.niv;
- 
-   ghcid = enableSeparateBinOutput super.ghcid;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d333251dd4df..7d687145893c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10420,7 +10420,9 @@ in
- 
-   c-blosc = callPackage ../development/libraries/c-blosc { };
- 
--  cachix = haskell.lib.justStaticExecutables haskellPackages.cachix;
-+  cachix = haskellPackages.cachix.bin;
-+
-+  niv = haskellPackages.niv.bin;
- 
-   capnproto = callPackage ../development/libraries/capnproto { };
- 
+-  # https://github.com/brendanhay/amazonka/commit/657b70d174fe5cb61e56cb8b9c5e57f1ec216f2b
+-  amazonka = appendPatch super.amazonka ./patches/amazonka-Allow-http-client-0.6.patch;
+-
+-  # https://github.com/brendanhay/amazonka/commit/657b70d174fe5cb61e56cb8b9c5e57f1ec216f2b
+-  amazonka-core = appendPatch super.amazonka-core ./patches/amazonka-core-Allow-http-client-0.6.patch;
+-
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
