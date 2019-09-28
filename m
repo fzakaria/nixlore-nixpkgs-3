@@ -1,33 +1,35 @@
-From: "JakeStanger" <JakeStanger@users.noreply.github.com>
+From: "Jake Stanger" <mail@jstanger.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rofi-mpd: init at 1.1.0
-Date: Sat, 28 Sep 2019 17:33:00 +0000
-Message-ID: <69877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jakestanger
+Date: Sat, 28 Sep 2019 17:33:01 +0000
+Message-ID: <69877.patch.f3641ba7212b@nixpkgs.nixlore.dev>
+In-Reply-To: <69877@nixpkgs.nixlore.dev>
+References: <69877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69877/commits/f3641ba7212b1af4885b170f3c8b82bb70508394
 X-GitHub-Login: JakeStanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69877
-base-commit: 99dd49fa6ed877fea98f2d3a1b65db980688a7ee
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 82100fe63af8..c30475c8eef1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2836,6 +2836,12 @@
+     githubId = 820715;
+     name = "Jake Logemann";
+   };
++  jakestanger = {
++    email = "mail@jstanger.dev";
++    github = "JakeStanger";
++    githubId = 5057870;
++    name = "Jake Stanger";
++  };
+   jakewaksbaum = {
+     email = "jake.waksbaum@gmail.com";
+     github = "jbaum98";
