@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ecs-cli: 1.15.1 -> 1.16.0
-Date: Sat, 28 Sep 2019 20:56:14 +0000
-Message-ID: <69449.merged.1569704174@nixpkgs.nixlore.dev>
-In-Reply-To: <69449@nixpkgs.nixlore.dev>
-References: <69449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban: build with python3
+Date: Sat, 28 Sep 2019 23:20:43 +0000
+Message-ID: <69444.closed.1569712843@nixpkgs.nixlore.dev>
+In-Reply-To: <69444@nixpkgs.nixlore.dev>
+References: <69444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69449
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69444
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 357e9ac224cb8d49f78a4c61c97f38365e35384e.
+Closed without merging.
