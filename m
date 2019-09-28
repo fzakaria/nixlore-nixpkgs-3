@@ -1,72 +1,38 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "laikq" <laikq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.pulseaudio: init at 0.1
-Date: Sat, 28 Sep 2019 15:57:06 +0000
-Message-ID: <69863.patch.bed90757e44a@nixpkgs.nixlore.dev>
-In-Reply-To: <69863@nixpkgs.nixlore.dev>
-References: <69863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] friture: init at 0.36
+Date: Sat, 28 Sep 2019 15:59:14 +0000
+Message-ID: <69864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69863/commits/bed90757e44a57d5ac82f8c47c78bf7d8f6dd2ee
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69864
+X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/luarocks-packages.csv |  1 +
- pkgs/top-level/lua-packages.nix           | 33 +++++++++++++++++++++++
- 2 files changed, 34 insertions(+)
+Note: `scipy` was not listed in the requirements of `setup.py` in the repository, but the package won't build without it.
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index a6fbcd5a0beb..a13bd22916a8 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -68,3 +68,4 @@ say,,,,,
- std__debug,std._debug,,,,
- std_normalize,std.normalize,,,,
- stdlib,,,,,vyp
-+pulseaudio,,,,,doronbehar
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index c9e9305666e2..2fb09981c9a2 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -132,6 +132,39 @@ with self; {
-     };
-   };
- 
-+  pulseaudio = buildLuaPackage rec {
-+    pname = "pulseaudio";
-+    version = "0.1";
-+    name = "pulseaudio-${version}";
-+
-+    src = fetchFromGitHub {
-+      owner = "doronbehar";
-+      repo = "lua-pulseaudio";
-+      rev = "v${version}";
-+      sha256 = "0vldm34m3ysgn8gvwfdglpw4jl5680fvfay7pzs14gzkzcvgv25b";
-+    };
-+    disabled = (luaOlder "5.1") || (luaAtLeast "5.5");
-+    buildInputs = [ pkgs.libpulseaudio ];
-+    propagatedBuildInputs = [ lua ];
-+    nativeBuildInputs = [ pkgs.pulseaudio pkgconfig ];
-+
-+    makeFlags = [
-+      "INST_LIBDIR=${placeholder "out"}/lib/lua/${lua.luaversion}"
-+      "INST_LUADIR=${placeholder "out"}/share/lua/${lua.luaversion}"
-+      "LUA_BINDIR=${placeholder "out"}/bin"
-+    ];
-+    preBuild = ''
-+      mkdir -p ${placeholder "out"}/lib/lua/${lua.luaversion}
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      homepage = "https://github.com/doronbehar/lua-pulseaudio";
-+      description = "Libpulse Lua bindings";
-+      maintainers = with maintainers; [ doronbehar ];
-+      license = licenses.lgpl21;
-+    };
-+  };
-+
-   vicious = toLuaModule(stdenv.mkDerivation rec {
-     pname = "vicious";
-     version = "2.3.1";
+###### Motivation for this change
+Theoretically, it should be possible to "install" Friture via an AppImage. However, I could not get this to work, neither with `appimage-run` nor `appimageTools.wrapType2` (`OS Error: PortAudio library not found`). Building this package from source requires a lot of machine resources, but at least it works. There are instructions on reducing the package size in `setup.py`, but I tried to keep the build as simple as possible because I'm a complete newbie to building packages.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Maintainers
+
+I could of course try to maintain the package, but I was hesitant to add myself to the maintainers list.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69864
+base-commit: 6673ad1996d999c123eb3c3221c64fe06c46b37f
