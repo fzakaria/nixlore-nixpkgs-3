@@ -1,19 +1,19 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nx-libs: 3.5.99.21 -> 3.5.99.22
-Date: Sat, 28 Sep 2019 16:37:00 +0000
-Message-ID: <69695.r294644523@nixpkgs.nixlore.dev>
-In-Reply-To: <69695@nixpkgs.nixlore.dev>
-References: <69695@nixpkgs.nixlore.dev>
+Subject: Re: X11 fails intermittently with linux 5.3
+Date: Sat, 28 Sep 2019 16:38:59 +0000
+Message-ID: <69862.c536205351@nixpkgs.nixlore.dev>
+In-Reply-To: <69862@nixpkgs.nixlore.dev>
+References: <69862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69695#pullrequestreview-294644523
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69862#issuecomment-536205351
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+i was not able to reproduce with `boot.kernelPackages = pkgs.linuxPackages_5_2;`.
 
-x11docker isn't broken by this
+Removing `boot.kernelParams = [ "i915.fastboot=1" ];` made it reproduce less often, maybe 20% instead of 80%.
 
-Reviewed-by: jD91mZM2 <jD91mZM2@users.noreply.github.com>
+I was also not able to reproduce if I removed `systemd.services.systemd-udev-settle.enable = false;`,  so that seems to confirm that it's a race condition of some kind.
