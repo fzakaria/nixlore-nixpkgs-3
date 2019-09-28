@@ -1,29 +1,34 @@
-From: "laikq" <laikq@users.noreply.github.com>
+From: "Gwendolyn Quasebarth" <gwen@quasebarth.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sndpeek: init at 1.4
-Date: Sat, 28 Sep 2019 12:01:24 +0000
-Message-ID: <69833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add laikq
+Date: Sat, 28 Sep 2019 12:01:25 +0000
+Message-ID: <69833.patch.15d677fc8ba8@nixpkgs.nixlore.dev>
+In-Reply-To: <69833@nixpkgs.nixlore.dev>
+References: <69833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69833/commits/15d677fc8ba8f332113812e2c3a4609d945565f5
 X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69833
-base-commit: 2a9d82fe2f59d68a05447e624972e7c9094a62df
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6cb9d07fe93b..5d8dd1bdd8e6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3495,6 +3495,11 @@
+     githubId = 1362179;
+     name = "Kyle Lacy";
+   };
++  laikq = {
++    email = "gwen@quasebarth.de";
++    github = "laikq";
++    name = "Gwendolyn Quasebarth";
++  };
+   lasandell = {
+     email = "lasandell@gmail.com";
+     github = "lasandell";
