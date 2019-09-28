@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvdb: 6.1.0 -> 6.2.0
-Date: Sat, 28 Sep 2019 15:32:28 +0000
-Message-ID: <69723.merged.1569684748@nixpkgs.nixlore.dev>
-In-Reply-To: <69723@nixpkgs.nixlore.dev>
-References: <69723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.pyscard: 1.9.8 -> 1.9.9
+Date: Sat, 28 Sep 2019 15:33:03 +0000
+Message-ID: <69831.merged.1569684783@nixpkgs.nixlore.dev>
+In-Reply-To: <69831@nixpkgs.nixlore.dev>
+References: <69831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69723
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69831
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87d76df640555087bc13c7cc3e64ca854a886c3e.
+Merged into master as 1f56d679f4012a906b9288c27ab4ff4de1405ee3.
