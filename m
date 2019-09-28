@@ -1,39 +1,78 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] units: Add units_cur python script to $out
-Date: Sat, 28 Sep 2019 13:23:54 +0000
-Message-ID: <69843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] units: Add units_cur python script to $out
+Date: Sat, 28 Sep 2019 13:23:55 +0000
+Message-ID: <69843.patch.c7f682a59a3b@nixpkgs.nixlore.dev>
+In-Reply-To: <69843@nixpkgs.nixlore.dev>
+References: <69843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69843/commits/c7f682a59a3bb8106caab1e4f7d2fcc5480ff554
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The GNU package `units` provides a Python script named `units_cur` which is not installed by default using `make install`. This change adds that file to the package's `$out`. It is possible to configure the `pythonPackages` set which will be used for the only Python dependency which is `requests`.
-
-###### Things done
-
-I've changed the default `units` package to include the Python script by default in `pkgs/top-level/all-packages.nix` because I think that's the author's intention.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vrthra
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69843
-base-commit: 002f2bc1afc27ff4065943b8f905a7cf1f36616d
+ pkgs/tools/misc/units/default.nix | 28 ++++++++++++++++++++++++++--
+ pkgs/top-level/all-packages.nix   |  5 ++++-
+ 2 files changed, 30 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/units/default.nix b/pkgs/tools/misc/units/default.nix
+index 8f66f566aa7d..8bea94770ba6 100644
+--- a/pkgs/tools/misc/units/default.nix
++++ b/pkgs/tools/misc/units/default.nix
+@@ -1,4 +1,13 @@
+-{ stdenv, fetchurl, readline }:
++{
++  stdenv,
++  lib,
++  fetchurl,
++  readline,
++  enableCurrenciesUpdater ? true,
++  pythonPackages ? null
++}:
++
++assert enableCurrenciesUpdater -> pythonPackages != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "units";
+@@ -9,7 +18,22 @@ stdenv.mkDerivation rec {
+     sha256 = "0mk562g7dnidjgfgvkxxpvlba66fh1ykmfd9ylzvcln1vxmi6qj2";
+   };
+ 
+-  buildInputs = [ readline ];
++  pythonEnv = pythonPackages.python.withPackages(ps: [
++    ps.requests
++  ]);
++
++  buildInputs = [ readline ]
++    ++ lib.optionals enableCurrenciesUpdater [
++      pythonEnv
++    ]
++  ;
++  prePatch = ''
++    substituteInPlace units_cur \
++      --replace "#!/usr/bin/env python" ${pythonEnv}/bin/python
++  '';
++  postInstall = ''
++    cp units_cur ${placeholder "out"}/bin/
++  '';
+ 
+   doCheck = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a078c813f7c0..dfabdb9b635a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6936,7 +6936,10 @@ in
+ 
+   unbound = callPackage ../tools/networking/unbound { };
+ 
+-  units = callPackage ../tools/misc/units { };
++  units = callPackage ../tools/misc/units {
++    enableCurrenciesUpdater = true;
++    pythonPackages = python3Packages;
++  };
+ 
+   unittest-cpp = callPackage ../development/libraries/unittest-cpp { };
+ 
