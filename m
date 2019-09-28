@@ -1,39 +1,33 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: remove symlink to kitty-deref-symlink
-Date: Sat, 28 Sep 2019 10:15:58 +0000
-Message-ID: <69815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: remove symlink to kitty-deref-symlink
+Date: Sat, 28 Sep 2019 10:15:59 +0000
+Message-ID: <69815.patch.b83221fe2f2f@nixpkgs.nixlore.dev>
+In-Reply-To: <69815@nixpkgs.nixlore.dev>
+References: <69815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69815/commits/b83221fe2f2f358d34f4f0700e0c147862e6b5b1
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Symlinking to `kitty-deref-symlink` on macOS is no longer needed. In fact `kitty-deref-symlink` is now a symlink itself.
 This reverts 240fce7ba75e6df25855122ce0d4f93d1ea1c1be.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tex @rvolosatovs @Ma27
-
-Sorry for not testing this with nix but after spending a couple hours trying to make `nix-review` compile kitty on macOS without throwing a link error, I gave up. I can't test this on Linux since the change only affects macOS.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69815
-base-commit: 492be34fc98b5a119ccb014df2cf0848838a9ad6
+ pkgs/applications/misc/kitty/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+index 1df331065c4f..db8ef0043830 100644
+--- a/pkgs/applications/misc/kitty/default.nix
++++ b/pkgs/applications/misc/kitty/default.nix
+@@ -89,7 +89,7 @@ buildPythonApplication rec {
+     mkdir -p $out
+     ${if stdenv.isDarwin then ''
+     mkdir "$out/bin"
+-    ln -s ../Applications/kitty.app/Contents/MacOS/kitty-deref-symlink "$out/bin/kitty"
++    ln -s ../Applications/kitty.app/Contents/MacOS/kitty "$out/bin/kitty"
+     mkdir "$out/Applications"
+     cp -r kitty.app "$out/Applications/kitty.app"
+     '' else ''
