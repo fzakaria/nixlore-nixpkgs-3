@@ -1,49 +1,55 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jbig2dec: 0.14 -> 0.16
-Date: Sat, 28 Sep 2019 00:16:25 +0000
-Message-ID: <69728.patch.50a03527af42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ghostscript: 9.26 -> 9.27 (security)
+Date: Sat, 28 Sep 2019 00:16:26 +0000
+Message-ID: <69728.patch.f3b20546ebe1@nixpkgs.nixlore.dev>
 In-Reply-To: <69728@nixpkgs.nixlore.dev>
 References: <69728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69728/commits/50a03527af428f3925ebe2a42317231d7712aaa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69728/commits/f3b20546ebe1b89e0e73e481efc9f935c0571bb7
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/jbig2dec/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/misc/ghostscript/default.nix | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/jbig2dec/default.nix b/pkgs/development/libraries/jbig2dec/default.nix
-index 04a165866faf..31c9c89d96fc 100644
---- a/pkgs/development/libraries/jbig2dec/default.nix
-+++ b/pkgs/development/libraries/jbig2dec/default.nix
-@@ -1,19 +1,21 @@
--{ stdenv, fetchurl, python }:
-+{ stdenv, fetchurl, python, autoconf }:
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 5b80a5536259..60960ab789c5 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -10,8 +10,8 @@ assert cupsSupport -> cups != null;
  
- stdenv.mkDerivation rec {
--  name = "jbig2dec-0.14";
-+  name = "jbig2dec-0.16";
+ let
+   version = "9.${ver_min}";
+-  ver_min = "26";
+-  sha512 = "0z2mvsh06qgnxl7p9isw7swg8jp8xcx3rnbqk727avw7ammvfh8785d2bn5i4fhz8y45ka3cpgp7b598m06yq5zawijhcnzkq187nrx";
++  ver_min = "27";
++  sha512 = "00m8pfvvg4dzvrzk66myr8kid76x44sgqk84m9562g4viv9zbw759l8q9qg64mgvbajzn78zpqfgdlgz9nwgcdb1vpwc08gm12ssrsy";
  
-   src = fetchurl {
--    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs922/${name}.tar.gz";
--    sha256 = "0k01hp0q4275fj4rbr1gy64svfraw5w7wvwl08yjhvsnpb1rid11";
-+    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs927/${name}.tar.gz";
-+    sha256 = "00h61y7bh3z6mqfzxyb318gyh0f8jwarg4hvlrm83rqps8avzxm4";
-   };
+   fonts = stdenv.mkDerivation {
+     name = "ghostscript-fonts";
+@@ -47,21 +47,6 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./urw-font-files.patch
+     ./doc-no-ref.diff
+-    (fetchpatch {
+-      name = "CVE-2019-6116";
+-      url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=d3537a54740d78c5895ec83694a07b3e4f616f61";
+-      sha256 = "1hr8bpi87bbg1kvv28kflmfh1dhzxw66p9q0ddvbrj72qd86p3kx";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2019-3839-part-1";
+-      url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=4ec9ca74bed49f2a82acb4bf430eae0d8b3b75c9";
+-      sha256 = "0gn1n9fq5msrxxzspidcnmykp1iv3yvx5485fddmgrslr52ngcf9";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2019-3839-part-2";
+-      url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=db24f253409d5d085c2760c814c3e1d3fa2dac59";
+-      sha256 = "1h6kpwc6ryr6jlxjr6bfnvmmf8x0kqmyjlx3hggqjs23n0wsr9p9";
+-    })
+   ];
  
-   postPatch = ''
-     patchShebangs test_jbig2dec.py
-   '';
- 
-+  buildInputs = [ autoconf ];
-+
-   checkInputs = [ python ];
--  doCheck = false; # fails 1 of 4 tests
-+  doCheck = true;
- 
-   meta = {
-     homepage = https://www.jbig2dec.com/;
+   outputs = [ "out" "man" "doc" ];
