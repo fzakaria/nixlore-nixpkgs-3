@@ -1,18 +1,23 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 2.4.0 -> 2.4.1
-Date: Sat, 28 Sep 2019 01:03:52 +0000
-Message-ID: <69731.c536137460@nixpkgs.nixlore.dev>
-In-Reply-To: <69731@nixpkgs.nixlore.dev>
-References: <69731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libX11: adds upstream patch to fix cross-compilation
+Date: Sat, 28 Sep 2019 01:07:30 +0000
+Message-ID: <69700.rc329289837@nixpkgs.nixlore.dev>
+In-Reply-To: <69700.rc329254850@nixpkgs.nixlore.dev>
+References: <69700@nixpkgs.nixlore.dev> <69700.rc329254850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69731#issuecomment-536137460
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69700#discussion_r329289837
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build buildbot buildbot-full buildbot-ui
-@GrahamcOfBorg build python3Packages.buildbot-worker python2Packages.buildbot-worker
-The test usually fails on ofborg, but works fine on Hydra and locally.
-@GrahamcOfBorg test buildbot
+> diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+> @@ -702,13 +702,20 @@ lib.makeScope newScope (self: with self; {
+>      meta.platforms = stdenv.lib.platforms.unix;
+>    }) {};
+>  
+> -  libX11 = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, libxcb, xtrans }: stdenv.mkDerivation {
+> +  libX11 = callPackage ({ stdenv, pkgconfig, fetchurl, fetchpatch, xorgproto, libxcb, xtrans }: stdenv.mkDerivation {
+
+Yes, you're right! I was mildly concerned by the lack of fetchpatch in the file initially.
