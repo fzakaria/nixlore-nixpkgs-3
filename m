@@ -1,27 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-cli-telemetry: 1.0.2 -> 1.0.3
-Date: Sat, 28 Sep 2019 15:50:37 +0000
-Message-ID: <69786.r294642624@nixpkgs.nixlore.dev>
-In-Reply-To: <69786@nixpkgs.nixlore.dev>
-References: <69786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.pulseaudio: init at 0.1
+Date: Sat, 28 Sep 2019 15:57:05 +0000
+Message-ID: <69863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69786#pullrequestreview-294642624
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69863
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`nix-review` passes on NixOS
-diff LGTM
+###### Things done
 
-```
-[6 built, 162 copied (211.5 MiB), 40.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/69786
-4 package were build:
-python27Packages.azure-cli-core python27Packages.azure-cli-telemetry python37Packages.azure-cli-core python37Packages.azure-cli-telemetry
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69863
+base-commit: 1f56d679f4012a906b9288c27ab4ff4de1405ee3
