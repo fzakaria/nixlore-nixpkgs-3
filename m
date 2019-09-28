@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pim-data-exporter: Add missing dependencies
-Date: Sat, 28 Sep 2019 11:11:10 +0000
-Message-ID: <69671.merged.1569669070@nixpkgs.nixlore.dev>
-In-Reply-To: <69671@nixpkgs.nixlore.dev>
-References: <69671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: Make vulkan library path absolute for >= 435.
+Date: Sat, 28 Sep 2019 11:12:03 +0000
+Message-ID: <69820.c536177914@nixpkgs.nixlore.dev>
+In-Reply-To: <69820@nixpkgs.nixlore.dev>
+References: <69820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69671
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69820#issuecomment-536177914
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1978a90c5c84fa70baf0c1bbb7218181dbf65a60.
+I'm guessing that PR also fixes this issue, though in a slightly different way. Should I refactor this PR to do the same thing? Or just merge that one?
