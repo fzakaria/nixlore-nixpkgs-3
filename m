@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: Make vulkan library path absolute for >= 435.
-Date: Sat, 28 Sep 2019 11:10:18 +0000
-Message-ID: <69820.c536177738@nixpkgs.nixlore.dev>
-In-Reply-To: <69820@nixpkgs.nixlore.dev>
-References: <69820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdf5: Fix dependencies and flavors with multiple outputs
+Date: Sat, 28 Sep 2019 11:10:40 +0000
+Message-ID: <69642.merged.1569669040@nixpkgs.nixlore.dev>
+In-Reply-To: <69642@nixpkgs.nixlore.dev>
+References: <69642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69820#issuecomment-536177738
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69642
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/66601
+Merged into staging-19.09 as 29c1c193709960e304e347cd4783ef87f1a5dd0d.
