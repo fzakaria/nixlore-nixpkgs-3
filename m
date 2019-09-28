@@ -1,17 +1,15 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_rpi1: fix Raspberry Pi Zero device tree file name
-Date: Sat, 28 Sep 2019 22:24:16 +0000
-Message-ID: <69917.r294656123@nixpkgs.nixlore.dev>
-In-Reply-To: <69917@nixpkgs.nixlore.dev>
-References: <69917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.asyncssh: 1.17.1 -> 1.18.0
+Date: Sat, 28 Sep 2019 22:25:09 +0000
+Message-ID: <69765.merged.1569709509@nixpkgs.nixlore.dev>
+In-Reply-To: <69765@nixpkgs.nixlore.dev>
+References: <69765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69917#pullrequestreview-294656123
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69765
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tkerber <tkerber@users.noreply.github.com>
+Merged into master as f76944ef3dec4d84c0f9f7b3aeae9b928b5d67fb.
