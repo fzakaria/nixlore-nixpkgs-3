@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi-mpd: init at 1.1.0
-Date: Sat, 28 Sep 2019 17:40:16 +0000
-Message-ID: <69877.rc329319365@nixpkgs.nixlore.dev>
-In-Reply-To: <69877.patch.499deedb8659@nixpkgs.nixlore.dev>
-References: <69877@nixpkgs.nixlore.dev> <69877.patch.499deedb8659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbd: 3.19 -> 3.20
+Date: Sat, 28 Sep 2019 17:40:37 +0000
+Message-ID: <69691.merged.1569692437@nixpkgs.nixlore.dev>
+In-Reply-To: <69691@nixpkgs.nixlore.dev>
+References: <69691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69877#discussion_r329319365
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69691
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/rofi-mpd/default.nix b/pkgs/applications/audio/rofi-mpd/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    description = "A rofi menu for interacting with MPD written in Python";
-> +    homepage = "https://github.com/JakeStanger/Rofi_MPD";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ jakestanger ];
-> +    platforms = platforms.all;
-> +  };
-> +
-> +  doCheck = false;
-
-any particular reason why not to include tests?
+Merged into master as d28306cd3bd85c61bd8a9ee80a5582ece36436f1.
