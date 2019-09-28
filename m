@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: drop build patches
-Date: Sat, 28 Sep 2019 12:16:34 +0000
-Message-ID: <69810.merged.1569672994@nixpkgs.nixlore.dev>
-In-Reply-To: <69810@nixpkgs.nixlore.dev>
-References: <69810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseeffects: 4.6.6 -> 4.6.8
+Date: Sat, 28 Sep 2019 12:18:02 +0000
+Message-ID: <69749.merged.1569673082@nixpkgs.nixlore.dev>
+In-Reply-To: <69749@nixpkgs.nixlore.dev>
+References: <69749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69810
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69749
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc1cc4f3bb583c013b6fa0c39f7b2e386e4e7d8b.
+Merged into master as 002f2bc1afc27ff4065943b8f905a7cf1f36616d.
