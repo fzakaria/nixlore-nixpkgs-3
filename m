@@ -1,32 +1,33 @@
-From: "Nicolas Mattia" <nicolas@nmattia.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/30] niv: mark as not broken
+Subject: [PATCH 0/1] x11spice: init at 2019-08-20
 Date: Sat, 28 Sep 2019 18:12:48 +0000
-Message-ID: <69886.patch.3867b4574515@nixpkgs.nixlore.dev>
-In-Reply-To: <69886@nixpkgs.nixlore.dev>
-References: <69886@nixpkgs.nixlore.dev>
+Message-ID: <69887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69886/commits/3867b4574515deeb107233f5100e6b7a6e77d74b
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69887
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`niv` used to depend on the broken `github`. The dependency was removed
-and `niv` builds fine.
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 0c92abbd0a2d..e1ae29382824 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -7461,7 +7461,6 @@ broken-packages:
-   - Ninjas
-   - nirum
-   - nitro
--  - niv
-   - nixfromnpm
-   - nkjp
-   - nlp-scores
+SPICE is a protocol generally used for virtual machines but it's also useful as a remote desktop: it's much faster than regular VNC.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change (new package)
+- [ ] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69887
+base-commit: 383556b5e706411ad8d72168905faa56543afbd6
