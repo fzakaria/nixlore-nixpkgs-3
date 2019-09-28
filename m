@@ -1,39 +1,32 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] parity: 2.5.7 -> 2.5.9, parity-beta: 2.6.2 -> 2.6.4
-Date: Sat, 28 Sep 2019 08:29:05 +0000
-Message-ID: <69795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] parity: 2.5.7 -> 2.5.9
+Date: Sat, 28 Sep 2019 08:29:06 +0000
+Message-ID: <69795.patch.61801968aa64@nixpkgs.nixlore.dev>
+In-Reply-To: <69795@nixpkgs.nixlore.dev>
+References: <69795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69795/commits/61801968aa648eed8fafc905bd4a707c416c33a5
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `parity` to the latest release.
-* https://github.com/paritytech/parity-ethereum/releases/tag/v2.5.9
-* https://github.com/paritytech/parity-ethereum/releases/tag/v2.6.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @akru
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69795
-base-commit: 96466a57a98cc54689bfe4f420f9ff25610ee67b
+ pkgs/applications/blockchains/parity/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/parity/default.nix b/pkgs/applications/blockchains/parity/default.nix
+index 88d24a87e135..299bb0639b6c 100644
+--- a/pkgs/applications/blockchains/parity/default.nix
++++ b/pkgs/applications/blockchains/parity/default.nix
+@@ -1,6 +1,6 @@
+ let
+-  version     = "2.5.7";
+-  sha256      = "0aprs71cbf98dsvjz0kydngkvdg5x7dijji8j6xadgvsarl1ljnj";
+-  cargoSha256 = "11mr5q5aynli9xm4wnxcypl3ij7f4b0p7l557yi9n0cvdraw8ki4";
++  version     = "2.5.9";
++  sha256      = "06gmfw5l8n5i35dimsmj6dn0fxhbp53zjrdvbkff63r5kfqnwnx2";
++  cargoSha256 = "1kdy0bnmyqx4rhpq0a8gliy6mws68n035kfkxrfa6cxr2cn53dyb";
+ in
+   import ./parity.nix { inherit version sha256 cargoSha256; }
