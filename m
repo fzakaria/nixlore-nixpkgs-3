@@ -1,16 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libX11: adds upstream patch to fix cross-compilation
-Date: Sat, 28 Sep 2019 01:18:30 +0000
-Message-ID: <69700.c536138973@nixpkgs.nixlore.dev>
-In-Reply-To: <69700@nixpkgs.nixlore.dev>
-References: <69700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noto-fonts-emoji-blob-bin: init at 2019-06-14-Emoji-12
+Date: Sat, 28 Sep 2019 01:19:50 +0000
+Message-ID: <69734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69700#issuecomment-536138973
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69734
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing this commit in 19.09-beta https://github.com/NixOS/nixpkgs/commit/8d3d7ce3e5a8aabc7846755c4fc5d1d129e5e95b.
-Backport?
+###### Motivation for this change
+I like the blob emoji more than the new Noto style (and I know some other people do too!) and having this fork available seems like a good idea :)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Mathnerd314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/69734
+base-commit: 85c90b91b67f19b32d89d3741e18c35017f64b6b
