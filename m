@@ -1,37 +1,33 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_rpi1: fix Raspberry Pi Zero device tree file name
-Date: Sat, 28 Sep 2019 22:10:20 +0000
-Message-ID: <69917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_rpi1: fix Raspberry Pi Zero device tree file name
+Date: Sat, 28 Sep 2019 22:10:21 +0000
+Message-ID: <69917.patch.1f289463acf2@nixpkgs.nixlore.dev>
+In-Reply-To: <69917@nixpkgs.nixlore.dev>
+References: <69917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69917/commits/1f289463acf259af314a5aaa66da74a1e9de09c6
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With the latest update to the Raspberry Pi kernel, the device tree for the Raspberry Pi Zero was renamed, but the package was not updated to account for this.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @samueldr @tkerber
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69917
-base-commit: 1d1ff2cc500a812010023cf1a4a4e89102c0d08c
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index b383abdef1dc..f8ad6b37a190 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -49,8 +49,8 @@ lib.overrideDerivation (buildLinux (args // {
+       cp -v "$dtbDir/$1" "$dtbDir/$2"
+     }
+   '' + lib.optionalString (lib.elem stdenv.hostPlatform.system ["armv6l-linux"]) ''
+-    copyDTB bcm2708-rpi-0-w.dtb bcm2835-rpi-zero.dtb
+-    copyDTB bcm2708-rpi-0-w.dtb bcm2835-rpi-zero-w.dtb
++    copyDTB bcm2708-rpi-zero-w.dtb bcm2835-rpi-zero.dtb
++    copyDTB bcm2708-rpi-zero-w.dtb bcm2835-rpi-zero-w.dtb
+     copyDTB bcm2708-rpi-b.dtb bcm2835-rpi-a.dtb
+     copyDTB bcm2708-rpi-b.dtb bcm2835-rpi-b.dtb
+     copyDTB bcm2708-rpi-b.dtb bcm2835-rpi-b-rev2.dtb
