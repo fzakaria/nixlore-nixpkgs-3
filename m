@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riot-{web,desktop}: 1.3.5 -> 1.4.0
-Date: Sat, 28 Sep 2019 01:20:58 +0000
-Message-ID: <69645.merged.1569633658@nixpkgs.nixlore.dev>
-In-Reply-To: <69645@nixpkgs.nixlore.dev>
-References: <69645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libX11: adds upstream patch to fix cross-compilation
+Date: Sat, 28 Sep 2019 01:23:36 +0000
+Message-ID: <69700.c536139441@nixpkgs.nixlore.dev>
+In-Reply-To: <69700@nixpkgs.nixlore.dev>
+References: <69700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69645
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69700#issuecomment-536139441
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ae0683ee41b54d3c631c78a88698d212a8b41a.
++1 for a backport to nixos-19.09-staging; this should make 19.09 a known relatively trivial target to cross-compile.
