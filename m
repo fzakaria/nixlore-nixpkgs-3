@@ -1,8 +1,8 @@
 From: "feijoas" <feijoas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.skyapps.fish-vscode init at 0.2.1
-Date: Sat, 28 Sep 2019 10:10:23 +0000
-Message-ID: <69814.closed.1569665423@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2019 10:10:58 +0000
+Message-ID: <69814.reopened.1569665458@nixpkgs.nixlore.dev>
 In-Reply-To: <69814@nixpkgs.nixlore.dev>
 References: <69814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
