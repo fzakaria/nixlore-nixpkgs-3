@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Expose installer ISO's with a newer kernel
-Date: Sat, 28 Sep 2019 19:59:43 +0000
-Message-ID: <69687.c536221073@nixpkgs.nixlore.dev>
-In-Reply-To: <69687@nixpkgs.nixlore.dev>
-References: <69687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.hub: 2.12.4 -> 2.12.7
+Date: Sat, 28 Sep 2019 20:00:45 +0000
+Message-ID: <69827.merged.1569700845@nixpkgs.nixlore.dev>
+In-Reply-To: <69827@nixpkgs.nixlore.dev>
+References: <69827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69687#issuecomment-536221073
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69827
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer I know Ubuntu has LTS and interim releases. And for their LTS they have what they call a hardware enablement stack update, and the interim release tends to have a pretty new kernel.
-Though in general, they have a very patched kernel.
+Merged into master as d00f7802e86ef552a6cd4b20be360fb6cca5f2ae.
