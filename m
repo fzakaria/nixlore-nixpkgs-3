@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breeze-plymouth: allow usage of custom logo
-Date: Sat, 28 Sep 2019 16:03:11 +0000
-Message-ID: <69357.c536202267@nixpkgs.nixlore.dev>
-In-Reply-To: <69357@nixpkgs.nixlore.dev>
-References: <69357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jotta-cli: init at 0.6.18626
+Date: Sat, 28 Sep 2019 16:16:34 +0000
+Message-ID: <69326.c536203465@nixpkgs.nixlore.dev>
+In-Reply-To: <69326@nixpkgs.nixlore.dev>
+References: <69326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69357#issuecomment-536202267
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69326#issuecomment-536203465
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mtetreault One more thing: could you please rebase this pull request onto `master` branch, and we will backport it to the release branch?
+Squash everything into one commit and we're good to go :)
