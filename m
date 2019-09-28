@@ -1,40 +1,49 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ghostscript: 9.26 -> 9.27, patch CVE-2019-10216, CVE-2019-14811, CVE-2019-14812, CVE-2019-14813 and most of CVE-2019-14817
-Date: Sat, 28 Sep 2019 00:16:24 +0000
-Message-ID: <69728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jbig2dec: 0.14 -> 0.16
+Date: Sat, 28 Sep 2019 00:16:25 +0000
+Message-ID: <69728.patch.50a03527af42@nixpkgs.nixlore.dev>
+In-Reply-To: <69728@nixpkgs.nixlore.dev>
+References: <69728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69728/commits/50a03527af428f3925ebe2a42317231d7712aaa1
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.openwall.com/lists/oss-security/2019/08/12/4
-
-A prerequisite for bumping ghostscript to 9.27 is bumping `jbig2dec` to 0.16.
-
-Re-targeted at staging due to large number of rebuilds.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69728
-base-commit: dc322c76d6105d2f4c5d2a267707a6a989cbb5fd
+ pkgs/development/libraries/jbig2dec/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/jbig2dec/default.nix b/pkgs/development/libraries/jbig2dec/default.nix
+index 04a165866faf..31c9c89d96fc 100644
+--- a/pkgs/development/libraries/jbig2dec/default.nix
++++ b/pkgs/development/libraries/jbig2dec/default.nix
+@@ -1,19 +1,21 @@
+-{ stdenv, fetchurl, python }:
++{ stdenv, fetchurl, python, autoconf }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "jbig2dec-0.14";
++  name = "jbig2dec-0.16";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs922/${name}.tar.gz";
+-    sha256 = "0k01hp0q4275fj4rbr1gy64svfraw5w7wvwl08yjhvsnpb1rid11";
++    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs927/${name}.tar.gz";
++    sha256 = "00h61y7bh3z6mqfzxyb318gyh0f8jwarg4hvlrm83rqps8avzxm4";
+   };
+ 
+   postPatch = ''
+     patchShebangs test_jbig2dec.py
+   '';
+ 
++  buildInputs = [ autoconf ];
++
+   checkInputs = [ python ];
+-  doCheck = false; # fails 1 of 4 tests
++  doCheck = true;
+ 
+   meta = {
+     homepage = https://www.jbig2dec.com/;
