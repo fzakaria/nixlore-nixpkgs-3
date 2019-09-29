@@ -1,41 +1,41 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] openconnect: 8.04 -> 8.05 (security!)
-Date: Sun, 29 Sep 2019 09:07:33 +0000
-Message-ID: <69994.patch.7d2ec5eeb8f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] libuv: 1.30.1 -> 1.32.0
+Date: Sun, 29 Sep 2019 09:07:34 +0000
+Message-ID: <69994.patch.f0b80242da11@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/7d2ec5eeb8f3a9d5edb9a92633ba4c2b948f0008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/f0b80242da113a21ed5040d34468afe5ccfe65fa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.infradead.org/openconnect/changelog.html
-
-( CVE-2019-16239 )
+https://github.com/libuv/libuv/releases/tag/v1.32.0
+https://github.com/libuv/libuv/releases/tag/v1.31.0
 ---
- pkgs/tools/networking/openconnect/default.nix | 4 ++--
+ pkgs/development/libraries/libuv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-index 7e6146294848..7244653e493b 100644
---- a/pkgs/tools/networking/openconnect/default.nix
-+++ b/pkgs/tools/networking/openconnect/default.nix
-@@ -4,13 +4,13 @@ assert (openssl != null) == (gnutls == null);
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 07f99a058d8b..f9b49a46ebf2 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, ApplicationServices, CoreServices }:
  
  stdenv.mkDerivation rec {
-   pname = "openconnect";
--  version = "8.04";
-+  version = "8.05";
+-  version = "1.30.1";
++  version = "1.32.0";
+   pname = "libuv";
  
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.infradead.org/pub/openconnect/${pname}-${version}.tar.gz"
-     ];
--    sha256 = "07zqcl2ykdc4mgix9sbv4jgpg7cybifxfgrycvf99ckq7xp9r5wq";
-+    sha256 = "14i9q727c2zc9xhzp1a9hz3gzb5lwgsslbhircm84dnbs192jp1k";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "16l207g9qwckxn0vnbnwiybhw6083imdwyfd6ipfsl44b1m8jmf7";
++    sha256 = "1ifazxr5ssw2ay6j66acaxgfwq0x8130fvsyjs1wxvf2r9g4ds9w";
    };
  
-   outputs = [ "out" "dev" ];
+   postPatch = let
