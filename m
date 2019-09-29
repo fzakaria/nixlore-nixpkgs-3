@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.streamz: 0.5.1 -> 0.5.2
-Date: Sun, 29 Sep 2019 13:03:12 +0000
-Message-ID: <69681.c536298518@nixpkgs.nixlore.dev>
-In-Reply-To: <69681@nixpkgs.nixlore.dev>
-References: <69681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.9.10 -> 0.9.11
+Date: Sun, 29 Sep 2019 13:03:21 +0000
+Message-ID: <69998.merged.1569762201@nixpkgs.nixlore.dev>
+In-Reply-To: <69998@nixpkgs.nixlore.dev>
+References: <69998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69681#issuecomment-536298518
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69998
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I finally got commit access, I just don't like the idea of merging my own commits :)
+Merged into staging as 8ecdc2830ab0302da347f5aca3a2b8d1e4d1c6e9.
