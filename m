@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] fprintd: Move D-Bus conf file to share/dbus-1/system.d
-Date: Sun, 29 Sep 2019 09:07:59 +0000
-Message-ID: <69994.patch.d6d3ccf8b83a@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] blueman: Move D-Bus conf file to share/dbus-1/system.d
+Date: Sun, 29 Sep 2019 09:08:00 +0000
+Message-ID: <69994.patch.271c4b16e94f@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/d6d3ccf8b83aa2dbae7ecc90d4f9d9ad09c6d019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/271c4b16e94f219b388bd0cc0ddb007836cb62de
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,46 +15,34 @@ Content-Transfer-Encoding: 8bit
 Since D-Bus 1.9.18 configuration files installed by third-party should
 go in share/dbus-1/system.d. The old location is for sysadmin overrides.
 ---
- pkgs/tools/security/fprintd/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/tools/bluetooth/blueman/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/fprintd/default.nix b/pkgs/tools/security/fprintd/default.nix
-index 84727f55b933..4f36dc30eed7 100644
---- a/pkgs/tools/security/fprintd/default.nix
-+++ b/pkgs/tools/security/fprintd/default.nix
-@@ -1,6 +1,6 @@
- { thinkpad ? false
- , stdenv, fetchurl, pkgconfig, intltool, libfprint-thinkpad ? null
--, libfprint ? null, glib, dbus-glib, polkit, nss, pam, systemd }:
-+, libfprint ? null, glib, dbus-glib, polkit, nss, pam, systemd, fetchpatch }:
+diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
+index 8e393ac3f13e..0a924bc3ab71 100644
+--- a/pkgs/tools/bluetooth/blueman/default.nix
++++ b/pkgs/tools/bluetooth/blueman/default.nix
+@@ -3,7 +3,7 @@
+ , gnome3, librsvg, wrapGAppsHook, gobject-introspection
+ , withNetworkManager ?
+     config.networking.networkmanager.enable or false, networkmanager
+-, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio }:
++, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio, fetchpatch }:
  
- stdenv.mkDerivation rec {
-   pname = "fprintd" + stdenv.lib.optionalString thinkpad "-thinkpad";
-@@ -11,16 +11,23 @@ stdenv.mkDerivation rec {
-     sha256 = "124s0g9syvglgsmqnavp2a8c0zcq8cyaph8p8iyvbla11vfizs9l";
-   };
+ let
+   pythonPackages = python3Packages;
+@@ -29,6 +29,14 @@ in stdenv.mkDerivation rec {
+                 ++ lib.optional withPulseAudio libpulseaudio
+                 ++ lib.optional withNetworkManager networkmanager;
  
 +  patches = [
++    # Don't use etc/dbus-1/system.d
 +    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/libfprint/fprintd/merge_requests/16.patch";
-+      sha256 = "1y39zsmxjll9hip8464qwhq5qg06c13pnafyafgxdph75lvhdll7";
++      url = "https://patch-diff.githubusercontent.com/raw/blueman-project/blueman/pull/1103.patch";
++      sha256 = "0zqdi6ya97jljwinn10n9q6bixl23ww55c0pkhskn140qnrj42wf";
 +    })
 +  ];
 +
-   buildInputs = [ glib dbus-glib polkit nss pam systemd ]
-     ++ stdenv.lib.optional thinkpad libfprint-thinkpad
-     ++ stdenv.lib.optional (!thinkpad) libfprint;
- 
-   nativeBuildInputs = [ pkgconfig intltool ];
- 
--  configureFlags = [ 
--    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system" 
--    "--localstatedir=/var" 
--    "--sysconfdir=${placeholder "out"}/etc" 
-+  configureFlags = [
-+    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-+    "--localstatedir=/var"
-+    "--sysconfdir=${placeholder "out"}/etc"
-   ];
- 
-   meta = with stdenv.lib; {
+   postPatch = lib.optionalString withPulseAudio ''
+     sed -i 's,CDLL(",CDLL("${libpulseaudio.out}/lib/,g' blueman/main/PulseAudioUtils.py
+   '';
