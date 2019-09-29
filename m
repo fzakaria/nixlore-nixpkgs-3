@@ -1,184 +1,45 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] gtk: split hooks so gtk2 can use hicolor hook
-Date: Sun, 29 Sep 2019 09:08:50 +0000
-Message-ID: <69994.patch.b3995d40beea@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] doc/gnome: describe icon-theme.cache
+Date: Sun, 29 Sep 2019 09:08:51 +0000
+Message-ID: <69994.patch.9559a4fe0889@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/b3995d40beead4f82064750f002c63a1184ab82b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/9559a4fe08897eebdfeca24af8c67b8abbff712d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk/2.x.nix        |  7 +++--
- pkgs/development/libraries/gtk/3.x.nix        |  7 +++--
- .../libraries/gtk/drop-icon-theme-cache.sh    | 19 ++++++++++++
- .../gtk/gtk2-clean-immodules-cache.sh         | 12 ++++++++
- .../gtk/gtk3-clean-immodules-cache.sh         | 11 +++++++
- .../libraries/gtk/gtk3-setup-hook.sh          | 29 -------------------
- pkgs/development/libraries/gtk/setup-hook.sh  | 10 -------
- 7 files changed, 52 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/development/libraries/gtk/drop-icon-theme-cache.sh
- create mode 100644 pkgs/development/libraries/gtk/gtk2-clean-immodules-cache.sh
- create mode 100644 pkgs/development/libraries/gtk/gtk3-clean-immodules-cache.sh
- delete mode 100644 pkgs/development/libraries/gtk/gtk3-setup-hook.sh
- delete mode 100644 pkgs/development/libraries/gtk/setup-hook.sh
+ doc/languages-frameworks/gnome.xml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-index f1a53390467a..8bef9d92f5fa 100644
---- a/pkgs/development/libraries/gtk/2.x.nix
-+++ b/pkgs/development/libraries/gtk/2.x.nix
-@@ -25,9 +25,12 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  setupHook = ./setup-hook.sh;
-+  setupHooks =  [
-+    ./gtk2-clean-immodules-cache.sh
-+    ./drop-icon-theme-cache.sh
-+  ];
- 
--  nativeBuildInputs = [ setupHook perl pkgconfig gettext gobject-introspection ];
-+  nativeBuildInputs = [ setupHooks perl pkgconfig gettext gobject-introspection ];
- 
-   patches = [
-     ./2.0-immodules.cache.patch
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 069007179ac1..49e562ef80bc 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -49,7 +49,10 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
-   outputBin = "dev";
- 
--  setupHook = ./gtk3-setup-hook.sh;
-+  setupHooks = [
-+    ./gtk3-clean-immodules-cache.sh
-+    ./drop-icon-theme-cache.sh
-+  ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/${stdenv.lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
-@@ -108,7 +111,7 @@ stdenv.mkDerivation rec {
-     pkgconfig
-     python3
-     sassc
--    setupHook
-+    setupHooks
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/development/libraries/gtk/drop-icon-theme-cache.sh b/pkgs/development/libraries/gtk/drop-icon-theme-cache.sh
-new file mode 100644
-index 000000000000..8f2cb8a334ae
---- /dev/null
-+++ b/pkgs/development/libraries/gtk/drop-icon-theme-cache.sh
-@@ -0,0 +1,19 @@
-+# shellcheck shell=bash
+diff --git a/doc/languages-frameworks/gnome.xml b/doc/languages-frameworks/gnome.xml
+index 05bfa4fe0ce1..3d69d77a1c84 100644
+--- a/doc/languages-frameworks/gnome.xml
++++ b/doc/languages-frameworks/gnome.xml
+@@ -34,6 +34,10 @@
+    <para>
+     When an application uses icons, an icon theme should be available in <envar>XDG_DATA_DIRS</envar> during runtime. The package for the default, icon-less <link xlink:href="https://www.freedesktop.org/wiki/Software/icon-theme/">hicolor-icon-theme</link> (should be propagated by every icon theme) contains <link linkend="ssec-gnome-hooks-hicolor-icon-theme">a setup hook</link> that will pick up icon themes from <literal>buildInputs</literal> and pass it to our wrapper. Unfortunately, relying on that would mean every user has to download the theme included in the package expression no matter their preference. For that reason, we leave the installation of icon theme on the user. If you use one of the desktop environments, you probably already have an icon theme installed.
+    </para>
 +
-+# Packages often run gtk-update-icon-cache to include their icons in themes’ icon cache.
-+# However, since each package is installed to its own prefix, the files will only collide.
-+dropIconThemeCache() {
-+    if [[ -z "${dontDropIconThemeCache:-}" ]]; then
-+        local icondir="${out:?}/share/icons"
-+        if [[ -d "${icondir}" ]]; then
-+            # App icons are supposed to go to hicolor theme, since it is a fallback theme as per [icon-theme-spec], but some might still choose to install stylized icons to other themes.
-+            find "${icondir}" -name 'icon-theme.cache' -print0 \
-+              | while IFS= read -r -d '' file; do
-+                echo "Removing ${file}"
-+                rm -f "${file}"
-+            done
-+        fi
-+    fi
-+}
-+
-+preFixupPhases="$preFixupPhases dropIconThemeCache"
-diff --git a/pkgs/development/libraries/gtk/gtk2-clean-immodules-cache.sh b/pkgs/development/libraries/gtk/gtk2-clean-immodules-cache.sh
-new file mode 100644
-index 000000000000..dde991fd27cd
---- /dev/null
-+++ b/pkgs/development/libraries/gtk/gtk2-clean-immodules-cache.sh
-@@ -0,0 +1,12 @@
-+# shellcheck shell=bash
-+
-+fixupOutputHooks+=(_gtk2CleanComments)
-+
-+# Clean comments that link to generator of the file
-+_gtk2CleanComments() {
-+    local f="${prefix:?}/lib/gtk-2.0/2.10.0/immodules.cache"
-+    if [ -f "$f" ]; then
-+        sed 's|Created by .*bin/gtk-query-|Created by bin/gtk-query-|' -i "$f"
-+    fi
-+}
-+
-diff --git a/pkgs/development/libraries/gtk/gtk3-clean-immodules-cache.sh b/pkgs/development/libraries/gtk/gtk3-clean-immodules-cache.sh
-new file mode 100644
-index 000000000000..d2d5287831a0
---- /dev/null
-+++ b/pkgs/development/libraries/gtk/gtk3-clean-immodules-cache.sh
-@@ -0,0 +1,11 @@
-+# shellcheck shell=bash
-+
-+fixupOutputHooks+=(_gtk3CleanComments)
-+
-+# Clean comments that link to generator of the file
-+_gtk3CleanComments() {
-+    local f="${prefix:?}/lib/gtk-3.0/3.0.0/immodules.cache"
-+    if [ -f "$f" ]; then
-+        sed 's|Created by .*bin/gtk-query-|Created by bin/gtk-query-|' -i "$f"
-+    fi
-+}
-diff --git a/pkgs/development/libraries/gtk/gtk3-setup-hook.sh b/pkgs/development/libraries/gtk/gtk3-setup-hook.sh
-deleted file mode 100644
-index 5a0eea0fc285..000000000000
---- a/pkgs/development/libraries/gtk/gtk3-setup-hook.sh
-+++ /dev/null
-@@ -1,29 +0,0 @@
--# shellcheck shell=bash
--
--fixupOutputHooks+=(_gtk3CleanComments)
--
--# Clean comments that link to generator of the file
--_gtk3CleanComments() {
--    local f="${prefix:?}/lib/gtk-3.0/3.0.0/immodules.cache"
--    if [ -f "$f" ]; then
--        sed 's|Created by .*bin/gtk-query-|Created by bin/gtk-query-|' -i "$f"
--    fi
--}
--
--# Packages often run gtk-update-icon-cache to include their icons in themes’ icon cache.
--# However, since each package is installed to its own prefix, the files will only collide.
--dropIconThemeCache() {
--    if [[ -z "${dontDropIconThemeCache:-}" ]]; then
--        local icondir="${out:?}/share/icons"
--        if [[ -d "${icondir}" ]]; then
--            # App icons are supposed to go to hicolor theme, since it is a fallback theme as per [icon-theme-spec], but some might still choose to install stylized icons to other themes.
--            find "${icondir}" -name 'icon-theme.cache' -print0 \
--              | while IFS= read -r -d '' file; do
--                echo "Removing ${file}"
--                rm -f "${file}"
--            done
--        fi
--    fi
--}
--
--preFixupPhases="$preFixupPhases dropIconThemeCache"
-diff --git a/pkgs/development/libraries/gtk/setup-hook.sh b/pkgs/development/libraries/gtk/setup-hook.sh
-deleted file mode 100644
-index c2b0ab502db7..000000000000
---- a/pkgs/development/libraries/gtk/setup-hook.sh
-+++ /dev/null
-@@ -1,10 +0,0 @@
--fixupOutputHooks+=(_gtk2CleanComments)
--
--# Clean comments that link to generator of the file
--_gtk2CleanComments() {
--    local f="$prefix/lib/gtk-2.0/2.10.0/immodules.cache"
--    if [ -f "$f" ]; then
--        sed 's|Created by .*bin/gtk-query-|Created by bin/gtk-query-|' -i "$f"
--    fi
--}
--
++   <para>
++    To avoid costly file system access when locating icons, GTK, <link xlink:href="https://woboq.com/blog/qicon-reads-gtk-icon-cache-in-qt57.html">as well as Qt</link>, can rely on <filename>icon-theme.cache</filename> files from the themes’ top-level directories. These files are generated using <command>gtk-update-icon-cache</command>, which is expected to be run whenever an icon is added or removed to an icon theme (typically an application icon into <literal>hicolor</literal> theme) and some programs do indeed run this after icon installation. However, since packages are installed into their own prefix by Nix, this would lead to conflicts. For that reason, <package>gtk3</package> provides a <link xlink:href="#ssec-gnome-hooks-gtk-drop-icon-theme-cache">setup hook</link> that will clean the file from installation. Since most applications only ship their own icon that will be loaded on start-up, it should not affect them too much. On the other hand, icon themes are much larger and more widely used so we need to cache them. Because we recommend installing icon themes globally, we will generate the cache files from all packages in a profile using a NixOS module. You can enable the cache generation using <option>gtk.iconCache.enable</option> option if your desktop environment does not already do that.
++   </para>
+   </section>
+ 
+   <section xml:id="ssec-gnome-themes">
+@@ -91,6 +95,11 @@ preFixup = ''
+       <package>glib</package> setup hook will populate <envar>GSETTINGS_SCHEMAS_PATH</envar> and then <package>wrapGAppsHook</package> will prepend it to <envar>XDG_DATA_DIRS</envar>.
+      </para>
+     </listitem>
++    <listitem xml:id="ssec-gnome-hooks-gtk-drop-icon-theme-cache">
++     <para>
++      One of <package>gtk3</package>’s setup hooks will remove <filename>icon-theme.cache</filename> files from package’s icon theme directories to avoid conflicts. Icon theme packages should prevent this with <code>dontDropIconThemeCache = true;</code>.
++     </para>
++    </listitem>
+     <listitem xml:id="ssec-gnome-hooks-dconf">
+      <para>
+       <package>gnome3.dconf.lib</package> is a dependency of <package>wrapGAppsHook</package>, which then also adds it to the <envar>GIO_EXTRA_MODULES</envar> variable.
