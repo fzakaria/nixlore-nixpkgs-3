@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] snapper: Move D-Bus conf file to share/dbus-1/system.d
-Date: Sun, 29 Sep 2019 09:08:13 +0000
-Message-ID: <69994.patch.5e55f20ebe01@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] connman: Move D-Bus conf file to share/dbus-1/system.d
+Date: Sun, 29 Sep 2019 09:08:14 +0000
+Message-ID: <69994.patch.8ce26c797195@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/5e55f20ebe01a787ac1182d2350e72eee017f667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/8ce26c79719590daf2c989613cd5f5f9dec9d8b9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,34 +15,21 @@ Content-Transfer-Encoding: 8bit
 Since D-Bus 1.9.18 configuration files installed by third-party should
 go in share/dbus-1/system.d. The old location is for sysadmin overrides.
 ---
- pkgs/tools/misc/snapper/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/connman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/snapper/default.nix b/pkgs/tools/misc/snapper/default.nix
-index 5eba12285ded..6c9cbc568461 100644
---- a/pkgs/tools/misc/snapper/default.nix
-+++ b/pkgs/tools/misc/snapper/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub
- , autoreconfHook, pkgconfig, docbook_xsl, libxslt, docbook_xml_dtd_45
- , acl, attr, boost, btrfs-progs, dbus, diffutils, e2fsprogs, libxml2
--, lvm2, pam, python, utillinux }:
-+, lvm2, pam, python, utillinux, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "snapper";
-@@ -23,6 +23,14 @@ stdenv.mkDerivation rec {
-     lvm2 pam python utillinux
-   ];
- 
-+  patches = [
-+    # Don't use etc/dbus-1/system.d
-+    (fetchpatch {
-+      url = "https://github.com/openSUSE/snapper/commit/c51708aea22d9436da287cba84424557ad03644b.patch";
-+      sha256 = "106pf7pv8z3q37c8ckmgwxs1phf2fy7l53a9g5xq5kk2rjj1cx34";
-+    })
-+  ];
-+
-   postPatch = ''
-     # Hard-coded root paths, hard-coded root paths everywhere...
-     for file in {client,data,pam,scripts}/Makefile.am; do
+diff --git a/pkgs/tools/networking/connman/default.nix b/pkgs/tools/networking/connman/default.nix
+index 56b0347e17f3..e58b8362f951 100644
+--- a/pkgs/tools/networking/connman/default.nix
++++ b/pkgs/tools/networking/connman/default.nix
+@@ -26,8 +26,8 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--sysconfdir=\${out}/etc"
+     "--localstatedir=/var"
+-    "--with-dbusconfdir=\${out}/etc"
+-    "--with-dbusdatadir=\${out}/usr/share"
++    "--with-dbusconfdir=${placeholder "out"}/share"
++    "--with-dbusdatadir=${placeholder "out"}/share"
+     "--disable-maintainer-mode"
+     "--enable-openconnect=builtin"
+     "--with-openconnect=${openconnect}/sbin/openconnect"
