@@ -1,37 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phpcbf: 3.4.2 -> 3.5.0
-Date: Sun, 29 Sep 2019 21:25:06 +0000
-Message-ID: <70034.patch.096f03e414b7@nixpkgs.nixlore.dev>
-In-Reply-To: <70034@nixpkgs.nixlore.dev>
-References: <70034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk3-nocsd: init at 3.0.1
+Date: Sun, 29 Sep 2019 21:32:17 +0000
+Message-ID: <70030.c536343213@nixpkgs.nixlore.dev>
+In-Reply-To: <70030@nixpkgs.nixlore.dev>
+References: <70030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70034/commits/096f03e414b72ac0ace5683c940c5a8ad92c20ea
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70030#issuecomment-536343213
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm pretty sure there are other ways to disable CSD to enable SSD in gtk than this.
+Not to mention, I'm not really fond of having something in the official nixpkgs repository that's purely a "hack". Also a hack that hasn't seen contributions in 3 or so years.
+I do see other distro's have packaged it
+* https://repology.org/project/gtk3-nocsd/versions
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index ff5be8399b2c..b215a4c19860 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -338,12 +338,12 @@ let
-   };
- 
-   phpcbf = mkDerivation rec {
--    version = "3.4.2";
-+    version = "3.5.0";
-     pname = "phpcbf";
- 
-     src = pkgs.fetchurl {
-       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
--      sha256 = "08s47r8i5dyjivk1q3nhrz40n6fx3zghrn5irsxfnx5nj9pb7ffp";
-+      sha256 = "15n3r3sc62ar1kq38idw22y7gasvy747bix99zs0l0paapcbxz6n";
-     };
- 
-     phases = [ "installPhase" ];
+but it seems to one of those things that might already be abandoned, and thusly if I were to merge this it would add to the abondonware we already have in nixpkgs.
