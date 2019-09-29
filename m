@@ -1,23 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagescan: init at 3.59.2
-Date: Sun, 29 Sep 2019 11:14:05 +0000
-Message-ID: <69894.rc329349619@nixpkgs.nixlore.dev>
-In-Reply-To: <69894.rc329325868@nixpkgs.nixlore.dev>
-References: <69894@nixpkgs.nixlore.dev> <69894.rc329325868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hasmail: init at 2019-08-24
+Date: Sun, 29 Sep 2019 11:17:07 +0000
+Message-ID: <69866.rc329349709@nixpkgs.nixlore.dev>
+In-Reply-To: <69866.rc329325985@nixpkgs.nixlore.dev>
+References: <69866@nixpkgs.nixlore.dev> <69866.rc329325985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69894#discussion_r329349619
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69866#discussion_r329349709
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/imagescan/default.nix b/pkgs/misc/drivers/imagescan/default.nix
-> @@ -0,0 +1,44 @@
-> +{ stdenv, fetchgit, pkgconfig, patchelf, boost, udev, libusb, imagemagick
-> +, sane-backends, gtkmm2 }:
+> diff --git a/pkgs/applications/networking/mailreaders/hasmail/default.nix b/pkgs/applications/networking/mailreaders/hasmail/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "hasmail";
+> +  version = "2019-08-24";
+> +  name = "${pname}-${version}-unstable";
 > +
-> +stdenv.mkDerivation rec {
-> +  name = "imagescan-${version}";
+> +  src = fetchFromGitHub {
+> +    owner = "jonhoo";
+> +    repo = "hasmail";
 
-Ok :)
+https://github.com/NixOS/nixpkgs/pull/65480#discussion_r315799884
