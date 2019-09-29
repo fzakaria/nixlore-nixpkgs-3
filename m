@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update to NetBeans 11.1
-Date: Sun, 29 Sep 2019 13:22:41 +0000
-Message-ID: <69124.c536300087@nixpkgs.nixlore.dev>
-In-Reply-To: <69124@nixpkgs.nixlore.dev>
-References: <69124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: 0.20.2 -> 1.0.0
+Date: Sun, 29 Sep 2019 14:19:36 +0000
+Message-ID: <69362.merged.1569766776@nixpkgs.nixlore.dev>
+In-Reply-To: <69362@nixpkgs.nixlore.dev>
+References: <69362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69124#issuecomment-536300087
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69362
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rszibele @svanderburg Is there anything preventing this from merging?
+Merged into master as 9b42f37f741e7a12c85b0d7d8f3529281a226c7c.
