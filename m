@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gnomeExtensions.drop-down-terminal: init at v24
-Date: Sun, 29 Sep 2019 20:50:04 +0000
-Message-ID: <69834.c536339904@nixpkgs.nixlore.dev>
-In-Reply-To: <69834@nixpkgs.nixlore.dev>
-References: <69834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halide new release 2018/02/15 -> 2019/08/27
+Date: Sun, 29 Sep 2019 20:50:10 +0000
+Message-ID: <70015.c536339909@nixpkgs.nixlore.dev>
+In-Reply-To: <70015@nixpkgs.nixlore.dev>
+References: <70015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69834#issuecomment-536339904
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70015#issuecomment-536339909
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, looks like `terminal.js` also needs the `imports.gi.GIRepository.Repository.prepend_search_path('@vte@/lib/girepository-1.0')` preamble, as it's run in a separate process.
+It looks like halide on aarch broke earlier (https://hydra.nixos.org/build/92862735). Would you mind taking a look?
