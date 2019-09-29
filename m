@@ -1,37 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.phpcbf: 3.4.2 -> 3.5.0
-Date: Sun, 29 Sep 2019 21:25:05 +0000
-Message-ID: <70034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.phpcbf: 3.4.2 -> 3.5.0
+Date: Sun, 29 Sep 2019 21:25:06 +0000
+Message-ID: <70034.patch.096f03e414b7@nixpkgs.nixlore.dev>
+In-Reply-To: <70034@nixpkgs.nixlore.dev>
+References: <70034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70034/commits/096f03e414b72ac0ace5683c940c5a8ad92c20ea
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow-up for #69941.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70034
-base-commit: 99dd49fa6ed877fea98f2d3a1b65db980688a7ee
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index ff5be8399b2c..b215a4c19860 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -338,12 +338,12 @@ let
+   };
+ 
+   phpcbf = mkDerivation rec {
+-    version = "3.4.2";
++    version = "3.5.0";
+     pname = "phpcbf";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
+-      sha256 = "08s47r8i5dyjivk1q3nhrz40n6fx3zghrn5irsxfnx5nj9pb7ffp";
++      sha256 = "15n3r3sc62ar1kq38idw22y7gasvy747bix99zs0l0paapcbxz6n";
+     };
+ 
+     phases = [ "installPhase" ];
