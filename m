@@ -1,36 +1,36 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] pythonPackages.text-unidecode: 1.2 -> 1.3
-Date: Sun, 29 Sep 2019 13:29:53 +0000
-Message-ID: <70021.patch.cf357c6e2193@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] pythonPackages.ruamel.yaml: 0.15.95 -> 0.15.100
+Date: Sun, 29 Sep 2019 13:29:54 +0000
+Message-ID: <70021.patch.25149928b7fb@nixpkgs.nixlore.dev>
 In-Reply-To: <70021@nixpkgs.nixlore.dev>
 References: <70021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70021/commits/cf357c6e219397cf922f090cd0e8e4b5d56b315b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70021/commits/25149928b7fb66fa468a68161dc2bf1821c98191
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/text-unidecode/default.nix | 4 ++--
+ pkgs/development/python-modules/ruamel_yaml/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/text-unidecode/default.nix b/pkgs/development/python-modules/text-unidecode/default.nix
-index 94aebc595123..8b5734441e19 100644
---- a/pkgs/development/python-modules/text-unidecode/default.nix
-+++ b/pkgs/development/python-modules/text-unidecode/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/ruamel_yaml/default.nix b/pkgs/development/python-modules/ruamel_yaml/default.nix
+index a4ac86302cf8..aebecf779bd1 100644
+--- a/pkgs/development/python-modules/ruamel_yaml/default.nix
++++ b/pkgs/development/python-modules/ruamel_yaml/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "text-unidecode";
--  version = "1.2";
-+  version = "1.3";
+   pname = "ruamel.yaml";
+-  version = "0.15.96";
++  version = "0.15.100";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5a1375bb2ba7968740508ae38d92e1f889a0832913cb1c447d5e2046061a396d";
-+    sha256 = "14xb99fdv52j21dsljgsbmbaqv10ps4b453p229r29sdn4xn1mms";
+-    sha256 = "343ace5ffbab036536a3da65e4cfd31b8292388a389f6305744984581a479b2a";
++    sha256 = "1r5j9n2jdq48z0k4bdia1f7krn8f2x3y49i9ba9iks2rg83g6hlf";
    };
  
-   checkInputs = [ pytest ];
+   # Tests cannot load the module to test
