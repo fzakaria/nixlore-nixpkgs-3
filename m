@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] flatpak: Move D-Bus conf file to share/dbus-1/system.d
-Date: Sun, 29 Sep 2019 09:07:49 +0000
-Message-ID: <69994.patch.bdb0ea879a5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] cups: Move D-Bus conf file to share/dbus-1/system.d
+Date: Sun, 29 Sep 2019 09:07:50 +0000
+Message-ID: <69994.patch.061ea7d1ccc7@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/bdb0ea879a5c9440024e559d36c4d97ce4227c6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/061ea7d1ccc759344d8931469e02092ae6360f52
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,26 @@ Content-Transfer-Encoding: 8bit
 Since D-Bus 1.9.18 configuration files installed by third-party should
 go in share/dbus-1/system.d. The old location is for sysadmin overrides.
 ---
- pkgs/development/libraries/flatpak/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/misc/cups/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
-index d29be4cb9304..8aa61949e401 100644
---- a/pkgs/development/libraries/flatpak/default.nix
-+++ b/pkgs/development/libraries/flatpak/default.nix
-@@ -61,6 +61,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--with-system-bubblewrap=${bubblewrap}/bin/bwrap"
-     "--with-system-dbus-proxy=${xdg-dbus-proxy}/bin/xdg-dbus-proxy"
-+    "--dbus_config_dir=${placeholder "out"}/share/dbus-1/system.d"
-     "--localstatedir=/var"
-     "--enable-installed-tests"
-   ];
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index 6e27fdb0a524..c7df3f333b65 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
+   ] ++ optionals stdenv.isLinux [
+     "--enable-dbus"
+     "--enable-pam"
++    "--with-dbusdir=${placeholder "out"}/share/dbus-1"
+   ] ++ optional (libusb != null) "--enable-libusb"
+     ++ optional (gnutls != null) "--enable-ssl"
+     ++ optional (avahi != null) "--enable-avahi"
+@@ -81,7 +82,6 @@ stdenv.mkDerivation rec {
+       "STATEDIR=$(TMPDIR)/dummy"
+       # Idem for /etc.
+       "PAMDIR=$(out)/etc/pam.d"
+-      "DBUSDIR=$(out)/etc/dbus-1"
+       "XINETD=$(out)/etc/xinetd.d"
+       "SERVERROOT=$(out)/etc/cups"
+       # Idem for /usr.
