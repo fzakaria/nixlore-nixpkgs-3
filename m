@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.8.1 -> 8.8.3
-Date: Sun, 29 Sep 2019 13:56:00 +0000
-Message-ID: <69987.merged.1569765360@nixpkgs.nixlore.dev>
-In-Reply-To: <69987@nixpkgs.nixlore.dev>
-References: <69987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotify-client: init at 2.1.1
+Date: Sun, 29 Sep 2019 14:04:05 +0000
+Message-ID: <69869.rc329354942@nixpkgs.nixlore.dev>
+In-Reply-To: <69869.rc329325947@nixpkgs.nixlore.dev>
+References: <69869@nixpkgs.nixlore.dev> <69869.rc329325947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69987
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69869#discussion_r329354942
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b82d5546c77a01ae784f5a577db420e86bacbfbb.
+> diff --git a/pkgs/applications/networking/gotify-client/default.nix b/pkgs/applications/networking/gotify-client/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  version = "2.1.1";
+> +  name = "gotify-client-${version}";
+
+:+1:
