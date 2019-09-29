@@ -1,77 +1,169 @@
 From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] spirv-llvm-translator: init at 8.0.1-2
-Date: Sun, 29 Sep 2019 09:07:19 +0000
-Message-ID: <69994.patch.84441d776606@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] opencl-clang: init at unstable-2019-08-16
+Date: Sun, 29 Sep 2019 09:07:20 +0000
+Message-ID: <69994.patch.71e11c779bdf@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/84441d7766063f97743262f39818cb85409cefde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/71e11c779bdf5a0eb50f215bac7df585e2af8ab1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../spirv-llvm-translator/default.nix         | 38 +++++++++++++++++++
+ .../libraries/opencl-clang/default.nix        | 97 +++++++++++++++++++
+ .../opencl-clang/opencl-headers-dir.patch     | 25 +++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/compilers/spirv-llvm-translator/default.nix
+ 3 files changed, 124 insertions(+)
+ create mode 100644 pkgs/development/libraries/opencl-clang/default.nix
+ create mode 100644 pkgs/development/libraries/opencl-clang/opencl-headers-dir.patch
 
-diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+diff --git a/pkgs/development/libraries/opencl-clang/default.nix b/pkgs/development/libraries/opencl-clang/default.nix
 new file mode 100644
-index 000000000000..1ee0b9ed0cc8
+index 000000000000..50794863defb
 --- /dev/null
-+++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/libraries/opencl-clang/default.nix
+@@ -0,0 +1,97 @@
 +{ stdenv
 +, fetchFromGitHub
++, fetchpatch
 +, cmake
++, git
 +
-+, lit
-+, llvm_8
++, llvmPackages_8
++, spirv-llvm-translator
++
++, buildWithPatches ? true
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "SPIRV-LLVM-Translator";
-+  version = "8.0.1-2";
-+
-+  src = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "SPIRV-LLVM-Translator";
-+    rev = "v${version}";
-+    sha256 = "0hxalc3fkliqs61hpr97phbm3qsx4b8vgnlg30aimzr6aas403r5";
++let
++  llvmPkgs = llvmPackages_8 // {
++    inherit spirv-llvm-translator;
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
++  inherit (stdenv.lib) getVersion;
 +
-+  buildInputs = [ llvm_8 ];
++  addPatches = component: pkg:
++    with builtins; with stdenv.lib;
++    let path = "${passthru.patchesOut}/${component}";
++    in pkg.overrideAttrs (super: {
++      postPatch = (if super ? postPatch then super.postPatch + "\n" else "") + ''
++        for p in ${path}/*
++        do
++          patch -p1 -i "$p"
++        done
++      '';
++    });
 +
-+  checkInputs = [ lit ];
++  passthru = rec {
 +
-+  cmakeFlags = [ "-DLLVM_INCLUDE_TESTS=ON" ];
++    clang-unwrapped = addPatches "clang" llvmPkgs.clang-unwrapped;
 +
-+  # FIXME: CMake tries to run "/llvm-lit" which of course doesn't exist
-+  doCheck = false;
++    clang = llvmPkgs.clang.override {
++      cc = clang-unwrapped;
++    };
 +
-+  meta = with stdenv.lib; {
-+    homepage    = https://github.com/KhronosGroup/SPIRV-LLVM-Translator;
-+    description = "A tool and a library for bi-directional translation between SPIR-V and LLVM IR";
-+    license     = licenses.ncsa;
-+    platforms   = platforms.all;
-+    maintainers = with maintainers; [ gloaming ];
++    patchesOut = stdenv.mkDerivation rec {
++      pname = "opencl-clang-patches";
++      inherit (lib) version src patches;
++      installPhase = ''
++        [ -d patches ] && cp -r patches/ $out || mkdir $out
++        mkdir -p $out/clang $out/spirv
++      '';
++    };
++
++    spirv-llvm-translator = addPatches "spirv" llvmPkgs.spirv-llvm-translator;
++
 +  };
-+}
++
++  lib = let
++    inherit (llvmPkgs) llvm;
++    inherit (if buildWithPatches then passthru else llvmPkgs) clang-unwrapped spirv-llvm-translator;
++  in
++    stdenv.mkDerivation rec {
++      pname = "opencl-clang";
++      version = "unstable-2019-08-16";
++
++      inherit passthru;
++
++      src = fetchFromGitHub {
++        owner = "intel";
++        repo = "opencl-clang";
++        rev = "94af090661d7c953c516c97a25ed053c744a0737";
++        sha256 = "05cg89m62nqjqm705h7gpdz4jd4hiczg8944dcjsvaybrqv3hcm5";
++      };
++
++      patches = [
++      # Build script tries to find Clang OpenCL headers under ${llvm}
++      # Work around it by specifying that directory manually.
++        ./opencl-headers-dir.patch
++      ];
++
++      nativeBuildInputs = [ cmake git ];
++
++      buildInputs = [ clang-unwrapped llvm spirv-llvm-translator ];
++
++      cmakeFlags = [
++        "-DPREFERRED_LLVM_VERSION=${getVersion llvm}"
++        "-DOPENCL_HEADERS_DIR=${clang-unwrapped}/lib/clang/${getVersion clang-unwrapped}/include/"
++
++        "-DLLVMSPIRV_INCLUDED_IN_LLVM=OFF"
++        "-DSPIRV_TRANSLATOR_DIR=${spirv-llvm-translator}"
++      ];
++
++      meta = with stdenv.lib; {
++        homepage    = https://github.com/intel/opencl-clang/;
++        description = "A clang wrapper library with an OpenCL-oriented API and the ability to compile OpenCL C kernels to SPIR-V modules";
++        license     = licenses.ncsa;
++        platforms   = platforms.all;
++        maintainers = with maintainers; [ gloaming ];
++      };
++    };
++in
++  lib
+diff --git a/pkgs/development/libraries/opencl-clang/opencl-headers-dir.patch b/pkgs/development/libraries/opencl-clang/opencl-headers-dir.patch
+new file mode 100644
+index 000000000000..70343b8ee197
+--- /dev/null
++++ b/pkgs/development/libraries/opencl-clang/opencl-headers-dir.patch
+@@ -0,0 +1,25 @@
++diff --git a/cl_headers/CMakeLists.txt b/cl_headers/CMakeLists.txt
++index 3dd2ea4..aeae6e9 100644
++--- a/cl_headers/CMakeLists.txt
+++++ b/cl_headers/CMakeLists.txt
++@@ -11,12 +11,14 @@ add_custom_command(
++ )
++ endfunction(copy_file)
++ 
++-if(USE_PREBUILT_LLVM)
++-    set(OPENCL_HEADERS_DIR
++-      "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/include/")
++-else(USE_PREBUILT_LLVM)
++-    set(OPENCL_HEADERS_DIR "${CLANG_SOURCE_DIR}/lib/Headers")
++-endif(USE_PREBUILT_LLVM)
+++if(NOT DEFINED OPENCL_HEADERS_DIR)
+++  if(USE_PREBUILT_LLVM)
+++      set(OPENCL_HEADERS_DIR
+++        "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/include/")
+++  else(USE_PREBUILT_LLVM)
+++      set(OPENCL_HEADERS_DIR "${CLANG_SOURCE_DIR}/lib/Headers")
+++  endif(USE_PREBUILT_LLVM)
+++endif()
++ copy_file(${OPENCL_HEADERS_DIR}/opencl-c.h opencl-c.h)
++ 
++ add_custom_target (
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d290cb592e16..31f4bb65fb0e 100644
+index 31f4bb65fb0e..ca45f07f29bc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8411,6 +8411,8 @@ in
+@@ -12599,6 +12599,8 @@ in
  
-   souffle = callPackage ../development/compilers/souffle { };
+   lzo = callPackage ../development/libraries/lzo { };
  
-+  spirv-llvm-translator = callPackage ../development/compilers/spirv-llvm-translator { };
++  opencl-clang = callPackage ../development/libraries/opencl-clang { };
 +
-   sqldeveloper = callPackage ../development/tools/database/sqldeveloper { };
+   mapnik = callPackage ../development/libraries/mapnik { };
  
-   # sqldeveloper_18 needs JavaFX, which currently only is available inside the
+   marisa = callPackage ../development/libraries/marisa {};
