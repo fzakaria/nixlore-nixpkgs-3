@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] systemd: Move D-Bus conf file to share/dbus-1/system.d
-Date: Sun, 29 Sep 2019 09:07:53 +0000
-Message-ID: <69994.patch.41b732341739@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] sddm: Move D-Bus conf file to share/dbus-1/system.d
+Date: Sun, 29 Sep 2019 09:07:54 +0000
+Message-ID: <69994.patch.143453924710@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/41b732341739bc3a5b6be2824023f4e88f66e5c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/143453924710f6a5cff68153ac6f27cd003c1dc6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,18 @@ Content-Transfer-Encoding: 8bit
 Since D-Bus 1.9.18 configuration files installed by third-party should
 go in share/dbus-1/system.d. The old location is for sysadmin overrides.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/display-managers/sddm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 90b33e183cef..2eb8777d9958 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -56,7 +56,7 @@ in stdenv.mkDerivation {
-   #dontAddPrefix = true;
+diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+index 526041124bcc..735e83a0842a 100644
+--- a/pkgs/applications/display-managers/sddm/default.nix
++++ b/pkgs/applications/display-managers/sddm/default.nix
+@@ -46,6 +46,7 @@ in mkDerivation {
+     "-DQT_IMPORTS_DIR=${placeholder "out"}/${qtbase.qtQmlPrefix}"
+     "-DCMAKE_INSTALL_SYSCONFDIR=${placeholder "out"}/etc"
+     "-DSYSTEMD_SYSTEM_UNIT_DIR=${placeholder "out"}/lib/systemd/system"
++    "-DDBUS_CONFIG_DIR=${placeholder "out"}/share/dbus-1/system.d"
+   ];
  
-   mesonFlags = [
--    "-Ddbuspolicydir=${placeholder "out"}/etc/dbus-1/system.d"
-+    "-Ddbuspolicydir=${placeholder "out"}/share/dbus-1/system.d"
-     "-Ddbussessionservicedir=${placeholder "out"}/share/dbus-1/services"
-     "-Ddbussystemservicedir=${placeholder "out"}/share/dbus-1/system-services"
-     "-Dpamconfdir=${placeholder "out"}/etc/pam.d"
+   postInstall = ''
