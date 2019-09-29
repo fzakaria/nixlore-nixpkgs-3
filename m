@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging request: texlab
-Date: Sat, 28 Sep 2019 19:04:05 +0000
-Message-ID: <67934.c536217336@nixpkgs.nixlore.dev>
-In-Reply-To: <67934@nixpkgs.nixlore.dev>
-References: <67934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.blis: 0.2.4 -> 0.4.0, pythonPackages.thinc: 7.0.8 -> 7.1.0
+Date: Sun, 29 Sep 2019 08:06:39 +0000
+Message-ID: <67716.c536266381@nixpkgs.nixlore.dev>
+In-Reply-To: <67716@nixpkgs.nixlore.dev>
+References: <67716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67934#issuecomment-536217336
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67716#issuecomment-536266381
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I guess we'll wait until both of them are released.. I'll subscribe to https://github.com/rust-lang/rust/releases.atom in the meantime.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/63
