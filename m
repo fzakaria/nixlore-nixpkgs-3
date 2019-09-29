@@ -1,59 +1,36 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] Re-revert "pythonPackages.flaky: 3.5.3 -> 3.6.1 (#68411)"
-Date: Sun, 29 Sep 2019 09:07:44 +0000
-Message-ID: <69994.patch.14f5e9293c43@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] accountsservice: Move D-Bus conf file to share/dbus-1/system.d
+Date: Sun, 29 Sep 2019 09:07:45 +0000
+Message-ID: <69994.patch.cfe85bd5dfb6@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/14f5e9293c431762bf7811dba2cb73fb4bf716ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/cfe85bd5dfb623da9a698be3107302576bbe2b8a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a95a53aadc3a84ff8c2660f44aa124c58da241cd.
-i.e. the change is moved from the master branch to staging.
+Since D-Bus 1.9.18 configuration files installed by third-party should
+go in share/dbus-1/system.d. The old location is for sysadmin overrides.
 ---
- .../python-modules/flaky/default.nix            | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/accountsservice/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/flaky/default.nix b/pkgs/development/python-modules/flaky/default.nix
-index 523e6ac53e6b..c4e803245d5e 100644
---- a/pkgs/development/python-modules/flaky/default.nix
-+++ b/pkgs/development/python-modules/flaky/default.nix
-@@ -2,22 +2,29 @@
- , buildPythonPackage
- , fetchPypi
- , mock
-+, nose
- , pytest
- }:
- 
- buildPythonPackage rec {
-   pname = "flaky";
--  version = "3.5.3";
-+  version = "3.6.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "12bd5e41f372b2190e8d754b6e5829c2f11dbc764e10b30f57e59f829c9ca1da";
-+    sha256 = "8cd5455bb00c677f787da424eaf8c4a58a922d0e97126d3085db5b279a98b698";
-   };
- 
--  buildInputs = [ mock pytest ];
-+  checkInputs = [ mock nose pytest ];
- 
--  # waiting for feedback https://github.com/box/flaky/issues/97
--  doCheck = false;
-+  checkPhase = ''
-+    # based on tox.ini
-+    pytest -k 'example and not options' --doctest-modules test/test_pytest/
-+    pytest -k 'example and not options' test/test_pytest/
-+    pytest -p no:flaky test/test_pytest/test_flaky_pytest_plugin.py
-+    nosetests --with-flaky --force-flaky --max-runs 2 test/test_nose/test_nose_options_example.py
-+    pytest --force-flaky --max-runs 2  test/test_pytest/test_pytest_options_example.py
-+  '';
+diff --git a/pkgs/development/libraries/accountsservice/default.nix b/pkgs/development/libraries/accountsservice/default.nix
+index 860ac3fde41f..11ac842342b5 100644
+--- a/pkgs/development/libraries/accountsservice/default.nix
++++ b/pkgs/development/libraries/accountsservice/default.nix
+@@ -70,6 +70,11 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.freedesktop.org/accountsservice/accountsservice/commit/0e712e935abd26499ff5995ab363e5bfd9ee7c4c.patch";
+       sha256 = "1y60a5fmgfqjzprwpizilrazqn3mggdlgc5sgcpsprsp62fv78rl";
+     })
++    # Don't use etc/dbus-1/system.d
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/accountsservice/accountsservice/commit/ced73d0fcbd2a54085a660d260482fc70d79bd5c.patch";
++      sha256 = "0s7fknfgxl8hnf6givmhfg4586fjb2n64i9arh1w7xnq7x9x8d4c";
++    })
+   ];
  
    meta = with stdenv.lib; {
-     homepage = https://github.com/box/flaky;
