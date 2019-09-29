@@ -1,15 +1,17 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustc: 1.37.0 -> 1.38.0
-Date: Sun, 29 Sep 2019 17:11:43 +0000
-Message-ID: <69534.c536321582@nixpkgs.nixlore.dev>
-In-Reply-To: <69534@nixpkgs.nixlore.dev>
-References: <69534@nixpkgs.nixlore.dev>
+Subject: Re: Enabling both module cmt.nix and plasma5.nix throws a failed assertion and build aborts
+Date: Sun, 29 Sep 2019 18:32:36 +0000
+Message-ID: <69282.c536328589@nixpkgs.nixlore.dev>
+In-Reply-To: <69282@nixpkgs.nixlore.dev>
+References: <69282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69534#issuecomment-536321582
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69282#issuecomment-536328589
+X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the [offending line](https://github.com/NixOS/nixpkgs/blob/9c0968fd8103a32b05c72d8137e6d9e388a86a7e/pkgs/development/compilers/rust/rustc.nix#L147:L148) fixes the build for me on MacOS.
+https://github.com/NixOS/nixpkgs/blob/e49049493a8c9fb6e200684c68f09a4aa1732cba/nixos/modules/services/x11/desktop-managers/plasma5.nix#L214
+
+Found the culprit. Can we disable by default so that users can choose? The default generated configuration.nix has the option by default so I don't see the reason why it needs to also be defaulted in plasma5.nix
