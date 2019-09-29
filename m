@@ -1,31 +1,24 @@
-From: =?utf-8?q?Micha=C5=82_Krzysztof_Feiler?= <m@mikf.pl>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/window-managers: add cwm to imports
-Date: Sun, 29 Sep 2019 21:32:24 +0000
-Message-ID: <70035.patch.00633a3e1399@nixpkgs.nixlore.dev>
-In-Reply-To: <70035@nixpkgs.nixlore.dev>
-References: <70035@nixpkgs.nixlore.dev>
+Subject: Re: option is already decklared
+Date: Sun, 29 Sep 2019 21:35:14 +0000
+Message-ID: <69913.c536343418@nixpkgs.nixlore.dev>
+In-Reply-To: <69913@nixpkgs.nixlore.dev>
+References: <69913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70035/commits/00633a3e1399674083e1cf6d96ed52340dd462d0
-X-GitHub-Login: mkf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69913#issuecomment-536343418
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as per request from @romildo under #70035 https://github.com/NixOS/nixpkgs/pull/70035#pullrequestreview-298166798
----
- nixos/modules/services/x11/window-managers/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Your module appears to provide the same options we have in nixpkgs causing this collision
+* https://github.com/rndd-AK/configs_for_laptop/blob/9d23103c41105d85ae3b836eeb800e08f581fa08/nixos/bashrc.nix
 
-diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
-index 2a1f22fa9a4c..c17f3830d0e9 100644
---- a/nixos/modules/services/x11/window-managers/default.nix
-+++ b/nixos/modules/services/x11/window-managers/default.nix
-@@ -11,6 +11,7 @@ in
-     ./2bwm.nix
-     ./afterstep.nix
-     ./bspwm.nix
-+    ./cwm.nix
-     ./dwm.nix
-     ./evilwm.nix
-     ./exwm.nix
+So the error message is true, this option is already declared. Why have you duplicated this?
+The module only has options and no config, so using it wouldn't actually do something.
+
+Perhaps you want to replace the bash module completely
+* https://nixos.org/nixos/manual/index.html#sec-replace-modules
+
+But that's probably not a good idea and dangerous.
