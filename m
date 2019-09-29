@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqmi: 1.22.4 -> 1.24.0
-Date: Sun, 29 Sep 2019 10:03:44 +0000
-Message-ID: <69666.c536277734@nixpkgs.nixlore.dev>
-In-Reply-To: <69666@nixpkgs.nixlore.dev>
-References: <69666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qradiolink: 0.5.0 -> 0.5.2
+Date: Sun, 29 Sep 2019 10:03:57 +0000
+Message-ID: <69898.c536277752@nixpkgs.nixlore.dev>
+In-Reply-To: <69898@nixpkgs.nixlore.dev>
+References: <69898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69666#issuecomment-536277734
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69898#issuecomment-536277752
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-News: https://gitlab.freedesktop.org/mobile-broadband/libqmi/blob/1.24.0/NEWS
+> @mmahut did you try to run `qradiolink`? It segfaults for me.
+
+Yes, let me try again.
