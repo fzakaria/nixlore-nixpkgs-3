@@ -1,24 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: allow static compilation
-Date: Sun, 29 Sep 2019 17:30:54 +0000
-Message-ID: <70024.rc329362177@nixpkgs.nixlore.dev>
-In-Reply-To: <70024.rc329362087@nixpkgs.nixlore.dev>
-References: <70024@nixpkgs.nixlore.dev> <70024.rc329362087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.58.0 -> 0.58.3
+Date: Sun, 29 Sep 2019 17:39:35 +0000
+Message-ID: <70012.merged.1569778775@nixpkgs.nixlore.dev>
+In-Reply-To: <70012@nixpkgs.nixlore.dev>
+References: <70012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70024#discussion_r329362177
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70012
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -17,8 +17,8 @@ common =
->    , stateDir
->    , confDir
->    , withLibseccomp ? lib.any (lib.meta.platformMatch stdenv.hostPlatform) libseccomp.meta.platforms, libseccomp
-> -  , withAWS ? stdenv.isLinux || stdenv.isDarwin, aws-sdk-cpp
-> -
-> +  , withAWS ? !enableStatic && (stdenv.isLinux || stdenv.isDarwin), aws-sdk-cpp
-
-Since it can't compile it seems better to do it in the package rather than at call time.
+Merged into master as 9e9fcba6a8e2065faf52bd223c3750ae8dadb0bc.
