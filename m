@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.zarith: 1.8 -> 1.9.1
-Date: Sun, 29 Sep 2019 14:24:08 +0000
-Message-ID: <69730.merged.1569767048@nixpkgs.nixlore.dev>
-In-Reply-To: <69730@nixpkgs.nixlore.dev>
-References: <69730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferm: wait for DAD timeout before testing
+Date: Sun, 29 Sep 2019 14:29:44 +0000
+Message-ID: <70020.merged.1569767384@nixpkgs.nixlore.dev>
+In-Reply-To: <70020@nixpkgs.nixlore.dev>
+References: <70020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69730
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70020
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23961502e152ccd7407dd8e2d2b20f5e756794e9.
+Merged into master as e8f4b4bc27ced7618342f777c4ba20520f7f3ca0.
