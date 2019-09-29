@@ -1,119 +1,95 @@
-From: "Craig Hall" <ch9871@gmail.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] intel-compute-runtime: init at 19.34.13959
-Date: Sun, 29 Sep 2019 23:56:14 +0000
-Message-ID: <70039.patch.58b80af2ad78@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] iptables-compat: init iptables with nftables compatibility
+Date: Sun, 29 Sep 2019 23:56:15 +0000
+Message-ID: <70039.patch.4deb74b760d4@nixpkgs.nixlore.dev>
 In-Reply-To: <70039@nixpkgs.nixlore.dev>
 References: <70039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70039/commits/58b80af2ad78b34a794c4303da2aac70b402f15a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70039/commits/4deb74b760d43d28e9ce6c32fc54aa83cfffa684
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/intel-compute-runtime/default.nix   | 57 +++++++++++++++++++
- .../linux/intel-compute-runtime/etc-dir.patch | 15 +++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 74 insertions(+)
- create mode 100644 pkgs/os-specific/linux/intel-compute-runtime/default.nix
- create mode 100644 pkgs/os-specific/linux/intel-compute-runtime/etc-dir.patch
+ pkgs/os-specific/linux/iptables/default.nix | 32 +++++++++++++++------
+ pkgs/top-level/all-packages.nix             |  4 ++-
+ 2 files changed, 27 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/intel-compute-runtime/default.nix b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-new file mode 100644
-index 000000000000..5021d12acecd
---- /dev/null
-+++ b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-@@ -0,0 +1,57 @@
-+{ stdenv
-+, fetchFromGitHub
-+, patchelf
-+, cmake
-+, pkgconfig
-+
-+, intel-gmmlib
-+, intel-graphics-compiler
-+, libva
+diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+index cf06ff353253..6b25342ed4c3 100644
+--- a/pkgs/os-specific/linux/iptables/default.nix
++++ b/pkgs/os-specific/linux/iptables/default.nix
+@@ -1,32 +1,48 @@
+-{ stdenv, fetchurl, bison, flex, pkgconfig, pruneLibtoolFiles
+-, libnetfilter_conntrack, libnftnl, libmnl, libpcap }:
++{ stdenv, fetchurl, pkgconfig, pruneLibtoolFiles, flex, bison
++, libmnl, libnetfilter_conntrack, libnfnetlink, libnftnl, libpcap
++, modeCompat ? false
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "intel-compute-runtime";
-+  version = "19.34.13959";
-+
-+  src = fetchFromGitHub {
-+    owner = "intel";
-+    repo = "compute-runtime";
-+    rev = version;
-+    sha256 = "1m54w5p5pilrkmlmqgvgrsm3d5dqfdr4jai5siq5ccsqj4gnv1wz";
-+  };
-+
-+  # Build script tries to write the ICD to /etc
-+  patches = [ ./etc-dir.patch ];
-+
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+
-+  buildInputs = [ intel-gmmlib intel-graphics-compiler libva ];
-+
-+  cmakeFlags = [
-+    "-DSKIP_UNIT_TESTS=1"
-+
-+    "-DIGC_DIR=${intel-graphics-compiler}"
-+    "-DETC_DIR=${placeholder "out"}/etc"
-+
-+    # The install script assumes this path is relative to CMAKE_INSTALL_PREFIX
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+  ];
-+
-+  postInstall = ''
-+    # Avoid clash with intel-ocl
-+    mv $out/etc/OpenCL/vendors/intel.icd $out/etc/OpenCL/vendors/intel-neo.icd
++with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  pname = "iptables";
+   version = "1.8.3";
++  pname = "iptables";
+ 
+   src = fetchurl {
+     url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
+     sha256 = "106xkkg5crsscjlinxvqvprva23fwwqfgrzl8m2nn841841sqg52";
+   };
+ 
+-  nativeBuildInputs = [ bison flex pkgconfig pruneLibtoolFiles ];
++  nativeBuildInputs = [ pkgconfig pruneLibtoolFiles flex bison ];
+ 
+-  buildInputs = [ libnetfilter_conntrack libnftnl libmnl libpcap ];
++  buildInputs = [ libmnl libnetfilter_conntrack libnfnetlink libnftnl libpcap ];
+ 
+   preConfigure = ''
+     export NIX_LDFLAGS="$NIX_LDFLAGS -lmnl -lnftnl"
+   '';
+ 
+   configureFlags = [
++    "--enable-bpf-compiler"
+     "--enable-devel"
++    "--enable-libipq"
++    "--enable-nfsynproxy"
+     "--enable-shared"
+-    "--enable-bpf-compiler"
+-  ];
++  ] ++ optional (!modeCompat) "--disable-nftables";
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  meta = with stdenv.lib; {
++  postInstall = optional modeCompat ''
++    rm $out/sbin/{iptables,iptables-restore,iptables-save,ip6tables,ip6tables-restore,ip6tables-save}
++    ln -sv xtables-nft-multi $out/bin/iptables
++    ln -sv xtables-nft-multi $out/bin/iptables-restore
++    ln -sv xtables-nft-multi $out/bin/iptables-save
++    ln -sv xtables-nft-multi $out/bin/ip6tables
++    ln -sv xtables-nft-multi $out/bin/ip6tables-restore
++    ln -sv xtables-nft-multi $out/bin/ip6tables-save
 +  '';
 +
-+  postFixup = ''
-+    patchelf --set-rpath ${stdenv.lib.makeLibraryPath [ intel-gmmlib intel-graphics-compiler libva ]} \
-+      $out/lib/intel-opencl/libigdrcl.so
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage    = https://github.com/intel/compute-runtime;
-+    description = "Intel Graphics Compute Runtime for OpenCL. Replaces Beignet for Gen8 (Broadwell) and beyond.";
-+    license     = licenses.mit;
-+    platforms   = platforms.linux;
-+    maintainers = with maintainers; [ gloaming ];
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/intel-compute-runtime/etc-dir.patch b/pkgs/os-specific/linux/intel-compute-runtime/etc-dir.patch
-new file mode 100644
-index 000000000000..d9a80ffa6f97
---- /dev/null
-+++ b/pkgs/os-specific/linux/intel-compute-runtime/etc-dir.patch
-@@ -0,0 +1,15 @@
-+diff --git a/package.cmake b/package.cmake
-+index 24960d5..e9a21e7 100644
-+--- a/package.cmake
-++++ b/package.cmake
-+@@ -24,7 +24,9 @@ if(UNIX)
-+ 
-+   get_os_release_info(os_name os_version)
-+ 
-+-  if("${os_name}" STREQUAL "clear-linux-os")
-++  if(DEFINED ETC_DIR)
-++    set(_dir_etc ${ETC_DIR})
-++  elseif("${os_name}" STREQUAL "clear-linux-os")
-+     # clear-linux-os distribution avoids /etc for distribution defaults.
-+     set(_dir_etc "/usr/share/defaults/etc")
-+   else()
++  meta = {
+     description = "A program to configure the Linux IP packet filtering ruleset";
+     homepage = https://www.netfilter.org/projects/iptables/index.html;
+     platforms = platforms.linux;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4057d391992d..9b3791ea897e 100644
+index a0205c331b89..f946f432ae4e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15586,6 +15586,8 @@ in
+@@ -15629,7 +15629,9 @@ in
  
-   intel2200BGFirmware = callPackage ../os-specific/linux/firmware/intel2200BGFirmware { };
+   iputils = callPackage ../os-specific/linux/iputils { };
  
-+  intel-compute-runtime = callPackage ../os-specific/linux/intel-compute-runtime { };
-+
-   intel-ocl = callPackage ../os-specific/linux/intel-ocl { };
+-  iptables = callPackage ../os-specific/linux/iptables { };
++  iptables = iptables-legacy;
++  iptables-legacy = callPackage ../os-specific/linux/iptables { };
++  iptables-compat = callPackage ../os-specific/linux/iptables { modeCompat = true; };
  
-   iomelt = callPackage ../os-specific/linux/iomelt { };
+   iptstate = callPackage ../os-specific/linux/iptstate { } ;
+ 
