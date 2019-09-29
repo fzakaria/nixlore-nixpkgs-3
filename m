@@ -1,15 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-network: 4.0.0 -> 5.0.0
-Date: Sun, 29 Sep 2019 17:24:10 +0000
-Message-ID: <69772.c536322550@nixpkgs.nixlore.dev>
-In-Reply-To: <69772@nixpkgs.nixlore.dev>
-References: <69772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: allow static compilation
+Date: Sun, 29 Sep 2019 17:28:22 +0000
+Message-ID: <70024.rc329362087@nixpkgs.nixlore.dev>
+In-Reply-To: <70024.patch.c86af902f443@nixpkgs.nixlore.dev>
+References: <70024@nixpkgs.nixlore.dev> <70024.patch.c86af902f443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69772#issuecomment-536322550
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70024#discussion_r329362087
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-review` builds macos 10.13 & non-nixos linux x86_64... no tests though...
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -17,8 +17,8 @@ common =
+>    , stateDir
+>    , confDir
+>    , withLibseccomp ? lib.any (lib.meta.platformMatch stdenv.hostPlatform) libseccomp.meta.platforms, libseccomp
+> -  , withAWS ? stdenv.isLinux || stdenv.isDarwin, aws-sdk-cpp
+> -
+> +  , withAWS ? !enableStatic && (stdenv.isLinux || stdenv.isDarwin), aws-sdk-cpp
+
+Probably best to keep these options separate. There’s no reason for aws to not work statically, but it is broken currently.
