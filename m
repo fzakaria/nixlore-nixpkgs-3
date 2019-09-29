@@ -1,38 +1,39 @@
 From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] opencl-clang: init at unstable-2019-08-16
-Date: Sun, 29 Sep 2019 09:07:20 +0000
-Message-ID: <69994.patch.71e11c779bdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] intel-graphics-compiler: init at 1.0.10
+Date: Sun, 29 Sep 2019 09:07:21 +0000
+Message-ID: <69994.patch.4d23dbc0296f@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/71e11c779bdf5a0eb50f215bac7df585e2af8ab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/4d23dbc0296f6b6e42dc73a7f66f8410a1c513db
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/opencl-clang/default.nix        | 97 +++++++++++++++++++
- .../opencl-clang/opencl-headers-dir.patch     | 25 +++++
+ .../intel-graphics-compiler/default.nix       | 73 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 124 insertions(+)
- create mode 100644 pkgs/development/libraries/opencl-clang/default.nix
- create mode 100644 pkgs/development/libraries/opencl-clang/opencl-headers-dir.patch
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/compilers/intel-graphics-compiler/default.nix
 
-diff --git a/pkgs/development/libraries/opencl-clang/default.nix b/pkgs/development/libraries/opencl-clang/default.nix
+diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
 new file mode 100644
-index 000000000000..50794863defb
+index 000000000000..c8fbffcc164a
 --- /dev/null
-+++ b/pkgs/development/libraries/opencl-clang/default.nix
-@@ -0,0 +1,97 @@
++++ b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+@@ -0,0 +1,73 @@
 +{ stdenv
 +, fetchFromGitHub
-+, fetchpatch
 +, cmake
-+, git
++, pkgconfig
 +
++, bison
++, flex
 +, llvmPackages_8
++, opencl-clang
++, python
 +, spirv-llvm-translator
 +
 +, buildWithPatches ? true
@@ -42,128 +43,70 @@ index 000000000000..50794863defb
 +  llvmPkgs = llvmPackages_8 // {
 +    inherit spirv-llvm-translator;
 +  };
++  inherit (llvmPkgs) llvm;
++  inherit (if buildWithPatches then opencl-clang else llvmPkgs) clang clang-unwrapped spirv-llvm-translator;
++  inherit (stdenv.lib) getVersion optional optionals versionOlder versions;
++in
 +
-+  inherit (stdenv.lib) getVersion;
++stdenv.mkDerivation rec {
++  pname = "intel-graphics-compiler";
++  version = "1.0.10";
 +
-+  addPatches = component: pkg:
-+    with builtins; with stdenv.lib;
-+    let path = "${passthru.patchesOut}/${component}";
-+    in pkg.overrideAttrs (super: {
-+      postPatch = (if super ? postPatch then super.postPatch + "\n" else "") + ''
-+        for p in ${path}/*
-+        do
-+          patch -p1 -i "$p"
-+        done
-+      '';
-+    });
-+
-+  passthru = rec {
-+
-+    clang-unwrapped = addPatches "clang" llvmPkgs.clang-unwrapped;
-+
-+    clang = llvmPkgs.clang.override {
-+      cc = clang-unwrapped;
-+    };
-+
-+    patchesOut = stdenv.mkDerivation rec {
-+      pname = "opencl-clang-patches";
-+      inherit (lib) version src patches;
-+      installPhase = ''
-+        [ -d patches ] && cp -r patches/ $out || mkdir $out
-+        mkdir -p $out/clang $out/spirv
-+      '';
-+    };
-+
-+    spirv-llvm-translator = addPatches "spirv" llvmPkgs.spirv-llvm-translator;
-+
++  src = fetchFromGitHub {
++    owner = "intel";
++    repo = "intel-graphics-compiler";
++    rev = "igc-${version}";
++    sha256 = "1yqd2zvvvxxxzb5d3v0f03n0jdivid5l2cj11dw7ff7xz7jwiv2i";
 +  };
 +
-+  lib = let
-+    inherit (llvmPkgs) llvm;
-+    inherit (if buildWithPatches then passthru else llvmPkgs) clang-unwrapped spirv-llvm-translator;
-+  in
-+    stdenv.mkDerivation rec {
-+      pname = "opencl-clang";
-+      version = "unstable-2019-08-16";
++  nativeBuildInputs = [ clang cmake bison flex llvm python ];
 +
-+      inherit passthru;
++  buildInputs = [ clang opencl-clang spirv-llvm-translator ];
 +
-+      src = fetchFromGitHub {
-+        owner = "intel";
-+        repo = "opencl-clang";
-+        rev = "94af090661d7c953c516c97a25ed053c744a0737";
-+        sha256 = "05cg89m62nqjqm705h7gpdz4jd4hiczg8944dcjsvaybrqv3hcm5";
-+      };
++  # checkInputs = [ lit pythonPackages.nose ];
 +
-+      patches = [
-+      # Build script tries to find Clang OpenCL headers under ${llvm}
-+      # Work around it by specifying that directory manually.
-+        ./opencl-headers-dir.patch
-+      ];
++  # FIXME: How do we run the test suite?
++  # https://github.com/intel/intel-graphics-compiler/issues/98
++  doCheck = false;
 +
-+      nativeBuildInputs = [ cmake git ];
++  # Handholding the braindead build script
++  # We put this in a derivation because the cmake requires an absolute path
++  prebuilds = stdenv.mkDerivation {
++    name = "igc-cclang-prebuilds";
++    phases = [ "installPhase" ];
++    installPhase = ''
++      mkdir $out
++      ln -s ${clang}/bin/clang $out/
++      ln -s clang $out/clang-${versions.major (getVersion clang)}
++      ln -s ${opencl-clang}/lib/* $out/
++      ln -s ${clang-unwrapped}/lib/clang/${getVersion clang}/include/opencl-c.h $out/
++    '';
++  };
 +
-+      buildInputs = [ clang-unwrapped llvm spirv-llvm-translator ];
++  cmakeFlags = [
++    "-DCCLANG_BUILD_PREBUILDS=ON"
++    "-DCCLANG_BUILD_PREBUILDS_DIR=${prebuilds}"
++    "-DIGC_PREFERRED_LLVM_VERSION=${getVersion llvm}"
++  ];
 +
-+      cmakeFlags = [
-+        "-DPREFERRED_LLVM_VERSION=${getVersion llvm}"
-+        "-DOPENCL_HEADERS_DIR=${clang-unwrapped}/lib/clang/${getVersion clang-unwrapped}/include/"
-+
-+        "-DLLVMSPIRV_INCLUDED_IN_LLVM=OFF"
-+        "-DSPIRV_TRANSLATOR_DIR=${spirv-llvm-translator}"
-+      ];
-+
-+      meta = with stdenv.lib; {
-+        homepage    = https://github.com/intel/opencl-clang/;
-+        description = "A clang wrapper library with an OpenCL-oriented API and the ability to compile OpenCL C kernels to SPIR-V modules";
-+        license     = licenses.ncsa;
-+        platforms   = platforms.all;
-+        maintainers = with maintainers; [ gloaming ];
-+      };
-+    };
-+in
-+  lib
-diff --git a/pkgs/development/libraries/opencl-clang/opencl-headers-dir.patch b/pkgs/development/libraries/opencl-clang/opencl-headers-dir.patch
-new file mode 100644
-index 000000000000..70343b8ee197
---- /dev/null
-+++ b/pkgs/development/libraries/opencl-clang/opencl-headers-dir.patch
-@@ -0,0 +1,25 @@
-+diff --git a/cl_headers/CMakeLists.txt b/cl_headers/CMakeLists.txt
-+index 3dd2ea4..aeae6e9 100644
-+--- a/cl_headers/CMakeLists.txt
-++++ b/cl_headers/CMakeLists.txt
-+@@ -11,12 +11,14 @@ add_custom_command(
-+ )
-+ endfunction(copy_file)
-+ 
-+-if(USE_PREBUILT_LLVM)
-+-    set(OPENCL_HEADERS_DIR
-+-      "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/include/")
-+-else(USE_PREBUILT_LLVM)
-+-    set(OPENCL_HEADERS_DIR "${CLANG_SOURCE_DIR}/lib/Headers")
-+-endif(USE_PREBUILT_LLVM)
-++if(NOT DEFINED OPENCL_HEADERS_DIR)
-++  if(USE_PREBUILT_LLVM)
-++      set(OPENCL_HEADERS_DIR
-++        "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/include/")
-++  else(USE_PREBUILT_LLVM)
-++      set(OPENCL_HEADERS_DIR "${CLANG_SOURCE_DIR}/lib/Headers")
-++  endif(USE_PREBUILT_LLVM)
-++endif()
-+ copy_file(${OPENCL_HEADERS_DIR}/opencl-c.h opencl-c.h)
-+ 
-+ add_custom_target (
++  meta = with stdenv.lib; {
++    homepage    = https://github.com/intel/intel-graphics-compiler;
++    description = "LLVM-based compiler for OpenCL targeting Intel Gen graphics hardware";
++    license     = licenses.mit;
++    platforms   = platforms.all;
++    maintainers = with maintainers; [ gloaming ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31f4bb65fb0e..ca45f07f29bc 100644
+index ca45f07f29bc..4057d391992d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12599,6 +12599,8 @@ in
+@@ -7915,6 +7915,8 @@ in
  
-   lzo = callPackage ../development/libraries/lzo { };
+   idris = idrisPackages.with-packages [ idrisPackages.base ] ;
  
-+  opencl-clang = callPackage ../development/libraries/opencl-clang { };
++  intel-graphics-compiler = callPackage ../development/compilers/intel-graphics-compiler { };
 +
-   mapnik = callPackage ../development/libraries/mapnik { };
+   intercal = callPackage ../development/compilers/intercal { };
  
-   marisa = callPackage ../development/libraries/marisa {};
+   irony-server = callPackage ../development/tools/irony-server {
