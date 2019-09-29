@@ -1,38 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phpcs: 3.4.2 -> 3.5.0
-Date: Sun, 29 Sep 2019 10:29:35 +0000
-Message-ID: <70003.patch.0f663efc2c59@nixpkgs.nixlore.dev>
-In-Reply-To: <70003@nixpkgs.nixlore.dev>
-References: <70003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpcs: 3.4.2 -> 3.5.0
+Date: Sun, 29 Sep 2019 10:31:53 +0000
+Message-ID: <69941.c536281013@nixpkgs.nixlore.dev>
+In-Reply-To: <69941@nixpkgs.nixlore.dev>
+References: <69941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70003/commits/0f663efc2c59c84528339caf6bf3691f8a371691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69941#issuecomment-536281013
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e4de799bd84495ebd6e4c23866a72e0ef77aa7a)
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index fc6d76743385..ff5be8399b2c 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -365,12 +365,12 @@ let
-   };
- 
-   phpcs = mkDerivation rec {
--    version = "3.4.2";
-+    version = "3.5.0";
-     pname = "phpcs";
- 
-     src = pkgs.fetchurl {
-       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcs.phar";
--      sha256 = "0hk9w5kn72z9xhswfmxilb2wk96vy07z4a1pwrpspjlr23aajrk9";
-+      sha256 = "078anf2r6a3p8v575m65vryazipgfchs07yb92m9xh41lk5wlndf";
-     };
- 
-     phases = [ "installPhase" ];
+@Ma27 Mind updating phpcbf as well? It's from the same project :)
