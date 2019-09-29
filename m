@@ -1,55 +1,77 @@
 From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] cc-wrapper: add (partial) support for clang -cc1
-Date: Sun, 29 Sep 2019 23:56:10 +0000
-Message-ID: <70039.patch.0b7494ed2b86@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] spirv-llvm-translator: init at 8.0.1-2
+Date: Sun, 29 Sep 2019 23:56:11 +0000
+Message-ID: <70039.patch.84441d776606@nixpkgs.nixlore.dev>
 In-Reply-To: <70039@nixpkgs.nixlore.dev>
 References: <70039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70039/commits/0b7494ed2b8641cbe28ab9a74b54bc53408f031b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70039/commits/84441d7766063f97743262f39818cb85409cefde
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need this for intel-compute-runtime, see #63705
 ---
- pkgs/build-support/cc-wrapper/cc-wrapper.sh | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../spirv-llvm-translator/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/compilers/spirv-llvm-translator/default.nix
 
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index bb7890100087..ba3dfc96f5c4 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -33,6 +33,7 @@ fi
- # GCC prints annoying warnings when they are not needed.
- dontLink=0
- nonFlagArgs=0
-+cc1=0
- # shellcheck disable=SC2193
- [[ "@prog@" = *++ ]] && isCpp=1 || isCpp=0
- cppInclude=1
-@@ -68,6 +69,8 @@ while (( "$n" < "$nParams" )); do
-     elif [[ "$p" != -?* ]]; then
-         # A dash alone signifies standard input; it is not a flag
-         nonFlagArgs=1
-+    elif [ "$p" = -cc1 ]; then
-+        cc1=1
-     fi
-     n+=1
- done
-@@ -167,6 +170,14 @@ if [ "$*" = -v ]; then
-     extraBefore=()
- fi
- 
-+# clang's -cc1 mode is not compatible with most options
-+# that we would pass. Rather than trying to pass only
-+# options that would work, let's just remove all of them.
-+if [ "$cc1" = 1 ]; then
-+  extraAfter=()
-+  extraBefore=()
-+fi
+diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+new file mode 100644
+index 000000000000..1ee0b9ed0cc8
+--- /dev/null
++++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
 +
- # Optionally print debug info.
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
-     # Old bash workaround, see ld-wrapper for explanation.
++, lit
++, llvm_8
++}:
++
++stdenv.mkDerivation rec {
++  pname = "SPIRV-LLVM-Translator";
++  version = "8.0.1-2";
++
++  src = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "SPIRV-LLVM-Translator";
++    rev = "v${version}";
++    sha256 = "0hxalc3fkliqs61hpr97phbm3qsx4b8vgnlg30aimzr6aas403r5";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ llvm_8 ];
++
++  checkInputs = [ lit ];
++
++  cmakeFlags = [ "-DLLVM_INCLUDE_TESTS=ON" ];
++
++  # FIXME: CMake tries to run "/llvm-lit" which of course doesn't exist
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage    = https://github.com/KhronosGroup/SPIRV-LLVM-Translator;
++    description = "A tool and a library for bi-directional translation between SPIR-V and LLVM IR";
++    license     = licenses.ncsa;
++    platforms   = platforms.all;
++    maintainers = with maintainers; [ gloaming ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d290cb592e16..31f4bb65fb0e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8411,6 +8411,8 @@ in
+ 
+   souffle = callPackage ../development/compilers/souffle { };
+ 
++  spirv-llvm-translator = callPackage ../development/compilers/spirv-llvm-translator { };
++
+   sqldeveloper = callPackage ../development/tools/database/sqldeveloper { };
+ 
+   # sqldeveloper_18 needs JavaFX, which currently only is available inside the
