@@ -1,25 +1,19 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagescan: init at 3.59.2
-Date: Sun, 29 Sep 2019 20:54:41 +0000
-Message-ID: <69894.rc329370273@nixpkgs.nixlore.dev>
-In-Reply-To: <69894.patch.de9bbc889964@nixpkgs.nixlore.dev>
-References: <69894@nixpkgs.nixlore.dev> <69894.patch.de9bbc889964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofi-mpd: init at 1.1.0
+Date: Sun, 29 Sep 2019 20:59:13 +0000
+Message-ID: <69877.rc329370491@nixpkgs.nixlore.dev>
+In-Reply-To: <69877.patch.499deedb8659@nixpkgs.nixlore.dev>
+References: <69877@nixpkgs.nixlore.dev> <69877.patch.499deedb8659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69894#discussion_r329370273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69877#discussion_r329370491
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/imagescan/default.nix b/pkgs/misc/drivers/imagescan/default.nix
-> @@ -0,0 +1,45 @@
-> +{ stdenv, fetchgit, pkgconfig, patchelf, boost, udev, libusb, imagemagick
-> +, sane-backends, gtkmm2 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "imagescan-${version}";
+> diff --git a/pkgs/applications/audio/rofi-mpd/default.nix b/pkgs/applications/audio/rofi-mpd/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, python37Packages, fetchFromGitHub }:
 
-```suggestion
-  pname = "imagescan";
-```
+`python37Packages` is very specific. `python37Packages` should be fine here?
