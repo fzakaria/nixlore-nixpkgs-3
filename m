@@ -1,23 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotify-client: init at 2.1.1
-Date: Sun, 29 Sep 2019 14:04:05 +0000
-Message-ID: <69869.rc329354942@nixpkgs.nixlore.dev>
-In-Reply-To: <69869.rc329325947@nixpkgs.nixlore.dev>
-References: <69869@nixpkgs.nixlore.dev> <69869.rc329325947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: 0.7.0 -> 0.7.1
+Date: Sun, 29 Sep 2019 14:14:21 +0000
+Message-ID: <69999.merged.1569766461@nixpkgs.nixlore.dev>
+In-Reply-To: <69999@nixpkgs.nixlore.dev>
+References: <69999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69869#discussion_r329354942
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69999
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/gotify-client/default.nix b/pkgs/applications/networking/gotify-client/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  version = "2.1.1";
-> +  name = "gotify-client-${version}";
-
-:+1:
+Merged into master as 572519ec7223a7872d14156816078dfb2774fd1b.
