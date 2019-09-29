@@ -1,17 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tyrion" <tyrion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Sun, 29 Sep 2019 09:41:13 +0000
-Message-ID: <68608.c536274940@nixpkgs.nixlore.dev>
-In-Reply-To: <68608@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add mailspring
+Date: Sun, 29 Sep 2019 09:43:11 +0000
+Message-ID: <69027.c536275161@nixpkgs.nixlore.dev>
+In-Reply-To: <69027@nixpkgs.nixlore.dev>
+References: <69027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-536274940
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69027#issuecomment-536275161
+X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep the set the required environment :+1: 
-* https://gitlab.gnome.org/GNOME/libdazzle/blob/3.34.0/tests/meson.build#L10
-* https://gitlab.gnome.org/GNOME/gtksourceview/blob/4.4.0/testsuite/meson.build#L7
+Hola @rummik, I added you as a collaborator to my fork of nixpkgs. I think you should then be able to make changes to this PR. Feel free to do so!
+For example adding gnome-keyring as an explicit dependency would be great. I just didn't figure out how to do it last time.
+
+Anyway, I am wondering if you managed to make mailspring run without using `buildFHSUserEnv`. In that case I think your approach might be a better place to start from.
