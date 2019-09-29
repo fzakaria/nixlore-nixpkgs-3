@@ -1,37 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phpcs: 3.4.2 -> 3.5.0
-Date: Sun, 29 Sep 2019 01:28:39 +0000
-Message-ID: <69941.patch.5e4de799bd84@nixpkgs.nixlore.dev>
-In-Reply-To: <69941@nixpkgs.nixlore.dev>
-References: <69941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 1.2 -> 1.3.3
+Date: Sun, 29 Sep 2019 01:29:29 +0000
+Message-ID: <69684.c536238477@nixpkgs.nixlore.dev>
+In-Reply-To: <69684@nixpkgs.nixlore.dev>
+References: <69684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69941/commits/5e4de799bd84495ebd6e4c23866a72e0ef77aa7a
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69684#issuecomment-536238477
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index fc6d76743385..ff5be8399b2c 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -365,12 +365,12 @@ let
-   };
- 
-   phpcs = mkDerivation rec {
--    version = "3.4.2";
-+    version = "3.5.0";
-     pname = "phpcs";
- 
-     src = pkgs.fetchurl {
-       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcs.phar";
--      sha256 = "0hk9w5kn72z9xhswfmxilb2wk96vy07z4a1pwrpspjlr23aajrk9";
-+      sha256 = "078anf2r6a3p8v575m65vryazipgfchs07yb92m9xh41lk5wlndf";
-     };
- 
-     phases = [ "installPhase" ];
+it looks like it's just the valgrind tests which fail for darwin. probably could be fixed if someone has experience with running valgrind on darwin
