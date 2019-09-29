@@ -1,51 +1,58 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.supervisor: 3.3.5 -> 4.0.4
-Date: Sun, 29 Sep 2019 12:54:03 +0000
-Message-ID: <70019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.supervisor: 3.3.5 -> 4.0.4
+Date: Sun, 29 Sep 2019 12:54:04 +0000
+Message-ID: <70019.patch.f08d4f78e4df@nixpkgs.nixlore.dev>
+In-Reply-To: <70019@nixpkgs.nixlore.dev>
+References: <70019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70019/commits/f08d4f78e4df759e244b96a944285c100218c9e1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it needed setuptools when reviewingi #69918
-
-also bumped the version again, and enabled support for python3.
-
-closes #69918
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/70019
-2 package were build:
-python27Packages.supervisor python37Packages.supervisor
-```
-```
-[nix-shell:~/.cache/nix-review/pr-70019]$ ./results/python37Packages.supervisor/bin/supervisorctl --help
-supervisorctl -- control applications run by supervisord from the cmd line.
-...
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70019
-base-commit: a260e4e9ec3a765d65306c94d57b06b0a7061493
+ .../python-modules/supervisor/default.nix       | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
+index 4771ba7a89d1..e7bbb57cedcc 100644
+--- a/pkgs/development/python-modules/supervisor/default.nix
++++ b/pkgs/development/python-modules/supervisor/default.nix
+@@ -1,27 +1,26 @@
+ { lib, buildPythonPackage, isPy3k, fetchPypi
+ , mock
+ , meld3
++, setuptools
+ }:
++
+ buildPythonPackage rec {
+   pname = "supervisor";
+-  version = "3.3.5";
++  version = "4.0.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1w3ahridzbc6rxfpbyx8lij6pjlcgf2ymzyg53llkjqxalp6sk8v";
++    sha256 = "02pindhq84hb9a7ykyaqw8i2iqb21h69lpmclyqh7fm1446rji4n";
+   };
+ 
+   checkInputs = [ mock ];
+ 
+-  propagatedBuildInputs = [ meld3 ];
+-
+-  # Supervisor requires Python 2.4 or later but does not work on any version of Python 3.  You are using version 3.6.5 (default, Mar 28 2018, 10:24:30)
+-  disabled = isPy3k;
++  propagatedBuildInputs = [ meld3 setuptools ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A system for controlling process state under UNIX";
+     homepage = http://supervisord.org/;
+-    license = lib.licenses.free; # http://www.repoze.org/LICENSE.txt
+-    maintainers = with lib.maintainers; [ zimbatm ];
++    license = licenses.free; # http://www.repoze.org/LICENSE.txt
++    maintainers = with maintainers; [ zimbatm ];
+   };
+ }
