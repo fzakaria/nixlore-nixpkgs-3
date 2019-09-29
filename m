@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig: 3.0.0 -> 3.1.3
-Date: Sun, 29 Sep 2019 11:11:30 +0000
-Message-ID: <69991.r294679375@nixpkgs.nixlore.dev>
-In-Reply-To: <69991@nixpkgs.nixlore.dev>
-References: <69991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sndpeek: init at 1.4
+Date: Sun, 29 Sep 2019 11:11:31 +0000
+Message-ID: <69833.rc329349544@nixpkgs.nixlore.dev>
+In-Reply-To: <69833.rc329347581@nixpkgs.nixlore.dev>
+References: <69833@nixpkgs.nixlore.dev> <69833.rc329347581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69991#pullrequestreview-294679375
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69833#discussion_r329349544
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/sndpeek/default.nix b/pkgs/applications/audio/sndpeek/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +, libXext, libXi }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "sndpeek";
+> +  version = "1.4";
+> +
+> +  src = fetchurl {
+> +    url = "https://soundlab.cs.princeton.edu/software/sndpeek/files/sndpeek-1.4.tgz";
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+force push
