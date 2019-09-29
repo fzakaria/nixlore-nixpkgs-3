@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig: 3.0.0 -> 3.1.3
-Date: Sun, 29 Sep 2019 11:11:43 +0000
-Message-ID: <69991.merged.1569755503@nixpkgs.nixlore.dev>
-In-Reply-To: <69991@nixpkgs.nixlore.dev>
-References: <69991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagescan: init at 3.59.2
+Date: Sun, 29 Sep 2019 11:12:15 +0000
+Message-ID: <69894.rc329349564@nixpkgs.nixlore.dev>
+In-Reply-To: <69894.rc329325920@nixpkgs.nixlore.dev>
+References: <69894@nixpkgs.nixlore.dev> <69894.rc329325920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69991
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69894#discussion_r329349564
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a9d82fe2f59d68a05447e624972e7c9094a62df.
+> diff --git a/pkgs/misc/drivers/imagescan/default.nix b/pkgs/misc/drivers/imagescan/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    "--with-gtkmm"
+> +    "--with-jpeg"
+> +    "--with-magick"
+> +    "--with-sane"
+> +    "--with-tiff"
+> +  ];
+> +
+> +  buildInputs = [ pkgconfig udev libusb.dev boost imagemagick sane-backends gtkmm2 ];
+
+Absolutely! Adjusted accordingly.
