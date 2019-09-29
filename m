@@ -1,19 +1,15 @@
-From: "JakeStanger" <JakeStanger@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi-mpd: init at 1.1.0
-Date: Sun, 29 Sep 2019 21:13:20 +0000
-Message-ID: <69877.rc329371167@nixpkgs.nixlore.dev>
-In-Reply-To: <69877.rc329370491@nixpkgs.nixlore.dev>
-References: <69877@nixpkgs.nixlore.dev> <69877.rc329370491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] phpPackages.phpcs: 3.4.2 -> 3.5.0
+Date: Sun, 29 Sep 2019 21:22:17 +0000
+Message-ID: <70003.merged.1569792137@nixpkgs.nixlore.dev>
+In-Reply-To: <70003@nixpkgs.nixlore.dev>
+References: <70003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69877#discussion_r329371167
-X-GitHub-Login: JakeStanger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70003
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/rofi-mpd/default.nix b/pkgs/applications/audio/rofi-mpd/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, python37Packages, fetchFromGitHub }:
-
-Sorry I'm not quite sure what you mean? Just python3Packages in the second instance?
+Merged into release-19.09 as 7a3083fef83b83a0f057d87b8fd470ebbcff16d3.
