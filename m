@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cwm: 5.6 -> 6.3, and myself as maintainer
-Date: Sun, 29 Sep 2019 13:06:31 +0000
-Message-ID: <70018.c536298815@nixpkgs.nixlore.dev>
-In-Reply-To: <70018@nixpkgs.nixlore.dev>
-References: <70018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.google_resumable_media: 0.3.2 -> 0.4.1
+Date: Sun, 29 Sep 2019 13:12:08 +0000
+Message-ID: <69768.c536299261@nixpkgs.nixlore.dev>
+In-Reply-To: <69768@nixpkgs.nixlore.dev>
+References: <69768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70018#issuecomment-536298815
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69768#issuecomment-536299261
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would try force pushing to this branch, ofborg should clean a few of the labels. But I don't think reviewers will get removed. Most nixpkgs committers are accustomed to the github spam.
+This causes failures for me for `google_cloud_bigquery` & `google_cloud_storage`, both macos 10.13 and non-nixos linux x86_64. Should see if there are equivalent bumps for them I guess.
