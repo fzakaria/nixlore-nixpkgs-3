@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] polkit: Move D-Bus conf file to share/dbus-1/system.d
-Date: Sun, 29 Sep 2019 09:08:02 +0000
-Message-ID: <69994.patch.9d0e05233fd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] dnsmasq: Move D-Bus conf file to share/dbus-1/system.d
+Date: Sun, 29 Sep 2019 09:08:03 +0000
+Message-ID: <69994.patch.2220086061be@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/9d0e05233fd117e63c16fb45ea88e0ff3570a926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/2220086061bec8106489681946ebd723e319d376
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +15,19 @@ Content-Transfer-Encoding: 8bit
 Since D-Bus 1.9.18 configuration files installed by third-party should
 go in share/dbus-1/system.d. The old location is for sysadmin overrides.
 ---
- pkgs/development/libraries/polkit/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/dnsmasq/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index b5b9f1f7fa4d..0d220988b15f 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, glib, expat, pam, perl
-+{ stdenv, fetchurl, pkgconfig, glib, expat, pam, perl, fetchpatch
- , intltool, spidermonkey_60 , gobject-introspection, libxslt, docbook_xsl, dbus
- , docbook_xml_dtd_412, gtk-doc, coreutils
- , useSystemd ? stdenv.isLinux, systemd
-@@ -22,6 +22,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1c9lbpndh5zis22f154vjrhnqw65z8s85nrgl42v738yf6g0q5w8";
-   };
- 
-+  patches = [
-+    # Don't use etc/dbus-1/system.d
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/polkit/polkit/merge_requests/11.patch";
-+      sha256 = "17lv7xj5ksa27iv4zpm4zwd4iy8zbwjj4ximslfq3sasiz9kxhlp";
-+    })
-+  ];
-+
-   postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-     sed -i -e "s/-Wl,--as-needed//" configure.ac
-   '';
+diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
+index bcc1f39e8fd3..c009affe1fff 100644
+--- a/pkgs/tools/networking/dnsmasq/default.nix
++++ b/pkgs/tools/networking/dnsmasq/default.nix
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace $out/Library/LaunchDaemons/uk.org.thekelleys.dnsmasq.plist \
+       --replace "/usr/local/sbin" "$out/bin"
+   '' + optionalString stdenv.isLinux ''
+-    install -Dm644 dbus/dnsmasq.conf $out/etc/dbus-1/system.d/dnsmasq.conf
++    install -Dm644 dbus/dnsmasq.conf $out/share/dbus-1/system.d/dnsmasq.conf
+     install -Dm755 contrib/lease-tools/dhcp_lease_time $out/bin/dhcp_lease_time
+     install -Dm755 contrib/lease-tools/dhcp_release $out/bin/dhcp_release
+     install -Dm755 contrib/lease-tools/dhcp_release6 $out/bin/dhcp_release6
