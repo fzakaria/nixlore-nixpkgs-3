@@ -1,31 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nalck" <nalck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] funkwhale: init at 0.20.0
-Date: Thu, 26 Sep 2019 00:47:58 +0000
-Message-ID: <53416.r293432647@nixpkgs.nixlore.dev>
-In-Reply-To: <53416@nixpkgs.nixlore.dev>
-References: <53416@nixpkgs.nixlore.dev>
+Subject: Re: Some packages do not use absolute gapplication path in desktop files
+Date: Sun, 29 Sep 2019 17:17:37 +0000
+Message-ID: <53111.c536322055@nixpkgs.nixlore.dev>
+In-Reply-To: <53111@nixpkgs.nixlore.dev>
+References: <53111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416#pullrequestreview-293432647
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53111#issuecomment-536322055
+X-GitHub-Login: nalck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Adding here because I believe my case is related:
 
-* `pythonPackages.channels-redis`
+While testing GNOME apps, I noticed that gnome-podcasts would download but not play anything. When launched from the terminal `$ gnome-podcasts` or from the Alt + F2 launcher with `gnome-podcasts` audio playback worked normally. The Activities overview launcher and `$ gapplication launch org.gnome.Podcasts` both failed to play audio.
 
-Please add
+After that exploration, I added this `~/.local/share/applications/org.gnome.Podcasts.desktop` file:
+
 ```
-disabled = pythonOlder "3.6";
+[Desktop Entry]
+Name=Podcasts
+Comment=Find and listen to internet radio stations
+Exec=gnome-podcasts
+Icon[gl]=org.gnome.Podcasts
+Icon=org.gnome.Podcasts
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Player;GNOME;
+Keywords=podcast;internet;radio;music;
+StartupNotify=true
 ```
-for https://github.com/django/channels_redis/blob/c436cca4fccd0d2cf02b4faac7d0927710b3c7f1/setup.py#L32
 
-Possibly also setup tests
-* https://github.com/django/channels_redis/blob/master/setup.py#L13
-which use `pytest`.
-
-Additionally, I'm thinking there might be some confusion on what `django` is being used in the python modules. `django` in the python package set will always be the python module, where perhaps there's a requirement for `pkgs.django`?
-
-Other than that, see my fixup commits for correct whitespace when I've corrected it.
+I then restarted GNOME Shell by doing Alt + F2 `restart`, and audio playback when launched from Activities worked as expected. The `gapplication` method as above still failed, however.
