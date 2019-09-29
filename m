@@ -1,66 +1,33 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] qtbase: Update qmake cache name for Qt >= 5.12.4
-Date: Sun, 29 Sep 2019 23:57:49 +0000
-Message-ID: <70039.patch.36a8cfc874aa@nixpkgs.nixlore.dev>
-In-Reply-To: <70039@nixpkgs.nixlore.dev>
-References: <70039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] djvulibre: add {lib, man} outputs
+Date: Sun, 29 Sep 2019 23:58:41 +0000
+Message-ID: <70040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70039/commits/36a8cfc874aa09323abc4a55983e77b5e1061b1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70040
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/qt-5/modules/qtbase.nix         | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index 8119513618b2..362058736b0b 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -31,6 +31,8 @@ assert withGtk3 -> gtk3 != null;
- 
- let
-   compareVersion = v: builtins.compareVersions version v;
-+  qmakeCacheName =
-+    if compareVersion "5.12.4" >= 0 then ".qmake.stash" else ".qmake.cache";
- in
- 
- stdenv.mkDerivation {
-@@ -171,8 +173,15 @@ stdenv.mkDerivation {
-         -qmldir $out/$qtQmlPrefix \
-         -docdir $out/$qtDocPrefix"
- 
--    createQmakeCache() {
--        cat >>"$1" <<EOF
-+    NIX_CFLAGS_COMPILE+=" -DNIXPKGS_QT_PLUGIN_PREFIX=\"$qtPluginPrefix\""
-+  '';
-+
-+  postConfigure = ''
-+    qmakeCacheInjectNixOutputs() {
-+        local cache="$1/${qmakeCacheName}"
-+        if ! [ -f "$cache" ]; then return; fi
-+        echo "qmakeCacheInjectNixOutputs: $cache"
-+        cat >>"$cache" <<EOF
-     NIX_OUTPUT_BIN = $bin
-     NIX_OUTPUT_DEV = $dev
-     NIX_OUTPUT_OUT = $out
-@@ -183,15 +192,10 @@ stdenv.mkDerivation {
-     }
- 
-     find . -name '.qmake.conf' | while read conf; do
--        cache=$(dirname $conf)/.qmake.cache
--        echo "Creating \`$cache'"
--        createQmakeCache "$cache"
-+        qmakeCacheInjectNixOutputs "$(dirname $conf)"
-     done
--
--    NIX_CFLAGS_COMPILE+=" -DNIXPKGS_QT_PLUGIN_PREFIX=\"$qtPluginPrefix\""
-   '';
- 
--
-   NIX_CFLAGS_COMPILE =
-     [
-       "-Wno-error=sign-compare" # freetype-2.5.4 changed signedness of some struct fields
+Split-package a `lib` and `man`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70040
+base-commit: 2af48a347fd21ab008f6dddb67c428743fd8d4e1
