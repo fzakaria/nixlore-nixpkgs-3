@@ -1,32 +1,36 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Nick Spinale" <nick@nickspinale.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] man-db: set less as default pager
-Date: Sun, 29 Sep 2019 23:56:22 +0000
-Message-ID: <70039.patch.a9dcb0276c14@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] cacert: simplify setupHook
+Date: Sun, 29 Sep 2019 23:56:23 +0000
+Message-ID: <70039.patch.e7ede726ba80@nixpkgs.nixlore.dev>
 In-Reply-To: <70039@nixpkgs.nixlore.dev>
 References: <70039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70039/commits/a9dcb0276c14fe2ddfb134b2c403e5881e1b2bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70039/commits/e7ede726ba80291acfbc66808d0d06fde3aab42d
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the default on most systems, most users want this one. The
-value can still be overriden with the “PAGER” value.
+Triggering this setupHook for dependencies at targetOffset does not work
+in cross-compilation cases where such a dependency is lacking. This
+simplified setupHook is more robust.
 ---
- pkgs/tools/misc/man-db/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/data/misc/cacert/setup-hook.sh | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
-index df1a2daddb91..a8fb7eea97c4 100644
---- a/pkgs/tools/misc/man-db/default.nix
-+++ b/pkgs/tools/misc/man-db/default.nix
-@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
-     "--with-config-file=${placeholder "out"}/etc/man_db.conf"
-     "--with-systemdtmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
-     "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-+    "--with-pager=less"
-   ] ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin [
-     "ac_cv_func__set_invalid_parameter_handler=no"
-     "ac_cv_func_posix_fadvise=no"
+diff --git a/pkgs/data/misc/cacert/setup-hook.sh b/pkgs/data/misc/cacert/setup-hook.sh
+index e969596752f3..77b68a5c251c 100644
+--- a/pkgs/data/misc/cacert/setup-hook.sh
++++ b/pkgs/data/misc/cacert/setup-hook.sh
+@@ -1,7 +1,3 @@
+-cacertHook() {
+-    export NIX_SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
+-    # left for compatibility
+-    export SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
+-}
+-
+-addEnvHooks "$targetOffset" cacertHook
++export NIX_SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
++# left for compatibility
++export SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
