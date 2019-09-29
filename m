@@ -1,24 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: option is already decklared
-Date: Sun, 29 Sep 2019 21:35:14 +0000
-Message-ID: <69913.c536343418@nixpkgs.nixlore.dev>
-In-Reply-To: <69913@nixpkgs.nixlore.dev>
-References: <69913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.20.5 -> 2.20.8
+Date: Sun, 29 Sep 2019 21:44:26 +0000
+Message-ID: <69735.r294704203@nixpkgs.nixlore.dev>
+In-Reply-To: <69735@nixpkgs.nixlore.dev>
+References: <69735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69913#issuecomment-536343418
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69735#pullrequestreview-294704203
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your module appears to provide the same options we have in nixpkgs causing this collision
-* https://github.com/rndd-AK/configs_for_laptop/blob/9d23103c41105d85ae3b836eeb800e08f581fa08/nixos/bashrc.nix
+Approved.
 
-So the error message is true, this option is already declared. Why have you duplicated this?
-The module only has options and no config, so using it wouldn't actually do something.
+Tested result, looks good to me.
 
-Perhaps you want to replace the bash module completely
-* https://nixos.org/nixos/manual/index.html#sec-replace-modules
-
-But that's probably not a good idea and dangerous.
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
