@@ -1,15 +1,15 @@
-From: "Abbie5" <Abbie5@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_Merge_branch_'gtk3-nocsd'_of_github.com:peanutbutte?= =?utf-8?q?r144/nixpkgs_into_=E2=80=A6?=
-Date: Sun, 29 Sep 2019 18:11:53 +0000
-Message-ID: <70028.patch.dead25aaebd1@nixpkgs.nixlore.dev>
-In-Reply-To: <70028@nixpkgs.nixlore.dev>
-References: <70028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.cassandra-driver: 3.18.0 -> 3.19.0
+Date: Sun, 29 Sep 2019 18:13:54 +0000
+Message-ID: <69775.c536327031@nixpkgs.nixlore.dev>
+In-Reply-To: <69775@nixpkgs.nixlore.dev>
+References: <69775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70028/commits/dead25aaebd1c2b0c215ddde2e7b7dbe745985da
-X-GitHub-Login: Abbie5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69775#issuecomment-536327031
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dead25aaebd1c2b0c215ddde2e7b7dbe745985da is a merge and has no patch of its own.]
+`nix-review` builds, non-nixos linux x86_64 & macos 10.13... tests disabled though...
