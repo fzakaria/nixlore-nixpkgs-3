@@ -1,17 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google_resumable_media: 0.3.2 -> 0.4.1
-Date: Sun, 29 Sep 2019 15:21:54 +0000
-Message-ID: <69768.c536312324@nixpkgs.nixlore.dev>
-In-Reply-To: <69768@nixpkgs.nixlore.dev>
-References: <69768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnomeExtensions.drop-down-terminal: init at v24
+Date: Sun, 29 Sep 2019 15:25:39 +0000
+Message-ID: <69834.c536312633@nixpkgs.nixlore.dev>
+In-Reply-To: <69834@nixpkgs.nixlore.dev>
+References: <69834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69768#issuecomment-536312324
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69834#issuecomment-536312633
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH I'd close this - it looks like the google cloud suite could do with bumping en masse, there are so many interdependent relationships.
+@hedning
+Yep, makes total sense, I'm new to this nix world, but I think I got it how this works now.
+I created the patch with the diff, let me know if something is missing.
 
-cc @costrouc
+One question, how do you test this and know that some libs needs absolutePath? I'm just running `nix-build -A 'gnomeExtensions.drop-down-terminal'` to check if everything its alright
