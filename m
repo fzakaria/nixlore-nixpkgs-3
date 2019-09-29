@@ -1,38 +1,31 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] More closure size improvements for NixOS 19.09
-Date: Sun, 29 Sep 2019 17:21:05 +0000
-Message-ID: <70025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zbar: Use multiple outputs
+Date: Sun, 29 Sep 2019 17:21:06 +0000
+Message-ID: <70025.patch.3837059961e0@nixpkgs.nixlore.dev>
+In-Reply-To: <70025@nixpkgs.nixlore.dev>
+References: <70025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70025/commits/3837059961e057cd49921a7ad755410be6ea8a13
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-These are more closure size improvements for `release-19.09` because they aren't relevant toward `master`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70025
-base-commit: d5bdf71e053295078494cb131096eaed904b2d93
+ pkgs/tools/graphics/zbar/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/graphics/zbar/default.nix b/pkgs/tools/graphics/zbar/default.nix
+index 503461018abb..63388b41dab1 100644
+--- a/pkgs/tools/graphics/zbar/default.nix
++++ b/pkgs/tools/graphics/zbar/default.nix
+@@ -17,6 +17,8 @@ in stdenv.mkDerivation rec {
+     sha256 = "0hlxakpyjg4q9hp7yp3har1n78341b4knwyll28hn48vykg28pza";
+   };
+ 
++  outputs = [ "out" "dev" ];
++
+   nativeBuildInputs = [ pkgconfig xmlto autoreconfHook docbook_xsl ];
+ 
+   buildInputs = [
