@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] thermald: Move D-Bus conf file to share/dbus-1/system.d
-Date: Sun, 29 Sep 2019 09:07:51 +0000
-Message-ID: <69994.patch.22ad487a1f0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] lightdm: Move D-Bus conf file to share/dbus-1/system.d
+Date: Sun, 29 Sep 2019 09:07:52 +0000
+Message-ID: <69994.patch.6390197f08a7@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/22ad487a1f0b82a644959dc3a1db5a2db36e2a9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/6390197f08a7e010010c0436623f74428a8c605f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +15,22 @@ Content-Transfer-Encoding: 8bit
 Since D-Bus 1.9.18 configuration files installed by third-party should
 go in share/dbus-1/system.d. The old location is for sysadmin overrides.
 ---
- pkgs/tools/system/thermald/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/display-managers/lightdm/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/system/thermald/default.nix b/pkgs/tools/system/thermald/default.nix
-index 3429419052fe..8caff1170bcf 100644
---- a/pkgs/tools/system/thermald/default.nix
-+++ b/pkgs/tools/system/thermald/default.nix
-@@ -23,9 +23,10 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/applications/display-managers/lightdm/default.nix b/pkgs/applications/display-managers/lightdm/default.nix
+index 1df67578b3ac..795472bf64af 100644
+--- a/pkgs/applications/display-managers/lightdm/default.nix
++++ b/pkgs/applications/display-managers/lightdm/default.nix
+@@ -53,6 +53,11 @@ stdenv.mkDerivation rec {
+       url = "https://src.fedoraproject.org/rpms/lightdm/raw/4cf0d2bed8d1c68970b0322ccd5dbbbb7a0b12bc/f/lightdm-1.25.1-disable_dmrc.patch";
+       sha256 = "06f7iabagrsiws2l75sx2jyljknr9js7ydn151p3qfi104d1541n";
+     })
++    # Don't use etc/dbus-1/system.d
++    (fetchpatch {
++      url = "https://github.com/canonical/lightdm/commit/a99376f5f51aa147aaf81287d7ce70db76022c47.patch";
++      sha256 = "1zyx1qqajrmqcf9hbsapd39gmdanswd9l78rq7q6rdy4692il3yn";
++    })
+   ];
  
-   configureFlags = [
--    "--sysconfdir=$(out)/etc" "--localstatedir=/var"
--    "--with-dbus-sys-dir=$(out)/etc/dbus-1/system.d"
--    "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-+    "--sysconfdir=${placeholder "out"}/etc"
-+    "--localstatedir=/var"
-+    "--with-dbus-sys-dir=${placeholder "out"}/share/dbus-1/system.d"
-+    "--with-systemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
-     ];
- 
-   meta = with stdenv.lib; {
+   preConfigure = "NOCONFIGURE=1 ./autogen.sh";
