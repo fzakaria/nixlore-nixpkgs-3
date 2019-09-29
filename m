@@ -1,38 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cnvkit: fix build
-Date: Sun, 29 Sep 2019 04:30:47 +0000
-Message-ID: <69963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cnvkit: fix build
+Date: Sun, 29 Sep 2019 04:30:48 +0000
+Message-ID: <69963.patch.7294ab7fef17@nixpkgs.nixlore.dev>
+In-Reply-To: <69963@nixpkgs.nixlore.dev>
+References: <69963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69963/commits/7294ab7fef17314766817153eff5881e623a86a1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken while reviewing another PR
-
-cnvkit master removed the upper bounds on pandas, but they haven't cut a new release yet.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69963
-base-commit: 9602e5d58b27a19d72d57726014d6bcbc8296022
+ pkgs/development/python-modules/cnvkit/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cnvkit/default.nix b/pkgs/development/python-modules/cnvkit/default.nix
+index 905b274a0552..054e302dfe76 100644
+--- a/pkgs/development/python-modules/cnvkit/default.nix
++++ b/pkgs/development/python-modules/cnvkit/default.nix
+@@ -39,6 +39,11 @@ buildPythonPackage rec {
+     pomegranate
+   ];
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pandas >= 0.20.1, < 0.25.0" "pandas"
++  '';
++
+   meta = with lib; {
+     homepage = "https://cnvkit.readthedocs.io";
+     description = "A Python library and command-line software toolkit to infer and visualize copy number from high-throughput DNA sequencing data";
