@@ -1,24 +1,41 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cwm: 5.6 -> 6.3, and myself as maintainer
-Date: Sun, 29 Sep 2019 14:33:12 +0000
-Message-ID: <70018.c536307211@nixpkgs.nixlore.dev>
-In-Reply-To: <70018@nixpkgs.nixlore.dev>
-References: <70018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "busybox: fix musl builds"
+Date: Sun, 29 Sep 2019 14:34:53 +0000
+Message-ID: <70023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70018#issuecomment-536307211
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70023
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome @mkf, I hope [RFC-0053: defining pull-request workflow](https://github.com/NixOS/rfcs/pull/53) will make this process clearer.
+This reverts commit 5ba8c04ae51b915a18dabf2cb7d75d8a4611de4d.
 
-I've picked the latest version from [repology/projects/cwm](https://repology.org/project/cwm/versions).
+Broke busybox used in nix.
 
-You could import this PR to your *configuration.nix* and test from there.
-```
-environment.systemPackages = with pkgs; [
-  (import (builtins.fetchTarball https://github.com/NixOS/nixpkgs/archive/pull/70018/head.tar.gz) {}).cwm
-];
-```
+fixes: #70007
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70023
+base-commit: e8f4b4bc27ced7618342f777c4ba20520f7f3ca0
