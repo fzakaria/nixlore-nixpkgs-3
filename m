@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsof: fix man page
-Date: Sun, 29 Sep 2019 08:16:32 +0000
-Message-ID: <69936.merged.1569744992@nixpkgs.nixlore.dev>
-In-Reply-To: <69936@nixpkgs.nixlore.dev>
-References: <69936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 1password: 0.6.1 -> 0.6.2
+Date: Sun, 29 Sep 2019 08:17:01 +0000
+Message-ID: <69903.merged.1569745021@nixpkgs.nixlore.dev>
+In-Reply-To: <69903@nixpkgs.nixlore.dev>
+References: <69903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69903
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18d612c89ba1452df1d9f04ad491f3a9caf86724.
+Merged into master as 5e3118674716f6a1ae9fc87b4a5c2fc7bc2c031b.
