@@ -1,48 +1,36 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] pythonPackages.pytzdata: 2019.1 -> 2019.2
-Date: Sun, 29 Sep 2019 13:29:52 +0000
-Message-ID: <70021.patch.c66b851eaaf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] pythonPackages.text-unidecode: 1.2 -> 1.3
+Date: Sun, 29 Sep 2019 13:29:53 +0000
+Message-ID: <70021.patch.cf357c6e2193@nixpkgs.nixlore.dev>
 In-Reply-To: <70021@nixpkgs.nixlore.dev>
 References: <70021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70021/commits/c66b851eaaf522f5c53c43e3c5e1deeeae6a1cee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70021/commits/cf357c6e219397cf922f090cd0e8e4b5d56b315b
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytzdata/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/text-unidecode/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytzdata/default.nix b/pkgs/development/python-modules/pytzdata/default.nix
-index 6fa4eb6387d0..e836107e02ad 100644
---- a/pkgs/development/python-modules/pytzdata/default.nix
-+++ b/pkgs/development/python-modules/pytzdata/default.nix
-@@ -1,20 +1,20 @@
--{ stdenv, fetchPypi, buildPythonPackage }:
-+{ lib, buildPythonPackage, fetchPypi, }:
+diff --git a/pkgs/development/python-modules/text-unidecode/default.nix b/pkgs/development/python-modules/text-unidecode/default.nix
+index 94aebc595123..8b5734441e19 100644
+--- a/pkgs/development/python-modules/text-unidecode/default.nix
++++ b/pkgs/development/python-modules/text-unidecode/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pytzdata";
--  version = "2019.1";
-+  version = "2019.2";
+   pname = "text-unidecode";
+-  version = "1.2";
++  version = "1.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f0469062f799c66480fcc7eae69a8270dc83f0e6522c0e70db882d6bd708d378";
-+    sha256 = "029ss9ympv6xyixa9x2zhl356np1qfm3qwgh94m68lyqmx91kag8";
+-    sha256 = "5a1375bb2ba7968740508ae38d92e1f889a0832913cb1c447d5e2046061a396d";
++    sha256 = "14xb99fdv52j21dsljgsbmbaqv10ps4b453p229r29sdn4xn1mms";
    };
  
-   # No tests
-   doCheck = false;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Timezone database for Python";
--    homepage = https://github.com/sdispater/pytzdata;
-+    homepage = "https://github.com/sdispater/pytzdata";
-     license = licenses.mit;
-   };
- }
+   checkInputs = [ pytest ];
