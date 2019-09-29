@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: 0.19.3 -> 0.19.4
-Date: Sat, 28 Sep 2019 15:34:42 +0000
-Message-ID: <66957.closed.1569684882@nixpkgs.nixlore.dev>
-In-Reply-To: <66957@nixpkgs.nixlore.dev>
-References: <66957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nvidia: prime render offload
+Date: Sun, 29 Sep 2019 01:14:22 +0000
+Message-ID: <66601.c536237824@nixpkgs.nixlore.dev>
+In-Reply-To: <66601@nixpkgs.nixlore.dev>
+References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66957
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-536237824
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Working great here, thanks!
