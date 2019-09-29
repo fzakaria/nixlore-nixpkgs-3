@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy390 fails to build
-Date: Sat, 28 Sep 2019 15:26:07 +0000
-Message-ID: <65937.closed.1569684367@nixpkgs.nixlore.dev>
-In-Reply-To: <65937@nixpkgs.nixlore.dev>
-References: <65937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdkafka: 1.0.1 -> 1.1.0
+Date: Sun, 29 Sep 2019 03:23:50 +0000
+Message-ID: <65987.closed.1569727430@nixpkgs.nixlore.dev>
+In-Reply-To: <65987@nixpkgs.nixlore.dev>
+References: <65987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65937
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65987
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
