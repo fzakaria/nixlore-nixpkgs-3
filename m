@@ -1,19 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openiscsi: 2.0.877 -> 2.0.878
-Date: Sun, 29 Sep 2019 20:37:42 +0000
-Message-ID: <69720.r294701197@nixpkgs.nixlore.dev>
-In-Reply-To: <69720@nixpkgs.nixlore.dev>
-References: <69720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zola: 0.8.0 -> 0.9.0
+Date: Sun, 29 Sep 2019 20:38:54 +0000
+Message-ID: <70029.closed.1569789534@nixpkgs.nixlore.dev>
+In-Reply-To: <70029@nixpkgs.nixlore.dev>
+References: <70029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69720#pullrequestreview-294701197
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70029
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested with the test from https://github.com/NixOS/nixpkgs/pull/67749
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Closed without merging.
