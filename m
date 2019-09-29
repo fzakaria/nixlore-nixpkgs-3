@@ -1,15 +1,57 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] dbus: set datadir again
+Subject: [PATCH 007/100] nixos/firewall: add package option
 Date: Sun, 29 Sep 2019 09:07:24 +0000
-Message-ID: <69994.closed.1569748044@nixpkgs.nixlore.dev>
+Message-ID: <69994.patch.32f6ce33eda1@nixpkgs.nixlore.dev>
 In-Reply-To: <69994@nixpkgs.nixlore.dev>
 References: <69994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69994/commits/32f6ce33eda127e643e9232863749b28a8429e17
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+ nixos/modules/services/networking/firewall.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+index 5b3aa19af3bb..a1755fd84d4a 100644
+--- a/nixos/modules/services/networking/firewall.nix
++++ b/nixos/modules/services/networking/firewall.nix
+@@ -331,6 +331,16 @@ in
+           '';
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        default = pkgs.iptables;
++        example = pkgs.iptables-compat;
++        description =
++          ''
++            The iptables package to use for running the firewall service."
++          '';
++      };
++
+       logRefusedConnections = mkOption {
+         type = types.bool;
+         default = true;
+@@ -536,7 +546,7 @@ in
+ 
+     networking.firewall.trustedInterfaces = [ "lo" ];
+ 
+-    environment.systemPackages = [ pkgs.iptables ] ++ cfg.extraPackages;
++    environment.systemPackages = [ cfg.package ] ++ cfg.extraPackages;
+ 
+     boot.kernelModules = (optional cfg.autoLoadConntrackHelpers "nf_conntrack")
+       ++ map (x: "nf_conntrack_${x}") cfg.connectionTrackingModules;
+@@ -555,7 +565,7 @@ in
+       before = [ "network-pre.target" ];
+       after = [ "systemd-modules-load.service" ];
+ 
+-      path = [ pkgs.iptables ] ++ cfg.extraPackages;
++      path = [ cfg.package ] ++ cfg.extraPackages;
+ 
+       # FIXME: this module may also try to load kernel modules, but
+       # containers don't have CAP_SYS_MODULE.  So the host system had
