@@ -1,38 +1,38 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Mark some Plasma packages broken with Qt < 5.12.0
-Date: Sun, 29 Sep 2019 17:30:01 +0000
-Message-ID: <70026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libkscreen: Broken with Qt < 5.12.0
+Date: Sun, 29 Sep 2019 17:30:02 +0000
+Message-ID: <70026.patch.0e60d8641ea3@nixpkgs.nixlore.dev>
+In-Reply-To: <70026@nixpkgs.nixlore.dev>
+References: <70026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70026/commits/0e60d8641ea390d54f46e426efba439cc34b61c0
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-These builds are failing on Hydra with Qt 5.11 because the packages require at least Qt 5.12.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70026
-base-commit: cbf29876cfc2f81186d2e1e233bf992dfcb07fad
+ pkgs/desktops/plasma-5/libkscreen/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/plasma-5/libkscreen/default.nix b/pkgs/desktops/plasma-5/libkscreen/default.nix
+index 5625aa656ceb..cf9d70844014 100644
+--- a/pkgs/desktops/plasma-5/libkscreen/default.nix
++++ b/pkgs/desktops/plasma-5/libkscreen/default.nix
+@@ -1,11 +1,14 @@
+ {
+   mkDerivation, lib, copyPathsToStore, propagate,
+   extra-cmake-modules,
+-  kwayland, libXrandr, qtx11extras
++  kwayland, libXrandr, qtbase, qtx11extras
+ }:
+ 
+ mkDerivation {
+   name = "libkscreen";
++  meta = {
++    broken = builtins.compareVersions qtbase.version "5.12.0" < 0;
++  };
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ kwayland libXrandr qtx11extras ];
+   outputs = [ "out" "dev" ];
