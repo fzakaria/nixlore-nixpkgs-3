@@ -1,33 +1,55 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] djvulibre: add {lib, man} outputs
-Date: Sun, 29 Sep 2019 23:56:09 +0000
-Message-ID: <70039@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] cc-wrapper: add (partial) support for clang -cc1
+Date: Sun, 29 Sep 2019 23:56:10 +0000
+Message-ID: <70039.patch.0b7494ed2b86@nixpkgs.nixlore.dev>
+In-Reply-To: <70039@nixpkgs.nixlore.dev>
+References: <70039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70039/commits/0b7494ed2b8641cbe28ab9a74b54bc53408f031b
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Split-package a `lib` and `man`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We need this for intel-compute-runtime, see #63705
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70039
-base-commit: 8519cd1aa0e0874dedefc1f850cf611f6abc8d57
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index bb7890100087..ba3dfc96f5c4 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -33,6 +33,7 @@ fi
+ # GCC prints annoying warnings when they are not needed.
+ dontLink=0
+ nonFlagArgs=0
++cc1=0
+ # shellcheck disable=SC2193
+ [[ "@prog@" = *++ ]] && isCpp=1 || isCpp=0
+ cppInclude=1
+@@ -68,6 +69,8 @@ while (( "$n" < "$nParams" )); do
+     elif [[ "$p" != -?* ]]; then
+         # A dash alone signifies standard input; it is not a flag
+         nonFlagArgs=1
++    elif [ "$p" = -cc1 ]; then
++        cc1=1
+     fi
+     n+=1
+ done
+@@ -167,6 +170,14 @@ if [ "$*" = -v ]; then
+     extraBefore=()
+ fi
+ 
++# clang's -cc1 mode is not compatible with most options
++# that we would pass. Rather than trying to pass only
++# options that would work, let's just remove all of them.
++if [ "$cc1" = 1 ]; then
++  extraAfter=()
++  extraBefore=()
++fi
++
+ # Optionally print debug info.
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+     # Old bash workaround, see ld-wrapper for explanation.
