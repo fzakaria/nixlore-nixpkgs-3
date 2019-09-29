@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serialdv: 1.1.1 -> 1.1.2
-Date: Sun, 29 Sep 2019 16:26:58 +0000
-Message-ID: <69958.merged.1569774418@nixpkgs.nixlore.dev>
-In-Reply-To: <69958@nixpkgs.nixlore.dev>
-References: <69958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnomeExtensions.drop-down-terminal: init at v24
+Date: Sun, 29 Sep 2019 16:31:45 +0000
+Message-ID: <69834.c536318274@nixpkgs.nixlore.dev>
+In-Reply-To: <69834@nixpkgs.nixlore.dev>
+References: <69834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69958
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69834#issuecomment-536318274
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4176e93801ea10585f1ba1c3cd3f263745ffadf9.
+Uow, its a great way to test, I'll try to setup this and test this whole thing, thank you!
