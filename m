@@ -1,41 +1,35 @@
-From: "gomain" <gomain@users.noreply.github.com>
+From: "Joe Gomain Hoyes" <gomain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Cypress 3.4.1: Fix files used for verification.
-Date: Sun, 29 Sep 2019 04:12:15 +0000
-Message-ID: <69962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Cypress 3.4.1: Fix files used for verification.
+Date: Sun, 29 Sep 2019 04:12:16 +0000
+Message-ID: <69962.patch.576515b30d03@nixpkgs.nixlore.dev>
+In-Reply-To: <69962@nixpkgs.nixlore.dev>
+References: <69962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69962/commits/576515b30d03504241bf767fc3a6b280709a1ee5
 X-GitHub-Login: gomain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Cypress 3.4.1 fails to run giving verification errors.
-To reproduce:
-
-  1. Install cypress from `nixpkgs` --> gets version 3.4.1
-  2. In project package directory, install cypress with `CYPRESS_INSTALL_BINARY=0 npm install cypress@3.4.1`
-  3. run ``CYPRESS_RUN_BINARY=`which Cypress` $(npm bin)/cypress open``
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/69962
-base-commit: 9602e5d58b27a19d72d57726014d6bcbc8296022
+ pkgs/development/web/cypress/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+index b0ede63fb6c1..c496dcbe33de 100644
+--- a/pkgs/development/web/cypress/default.nix
++++ b/pkgs/development/web/cypress/default.nix
+@@ -26,7 +26,11 @@ stdenv.mkDerivation rec{
+     mkdir -p $out/bin $out/opt/cypress
+     cp -vr * $out/opt/cypress/
+     # Let's create the file binary_state ourselves to make the npm package happy on initial verification.
+-    echo '{"verified": true}' > $out/opt/cypress/binary_state.json
++    # Cypress now verifies version by reading bin/resources/app/package.json
++    mkdir -p $out/bin/resources/app
++    echo '{"version":"3.4.1"}' > $out/bin/resources/app/package.json
++    # Cypress now looks for binary_state.json in bin
++    echo '{"verified": true}' > $out/bin/binary_state.json
+     ln -s $out/opt/cypress/Cypress $out/bin/Cypress
+   '';
+ 
