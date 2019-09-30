@@ -1,18 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagescan: init at 3.59.2
-Date: Mon, 30 Sep 2019 14:06:49 +0000
-Message-ID: <69894.c536577580@nixpkgs.nixlore.dev>
-In-Reply-To: <69894@nixpkgs.nixlore.dev>
-References: <69894@nixpkgs.nixlore.dev>
+Subject: Re: NVidia with GRUB/Luks
+Date: Mon, 30 Sep 2019 14:09:07 +0000
+Message-ID: <70050.c536578596@nixpkgs.nixlore.dev>
+In-Reply-To: <70050@nixpkgs.nixlore.dev>
+References: <70050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69894#issuecomment-536577580
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70050#issuecomment-536578596
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was already packaged in https://github.com/NixOS/nixpkgs/pull/65223
-But maybe you can:
-* become a maintainer
-* modify the existing package to use the community sources (I was unable to do so) so that the package does not break when epson removes old versions (see https://github.com/NixOS/nixpkgs/issues/68133 and https://github.com/NixOS/nixpkgs/pull/69376 for example)
+With 19.03, the recommended way you should be using NVIDIA is through Prime Sync. Or if you really want "offloading", get a bootable system by disabling the NVIDIA GPU first before hacking a Bumblebee approach. By 20.03, Prime Offloading should be in the stable nixpkgs tree.
