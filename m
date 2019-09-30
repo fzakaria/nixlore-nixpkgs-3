@@ -1,69 +1,64 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.gsd: freeze at 1.7.0
-Date: Mon, 30 Sep 2019 15:14:18 +0000
-Message-ID: <70064.patch.09f54d7a452a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.gsd: 1.7.0 -> 1.9.3
+Date: Mon, 30 Sep 2019 15:14:19 +0000
+Message-ID: <70064.patch.5351d64f8810@nixpkgs.nixlore.dev>
 In-Reply-To: <70064@nixpkgs.nixlore.dev>
 References: <70064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70064/commits/09f54d7a452a0d186beddc7fe82723a85fdf52c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70064/commits/5351d64f8810fd535ea58d49bbbed68deb52cded
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gsd/1.7.nix | 27 +++++++++++++++++++++
- pkgs/top-level/python-packages.nix          |  5 +++-
- 2 files changed, 31 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/gsd/1.7.nix
+ .../python-modules/gsd/default.nix            | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gsd/1.7.nix b/pkgs/development/python-modules/gsd/1.7.nix
-new file mode 100644
-index 000000000000..567cc6f8930d
---- /dev/null
-+++ b/pkgs/development/python-modules/gsd/1.7.nix
-@@ -0,0 +1,27 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, numpy
-+}:
-+
-+buildPythonPackage rec {
-+  version = "1.7.0";
-+  pname = "gsd";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0fpk69wachyydpk9cbs901m7hkwrrvq24ykxsrz62km9ql8lr2vp";
-+  };
-+
-+  propagatedBuildInputs = [ numpy ];
-+
-+  # tests not packaged with gsd
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://bitbucket.org/glotzer/gsd;
-+    description = "General simulation data file format";
-+    license = licenses.bsd2;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a610ef51d8c6..da3ef5498951 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -631,7 +631,10 @@ in {
-     inherit (pkgs) graphviz;
+diff --git a/pkgs/development/python-modules/gsd/default.nix b/pkgs/development/python-modules/gsd/default.nix
+index 567cc6f8930d..8eefb1f4318b 100644
+--- a/pkgs/development/python-modules/gsd/default.nix
++++ b/pkgs/development/python-modules/gsd/default.nix
+@@ -1,26 +1,30 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
++{ lib, buildPythonPackage, fetchFromGitHub, isPy27
+ , numpy
++, pytest
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.7.0";
++  version = "1.9.3";
+   pname = "gsd";
++  disabled = isPy27;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0fpk69wachyydpk9cbs901m7hkwrrvq24ykxsrz62km9ql8lr2vp";
++  src = fetchFromGitHub {
++    owner = "glotzerlab";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "07hw29r2inyp493dia4fx3ysfr1wxi2jb3n9cmwdi0l54s2ahqvf";
    };
  
--  gsd = callPackage ../development/python-modules/gsd { };
-+  gsd = if isPy27 then
-+      callPackage ../development/python-modules/gsd/1.7.nix { }
-+    else
-+      callPackage ../development/python-modules/gsd { };
+   propagatedBuildInputs = [ numpy ];
  
-   gssapi = callPackage ../development/python-modules/gssapi {
-     inherit (pkgs) darwin krb5Full;
+-  # tests not packaged with gsd
+-  doCheck = false;
++  checkInputs = [ pytest ];
++  checkPhase = ''
++    pytest
++  '';
+ 
+-  meta = with stdenv.lib; {
+-    homepage = https://bitbucket.org/glotzer/gsd;
++  meta = with lib; {
+     description = "General simulation data file format";
++    homepage = "https://github.com/glotzerlab/gsd";
+     license = licenses.bsd2;
+     maintainers = [ maintainers.costrouc ];
+   };
