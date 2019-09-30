@@ -1,38 +1,24 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.rasterio: add setuptools
-Date: Mon, 30 Sep 2019 14:12:38 +0000
-Message-ID: <70059.patch.cb1f9ce48918@nixpkgs.nixlore.dev>
-In-Reply-To: <70059@nixpkgs.nixlore.dev>
-References: <70059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vscode-extensions.python-language-server: init
+Date: Mon, 30 Sep 2019 14:14:00 +0000
+Message-ID: <70058.rc329600117@nixpkgs.nixlore.dev>
+In-Reply-To: <70058.patch.33d36a5bcbb9@nixpkgs.nixlore.dev>
+References: <70058@nixpkgs.nixlore.dev> <70058.patch.33d36a5bcbb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70059/commits/cb1f9ce489182236967d29b5e50e3b33bfd6fb0e
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70058#discussion_r329600117
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rasterio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/vscode-extensions/python/language-server.nix b/pkgs/misc/vscode-extensions/python/language-server.nix
+> @@ -0,0 +1,19 @@
+> +{ fetchurl, extractNuGet, arch }:
+> +let
+> +
+> +  languageServerSha256 = {
+> +    linux-x64 = "1w3y0sn6ijk1vspi4lailg1q1iy9lwslhx92c7jbrrkiaszvaqwn";
+> +    osx-x64 = "069qwwl08fa24rsnln4i5x9mfriqaw920l6v2j8d1r0zylxnyjsa";
 
-diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-index b5dc13f6625e..143b5bea1558 100644
---- a/pkgs/development/python-modules/rasterio/default.nix
-+++ b/pkgs/development/python-modules/rasterio/default.nix
-@@ -1,5 +1,5 @@
- { buildPythonPackage, lib, fetchFromGitHub, isPy3k
--, cython
-+, cython, setuptools
- , numpy, affine, attrs, cligj, click-plugins, snuggs, gdal
- , pytest, pytestcov, packaging, hypothesis, boto3, mock
- }:
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
- 
-   checkInputs = [ boto3 pytest pytestcov packaging hypothesis ] ++ lib.optional (!isPy3k) mock;
-   nativeBuildInputs = [ cython gdal ];
--  propagatedBuildInputs = [ gdal numpy attrs affine cligj click-plugins snuggs ];
-+  propagatedBuildInputs = [ gdal numpy attrs affine cligj click-plugins snuggs setuptools ];
- 
-   meta = with lib; {
-     description = "Python package to read and write geospatial raster data";
+the mac sha should be wrong, let's hope CI can give the correct one,
