@@ -1,44 +1,48 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ephem: 3.7.6.0 -> 3.7.7.0
-Date: Mon, 30 Sep 2019 21:01:08 +0000
-Message-ID: <70139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.ephem: 3.7.6.0 -> 3.7.7.0
+Date: Mon, 30 Sep 2019 21:01:09 +0000
+Message-ID: <70139.patch.3090637d82b4@nixpkgs.nixlore.dev>
+In-Reply-To: <70139@nixpkgs.nixlore.dev>
+References: <70139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70139/commits/3090637d82b4a754b0fdf93238b36452a78ca7a6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed a comment about tests being disabled until a patch was released, so I updated the expression to run tests again.
-
-closes #69790
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/70139
-2 package were build:
-python27Packages.ephem python37Packages.ephem
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70139
-base-commit: 75877766b3fed255778dea19f3a5c1f2b662a6fe
+ pkgs/development/python-modules/ephem/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ephem/default.nix b/pkgs/development/python-modules/ephem/default.nix
+index 742fdb83b72e..9069bef68e04 100644
+--- a/pkgs/development/python-modules/ephem/default.nix
++++ b/pkgs/development/python-modules/ephem/default.nix
+@@ -3,11 +3,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "ephem";
+-  version = "3.7.6.0";
++  version = "3.7.7.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7a4c82b1def2893e02aec0394f108d24adb17bd7b0ca6f4bc78eb7120c0212ac";
++    sha256 = "0dj4kk325b01s7q1zkwpm9rrzl7n1jf7fr92wcajjhc5kx14hwb0";
+   };
+ 
+   patchFlags = "-p0";
+@@ -17,11 +17,6 @@ buildPythonPackage rec {
+     LC_ALL="en_US.UTF-8" py.test --pyargs ephem.tests -k "not JPLTest"
+   '';
+ 
+-  # Unfortunately, the tests are broken for Python 3 in 3.7.6.0. They have been
+-  # fixed in https://github.com/brandon-rhodes/pyephem/commit/c8633854e2d251a198b0f701d0528b508baa2411
+-  # but there has not been a new release since then.
+-  doCheck = !isPy3k;
+-
+   meta = with stdenv.lib; {
+     description = "Compute positions of the planets and stars";
+     homepage = https://pypi.python.org/pypi/ephem/;
