@@ -1,55 +1,44 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.psalm: init at 3.5.3
-Date: Mon, 30 Sep 2019 16:19:18 +0000
-Message-ID: <70069.patch.9cd1e90e00bd@nixpkgs.nixlore.dev>
-In-Reply-To: <70069@nixpkgs.nixlore.dev>
-References: <70069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/borgbackup: add option to allow removable devices
+Date: Mon, 30 Sep 2019 16:23:58 +0000
+Message-ID: <70070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70069/commits/9cd1e90e00bd7fd05d22d50ac1649ed4c45df4d0
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70070
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index b215a4c19860..2d2fde38d067 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -486,6 +486,32 @@ let
-     };
-   };
- 
-+  psalm = mkDerivation rec {
-+    version = "3.5.3";
-+    pname = "psalm";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://github.com/vimeo/psalm/releases/download/${version}/psalm.phar";
-+      sha256 = "1n5pfzln82wzk1qa40c436lhbin1g06lfdk89q720yzrrs07r8sw";
-+    };
-+
-+    phases = [ "installPhase" ];
-+    nativeBuildInputs = [ pkgs.makeWrapper ];
-+
-+    installPhase = ''
-+      mkdir -p $out/bin
-+      install -D $src $out/libexec/psalm/psalm.phar
-+      makeWrapper ${php}/bin/php $out/bin/psalm \
-+        --add-flags "$out/libexec/psalm/psalm.phar"
-+    '';
-+
-+    meta = with pkgs.lib; {
-+      description = "A static analysis tool for finding errors in PHP applications";
-+      license = licenses.mit;
-+      homepage = https://github.com/vimeo/psalm;
-+    };
-+  };
-+
-   psysh = mkDerivation rec {
-     version = "0.9.9";
-     pname = "psysh";
+###### Motivation for this change
+
+When having backup jobs that persist to a removable device like an
+external HDD, the directory shouldn't be created by an activation script
+as this might confuse auto-mounting tools such as udiskie(8).
+
+In this case the job will simply fail, with the former approach
+udiskie ran into some issues as the path `/run/media/ma27/backup` was
+already there and owned by root.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70070
+base-commit: 768215a1f41e7f39f56ccdaa450efb78a513afc8
