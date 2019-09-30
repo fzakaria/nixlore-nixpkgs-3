@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hasmail: init at 2019-08-24
-Date: Mon, 30 Sep 2019 12:45:17 +0000
-Message-ID: <69866.rc329555960@nixpkgs.nixlore.dev>
-In-Reply-To: <69866.rc329506544@nixpkgs.nixlore.dev>
-References: <69866@nixpkgs.nixlore.dev> <69866.rc329506544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] berglas: init at 0.2.0
+Date: Mon, 30 Sep 2019 12:45:48 +0000
+Message-ID: <70045.merged.1569847548@nixpkgs.nixlore.dev>
+In-Reply-To: <70045@nixpkgs.nixlore.dev>
+References: <70045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69866#discussion_r329555960
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70045
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/hasmail/default.nix b/pkgs/applications/networking/mailreaders/hasmail/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    sha256 = "1p6kwa5xk1mb1fkkxz1b5rcyp5kb4zc8nfif1gk6fab6wbdj9ia1";
-> +  };
-> +
-> +  modSha256 = "0z3asz7v1izg81f9xifx9s2sp5hly173hajsn9idi3bkv0h78is2";
-> +
-> +  buildInputs = [
-> +    pkgconfig
-> +    gobject-introspection
-
-No, you were right. I wonder why I thought I'd need it in the first place..
+Merged into master as 475e88a6fbdcb16fcafd035c7dac27a06fc57bd3.
