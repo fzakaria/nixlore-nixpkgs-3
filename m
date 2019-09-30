@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
-Date: Sun, 29 Sep 2019 17:09:49 +0000
-Message-ID: <67232.c536321447@nixpkgs.nixlore.dev>
-In-Reply-To: <67232@nixpkgs.nixlore.dev>
-References: <67232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
+Date: Mon, 30 Sep 2019 06:18:39 +0000
+Message-ID: <67187.c536418261@nixpkgs.nixlore.dev>
+In-Reply-To: <67187@nixpkgs.nixlore.dev>
+References: <67187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#issuecomment-536321447
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-536418261
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I will, I prepare a PR.
+> Oh, one additional thought. By default, TileDB uses Intel TBB for parallelism. It may be worth testing with TBB disabled by adding `cmakeFlags = [ "-DTILEDB_TBB=OFF" ];` to the build expression.
+
+ok, @ihnorton , I will try this. Thanks.
