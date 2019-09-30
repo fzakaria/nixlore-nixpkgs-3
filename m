@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.james-yu.latex-workshop: init at 8.2.0
-Date: Mon, 30 Sep 2019 13:52:00 +0000
-Message-ID: <69816.rc329588205@nixpkgs.nixlore.dev>
-In-Reply-To: <69816.patch.3fbbab6bfd7f@nixpkgs.nixlore.dev>
-References: <69816@nixpkgs.nixlore.dev> <69816.patch.3fbbab6bfd7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] More closure size improvements for NixOS 19.09
+Date: Mon, 30 Sep 2019 13:52:21 +0000
+Message-ID: <70025.merged.1569851541@nixpkgs.nixlore.dev>
+In-Reply-To: <70025@nixpkgs.nixlore.dev>
+References: <70025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69816#discussion_r329588205
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70025
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -66,6 +90,18 @@ in
-> [...]
-> +    mktplcRef = {
-> +      name = "fish-vscode";
-> +      publisher = "skyapps";
-> +      version = "0.2.1";
-> +      sha256 = "0y1ivymn81ranmir25zk83kdjpjwcqpnc9r3jwfykjd9x0jib2hl";
-> +    };
-> +    meta = with stdenv.lib; {
-> +      license = stdenv.lib.licenses.mit;
-
-```suggestion
-      license = licenses.mit;
-```
+Merged into staging-19.09 as 9e8e87fa9b3bfd1b146ca8b0c7274e229d497b7c.
