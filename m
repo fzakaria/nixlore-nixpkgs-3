@@ -1,38 +1,49 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "clojurians-org" <clojurians-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phpcbf: 3.4.2 -> 3.5.0
-Date: Mon, 30 Sep 2019 05:23:59 +0000
-Message-ID: <70048.patch.b1967e37cb50@nixpkgs.nixlore.dev>
-In-Reply-To: <70048@nixpkgs.nixlore.dev>
-References: <70048@nixpkgs.nixlore.dev>
+Subject: scylladb don't compile on nixos
+Date: Mon, 30 Sep 2019 06:05:00 +0000
+Message-ID: <70049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70048/commits/b1967e37cb50628f1f76c62cb8cfd6fe9a6849a4
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70049
+X-GitHub-Login: clojurians-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 096f03e414b72ac0ace5683c940c5a8ad92c20ea)
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+[larluo@nixos-larluo:~]$ nix-env -f '<nixpkgs-unstable>' -iA scylladb
+installing 'scylladb-3.0.5'
+these derivations will be built:
+  /nix/store/lp8phrjp1g1fmmh1cfp8jrz7q3a7f505-scylladb-3.0.5.drv
+building '/nix/store/lp8phrjp1g1fmmh1cfp8jrz7q3a7f505-scylladb-3.0.5.drv'...
+unpacking sources
+unpacking source archive /nix/store/2nr9978qp56qnmrl4phm1d8p9l4dhkp3-scylla-403f66e
+source root is scylla-403f66e
+patching sources
+applying patch /nix/store/4s4hblyppc69qjk8133ahx9p4xsf9s0z-seastar-configure-script-paths.patch
+patching file seastar/configure.py
+patching script interpreter paths in ./configure.py
+./configure.py: interpreter directive changed from "/usr/bin/python3" to "/nix/store/swy0p01xr0wyh907d67hkxr1g0kngcpn-python3-3.7.4/bin/python3"
+configuring
+Traceback (most recent call last):
+  File "./configure.py", line 38, in <module>
+    for line in open('/etc/os-release'):
+FileNotFoundError: [Errno 2] No such file or directory: '/etc/os-release'
+builder for '/nix/store/lp8phrjp1g1fmmh1cfp8jrz7q3a7f505-scylladb-3.0.5.drv' failed with exit code 1
+error: build of '/nix/store/lp8phrjp1g1fmmh1cfp8jrz7q3a7f505-scylladb-3.0.5.drv' failed
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index ff5be8399b2c..b215a4c19860 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -338,12 +338,12 @@ let
-   };
- 
-   phpcbf = mkDerivation rec {
--    version = "3.4.2";
-+    version = "3.5.0";
-     pname = "phpcbf";
- 
-     src = pkgs.fetchurl {
-       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
--      sha256 = "08s47r8i5dyjivk1q3nhrz40n6fx3zghrn5irsxfnx5nj9pb7ffp";
-+      sha256 = "15n3r3sc62ar1kq38idw22y7gasvy747bix99zs0l0paapcbxz6n";
-     };
- 
-     phases = [ "installPhase" ];
+[larluo@nixos-larluo:~]$ cat /etc/os-release
+NAME=NixOS
+ID=nixos
+VERSION="19.09pre177248.ed1b59a98e7 (Loris)"
+VERSION_CODENAME=loris
+VERSION_ID="19.09pre177248.ed1b59a98e7"
+PRETTY_NAME="NixOS 19.09pre177248.ed1b59a98e7 (Loris)"
+LOGO="nix-snowflake"
+HOME_URL="https://nixos.org/"
+SUPPORT_URL="https://nixos.org/nixos/support.html"
+BUG_REPORT_URL="https://github.com/NixOS/nixpkgs/issues"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70049
