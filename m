@@ -1,34 +1,73 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lib/types: Introduce lazyAttrsOf
-Date: Mon, 30 Sep 2019 20:44:07 +0000
-Message-ID: <70138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lib/modules: Move the isDefined check into mergedValue
+Date: Mon, 30 Sep 2019 20:44:08 +0000
+Message-ID: <70138.patch.130a0c987830@nixpkgs.nixlore.dev>
+In-Reply-To: <70138@nixpkgs.nixlore.dev>
+References: <70138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138/commits/130a0c987830c0a6f61b21765fcab27b883b2263
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation for this change
-This introduces `lazyAttrsOf`, which is like `attrsOf`, but lazy in its values. So a single attribute can be accessed without forcing all others.
+Without this change, accessing `mergedValue` from `mergeDefinitions` in
+case there are no definitions will throw an error like
 
-The tradeoff is that it has worse support for conditional definitions, so when defining `foo.some-attr = mkIf false 10` for some `lazyAttrsOf` option `foo`, evaluating `foo ? some-attr` will be `true` even though it shouldn't be because of the `mkIf false`. So this option should ideally only be used where conditional definitions aren't needed.
+  error: evaluation aborted with the following error message: 'This case should never happen.'
 
-I saw this originally in @oxij's https://github.com/NixOS/nixpkgs/pull/57123, where I thought the justification wasn't very convincing. But since then I found 2 other uses for such a type:
-- Described in https://github.com/NixOS/nixpkgs/pull/70138#issuecomment-537696622. In short: By making `_module.args` be lazy in its values, we can evaluate parts of NixOS configurations without forcing all arguments. Conditional definitions are completely useless for module arguments, so this has no downside. This PR implements this.
-- Described in https://github.com/NixOS/rfcs/pull/42#issuecomment-536747403. In short: It allows `lazyAttrsOf` values to depend on other values in the same `lazyAttrsOf` without having infinite recursion. This is very useful in case absent values are encoded with `nullOr`, in which case conditional definitions can be replaced with assigment of `null`.
+This change makes it throw the appropriate error
 
-Best reviewed commit-by-commit.
+  error: The option `foo' is used but not defined.
 
-### TODO
-- [x] Write test
-- [x] Ensure backwards compatibility
-- [x] Write docs, mentioning what the drawback of this is
-- [x] Write comments and commit subject
-
-cc @oxij @nbp @Profpatsch @rycee
-
+This is fully backwards compatible.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70138
-base-commit: 112eea6b906f7f60d886deb9a15edd19b46e39c5
+ lib/modules.nix | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 559697b3d57e..228cde002db9 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -365,16 +365,9 @@ rec {
+         else
+           mergeDefinitions loc opt.type defs';
+ 
+-
+-      # The value with a check that it is defined
+-      valueDefined = if res.isDefined then res.mergedValue else
+-        # (nixos-option detects this specific error message and gives it special
+-        # handling.  If changed here, please change it there too.)
+-        throw "The option `${showOption loc}' is used but not defined.";
+-
+       # Apply the 'apply' function to the merged value. This allows options to
+       # yield a value computed from the definitions
+-      value = if opt ? apply then opt.apply valueDefined else valueDefined;
++      value = if opt ? apply then opt.apply res.mergedValue else res.mergedValue;
+ 
+     in opt //
+       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+@@ -408,11 +401,17 @@ rec {
+       };
+     defsFinal = defsFinal'.values;
+ 
+-    # Type-check the remaining definitions, and merge them.
+-    mergedValue = foldl' (res: def:
+-      if type.check def.value then res
+-      else throw "The option value `${showOption loc}' in `${def.file}' is not of type `${type.description}'.")
+-      (type.merge loc defsFinal) defsFinal;
++    # Type-check the remaining definitions, and merge them. Or throw if no definitions.
++    mergedValue =
++      if isDefined then
++        foldl' (res: def:
++          if type.check def.value then res
++          else throw "The option value `${showOption loc}' in `${def.file}' is not of type `${type.description}'."
++        ) (type.merge loc defsFinal) defsFinal
++      else
++        # (nixos-option detects this specific error message and gives it special
++        # handling.  If changed here, please change it there too.)
++        throw "The option `${showOption loc}' is used but not defined.";
+ 
+     isDefined = defsFinal != [];
+ 
