@@ -1,24 +1,39 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marler8997" <marler8997@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-extensions.python-language-server: init
-Date: Mon, 30 Sep 2019 14:14:00 +0000
-Message-ID: <70058.rc329600117@nixpkgs.nixlore.dev>
-In-Reply-To: <70058.patch.33d36a5bcbb9@nixpkgs.nixlore.dev>
-References: <70058@nixpkgs.nixlore.dev> <70058.patch.33d36a5bcbb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add jonathanmarler
+Date: Mon, 30 Sep 2019 14:30:35 +0000
+Message-ID: <70060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70058#discussion_r329600117
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70060
+X-GitHub-Login: marler8997
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/python/language-server.nix b/pkgs/misc/vscode-extensions/python/language-server.nix
-> @@ -0,0 +1,19 @@
-> +{ fetchurl, extractNuGet, arch }:
-> +let
-> +
-> +  languageServerSha256 = {
-> +    linux-x64 = "1w3y0sn6ijk1vspi4lailg1q1iy9lwslhx92c7jbrrkiaszvaqwn";
-> +    osx-x64 = "069qwwl08fa24rsnln4i5x9mfriqaw920l6v2j8d1r0zylxnyjsa";
+###### Motivation for this change
 
-the mac sha should be wrong, let's hope CI can give the correct one,
+Add myself as a maintainer for the `rund` package which is in this PR: https://github.com/NixOS/nixpkgs/pull/59047
+
+@Lassulus requested the maintainer addition be in a separate PR (https://github.com/NixOS/nixpkgs/pull/59047#issuecomment-536231815)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Lassulus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70060
+base-commit: 185778312847f3b0c50bd435800df8e02c34e1dc
