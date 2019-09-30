@@ -1,46 +1,41 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.supervisor: fix tests
-Date: Mon, 30 Sep 2019 17:20:33 +0000
-Message-ID: <70073.patch.5d761d985b10@nixpkgs.nixlore.dev>
-In-Reply-To: <70073@nixpkgs.nixlore.dev>
-References: <70073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] [security] exim: 4.92.2 -> 4.92.3
+Date: Mon, 30 Sep 2019 17:20:43 +0000
+Message-ID: <70074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70073/commits/5d761d985b1032212b3c4c18820cc67236059b68
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70074
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/supervisor/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
-index e7bbb57cedcc..18ab5bca7ea9 100644
---- a/pkgs/development/python-modules/supervisor/default.nix
-+++ b/pkgs/development/python-modules/supervisor/default.nix
-@@ -1,6 +1,7 @@
--{ lib, buildPythonPackage, isPy3k, fetchPypi
-+{ stdenv, lib, buildPythonPackage, isPy3k, fetchPypi
- , mock
- , meld3
-+, pytest
- , setuptools
- }:
- 
-@@ -13,7 +14,13 @@ buildPythonPackage rec {
-     sha256 = "02pindhq84hb9a7ykyaqw8i2iqb21h69lpmclyqh7fm1446rji4n";
-   };
- 
--  checkInputs = [ mock ];
-+  # wants to write to /tmp/foo which is likely already owned by another
-+  # nixbld user on hydra
-+  doCheck = !stdenv.isDarwin;
-+  checkInputs = [ mock pytest ];
-+  checkPhase = ''
-+    pytest
-+  '';
- 
-   propagatedBuildInputs = [ meld3 setuptools ];
- 
+Backport of https://github.com/NixOS/nixpkgs/pull/70071 for 19.09
+
+security update: CVE-2019-16928
+
+Related to https://github.com/NixOS/nixpkgs/issues/69811
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @4z3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70074
+base-commit: 00f495f973b5c4d9751776bd0f57a4e0fdc89473
