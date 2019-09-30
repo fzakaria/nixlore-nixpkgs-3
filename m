@@ -1,15 +1,15 @@
-From: "rummik" <rummik@users.noreply.github.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: init at 1.6.3
-Date: Sun, 29 Sep 2019 22:58:08 +0000
-Message-ID: <69384.c536349942@nixpkgs.nixlore.dev>
-In-Reply-To: <69384@nixpkgs.nixlore.dev>
-References: <69384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: pick more upstream tmpfiles confs
+Date: Mon, 30 Sep 2019 01:35:41 +0000
+Message-ID: <69295.c536366539@nixpkgs.nixlore.dev>
+In-Reply-To: <69295@nixpkgs.nixlore.dev>
+References: <69295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69384#issuecomment-536349942
-X-GitHub-Login: rummik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69295#issuecomment-536366539
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tyrion Seems the updated openssl versions didn't include `libcrypto.so.1.0.0`, so a symlink was needed.  It still requires gnome-keyring to function though, or some other keyring with libsecret support
+For 19.09, can this just be cherry-picked or is there more to it?
