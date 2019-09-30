@@ -1,31 +1,38 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jenkins-job-builder: use python3
-Date: Mon, 30 Sep 2019 13:37:46 +0000
-Message-ID: <70057.patch.3c8a7afa8e53@nixpkgs.nixlore.dev>
-In-Reply-To: <70057@nixpkgs.nixlore.dev>
-References: <70057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vscode-extensions.python-language-server: init
+Date: Mon, 30 Sep 2019 13:51:00 +0000
+Message-ID: <70058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70057/commits/3c8a7afa8e5347e3af6b22b1e47ccf8d222c7877
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70058
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It was already defined in nix but not referencable.
+I make it accessible so that one can reuse it for instance in coc-python (which otherwise installs its version in $HOME/.config/coc/extensions/coc-python-data/languageServer.0.4.24/)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 00a7704318bb..1bb0a16d9eee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9756,7 +9756,7 @@ in
- 
-   jenkins = callPackage ../development/tools/continuous-integration/jenkins { };
- 
--  jenkins-job-builder = pythonPackages.jenkins-job-builder;
-+  jenkins-job-builder = with python3Packages; toPythonApplication jenkins-job-builder;
- 
-   kafkacat = callPackage ../development/tools/kafkacat { };
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70058
+base-commit: 25803ddc86c50ff80e8e5ece97f5cfaac763d867
