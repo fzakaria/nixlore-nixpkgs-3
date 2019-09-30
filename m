@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kwallet doesn't unlock on login
-Date: Mon, 30 Sep 2019 21:46:34 +0000
-Message-ID: <69632.c536766459@nixpkgs.nixlore.dev>
-In-Reply-To: <69632@nixpkgs.nixlore.dev>
-References: <69632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdImage: add option to enable bzip2 compression
+Date: Mon, 30 Sep 2019 21:48:34 +0000
+Message-ID: <69865.c536767076@nixpkgs.nixlore.dev>
+In-Reply-To: <69865@nixpkgs.nixlore.dev>
+References: <69865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69632#issuecomment-536766459
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69865#issuecomment-536767076
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jluttine Could you try out this PR: #70140, I suspect it will fix your case as well.
+I don't think we need to backport this; 19.09 has, I think, around 200MiB of headroom. It's unlikely to receive changes using up the slack.
+
+In the event that it does, and that it's not an error, then I guess we may as well backport it. The only reason not to backport it is that it's not a *needed* change.
