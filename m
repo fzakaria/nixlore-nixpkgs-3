@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add jonathanmarler
-Date: Mon, 30 Sep 2019 19:29:59 +0000
-Message-ID: <70060.merged.1569871799@nixpkgs.nixlore.dev>
-In-Reply-To: <70060@nixpkgs.nixlore.dev>
-References: <70060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.supervisor: fix tests
+Date: Mon, 30 Sep 2019 20:06:25 +0000
+Message-ID: <70073.c536729226@nixpkgs.nixlore.dev>
+In-Reply-To: <70073@nixpkgs.nixlore.dev>
+References: <70073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70060
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70073#issuecomment-536729226
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5afde25a10185b56f348eb6112656ed9ef2d4bb0.
+@GrahamcOfBorg build python27Packages.supervisor python37Packages.supervisor
