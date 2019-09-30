@@ -1,73 +1,34 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lib/modules: Move the isDefined check into mergedValue
-Date: Mon, 30 Sep 2019 20:44:08 +0000
-Message-ID: <70138.patch.130a0c987830@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/doc: Note that attrsOf is strict in its values
+Date: Mon, 30 Sep 2019 20:44:09 +0000
+Message-ID: <70138.patch.d5a292264121@nixpkgs.nixlore.dev>
 In-Reply-To: <70138@nixpkgs.nixlore.dev>
 References: <70138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138/commits/130a0c987830c0a6f61b21765fcab27b883b2263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138/commits/d5a292264121e3a3e4015a1d7fb8ccb0bb985ab7
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, accessing `mergedValue` from `mergeDefinitions` in
-case there are no definitions will throw an error like
-
-  error: evaluation aborted with the following error message: 'This case should never happen.'
-
-This change makes it throw the appropriate error
-
-  error: The option `foo' is used but not defined.
-
-This is fully backwards compatible.
 ---
- lib/modules.nix | 25 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ nixos/doc/manual/development/option-types.xml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 559697b3d57e..228cde002db9 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -365,16 +365,9 @@ rec {
-         else
-           mergeDefinitions loc opt.type defs';
- 
--
--      # The value with a check that it is defined
--      valueDefined = if res.isDefined then res.mergedValue else
--        # (nixos-option detects this specific error message and gives it special
--        # handling.  If changed here, please change it there too.)
--        throw "The option `${showOption loc}' is used but not defined.";
--
-       # Apply the 'apply' function to the merged value. This allows options to
-       # yield a value computed from the definitions
--      value = if opt ? apply then opt.apply valueDefined else valueDefined;
-+      value = if opt ? apply then opt.apply res.mergedValue else res.mergedValue;
- 
-     in opt //
-       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-@@ -408,11 +401,17 @@ rec {
-       };
-     defsFinal = defsFinal'.values;
- 
--    # Type-check the remaining definitions, and merge them.
--    mergedValue = foldl' (res: def:
--      if type.check def.value then res
--      else throw "The option value `${showOption loc}' in `${def.file}' is not of type `${type.description}'.")
--      (type.merge loc defsFinal) defsFinal;
-+    # Type-check the remaining definitions, and merge them. Or throw if no definitions.
-+    mergedValue =
-+      if isDefined then
-+        foldl' (res: def:
-+          if type.check def.value then res
-+          else throw "The option value `${showOption loc}' in `${def.file}' is not of type `${type.description}'."
-+        ) (type.merge loc defsFinal) defsFinal
-+      else
-+        # (nixos-option detects this specific error message and gives it special
-+        # handling.  If changed here, please change it there too.)
-+        throw "The option `${showOption loc}' is used but not defined.";
- 
-     isDefined = defsFinal != [];
- 
+diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
+index 1ec7e3efad71..e4f8396a4bdc 100644
+--- a/nixos/doc/manual/development/option-types.xml
++++ b/nixos/doc/manual/development/option-types.xml
+@@ -352,6 +352,11 @@
+       An attribute set of where all the values are of
+       <replaceable>t</replaceable> type. Multiple definitions result in the
+       joined attribute set.
++      <note><para>
++       This type is <emphasis>strict</emphasis> in its values, which in turn
++       means attributes cannot depend on other attributes. See <varname>
++       types.lazyAttrsOf</varname> for a lazy version.
++      </para></note>
+      </para>
+     </listitem>
+    </varlistentry>
