@@ -1,26 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.gsd: 1.7.0 -> 1.8.1
-Date: Mon, 30 Sep 2019 15:03:28 +0000
-Message-ID: <69783.c536603974@nixpkgs.nixlore.dev>
-In-Reply-To: <69783@nixpkgs.nixlore.dev>
-References: <69783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagescan: init at 3.59.2
+Date: Mon, 30 Sep 2019 15:08:32 +0000
+Message-ID: <69894.rc329631698@nixpkgs.nixlore.dev>
+In-Reply-To: <69894.rc329325884@nixpkgs.nixlore.dev>
+References: <69894@nixpkgs.nixlore.dev> <69894.rc329325884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69783#issuecomment-536603974
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69894#discussion_r329631698
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll do a PR to freeze this.
+> diff --git a/pkgs/misc/drivers/imagescan/default.nix b/pkgs/misc/drivers/imagescan/default.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenv, fetchgit, pkgconfig, patchelf, boost, udev, libusb, imagemagick
+> +, sane-backends, gtkmm2 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "imagescan-${version}";
+> +  version = "3.59.2";
+> +  src = fetchgit {
 
-```
-[2 built (1 failed), 0.0 MiB DL]
-error: build of '/nix/store/zdfmrc4mmwlp0n7vbx2zzmhi13jqjr30-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/69783
-1 package failed to build:
-python27Packages.gsd
-
-1 package were build:
-python37Packages.gsd
-```
+Thanks, I didn't knew that! I adjusted accordingly.
