@@ -1,102 +1,138 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/gnome-settings-daemon: drop package option
-Date: Mon, 30 Sep 2019 00:18:21 +0000
-Message-ID: <70041.patch.68ab37aa4491@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/networkmanager: remove basePackages option
+Date: Mon, 30 Sep 2019 00:18:22 +0000
+Message-ID: <70041.patch.9bc816969571@nixpkgs.nixlore.dev>
 In-Reply-To: <70041@nixpkgs.nixlore.dev>
 References: <70041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70041/commits/68ab37aa4491c8f870483c9eff888dc5fc88d2c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70041/commits/9bc81696957106cd5ba51be104d86cff60063620
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some thought, it doesn't make sense for this module to be shared.
+This option in now completely useless.
+All the default configs for these packages
+already have GNOME features default,
 ---
- .../desktops/gnome3/gnome-settings-daemon.nix | 21 +++++++++++--------
- .../services/x11/desktop-managers/mate.nix    |  3 ++-
- .../x11/desktop-managers/pantheon.nix         |  2 +-
- 3 files changed, 15 insertions(+), 11 deletions(-)
+ .../services/networking/networkmanager.nix    | 30 +++++++++----------
+ .../services/x11/desktop-managers/gnome3.nix  |  8 -----
+ .../x11/desktop-managers/pantheon.nix         |  5 ----
+ .../x11/desktop-managers/xfce4-14.nix         |  8 -----
+ 4 files changed, 15 insertions(+), 36 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix b/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
-index 7f7adcf26acf..9d080acb2aaf 100644
---- a/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
-+++ b/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
-@@ -12,6 +12,12 @@ in
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index a137045834bc..09f36aaf8b32 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -5,6 +5,18 @@ with lib;
+ let
+   cfg = config.networking.networkmanager;
  
- {
- 
-+  imports = [
-+    (mkRemovedOptionModule
-+      ["services" "gnome3" "gnome-settings-daemon" "package"]
-+      "")
-+  ];
++  basePackages = with pkgs; [
++    crda
++    modemmanager
++    networkmanager
++    networkmanager-fortisslvpn
++    networkmanager-iodine
++    networkmanager-l2tp
++    networkmanager-openconnect
++    networkmanager-openvpn
++    networkmanager-vpnc
++   ] ++ optional (!delegateWireless) wpa_supplicant;
 +
-   ###### interface
+   dynamicHostsEnabled =
+     cfg.dynamicHosts.enable && cfg.dynamicHosts.hostsDirs != {};
  
-   options = {
-@@ -20,13 +26,6 @@ in
+@@ -176,25 +188,13 @@ in {
+         '';
+       };
  
-       enable = mkEnableOption "GNOME Settings Daemon";
- 
--      # There are many forks of gnome-settings-daemon
--      package = mkOption {
--        type = types.package;
--        default = pkgs.gnome3.gnome-settings-daemon;
--        description = "Which gnome-settings-daemon package to use.";
+-      # Ugly hack for using the correct gnome3 packageSet
+-      basePackages = mkOption {
+-        type = types.attrsOf types.package;
+-        default = { inherit (pkgs)
+-                            networkmanager modemmanager crda
+-                            networkmanager-openvpn networkmanager-vpnc
+-                            networkmanager-openconnect networkmanager-fortisslvpn
+-                            networkmanager-l2tp networkmanager-iodine; }
+-                  // optionalAttrs (!delegateWireless) { inherit (pkgs) wpa_supplicant; };
+-        internal = true;
 -      };
 -
-     };
+       packages = mkOption {
+-        type = types.listOf types.path;
++        type = types.listOf types.package;
+         default = [ ];
+         description = ''
+           Extra packages that provide NetworkManager plugins.
+         '';
+-        apply = list: (attrValues cfg.basePackages) ++ list;
++        apply = list: basePackages ++ list;
+       };
  
-   };
-@@ -36,9 +35,13 @@ in
+       dhcp = mkOption {
+@@ -395,7 +395,7 @@ in {
+       }
+     ];
  
-   config = mkIf cfg.enable {
+-    environment.etc = with cfg.basePackages; [
++    environment.etc = with pkgs; [
+       { source = configFile;
+         target = "NetworkManager/NetworkManager.conf";
+       }
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 30c5250221c1..2334e6d6894d 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -209,14 +209,6 @@ in
  
--    environment.systemPackages = [ cfg.package ];
-+    environment.systemPackages = [
-+      pkgs.gnome3.gnome-settings-daemon
-+    ];
+       networking.networkmanager.enable = mkDefault true;
  
--    services.udev.packages = [ cfg.package ];
-+    services.udev.packages = [
-+      pkgs.gnome3.gnome-settings-daemon
-+    ];
+-      # Use the correct gnome3 packageSet
+-      networking.networkmanager.basePackages = {
+-        inherit (pkgs) networkmanager modemmanager wpa_supplicant crda;
+-        inherit (pkgs.gnome3) networkmanager-openvpn networkmanager-vpnc
+-        networkmanager-openconnect networkmanager-fortisslvpn
+-        networkmanager-iodine networkmanager-l2tp;
+-      };
+-
+       services.xserver.updateDbusEnvironment = true;
  
-   };
- 
-diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
-index 4563583e0704..fe63f36cf96a 100644
---- a/nixos/modules/services/x11/desktop-managers/mate.nix
-+++ b/nixos/modules/services/x11/desktop-managers/mate.nix
-@@ -85,6 +85,7 @@ in
-         pkgs.gtk3.out
-         pkgs.shared-mime-info
-         pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
-+        pkgs.mate.mate-settings-daemon
-       ];
- 
-     programs.dconf.enable = true;
-@@ -98,7 +99,7 @@ in
-     services.gnome3.at-spi2-core.enable = true;
-     services.gnome3.gnome-keyring.enable = true;
-     services.gnome3.gnome-settings-daemon.enable = true;
--    services.gnome3.gnome-settings-daemon.package = pkgs.mate.mate-settings-daemon;
-+    services.udev.packages = [ pkgs.mate.mate-settings-daemon ];
-     services.gvfs.enable = true;
-     services.upower.enable = config.powerManagement.enable;
- 
+       # Needed for themes and backgrounds
 diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index d80ea9a53e80..7f01614cf3b6 100644
+index 7f01614cf3b6..7181bf8506bb 100644
 --- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
 +++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -119,7 +119,7 @@ in
-     # TODO: gnome-keyring's xdg autostarts will still be in the environment (from elementary-session-settings) if disabled forcefully
-     services.gnome3.gnome-keyring.enable = true;
-     services.gnome3.gnome-settings-daemon.enable = true;
--    services.gnome3.gnome-settings-daemon.package = pkgs.pantheon.elementary-settings-daemon;
-+    services.udev.packages = [ pkgs.pantheon.elementary-settings-daemon ];
-     services.gvfs.enable = true;
-     services.gnome3.rygel.enable = mkDefault true;
-     services.gsignond.enable = mkDefault true;
+@@ -154,11 +154,6 @@ in
+     qt5.style = "adwaita";
+ 
+     networking.networkmanager.enable = mkDefault true;
+-    networking.networkmanager.basePackages =
+-      { inherit (pkgs) networkmanager modemmanager wpa_supplicant crda;
+-        inherit (pkgs.gnome3) networkmanager-openvpn networkmanager-vpnc
+-                              networkmanager-openconnect networkmanager-fortisslvpn
+-                              networkmanager-iodine networkmanager-l2tp; };
+ 
+     # Override GSettings schemas
+     environment.sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = "${nixos-gsettings-desktop-schemas}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce4-14.nix b/nixos/modules/services/x11/desktop-managers/xfce4-14.nix
+index 130e865a1fb4..d75a5a141042 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce4-14.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce4-14.nix
+@@ -108,14 +108,6 @@ in
+       "/share/gtksourceview-4.0"
+     ];
+ 
+-    # Use the correct gnome3 packageSet
+-    networking.networkmanager.basePackages = mkIf config.networking.networkmanager.enable {
+-      inherit (pkgs) networkmanager modemmanager wpa_supplicant crda;
+-      inherit (pkgs.gnome3) networkmanager-openvpn networkmanager-vpnc
+-      networkmanager-openconnect networkmanager-fortisslvpn
+-      networkmanager-iodine networkmanager-l2tp;
+-    };
+-
+     services.xserver.desktopManager.session = [{
+       name = "xfce4-14";
+       bgSupport = true;
