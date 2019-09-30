@@ -1,21 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Mon, 30 Sep 2019 13:52:48 +0000
-Message-ID: <68608.c536570972@nixpkgs.nixlore.dev>
-In-Reply-To: <68608@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmapshack: 1.13.1 -> 1.13.2
+Date: Mon, 30 Sep 2019 15:18:35 +0000
+Message-ID: <68609.rc329637140@nixpkgs.nixlore.dev>
+In-Reply-To: <68609.rc329560497@nixpkgs.nixlore.dev>
+References: <68609@nixpkgs.nixlore.dev> <68609.rc329560497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-536570972
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68609#discussion_r329637140
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hedning I believe @jtojnar raised some concerns in #nixos-dev yesterday.
+> diff --git a/pkgs/applications/misc/qmapshack/default.nix b/pkgs/applications/misc/qmapshack/default.nix
+> @@ -1,12 +1,15 @@
+> [...]
+>  
+> -  src = fetchurl {
+> -    url = "https://bitbucket.org/maproom/qmapshack/downloads/${pname}-${version}.tar.gz";
+> -    sha256 = "15x1b2q0hr1vx006f9hjc4cvfjvxvfdwybw32qvczdyc3crq0mc9";
+> +  src = fetchFromGitHub {
+> +    owner = "Maproom";
+> +    repo = pname;
+> +    rev = "763cfc149566325cce9e4690cb7b5f986048f86a";
 
-The main one was
-> * glib: Add various installed utilities’ paths to `gio-2.0.pc` (#1796) https://gist.github.com/jtojnar/9c008fa1da64f2fbfab9a42aa0f6e3c5
-
-`gio-2.0.pc` has the [utilities](https://gist.github.com/worldofpeace/6d742389548afdd697ddb40e15482a67) in there and the paths are incorrect.
-Really wishing it doesn't have to be a downstream patch for our outputs setups once again.
+From the description of the issue I do not understand why using the tag `V_${version}` is not supposed to work.
