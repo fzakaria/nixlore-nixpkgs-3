@@ -1,15 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.supervisor: 3.3.5 -> 4.0.4
-Date: Mon, 30 Sep 2019 13:01:03 +0000
-Message-ID: <70019.c536550007@nixpkgs.nixlore.dev>
-In-Reply-To: <70019@nixpkgs.nixlore.dev>
-References: <70019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pydantic: 0.31 -> 0.32.2
+Date: Mon, 30 Sep 2019 13:06:21 +0000
+Message-ID: <69839.r294958261@nixpkgs.nixlore.dev>
+In-Reply-To: <69839@nixpkgs.nixlore.dev>
+References: <69839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70019#issuecomment-536550007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69839#pullrequestreview-294958261
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build this locally on master. Interesting that it's not able to open `/dev/stdout`
+Approved.
+
+`nix-review` passes on NixOS
+
+```
+https://github.com/NixOS/nixpkgs/pull/69839
+2 package were build:
+python37Packages.fastapi python37Packages.pydantic
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
