@@ -1,17 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf4: Disable some flaky tests
+Subject: Vulnerability roundup 76: go-1.11.13: 1 advisory
 Date: Mon, 30 Sep 2019 20:10:05 +0000
-Message-ID: <70080.c536730552@nixpkgs.nixlore.dev>
-In-Reply-To: <70080@nixpkgs.nixlore.dev>
-References: <70080@nixpkgs.nixlore.dev>
+Message-ID: <70094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70080#issuecomment-536730552
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70094
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notice that you modify list of tests disabled on Darwin, but claim to fix failures on x86_64-linux.
+[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
 
-cc #61059 @lopsided98
+* [ ] [CVE-2018-17075](https://nvd.nist.gov/vuln/detail/CVE-2018-17075) (nixos-19.03)
+
+Scanned versions: nixos-19.03: 2c61951df92. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70094
