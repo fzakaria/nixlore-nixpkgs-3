@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "simonchatts" <simonchatts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmapshack: 1.13.1 -> 1.13.2
-Date: Mon, 30 Sep 2019 19:52:11 +0000
-Message-ID: <68609.rc329757110@nixpkgs.nixlore.dev>
-In-Reply-To: <68609.rc329560497@nixpkgs.nixlore.dev>
-References: <68609@nixpkgs.nixlore.dev> <68609.rc329560497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.entrance: init at 1.1.10 (and janus init at 0.4.0)
+Date: Mon, 30 Sep 2019 20:09:56 +0000
+Message-ID: <68957.c536730494@nixpkgs.nixlore.dev>
+In-Reply-To: <68957@nixpkgs.nixlore.dev>
+References: <68957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68609#discussion_r329757110
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68957#issuecomment-536730494
+X-GitHub-Login: simonchatts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qmapshack/default.nix b/pkgs/applications/misc/qmapshack/default.nix
-> @@ -1,12 +1,15 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "https://bitbucket.org/maproom/qmapshack/downloads/${pname}-${version}.tar.gz";
-> -    sha256 = "15x1b2q0hr1vx006f9hjc4cvfjvxvfdwybw32qvczdyc3crq0mc9";
-> +  src = fetchFromGitHub {
-> +    owner = "Maproom";
-> +    repo = pname;
-> +    rev = "763cfc149566325cce9e4690cb7b5f986048f86a";
-
-How many commits are involved in that? Are they directly on top of the version tag? If it is not to many I would prefer to use `fetchpatch` and `V_${version}`.
+The dependent PRs have both been merged, and I've rebased and re-tested, so this should be good to go.
