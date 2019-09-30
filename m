@@ -1,94 +1,96 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] lib/types: Introduce lazyAttrsOf
-Date: Mon, 30 Sep 2019 20:44:11 +0000
-Message-ID: <70138.patch.b48717d1eb9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] lib/tests: Add tests for attrsOf and lazyAttrsOf
+Date: Mon, 30 Sep 2019 20:44:12 +0000
+Message-ID: <70138.patch.ab10e8741415@nixpkgs.nixlore.dev>
 In-Reply-To: <70138@nixpkgs.nixlore.dev>
 References: <70138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138/commits/b48717d1eb9d4d9d60f3460274e7d9a961a402df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138/commits/ab10e874141503cee57a4e4e92d4e3c31be2a2a3
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The standard attrsOf is strict in its *values*, meaning it's impossible to
-access only one attribute value without evaluating all others as well.
-lazyAttrsOf is a version that doesn't have that problem, at the expense
-of conditional definitions not properly working anymore.
 ---
- lib/types.nix                                 | 24 ++++++++++++++++++
- nixos/doc/manual/development/option-types.xml | 25 +++++++++++++++++++
- 2 files changed, 49 insertions(+)
+ lib/tests/modules.sh                            | 9 +++++++++
+ lib/tests/modules/attrsOf-conditional-check.nix | 7 +++++++
+ lib/tests/modules/attrsOf-lazy-check.nix        | 7 +++++++
+ lib/tests/modules/declare-attrsOf.nix           | 6 ++++++
+ lib/tests/modules/declare-lazyAttrsOf.nix       | 6 ++++++
+ 5 files changed, 35 insertions(+)
+ create mode 100644 lib/tests/modules/attrsOf-conditional-check.nix
+ create mode 100644 lib/tests/modules/attrsOf-lazy-check.nix
+ create mode 100644 lib/tests/modules/declare-attrsOf.nix
+ create mode 100644 lib/tests/modules/declare-lazyAttrsOf.nix
 
-diff --git a/lib/types.nix b/lib/types.nix
-index f406cb9204b7..e86f6d364761 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -302,6 +302,30 @@ rec {
-       functor = (defaultFunctor name) // { wrapped = elemType; };
-     };
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 79d90670fb53..c8340ff7f157 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -186,6 +186,15 @@ checkConfigError 'The option .* defined in .* does not exist' config.enable ./di
+ # Check that imports can depend on derivations
+ checkConfigOutput "true" config.enable ./import-from-store.nix
  
-+    # A version of attrsOf that's lazy in its values at the expense of
-+    # conditional definitions not working properly. E.g. defining a value with
-+    # `foo.attr = mkIf false 10`, then `foo ? attr == true`, whereas with
-+    # attrsOf it would correctly be `false`. Accessing `foo.attr` would throw an
-+    # error that it's not defined. Use only if conditional definitions don't make sense.
-+    lazyAttrsOf = elemType: mkOptionType rec {
-+      name = "lazyAttrsOf";
-+      description = "lazy attribute set of ${elemType.description}s";
-+      check = isAttrs;
-+      merge = loc: defs:
-+        zipAttrsWith (name: defs:
-+          let merged = mergeDefinitions (loc ++ [name]) elemType defs;
-+          # mergedValue will trigger an appropriate error when accessed
-+          in merged.optionalValue.value or elemType.emptyValue.value or merged.mergedValue
-+        )
-+        # Push down position info.
-+        (map (def: mapAttrs (n: v: { inherit (def) file; value = v; }) def.value) defs);
-+      emptyValue = { value = {}; };
-+      getSubOptions = prefix: elemType.getSubOptions (prefix ++ ["<name>"]);
-+      getSubModules = elemType.getSubModules;
-+      substSubModules = m: lazyAttrsOf (elemType.substSubModules m);
-+      functor = (defaultFunctor name) // { wrapped = elemType; };
-+    };
++# Check attrsOf and lazyAttrsOf. Only lazyAttrsOf should be lazy, and only
++# attrsOf should work with conditional definitions
++# In addition, lazyAttrsOf should honor an options emptyValue
++checkConfigError "is not lazy" config.isLazy ./declare-attrsOf.nix ./attrsOf-lazy-check.nix
++checkConfigOutput "true" config.isLazy ./declare-lazyAttrsOf.nix ./attrsOf-lazy-check.nix
++checkConfigOutput "true" config.conditionalWorks ./declare-attrsOf.nix ./attrsOf-conditional-check.nix
++checkConfigOutput "false" config.conditionalWorks ./declare-lazyAttrsOf.nix ./attrsOf-conditional-check.nix
++checkConfigOutput "empty" config.value.foo ./declare-lazyAttrsOf.nix ./attrsOf-conditional-check.nix
 +
-     # List or attribute set of ...
-     loaOf = elemType:
-       let
-diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
-index e4f8396a4bdc..55d9c123e3f1 100644
---- a/nixos/doc/manual/development/option-types.xml
-+++ b/nixos/doc/manual/development/option-types.xml
-@@ -360,6 +360,31 @@
-      </para>
-     </listitem>
-    </varlistentry>
-+   <varlistentry>
-+    <term>
-+     <varname>types.lazyAttrsOf</varname> <replaceable>t</replaceable>
-+    </term>
-+    <listitem>
-+     <para>
-+      An attribute set of where all the values are of
-+      <replaceable>t</replaceable> type. Multiple definitions result in the
-+      joined attribute set. This is the lazy version of <varname>types.attrsOf
-+      </varname>, allowing attributes to depend on each other.
-+      <warning><para>
-+       This version does not fully support conditional definitions! With an
-+       option <varname>foo</varname> of this type and a definition
-+       <literal>foo.attr = lib.mkIf false 10</literal>, evaluating
-+       <literal>foo ? attr</literal> will return <literal>true</literal>
-+       even though it should be false. Accessing the value will then throw
-+       an error. For types <replaceable>t</replaceable> that have an
-+       <literal>emptyValue</literal> defined, that value will be returned
-+       instead of throwing an error. So if the type of <literal>foo.attr</literal>
-+       was <literal>lazyAttrsOf (nullOr int)</literal>, <literal>null</literal>
-+       would be returned instead for the same <literal>mkIf false</literal> definition.
-+      </para></warning>
-+     </para>
-+    </listitem>
-+   </varlistentry>
-    <varlistentry>
-     <term>
-      <varname>types.loaOf</varname> <replaceable>t</replaceable>
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/attrsOf-conditional-check.nix b/lib/tests/modules/attrsOf-conditional-check.nix
+new file mode 100644
+index 000000000000..0f00ebca1559
+--- /dev/null
++++ b/lib/tests/modules/attrsOf-conditional-check.nix
+@@ -0,0 +1,7 @@
++{ lib, config, ... }: {
++  options.conditionalWorks = lib.mkOption {
++    default = ! config.value ? foo;
++  };
++
++  config.value.foo = lib.mkIf false "should not be defined";
++}
+diff --git a/lib/tests/modules/attrsOf-lazy-check.nix b/lib/tests/modules/attrsOf-lazy-check.nix
+new file mode 100644
+index 000000000000..ec5b418b15aa
+--- /dev/null
++++ b/lib/tests/modules/attrsOf-lazy-check.nix
+@@ -0,0 +1,7 @@
++{ lib, config, ... }: {
++  options.isLazy = lib.mkOption {
++    default = ! config.value ? foo;
++  };
++
++  config.value.bar = throw "is not lazy";
++}
+diff --git a/lib/tests/modules/declare-attrsOf.nix b/lib/tests/modules/declare-attrsOf.nix
+new file mode 100644
+index 000000000000..b3999de7e5fb
+--- /dev/null
++++ b/lib/tests/modules/declare-attrsOf.nix
+@@ -0,0 +1,6 @@
++{ lib, ... }: {
++  options.value = lib.mkOption {
++    type = lib.types.attrsOf lib.types.str;
++    default = {};
++  };
++}
+diff --git a/lib/tests/modules/declare-lazyAttrsOf.nix b/lib/tests/modules/declare-lazyAttrsOf.nix
+new file mode 100644
+index 000000000000..1d9fec25f908
+--- /dev/null
++++ b/lib/tests/modules/declare-lazyAttrsOf.nix
+@@ -0,0 +1,6 @@
++{ lib, ... }: {
++  options.value = lib.mkOption {
++    type = lib.types.lazyAttrsOf (lib.types.str // { emptyValue.value = "empty"; });
++    default = {};
++  };
++}
