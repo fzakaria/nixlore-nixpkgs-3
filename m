@@ -1,20 +1,19 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytorchWithCuda does not install with CUDA
-Date: Mon, 30 Sep 2019 14:07:47 +0000
-Message-ID: <69424.c536577999@nixpkgs.nixlore.dev>
-In-Reply-To: <69424@nixpkgs.nixlore.dev>
-References: <69424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkRemovedOptionModule: assert on removed options
+Date: Mon, 30 Sep 2019 14:39:32 +0000
+Message-ID: <69419.r295024495@nixpkgs.nixlore.dev>
+In-Reply-To: <69419@nixpkgs.nixlore.dev>
+References: <69419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69424#issuecomment-536577999
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69419#pullrequestreview-295024495
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to build using the definition on master, no change (CUDA not available during the test, no GPU capabilities when using pytorch) even though it was supposedly fixed in #60002.
+Approved.
 
-Steps were:
-1. `git clone https://github.com/NixOS/nixpkgs`
-2. `cd nixpkgs`
-3. `nix-build --verbose -A python37Packages.pytorchWithCuda`
+Looking good, tested and it works
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
