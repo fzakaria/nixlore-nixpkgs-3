@@ -1,30 +1,55 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.validators: 0.13.0 -> 0.14.0
-Date: Mon, 30 Sep 2019 02:27:30 +0000
-Message-ID: <69920.r294727489@nixpkgs.nixlore.dev>
-In-Reply-To: <69920@nixpkgs.nixlore.dev>
-References: <69920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zeek: 2.5.5 -> 3.0.0
+Date: Mon, 30 Sep 2019 02:36:24 +0000
+Message-ID: <70046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69920#pullrequestreview-294727489
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70046
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`nix-review` passes on NixOS (python3Packages.starfish is broken on master)
+superseeds and closes https://github.com/NixOS/nixpkgs/pull/62695
 
-```
-[3 built (1 failed), 10 copied (92.2 MiB), 28.3 MiB DL]
-error: build of '/nix/store/0lx9d4rdw6k5s9rypj5qn5fz78y6xqai-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/69920
-1 package failed to build:
-python37Packages.starfish
+---
+feedback from @tobim in #62695:
+>Add caf to buildInputs and "-DCAF_ROOT_DIR=${caf}" to cmakeFlags, otherwise the internal version will be used adding unnecessary compilation time.
 
-2 package were build:
-python27Packages.validators python37Packages.validators
-```
+unfortunately, I can't get it to built with the `caf` from nixpkgs
+> Add rocksdb to buildInputs to enable brokers store module.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+done
+> The broker python bindings require the ipaddress module which was introduced in python-3.3, so the python parameter should be switched to python3.
+
+Not necessary, python2 users can still install python-ipaddress from pypi
+>It would be nice to have a toPythonModule entry in pythonPackages.nix, otherwise the module will be hidden from users.
+
+Since I'm not familiar with the toPythonModule behavior, I’m going to tackle this later
+>The geoip dependency can be replaced with libmaxminddb, this also enables a requirement for ncurses in one of the tests.
+
+done
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tobim, I'd appreciate it you could review this PR
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70046
+base-commit: 50675916d11a7f2155acb05151c78d5f06f6bb6f
