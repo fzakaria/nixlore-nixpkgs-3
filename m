@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.james-yu.latex-workshop: init at 8.2.0
-Date: Mon, 30 Sep 2019 13:53:03 +0000
-Message-ID: <69816.c536571076@nixpkgs.nixlore.dev>
-In-Reply-To: <69816@nixpkgs.nixlore.dev>
-References: <69816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openiscsi: 2.0.877 -> 2.0.878
+Date: Mon, 30 Sep 2019 13:53:35 +0000
+Message-ID: <69720.r294990524@nixpkgs.nixlore.dev>
+In-Reply-To: <69720@nixpkgs.nixlore.dev>
+References: <69720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69816#issuecomment-536571076
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69720#pullrequestreview-294990524
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also, it looks like you have commits from your other 2 PRs in here
+Approved.
+
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
