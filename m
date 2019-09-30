@@ -1,37 +1,41 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exim: 4.92.2 -> 4.92.3
-Date: Mon, 30 Sep 2019 17:07:42 +0000
-Message-ID: <70071.patch.aaa1ba37002d@nixpkgs.nixlore.dev>
-In-Reply-To: <70071@nixpkgs.nixlore.dev>
-References: <70071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.03] [security] exim: 4.92.2 -> 4.92.3
+Date: Mon, 30 Sep 2019 17:09:58 +0000
+Message-ID: <70072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70071/commits/aaa1ba37002d68c807b6464d1afd68fa390aabbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70072
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-security update: CVE-2019-16928
----
- pkgs/servers/mail/exim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
-index 96c8ad4a383e..dd4d1850b596 100644
---- a/pkgs/servers/mail/exim/default.nix
-+++ b/pkgs/servers/mail/exim/default.nix
-@@ -7,11 +7,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "exim-4.92.2";
-+  name = "exim-4.92.3";
- 
-   src = fetchurl {
-     url = "https://ftp.exim.org/pub/exim/exim4/${name}.tar.xz";
--    sha256 = "0m56jsh2fzvwj4rdpcc3pkd5vsi40cjrpzalis7l1zq33m4axmq1";
-+    sha256 = "1zfj4zblv5881qxpzkrg3f6a96pbcq270s9p6p1w85lfxjsknif4";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Backport of https://github.com/NixOS/nixpkgs/pull/70071 for 19.03
+
+security update: CVE-2019-16928
+
+Related to https://github.com/NixOS/nixpkgs/issues/69811
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @4z3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70072
+base-commit: 6420e2649fa9e267481fb78e602022dab9d1dcd1
