@@ -1,17 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.supervisor: 3.3.5 -> 4.0.4
-Date: Mon, 30 Sep 2019 12:44:52 +0000
-Message-ID: <70019.c536544287@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2019 12:45:10 +0000
+Message-ID: <70019.c536544392@nixpkgs.nixlore.dev>
 In-Reply-To: <70019@nixpkgs.nixlore.dev>
 References: <70019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70019#issuecomment-536544287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70019#issuecomment-536544392
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mhm. I could build this locally:
-
-@GrahamcOfBorg build pythonPackages.supervisor
+@GrahamcOfBorg build python3Packages.supervisor
