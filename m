@@ -1,38 +1,37 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.pcov: init at 1.0.6
-Date: Mon, 30 Sep 2019 16:11:23 +0000
-Message-ID: <70068.patch.734f89efd404@nixpkgs.nixlore.dev>
-In-Reply-To: <70068@nixpkgs.nixlore.dev>
-References: <70068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.psalm: init at 3.5.3
+Date: Mon, 30 Sep 2019 16:19:17 +0000
+Message-ID: <70069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70068/commits/734f89efd40424b73970a3f3d0a23ae66fe2720a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70069
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+##### Motivation for this change
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index b215a4c19860..8d5f71e7ccf6 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -245,6 +245,15 @@ let
-     '';
-   };
- 
-+  pcov = buildPecl {
-+    version = "1.0.6";
-+    pname = "pcov";
-+
-+    sha256 = "1psfwscrc025z8mziq69pcx60k4fbkqa5g2ia8lplb94mmarj0v1";
-+
-+    buildInputs = [ (if isPhp73 then pkgs.pcre2 else pkgs.pcre) ];
-+  };
-+
-   pcs = buildPecl {
-     version = "1.3.3";
-     pname = "pcs";
+It's a well known alternative to already packaged phpstan. 
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70069
+base-commit: 98ddcfe794b28a1fa89d544f9efa3783b7835a0f
