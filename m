@@ -1,27 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmapshack: 1.13.1 -> 1.13.2
-Date: Mon, 30 Sep 2019 12:55:44 +0000
-Message-ID: <68609.rc329560497@nixpkgs.nixlore.dev>
-In-Reply-To: <68609.patch.89895a609f22@nixpkgs.nixlore.dev>
-References: <68609@nixpkgs.nixlore.dev> <68609.patch.89895a609f22@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.34
+Date: Mon, 30 Sep 2019 13:44:40 +0000
+Message-ID: <68608.rc329584384@nixpkgs.nixlore.dev>
+In-Reply-To: <68608@nixpkgs.nixlore.dev>
+References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68609#discussion_r329560497
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#discussion_r329584384
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qmapshack/default.nix b/pkgs/applications/misc/qmapshack/default.nix
-> @@ -1,12 +1,15 @@
+> diff --git a/pkgs/desktops/gnome-3/core/mutter/0001-build-use-get_pkgconfig_variable-for-sysprof-dbusdir.patch b/pkgs/desktops/gnome-3/core/mutter/0001-build-use-get_pkgconfig_variable-for-sysprof-dbusdir.patch
+> @@ -0,0 +1,25 @@
 > [...]
->  
-> -  src = fetchurl {
-> -    url = "https://bitbucket.org/maproom/qmapshack/downloads/${pname}-${version}.tar.gz";
-> -    sha256 = "15x1b2q0hr1vx006f9hjc4cvfjvxvfdwybw32qvczdyc3crq0mc9";
-> +  src = fetchFromGitHub {
-> +    owner = "Maproom";
-> +    repo = pname;
-> +    rev = "763cfc149566325cce9e4690cb7b5f986048f86a";
+> +--- a/src/meson.build
+> ++++ b/src/meson.build
+> +@@ -710,7 +710,7 @@ if have_profiler
+> +     'backends/meta-profiler.h',
+> +   ]
+> +
+> +-  dbus_interfaces_dir = join_paths(datadir, 'dbus-1', 'interfaces')
+> ++  dbus_interfaces_dir = join_paths(sysprof_dep.get_pkgconfig_variable('prefix'), 'share', 'dbus-1', 'interfaces')
 
-We can't use `V_${version}` here with this release, see https://github.com/Maproom/qmapshack/issues/3.
+Switched to 'share' in case we set `datadir` in the future.
