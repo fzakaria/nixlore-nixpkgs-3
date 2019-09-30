@@ -1,36 +1,35 @@
-From: "shahrukh330" <shahrukh330@users.noreply.github.com>
+From: "Shahrukh Khan" <shahrukh@Shahrukhs-MacBook-Pro.local>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.qds_sdk: init at 1.12.0
-Date: Mon, 30 Sep 2019 12:57:03 +0000
-Message-ID: <70055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add shahrukh330
+Date: Mon, 30 Sep 2019 12:57:04 +0000
+Message-ID: <70055.patch.e082fe47b7fe@nixpkgs.nixlore.dev>
+In-Reply-To: <70055@nixpkgs.nixlore.dev>
+References: <70055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70055/commits/e082fe47b7fea832de1d490f22f09bd709951cc1
 X-GitHub-Login: shahrukh330
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add Qubole Data Service Python SDK to nixpkgs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @kalbasit
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70055
-base-commit: 8613b37f132bdd1614b8db47a230d50bdc6e5728
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5f4912daa684..43202425654c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5807,6 +5807,12 @@
+     githubId = 1151264;
+     name = "Sebastian Graf";
+   };
++  shahrukh330 = {
++    email = "shahrukh330@gmail.com";
++    github = "shahrukh330";
++    githubId = 1588288;
++    name = "Shahrukh Khan";
++  };
+   shanemikel = {
+     email = "shanemikel1@gmail.com";
+     github = "shanemikel";
