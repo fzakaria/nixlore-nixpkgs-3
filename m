@@ -1,19 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qgis: 3.8.0 -> 3.8.3
-Date: Mon, 30 Sep 2019 15:54:38 +0000
-Message-ID: <68375.c536627578@nixpkgs.nixlore.dev>
-In-Reply-To: <68375@nixpkgs.nixlore.dev>
-References: <68375@nixpkgs.nixlore.dev>
+Subject: Re: `quicklisp-to-nix` fails on the `cffi` module
+Date: Mon, 30 Sep 2019 16:27:53 +0000
+Message-ID: <68384.c536641286@nixpkgs.nixlore.dev>
+In-Reply-To: <68384@nixpkgs.nixlore.dev>
+References: <68384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68375#issuecomment-536627578
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68384#issuecomment-536641286
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg rebased, and done.
-
-I am rebuilding qgis at the moment.
-
-Do you think it can be backported to `release-19.09` ? Having a up to date qgis there would be great.
+OK, this should not be possible and the workaround I have just pushed should not be able to ever have any effect… But seems to work around the issue
