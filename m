@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.kconfiglib: 10.36.0 -> 12.12.1
-Date: Mon, 30 Sep 2019 00:21:58 +0000
-Message-ID: <69857.c536356636@nixpkgs.nixlore.dev>
-In-Reply-To: <69857@nixpkgs.nixlore.dev>
-References: <69857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnomeExtensions.drop-down-terminal: init at v24
+Date: Mon, 30 Sep 2019 00:22:02 +0000
+Message-ID: <69834.c536356642@nixpkgs.nixlore.dev>
+In-Reply-To: <69834@nixpkgs.nixlore.dev>
+References: <69834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69857#issuecomment-536356636
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69834#issuecomment-536356642
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.kconfiglib python37Packages.kconfiglib
+@ericdallo It appears you're trying to merge this into `release-19.03` and all contributions should go to `master` first. You probably want this in the current stable release, so we can backport it after it's merged to `master`.
