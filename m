@@ -1,15 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix certain desktop managers building together
-Date: Mon, 30 Sep 2019 00:19:47 +0000
-Message-ID: <70041.c536356428@nixpkgs.nixlore.dev>
-In-Reply-To: <70041@nixpkgs.nixlore.dev>
-References: <70041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnomeExtensions.drop-down-terminal: init at v24
+Date: Mon, 30 Sep 2019 00:21:10 +0000
+Message-ID: <69834.c536356572@nixpkgs.nixlore.dev>
+In-Reply-To: <69834@nixpkgs.nixlore.dev>
+References: <69834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70041#issuecomment-536356428
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69834#issuecomment-536356572
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be a good idea to have a test that makes sure certain desktop combinations can be built together. I didn't notice this because I wasn't testing that.
+Finally worked!
+Thank you for the incredible help and teach @hedning :)
