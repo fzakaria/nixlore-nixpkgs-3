@@ -1,31 +1,26 @@
-From: "Anton-Latukha" <anton.latukha@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] djvulibre: add {lib, man} outputs
-Date: Sun, 29 Sep 2019 23:58:42 +0000
-Message-ID: <70040.patch.66a80e64fc63@nixpkgs.nixlore.dev>
-In-Reply-To: <70040@nixpkgs.nixlore.dev>
-References: <70040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pydns: 3.2.0 -> 3.2.1
+Date: Mon, 30 Sep 2019 00:12:12 +0000
+Message-ID: <69859.r294711529@nixpkgs.nixlore.dev>
+In-Reply-To: <69859@nixpkgs.nixlore.dev>
+References: <69859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70040/commits/66a80e64fc63f16c782f0916c56d38bac6373f35
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69859#pullrequestreview-294711529
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dj/djvulibre/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/dj/djvulibre/package.nix b/pkgs/by-name/dj/djvulibre/package.nix
-index 584ede1831fb..5884c5ebecf9 100644
---- a/pkgs/by-name/dj/djvulibre/package.nix
-+++ b/pkgs/by-name/dj/djvulibre/package.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1p1fiygq9ny8aimwc4vxwjc6k9ykgdsq1sq06slfbzalfvm0kl7w";
-   };
- 
--  outputs = [ "bin" "dev" "out" ];
-+  outputs = [ "bin" "out" "dev" "lib" "man" ];
- 
-   strictDeps = true;
-   nativeBuildInputs = [
+`nix-review` passes on NixOS
+
+```
+[5 built, 2 copied (0.1 MiB), 0.1 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/69859
+3 package were build:
+pypolicyd-spf python37Packages.pydns python37Packages.pyspf
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
