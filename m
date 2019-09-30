@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Vulnerability roundup 76: binutils-2.31.1: 8 advisories
-Date: Mon, 30 Sep 2019 20:06:51 +0000
-Message-ID: <70081@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2019 20:09:52 +0000
+Message-ID: <70082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70082
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 Scanned versions: nixos-19.09: e34ac949d1b. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70081
+GitHub: https://github.com/NixOS/nixpkgs/issues/70082
