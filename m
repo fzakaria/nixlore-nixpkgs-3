@@ -1,42 +1,46 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.supervisor: fix tests
-Date: Mon, 30 Sep 2019 17:20:32 +0000
-Message-ID: <70073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.supervisor: fix tests
+Date: Mon, 30 Sep 2019 17:20:33 +0000
+Message-ID: <70073.patch.5d761d985b10@nixpkgs.nixlore.dev>
+In-Reply-To: <70073@nixpkgs.nixlore.dev>
+References: <70073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70073/commits/5d761d985b1032212b3c4c18820cc67236059b68
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-was able to build the package fine at home, but was brought up on #70019 and in hydra that it has some issues. Was able to reproduce the issue at work, and it seems using pytest as the test runner fixes the issue.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Taneb (brought up build issue originally)
-```
-[2 built, 1 copied (0.2 MiB), 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/70073
-2 package were build:
-python27Packages.supervisor python37Packages.supervisor
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70073
-base-commit: 2f43ae44c518e3901fb105213ba70235041504a6
+ .../development/python-modules/supervisor/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
+index e7bbb57cedcc..18ab5bca7ea9 100644
+--- a/pkgs/development/python-modules/supervisor/default.nix
++++ b/pkgs/development/python-modules/supervisor/default.nix
+@@ -1,6 +1,7 @@
+-{ lib, buildPythonPackage, isPy3k, fetchPypi
++{ stdenv, lib, buildPythonPackage, isPy3k, fetchPypi
+ , mock
+ , meld3
++, pytest
+ , setuptools
+ }:
+ 
+@@ -13,7 +14,13 @@ buildPythonPackage rec {
+     sha256 = "02pindhq84hb9a7ykyaqw8i2iqb21h69lpmclyqh7fm1446rji4n";
+   };
+ 
+-  checkInputs = [ mock ];
++  # wants to write to /tmp/foo which is likely already owned by another
++  # nixbld user on hydra
++  doCheck = !stdenv.isDarwin;
++  checkInputs = [ mock pytest ];
++  checkPhase = ''
++    pytest
++  '';
+ 
+   propagatedBuildInputs = [ meld3 setuptools ];
+ 
