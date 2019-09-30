@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Mon, 30 Sep 2019 17:43:58 +0000
-Message-ID: <68608.c536670991@nixpkgs.nixlore.dev>
-In-Reply-To: <68608@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnvim: init at 0.1.5
+Date: Mon, 30 Sep 2019 17:57:17 +0000
+Message-ID: <69020.c536677009@nixpkgs.nixlore.dev>
+In-Reply-To: <69020@nixpkgs.nixlore.dev>
+References: <69020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-536670991
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69020#issuecomment-536677009
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-squashed the glib patch, lets handle a potential move to having all binaries in `glib.bin` later.
+Good catch! It also made me realize that the `.desktop` in the wrapper was still pointing to the unwrapped binary. Gnvim works even better for me now, with all the good pretty colors!
