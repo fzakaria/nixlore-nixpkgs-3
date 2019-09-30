@@ -1,15 +1,28 @@
-From: "jedossa" <jedossa@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotty: 0.14.0-RC1 -> 0.19.0-RC1
-Date: Mon, 30 Sep 2019 16:28:32 +0000
-Message-ID: <70037.c536641546@nixpkgs.nixlore.dev>
-In-Reply-To: <70037@nixpkgs.nixlore.dev>
-References: <70037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pyftdi: 0.29.4 -> 0.30.0
+Date: Mon, 30 Sep 2019 17:10:38 +0000
+Message-ID: <69856.r295123081@nixpkgs.nixlore.dev>
+In-Reply-To: <69856@nixpkgs.nixlore.dev>
+References: <69856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70037#issuecomment-536641546
-X-GitHub-Login: jedossa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69856#pullrequestreview-295123081
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@karolchmist it makes sense, setting to `dotty- 0.18.1`.
+Approved.
+
+`nix-review` passes on NixOS
+builds on darwin and linux
+executable seems to work
+
+```
+[3 built, 46 copied (124.8 MiB), 25.6 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/69856
+1 package were build:
+python37Packages.pyftdi
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
