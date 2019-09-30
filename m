@@ -1,33 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matcha: 2019-09-23 -> 2019-09-30
-Date: Mon, 30 Sep 2019 10:02:06 +0000
-Message-ID: <70051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matcha: 2019-09-23 -> 2019-09-30
+Date: Mon, 30 Sep 2019 10:02:07 +0000
+Message-ID: <70051.patch.9fa1b3bc8206@nixpkgs.nixlore.dev>
+In-Reply-To: <70051@nixpkgs.nixlore.dev>
+References: <70051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70051/commits/9fa1b3bc8206240c941aec7e93691e4e93f99a2e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2019-09-30](https://github.com/vinceliuice/matcha/releases/tag/2019-09-30)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70051
-base-commit: b443d2cd66588cb639a509e97db844259374c9b6
+ pkgs/data/themes/matcha/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
+index b9de3743dafd..b5882eb98d0b 100644
+--- a/pkgs/data/themes/matcha/default.nix
++++ b/pkgs/data/themes/matcha/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "matcha";
+-  version = "2019-09-23";
++  version = "2019-09-30";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0fx6ksv9yb16drhx1sn4nq6jha36gha3cxnr1fjhj8dgarjqrg9k";
++    rev = version;
++    sha256 = "1zp8s2hr33lpdyc4nihfmsc728672fa2dcji4xk6dv6b64cp1xyx";
+   };
+ 
+   buildInputs = [ gdk-pixbuf librsvg ];
