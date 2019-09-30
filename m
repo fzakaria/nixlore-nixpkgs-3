@@ -1,36 +1,40 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apparmor: 2.13.1 -> 2.13.3
-Date: Mon, 30 Sep 2019 00:48:08 +0000
-Message-ID: <70043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apparmor: 2.13.1 -> 2.13.3
+Date: Mon, 30 Sep 2019 00:48:09 +0000
+Message-ID: <70043.patch.751cb474bd81@nixpkgs.nixlore.dev>
+In-Reply-To: <70043@nixpkgs.nixlore.dev>
+References: <70043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70043/commits/751cb474bd81ab132063751d2af6f1efc8e5179d
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The 2.13.3 maintenance release was made on June 18th. The release notes can be found [here](https://gitlab.com/apparmor/apparmor/wikis/Release_Notes_2.13.3).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @phreedom @thoughtpolice @joachifm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70043
-base-commit: 3381d980c2e147c1bd640c47b44906496def9204
+ pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+index 06c37d00d5e7..658c84412763 100644
+--- a/pkgs/os-specific/linux/apparmor/default.nix
++++ b/pkgs/os-specific/linux/apparmor/default.nix
+@@ -14,7 +14,7 @@
+ 
+ let
+   apparmor-series = "2.13";
+-  apparmor-patchver = "1";
++  apparmor-patchver = "3";
+   apparmor-version = apparmor-series + "." + apparmor-patchver;
+ 
+   apparmor-meta = component: with stdenv.lib; {
+@@ -27,7 +27,7 @@ let
+ 
+   apparmor-sources = fetchurl {
+     url = "https://launchpad.net/apparmor/${apparmor-series}/${apparmor-version}/+download/apparmor-${apparmor-version}.tar.gz";
+-    sha256 = "7a060d94c275e59f96bacd1da150e6fee2c9152a85bf57800109d07d51ef8afb";
++    sha256 = "0fbnk9fzjsffwcijsv2wwykmybvfdckpqk99qlib3kb89him6w16";
+   };
+ 
+   prePatchCommon = ''
