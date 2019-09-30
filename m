@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hasmail: init at 2019-08-24
-Date: Mon, 30 Sep 2019 12:41:25 +0000
-Message-ID: <69866.rc329554194@nixpkgs.nixlore.dev>
-In-Reply-To: <69866.rc329506023@nixpkgs.nixlore.dev>
-References: <69866@nixpkgs.nixlore.dev> <69866.rc329506023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivan: 056 -> 057
+Date: Mon, 30 Sep 2019 12:42:53 +0000
+Message-ID: <69871.c536543553@nixpkgs.nixlore.dev>
+In-Reply-To: <69871@nixpkgs.nixlore.dev>
+References: <69871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69866#discussion_r329554194
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69871#issuecomment-536543553
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/hasmail/default.nix b/pkgs/applications/networking/mailreaders/hasmail/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    rev = "eb52536d26815383bfe5990cd5ace8bb9d036c8d";
-> +    sha256 = "1p6kwa5xk1mb1fkkxz1b5rcyp5kb4zc8nfif1gk6fab6wbdj9ia1";
-> +  };
-> +
-> +  modSha256 = "0z3asz7v1izg81f9xifx9s2sp5hly173hajsn9idi3bkv0h78is2";
-> +
-> +  buildInputs = [
-> +    pkgconfig
-
-:+1:
+@mmahut Thanks! :alien:
