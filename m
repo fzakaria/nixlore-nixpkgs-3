@@ -1,42 +1,58 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/system-environment: fix variable substitution
-Date: Mon, 30 Sep 2019 20:23:42 +0000
-Message-ID: <70137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/system-environment: replace env vars in values of variables too
+Date: Mon, 30 Sep 2019 20:23:43 +0000
+Message-ID: <70137.patch.9d61ddaf8227@nixpkgs.nixlore.dev>
+In-Reply-To: <70137@nixpkgs.nixlore.dev>
+References: <70137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137/commits/9d61ddaf822798d0e02092e471060b5ba672f2ab
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There were two issues:
-- Variables weren't being replaced in the *values* of variables, only in the *profiles*.
-- `HOME` isn't a `PAM_ITEM` so we need to use `${HOME}`.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/69316.
-
-Someone other than me should also test this!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace
-
+We were only replacing them in the profiles. We also need to do this in
+the values of variables, including both the session-relative variables
+and the non-session-relative variables.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70137
-base-commit: 5ddf3512bacbd139f9caba6c232f51069d64e650
+ nixos/modules/config/system-environment.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
+index 792d1dbb38f6..e934e79e7e8e 100644
+--- a/nixos/modules/config/system-environment.nix
++++ b/nixos/modules/config/system-environment.nix
+@@ -8,11 +8,6 @@ let
+ 
+   cfg = config.environment;
+ 
+-  pamProfiles =
+-    map
+-      (replaceStrings ["$HOME" "$USER"] ["@{HOME}" "@{PAM_USER}"])
+-      cfg.profiles;
+-
+ in
+ 
+ {
+@@ -75,13 +70,18 @@ in
+       let
+         suffixedVariables =
+           flip mapAttrs cfg.profileRelativeSessionVariables (envVar: suffixes:
+-            flip concatMap pamProfiles (profile:
++            flip concatMap cfg.profiles (profile:
+               map (suffix: "${profile}${suffix}") suffixes
+             )
+           );
+ 
++        # We're trying to use the same syntax for PAM variables and env variables.
++        # That means we need to map the env variables that people might use to their
++        # equivalent PAM variable.
++        replaceEnvVars = replaceStrings ["$HOME" "$USER"] ["@{HOME}" "@{PAM_USER}"]
++
+         pamVariable = n: v:
+-          ''${n}   DEFAULT="${concatStringsSep ":" (toList v)}"'';
++          ''${n}   DEFAULT="${concatStringsSep ":" (map replaceEnvVars (toList v))}"'';
+ 
+         pamVariables =
+           concatStringsSep "\n"
