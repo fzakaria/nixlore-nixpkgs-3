@@ -1,68 +1,38 @@
-From: "Andreas Brenk" <mail@andreasbrenk.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sshguard: use nftables backend if enabled
-Date: Mon, 30 Sep 2019 18:49:45 +0000
-Message-ID: <70078.patch.baf6113b76e8@nixpkgs.nixlore.dev>
-In-Reply-To: <70078@nixpkgs.nixlore.dev>
-References: <70078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jackett: 0.11.687 -> 0.11.751
+Date: Mon, 30 Sep 2019 18:51:05 +0000
+Message-ID: <70079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70078/commits/baf6113b76e8f0e4f14b8accf83f3b52f7b522e1
-X-GitHub-Login: abrenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70079
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current module assumes use of iptables and breaks if nftables is
-used instead.
+###### Motivation for this change
+Latest stable release of jackett.
+Fix ygg and others.
 
-This change configures the correct backend based on the
-config.networking.nftables.enable setting.
+I use this version on my server.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @edwtjo @nyanloutre
+
 ---
- nixos/modules/services/security/sshguard.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/security/sshguard.nix b/nixos/modules/services/security/sshguard.nix
-index 4a174564dd2c..e7a9cefdef30 100644
---- a/nixos/modules/services/security/sshguard.nix
-+++ b/nixos/modules/services/security/sshguard.nix
-@@ -92,8 +92,11 @@ in {
-         "-o cat"
-         "-n1"
-       ] ++ (map (name: "-t ${escapeShellArg name}") cfg.services));
-+      backend = if config.networking.nftables.enable
-+        then "sshg-fw-nft-sets"
-+        else "sshg-fw-ipset";
-     in ''
--      BACKEND="${pkgs.sshguard}/libexec/sshg-fw-ipset"
-+      BACKEND="${pkgs.sshguard}/libexec/${backend}"
-       LOGREADER="LANG=C ${pkgs.systemd}/bin/journalctl ${args}"
-     '';
- 
-@@ -104,7 +107,9 @@ in {
-       after = [ "network.target" ];
-       partOf = optional config.networking.firewall.enable "firewall.service";
- 
--      path = with pkgs; [ iptables ipset iproute systemd ];
-+      path = with pkgs; if config.networking.nftables.enable
-+        then [ nftables iproute systemd ]
-+        else [ iptables ipset iproute systemd ];
- 
-       # The sshguard ipsets must exist before we invoke
-       # iptables. sshguard creates the ipsets after startup if
-@@ -112,14 +117,14 @@ in {
-       # the iptables rules because postStart races with the creation
-       # of the ipsets. So instead, we create both the ipsets and
-       # firewall rules before sshguard starts.
--      preStart = ''
-+      preStart = optionalString config.networking.firewall.enable ''
-         ${pkgs.ipset}/bin/ipset -quiet create -exist sshguard4 hash:net family inet
-         ${pkgs.ipset}/bin/ipset -quiet create -exist sshguard6 hash:net family inet6
-         ${pkgs.iptables}/bin/iptables  -I INPUT -m set --match-set sshguard4 src -j DROP
-         ${pkgs.iptables}/bin/ip6tables -I INPUT -m set --match-set sshguard6 src -j DROP
-       '';
- 
--      postStop = ''
-+      postStop = optionalString config.networking.firewall.enable ''
-         ${pkgs.iptables}/bin/iptables  -D INPUT -m set --match-set sshguard4 src -j DROP
-         ${pkgs.iptables}/bin/ip6tables -D INPUT -m set --match-set sshguard6 src -j DROP
-         ${pkgs.ipset}/bin/ipset -quiet destroy sshguard4
+GitHub: https://github.com/NixOS/nixpkgs/pull/70079
+base-commit: 7fd270e283d3ed13ca16a64d3fc7e2fad6a5d4bc
