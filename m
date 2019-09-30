@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kwallet-pam: wrap pam_kwallet_init
-Date: Mon, 30 Sep 2019 21:45:37 +0000
-Message-ID: <70140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kwallet-pam: wrap pam_kwallet_init
+Date: Mon, 30 Sep 2019 21:45:38 +0000
+Message-ID: <70140.patch.a296cc254f68@nixpkgs.nixlore.dev>
+In-Reply-To: <70140@nixpkgs.nixlore.dev>
+References: <70140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70140/commits/a296cc254f6845dccb05402eb8f7ce5c9ca172ac
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,20 @@ This needs a compatible env as kwalletd daemon. Need to wrap it to
 correct this.
 
 Fixes #68316
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70140
-base-commit: 16e3408c0e93934ef6e47808905fd08909f41a67
+ pkgs/desktops/plasma-5/kwallet-pam.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/desktops/plasma-5/kwallet-pam.nix b/pkgs/desktops/plasma-5/kwallet-pam.nix
+index b4fd032cf1f7..7ddd6e2abb77 100644
+--- a/pkgs/desktops/plasma-5/kwallet-pam.nix
++++ b/pkgs/desktops/plasma-5/kwallet-pam.nix
+@@ -7,4 +7,8 @@ mkDerivation {
+   postPatch = ''
+     sed -i pam_kwallet_init -e "s|socat|${lib.getBin socat}/bin/socat|"
+   '';
++  postFixup = ''
++    wrapQtApp $out/libexec/pam_kwallet_init
++  '';
++  dontWrapQtApps = true;
+ }
