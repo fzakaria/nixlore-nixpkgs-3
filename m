@@ -1,15 +1,27 @@
-From: "gyroninja" <gyroninja@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opensubdiv fails to build with cudaSupport
-Date: Mon, 30 Sep 2019 02:49:24 +0000
-Message-ID: <69228.closed.1569811764@nixpkgs.nixlore.dev>
-In-Reply-To: <69228@nixpkgs.nixlore.dev>
-References: <69228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: pick more upstream tmpfiles confs
+Date: Mon, 30 Sep 2019 08:40:15 +0000
+Message-ID: <69295.rc329465319@nixpkgs.nixlore.dev>
+In-Reply-To: <69295.rc327678407@nixpkgs.nixlore.dev>
+References: <69295@nixpkgs.nixlore.dev> <69295.rc327678407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69228
-X-GitHub-Login: gyroninja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69295#discussion_r329465319
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -858,7 +858,12 @@ in
+> [...]
+>        "sysctl.d/50-default.conf".source = "${systemd}/example/sysctl.d/50-default.conf";
+>  
+> +      "tmpfiles.d/journal-nocow.conf".source = "${systemd}/example/tmpfiles.d/journal-nocow.conf";
+> +      "tmpfiles.d/static-nodes-permissions.conf".source = "${systemd}/example/tmpfiles.d/static-nodes-permissions.conf";
+>        "tmpfiles.d/systemd.conf".source = "${systemd}/example/tmpfiles.d/systemd.conf";
+> +      "tmpfiles.d/systemd-nspawn.conf".source = "${systemd}/example/tmpfiles.d/system-nspawn.conf";
+> +      "tmpfiles.d/systemd-tmp.conf".source = "${systemd}/example/tmpfiles.d/system-tmp.conf";
+> +      "tmpfiles.d/var.conf".source = "${systemd}/example/tmpfiles.d/var.conf";
+
+That is a great idea @flokli . Lets open a new issue for that?
