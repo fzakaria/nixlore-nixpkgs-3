@@ -1,20 +1,15 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
-Date: Mon, 30 Sep 2019 07:42:51 +0000
-Message-ID: <67187.c536443514@nixpkgs.nixlore.dev>
-In-Reply-To: <67187@nixpkgs.nixlore.dev>
-References: <67187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: add verifyCargoDeps option
+Date: Mon, 30 Sep 2019 17:10:24 +0000
+Message-ID: <67387.c536657863@nixpkgs.nixlore.dev>
+In-Reply-To: <67387@nixpkgs.nixlore.dev>
+References: <67387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#issuecomment-536443514
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67387#issuecomment-536657863
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, one additional thought. By default, TileDB uses Intel TBB for parallelism. It may be worth testing with TBB disabled by adding `cmakeFlags = [ "-DTILEDB_TBB=OFF" ];` to the build expression.
-
-hi @ihnorton ,
-
-tiledb Tests are still failing even after `cmakeFlags = [ "-DTILEDB_TBB=OFF" ];`
-Thanks.
+thanks for calling me out on the docs. Added those and did a quick rebase.
