@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.vim-fetch: init at 2019-04-03
-Date: Tue, 01 Oct 2019 16:55:55 +0000
-Message-ID: <70181.c537127942@nixpkgs.nixlore.dev>
-In-Reply-To: <70181@nixpkgs.nixlore.dev>
-References: <70181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add armv7a-linux to doubles.nix
+Date: Tue, 01 Oct 2019 16:58:13 +0000
+Message-ID: <70195.r295750171@nixpkgs.nixlore.dev>
+In-Reply-To: <70195@nixpkgs.nixlore.dev>
+References: <70195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70181#issuecomment-537127942
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70195#pullrequestreview-295750171
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind closing this, and adding vim-fetch to #70184
+Approved.
+
+Reviewed-by: nbp <nbp@users.noreply.github.com>
