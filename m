@@ -1,48 +1,24 @@
-From: "John Mercier" <moaxcp@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micronaut 1.2.1 -> 1.2.3
-Date: Tue, 01 Oct 2019 10:10:47 +0000
-Message-ID: <70163.patch.ad2fb2bdbf45@nixpkgs.nixlore.dev>
-In-Reply-To: <70163@nixpkgs.nixlore.dev>
-References: <70163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add lib.kernel
+Date: Tue, 01 Oct 2019 10:21:25 +0000
+Message-ID: <70157.c536971936@nixpkgs.nixlore.dev>
+In-Reply-To: <70157@nixpkgs.nixlore.dev>
+References: <70157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70163/commits/ad2fb2bdbf45f83ebd9ec366b2af7d0de8199deb
-X-GitHub-Login: moaxcp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70157#issuecomment-536971936
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/micronaut/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+IMO, the kernel configuration is not a package-specific operation (rather platform/linux specific). There is already a library to configure the kernel that is used across nixpkgs:
+`system.requiredKernelConfig = with config.lib.kernelConfig; [`
+except it doesn't do anything sensible (the checks are just for show since we don't check the resultiung kenel config anyway).
+My approach just moves the library from `config.lib` to `lib` with the goal of being more powerful:
+- really check the kernel requirements
+- allow packages to specify dependencies withotu the need to configure modules (some packages simply can't run without some kernel configuration, no need to add a module for that).
 
-diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
-index 102f911bf85a..3d5453af807e 100644
---- a/pkgs/development/tools/micronaut/default.nix
-+++ b/pkgs/development/tools/micronaut/default.nix
-@@ -1,21 +1,22 @@
--{ stdenv, fetchzip, jdk, makeWrapper }:
-+{ stdenv, fetchzip, jdk, makeWrapper, installShellFiles }:
- 
- stdenv.mkDerivation rec {
-   pname = "micronaut";
--  version = "1.2.1";
-+  version = "1.2.3";
- 
-   src = fetchzip {
-     url = "https://github.com/micronaut-projects/micronaut-core/releases/download/v${version}/${pname}-${version}.zip";
-     sha256 = "0lfl2hfakpdcfii3a3jr6kws731jamy4fb3dmlnj5ydk0zbnmk6r";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
-   installPhase = ''
-     rm bin/mn.bat
-     cp -r . $out
-     wrapProgram $out/bin/mn \
-       --prefix JAVA_HOME : ${jdk} 
-+    installShellCompletion --bash --name mn.bash bin/mn_completion
-   '';
- 
-   meta = with stdenv.lib; {
+I deal with many types of kernels: out-of-tree kernels, computer-specific configurations, different versions as well as different testing setups (openvswitch/mininet/nixops-libvirtd with virtio  reuquirements), builtin modules in order not to have to build an initramfs.
+
+This is my single biggest complaint about nixos, it's all about reproducibility/dependency management, yet when it comes to the kernel we are not allowed to specify/check dependencies. It doesn't have to be like that. It's reasonibly easy to implement and can be opt-in if there are concerns.
