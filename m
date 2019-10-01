@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Softmaker Office and FreeOffice
-Date: Mon, 30 Sep 2019 15:05:12 +0000
-Message-ID: <67775.c536604759@nixpkgs.nixlore.dev>
-In-Reply-To: <67775@nixpkgs.nixlore.dev>
-References: <67775@nixpkgs.nixlore.dev>
+Subject: Re: mac os x gitkraken support
+Date: Tue, 01 Oct 2019 04:25:21 +0000
+Message-ID: <67867.c536857113@nixpkgs.nixlore.dev>
+In-Reply-To: <67867@nixpkgs.nixlore.dev>
+References: <67867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67775#issuecomment-536604759
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67867#issuecomment-536857113
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough! I was a bit worried about the closure size (and thus leading to a lot of duplicated packages between 19.09 and unstable), but the closure of Softmaker/FreeOffice is actually quite lean (mostly  glibc, libstdc++, and X11 libs).
+yeah i had a bit of a look, i think it's just a matter of carefully reviewing all the dependencies and using the above link to get the zip :man_shrugging:
