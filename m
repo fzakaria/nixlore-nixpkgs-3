@@ -1,38 +1,15 @@
-From: "Trevor Thompson" <tredontho@gmail.com>
+From: "tredontho" <tredontho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] universal-ctags: Add jansson dependency
-Date: Tue, 01 Oct 2019 18:21:59 +0000
-Message-ID: <70199.patch.f2eabd49fc9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-ctags: Add jansson dependency
+Date: Tue, 01 Oct 2019 18:24:06 +0000
+Message-ID: <70199.c537165837@nixpkgs.nixlore.dev>
 In-Reply-To: <70199@nixpkgs.nixlore.dev>
 References: <70199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70199/commits/f2eabd49fc9bbad520eae5b83f5acf7e103e3014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70199#issuecomment-537165837
 X-GitHub-Login: tredontho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add jansson dependency to enable JSON support
----
- pkgs/development/tools/misc/universal-ctags/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/universal-ctags/default.nix b/pkgs/development/tools/misc/universal-ctags/default.nix
-index 47aa49178141..906057719585 100644
---- a/pkgs/development/tools/misc/universal-ctags/default.nix
-+++ b/pkgs/development/tools/misc/universal-ctags/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, perl, pythonPackages, libiconv }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, perl, pythonPackages, libiconv, jansson }:
- 
- stdenv.mkDerivation {
-   pname = "universal-ctags";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig pythonPackages.docutils ];
--  buildInputs = stdenv.lib.optional stdenv.isDarwin libiconv;
-+  buildInputs = [ jansson ] ++ stdenv.lib.optional stdenv.isDarwin libiconv;
- 
-   # to generate makefile.in
-   autoreconfPhase = ''
+I tried building with sandboxing, but it built and exited very quickly, so I'm not sure that I did it correctly.  This is what I ran: `nix-build --option sandbox true -A universal-ctags` from the `nixpkgs` root directory.  I was able to use the generated binary to generate a JSON tags file as desired.  Please let me know what else I can do to get this merged.
