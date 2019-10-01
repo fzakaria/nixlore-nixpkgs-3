@@ -1,15 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kylewlacy" <kylewlacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fprintd: 0.8.1 -> 0.9.0, libfprint: 0.99 -> 1.0
-Date: Tue, 01 Oct 2019 05:38:34 +0000
-Message-ID: <68995.merged.1569908314@nixpkgs.nixlore.dev>
-In-Reply-To: <68995@nixpkgs.nixlore.dev>
-References: <68995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] plex-media-player: 2.40.0.1007 -> 2.55.0.1069 + update script
+Date: Tue, 01 Oct 2019 07:35:36 +0000
+Message-ID: <68938.r295415197@nixpkgs.nixlore.dev>
+In-Reply-To: <68938@nixpkgs.nixlore.dev>
+References: <68938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68995
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68938#pullrequestreview-295415197
+X-GitHub-Login: kylewlacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db96124d3d5ab64e3f2c04b2ce60a04ec4b02e15.
+Approved.
+
+LGTM! I tested this out with `nix-build -A plex-media-player` and it builds and runs great
+
+(Also, this is my first time seeing an `updateScript` in a package, so for my own reference, this can be run with `nix-shell maintainers/scripts/update.nix --argstr package plex-media-player` within the nixpkgs repo)
+
+Reviewed-by: kylewlacy <kylewlacy@users.noreply.github.com>
