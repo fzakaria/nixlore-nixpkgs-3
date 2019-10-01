@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 6.3.6 -> 6.4.0
-Date: Tue, 01 Oct 2019 21:16:37 +0000
-Message-ID: <70178.merged.1569964597@nixpkgs.nixlore.dev>
-In-Reply-To: <70178@nixpkgs.nixlore.dev>
-References: <70178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stenc: init at 1.0.7
+Date: Tue, 01 Oct 2019 21:17:31 +0000
+Message-ID: <70156.r295899743@nixpkgs.nixlore.dev>
+In-Reply-To: <70156@nixpkgs.nixlore.dev>
+References: <70156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70178
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70156#pullrequestreview-295899743
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 885fc3a8d70e75e264acc6a4617445d21468c9b2.
+Approved.
+
+well in lack of a tape device I could just test if it builds with nix-review, which it actually does. And the manpage is also there.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
