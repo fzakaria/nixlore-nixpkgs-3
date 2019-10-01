@@ -1,18 +1,15 @@
-From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVidia with GRUB/Luks
-Date: Tue, 01 Oct 2019 17:23:41 +0000
-Message-ID: <70050.c537140384@nixpkgs.nixlore.dev>
-In-Reply-To: <70050@nixpkgs.nixlore.dev>
-References: <70050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 16.0.5 -> 17.0.0
+Date: Tue, 01 Oct 2019 18:00:12 +0000
+Message-ID: <69636.c537156113@nixpkgs.nixlore.dev>
+In-Reply-To: <69636@nixpkgs.nixlore.dev>
+References: <69636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70050#issuecomment-537140384
-X-GitHub-Login: bakhtiyarneyman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69636#issuecomment-537156113
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you Edmund! Prime is workable (although now I either have to plug/unplug some cables or type in the dark).
-
-I never tried Prime because I was thrown off by "Only for laptops" line on Nixos wiki, which I now changed to "Mostly useful for laptops".
-https://nixos.wiki/wiki/Nvidia
+This PR is conflicting, could you please rebase?
