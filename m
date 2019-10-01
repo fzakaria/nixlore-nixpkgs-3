@@ -1,15 +1,17 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.qds_sdk: init at 1.12.0
-Date: Tue, 01 Oct 2019 15:40:55 +0000
-Message-ID: <70055.c537097105@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2019 15:48:41 +0000
+Message-ID: <70055.r295707978@nixpkgs.nixlore.dev>
 In-Reply-To: <70055@nixpkgs.nixlore.dev>
 References: <70055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70055#issuecomment-537097105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70055#pullrequestreview-295707978
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2Packages.qds_sdk python3Packages.qds_sdk
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
