@@ -1,23 +1,27 @@
-From: "marmarek" <marmarek@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qubes-core-vchan-xen: init at 4.1.2
-Date: Tue, 01 Oct 2019 21:02:51 +0000
-Message-ID: <70204.rc330274102@nixpkgs.nixlore.dev>
-In-Reply-To: <70204.patch.ffa991e7a0ee@nixpkgs.nixlore.dev>
-References: <70204@nixpkgs.nixlore.dev> <70204.patch.ffa991e7a0ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] linux: drop non-LTS versioned kernel attributes
+Date: Tue, 01 Oct 2019 21:03:14 +0000
+Message-ID: <70202.rc330274252@nixpkgs.nixlore.dev>
+In-Reply-To: <70202.rc330259350@nixpkgs.nixlore.dev>
+References: <70202@nixpkgs.nixlore.dev> <70202.rc330259350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70204#discussion_r330274102
-X-GitHub-Login: marmarek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70202#discussion_r330274252
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix b/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, fetchFromGitHub, xen_4_10 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "qubes-core-vchan-xen";
-> +  version = "4.1.0";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15898,19 +15891,14 @@ in
+> [...]
+>    linuxPackages_mptcp = linuxPackagesFor pkgs.linux_mptcp;
+>    linuxPackages_rpi = linuxPackagesFor pkgs.linux_rpi;
+>    linuxPackages_4_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_4);
+>    linuxPackages_4_9 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_9);
+>    linuxPackages_4_14 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_14);
+>    linuxPackages_4_19 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_19);
+> -  linuxPackages_5_2 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_2);
+> -  linuxPackages_5_3 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_3);
 
-4.1.2 has said improvements.
+Ah yes, we did discuss that :) :+1:
