@@ -1,50 +1,35 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chef-dk is broken and missing some utils
-Date: Tue, 01 Oct 2019 12:57:10 +0000
-Message-ID: <70171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update-systemd-resolved: init at 1.3.0
+Date: Tue, 01 Oct 2019 12:59:55 +0000
+Message-ID: <70172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70171
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70172
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-build -A chefdk
-2. ./result/bin/chef
-3. ./result/bin/knife
+###### Things done
 
-**Expected behavior**
-The chef executable is there but is broken, the knife executable isn't even present. 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-7136e0d0a6f61734994c566e2cc72fd75733b873 broke chef, it worked before that commit. I've bisected it down to that changeset.
+###### Notify maintainers
 
-Problem for me is that I don't know ruby or the ruby ecosystem...
-
-This is a problem in 19.09 as well.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.74, NixOS, 20.03pre193829.f0fec244ca3 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-20.03pre193829.f0fec244ca3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: chefdk
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70171
+GitHub: https://github.com/NixOS/nixpkgs/pull/70172
+base-commit: 4b7cac98a106d38df62d4315892976f4723e5b0b
