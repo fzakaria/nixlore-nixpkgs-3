@@ -1,31 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.qds_sdk: init at 1.12.0
-Date: Tue, 01 Oct 2019 14:38:40 +0000
-Message-ID: <70055.rc330095205@nixpkgs.nixlore.dev>
-In-Reply-To: <70055.patch.f2a1d489898e@nixpkgs.nixlore.dev>
-References: <70055@nixpkgs.nixlore.dev> <70055.patch.f2a1d489898e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins-job-builder: 3.0.1 -> 3.0.2
+Date: Tue, 01 Oct 2019 14:40:29 +0000
+Message-ID: <69825.closed.1569940829@nixpkgs.nixlore.dev>
+In-Reply-To: <69825@nixpkgs.nixlore.dev>
+References: <69825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70055#discussion_r330095205
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69825
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qds_sdk/default.nix b/pkgs/development/python-modules/qds_sdk/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  pname = "qds_sdk";
-> +  version = "1.12.0";
-> +
-> +  # pypi does not contain tests, using github sources instead
-> +  src = fetchFromGitHub {
-> +    owner = "qubole";
-> +    repo = "qds-sdk-py";
-> +    rev = version;
-
-Looking at the [releases on GitHub](https://github.com/qubole/qds-sdk-py/releases), it seems to be called `V1.12.0` instead of `1.12.0`.
-
-```suggestion
-    rev = "V${version}";
-```
+Closed without merging.
