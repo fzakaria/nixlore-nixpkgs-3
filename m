@@ -1,15 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anydesk: 4.0.1 -> 5.1.2
-Date: Tue, 01 Oct 2019 15:29:19 +0000
-Message-ID: <69712.c537091742@nixpkgs.nixlore.dev>
-In-Reply-To: <69712@nixpkgs.nixlore.dev>
-References: <69712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.qds_sdk: init at 1.12.0
+Date: Tue, 01 Oct 2019 15:40:55 +0000
+Message-ID: <70055.c537097105@nixpkgs.nixlore.dev>
+In-Reply-To: <70055@nixpkgs.nixlore.dev>
+References: <70055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69712#issuecomment-537091742
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70055#issuecomment-537097105
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed order @jonringer hopefully everything is now okay :sweat_smile:
+@GrahamcOfBorg build python2Packages.qds_sdk python3Packages.qds_sdk
