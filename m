@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd fails at step STATE_DIRECTORY on semi-clean install
-Date: Sun, 29 Sep 2019 14:06:31 +0000
-Message-ID: <64922.c536304349@nixpkgs.nixlore.dev>
-In-Reply-To: <64922@nixpkgs.nixlore.dev>
-References: <64922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Python fix 9 broken packages
+Date: Tue, 01 Oct 2019 05:52:30 +0000
+Message-ID: <65023.c536877721@nixpkgs.nixlore.dev>
+In-Reply-To: <65023@nixpkgs.nixlore.dev>
+References: <65023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64922#issuecomment-536304349
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65023#issuecomment-536877721
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently people are still reporting this issue: https://github.com/NixOS/nixpkgs/issues/69258#issuecomment-534030279
+@FRidh ping. Most pertinent thing here is @costrouc updated jsonschema and its gone unnoticed for months...
