@@ -1,29 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "musteresel" <musteresel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AppCenter for Pantheon desktop with our Flatpak backend
-Date: Tue, 01 Oct 2019 22:30:32 +0000
-Message-ID: <70214@nixpkgs.nixlore.dev>
+Subject: Re: C++ binary compiled with -m32 doesn't run outside build environment
+Date: Tue, 01 Oct 2019 22:35:53 +0000
+Message-ID: <70179.c537260707@nixpkgs.nixlore.dev>
+In-Reply-To: <70179@nixpkgs.nixlore.dev>
+References: <70179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70179#issuecomment-537260707
+X-GitHub-Login: musteresel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Elementary's AppCenter will use Flatpak in the future for their packages.
-
-https://twitter.com/DanielFore/status/1179086985299779585
-https://github.com/elementary/appcenter/issues/1076
-
-Since we support Flatpak, we would be able to support AppCenter.
-
-If we support PackageKit, it would even be possible to install Nix packages with AppCenter. (Needs https://github.com/NixOS/nixpkgs/issues/21230) In that case native Nix packages should be preferred.
-
-I think AppCenter would be perfect for elementary's Pantheon desktop and we should support it (if possible). That way we would also be able to install all Apps from their store and even pay the developers. It would be great to be able to pay-what-you-want even for native Nix packages installed with AppCenter!
-
-@worldofpeace what do you think?
-
-Related to https://github.com/NixOS/nixpkgs/issues/58161
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/70214
+I'm using `patchelf 0.9`, this is fixed in at least `patchelf 0.10-pre-20180509` ... so this should be fixed as soon as `patchelf 0.10` hits the repo (I guess that's a massive rebuild, though, so probably only for the next release?)
