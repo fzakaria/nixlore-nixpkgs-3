@@ -1,37 +1,36 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "Dmitry Kudriavtsev" <dkudriavtsev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add dkudriavtsev
-Date: Tue, 01 Oct 2019 22:11:58 +0000
-Message-ID: <70213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add dkudriavtsev
+Date: Tue, 01 Oct 2019 22:11:59 +0000
+Message-ID: <70213.patch.70c6a035e2c7@nixpkgs.nixlore.dev>
+In-Reply-To: <70213@nixpkgs.nixlore.dev>
+References: <70213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70213/commits/70c6a035e2c7c2cf8ff05b790f1aa822728e4b80
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 I plan to add several packages and would like to add myself as a maintainer.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70213
-base-commit: f321347d91d33e0fc8389624d11bc3d30678cd5c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d5f35c055082..136c6ab3e1ee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1655,6 +1655,12 @@
+     githubId = 1316469;
+     name = "Naomi Morse";
+   };
++  dkudriavtsev = {
++    email = "dkudriavtsev@gmail.com";
++    github = "dkudriavtsev";
++    githubId = 9790772;
++    name = "Dmitry Kudriavtsev";
++  };
+   dmalikov = {
+     email = "malikov.d.y@gmail.com";
+     github = "dmalikov";
