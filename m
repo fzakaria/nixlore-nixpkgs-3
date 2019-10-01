@@ -1,15 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: blueman does not work: Unable to load plugin module NMDUNSupport, Unit blueman-mechanism.service not found
-Date: Tue, 01 Oct 2019 02:34:26 +0000
-Message-ID: <69555.c536833432@nixpkgs.nixlore.dev>
-In-Reply-To: <69555@nixpkgs.nixlore.dev>
-References: <69555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davix: 0.7.4 -> 0.7.5
+Date: Tue, 01 Oct 2019 05:28:09 +0000
+Message-ID: <69516.r295373798@nixpkgs.nixlore.dev>
+In-Reply-To: <69516@nixpkgs.nixlore.dev>
+References: <69516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69555#issuecomment-536833432
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69516#pullrequestreview-295373798
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tex I think I'll have a PR to fix this incoming soon.
+Approved.
+
+`nix-review` passes on NixOS
+builds on darwin and linux
+executables seem to work
+leaf package
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/69516
+1 package were build:
+davix
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
