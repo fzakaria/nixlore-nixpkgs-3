@@ -1,35 +1,59 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] fontforge: Apply patch to avoid segfault.
-Date: Tue, 01 Oct 2019 13:45:55 +0000
-Message-ID: <70177.patch.778525fd49bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] openmoji-black,openmoji-color: 12.4.0 -> 13.1.0
+Date: Tue, 01 Oct 2019 13:45:56 +0000
+Message-ID: <70177.patch.4e12e3002a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <70177@nixpkgs.nixlore.dev>
 References: <70177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177/commits/778525fd49bc8a68d9b5b88314b5af1786736c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177/commits/4e12e3002a6a66518203e6d72a1dcef4591022cb
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fontforge/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/data/fonts/openmoji/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
-index 5f64057c46c3..72879fdb9d1e 100644
---- a/pkgs/tools/misc/fontforge/default.nix
-+++ b/pkgs/tools/misc/fontforge/default.nix
-@@ -30,6 +30,12 @@ stdenv.mkDerivation rec {
-       url = "https://salsa.debian.org/fonts-team/fontforge/raw/76bffe6ccf8ab20a0c81476a80a87ad245e2fd1c/debian/patches/0001-add-extra-cmake-install-rules.patch";
-       sha256 = "u3D9od2xLECNEHhZ+8dkuv9818tPkdP6y/Tvd9CADJg=";
-     })
-+    # Fix segmentation fault with some fonts.
-+    # This is merged and should be present in the next release.
-+    (fetchpatch {
-+      url = "https://github.com/fontforge/fontforge/commit/69e263b2aff29ad22f97f13935cfa97a1eabf207.patch";
-+      sha256 = "06yyf90605aq6ppfiz83mqkdmnaq5418axp9jgsjyjq78b00xb29";
-+    })
-   ];
+diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
+index 52072f45230e..b2afde61bd64 100644
+--- a/pkgs/data/fonts/openmoji/default.nix
++++ b/pkgs/data/fonts/openmoji/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , scfbuild
+ , python3Packages
+@@ -13,13 +14,13 @@ let
  
-   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
+ in stdenv.mkDerivation rec {
+   pname = "openmoji";
+-  version = "12.4.0";
++  version = "13.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hfg-gmuend";
+     repo = pname;
+     rev = version;
+-    sha256 = "0zis0i7fn7dqv39c9ms7f1p4dqqzwdfwkdgrijaak1cmb8rkn3a0";
++    sha256 = "sha256-7G6a+LFq79njyPhnDhhSJ98Smw5fWlfcsFj6nWBPsSk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -60,7 +61,7 @@ in stdenv.mkDerivation rec {
+     install -Dm644 ${filename} $out/share/fonts/truetype/${filename}
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     license = licenses.cc-by-sa-40;
+     maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.all;
+@@ -69,4 +70,3 @@ in stdenv.mkDerivation rec {
+     description = "Open-source emojis for designers, developers and everyone else";
+   };
+ }
+-
