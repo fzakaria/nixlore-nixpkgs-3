@@ -1,44 +1,27 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell: Speed up cross callHackage by using native source
-Date: Tue, 01 Oct 2019 16:37:45 +0000
-Message-ID: <70193.patch.d6f1e7056067@nixpkgs.nixlore.dev>
-In-Reply-To: <70193@nixpkgs.nixlore.dev>
-References: <70193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-fsharp: init at 2018-11-13
+Date: Tue, 01 Oct 2019 16:52:21 +0000
+Message-ID: <70186.r295746578@nixpkgs.nixlore.dev>
+In-Reply-To: <70186@nixpkgs.nixlore.dev>
+References: <70186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70193/commits/d6f1e7056067d4df513a0d1fbb1c2220ee080aa2
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70186#pullrequestreview-295746578
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The extract of code from hackage is the same on all platforms.
----
- pkgs/development/haskell-modules/make-package-set.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index a4c040673487..cd9a101d3c5d 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -122,9 +122,9 @@ let
-   haskellSrc2nix = { name, src, sha256 ? null, extraCabal2nixOptions ? "" }:
-     let
-       sha256Arg = if sha256 == null then "--sha256=" else ''--sha256="${sha256}"'';
--    in pkgs.buildPackages.stdenv.mkDerivation {
-+    in buildPackages.stdenv.mkDerivation {
-       name = "cabal2nix-${name}";
--      nativeBuildInputs = [ pkgs.buildPackages.cabal2nix ];
-+      nativeBuildInputs = [ buildPackages.cabal2nix ];
-       preferLocalBuild = true;
-       allowSubstitutes = false;
-       phases = ["installPhase"];
-@@ -137,7 +137,7 @@ let
-       '';
-   };
- 
--  all-cabal-hashes-component = name: version: pkgs.runCommand "all-cabal-hashes-component-${name}-${version}" {} ''
-+  all-cabal-hashes-component = name: version: buildPackages.runCommand "all-cabal-hashes-component-${name}-${version}" {} ''
-     tar --wildcards -xzvf ${all-cabal-hashes} \*/${name}/${version}/${name}.{json,cabal}
-     mkdir -p $out
-     mv */${name}/${version}/${name}.{json,cabal} $out
+`nix-review` passes on NixOS
+commits LGTM according to https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#adding-new-plugins-to-nixpkgs
+
+```
+[61 built, 63 copied (852.0 MiB), 196.5 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70186
+34 package were build:
+vimPlugins.coc-git vimPlugins.coc-prettier vimPlugins.ctrlp-vim vimPlugins.defx-nvim vimPlugins.fastfold vimPlugins.jedi-vim vimPlugins.lh-vim-lib vimPlugins.nerdtree vimPlugins.semshi vimPlugins.tlib_vim vimPlugins.traces-vim vimPlugins.vim-addon-actions vimPlugins.vim-addon-completion vimPlugins.vim-addon-goto-thing-at-cursor vimPlugins.vim-addon-nix vimPlugins.vim-addon-sql vimPlugins.vim-addon-syntax-checker vimPlugins.vim-addon-toggle-buffer vimPlugins.vim-android vimPlugins.vim-commentary vimPlugins.vim-flutter vimPlugins.vim-fsharp vimPlugins.vim-fugitive vimPlugins.vim-gitgutter vimPlugins.vim-go vimPlugins.vim-grepper vimPlugins.vim-mucomplete vimPlugins.vim-plug vimPlugins.vim-signify vimPlugins.vim-snipmate vimPlugins.vim-snippets vimPlugins.vim-startify vimPlugins.vim-table-mode vimPlugins.vimtex
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
