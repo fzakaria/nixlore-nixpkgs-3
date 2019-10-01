@@ -1,46 +1,59 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nixos/desktop-managers/xterm: Disable by default" [19.09]
-Date: Tue, 01 Oct 2019 15:42:47 +0000
-Message-ID: <70185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixos/desktop-managers/xterm: Disable by default"
+Date: Tue, 01 Oct 2019 15:42:48 +0000
+Message-ID: <70185.patch.eafcb18d7351@nixpkgs.nixlore.dev>
+In-Reply-To: <70185@nixpkgs.nixlore.dev>
+References: <70185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70185/commits/eafcb18d7351f8c4c6d17424bd30efc22e40cff1
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f140dfb.
-This reverts commit cf56cef.
-This reverts commit 456c42c.
-
-This has caused more issues than originally intended. It looks like many configurations rely on xterm being set to work correctly. This includes when you are starting a WM without going through a DE. We shouldn't break these setups (if stateVersion is unset). To make matters worse, most users don't actually know they are relying on xterm. LightDM seems to be the main one effected for now:
-
-- #68360
-- #70142
-
-I expect more issues to come up as users of 19.03 upgrade to 19.09.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+This reverts commit f140dfb161804871048c00f2c51485dd55b50efa.
+This reverts commit cf56cefd95eb6f0ead3856ed69299b8ae7153712.
+This reverts commit 456c42c3e8787d83d577526af90263de9b3d512d.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70185
-base-commit: 1e3be238f607f1ce9124c4fdd389682a4e566100
+ nixos/doc/manual/release-notes/rl-1909.xml            | 5 -----
+ nixos/modules/services/x11/desktop-managers/xterm.nix | 3 ++-
+ 2 files changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 4220a9500b0e..9e02c0197693 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -870,11 +870,6 @@
+      The old deprecated <literal>emacs</literal> package sets have been dropped. What used to be called <literal>emacsPackagesNg</literal> is now simply called <literal>emacsPackages</literal>.
+     </para>
+    </listitem>
+-   <listitem>
+-    <para>
+-     <option>services.xserver.desktopManager.xterm</option> is now disabled by default. It was not useful except for debugging purposes and was confusingly set as default in some circumstances.
+-    </para>
+-   </listitem>
+    <listitem>
+     <para>
+      The WeeChat plugin <literal>pkgs.weechatScripts.weechat-xmpp</literal> has been removed as it doesn't receive any updates from upstream and depends on outdated Python2-based modules.
+diff --git a/nixos/modules/services/x11/desktop-managers/xterm.nix b/nixos/modules/services/x11/desktop-managers/xterm.nix
+index 93987bd1dfc5..ea441fbbe715 100644
+--- a/nixos/modules/services/x11/desktop-managers/xterm.nix
++++ b/nixos/modules/services/x11/desktop-managers/xterm.nix
+@@ -5,6 +5,7 @@ with lib;
+ let
+ 
+   cfg = config.services.xserver.desktopManager.xterm;
++  xserverEnabled = config.services.xserver.enable;
+ 
+ in
+ 
+@@ -13,7 +14,7 @@ in
+ 
+     services.xserver.desktopManager.xterm.enable = mkOption {
+       type = types.bool;
+-      default = false;
++      default = xserverEnabled;
+       defaultText = "config.services.xserver.enable";
+       description = "Enable a xterm terminal as a desktop manager.";
+     };
