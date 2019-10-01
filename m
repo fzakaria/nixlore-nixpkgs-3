@@ -1,27 +1,27 @@
 From: "shahrukh330" <shahrukh330@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.qds_sdk: init at 1.12.0
-Date: Tue, 01 Oct 2019 11:07:11 +0000
-Message-ID: <70055.rc329998523@nixpkgs.nixlore.dev>
-In-Reply-To: <70055.rc329566373@nixpkgs.nixlore.dev>
-References: <70055@nixpkgs.nixlore.dev> <70055.rc329566373@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2019 11:08:04 +0000
+Message-ID: <70055.rc329998828@nixpkgs.nixlore.dev>
+In-Reply-To: <70055.rc329723768@nixpkgs.nixlore.dev>
+References: <70055@nixpkgs.nixlore.dev> <70055.rc329723768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70055#discussion_r329998523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70055#discussion_r329998828
 X-GitHub-Login: shahrukh330
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qds_sdk/default.nix b/pkgs/development/python-modules/qds_sdk/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5807,6 +5807,12 @@
 > [...]
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "qds_sdk";
-> +    sha256 = "113qrfz165sqcbndgdpvr4q7p08bdfw53sh1wrkvip8g2cngh6p3";
+>      name = "Sebastian Graf";
+>    };
+> +  shahrukh330 = {
+> +    email = "shahrukh330@gmail.com";
+> +    github = "shahrukh330";
+> +    githubId = 1588288;
+> +    name = "Shahrukh Khan";
 > +  };
-> +
-> +  # No tests available
-> +  doCheck = true;
 
-Thank you for the review, I have updated the code to use `fetchgit` and run the tests.
+Reverted the previous commit and added two separate commits.
