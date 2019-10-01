@@ -1,38 +1,46 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update numix icon themes to version 19.09.20
-Date: Tue, 01 Oct 2019 13:03:40 +0000
-Message-ID: <70174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] numix-icon-theme: 18.07.17 -> 19.09.20
+Date: Tue, 01 Oct 2019 13:03:41 +0000
+Message-ID: <70174.patch.6efc9c1bb5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <70174@nixpkgs.nixlore.dev>
+References: <70174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70174/commits/6efc9c1bb5cea4284858990c04eaec54c66ef7a6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update numix icon themes:
-
-numix-icon-theme: 18.07.17 -> 19.09.20
-numix-icon-theme-square: 19.05.07 -> 19.09.20
-numix-icon-theme-circle: 19.05.07 -> 19.09.20
-numix-icon-theme-circle: add romildo as maintainer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70174
-base-commit: 4b7cac98a106d38df62d4315892976f4723e5b0b
+ pkgs/data/icons/numix-icon-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/icons/numix-icon-theme/default.nix b/pkgs/data/icons/numix-icon-theme/default.nix
+index e41373f536ff..da6556c60604 100644
+--- a/pkgs/data/icons/numix-icon-theme/default.nix
++++ b/pkgs/data/icons/numix-icon-theme/default.nix
+@@ -2,20 +2,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "numix-icon-theme";
+-  version = "18.07.17";
++  version = "19.09.20";
+ 
+   src = fetchFromGitHub {
+     owner = "numixproject";
+     repo = pname;
+     rev = version;
+-    sha256 = "0clh55kmhc52d33dfm2c6h3lg6ddfh8a088ir9lv1camn9kj55bd";
++    sha256 = "0pn3x0mmsph777lwhg890ck366p31bjl3755h4pv161ym08d4z9w";
+   };
+ 
+   nativeBuildInputs = [ gtk3 hicolor-icon-theme ];
+ 
+   installPhase = ''
+     mkdir -p $out/share/icons
+-    mv Numix{,-Light} $out/share/icons
++    cp -a Numix{,-Light} $out/share/icons/
+   '';
+ 
+   postFixup = ''
