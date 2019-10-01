@@ -1,42 +1,52 @@
-From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
+From: "tyrion" <tyrion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gildas: 20190901_a -> 20191001_a
-Date: Tue, 01 Oct 2019 08:58:27 +0000
-Message-ID: <70161.patch.b444b2e9563f@nixpkgs.nixlore.dev>
-In-Reply-To: <70161@nixpkgs.nixlore.dev>
-References: <70161@nixpkgs.nixlore.dev>
+Subject: i3lock-fancy crashes if busybox is installed
+Date: Tue, 01 Oct 2019 09:10:08 +0000
+Message-ID: <70162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70161/commits/b444b2e9563f01355d181a89fa9dcfd30130c5a1
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70162
+X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/gildas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+i3lock-fancy crashes if busybox is installed.
 
-diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-index a21c9f328f40..9584c2f41a82 100644
---- a/pkgs/applications/science/astronomy/gildas/default.nix
-+++ b/pkgs/applications/science/astronomy/gildas/default.nix
-@@ -7,8 +7,8 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  srcVersion = "sep19a";
--  version = "20190901_a";
-+  srcVersion = "oct19a";
-+  version = "20191001_a";
-   pname = "gildas";
- 
-   src = fetchurl {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     # source code of the previous release to a different directory
-     urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
-       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz" ];
--    sha256 = "0l4jfzzxp1ab70a920qfbxiphgnc06m46wfwv0jlsq2mfk7cxac1";
-+    sha256 = "0h6g16ra7v8x15j21z5hnb3midwm0asc7bjm9gs5v5sw66vn3wc1";
-   };
- 
-   enableParallelBuilding = true;
+**To Reproduce**
+Steps to reproduce the behavior:
+```
+$ i3lock-fancy
+mktemp: unrecognized option '--suffix=.png'
+BusyBox v1.30.1 () multi-call binary.
+
+Usage: mktemp [-dt] [-p DIR] [TEMPLATE]
+
+Create a temporary file with name based on TEMPLATE and print its name.
+TEMPLATE must end with XXXXXX (e.g. [/dir/]nameXXXXXX).
+Without TEMPLATE, -t tmp.XXXXXX is assumed.
+
+        -d      Make directory, not file
+        -q      Fail silently on errors
+        -t      Prepend base directory name to TEMPLATE
+        -p DIR  Use DIR as a base directory (implies -t)
+        -u      Do not create anything; print a name
+
+Base directory is: -p DIR, else $TMPDIR, else /tmp
+```
+Uninstalling busybox solves the problem.
+
+**Expected behavior**
+i3lock-fancy should not crash.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.75, NixOS, 20.03pre194293.2436c27541b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-20.03pre194293.2436c27541b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70162
