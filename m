@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 7.13 -> 7.14
-Date: Tue, 01 Oct 2019 18:13:26 +0000
-Message-ID: <70032.merged.1569953606@nixpkgs.nixlore.dev>
-In-Reply-To: <70032@nixpkgs.nixlore.dev>
-References: <70032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Clarissa: init at 1.0-80-g00c2581
+Date: Tue, 01 Oct 2019 18:58:35 +0000
+Message-ID: <69660.closed.1569956315@nixpkgs.nixlore.dev>
+In-Reply-To: <69660@nixpkgs.nixlore.dev>
+References: <69660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70032
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69660
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f349aa3e5e8a74440ea8e697777500580e9d99ee.
+Closed without merging.
