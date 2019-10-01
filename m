@@ -1,37 +1,40 @@
-From: "nbr" <nbr@users.noreply.github.com>
+From: "Nick Braga" <nick.braga@bookbub.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] overmind: 2.0.2 -> 2.0.3
-Date: Tue, 01 Oct 2019 21:43:25 +0000
-Message-ID: <70211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] overmind: 2.0.2 -> 2.0.3
+Date: Tue, 01 Oct 2019 21:43:26 +0000
+Message-ID: <70211.patch.edbeb51cf6cc@nixpkgs.nixlore.dev>
+In-Reply-To: <70211@nixpkgs.nixlore.dev>
+References: <70211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70211/commits/edbeb51cf6cca37fc0865b978a16b56f4501f915
 X-GitHub-Login: nbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update overmind to the latest release ([2.0.3](https://github.com/DarthSim/overmind/releases/tag/v2.0.3)).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @adisbladis
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70211
-base-commit: d0d6da14b15484b7d43e5daaa5a8a44a0c466857
+ pkgs/applications/misc/overmind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/overmind/default.nix b/pkgs/applications/misc/overmind/default.nix
+index 918924df0b97..7603a66cd362 100644
+--- a/pkgs/applications/misc/overmind/default.nix
++++ b/pkgs/applications/misc/overmind/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "overmind";
+-  version = "2.0.2";
++  version = "2.0.3";
+   goPackagePath = "github.com/DarthSim/overmind";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -15,7 +15,7 @@ buildGoPackage rec {
+     owner = "DarthSim";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0cns19gqkfxsiiyfxhb05cjp1iv2fb40x47gp8djrwwzcd1r6zxh";
++    sha256 = "0c551c240lqxdjg0jj01rh2fyhwls02k5lczlxacj05prp1plz9p";
+   };
+ 
+   meta = with lib; {
