@@ -1,46 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svgbob: fix build
-Date: Tue, 01 Oct 2019 07:50:11 +0000
-Message-ID: <70159.patch.af5d70dc83f1@nixpkgs.nixlore.dev>
-In-Reply-To: <70159@nixpkgs.nixlore.dev>
-References: <70159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.jenkins-job-builder: 3.0.1 -> 3.0.2
+Date: Tue, 01 Oct 2019 08:05:41 +0000
+Message-ID: <70057.c536920093@nixpkgs.nixlore.dev>
+In-Reply-To: <70057@nixpkgs.nixlore.dev>
+References: <70057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70159/commits/af5d70dc83f1adb376a98f448cf83f5a01ccaaec
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70057#issuecomment-536920093
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://hydra.nixos.org/build/102480738
+checking this as I had just finished updating stevedore locally xD
 
-Bumping to latest version (which is 0.4.2 according to Cargo.lock) fixes
-the build error. As no dependency changes happened, cargoSha256 doesn't
-need to be updated.
+I tried running this in a nix-review
+```
 
-ZHF #68361
----
- pkgs/tools/graphics/svgbob/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
-index ecf982c21cda..24736b8f0fff 100644
---- a/pkgs/tools/graphics/svgbob/default.nix
-+++ b/pkgs/tools/graphics/svgbob/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svgbob";
--  version = "unstable-2018-10-05";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "ivanceras";
-     repo = pname;
--    rev = "43fb0364e989d0e9a7656b148c947d47cc769622";
--    sha256 = "1imjj57dx1af3wrs214yzaa2qfk8ld00nj3nx4z450gw2xjjj1gw";
-+    rev = "0febc4377134a2ea3b3cd43ebdf5ea688a0e7432";
-+    sha256 = "1n0w5b3fjgbczy1iw52172x1p3y1bvw1qpz77fkaxkhrkgfd7vwr";
-   };
- 
-   sourceRoot = "source/svgbob_cli";
+(ins)[nix-shell:~/.cache/nix-review/pr-70057]$ results/jenkins-job-builder/bin/jenkins-jobs 
+Fatal Python error: initsite: Failed to import the site module
+Traceback (most recent call last):
+  File "/nix/store/wan80v555576xjj6x4idj1snycax14v0-python2.7-setuptools-41.2.0/lib/python2.7/site-packages/site.py", line 73, in <module>
+    __boot()
+  File "/nix/store/wan80v555576xjj6x4idj1snycax14v0-python2.7-setuptools-41.2.0/lib/python2.7/site-packages/site.py", line 26, in __boot
+    import imp  # Avoid import loop in Python 3
+  File "/nix/store/swy0p01xr0wyh907d67hkxr1g0kngcpn-python3-3.7.4/lib/python3.7/imp.py", line 27, in <module>
+    import tokenize
+  File "/nix/store/swy0p01xr0wyh907d67hkxr1g0kngcpn-python3-3.7.4/lib/python3.7/tokenize.py", line 33, in <module>
+    import re
+  File "/nix/store/swy0p01xr0wyh907d67hkxr1g0kngcpn-python3-3.7.4/lib/python3.7/re.py", line 143, in <module>
+    class RegexFlag(enum.IntFlag):
+AttributeError: module 'enum' has no attribute 'IntFlag'
+```
+seems like this shouldn't be allowed to run with python2.
