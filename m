@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svgbob: fix build
-Date: Tue, 01 Oct 2019 07:50:10 +0000
-Message-ID: <70159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svgbob: fix build
+Date: Tue, 01 Oct 2019 07:50:11 +0000
+Message-ID: <70159.patch.af5d70dc83f1@nixpkgs.nixlore.dev>
+In-Reply-To: <70159@nixpkgs.nixlore.dev>
+References: <70159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70159/commits/af5d70dc83f1adb376a98f448cf83f5a01ccaaec
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 See https://hydra.nixos.org/build/102480738
 
@@ -19,25 +19,28 @@ the build error. As no dependency changes happened, cargoSha256 doesn't
 need to be updated.
 
 ZHF #68361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70159
-base-commit: f641fca688c8be93bcb1c0f54920ce16e9b0e631
+ pkgs/tools/graphics/svgbob/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
+index ecf982c21cda..24736b8f0fff 100644
+--- a/pkgs/tools/graphics/svgbob/default.nix
++++ b/pkgs/tools/graphics/svgbob/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "svgbob";
+-  version = "unstable-2018-10-05";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ivanceras";
+     repo = pname;
+-    rev = "43fb0364e989d0e9a7656b148c947d47cc769622";
+-    sha256 = "1imjj57dx1af3wrs214yzaa2qfk8ld00nj3nx4z450gw2xjjj1gw";
++    rev = "0febc4377134a2ea3b3cd43ebdf5ea688a0e7432";
++    sha256 = "1n0w5b3fjgbczy1iw52172x1p3y1bvw1qpz77fkaxkhrkgfd7vwr";
+   };
+ 
+   sourceRoot = "source/svgbob_cli";
