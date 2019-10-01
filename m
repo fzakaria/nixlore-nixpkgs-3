@@ -1,27 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openmoji-black,openmoji-color: init at 12.0.0
-Date: Tue, 01 Oct 2019 14:24:11 +0000
-Message-ID: <70177.rc330086781@nixpkgs.nixlore.dev>
-In-Reply-To: <70177.patch.12d2e28182a3@nixpkgs.nixlore.dev>
-References: <70177@nixpkgs.nixlore.dev> <70177.patch.12d2e28182a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.jenkins-job-builder: 3.0.1 -> 3.0.2
+Date: Tue, 01 Oct 2019 14:36:31 +0000
+Message-ID: <70057.c537066585@nixpkgs.nixlore.dev>
+In-Reply-To: <70057@nixpkgs.nixlore.dev>
+References: <70057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#discussion_r330086781
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70057#issuecomment-537066585
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    cd font
-> +    scfbuild -c scfbuild-${variant}.yml
-> +  '';
-> +
-> +  installPhase = ''
-> +    install -Dm644 ${filename} $out/share/fonts/truetype/${filename}
-> +  '';
-> +}
+@teto that's not a failure, you can see that it initially calls into setuptools with python2, then tries to load a python3 library. What's going on is that `nix-review` dumps you into an env with all of python dependencies dumped on your PYTHONPATH. You need to do `nix-shell --pure -p "with import ./nixpkgs {}; jenkins-job-builder"` and you should be able to run jenkins-job-builder fine.
 
-woops, forgot about the metas. pushing a fix shortly.
+Since the application is wrapped, it should be fine in most scenario's. It's unfortunate that the nix-review blindly does this.
+
+I guess another solution would be to unset PYTHONPATH. `export PYTHONPATH=`
