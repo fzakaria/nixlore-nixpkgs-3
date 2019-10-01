@@ -1,27 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnvim: init at 0.1.5
-Date: Tue, 01 Oct 2019 17:50:39 +0000
-Message-ID: <69020.rc330190383@nixpkgs.nixlore.dev>
-In-Reply-To: <69020.rc330069268@nixpkgs.nixlore.dev>
-References: <69020@nixpkgs.nixlore.dev> <69020.rc330069268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] plex-media-player: 2.40.0.1007 -> 2.55.0.1069 + update script
+Date: Tue, 01 Oct 2019 18:03:50 +0000
+Message-ID: <68938.c537157614@nixpkgs.nixlore.dev>
+In-Reply-To: <68938@nixpkgs.nixlore.dev>
+References: <68938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69020#discussion_r330190383
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68938#issuecomment-537157614
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/gnvim/default.nix b/pkgs/applications/editors/neovim/gnvim/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "GUI for neovim, without any web bloat";
-> +    homepage = "https://github.com/vhakulinen/gnvim";
-> +    license     = licenses.mit;
-> +    maintainers =  with maintainers; [ minijackson ];
-> +    #inherit (neovim.meta) platforms;
-
-Removed!
+@kylewlacy `2.43.0.1015` is already out. Should I push the new version before this gets merged?
