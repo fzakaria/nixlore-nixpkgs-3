@@ -1,19 +1,25 @@
 From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pympress: init at 1.2.0
-Date: Tue, 24 Sep 2019 11:33:39 +0000
-Message-ID: <62137.c534517090@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2019 20:00:16 +0000
+Message-ID: <62137.c537204102@nixpkgs.nixlore.dev>
 In-Reply-To: <62137@nixpkgs.nixlore.dev>
 References: <62137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#issuecomment-534517090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#issuecomment-537204102
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar, nope, dropping LD_LIBRARY_PATH does not change anything.
+Rebased. I think the issue is per https://github.com/NixOS/nixpkgs/pull/62137/files#r289532543. Turns out find_library is basically broken (intentionally) in NixOS https://github.com/NixOS/nixpkgs/pull/27751, so source patching is only way to go. I'm trying to do this with the following line:
+```
+patchPhase = ''
+    substituteInPlace "vlc.py" \ 
+      --replace "p = find_library('vlc')" 'p = "'' + vlc + ''/include/lib/libvlc.so.5"'
+    '';
+```
 
-I just noticed on Ubuntu that video works when I'm in bash but not in zsh, haven't verified on NixOS yet.
+But this gives: `substituteStream(): ERROR: Invalid command line argument:`. Any tips?
 
-edit: any tips on using `strace -f`? I see a crazy deluge of information
+Edit: I also tried ` substituteInPlace "vlc.py" --replace "p = find_library('vlc')" "p = \"\''${vlc}/include/lib/libvlc.so.5\""`
