@@ -1,26 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmd: 6.17.0 -> 6.18.0
-Date: Tue, 01 Oct 2019 00:36:46 +0000
-Message-ID: <69747.r295319659@nixpkgs.nixlore.dev>
-In-Reply-To: <69747@nixpkgs.nixlore.dev>
-References: <69747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoronix-test-suite: 8.8.1 -> 9.0.0
+Date: Tue, 01 Oct 2019 00:38:25 +0000
+Message-ID: <69738.r295320019@nixpkgs.nixlore.dev>
+In-Reply-To: <69738@nixpkgs.nixlore.dev>
+References: <69738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69747#pullrequestreview-295319659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69738#pullrequestreview-295320019
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needs some love
+Approved.
+
+`nix-review` passes on NixOS
+builds on darwin and linux
+executable seems to work
+leaf package
 
 ```
-[nix-shell:~/.cache/nix-review/pr-69747]$ ./results/pmd/bin/run.sh --help
---help is NOT a valid application name, valid options are:pmd, cpd, cpdgui, designer, bgastviewer, designerold
-./results/pmd/bin/run.sh: line 218: java: command not found
-
-[nix-shell:~/.cache/nix-review/pr-69747]$ ./results/pmd/bin/run.sh designer
-./results/pmd/bin/run.sh: line 110: [: : integer expression expected
-./results/pmd/bin/run.sh: line 114: [: : integer expression expected
-./results/pmd/bin/run.sh: line 218: java: command not found
+[3 built, 11 copied (107.6 MiB), 23.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/69738
+1 package were build:
+phoronix-test-suite
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
