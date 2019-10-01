@@ -1,29 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmapshack: 1.13.1 -> 1.13.2
-Date: Tue, 01 Oct 2019 09:03:28 +0000
-Message-ID: <68609.rc329949650@nixpkgs.nixlore.dev>
-In-Reply-To: <68609.rc329560497@nixpkgs.nixlore.dev>
-References: <68609@nixpkgs.nixlore.dev> <68609.rc329560497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnvim: init at 0.1.5
+Date: Tue, 01 Oct 2019 13:52:20 +0000
+Message-ID: <69020.rc330069268@nixpkgs.nixlore.dev>
+In-Reply-To: <69020.patch.78a0d4395957@nixpkgs.nixlore.dev>
+References: <69020@nixpkgs.nixlore.dev> <69020.patch.78a0d4395957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68609#discussion_r329949650
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69020#discussion_r330069268
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qmapshack/default.nix b/pkgs/applications/misc/qmapshack/default.nix
-> @@ -1,12 +1,15 @@
+> diff --git a/pkgs/applications/editors/neovim/gnvim/default.nix b/pkgs/applications/editors/neovim/gnvim/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
->  
-> -  src = fetchurl {
-> -    url = "https://bitbucket.org/maproom/qmapshack/downloads/${pname}-${version}.tar.gz";
-> -    sha256 = "15x1b2q0hr1vx006f9hjc4cvfjvxvfdwybw32qvczdyc3crq0mc9";
-> +  src = fetchFromGitHub {
-> +    owner = "Maproom";
-> +    repo = pname;
-> +    rev = "763cfc149566325cce9e4690cb7b5f986048f86a";
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "GUI for neovim, without any web bloat";
+> +    homepage = "https://github.com/vhakulinen/gnvim";
+> +    license     = licenses.mit;
+> +    maintainers =  with maintainers; [ minijackson ];
+> +    #inherit (neovim.meta) platforms;
 
-The missing png is a mystery to me. It is not even shown in the commit on GitHub.
-
-If I understand it correctly that means that their release tarball is essentially broken? Looking at the commits there was a lot of things going on related to the move from bitbucket to GitHub. Wouldn't it be easier to ask the developers to make a another release (with a fully functional tarball)?
+remove
