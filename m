@@ -1,70 +1,35 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] openmoji-black,openmoji-color: use scfbuild 2
-Date: Tue, 01 Oct 2019 13:45:54 +0000
-Message-ID: <70177.patch.0d454fd76c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] fontforge: Apply patch to avoid segfault.
+Date: Tue, 01 Oct 2019 13:45:55 +0000
+Message-ID: <70177.patch.778525fd49bc@nixpkgs.nixlore.dev>
 In-Reply-To: <70177@nixpkgs.nixlore.dev>
 References: <70177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177/commits/0d454fd76c5a332afa2d65f21bbfc45046015617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177/commits/778525fd49bc8a68d9b5b88314b5af1786736c3b
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/openmoji/default.nix | 25 ++-----------------------
- 1 file changed, 2 insertions(+), 23 deletions(-)
+ pkgs/tools/misc/fontforge/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
-index fc7af3d0e1fb..52072f45230e 100644
---- a/pkgs/data/fonts/openmoji/default.nix
-+++ b/pkgs/data/fonts/openmoji/default.nix
-@@ -10,19 +10,6 @@ let
-     [ "color"              "black"              ]
-     [ "OpenMoji-Color.ttf" "OpenMoji-Black.ttf" ]
-     variant;
--  scfbuildOptions = stdenv.lib.optionalString (variant == "black") "--glyph-only";
--
--  # We have to use their scfbuild fork:
--  # https://github.com/hfg-gmuend/openmoji/tree/master/font#setup
--  scfbuildPatched = scfbuild.overrideAttrs (old: {
--    src = fetchFromGitHub {
--      owner = "b-g";
--      repo = "scfbuild";
--      rev = "880f690332fc9cc4dee0790921d331f13bd5acaa";
--      sha256 = "0d61gn69hgxn17jvs69xpblq9z1l85aymbrn6jjwqamhpcl42c04";
--    };
--    propagatedBuildInputs = old.propagatedBuildInputs ++ [ python3Packages.lxml ];
--  });
- 
- in stdenv.mkDerivation rec {
-   pname = "openmoji";
-@@ -36,17 +23,9 @@ in stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
--    scfbuildPatched
-+    scfbuild
+diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
+index 5f64057c46c3..72879fdb9d1e 100644
+--- a/pkgs/tools/misc/fontforge/default.nix
++++ b/pkgs/tools/misc/fontforge/default.nix
+@@ -30,6 +30,12 @@ stdenv.mkDerivation rec {
+       url = "https://salsa.debian.org/fonts-team/fontforge/raw/76bffe6ccf8ab20a0c81476a80a87ad245e2fd1c/debian/patches/0001-add-extra-cmake-install-rules.patch";
+       sha256 = "u3D9od2xLECNEHhZ+8dkuv9818tPkdP6y/Tvd9CADJg=";
+     })
++    # Fix segmentation fault with some fonts.
++    # This is merged and should be present in the next release.
++    (fetchpatch {
++      url = "https://github.com/fontforge/fontforge/commit/69e263b2aff29ad22f97f13935cfa97a1eabf207.patch";
++      sha256 = "06yyf90605aq6ppfiz83mqkdmnaq5418axp9jgsjyjq78b00xb29";
++    })
    ];
  
--  # Some id and data-* attributes in the svg files contain unicode characters,
--  # which scfbuild (a python2 program) does not like
--  # (https://github.com/13rac1/scfbuild/issues/14).
--  # Fortunately, it's only metadata which we can remove:
--  postPatch = ''
--    sed -Ei 's/(id|data-[^=]*)="[^"]*"//g' black/svg/*.svg color/svg/*.svg
--  '';
--
-   buildPhase = ''
-     # Bash reimplementation of helpers/export-svg-font.js
-     # so we don't need to build all the node deps first
-@@ -74,7 +53,7 @@ in stdenv.mkDerivation rec {
- 
-     # Actually build the font:
-     cd font
--    scfbuild ${scfbuildOptions} -c scfbuild-${variant}.yml
-+    scfbuild -c scfbuild-${variant}.yml
-   '';
- 
-   installPhase = ''
+   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
