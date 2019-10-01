@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zfsUnstable: 0.8.1 -> 24-09-2019
-Date: Tue, 01 Oct 2019 10:02:57 +0000
-Message-ID: <69413.c536965188@nixpkgs.nixlore.dev>
-In-Reply-To: <69413@nixpkgs.nixlore.dev>
-References: <69413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enlightenment.efl: 1.22.3 -> 1.22.5
+Date: Tue, 01 Oct 2019 10:34:11 +0000
+Message-ID: <69353.merged.1569926051@nixpkgs.nixlore.dev>
+In-Reply-To: <69353@nixpkgs.nixlore.dev>
+References: <69353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69413#issuecomment-536965188
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69353
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pr was superseded by https://github.com/NixOS/nixpkgs/pull/69647 and https://github.com/NixOS/nixpkgs/pull/69810
+Merged into master as aa7c91162e9d8de0570d69cd1c6353c5cb6361e0.
