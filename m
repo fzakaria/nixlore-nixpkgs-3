@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak-builder: 1.0.8 -> 1.0.9
-Date: Tue, 01 Oct 2019 05:31:22 +0000
-Message-ID: <69528.r295374508@nixpkgs.nixlore.dev>
-In-Reply-To: <69528@nixpkgs.nixlore.dev>
-References: <69528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epson-escpr2: 1.0.29 -> 1.1.1
+Date: Tue, 01 Oct 2019 05:36:30 +0000
+Message-ID: <69376.merged.1569908190@nixpkgs.nixlore.dev>
+In-Reply-To: <69376@nixpkgs.nixlore.dev>
+References: <69376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69528#pullrequestreview-295374508
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69376
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-executables seem to work
-leaf package
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/69528
-1 package were build:
-flatpak-builder
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 1ac5e08d5de224dd04d71d8bdd12be73acfbe1b8.
