@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-extensions.python-language-server: init
-Date: Tue, 01 Oct 2019 09:47:52 +0000
-Message-ID: <70058.c536959414@nixpkgs.nixlore.dev>
-In-Reply-To: <70058@nixpkgs.nixlore.dev>
-References: <70058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add lib.kernel
+Date: Tue, 01 Oct 2019 10:07:28 +0000
+Message-ID: <70157.c536966908@nixpkgs.nixlore.dev>
+In-Reply-To: <70157@nixpkgs.nixlore.dev>
+References: <70157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70058#issuecomment-536959414
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70157#issuecomment-536966908
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like I need to patchelf the interpreter. I am trying to add hooks to extra-nuget.nix ...
+I don't think package-specific functions should be in `lib`. `lib` should be generic.
