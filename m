@@ -1,15 +1,19 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagescan: init at 3.59.2
-Date: Tue, 01 Oct 2019 08:11:28 +0000
-Message-ID: <69894.c536922097@nixpkgs.nixlore.dev>
-In-Reply-To: <69894@nixpkgs.nixlore.dev>
-References: <69894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 1.6.8 -> 2.0.4
+Date: Tue, 01 Oct 2019 08:24:53 +0000
+Message-ID: <69744.r295439027@nixpkgs.nixlore.dev>
+In-Reply-To: <69744@nixpkgs.nixlore.dev>
+References: <69744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69894#issuecomment-536922097
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69744#pullrequestreview-295439027
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Further effort goes into https://github.com/NixOS/nixpkgs/pull/70160
+Approved.
+
+Tested the executable, all looks good
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
