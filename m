@@ -1,29 +1,37 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qubes-core-vchan-xen: init at 4.1.2
-Date: Tue, 01 Oct 2019 22:04:58 +0000
-Message-ID: <70204.c537252737@nixpkgs.nixlore.dev>
-In-Reply-To: <70204@nixpkgs.nixlore.dev>
-References: <70204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add dkudriavtsev
+Date: Tue, 01 Oct 2019 22:11:58 +0000
+Message-ID: <70213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70204#issuecomment-537252737
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70213
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/nix/store/nwjvmbqp3ldzy9hhbcd363sldimhg3s3-qubes-core-vchan-xen-4.1.2
-├── include
-│   ├── u2mfn-kernel.h
-│   ├── u2mfnlib.h
-│   └── vchan-xen
-│       └── libvchan.h
-└── lib
-    ├── libu2mfn.so
-    ├── libvchan-xen.so
-    └── pkgconfig
-        └── vchan-xen.pc
+###### Motivation for this change
 
-4 directories, 6 files
-```
+I plan to add several packages and would like to add myself as a maintainer.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70213
+base-commit: f321347d91d33e0fc8389624d11bc3d30678cd5c
