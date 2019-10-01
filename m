@@ -1,24 +1,38 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kwallet-pam: wrap pam_kwallet_init
-Date: Tue, 01 Oct 2019 10:30:24 +0000
-Message-ID: <70140.rc329985595@nixpkgs.nixlore.dev>
-In-Reply-To: <70140.patch.a296cc254f68@nixpkgs.nixlore.dev>
-References: <70140@nixpkgs.nixlore.dev> <70140.patch.a296cc254f68@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtbase: Disable QAppleTestLogger on Darwin
+Date: Tue, 01 Oct 2019 10:33:37 +0000
+Message-ID: <70164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70140#discussion_r329985595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70164
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/kwallet-pam.nix b/pkgs/desktops/plasma-5/kwallet-pam.nix
-> @@ -4,7 +4,8 @@ mkDerivation {
->    name = "kwallet-pam";
->    nativeBuildInputs = [ extra-cmake-modules ];
->    buildInputs = [ pam socat libgcrypt qtbase kwallet ];
-> -  postPatch = ''
-> -    sed -i pam_kwallet_init -e "s|socat|${lib.getBin socat}/bin/socat|"
-> +  qtWrapperArgs = [ "--prefix PATH : ${lib.getBin socat}/bin" ];
 
-I would prefer to leave the patch in place for the absolute path of `socat`. I don't like prefixing `PATH` when we know exactly what program we are looking for; there's not telling in the future what other programs might end up at that `PATH` entry.
+###### Motivation for this change
+
+This pull request regenerates the patches for `qtbase` on macOS including disabling `QAppleTestLogger`, which causes build failures. The build on Linux should not be affected.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70164
+base-commit: 503081fa5be25e5054f490182a13f1c517e0664d
