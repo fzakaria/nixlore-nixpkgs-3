@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_12: 1.12.9 -> 1.12.10
-Date: Tue, 01 Oct 2019 08:20:01 +0000
-Message-ID: <70153.c536924945@nixpkgs.nixlore.dev>
-In-Reply-To: <70153@nixpkgs.nixlore.dev>
-References: <70153@nixpkgs.nixlore.dev>
+Subject: Re: Reliable and trustworthy mirror for Epson artifacts (and maybe others)
+Date: Tue, 01 Oct 2019 08:20:16 +0000
+Message-ID: <70155.c536925063@nixpkgs.nixlore.dev>
+In-Reply-To: <70155@nixpkgs.nixlore.dev>
+References: <70155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70153#issuecomment-536924945
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70155#issuecomment-536925063
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build go_1_12
+@wucke13: it depends on how strong we want the chain of trust to be. Once the artifact disappears from the original source, there is no way to compare it with the original anymore and one has to exclusively rely on the reviewers from back-then. But I also opened this issue to discuss options - the signed source would be more ideal, but I'm fine with just the hashes too, if we consider this trustworthy enough.
