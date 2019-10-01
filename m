@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reliable and trustworthy mirror for Epson artifacts (and maybe others)
-Date: Tue, 01 Oct 2019 08:12:51 +0000
-Message-ID: <70155.c536922534@nixpkgs.nixlore.dev>
-In-Reply-To: <70155@nixpkgs.nixlore.dev>
-References: <70155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jormungandr: 0.5.2 -> 0.5.4
+Date: Tue, 01 Oct 2019 08:15:19 +0000
+Message-ID: <70141.merged.1569917719@nixpkgs.nixlore.dev>
+In-Reply-To: <70141@nixpkgs.nixlore.dev>
+References: <70141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70155#issuecomment-536922534
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70141
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is the signing an issue? Isn't the hash for the src in the nix expression a sufficient check?
+Merged into master as a5bd569344e9da449cd69aba09af1291008b6180.
