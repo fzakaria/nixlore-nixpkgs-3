@@ -1,27 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.vim-fsharp: init at 2018-11-13
-Date: Tue, 01 Oct 2019 16:52:21 +0000
-Message-ID: <70186.r295746578@nixpkgs.nixlore.dev>
-In-Reply-To: <70186@nixpkgs.nixlore.dev>
-References: <70186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: Add armv7a-linux to doubles.nix
+Date: Tue, 01 Oct 2019 16:53:15 +0000
+Message-ID: <70194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70186#pullrequestreview-295746578
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70194
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is needed for android.
 
-`nix-review` passes on NixOS
-commits LGTM according to https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#adding-new-plugins-to-nixpkgs
+###### Motivation for this change
 
-```
-[61 built, 63 copied (852.0 MiB), 196.5 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/70186
-34 package were build:
-vimPlugins.coc-git vimPlugins.coc-prettier vimPlugins.ctrlp-vim vimPlugins.defx-nvim vimPlugins.fastfold vimPlugins.jedi-vim vimPlugins.lh-vim-lib vimPlugins.nerdtree vimPlugins.semshi vimPlugins.tlib_vim vimPlugins.traces-vim vimPlugins.vim-addon-actions vimPlugins.vim-addon-completion vimPlugins.vim-addon-goto-thing-at-cursor vimPlugins.vim-addon-nix vimPlugins.vim-addon-sql vimPlugins.vim-addon-syntax-checker vimPlugins.vim-addon-toggle-buffer vimPlugins.vim-android vimPlugins.vim-commentary vimPlugins.vim-flutter vimPlugins.vim-fsharp vimPlugins.vim-fugitive vimPlugins.vim-gitgutter vimPlugins.vim-go vimPlugins.vim-grepper vimPlugins.vim-mucomplete vimPlugins.vim-plug vimPlugins.vim-signify vimPlugins.vim-snipmate vimPlugins.vim-snippets vimPlugins.vim-startify vimPlugins.vim-table-mode vimPlugins.vimtex
-```
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70194
+base-commit: c6a1412132b691107f31161f0ef9b80097b9fe5b
