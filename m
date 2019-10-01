@@ -1,35 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level/release-cross.nix: add android32
-Date: Tue, 01 Oct 2019 17:15:41 +0000
-Message-ID: <70196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level/release-cross.nix: add android32
+Date: Tue, 01 Oct 2019 17:15:42 +0000
+Message-ID: <70196.patch.67b5f7567264@nixpkgs.nixlore.dev>
+In-Reply-To: <70196@nixpkgs.nixlore.dev>
+References: <70196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70196/commits/67b5f7567264e8d0c7ae7ace0455c8ddac97c71e
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70196
-base-commit: b5204d9f5fab3562c3ac9f0e34e65d7aa40d35bf
+ pkgs/top-level/release-cross.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index bc822b466c90..003fb9c4fff9 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -143,9 +143,8 @@ in
+ 
+   x86_64-musl = mapTestOnCross lib.systems.examples.musl64 linuxCommon;
+ 
+-  /* Linux on Aarch64 */
+-  android64 = mapTestOnCross lib.systems.examples.aarch64-android-prebuilt (linuxCommon // {
+-  });
++  android64 = mapTestOnCross lib.systems.examples.aarch64-android-prebuilt linuxCommon;
++  android32 = mapTestOnCross lib.systems.examples.armv7a-android-prebuilt linuxCommon;
+ 
+   wasi32 = mapTestOnCross lib.systems.examples.wasi32 wasiCommon;
+ 
