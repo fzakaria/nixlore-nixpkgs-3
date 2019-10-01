@@ -1,53 +1,33 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Reliable and trustworthy mirror for Epson artifacts (and maybe others)
-Date: Tue, 01 Oct 2019 07:01:10 +0000
-Message-ID: <70155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stenc: init at 1.0.7
+Date: Tue, 01 Oct 2019 07:08:09 +0000
+Message-ID: <70156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70155
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70156
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
 
-Epson seems to be particularly aggressive about removing old versions of their drivers and utilities from their mirrors. This leads to build failures appearing for packages that have been building and working just fine for months, if not longer, when they are suddenly removed. This forces version updates, where maybe other thing would take priority. It also hurts reproducibility.
+###### Motivation for this change
+handle encrypted tape backups
 
-It would be great if we could figure out a way to host a mirror for such artifacts, ideally ensuring authenticity and integrity. 
+###### Things done
 
-I briefly looked into the source RPMs, and unfortunately they are not signed with Epson's PGP key, while the binary artifacts are. This makes it a bit iffy to just host them in some arbitrary github repo. I reached out to their `linux-printer` e-mail address provided in the README, but so far no response. 
-
-If we can't get a signed archive from the vendor, then maybe trusted core members could sign the artifacts establishing some trust that way.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. package version
-2. wait a few months
-3. watch build failure due to 404
-
-**Expected behavior**
-We should be able to build packages for specific versions as long as we require the version.
-
-**Additional context**
-
-https://github.com/NixOS/nixpkgs/pull/69376
-https://github.com/NixOS/nixpkgs/pull/69894#issuecomment-536577580
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: 
-  - pkgs.epson-201106w
-  - pkgs.epkowa
-  - pkgs.epson-workforce-635-nx625-series
-  - pkgs.epson-alc1100
-  - pkgs.epson-escpr
-  - pkgs.epson-escpr2
-  - pkgs.epson_201207w
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70155
+GitHub: https://github.com/NixOS/nixpkgs/pull/70156
+base-commit: 6b11080f9f88c9cc3d0037fe73720bc434e93542
