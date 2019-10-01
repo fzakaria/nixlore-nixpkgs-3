@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.entrance: init at 1.1.10 (and janus init at 0.4.0)
-Date: Tue, 01 Oct 2019 07:50:24 +0000
-Message-ID: <68957.merged.1569916224@nixpkgs.nixlore.dev>
-In-Reply-To: <68957@nixpkgs.nixlore.dev>
-References: <68957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlr-randr: init at unstable-2019-03-21
+Date: Tue, 01 Oct 2019 07:52:17 +0000
+Message-ID: <69019.merged.1569916337@nixpkgs.nixlore.dev>
+In-Reply-To: <69019@nixpkgs.nixlore.dev>
+References: <69019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68957
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69019
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0df4dad270f1993bab38969956f04676c9827d9d.
+Merged into master as b9535664c7ca7ec1c625848dbd4f11a9a7dd8530.
