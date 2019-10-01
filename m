@@ -1,35 +1,41 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-testing: 5.3-rc8 -> 5.4-rc1
-Date: Tue, 01 Oct 2019 20:49:20 +0000
-Message-ID: <70205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-testing: 5.3-rc8 -> 5.4-rc1
+Date: Tue, 01 Oct 2019 20:49:21 +0000
+Message-ID: <70205.patch.bbf1e27eae02@nixpkgs.nixlore.dev>
+In-Reply-To: <70205@nixpkgs.nixlore.dev>
+References: <70205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70205/commits/bbf1e27eae02bedccfcf8427535dce1a01e42e3d
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-me
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70205
-base-commit: bb8b193bd5f3615dad2c25f3d6464774eed89224
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index e653a6459df9..4235c26aea17 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -3,15 +3,15 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.3-rc8";
+-  extraMeta.branch = "5.3";
++  version = "5.4-rc1";
++  extraMeta.branch = "5.4";
+ 
+   # modDirVersion needs to be x.y.z, will always add .0
+   modDirVersion = if (modDirVersionArg == null) then builtins.replaceStrings ["-"] [".0-"] version else modDirVersionArg;
+ 
+   src = fetchurl {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "01pr8xb9akjzafl8zkpwwkmlsjxghv5bx0larkjqdakjfspqnhzj";
++    sha256 = "1a9h0g249b3aznn6jz92y5vpr02v921mgf72rj0nbblcfhrimzk9";
+   };
+ 
+   # Should the testing kernels ever be built on Hydra?
