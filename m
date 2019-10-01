@@ -1,63 +1,40 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: texlive: Armenian hyphenation (loadhyph-hy.tex) is missing
-Date: Tue, 01 Oct 2019 13:08:59 +0000
-Message-ID: <70175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] adoptopenjdk-bin: 11.0.3 -> 11.0.5, 8.0.222 -> 8.0.232 [Security fixes]
+Date: Tue, 01 Oct 2019 13:09:13 +0000
+Message-ID: <70176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70175
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70176
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so, this is more of a help request rather than a bug report, I guess, as I am totally confused.
+###### Motivation for this change
 
-I am trying to build a bunch of LaTeX files which come with a complicated build system, I honestly have no idea how it works, but it seems to use some standard TeX-related tools that I am not familiar with (all I know how to do is run `pdflatex`). During the build process I get this weird error:
-```
-! I can't find file `loadhyph-hy.tex'.
-<to be read again>
-                   \relax
-l.169   \repeat
+- Security fixes
+- Other fixes
 
-(Press Enter to retry, or Control-D to exit)
-Please type another input file name:
-! Emergency stop.
-<to be read again>
-                   \relax
-l.169   \repeat
+https://adoptopenjdk.net/release_notes.html#jdk11_0_4
 
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on pdflatex.log.
-mktexfmt [ERROR]: running `pdftex -ini   -jobname=pdflatex -progname=pdflatex -translate-file=cp227.tcx *pdflatex.ini >&2 </dev/null' return status 1
-mktexfmt [ERROR]: return error due to options --strict
-mktexfmt [INFO]: Disabled formats: 6
-mktexfmt [INFO]: Not selected formats: 43
-mktexfmt [INFO]: Failed to build: 1 (pdftex/pdflatex)
-mktexfmt [INFO]: Total formats: 50
-mktexfmt [INFO]: exiting with status 1
-I can't find the format file `pdflatex.fmt'!
-```
-(It is worth mentioning that the files I am trying to build have nothing to do with Aremenian. In fact, they don’t even use hyphenation.)
+###### Things done
 
-So I tried to figure out what is going on and ended up in `/nix/store/[...]-texlive-combined-full-2018/share/texmf/tex/generic`, where there is a file called `config/language.dat` which contains:
-```
-armenian loadhyph-hy.tex
-```
-A little bit of searching told me that `loadhyph-*.tex` files are all located in `hyph-utf8/loadhyph/`, so my natural instinct was to count them:
-```
-› find hyph-utf8/loadhyph -name 'loadhyph-*' | wc -l
-      76
-```
-and
-```
-› cat config/language.dat | grep 'loadhyph-.*\.tex' | wc -l
-      77
-```
-Hmmmmm...
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Sure enough, on a closer inspection, it turns out that the only missing file is the `-hy` one. At the same time I can clearly see it in the [texlive distribution](http://www.tug.org/texlive//Contents/live/texmf-dist/tex/generic/hyph-utf8/loadhyph/loadhyph-hy.tex).
+###### Notify maintainers
 
-Is this because the texlive scheme I installed does not contain the armenian hyphenation package or is there something wrong with the armenian hyphenation package in nixpkgs?
+cc @taku0
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70175
+GitHub: https://github.com/NixOS/nixpkgs/pull/70176
+base-commit: b339f29a277cd430c7fdd1677bcbb59ca6619945
