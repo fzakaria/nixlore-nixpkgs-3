@@ -1,52 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jglukasik" <jglukasik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 19.09 + lightdm + home-manager cannot log in
-Date: Mon, 30 Sep 2019 23:24:04 +0000
-Message-ID: <70142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Tirex: init at 0.6.1
+Date: Tue, 01 Oct 2019 00:16:14 +0000
+Message-ID: <70143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70142
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70143
+X-GitHub-Login: jglukasik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-When I tried 19.09 (https://github.com/Ericson2314/nixos-configuration/commit/4182b732eb1b07cc6fa0070108e75ffa9584a531 should be representative, I am booting from an old nixos generation with that ATM), LightDM no longer had me under the easy-access dropdown list of users. When I logged in by typing my username instead, the login failed, and I couldn't find anything fresh in:
+I'm working on some OSM tooling, with the eventual goal of creating a NixOS service for running a tile server.  For now, I am adding the new nixpkgs as i get them manually working, and once all the pieces are in place I'll work on the NixOS service.
 
-1. `~/.xsesssion-errors`
-2. `/var/log/lightdm.log`
-3 `journalctl --user <stuff>`
+I manually tested this package by following the steps in https://wiki.openstreetmap.org/wiki/Tirex/Quick_Start (this required enabling and configuring `mod_tile` for Apache)
 
-I temporary switched display managers to slim, and that did work. (well my user systemd units seemed a bit messed up, but I am not sure that is releted.)
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. NixOS 19.09
-2. lightdm as desktop mananger
-3. home manager controlled xsession
-4. Try to log in
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-
-@matthewbauer thought that perhaps there was some dbus thing was down, and so lightdm neither learned who the list of users was, nor had enough information do the log in.
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70142
+GitHub: https://github.com/NixOS/nixpkgs/pull/70143
+base-commit: 08431598db3a030650d389edc457171d52c3a0d1
