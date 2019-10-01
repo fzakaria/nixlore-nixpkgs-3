@@ -1,15 +1,15 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mac os x gitkraken support
-Date: Tue, 01 Oct 2019 04:25:21 +0000
-Message-ID: <67867.c536857113@nixpkgs.nixlore.dev>
-In-Reply-To: <67867@nixpkgs.nixlore.dev>
-References: <67867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quassel: Fix use of `mkDerivation`
+Date: Tue, 01 Oct 2019 05:24:47 +0000
+Message-ID: <67746.merged.1569907487@nixpkgs.nixlore.dev>
+In-Reply-To: <67746@nixpkgs.nixlore.dev>
+References: <67746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67867#issuecomment-536857113
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67746
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah i had a bit of a look, i think it's just a matter of carefully reviewing all the dependencies and using the above link to get the zip :man_shrugging:
+Merged into master as 0daea5f19718336300f83127cf95306383f8689e.
