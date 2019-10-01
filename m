@@ -1,20 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openwsman: 2.6.9 -> 2.6.11
-Date: Tue, 01 Oct 2019 00:42:35 +0000
-Message-ID: <69719.r295320878@nixpkgs.nixlore.dev>
-In-Reply-To: <69719@nixpkgs.nixlore.dev>
-References: <69719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.9.3 -> 1.9.5
+Date: Tue, 01 Oct 2019 00:44:12 +0000
+Message-ID: <69724.r295321191@nixpkgs.nixlore.dev>
+In-Reply-To: <69724@nixpkgs.nixlore.dev>
+References: <69724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69719#pullrequestreview-295320878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69724#pullrequestreview-295321191
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could use some love
+Approved.
+
+`nix-review` passes on NixOS
+builds on darwin and linux
+executables seem to work
+leaf package
 
 ```
-[nix-shell:~/.cache/nix-review/pr-69719]$ ./results/openwsman/bin/winrs --help
-bash: ./results/openwsman/bin/winrs: /usr/bin/ruby: bad interpreter: No such file or directory
+[3 built, 3 copied (377.1 MiB), 96.9 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/69724
+1 package were build:
+go-ethereum
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
