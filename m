@@ -1,27 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.qds_sdk: init at 1.12.0
-Date: Tue, 01 Oct 2019 13:44:34 +0000
-Message-ID: <70055.rc330065091@nixpkgs.nixlore.dev>
-In-Reply-To: <70055.patch.f2a1d489898e@nixpkgs.nixlore.dev>
-References: <70055@nixpkgs.nixlore.dev> <70055.patch.f2a1d489898e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] testdisk: deduplicating testdisk/photorec
+Date: Tue, 01 Oct 2019 13:49:24 +0000
+Message-ID: <69945.rc330067579@nixpkgs.nixlore.dev>
+In-Reply-To: <69945.rc330053611@nixpkgs.nixlore.dev>
+References: <69945@nixpkgs.nixlore.dev> <69945.rc330053611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70055#discussion_r330065091
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69945#discussion_r330067579
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qds_sdk/default.nix b/pkgs/development/python-modules/qds_sdk/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/tools/system/testdisk/default.nix b/pkgs/tools/system/testdisk/default.nix
+> @@ -0,0 +1,74 @@
 > [...]
-> + urllib3 }:
+> +  ++ stdenv.lib.optional enableJpeg libjpeg
+> +  ++ stdenv.lib.optional enableZlib zlib
+> +  ++ stdenv.lib.optional enableNtfs ntfs3g
+> +  ++ stdenv.lib.optional enableExtFs e2fsprogs
+> +  ++ stdenv.lib.optional enableEwf libewf
+> +  ++ stdenv.lib.optional enableQt [ qtbase qttools qwt ];
 > +
-> +buildPythonPackage rec {
-> +  pname = "qds_sdk";
-> +  version = "1.12.0";
-> +
-> +  # pypi does not contain tests, using github sources instead
-> +  src = fetchgit {
+> +  nativeBuildInputs = stdenv.lib.optional enableQt [ wrapQtAppsHook ];
 
-Please use `fetchFromGitHub` instead of `fetchgit`
+Yep, turns out it's redundant. Thanks.
