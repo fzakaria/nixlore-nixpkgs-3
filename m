@@ -1,51 +1,37 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] riot-desktop: 1.4.0 -> 1.4.1
-Date: Tue, 01 Oct 2019 18:54:48 +0000
-Message-ID: <70200.patch.7a82c74afebb@nixpkgs.nixlore.dev>
-In-Reply-To: <70200@nixpkgs.nixlore.dev>
-References: <70200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpegthumbnailer: 2.2.0 -> 2.2.1
+Date: Tue, 01 Oct 2019 18:57:56 +0000
+Message-ID: <70201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70200/commits/7a82c74afebb1f5ec631033d39d2ffbb6f744d05
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70201
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/riot/riot-desktop-package.json         | 2 +-
- .../networking/instant-messengers/riot/riot-desktop.nix       | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-index cfc38fb4ae7e..d305fade0382 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "riot-web",
-   "productName": "Riot",
-   "main": "src/electron-main.js",
--  "version": "1.4.0",
-+  "version": "1.4.1",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "New Vector Ltd.",
-   "dependencies": {
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-index 885e90a98c44..7b5bb1e04f33 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-@@ -6,12 +6,12 @@
- 
- let
-   executableName = "riot-desktop";
--  version = "1.4.0";
-+  version = "1.4.1";
-   riot-web-src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "riot-web";
-     rev = "v${version}";
--    sha256 = "1p8bl7v2214shywn53fpcb27vvvdjrs3kcys3f045v2l5fg5xhsa";
-+    sha256 = "0w4w39smak6hp65vam5rrz6l48rb4yzszzyn1yjhr1m8w8j9bvfl";
-   };
- 
- in yarn2nix-moretea.mkYarnPackage rec {
+Package update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70201
+base-commit: f349aa3e5e8a74440ea8e697777500580e9d99ee
