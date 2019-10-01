@@ -1,23 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qubes-core-vchan-xen: init at 4.1.2
-Date: Tue, 01 Oct 2019 21:14:50 +0000
-Message-ID: <70204.rc330279183@nixpkgs.nixlore.dev>
-In-Reply-To: <70204.rc330274102@nixpkgs.nixlore.dev>
-References: <70204@nixpkgs.nixlore.dev> <70204.rc330274102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cawbird: init at 1.0.1, replace corebird
+Date: Tue, 01 Oct 2019 21:14:55 +0000
+Message-ID: <70168.c537233679@nixpkgs.nixlore.dev>
+In-Reply-To: <70168@nixpkgs.nixlore.dev>
+References: <70168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70204#discussion_r330279183
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70168#issuecomment-537233679
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix b/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, fetchFromGitHub, xen_4_10 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "qubes-core-vchan-xen";
-> +  version = "4.1.0";
+@Lassulus yes it is, but I don't know how to get rid of it.
 
-Thanks, updated with `PREFIX=/`.
+I'm surprised it was added to the PR diff, as I just picked the existing commits in their previous order in my rebase -_-
