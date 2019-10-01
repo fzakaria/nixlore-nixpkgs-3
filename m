@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cawbird: init at 1.0.1, replace corebird
-Date: Tue, 01 Oct 2019 17:02:29 +0000
-Message-ID: <70168.rc330168601@nixpkgs.nixlore.dev>
+Date: Tue, 01 Oct 2019 17:02:37 +0000
+Message-ID: <70168.rc330168646@nixpkgs.nixlore.dev>
 In-Reply-To: <70168.patch.e1c7d2079336@nixpkgs.nixlore.dev>
 References: <70168@nixpkgs.nixlore.dev> <70168.patch.e1c7d2079336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70168#discussion_r330168601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70168#discussion_r330168646
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/cawbird/default.nix b/pkgs/applications/networking/cawbird/default.nix
 > @@ -0,0 +1,38 @@
 > [...]
-> +    patchShebangs data/meson_post_install.py
 > +  '';
 > +
 > +  meta = {
@@ -23,7 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +    longDescription = "Cawbird is a modern, easy and fun Twitter client. Fork of the discontinued Corebird.";
 > +    homepage = https://corebird.baedert.org/;
 > +    license = stdenv.lib.licenses.gpl3;
+> +    platforms = stdenv.lib.platforms.linux;
 
 ```suggestion
-    license = licenses.gpl3;
+    platforms = platforms.linux;
 ```
