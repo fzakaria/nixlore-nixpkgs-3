@@ -1,37 +1,70 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-audit: init at 0.9.1
-Date: Tue, 01 Oct 2019 14:49:13 +0000
-Message-ID: <70180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-audit: init at 0.9.1
+Date: Tue, 01 Oct 2019 14:49:14 +0000
+Message-ID: <70180.patch.4941a8b8e2c2@nixpkgs.nixlore.dev>
+In-Reply-To: <70180@nixpkgs.nixlore.dev>
+References: <70180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70180/commits/4941a8b8e2c2ba5218441cbf0077b5117dfb34e9
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cargo-audit` is a subcommand for cargo which audits Cargo.lock files for crates with security vulnerabilities
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+cargo-audit is a subcommand for cargo which audits Cargo.lock files for crates
+with security vulnerabilities
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70180
-base-commit: d1a8006b89bdfb511450316e5088a179a8e69d78
+ .../cargo-audit/default.nix                   | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/package-management/cargo-audit/default.nix
+
+diff --git a/pkgs/tools/package-management/cargo-audit/default.nix b/pkgs/tools/package-management/cargo-audit/default.nix
+new file mode 100644
+index 000000000000..45422f613d0d
+--- /dev/null
++++ b/pkgs/tools/package-management/cargo-audit/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, lib, rustPlatform, fetchFromGitHub, openssl, pkg-config, Security, libiconv }:
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-audit";
++  version = "0.9.1";
++
++  src = fetchFromGitHub {
++    owner = "RustSec";
++    repo = "cargo-audit";
++    rev = "v${version}";
++    sha256 = "0j556dh0lf2l8nq7pfl5bbypgsvp00fh6ckms9wr4dgb8xvpf2r1";
++  };
++
++  cargoSha256 = "0200x0bdllq7mpxmp7ly5jarpkc3gpg22gxq8qvdbnmyd39b7wx0";
++
++  buildInputs = [ openssl libiconv ] ++ lib.optionals stdenv.isDarwin [ Security ];
++  nativeBuildInputs = [ pkg-config ];
++
++  # The tests require network access which is not available in sandboxed Nix builds.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Audit Cargo.lock files for crates with security vulnerabilities";
++    homepage = "https://rustsec.org";
++    license = with licenses; [ mit asl20 ];
++    maintainers = with maintainers; [ basvandijk ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b7308fff8ac7..25ac15f3a973 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8371,6 +8371,9 @@ in
+ 
+   defaultCrateOverrides = callPackage ../build-support/rust/default-crate-overrides.nix { };
+ 
++  cargo-audit = callPackage ../tools/package-management/cargo-audit {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+   cargo-download = callPackage ../tools/package-management/cargo-download { };
+   cargo-edit = callPackage ../tools/package-management/cargo-edit { };
+   cargo-graph = callPackage ../tools/package-management/cargo-graph { };
