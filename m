@@ -1,19 +1,17 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] gitlab: 12.1.6 -> 12.3.0
-Date: Tue, 01 Oct 2019 18:42:18 +0000
-Message-ID: <69325.c537173785@nixpkgs.nixlore.dev>
-In-Reply-To: <69325@nixpkgs.nixlore.dev>
-References: <69325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iso-image: add loopback.cfg support to boot iso from grub
+Date: Tue, 01 Oct 2019 21:46:55 +0000
+Message-ID: <69214.c537246320@nixpkgs.nixlore.dev>
+In-Reply-To: <69214@nixpkgs.nixlore.dev>
+References: <69214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69325#issuecomment-537173785
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69214#issuecomment-537246320
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Milan <notifications@github.com> writes:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> @bgamari did you forget to commit some things? I can not build gitlab-shell for multiple reasons. The patch could not be applied, and then it complained about missing "rubocop".
->
-I just pushed the current state of my branch.
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/64
