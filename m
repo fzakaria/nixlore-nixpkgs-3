@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: Prevent network warning when checking config
-Date: Wed, 02 Oct 2019 21:15:13 +0000
-Message-ID: <69868.merged.1570050913@nixpkgs.nixlore.dev>
-In-Reply-To: <69868@nixpkgs.nixlore.dev>
-References: <69868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 2.5.3 -> 2.6.0
+Date: Wed, 02 Oct 2019 21:19:00 +0000
+Message-ID: <69743.c537685782@nixpkgs.nixlore.dev>
+In-Reply-To: <69743@nixpkgs.nixlore.dev>
+References: <69743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69868
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69743#issuecomment-537685782
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 899937e1caa949198c0c9be797ca5598251647d8.
+there's a few nextcloud nixos tests, but I don't think they include any client logic. May be nice to add another to verify that the most common scenarios are supported.
