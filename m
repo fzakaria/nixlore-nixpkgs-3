@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 1.4.2 -> 1.4.3
-Date: Wed, 02 Oct 2019 09:01:19 +0000
-Message-ID: <69556.c537403621@nixpkgs.nixlore.dev>
-In-Reply-To: <69556@nixpkgs.nixlore.dev>
-References: <69556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zeek: 2.5.5 -> 3.0.0
+Date: Wed, 02 Oct 2019 09:01:22 +0000
+Message-ID: <70046.c537403636@nixpkgs.nixlore.dev>
+In-Reply-To: <70046@nixpkgs.nixlore.dev>
+References: <70046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69556#issuecomment-537403621
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70046#issuecomment-537403636
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the other packages in the `nix-review` seem to work.
+Sorry I meant to say add me as maintainer.
