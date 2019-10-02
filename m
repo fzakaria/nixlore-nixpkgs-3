@@ -1,22 +1,15 @@
-From: "luke-clifton" <luke-clifton@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages: fix barbly
-Date: Wed, 02 Oct 2019 06:12:09 +0000
-Message-ID: <70222.c537351740@nixpkgs.nixlore.dev>
-In-Reply-To: <70222@nixpkgs.nixlore.dev>
-References: <70222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitlab: 12.1.6 -> 12.3.5, bundler: 1.17.2 -> 1.17.3
+Date: Wed, 02 Oct 2019 06:12:58 +0000
+Message-ID: <70216.c537351926@nixpkgs.nixlore.dev>
+In-Reply-To: <70216@nixpkgs.nixlore.dev>
+References: <70216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70222#issuecomment-537351740
-X-GitHub-Login: luke-clifton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70216#issuecomment-537351926
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is how I did test it, simple overlay and manually applying what I think the result of this PR will do.
-
-```
-self: super:
-{
-    barbly = self.haskell.lib.addBuildDepend (self.haskellPackages.callHackage "barbly" "0.1.0.0" {}) self.darwin.apple_sdk.frameworks.AppKit;
-}
-```
+Actually, looking at my GitLab user's authorized keys file it refers to `gitlab-shell-7.2.1` (my test box was quite out-of-date). I suspect `authorized_keys` just needs to be [rebuilt](https://docs.gitlab.com/ce/administration/raketasks/maintenance.html#rebuild-authorized_keys-file).
