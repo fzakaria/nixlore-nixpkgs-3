@@ -1,37 +1,27 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpa_supplicant: apply patch for CVE-2019-16275
-Date: Wed, 02 Oct 2019 19:28:11 +0000
-Message-ID: <70266.patch.559687498b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <70266@nixpkgs.nixlore.dev>
-References: <70266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] sourcehut.*: 2019.10.02
+Date: Wed, 02 Oct 2019 19:28:12 +0000
+Message-ID: <70255.rc330730254@nixpkgs.nixlore.dev>
+In-Reply-To: <70255.rc330660124@nixpkgs.nixlore.dev>
+References: <70255@nixpkgs.nixlore.dev> <70255.rc330660124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70266/commits/559687498b4d0777802067a6929cfdb758b8fabb
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70255#discussion_r330730254
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/wpa_supplicant/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
+> @@ -30,9 +31,34 @@ buildPythonPackage rec {
+> [...]
+>    doCheck = false;
+>  
+> +  checkInputs = [
+> +    pytest
+> +    factory_boy
+> +  ];
+> +
+> +  checkPhase = let
 
-diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-index 69525c92ede9..f0abc1660817 100644
---- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
-+++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-@@ -13,6 +13,14 @@ stdenv.mkDerivation rec {
-     sha256 = "05qzak1mssnxcgdrafifxh9w86a4ha69qabkg4bsigk499xyxggw";
-   };
- 
-+  patches = [
-+    (fetchurl {
-+      name = "CVE-2019-16275.patch";
-+      url = "https://w1.fi/security/2019-7/0001-AP-Silently-ignore-management-frame-from-unexpected-.patch";
-+      sha256 = "15xjyy7crb557wxpx898b5lnyblxghlij0xby5lmj9hpwwss34dz";
-+    })
-+  ];
-+
-   # TODO: Patch epoll so that the dbus actually responds
-   # TODO: Figure out how to get privsep working, currently getting SIGBUS
-   extraConfig = ''
+If I'm not mistaken `checkPhase` is not supposed to work for python. Even if I'm wrong, we should probably try to clarify in comments what is going on here.
