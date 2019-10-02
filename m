@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [backport] corebird: drop discontinued package and replace with cawbird
-Date: Wed, 02 Oct 2019 22:19:55 +0000
-Message-ID: <70287.c537705873@nixpkgs.nixlore.dev>
-In-Reply-To: <70287@nixpkgs.nixlore.dev>
-References: <70287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove obsolete patch for Hedgehog on ghc-8.8.1
+Date: Wed, 02 Oct 2019 22:21:11 +0000
+Message-ID: <70292.c537706204@nixpkgs.nixlore.dev>
+In-Reply-To: <70292@nixpkgs.nixlore.dev>
+References: <70292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70287#issuecomment-537705873
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70292#issuecomment-537706204
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah wait this is a backport.
-Sorry for the confusion @schmittlauch.
-I guess we should fix what's on master first.
+Also, not in scope of this PR; but I think referring to `master` branches on these patches might be a mistake when we can easily depend on a specific revision of `head-hackage` repository.
