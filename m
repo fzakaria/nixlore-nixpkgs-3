@@ -1,15 +1,29 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcxx: fix build on linux musl
-Date: Wed, 02 Oct 2019 11:50:40 +0000
-Message-ID: <70244.c537456667@nixpkgs.nixlore.dev>
-In-Reply-To: <70244@nixpkgs.nixlore.dev>
-References: <70244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] linux: drop non-LTS versioned kernel attributes
+Date: Wed, 02 Oct 2019 11:53:04 +0000
+Message-ID: <70202.rc330506279@nixpkgs.nixlore.dev>
+In-Reply-To: <70202.rc330259350@nixpkgs.nixlore.dev>
+References: <70202@nixpkgs.nixlore.dev> <70202.rc330259350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70244#issuecomment-537456667
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70202#discussion_r330506279
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libunwind libcxx libcxxabi
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15898,19 +15891,14 @@ in
+> [...]
+>    linuxPackages_mptcp = linuxPackagesFor pkgs.linux_mptcp;
+>    linuxPackages_rpi = linuxPackagesFor pkgs.linux_rpi;
+>    linuxPackages_4_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_4);
+>    linuxPackages_4_9 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_9);
+>    linuxPackages_4_14 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_14);
+>    linuxPackages_4_19 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_19);
+> -  linuxPackages_5_2 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_2);
+> -  linuxPackages_5_3 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_3);
+
+Hmm. This doesn’t match at all with [this discussion](https://logs.nix.samueldr.com/nixos-dev/2019-06-24#2333952;) that prompted this PR, nor with what the manual says (added in https://github.com/NixOS/nixpkgs/pull/63735).
+
+Mentioning some people from that discussion: @domenkozar @Ekleog @grahamc @LnL7 @timokau
