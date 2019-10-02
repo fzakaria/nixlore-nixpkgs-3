@@ -1,24 +1,42 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: binutils-2.31.1: 8 advisories
-Date: Wed, 02 Oct 2019 08:22:30 +0000
-Message-ID: <70082.c537389836@nixpkgs.nixlore.dev>
-In-Reply-To: <70082@nixpkgs.nixlore.dev>
-References: <70082@nixpkgs.nixlore.dev>
+Subject: raspberry pi doesn't boot without monitor attached
+Date: Wed, 02 Oct 2019 08:24:55 +0000
+Message-ID: <70230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70082#issuecomment-537389836
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70230
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patches for these:
+**Describe the bug**
+The 19.09 and unstable aarch64 sd images won't boot on the raspberry pi 3A+ (checked myself) and 3B+ (I think I heard this) if no monitor is connected to its HDMI port.
 
-* CVE-2018-1000876: https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=patch;h=3a551c7a1b80fca579461774860574eabfd7f18f
-* CVE-2018-20623: https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=patch;h=28e817cc440bce73691c03e01860089a0954a837
-* CVE-2018-20651: https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=patch;h=54025d5812ff100f5f0654eb7e1ffd50f2e37f5f
-* CVE-2018-20657: upstream does not find it worthy to fix, 10 bytes memory leak in a short lived program
-* CVE-2018-20671: https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=patch;h=11fa9f134fd658075c6f74499c780df045d9e9ca
-* CVE-2018-20673: no upstream patch at this point
-* CVE-2018-20712: no upstream patch at this point
-* CVE-2019-1010204: RFC patch on the mailing list https://www.sourceware.org/ml/binutils/2019-08/msg00022.html
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Write 19.09 or unstable sd image to SD card
+2. Insert SD card in raspberry pi
+3. Power up with no monitor attached
+
+**Expected behavior**
+Boots.
+
+**Actual behaviour**
+Boot loop, where u-boot repeatedly resets when trying to initialise the graphical console.
+
+**Additional context**
+This works if the firmware in the pi boot partition is replaced with raspberrypifw from 19.03.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: raspberrypifw
+# a list of nixos modules affected by the problem
+module:
+```
+
+cc @mmahut who I believe had this issue too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70230
