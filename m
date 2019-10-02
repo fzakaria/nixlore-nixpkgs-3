@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.6 -> 1.3.8
-Date: Wed, 02 Oct 2019 20:52:15 +0000
-Message-ID: <70224.r296518898@nixpkgs.nixlore.dev>
-In-Reply-To: <70224@nixpkgs.nixlore.dev>
-References: <70224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 6.2.0 -> 6.2.1
+Date: Wed, 02 Oct 2019 20:54:11 +0000
+Message-ID: <70056.r296519936@nixpkgs.nixlore.dev>
+In-Reply-To: <70056@nixpkgs.nixlore.dev>
+References: <70056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70224#pullrequestreview-296518898
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70056#pullrequestreview-296519936
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+Tested with `nix-review`. Started git kraken and registered, looked at a repo (logs, diff).
+
+Reviewed-by: kmein <kmein@users.noreply.github.com>
