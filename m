@@ -1,35 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] linux: drop non-LTS versioned kernel attributes
-Date: Wed, 02 Oct 2019 19:20:16 +0000
-Message-ID: <70202.rc330727157@nixpkgs.nixlore.dev>
-In-Reply-To: <70202.rc330259350@nixpkgs.nixlore.dev>
-References: <70202@nixpkgs.nixlore.dev> <70202.rc330259350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-live-desktop: add smaller desktop icon
+Date: Wed, 02 Oct 2019 19:20:52 +0000
+Message-ID: <70265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70202#discussion_r330727157
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70265
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15898,19 +15891,14 @@ in
-> [...]
->    linuxPackages_mptcp = linuxPackagesFor pkgs.linux_mptcp;
->    linuxPackages_rpi = linuxPackagesFor pkgs.linux_rpi;
->    linuxPackages_4_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_4);
->    linuxPackages_4_9 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_9);
->    linuxPackages_4_14 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_14);
->    linuxPackages_4_19 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_19);
-> -  linuxPackages_5_2 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_2);
-> -  linuxPackages_5_3 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_3);
+###### Motivation for this change
 
-Hm, I previously had a discussion on the same topic, with the conclusion that backporting the latest kernels, thus ensuring dropping EOL'd kernels won't revert `_latest` to a prior version was the way to go. That was before pinging @NeQuissimus on the topic.
+Original 1024x1024 icon doesn't show properly in KDE
 
-I think we may need to revise the phrasing to drop the kernel example since we have a (de facto, I see) process to handle it.
+###### Things done
 
-Additionally, writing down the fact that the versioned kernel attributes and kernel upgrades are to be backported would be needed, I think.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And furthermore, we may want to codify the fact that the versioned kernel attributes will be dropped on EOL, both from stable and unstable when it happens.
+###### Notify maintainers
 
-Thoughts?
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70265
+base-commit: dc00a981b2dc408616f5815e67c6f26c7e96fd16
