@@ -1,35 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging]freeglut: 3.0.0 -> 3.2.1
-Date: Wed, 02 Oct 2019 17:25:53 +0000
-Message-ID: <70235.c537596701@nixpkgs.nixlore.dev>
-In-Reply-To: <70235@nixpkgs.nixlore.dev>
-References: <70235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ispc: do not test on the "host" target
+Date: Wed, 02 Oct 2019 17:31:50 +0000
+Message-ID: <70260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70235#issuecomment-537596701
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70260
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I left off the part when I ran `nix-build -A freeglut.dev`
+This is because some very sensitive tests may fail when using more
+exotic platforms and vector instructions.  For example, floating point
+summation (which is not associative in the first place), or
+transcendental functions.  Arguably, ispc's test suite is too
+sensitive here.
 
-EDIT: Although, it's missing glut.h so i probably ran that on the other PR :( (3.2.0 outputs)
+###### Motivation for this change
 
-fixed output:
-```
-[10:29:04] jon@jon-workstation ~/projects/nixpkgs (bump-freeglut)
-$ realpath ./result-dev
-/nix/store/ng5ybj4dh2ra7xzjd1n86x9g7rnnh7cv-freeglut-3.2.1-dev
-[10:29:29] jon@jon-workstation ~/projects/nixpkgs (bump-freeglut)
-$ tree ./result-dev/include/
-./result-dev/include/
-└── GL
-    ├── freeglut_ext.h
-    ├── freeglut.h
-    ├── freeglut_std.h
-    ├── freeglut_ucall.h
-    └── glut.h
+###### Things done
 
-1 directory, 5 files
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70260
+base-commit: c18e6fb510653e72a093e65ef33ad9354db9b1e5
