@@ -1,15 +1,19 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: python-2.7.16: 1 advisory
-Date: Wed, 02 Oct 2019 21:13:55 +0000
-Message-ID: <70123.c537683836@nixpkgs.nixlore.dev>
-In-Reply-To: <70123@nixpkgs.nixlore.dev>
-References: <70123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micronaut 1.2.1 -> 1.2.3
+Date: Wed, 02 Oct 2019 21:15:22 +0000
+Message-ID: <70163.r296531318@nixpkgs.nixlore.dev>
+In-Reply-To: <70163@nixpkgs.nixlore.dev>
+References: <70163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70123#issuecomment-537683836
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70163#pullrequestreview-296531318
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand that the CVE describes windows installer issue and is therefore not applicable to Nix.
+Approved.
+
+tested with nix-review, created an app, had a flashback about boilerplate and java, but looks good otherwise
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
