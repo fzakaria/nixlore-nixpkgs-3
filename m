@@ -1,19 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "cryptix" <cryptix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lizardfs: init module
-Date: Fri, 06 Sep 2019 16:07:16 +0000
-Message-ID: <46446.c528915492@nixpkgs.nixlore.dev>
-In-Reply-To: <46446@nixpkgs.nixlore.dev>
-References: <46446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP/feedback request: add SSB tale:net
+Date: Wed, 02 Oct 2019 11:34:00 +0000
+Message-ID: <46521.c537451773@nixpkgs.nixlore.dev>
+In-Reply-To: <46521@nixpkgs.nixlore.dev>
+References: <46521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46446#issuecomment-528915492
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46521#issuecomment-537451773
+X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the author, reviewers, and committers: this PR was scanned and appears to add a use of the deprecated `types.string`, which emits a warning as of #66346. Before merging, please change this to another type, possibly:
-
-- `types.str` for a single string where merging does not make sense, or cannot work
-- `types.lines` for multi-line configuration or scripts where merging is possible
-- `types.listOf types.str` for a mergeable list of strings
+Sadly no. This project isn’t under active development currently.
