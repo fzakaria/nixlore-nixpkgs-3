@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (WIP) vcv-rack: 1.1.4 -> 1.1.5
-Date: Wed, 02 Oct 2019 07:31:21 +0000
-Message-ID: <70228.closed.1570001481@nixpkgs.nixlore.dev>
-In-Reply-To: <70228@nixpkgs.nixlore.dev>
-References: <70228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] [security] exim: 4.92.2 -> 4.92.3
+Date: Wed, 02 Oct 2019 07:33:30 +0000
+Message-ID: <70074.c537373419@nixpkgs.nixlore.dev>
+In-Reply-To: <70074@nixpkgs.nixlore.dev>
+References: <70074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70228
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70074#issuecomment-537373419
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please use `git cherry-pick -x` to backport commits. Doing the backport myself. Thanks!
