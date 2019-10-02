@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dpdk update and dpdk 17.11 lts init
-Date: Wed, 02 Oct 2019 14:34:05 +0000
-Message-ID: <66250.c537521885@nixpkgs.nixlore.dev>
-In-Reply-To: <66250@nixpkgs.nixlore.dev>
-References: <66250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] v2ray: init at 4.21.3
+Date: Wed, 02 Oct 2019 19:14:00 +0000
+Message-ID: <66089.c537638564@nixpkgs.nixlore.dev>
+In-Reply-To: <66089@nixpkgs.nixlore.dev>
+References: <66089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66250#issuecomment-537521885
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66089#issuecomment-537638564
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whupps, please rebase
+Squashed and rebased
