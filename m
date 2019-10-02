@@ -1,39 +1,33 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "Utku Demir" <me@utdemir.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove obsolete patch for Hedgehog on ghc-8.8.1
-Date: Wed, 02 Oct 2019 22:13:20 +0000
-Message-ID: <70292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove obsolete patch for Hedgehog on ghc-8.8.1
+Date: Wed, 02 Oct 2019 22:13:21 +0000
+Message-ID: <70292.patch.26e22e6dfe3c@nixpkgs.nixlore.dev>
+In-Reply-To: <70292@nixpkgs.nixlore.dev>
+References: <70292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70292/commits/26e22e6dfe3c6541e2f94f76d579977adacc2a62
 X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The patch was referring to a file in `master` branch which got [removed][1] since now the upstream compiles with GHC 8.8.1.
-
-[1]: https://gitlab.haskell.org/ghc/head.hackage/commit/f7d0cf4c7e7f0440c1986232e86cf36710dabbd8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70292
-base-commit: d33e497b1b450e1c1140376903e82ce07b526178
+ pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index 09faec3cfa37..bdb90250d831 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -98,10 +98,6 @@ self: super: {
+     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hackage-security-0.5.3.0.patch";
+     sha256 = "0l8x0pbsn18fj5ak5q0g5rva4xw1s9yc4d86a1pfyaz467b9i5a4";
+   });
+-  hedgehog = appendPatch (doJailbreak super.hedgehog) (pkgs.fetchpatch {
+-    url = "https://gitlab.haskell.org/ghc/head.hackage/raw/master/patches/hedgehog-1.0.patch";
+-    sha256 = "16gadh1hb74jqvzc9c893sffb1y2vjglblyrqjwp7xfhccq7g8yw";
+-  });
+   regex-tdfa = appendPatch super.regex-tdfa (pkgs.fetchpatch {
+     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/regex-tdfa-1.2.3.1.patch";
+     sha256 = "1lhas4s2ms666prb475gaw2bqw1v4y8cxi66sy20j727sx7ppjs7";
