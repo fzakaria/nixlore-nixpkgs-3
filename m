@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace Non Pam variables in sessionVariables
-Date: Wed, 02 Oct 2019 01:20:29 +0000
-Message-ID: <69316.closed.1569979229@nixpkgs.nixlore.dev>
-In-Reply-To: <69316@nixpkgs.nixlore.dev>
-References: <69316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pyrsistent: 0.15.2 -> 0.15.4
+Date: Wed, 02 Oct 2019 05:22:01 +0000
+Message-ID: <69364.c537340339@nixpkgs.nixlore.dev>
+In-Reply-To: <69364@nixpkgs.nixlore.dev>
+References: <69364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69316
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69364#issuecomment-537340339
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/issues/68361 for visibility.
