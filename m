@@ -1,30 +1,15 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] sourcehut.srht: unmark as broken
-Date: Wed, 02 Oct 2019 15:14:07 +0000
-Message-ID: <70255.patch.55d5a90182f3@nixpkgs.nixlore.dev>
-In-Reply-To: <70255@nixpkgs.nixlore.dev>
-References: <70255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lxd: 3.13 -> 3.18
+Date: Wed, 02 Oct 2019 15:15:54 +0000
+Message-ID: <70209.c537541490@nixpkgs.nixlore.dev>
+In-Reply-To: <70209@nixpkgs.nixlore.dev>
+References: <70209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70255/commits/55d5a90182f382e3455374b0837b43253d4c83fc
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70209#issuecomment-537541490
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/sourcehut/core.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
-index ac33ecbbd8df..d810274c628b 100644
---- a/pkgs/applications/version-management/sourcehut/core.nix
-+++ b/pkgs/applications/version-management/sourcehut/core.nix
-@@ -71,7 +71,6 @@ buildPythonPackage rec {
-     homepage = https://git.sr.ht/~sircmpwn/srht;
-     description = "Core modules for sr.ht";
-     license = licenses.bsd3;
--    broken = true;
-     maintainers = with maintainers; [ eadwu ];
-   };
- }
+Unfortunately, I don't have any prior experience with lxd, so I can't really test it well :(
