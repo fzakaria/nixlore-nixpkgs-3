@@ -1,42 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: raspberry pi doesn't boot without monitor attached
-Date: Wed, 02 Oct 2019 08:24:55 +0000
-Message-ID: <70230@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: cairo-1.16.0: 2 advisories
+Date: Wed, 02 Oct 2019 08:25:36 +0000
+Message-ID: <70083.c537390849@nixpkgs.nixlore.dev>
+In-Reply-To: <70083@nixpkgs.nixlore.dev>
+References: <70083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70230
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70083#issuecomment-537390849
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The 19.09 and unstable aarch64 sd images won't boot on the raspberry pi 3A+ (checked myself) and 3B+ (I think I heard this) if no monitor is connected to its HDMI port.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Write 19.09 or unstable sd image to SD card
-2. Insert SD card in raspberry pi
-3. Power up with no monitor attached
-
-**Expected behavior**
-Boots.
-
-**Actual behaviour**
-Boot loop, where u-boot repeatedly resets when trying to initialise the graphical console.
-
-**Additional context**
-This works if the firmware in the pi boot partition is replaced with raspberrypifw from 19.03.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: raspberrypifw
-# a list of nixos modules affected by the problem
-module:
-```
-
-cc @mmahut who I believe had this issue too.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/70230
+Both of these CVEs don't have upstream patches at this point. I couldn't find a patch in either RHEL or Debian either. Not sure how you want to track these (should probably not be whitelisted... the issues seem to be real) but at this point no-op for nixos.
