@@ -1,18 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [backport] corebird: drop discontinued package and replace with cawbird
-Date: Wed, 02 Oct 2019 22:29:02 +0000
-Message-ID: <70287.c537708220@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2019 22:30:39 +0000
+Message-ID: <70287.c537708628@nixpkgs.nixlore.dev>
 In-Reply-To: <70287@nixpkgs.nixlore.dev>
 References: <70287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70287#issuecomment-537708220
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70287#issuecomment-537708628
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace Can you revert the merged master PR for me or shall I create a revert PR?
+@worldofpeace I thought that reverting the merge of #70168, then fixing it with the alias and release notes and merging it again, might be clenaer then just creating a 2nd PR.
 
-I'm not sure what needs to be reverted?
-We just need a commit to move the `throw` to aliases.nix and another for a release note.
+But if I have your ok for just doing the fixes in an additional PR I'll go for that.
