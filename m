@@ -1,30 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub efi fails on latest nixos-unstable
-Date: Wed, 25 Sep 2019 17:53:09 +0000
-Message-ID: <61718.c535136893@nixpkgs.nixlore.dev>
-In-Reply-To: <61718@nixpkgs.nixlore.dev>
-References: <61718@nixpkgs.nixlore.dev>
+Subject: Re: Corruption of files used during init(rd) prevents boot
+Date: Wed, 02 Oct 2019 20:21:23 +0000
+Message-ID: <61755.c537663549@nixpkgs.nixlore.dev>
+In-Reply-To: <61755@nixpkgs.nixlore.dev>
+References: <61755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-535136893
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61755#issuecomment-537663549
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just had the same issue after switching to 19.09 and switching back to 19.03.
-
-Timeline:
-
-- `nix-channel --remove nixos`
-- `nix-channel add https://nixos.org/channels/nixos-19.09 nixos`
-- `nixos-rebuild switch`
-- `reboot now`
-- booted fine, but there was an unrelated problem, so decided to rollback
-- `nixos-rebuild switch --rollback`
-- `reboot now`
-- got the `error: symbol 'grub_file_filters' not found"` error
-
-I don't use EFI.
-
-Solved it by reinstalling the bootloader with a usb stick.
+Related to https://github.com/NixOS/nixpkgs/issues/26788.
