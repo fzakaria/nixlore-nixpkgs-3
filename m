@@ -1,37 +1,45 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] NixOS 19.03: Patches for CVE-2019-14744
-Date: Wed, 02 Oct 2019 18:35:48 +0000
-Message-ID: <70263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kconfig: Patch for CVE-2019-14744
+Date: Wed, 02 Oct 2019 18:35:49 +0000
+Message-ID: <70263.patch.a7417ebf45a4@nixpkgs.nixlore.dev>
+In-Reply-To: <70263@nixpkgs.nixlore.dev>
+References: <70263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70263/commits/a7417ebf45a40ab7bce2d48a7fc0b88136a48900
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See also: #70102
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+See also: https://phabricator.kde.org/D22979
+See also: https://github.com/NixOS/nixpkgs/issues/70102
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70263
-base-commit: 7035462ddefd963071eaac4fc4838aed50469954
+ pkgs/development/libraries/kde-frameworks/kconfig.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/kde-frameworks/kconfig.nix b/pkgs/development/libraries/kde-frameworks/kconfig.nix
+index 2650843aa55d..210f4f413293 100644
+--- a/pkgs/development/libraries/kde-frameworks/kconfig.nix
++++ b/pkgs/development/libraries/kde-frameworks/kconfig.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, extra-cmake-modules, qtbase, qttools }:
++{ mkDerivation, lib, fetchpatch, extra-cmake-modules, qtbase, qttools }:
+ 
+ mkDerivation {
+   name = "kconfig";
+@@ -6,6 +6,14 @@ mkDerivation {
+     maintainers = [ lib.maintainers.ttuegel ];
+     broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
+   };
++  patches = [
++    # https://phabricator.kde.org/D22979
++    (fetchpatch {
++      url = "https://cgit.kde.org/kconfig.git/patch/?id=5d3e71b1d2ecd2cb2f910036e614ffdfc895aa22";
++      sha256 = "0vzrwkv3l8dlr786l6h0hqq208i6i1fbnsifi5b36d3732fqbq89";
++      name = "kconfig-D22979.patch";
++    })
++  ];
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ qttools ];
+   propagatedBuildInputs = [ qtbase ];
