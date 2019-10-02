@@ -1,60 +1,29 @@
-From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nautilus: all files in sftp mountpoint are application/octet-stream
-Date: Wed, 02 Oct 2019 09:27:05 +0000
-Message-ID: <70236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] HTSeq: init at 0.11.2
+Date: Wed, 02 Oct 2019 09:32:15 +0000
+Message-ID: <70237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70236
-X-GitHub-Login: emanueleperuffo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70237
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I'm running NixOS 19.09.
-All files inside sftp mountpoints in nautilus have content-type application/octet-stream.
-This way, all files have the same icon, and I always need to right-click 'Open With Another Application'.
-It's been like this for about 2 releases of NixOS.
-I've tried with a fresh installation of NixOS 19.03 in VirtualBox and the issue is there as well.
+###### Things done
 
-Dolphin instead shows the files with the correct content-type.
-Nautilus on Ubuntu shows the files with the correct content-type as well.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open Nautilus
-2. Click 'Other Locations'
-3. Enter an sftp:// location
-4. Find some file with a known type (PDF, PNG, JPG, ...etc) in the new mounted filesystem
-5. Right-click on the file and select Properties
-6. File type is Program (application/octet-stream)
-
-**Expected behavior**
-We should see the proper content-type and not the type application/octet-stream (which is the fallback type for unknown content types)
-
-**Screenshots**
-![Screenshot from 2019-10-02 11-14-02](https://user-images.githubusercontent.com/5085029/66033363-685d7d80-e507-11e9-9a1f-fb71729311c5.png)
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.1, NixOS, 19.09beta521.7a3083fef83 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(manu): `""`
- - channels(root): `"nixos-19.09beta521.7a3083fef83, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70236
+GitHub: https://github.com/NixOS/nixpkgs/pull/70237
+base-commit: 3e39e058ece53afb782e84e23109bd8390bce293
