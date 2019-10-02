@@ -1,40 +1,37 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] gitsrht: 0.32.3 -> 0.33.1
-Date: Wed, 02 Oct 2019 15:13:58 +0000
-Message-ID: <70255.patch.3c842a91a0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] hgsrht: 0.13.0 -> 0.15.2
+Date: Wed, 02 Oct 2019 15:13:59 +0000
+Message-ID: <70255.patch.9fecb93740f8@nixpkgs.nixlore.dev>
 In-Reply-To: <70255@nixpkgs.nixlore.dev>
 References: <70255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70255/commits/3c842a91a0b12d2baa0dac2ccc23009a662fc8b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70255/commits/9fecb93740f8b5fda521b63f6c9ffad9c4dd6dda
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/git.nix | 4 ++--
+ pkgs/applications/version-management/sourcehut/hg.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
-index 996663761a7d..131036f14418 100644
---- a/pkgs/applications/version-management/sourcehut/git.nix
-+++ b/pkgs/applications/version-management/sourcehut/git.nix
-@@ -4,7 +4,7 @@
- , srht, pygit2, scmsrht }:
+diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
+index 938176484686..9d5d3596b847 100644
+--- a/pkgs/applications/version-management/sourcehut/hg.nix
++++ b/pkgs/applications/version-management/sourcehut/hg.nix
+@@ -4,12 +4,12 @@
  
- let
--  version = "0.32.3";
-+  version = "0.33.1";
+ buildPythonPackage rec {
+   pname = "hgsrht";
+-  version = "0.13.0";
++  version = "0.15.2";
  
-   buildDispatcher = src: buildGoModule {
-     inherit src version;
-@@ -20,7 +20,7 @@ in buildPythonPackage rec {
-   src = fetchgit {
-     url = "https://git.sr.ht/~sircmpwn/git.sr.ht";
+   src = fetchhg {
+     url = "https://hg.sr.ht/~sircmpwn/hg.sr.ht";
      rev = version;
--    sha256 = "0grycmblhm9dnhcf1kcmn6bclgb9znahk2026dan58m9j9pja5vw";
-+    sha256 = "0vwjkpvgscr01xhbzmhizqmg1wjhnj7jw9qcsv0s190fqach7ml8";
+-    sha256 = "0qkknvja0pyk69fvzqafj3x8hi5miw22nmksvifbrjcqph8jknqg";
++    sha256 = "097ikrr8bks4lag1lbaznj0zr1c56lmm5lgm5rfjq0k20l7n2bk0";
    };
  
    patches = [
