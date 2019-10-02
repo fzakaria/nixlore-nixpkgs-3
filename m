@@ -1,22 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: vorbis-tools-1.4.0: 5 advisories
-Date: Wed, 02 Oct 2019 09:00:00 +0000
-Message-ID: <70131.c537403117@nixpkgs.nixlore.dev>
-In-Reply-To: <70131@nixpkgs.nixlore.dev>
-References: <70131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc : improved and cleanup of submitting-changes
+Date: Wed, 02 Oct 2019 09:03:01 +0000
+Message-ID: <70208.rc330441203@nixpkgs.nixlore.dev>
+In-Reply-To: <70208.rc330402622@nixpkgs.nixlore.dev>
+References: <70208@nixpkgs.nixlore.dev> <70208.rc330402622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70131#issuecomment-537403117
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70208#discussion_r330441203
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have patches for most of these but bulk-imported from debian in a .tar.xz source, so vulnix doesn't know about them. Upstream has had no release in 4-5 years :(
+> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
+> @@ -194,36 +187,17 @@ Additional information.
+> [...]
+> +   <listitem>
+> +    <para>
+> +     Follow <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes">the contribution guidelines</link>.
+> +    </para>
+> +   </listitem>
+> +   <listitem>
+> +    <para>
+> +     Notify maintainers of the package. For example add to the message: <command>cc @jagajaga @domenkozar</command>.
 
-* CVE-2014-9638, CVE-2014-9639: 0016-Validate-channel-count-in-audio-header.patch
-* CVE-2014-9640: 0009-Fix-oggenc-crash-on-closing-raw-input-files.patch
-* CVE-2015-6749: 0015-Fix-Large-alloca-on-bad-AIFF-input-CVE-2015-6749.patch
-* CVE-2017-11331: mitigated by 0016-Validate-channel-count-in-audio-header.patch (https://security-tracker.debian.org/tracker/CVE-2017-11331)
-
-I think we're good to whitelist all 5 of these.
+So I wouldn't do it now. I'll come back to it in another pull-request.
