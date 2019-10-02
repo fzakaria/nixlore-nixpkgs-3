@@ -1,13 +1,13 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lib.makeOverridable: Propagate function arguments
-Date: Wed, 02 Oct 2019 20:43:20 +0000
-Message-ID: <67809.rc330761485@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2019 21:00:19 +0000
+Message-ID: <67809.rc330768896@nixpkgs.nixlore.dev>
 In-Reply-To: <67809.rc330591670@nixpkgs.nixlore.dev>
 References: <67809@nixpkgs.nixlore.dev> <67809.rc330591670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67809#discussion_r330761485
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67809#discussion_r330768896
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        __functionArgs = args;
 > +      }
 
-Yeah, but I’m pretty sure the interface is broken if calling `makeOverridable` multiple times overwrites the previous result.
+Ah yeah you actually got something there. The case of a doubly-wrapped functor can never occur in `makeOverridable`!
 
-It’s essentially the focus of this PR, so that’s a pretty important nitpick I’d say. :)
+The only potential candidates are the `setFunctionArgs` in `copyArgs`, which is only ever called with a newly constructed function (no functor possible), or in the `lib.isFunction result` case, but because `isAttrs` is true for functors too, it would have been caught in the previous condition already, therefore `result` can't be a functor either.
