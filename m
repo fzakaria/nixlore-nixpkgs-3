@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cawbird: init at 1.0.1, replace corebird
-Date: Wed, 02 Oct 2019 21:05:10 +0000
-Message-ID: <70168.merged.1570050310@nixpkgs.nixlore.dev>
-In-Reply-To: <70168@nixpkgs.nixlore.dev>
-References: <70168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/theming: init
+Date: Wed, 02 Oct 2019 21:09:27 +0000
+Message-ID: <70276.rc330772843@nixpkgs.nixlore.dev>
+In-Reply-To: <70276.patch.99505d90a02e@nixpkgs.nixlore.dev>
+References: <70276@nixpkgs.nixlore.dev> <70276.patch.99505d90a02e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70168
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70276#discussion_r330772843
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9b2528866c3d313dad731350dbac1b8978ae930.
+> diff --git a/nixos/modules/config/theming.nix b/nixos/modules/config/theming.nix
+> @@ -0,0 +1,320 @@
+> [...]
+> +        theme = mkOption {
+> +          type = types.nullOr themeType;
+> +          default = null;
+> +          description = "The GTK+3 theme to use.";
+> +        };
+> +      };
+> +
+> +      qt5 = {
+
+There's a `qt5.nix`, perhaps the qt specific code should go there.
