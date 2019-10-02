@@ -1,36 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protolock: init at 0.14.1
-Date: Wed, 02 Oct 2019 15:12:26 +0000
-Message-ID: <70167.r296316425@nixpkgs.nixlore.dev>
-In-Reply-To: <70167@nixpkgs.nixlore.dev>
-References: <70167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages: fix barbly
+Date: Wed, 02 Oct 2019 15:12:35 +0000
+Message-ID: <70222.c537540139@nixpkgs.nixlore.dev>
+In-Reply-To: <70222@nixpkgs.nixlore.dev>
+References: <70222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70167#pullrequestreview-296316425
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70222#issuecomment-537540139
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@luke-clifton Sorry if you already know this, but in order to test this locally you can just build with `allowBroken`:
 
-`nix-review` passes on NixOS
-diff LGTM
-executable seems to work
-
+```console
+$ nix-build /some/path/to/nixpkgs/with/this/PR/checked/out/ -A haskellPackages.barbly --arg config '{allowBroken=true;}'
+...
+/nix/store/wbxvpgkzmqqcavy96cvmh673b0pag2yf-barbly-0.1.0.0
 ```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/70167
-1 package were build:
-protolock
-```
-```
-[nix-shell:/home/jon/.cache/nix-review/pr-70167]$ tree ./results/protolock
-./results/protolock
-└── bin
-    └── protolock
-
-1 directory, 1 file
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
