@@ -1,24 +1,19 @@
-From: "wykurz" <wykurz@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add coz profiler
-Date: Wed, 02 Oct 2019 03:45:45 +0000
-Message-ID: <70221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_12: 1.12.9 -> 1.12.10
+Date: Wed, 02 Oct 2019 04:04:29 +0000
+Message-ID: <70153.c537325581@nixpkgs.nixlore.dev>
+In-Reply-To: <70153@nixpkgs.nixlore.dev>
+References: <70153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70221
-X-GitHub-Login: wykurz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70153#issuecomment-537325581
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Coz is a new kind of profiler that unlocks optimization opportunities missed by traditional profilers. Coz employs a novel technique we call causal profiling that measures optimization potential. This measurement matches developers' assumptions about profilers: that optimizing highly-ranked code will have the greatest impact on performance. Causal profiling measures optimization potential for serial, parallel, and asynchronous programs without instrumentation of special handling for library calls and concurrency primitives. Instead, a causal profiler uses performance experiments to predict the effect of optimizations. This allows the profiler to establish causality: "optimizing function X will have effect Y," exactly the measurement developers had assumed they were getting all along.
+@worldofpeace: Yeah, will do in a sec.
 
-**Metadata**
+Wrt building - yeah, it builds fine most of the time, but especially with a bunch of tests something seems to trigger this test in particular. I spent a bit more time on trying to reproduce more reliably, but still can't, so there was a bit of hope that through random luck it might stop happening ;)
 
-* homepage URL: https://github.com/plasma-umass/coz
-* source URL: https://github.com/plasma-umass/coz
-* license: BSD 2-clause
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/70221
+I'm fine with it either way.
