@@ -1,46 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ruby: 2.4.7 -> 2.4.9, 2.5.6 -> 2.5.7, 2.6.4 -> 2.6.5
-Date: Wed, 02 Oct 2019 08:37:26 +0000
-Message-ID: <70232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ruby: remove ruby_2_3 patchset
+Date: Wed, 02 Oct 2019 08:37:27 +0000
+Message-ID: <70232.patch.1fd5576ca111@nixpkgs.nixlore.dev>
+In-Reply-To: <70232@nixpkgs.nixlore.dev>
+References: <70232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70232/commits/1fd5576ca111fc1c13a8c0e5ab4c9b9ea1b904b8
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-CVE-2019-16255: A code injection vulnerability of Shell#[] and Shell#test
-CVE-2019-16254: HTTP response splitting in WEBrick (Additional fix)
-CVE-2019-15845: A NUL injection vulnerability of File.fnmatch and File.fnmatch?
-CVE-2019-16201: Regular Expression Denial of Service vulnerability of WEBrick’s Digest access authentication
-
-+ 2.6.5 https://www.ruby-lang.org/en/news/2019/10/01/ruby-2-6-5-released/
-+ 2.5.7 https://www.ruby-lang.org/en/news/2019/10/01/ruby-2-5-7-released/
-+ 2.4.9
-  - https://www.ruby-lang.org/en/news/2019/10/01/ruby-2-4-8-released/
-  - https://www.ruby-lang.org/en/news/2019/10/02/ruby-2-4-9-released/
-
-~note: I haven't included 2.4.8, because the released tarball doesn’t install under non-root user https://bugs.ruby-lang.org/issues/16197~
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+d3983caf451ae52b2a527e6a9ad1620b950a8276 removed ruby_2_3 from nixpkgs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70232
-base-commit: 0fe1972e8c7b12de541d7e602e2bb5d6cba72d2d
+ pkgs/development/interpreters/ruby/patchsets.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
+index 56164de5b5f2..775bc0e2c37a 100644
+--- a/pkgs/development/interpreters/ruby/patchsets.nix
++++ b/pkgs/development/interpreters/ruby/patchsets.nix
+@@ -1,11 +1,6 @@
+ { patchSet, useRailsExpress, ops, patchLevel, fetchpatch }:
+ 
+ {
+-  "2.3.8" = ops useRailsExpress [
+-    "${patchSet}/patches/ruby/2.3/head/railsexpress/01-skip-broken-tests.patch"
+-    "${patchSet}/patches/ruby/2.3/head/railsexpress/02-improve-gc-stats.patch"
+-    "${patchSet}/patches/ruby/2.3/head/railsexpress/03-display-more-detailed-stack-trace.patch"
+-  ];
+   "2.4.7" = ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.4/head/railsexpress/01-skip-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.4/head/railsexpress/02-improve-gc-stats.patch"
