@@ -1,19 +1,36 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 6.2.0 -> 6.2.1
-Date: Wed, 02 Oct 2019 20:54:11 +0000
-Message-ID: <70056.r296519936@nixpkgs.nixlore.dev>
-In-Reply-To: <70056@nixpkgs.nixlore.dev>
-References: <70056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtiff: patch for CVE-2019-6128, CVE-2019-14973
+Date: Wed, 02 Oct 2019 20:54:22 +0000
+Message-ID: <70277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70056#pullrequestreview-296519936
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70277
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Tested with `nix-review`. Started git kraken and registered, looked at a repo (logs, diff).
+CVE-2019-14973.patch is a manually backported of the upstream patch to
+work around some minor merge conflicts.
 
-Reviewed-by: kmein <kmein@users.noreply.github.com>
+#70108 (security bug)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70277
+base-commit: d0c1ee588fb915387989c6e0bdfbae3269e3056f
