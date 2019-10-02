@@ -1,27 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc : improved and cleanup of submitting-changes
-Date: Wed, 02 Oct 2019 07:24:32 +0000
-Message-ID: <70208.rc330402622@nixpkgs.nixlore.dev>
-In-Reply-To: <70208@nixpkgs.nixlore.dev>
-References: <70208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] (WIP) vcv-rack: 1.1.4 -> 1.1.5
+Date: Wed, 02 Oct 2019 07:26:02 +0000
+Message-ID: <70228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70208#discussion_r330402622
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70228
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-> @@ -194,36 +187,17 @@ Additional information.
-> [...]
-> +   <listitem>
-> +    <para>
-> +     Follow <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes">the contribution guidelines</link>.
-> +    </para>
-> +   </listitem>
-> +   <listitem>
-> +    <para>
-> +     Notify maintainers of the package. For example add to the message: <command>cc @jagajaga @domenkozar</command>.
+###### Motivation for this change
 
-If you edit an existing package, ofBorg will notify the maintainers automatically, so maybe drop that?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70228
+base-commit: e4bdcc350e491fcfe3c34e5c727b6eb9fcd5a727
