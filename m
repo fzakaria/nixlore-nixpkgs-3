@@ -1,38 +1,31 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: add smaller desktop icon
-Date: Wed, 02 Oct 2019 19:20:53 +0000
-Message-ID: <70265.patch.902de7a4122d@nixpkgs.nixlore.dev>
-In-Reply-To: <70265@nixpkgs.nixlore.dev>
-References: <70265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] sourcehut.*: 2019.10.02
+Date: Wed, 02 Oct 2019 19:21:27 +0000
+Message-ID: <70255.c537641109@nixpkgs.nixlore.dev>
+In-Reply-To: <70255@nixpkgs.nixlore.dev>
+References: <70255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70265/commits/902de7a4122d74bcbe6d3c4cd2a6b20b5178ae54
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70255#issuecomment-537641109
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Original 1024x1024 icon doesn't show properly in KDE
----
- pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+nix-review reports:
+```
+hash mismatch in fixed-output derivation '/nix/store/yh6zl469vskrayxbh6c02r8rmbc9rv33-aaeb7076e5acb045880b46155014c0640624797e.patch':
+  wanted: sha256:0r6g6pvb39vzci8g67mv9rlrvavqvfz6vlv8988wv53bpz1mss3p
+  got:    sha256:0l420cmk7469wgb1xq2rxinvja1f2brb5cm4smj2s2wqgymbrf6h
+cannot build derivation '/nix/store/nmacmyvndqib53khgzy2w0pvknv8mnjx-python3.7-asyncpg-0.18.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ppps8jbsnfkibvnvrsnw89w4b6m5ab3g-python3.7-listssrht-0.38.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/v16x8ra446rbv0zkarhqq0kr0mwx598b-env.drv': 1 dependencies couldn't be built
+[30 built (1 failed), 313 copied (1295.8 MiB), 288.8 MiB DL]
+error: build of '/nix/store/v16x8ra446rbv0zkarhqq0kr0mwx598b-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/70255
+1 package failed to build:
+sourcehut.listssrht
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index 88b35dd78a64..09cb3c329b91 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, makeDesktopItem, appimageTools }:
-+{ stdenv, fetchurl, makeDesktopItem, appimageTools, imagemagick }:
- 
- let
-   pname = "ledger-live-desktop";
-@@ -20,6 +20,8 @@ in appimageTools.wrapType2 rec {
-     mv $out/bin/${name} $out/bin/${pname}
-     install -m 444 -D ${appimageContents}/ledger-live-desktop.desktop $out/share/applications/ledger-live-desktop.desktop
-     install -m 444 -D ${appimageContents}/ledger-live-desktop.png $out/share/icons/hicolor/1024x1024/apps/ledger-live-desktop.png
-+    ${imagemagick}/bin/convert ${appimageContents}/ledger-live-desktop.png -resize 512x512 ledger-live-desktop_512.png
-+    install -m 444 -D ledger-live-desktop_512.png $out/share/icons/hicolor/512x512/apps/ledger-live-desktop.png
-     substituteInPlace $out/share/applications/ledger-live-desktop.desktop \
-       --replace 'Exec=AppRun' 'Exec=${pname}'
-   '';
+9 package were build:
+sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.python sourcehut.todosrht
+```
