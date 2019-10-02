@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matcha: 2019-09-23 -> 2019-09-30
-Date: Wed, 02 Oct 2019 22:46:26 +0000
-Message-ID: <70051.merged.1570056386@nixpkgs.nixlore.dev>
-In-Reply-To: <70051@nixpkgs.nixlore.dev>
-References: <70051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: Prevent network warning when checking config
+Date: Wed, 02 Oct 2019 23:07:52 +0000
+Message-ID: <69868.c537718480@nixpkgs.nixlore.dev>
+In-Reply-To: <69868@nixpkgs.nixlore.dev>
+References: <69868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70051
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69868#issuecomment-537718480
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d56027132014b9ce4fe0b2dac0b40c96d368c8d2.
+@Infinisil as this I observed this on 19.09 as well, would you mind backporting this as well? :)
