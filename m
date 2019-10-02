@@ -1,33 +1,81 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [backport] corebird: drop discontinued package and replace with cawbird
-Date: Wed, 02 Oct 2019 21:51:15 +0000
-Message-ID: <70287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cawbird: init at 1.0.1
+Date: Wed, 02 Oct 2019 21:51:16 +0000
+Message-ID: <70287.patch.9c9fdac8e88f@nixpkgs.nixlore.dev>
+In-Reply-To: <70287@nixpkgs.nixlore.dev>
+References: <70287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70287/commits/9c9fdac8e88fc22d1edb504417a5ba6e55201d20
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of #70168
+Cawbird is a fork of the discontinued Corebird Twitter client.
 
-Additionally, a deprecation notice has been added to the release-19.09 release notes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-Authored-By: Jon <jonringer@users.noreply.github.com>
+(cherry picked from commit e1c7d2079336148dd48cdd17cfc7b35e0d1559b3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70287
-base-commit: 482ba41d6ec15d4112e72239baae36ad1c8553eb
+ .../networking/cawbird/default.nix            | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/networking/cawbird/default.nix
+
+diff --git a/pkgs/applications/networking/cawbird/default.nix b/pkgs/applications/networking/cawbird/default.nix
+new file mode 100644
+index 000000000000..edcf9b2846ed
+--- /dev/null
++++ b/pkgs/applications/networking/cawbird/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchFromGitHub, glib, gtk3, json-glib, sqlite, libsoup, gettext, vala
++, meson, ninja, pkgconfig, gnome3, gst_all_1, wrapGAppsHook, gobject-introspection
++, glib-networking, python3 }:
++
++stdenv.mkDerivation rec {
++  version = "1.0.1";
++  pname = "cawbird";
++
++  src = fetchFromGitHub {
++    owner = "IBBoard";
++    repo = "cawbird";
++    rev = "v${version}";
++    sha256 = "sha256:0bk33fh32nnv6ya6j0ij34abw6a3g6m8fq13303slhhja8xhvmb1";
++  };
++
++  nativeBuildInputs = [
++    meson ninja vala pkgconfig wrapGAppsHook python3
++    gobject-introspection # for setup hook
++  ];
++
++  buildInputs = [
++    glib gtk3 json-glib sqlite libsoup gettext gnome3.dconf gnome3.gspell glib-networking
++  ] ++ (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-bad (gst-plugins-good.override { gtkSupport = true; }) gst-libav ]);
++
++  postPatch = ''
++    chmod +x data/meson_post_install.py # patchShebangs requires executable file
++    patchShebangs data/meson_post_install.py
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Native GTK Twitter client for the Linux desktop";
++    longDescription = "Cawbird is a modern, easy and fun Twitter client. Fork of the discontinued Corebird.";
++    homepage = https://ibboard.co.uk/cawbird/;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ jonafato schmittlauch ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a72ae1301118..0dfda23dd91d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1302,6 +1302,8 @@ in
+ 
+   cardpeek = callPackage ../applications/misc/cardpeek { };
+ 
++  cawbird = callPackage ../applications/networking/cawbird { };
++
+   cde = callPackage ../tools/package-management/cde { };
+ 
+   cdemu-daemon = callPackage ../misc/emulators/cdemu/daemon.nix { };
