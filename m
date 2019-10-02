@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/theming: init
-Date: Wed, 02 Oct 2019 21:09:27 +0000
-Message-ID: <70276.rc330772843@nixpkgs.nixlore.dev>
-In-Reply-To: <70276.patch.99505d90a02e@nixpkgs.nixlore.dev>
-References: <70276@nixpkgs.nixlore.dev> <70276.patch.99505d90a02e@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: gstreamer-0.10.36: 2 advisories
+Date: Wed, 02 Oct 2019 21:13:32 +0000
+Message-ID: <70097.c537683708@nixpkgs.nixlore.dev>
+In-Reply-To: <70097@nixpkgs.nixlore.dev>
+References: <70097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70276#discussion_r330772843
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70097#issuecomment-537683708
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/theming.nix b/nixos/modules/config/theming.nix
-> @@ -0,0 +1,320 @@
-> [...]
-> +        theme = mkOption {
-> +          type = types.nullOr themeType;
-> +          default = null;
-> +          description = "The GTK+3 theme to use.";
-> +        };
-> +      };
-> +
-> +      qt5 = {
-
-There's a `qt5.nix`, perhaps the qt specific code should go there.
+Note that we still carry an old 0.10 gstreamer on master in the legacy/ directory, which is vulnerable to CVE-2019-9928.
