@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: giflib-5.1.4: 1 advisory
-Date: Wed, 02 Oct 2019 13:59:15 +0000
-Message-ID: <70092.c537505403@nixpkgs.nixlore.dev>
-In-Reply-To: <70092@nixpkgs.nixlore.dev>
-References: <70092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.49.3 -> 1.49.4
+Date: Wed, 02 Oct 2019 14:06:30 +0000
+Message-ID: <70248.merged.1570025190@nixpkgs.nixlore.dev>
+In-Reply-To: <70248@nixpkgs.nixlore.dev>
+References: <70248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70092#issuecomment-537505403
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70248
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bump caused some regressions, and I think I haven't solved them all, so it seems not as easy.
+Merged into master as 44e14e94940e75106568e29b205985b7c49daa26.
