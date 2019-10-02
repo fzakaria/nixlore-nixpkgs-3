@@ -1,19 +1,27 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitlab: 12.1.6 -> 12.3.5, bundler: 1.17.2 -> 1.17.3
-Date: Wed, 02 Oct 2019 19:36:17 +0000
-Message-ID: <70216.c537646392@nixpkgs.nixlore.dev>
-In-Reply-To: <70216@nixpkgs.nixlore.dev>
-References: <70216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] sourcehut.*: 2019.10.02
+Date: Wed, 02 Oct 2019 19:36:56 +0000
+Message-ID: <70255.rc330733510@nixpkgs.nixlore.dev>
+In-Reply-To: <70255.rc330660124@nixpkgs.nixlore.dev>
+References: <70255@nixpkgs.nixlore.dev> <70255.rc330660124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70216#issuecomment-537646392
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70255#discussion_r330733510
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, I accidentally commented on the old PR.
+> diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
+> @@ -30,9 +31,34 @@ buildPythonPackage rec {
+> [...]
+>    doCheck = false;
+>  
+> +  checkInputs = [
+> +    pytest
+> +    factory_boy
+> +  ];
+> +
+> +  checkPhase = let
 
-In short, currently the NixOS systemd unit does not clear `/run/gitlab/config/initializers` which can cause issues with this upgrade.
-
-Also, there are some very strange [migration issues](https://gitlab.com/gitlab-org/gitlab/issues/33262) which I had to work around.
+https://github.com/NixOS/nixpkgs/blob/65b1948be2f9e3ad0cc7544f8727d6f3c3f49c9f/pkgs/development/interpreters/python/mk-python-derivation.nix#L100-L101
