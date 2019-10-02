@@ -1,38 +1,37 @@
-From: "Juanjo Presa" <juanjop@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysonos: 0.0.22 -> 0.0.23
-Date: Wed, 02 Oct 2019 12:07:57 +0000
-Message-ID: <70245.patch.12be1ee1334f@nixpkgs.nixlore.dev>
-In-Reply-To: <70245@nixpkgs.nixlore.dev>
-References: <70245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.108.0 -> 0.109.0
+Date: Wed, 02 Oct 2019 12:11:31 +0000
+Message-ID: <70246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70245/commits/12be1ee1334f70123defc02074bdad34f06a73f5
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70246
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysonos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
-index ad0db8dc8bcb..071231fd2de5 100644
---- a/pkgs/development/python-modules/pysonos/default.nix
-+++ b/pkgs/development/python-modules/pysonos/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "pysonos";
--  version = "0.0.22";
-+  version = "0.0.23";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4a4fe630b97c81261246a448fe9dd2bdfaacd7df4453cf72f020599171416442";
-+    sha256 = "0kc2j2wl1bblqzay9gd3frd3imvylxjkqrp6jxixc4kmiivbg8h8";
-   };
- 
-   propagatedBuildInputs = [ xmltodict requests ifaddr ];
+###### Motivation for this change
+Changelog: https://github.com/facebook/flow/releases/tag/v0.109.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70246
+base-commit: 9c673c4a91144277f1738bed5ad666eaecf4f413
