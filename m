@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
-Date: Wed, 02 Oct 2019 17:23:54 +0000
-Message-ID: <65041.rc330674279@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2019 17:37:35 +0000
+Message-ID: <65041.rc330680775@nixpkgs.nixlore.dev>
 In-Reply-To: <65041.rc330674100@nixpkgs.nixlore.dev>
 References: <65041@nixpkgs.nixlore.dev> <65041.rc330674100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#discussion_r330674279
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#discussion_r330680775
+X-GitHub-Login: jmillerpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    numpy
 > +    my_numpy
 
-@FRidh correct me if I'm wrong, because I want to be :)
+@stites are you just trying to work around the fact tensorflow has not yet picked up the ability to compile with MKL? (#69454).  The bazel issue that required tensorboard to be downloaded from wheel is closed, so perhaps tensorboard can now be built with a matching numpy in a similar manner rather than conflicting.
