@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catfish: 1.4.7 -> 1.4.10
-Date: Wed, 02 Oct 2019 20:28:14 +0000
-Message-ID: <70197.merged.1570048094@nixpkgs.nixlore.dev>
-In-Reply-To: <70197@nixpkgs.nixlore.dev>
-References: <70197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cawbird: init at 1.0.1, replace corebird
+Date: Wed, 02 Oct 2019 20:29:06 +0000
+Message-ID: <70168.c537666761@nixpkgs.nixlore.dev>
+In-Reply-To: <70168@nixpkgs.nixlore.dev>
+References: <70168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70197
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70168#issuecomment-537666761
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f58b7c4bb3bf9c7f14c4bce519a61e62c131086.
+If we want to get this into 19.09, shall I add an entry to the release notes in the backport?
