@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: Speed up cross callHackage by using native source
-Date: Wed, 02 Oct 2019 15:26:20 +0000
-Message-ID: <70192.c537546171@nixpkgs.nixlore.dev>
-In-Reply-To: <70192@nixpkgs.nixlore.dev>
-References: <70192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitlab: 12.1.6 -> 12.3.5, bundler: 1.17.2 -> 1.17.3
+Date: Wed, 02 Oct 2019 15:27:26 +0000
+Message-ID: <70216.c537546679@nixpkgs.nixlore.dev>
+In-Reply-To: <70216@nixpkgs.nixlore.dev>
+References: <70216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70192#issuecomment-537546171
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70216#issuecomment-537546679
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Oh, also, is this the type of thing that should go into the `haskell-updates` branch (instead of the `master` branch)?
+I just pushed some minor changes:
+- Added comments as suggested by @bgamari in https://github.com/NixOS/nixpkgs/pull/70216#discussion_r330315651
+- Indentation fixes and removal of commented-out code in `gitlab-shell`
+- Split the patch in `gitlab-shell` into go and ruby parts
+- Rebased on master
