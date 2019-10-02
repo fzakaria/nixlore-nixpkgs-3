@@ -1,17 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs: 2019-10-01
-Date: Wed, 02 Oct 2019 18:27:15 +0000
-Message-ID: <70217.c537620851@nixpkgs.nixlore.dev>
-In-Reply-To: <70217@nixpkgs.nixlore.dev>
-References: <70217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] NixOS 19.03: Patches for CVE-2019-14744
+Date: Wed, 02 Oct 2019 18:35:48 +0000
+Message-ID: <70263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70217#issuecomment-537620851
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70263
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a side note, thoughts on using https://github.com/koverstreet/bcachefs instead of his website?
-Seems to be a mirror made by him.
-also cute avatar
+###### Motivation for this change
+
+See also: #70102
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70263
+base-commit: 7035462ddefd963071eaac4fc4838aed50469954
