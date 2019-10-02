@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc : improved and cleanup of submitting-changes
-Date: Wed, 02 Oct 2019 08:13:13 +0000
-Message-ID: <70208.rc330420007@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2019 08:16:08 +0000
+Message-ID: <70208.rc330421106@nixpkgs.nixlore.dev>
 In-Reply-To: <70208.rc330402622@nixpkgs.nixlore.dev>
 References: <70208@nixpkgs.nixlore.dev> <70208.rc330402622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70208#discussion_r330420007
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70208#discussion_r330421106
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    <para>
 > +     Notify maintainers of the package. For example add to the message: <command>cc @jagajaga @domenkozar</command>.
 
-I think only the maintainer which are part of the organization. I'm not sure if this includes everyone by now?
+Also the cc part is still in the template. I looked at some pull-requests and it seems that ofBorg adds reviewers, but not all maintainers.
