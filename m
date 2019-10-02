@@ -1,15 +1,39 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbfd: use zlib.dev as input
-Date: Wed, 02 Oct 2019 19:38:45 +0000
-Message-ID: <70247.c537647254@nixpkgs.nixlore.dev>
-In-Reply-To: <70247@nixpkgs.nixlore.dev>
-References: <70247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: apply patch for CVE-2019-13164 [19.09]
+Date: Wed, 02 Oct 2019 19:42:34 +0000
+Message-ID: <70269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70247#issuecomment-537647254
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70269
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah this shouldn't be needed.
+###### Motivation for this change
+
+#70124 (security fix)
+
+master is on 4.1.0 which already has this fixed.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70269
+base-commit: e0a544ccfc82444e33da54161108cc07df09824c
