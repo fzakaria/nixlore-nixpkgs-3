@@ -1,24 +1,40 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HTSeq: init at 0.11.2
-Date: Wed, 02 Oct 2019 20:00:53 +0000
-Message-ID: <70237.rc330743400@nixpkgs.nixlore.dev>
-In-Reply-To: <70237.patch.701a4901e93d@nixpkgs.nixlore.dev>
-References: <70237@nixpkgs.nixlore.dev> <70237.patch.701a4901e93d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupatch: rename patch files to match their CVE ids
+Date: Wed, 02 Oct 2019 20:01:47 +0000
+Message-ID: <70271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70237#discussion_r330743400
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70271
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/HTSeq/default.nix b/pkgs/development/python-modules/HTSeq/default.nix
-> @@ -0,0 +1,20 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, cython, numpy, pysam, matplotlib
-> +}:
-> +buildPythonPackage rec {
-> +  version = "0.11.2";
-> +  pname = "HTSeq";
-> +  name = "${pname}-${version}";
+###### Motivation for this change
 
-is this line needed?
+This should be a behavior no-op, but it helps vulnix figure out that we
+are up to date regarding security patches.
+
+#70121
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70271
+base-commit: 69e5edca7bd0d0a71f24999c21cb354912d41b0c
