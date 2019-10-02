@@ -1,17 +1,17 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qgis: 3.8.0 -> 3.8.3
-Date: Wed, 02 Oct 2019 09:02:52 +0000
-Message-ID: <68375.c537404195@nixpkgs.nixlore.dev>
-In-Reply-To: <68375@nixpkgs.nixlore.dev>
-References: <68375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update: Zeronet, Init: pythonPackages: merkletools
+Date: Wed, 02 Oct 2019 09:32:53 +0000
+Message-ID: <68231.r296118046@nixpkgs.nixlore.dev>
+In-Reply-To: <68231@nixpkgs.nixlore.dev>
+References: <68231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68375#issuecomment-537404195
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68231#pullrequestreview-296118046
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: 
+Approved.
 
-Once merged I’ll prepare a PR to backport it to `19.09` with all the required dependencies.
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
