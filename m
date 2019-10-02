@@ -1,13 +1,13 @@
-From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
-Date: Wed, 02 Oct 2019 17:37:35 +0000
-Message-ID: <65041.rc330680775@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2019 18:16:00 +0000
+Message-ID: <65041.rc330698128@nixpkgs.nixlore.dev>
 In-Reply-To: <65041.rc330674100@nixpkgs.nixlore.dev>
 References: <65041@nixpkgs.nixlore.dev> <65041.rc330674100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#discussion_r330680775
-X-GitHub-Login: jmillerpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#discussion_r330698128
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    numpy
 > +    my_numpy
 
-@stites are you just trying to work around the fact tensorflow has not yet picked up the ability to compile with MKL? (#69454).  The bazel issue that required tensorboard to be downloaded from wheel is closed, so perhaps tensorboard can now be built with a matching numpy in a similar manner rather than conflicting.
+This was a pattern introduced prior to this PR -- I definitely feel this pain when working on personal projects. Before replicating this pattern in both magma (for mkl) and openMPI (for cuda) I recall reviewing a PR where someone said this was the right course of action. I'd be happy to change it, though, as it did cause some headaches in the beginning.
+
+Ideally, I'd like to trigger a warning that says something like "building with mklSupport, but magma and/or numpy have not been built with mkl." I'm not sure how to do this, though... Maybe just a loud echo in the build phase? openMPISupport can be added to the assert statements.
