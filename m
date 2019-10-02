@@ -1,34 +1,15 @@
-From: "Troels Henriksen" <athas@sigkill.dk>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ispc: do not test on the "host" target
-Date: Wed, 02 Oct 2019 17:31:51 +0000
-Message-ID: <70260.patch.12f03a07764f@nixpkgs.nixlore.dev>
-In-Reply-To: <70260@nixpkgs.nixlore.dev>
-References: <70260@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: zip-3.0: 1 advisory
+Date: Wed, 02 Oct 2019 17:33:36 +0000
+Message-ID: <70134.c537599808@nixpkgs.nixlore.dev>
+In-Reply-To: <70134@nixpkgs.nixlore.dev>
+References: <70134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70260/commits/12f03a07764ff404b75a4240f891a08c57477e5d
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70134#issuecomment-537599808
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because some very sensitive tests may fail when using more
-exotic platforms and vector instructions.  For example, floating point
-summation (which is not associative in the first place), or
-transcendental functions.  Arguably, ispc's test suite is too
-sensitive here.
----
- pkgs/development/compilers/ispc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
-index f240deda0bf9..762d1233bb6e 100644
---- a/pkgs/development/compilers/ispc/default.nix
-+++ b/pkgs/development/compilers/ispc/default.nix
-@@ -1,5 +1,5 @@
- {stdenv, fetchFromGitHub, which, m4, python, bison, flex, llvmPackages,
--testedTargets ? ["sse2" "host"] # the default test target is sse4, but that is not supported by all Hydra agents
-+testedTargets ? ["sse2"] # the default test target is sse4, but that is not supported by all Hydra agents
- }:
- 
- stdenv.mkDerivation rec {
+Disputed and no upstream patch. I would suggest whitelisting is probably appropriate here.
