@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmapshack: 1.13.1 -> 1.13.2
-Date: Wed, 02 Oct 2019 22:27:08 +0000
-Message-ID: <68609.rc330798681@nixpkgs.nixlore.dev>
-In-Reply-To: <68609.rc329560497@nixpkgs.nixlore.dev>
-References: <68609@nixpkgs.nixlore.dev> <68609.rc329560497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.34
+Date: Wed, 02 Oct 2019 22:38:54 +0000
+Message-ID: <68608.merged.1570055934@nixpkgs.nixlore.dev>
+In-Reply-To: <68608@nixpkgs.nixlore.dev>
+References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68609#discussion_r330798681
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qmapshack/default.nix b/pkgs/applications/misc/qmapshack/default.nix
-> @@ -1,12 +1,15 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "https://bitbucket.org/maproom/qmapshack/downloads/${pname}-${version}.tar.gz";
-> -    sha256 = "15x1b2q0hr1vx006f9hjc4cvfjvxvfdwybw32qvczdyc3crq0mc9";
-> +  src = fetchFromGitHub {
-> +    owner = "Maproom";
-> +    repo = pname;
-> +    rev = "763cfc149566325cce9e4690cb7b5f986048f86a";
-
-Comment added.
+Merged into master as 465566948393cf533e3617704d1c4ccc34cf3753.
