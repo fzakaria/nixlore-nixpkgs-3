@@ -1,33 +1,15 @@
-From: "Utku Demir" <me@utdemir.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove obsolete patch for Hedgehog on ghc-8.8.1
-Date: Wed, 02 Oct 2019 22:13:21 +0000
-Message-ID: <70292.patch.26e22e6dfe3c@nixpkgs.nixlore.dev>
-In-Reply-To: <70292@nixpkgs.nixlore.dev>
-References: <70292@nixpkgs.nixlore.dev>
+Subject: Re: Reliable and trustworthy mirror for Epson artifacts (and maybe others)
+Date: Wed, 02 Oct 2019 22:15:40 +0000
+Message-ID: <70155.c537704699@nixpkgs.nixlore.dev>
+In-Reply-To: <70155@nixpkgs.nixlore.dev>
+References: <70155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70292/commits/26e22e6dfe3c6541e2f94f76d579977adacc2a62
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70155#issuecomment-537704699
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 09faec3cfa37..bdb90250d831 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -98,10 +98,6 @@ self: super: {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hackage-security-0.5.3.0.patch";
-     sha256 = "0l8x0pbsn18fj5ak5q0g5rva4xw1s9yc4d86a1pfyaz467b9i5a4";
-   });
--  hedgehog = appendPatch (doJailbreak super.hedgehog) (pkgs.fetchpatch {
--    url = "https://gitlab.haskell.org/ghc/head.hackage/raw/master/patches/hedgehog-1.0.patch";
--    sha256 = "16gadh1hb74jqvzc9c893sffb1y2vjglblyrqjwp7xfhccq7g8yw";
--  });
-   regex-tdfa = appendPatch super.regex-tdfa (pkgs.fetchpatch {
-     url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/regex-tdfa-1.2.3.1.patch";
-     sha256 = "1lhas4s2ms666prb475gaw2bqw1v4y8cxi66sy20j727sx7ppjs7";
+I think having a fallback onto web archive in this way is actually quite nice. It does not solve trust entirely, but at least we'd not have to juggle various people's github repos as mirrors and we could kinda duck away a bit from the re-distribution question on our end.
