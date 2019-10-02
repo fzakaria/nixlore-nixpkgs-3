@@ -1,27 +1,16 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc : improved and cleanup of submitting-changes
-Date: Wed, 02 Oct 2019 09:03:01 +0000
-Message-ID: <70208.rc330441203@nixpkgs.nixlore.dev>
-In-Reply-To: <70208.rc330402622@nixpkgs.nixlore.dev>
-References: <70208@nixpkgs.nixlore.dev> <70208.rc330402622@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: qemu-4.0.0: 3 advisories
+Date: Wed, 02 Oct 2019 09:03:21 +0000
+Message-ID: <70124.c537404384@nixpkgs.nixlore.dev>
+In-Reply-To: <70124@nixpkgs.nixlore.dev>
+References: <70124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70208#discussion_r330441203
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70124#issuecomment-537404384
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-> @@ -194,36 +187,17 @@ Additional information.
-> [...]
-> +   <listitem>
-> +    <para>
-> +     Follow <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes">the contribution guidelines</link>.
-> +    </para>
-> +   </listitem>
-> +   <listitem>
-> +    <para>
-> +     Notify maintainers of the package. For example add to the message: <command>cc @jagajaga @domenkozar</command>.
-
-So I wouldn't do it now. I'll come back to it in another pull-request.
+* CVE-2019-12928, CVE-2019-12929: disputed, probably not going to be fixed -- whitelist.
+* CVE-2019-13164: https://git.qemu.org/?p=qemu.git;a=patch;h=6f5d8671225dc77190647f18a27a0d156d4ca97a
