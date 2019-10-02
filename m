@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
-Date: Wed, 02 Oct 2019 06:40:24 +0000
-Message-ID: <65041.c537358556@nixpkgs.nixlore.dev>
-In-Reply-To: <65041@nixpkgs.nixlore.dev>
-References: <65041@nixpkgs.nixlore.dev>
+Subject: Re: systemd-timesyncd fails at step STATE_DIRECTORY on semi-clean install
+Date: Wed, 02 Oct 2019 10:05:06 +0000
+Message-ID: <64922.c537426047@nixpkgs.nixlore.dev>
+In-Reply-To: <64922@nixpkgs.nixlore.dev>
+References: <64922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#issuecomment-537358556
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64922#issuecomment-537426047
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know this is probably wearing on you, but do you mind rebasing off master? :)
+[The fix should be in our systemd](https://github.com/NixOS/systemd/blob/nixos-v243/src/core/execute.c#L2188), anyone have any idea why it's not running?
