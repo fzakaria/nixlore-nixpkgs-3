@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/isync: init
-Date: Tue, 01 Oct 2019 21:45:08 +0000
-Message-ID: <58088.c537245527@nixpkgs.nixlore.dev>
-In-Reply-To: <58088@nixpkgs.nixlore.dev>
-References: <58088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilfs-utils: force malloc(0) realloc(0) to be valid
+Date: Wed, 02 Oct 2019 08:55:57 +0000
+Message-ID: <58056.c537401592@nixpkgs.nixlore.dev>
+In-Reply-To: <58056@nixpkgs.nixlore.dev>
+References: <58056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58088#issuecomment-537245527
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58056#issuecomment-537401592
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so, anything going on here? maybe an alternate name to `install` would be sufficient?
+> zlib is actually not using autotools at all, but a custom shell script that emulates autotools in some ways. To get around this, don't put the value in "configureFlags", but instead just set it in the environment. I believe autotools picks it up as well.
+
+I also remember environment variables to work.
