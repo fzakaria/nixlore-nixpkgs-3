@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_12: 1.12.9 -> 1.12.10
-Date: Wed, 02 Oct 2019 08:32:25 +0000
-Message-ID: <70153.c537393249@nixpkgs.nixlore.dev>
-In-Reply-To: <70153@nixpkgs.nixlore.dev>
-References: <70153@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: libvorbis-1.3.6: 1 advisory
+Date: Wed, 02 Oct 2019 08:35:02 +0000
+Message-ID: <70109.c537394245@nixpkgs.nixlore.dev>
+In-Reply-To: <70109@nixpkgs.nixlore.dev>
+References: <70109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70153#issuecomment-537393249
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70109#issuecomment-537394245
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build go
+I *think* this is a dup of CVE-2017-14160 which we already have patched. I've requested clarification on upstream's bug tracker.
