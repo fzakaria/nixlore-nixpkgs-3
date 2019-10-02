@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] Haskell updates
-Date: Wed, 02 Oct 2019 13:27:28 +0000
-Message-ID: <69886.c537491475@nixpkgs.nixlore.dev>
-In-Reply-To: <69886@nixpkgs.nixlore.dev>
-References: <69886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.drop-down-terminal: init at v24
+Date: Wed, 02 Oct 2019 13:35:33 +0000
+Message-ID: <70042.c537494763@nixpkgs.nixlore.dev>
+In-Reply-To: <70042@nixpkgs.nixlore.dev>
+References: <70042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69886#issuecomment-537491475
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70042#issuecomment-537494763
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ff you can regenerate the packages I'll verify they build and we can merge.
-
-Done. In case you are not aware of the video, https://www.youtube.com/watch?v=qX0mgtSm360 might be of interest.
+Should I need to create a card in [gnome3 github project](https://github.com/NixOS/nixpkgs/projects/12)?
