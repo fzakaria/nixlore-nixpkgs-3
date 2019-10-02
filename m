@@ -1,35 +1,38 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpa_supplicant: apply patch for CVE-2019-16275 [19.03]
-Date: Wed, 02 Oct 2019 19:28:37 +0000
-Message-ID: <70268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpa_supplicant: apply patch for CVE-2019-16275
+Date: Wed, 02 Oct 2019 19:28:38 +0000
+Message-ID: <70268.patch.3f35f896a55d@nixpkgs.nixlore.dev>
+In-Reply-To: <70268@nixpkgs.nixlore.dev>
+References: <70268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70268/commits/3f35f896a55d61c606c24f83438bac02844d92db
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#70133 (security fix)
-
-Master PR: #70266
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 559687498b4d0777802067a6929cfdb758b8fabb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70268
-base-commit: a1ccf5ff6ab6c47b5e551683d9d88b8963fc6d8f
+ pkgs/os-specific/linux/wpa_supplicant/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+index b2851116ce8e..ececd7cfa3b2 100644
+--- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
++++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+@@ -13,6 +13,14 @@ stdenv.mkDerivation rec {
+     sha256 = "15ixzm347n8w6gdvi3j3yks3i15qmp6by9ayvswm34d929m372d6";
+   };
+ 
++  patches = [
++    (fetchurl {
++      name = "CVE-2019-16275.patch";
++      url = "https://w1.fi/security/2019-7/0001-AP-Silently-ignore-management-frame-from-unexpected-.patch";
++      sha256 = "15xjyy7crb557wxpx898b5lnyblxghlij0xby5lmj9hpwwss34dz";
++    })
++  ];
++
+   # TODO: Patch epoll so that the dbus actually responds
+   # TODO: Figure out how to get privsep working, currently getting SIGBUS
+   extraConfig = ''
