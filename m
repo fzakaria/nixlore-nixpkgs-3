@@ -1,15 +1,17 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cawbird: init at 1.0.1, replace corebird
-Date: Wed, 02 Oct 2019 20:29:06 +0000
-Message-ID: <70168.c537666761@nixpkgs.nixlore.dev>
-In-Reply-To: <70168@nixpkgs.nixlore.dev>
-References: <70168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Patch kdelibs for CVE-2019-14744
+Date: Wed, 02 Oct 2019 20:35:24 +0000
+Message-ID: <70264.r296509541@nixpkgs.nixlore.dev>
+In-Reply-To: <70264@nixpkgs.nixlore.dev>
+References: <70264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70168#issuecomment-537666761
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70264#pullrequestreview-296509541
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we want to get this into 19.09, shall I add an entry to the release notes in the backport?
+Changes requested.
+
+Please don't. I still use and maintain it. You may mark it as broken instead.
