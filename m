@@ -1,33 +1,59 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel fails to build java-tutorial project
-Date: Wed, 02 Oct 2019 03:23:28 +0000
-Message-ID: <70219.c537318842@nixpkgs.nixlore.dev>
-In-Reply-To: <70219@nixpkgs.nixlore.dev>
-References: <70219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.cufflinks: 0.15 -> 0.16
+Date: Wed, 02 Oct 2019 03:44:39 +0000
+Message-ID: <70220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70219#issuecomment-537318842
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70220
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, hm ... I poked around a bit in `pkgs/development/tools/build-managers/bazel/java-test.nix` and figured out that this works:
-
+###### Motivation for this change
+noticed it was broken on master with:
 ```
-$ nix-shell --pure -p git -p cacert -p bazel -p openjdk8 -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/568a19b24e1720d58b9bc5644b724faf042079ef.tar.gz
+$ nix-build -A pythonPackages.cufflinks
+...
+ImportError:
+The plotly.plotly module is deprecated,
+please install the chart-studio package and use the
+chart_studio.plotly module instead.
+```
+so I did the following:
+ - Added the chart-studio package
+ - Added patch which gave support to the new plotly version
 
-[nix-shell:~/git/bazel/examples/java-tutorial]$ bazel build --host_javabase='@local_jdk//:jdk' --java_toolchain='@bazel_tools//tools/jdk:toolchain_hostjdk8' --javabase='@local_jdk//:jdk' //:ProjectRunner
-Extracting Bazel installation...
-Starting local Bazel server and connecting to it...
-INFO: Analyzed target //:ProjectRunner (17 packages loaded, 332 targets configured).
-INFO: Found 1 target...
-Target //:ProjectRunner up-to-date:
-  bazel-bin/ProjectRunner.jar
-  bazel-bin/ProjectRunner
-INFO: Elapsed time: 17.140s, Critical Path: 7.09s
-INFO: 5 processes: 3 linux-sandbox, 2 worker.
-INFO: Build completed successfully, 9 total actions
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+closure includes numpy, expected to be large:
+```
+$ nix path-info -Sh ./result
+/nix/store/r48nwnlgvv45fy6f0qar7lklflc59hfi-python2.7-cufflinks-0.16     564.8M
+```
+```
+[3 built, 2 copied (37.1 MiB), 7.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70220
+4 package were build:
+python27Packages.chart-studio python27Packages.cufflinks python37Packages.chart-studio python37Packages.cufflinks
 ```
 
-I don't know enough about bazel and its integration w/ nixpkgs to say whether I should *have* to do that though.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70220
+base-commit: 8d440b5e591947308f96de43e0b3b5c9d4133d91
