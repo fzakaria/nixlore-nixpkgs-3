@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-extras: 4.7.0 -> 5.0.0
-Date: Wed, 02 Oct 2019 14:12:46 +0000
-Message-ID: <70210.c537511613@nixpkgs.nixlore.dev>
-In-Reply-To: <70210@nixpkgs.nixlore.dev>
-References: <70210@nixpkgs.nixlore.dev>
+Subject: Re: bazel fails to build java-tutorial project
+Date: Wed, 02 Oct 2019 14:17:34 +0000
+Message-ID: <70219.c537513801@nixpkgs.nixlore.dev>
+In-Reply-To: <70219@nixpkgs.nixlore.dev>
+References: <70219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70210#issuecomment-537511613
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70219#issuecomment-537513801
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/tj/git-extras/releases/tag/5.0.0
+Yeah, bazel tries to be smart and fetch stuff you don’t have in your environment, but on NixOS that just doesn’t work (those binary executables can’t be run). We can’t really do anything about it, it’s a broken assumption on bazel’s side.
