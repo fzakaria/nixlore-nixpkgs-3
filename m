@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "nmattia" <nmattia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jormungandr: 0.5.4 -> 0.5.5
-Date: Wed, 02 Oct 2019 12:20:43 +0000
-Message-ID: <70242.merged.1570018843@nixpkgs.nixlore.dev>
-In-Reply-To: <70242@nixpkgs.nixlore.dev>
-References: <70242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libcxx: fix build on linux musl
+Date: Wed, 02 Oct 2019 12:22:08 +0000
+Message-ID: <70244.c537467301@nixpkgs.nixlore.dev>
+In-Reply-To: <70244@nixpkgs.nixlore.dev>
+References: <70244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70242
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70244#issuecomment-537467301
+X-GitHub-Login: nmattia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1c6434ebd46c455ff41bd6daa97f0a55df0d8c5.
+Yeah unfortunately due to https://github.com/NixOS/nixpkgs/pull/70244/files#diff-94997ad820e0a722e115eb7b6b93a404R17 I couldn't avoid the rebuild on non-static
