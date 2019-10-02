@@ -1,20 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 0.1.0 -> 20190521
-Date: Mon, 30 Sep 2019 13:43:27 +0000
-Message-ID: <62953.c536566917@nixpkgs.nixlore.dev>
-In-Reply-To: <62953@nixpkgs.nixlore.dev>
-References: <62953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bro: 2.5.5 -> 2.6.2
+Date: Wed, 02 Oct 2019 11:40:16 +0000
+Message-ID: <62695.closed.1570016416@nixpkgs.nixlore.dev>
+In-Reply-To: <62695@nixpkgs.nixlore.dev>
+References: <62695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62953#issuecomment-536566917
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62695
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest `wasmtime` `master` has fixed this:
-```
-error: failed to process main module `_out/issue36.wasm`
-    caused by: Instantiation error: Trap occurred while invoking start function: wasm trap: unreachable, source location: @2eb9
-```
-I will see if I upgrade nixpkgs and maybe provide a patch.
+Closed without merging.
