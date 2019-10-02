@@ -1,42 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.poetry: fix python2 build
-Date: Wed, 02 Oct 2019 05:42:32 +0000
-Message-ID: <70225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.poetry: fix python2 build
+Date: Wed, 02 Oct 2019 05:42:33 +0000
+Message-ID: <70225.patch.d222547f4883@nixpkgs.nixlore.dev>
+In-Reply-To: <70225@nixpkgs.nixlore.dev>
+References: <70225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70225/commits/d222547f4883e5f56193384e767de4b5483c51e9
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken reviewing other packages
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[2 built, 2 copied (0.8 MiB), 0.2 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/70225
-1 package were build:
-python27Packages.poetry
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70225
-base-commit: 4e7364abab5443212f33f21846a73d46b63f1990
+ pkgs/development/python-modules/poetry/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
+index 226e71c13ccc..52be2c3bafc7 100644
+--- a/pkgs/development/python-modules/poetry/default.nix
++++ b/pkgs/development/python-modules/poetry/default.nix
+@@ -10,6 +10,7 @@
+ , pkginfo
+ , html5lib
+ , shellingham
++, subprocess32
+ , tomlkit
+ , typing
+ , pathlib2
+@@ -63,7 +64,7 @@ in buildPythonPackage rec {
+     shellingham
+     tomlkit
+   ] ++ lib.optionals (isPy27 || isPy34) [ typing pathlib2 glob2 ]
+-    ++ lib.optionals isPy27 [ virtualenv functools32 ];
++    ++ lib.optionals isPy27 [ virtualenv functools32 subprocess32 ];
+ 
+   postInstall = ''
+     mkdir -p "$out/share/bash-completion/completions"
