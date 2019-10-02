@@ -1,24 +1,35 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs-11_x: remove
-Date: Wed, 02 Oct 2019 15:21:32 +0000
-Message-ID: <70256.rc330614143@nixpkgs.nixlore.dev>
-In-Reply-To: <70256.patch.594378ceeab6@nixpkgs.nixlore.dev>
-References: <70256@nixpkgs.nixlore.dev> <70256.patch.594378ceeab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant: add support for python_script component
+Date: Wed, 02 Oct 2019 15:21:38 +0000
+Message-ID: <70258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70256#discussion_r330614143
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70258
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
-> @@ -16,7 +16,7 @@ buildPythonPackage rec {
->  
->    node_modules = fetchNodeModules {
->      src = "${src}/srht";
-> -    nodejs = nodejs-11_x;
-> +    nodejs = nodejs;
->      sha256 = "0axl50swhcw8llq8z2icwr4nkr5qsw2riih0a040f9wx4xiw4p6p";
+###### Motivation for this change
 
-The hash probably changes with different Node.js versions so it would be better to pin it to a certain release and change it everytime the version reaches EOL.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dotlambda
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70258
+base-commit: c1966522d7d5fa54db068140d212cba18731dd98
