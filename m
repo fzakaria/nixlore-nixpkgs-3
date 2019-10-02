@@ -1,15 +1,15 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grafana: 6.4.0 -> 6.4.1
-Date: Wed, 02 Oct 2019 08:48:23 +0000
-Message-ID: <70233.closed.1570006103@nixpkgs.nixlore.dev>
-In-Reply-To: <70233@nixpkgs.nixlore.dev>
-References: <70233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lxd: 3.13 -> 3.18
+Date: Wed, 02 Oct 2019 08:48:34 +0000
+Message-ID: <70209.c537398953@nixpkgs.nixlore.dev>
+In-Reply-To: <70209@nixpkgs.nixlore.dev>
+References: <70209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70233
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70209#issuecomment-537398953
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jonringer Again, excellent review! I'm baffled about the amount detail caught by your eye. I will adjust according to both of your comments in next hours.
