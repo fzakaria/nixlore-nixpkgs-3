@@ -1,17 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openmoji-black,openmoji-color: init at 12.0.0
-Date: Wed, 02 Oct 2019 12:05:57 +0000
-Message-ID: <70177.r296188775@nixpkgs.nixlore.dev>
-In-Reply-To: <70177@nixpkgs.nixlore.dev>
-References: <70177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pysonos: 0.0.22 -> 0.0.23
+Date: Wed, 02 Oct 2019 12:07:56 +0000
+Message-ID: <70245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#pullrequestreview-296188775
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70245
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Bash reimplementation needs some attention, resulting files don't work for me but that may be an issue locally.  See my comment for details.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70245
+base-commit: 9c673c4a91144277f1738bed5ad666eaecf4f413
