@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-extensions: 2.1.4 -> 2.2.1
-Date: Wed, 02 Oct 2019 03:01:34 +0000
-Message-ID: <68004.c537314903@nixpkgs.nixlore.dev>
-In-Reply-To: <68004@nixpkgs.nixlore.dev>
-References: <68004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia module: set LD_LIBRARY_PATH
+Date: Wed, 02 Oct 2019 07:35:24 +0000
+Message-ID: <67893.c537374035@nixpkgs.nixlore.dev>
+In-Reply-To: <67893@nixpkgs.nixlore.dev>
+References: <67893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68004#issuecomment-537314903
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67893#issuecomment-537374035
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh can this be merged and cherry picked into release now?
+I fixed this bug for tensorflow at least. Let's close this for now.
