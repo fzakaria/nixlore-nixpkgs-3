@@ -1,44 +1,15 @@
-From: "Frank Doepper" <fd@taz.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zfs: fix PATH for zpool.d scripts
-Date: Wed, 02 Oct 2019 10:38:10 +0000
-Message-ID: <70240.patch.17f76a906ef1@nixpkgs.nixlore.dev>
-In-Reply-To: <70240@nixpkgs.nixlore.dev>
-References: <70240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby: 2.4.7 -> 2.4.9, 2.5.6 -> 2.5.7, 2.6.4 -> 2.6.5
+Date: Wed, 02 Oct 2019 10:38:34 +0000
+Message-ID: <70232.merged.1570012714@nixpkgs.nixlore.dev>
+In-Reply-To: <70232@nixpkgs.nixlore.dev>
+References: <70232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70240/commits/17f76a906ef15f7f62986741c7c494d997363719
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70232
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 899e5f05509c..802de31b2ae5 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -7,6 +7,7 @@
- , libtirpc
- , nfs-utils
- , gawk, gnugrep, gnused, systemd
-+, smartmontools, sysstat, sudo
- 
- # Kernel dependencies
- , kernel ? null
-@@ -131,6 +132,13 @@ let
-         (cd $out/share/bash-completion/completions; ln -s zfs zpool)
-       '';
- 
-+      postFixup = ''
-+        path="PATH=${makeBinPath [ coreutils gawk gnused gnugrep utillinux smartmontools sysstat sudo ]}"
-+        for i in $out/libexec/zfs/zpool.d/*; do
-+          sed -i "2i$path" $i
-+        done
-+      '';
-+
-       outputs = [ "out" ] ++ optionals buildUser [ "lib" "dev" ];
- 
-       meta = {
+Merged into master as 5ed9d8b8aaa1ce53b658704e075387678ba19222.
