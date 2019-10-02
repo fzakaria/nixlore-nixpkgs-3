@@ -1,15 +1,29 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: lua-5.3.5: 1 advisory
-Date: Wed, 02 Oct 2019 09:32:27 +0000
-Message-ID: <70111.c537415023@nixpkgs.nixlore.dev>
-In-Reply-To: <70111@nixpkgs.nixlore.dev>
-References: <70111@nixpkgs.nixlore.dev>
+Subject: How to add further targets to rustc?
+Date: Wed, 02 Oct 2019 09:44:47 +0000
+Message-ID: <70238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70111#issuecomment-537415023
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70238
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No upstream patch yet. Debian hasn't patched either, but Ubuntu is shipping http://lua.2524044.n2.nabble.com/attachment/7685575/0/CVE-2019-6706-use-after-free-lua_upvaluejoin.patch which hasn't been reviewed/merged by upstream as far as I can tell.
+I am playing around with building stuff for `wasm32-unknown-unknown`. Until now I was using the https://github.com/mozilla/nixpkgs-mozilla repository, but I noticed that my experiments also work with `rustc-1.38`, so I don’t actually need nightly. I wanted to change to using nixpkgs proper, but now I get
+```
+error[E0463]: can't find crate for `core`
+  |
+  = note: the `wasm32-unknown-unknown` target may not be installed
+
+error: aborting due to previous error
+```
+
+With `rustup` I can do
+```
+rustup target add wasm32-unknown-unknown
+```
+but what do I have to do to get the same effect when I use `pkgs.rustPlatform.buildRustPackage`?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70238
