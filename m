@@ -1,10 +1,12 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Troels Henriksen" <athas@sigkill.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ispc: do not test on the "host" target
-Date: Wed, 02 Oct 2019 17:31:50 +0000
-Message-ID: <70260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ispc: do not test on the "host" target
+Date: Wed, 02 Oct 2019 17:31:51 +0000
+Message-ID: <70260.patch.12f03a07764f@nixpkgs.nixlore.dev>
+In-Reply-To: <70260@nixpkgs.nixlore.dev>
+References: <70260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70260/commits/12f03a07764ff404b75a4240f891a08c57477e5d
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,27 +17,18 @@ exotic platforms and vector instructions.  For example, floating point
 summation (which is not associative in the first place), or
 transcendental functions.  Arguably, ispc's test suite is too
 sensitive here.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70260
-base-commit: c18e6fb510653e72a093e65ef33ad9354db9b1e5
+ pkgs/development/compilers/ispc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+index f240deda0bf9..762d1233bb6e 100644
+--- a/pkgs/development/compilers/ispc/default.nix
++++ b/pkgs/development/compilers/ispc/default.nix
+@@ -1,5 +1,5 @@
+ {stdenv, fetchFromGitHub, which, m4, python, bison, flex, llvmPackages,
+-testedTargets ? ["sse2" "host"] # the default test target is sse4, but that is not supported by all Hydra agents
++testedTargets ? ["sse2"] # the default test target is sse4, but that is not supported by all Hydra agents
+ }:
+ 
+ stdenv.mkDerivation rec {
