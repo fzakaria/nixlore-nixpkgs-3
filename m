@@ -1,20 +1,59 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nmattia" <nmattia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ruby: 2.4.7 -> 2.4.9, 2.5.6 -> 2.5.7, 2.6.4 -> 2.6.5
-Date: Wed, 02 Oct 2019 11:44:23 +0000
-Message-ID: <70232.c537454761@nixpkgs.nixlore.dev>
-In-Reply-To: <70232@nixpkgs.nixlore.dev>
-References: <70232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libcxx: fix build on linux musl
+Date: Wed, 02 Oct 2019 11:47:15 +0000
+Message-ID: <70244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70232#issuecomment-537454761
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70244
+X-GitHub-Login: nmattia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport tips:
+###### Motivation for this change
 
-release-18.03 23c020191c152a48c115b42828b024a344284c8c
-release-18.09 f0b18a3f96fc638bcfc55f2c9c45f3ef19196696
-release-19.03 7035462ddefd963071eaac4fc4838aed50469954
-release-19.09 85289edbd9ff82d3dc76fa7a4c0fb3086abebd0a
+Before this, `libunwind`, `libcxxabi` and `libcxx` failed to build on x86_64-linux-musl.
+
+On current master with
+
+>  for attr in libunwind libcxx libcxxabi; do for platform in linux; do for pkgs in pkgs pkgsStatic; do echo -n "$attr $platform $pkgs "; nix-build -A $pkgs.$attr --argstr system x86_64-$platform  &> /dev/null  && echo success || echo failure ; done; done; done | column -t
+```
+libunwind  linux  pkgs        success
+libunwind  linux  pkgsStatic  failure
+libcxx     linux  pkgs        success
+libcxx     linux  pkgsStatic  failure
+libcxxabi  linux  pkgs        success
+libcxxabi  linux  pkgsStatic  failure
+```
+on this branch:
+```
+libunwind  linux  pkgs        success
+libunwind  linux  pkgsStatic  success
+libcxx     linux  pkgs        success
+libcxx     linux  pkgsStatic  success
+libcxxabi  linux  pkgs        success
+libcxxabi  linux  pkgsStatic  success
+```
+I have _not_, I repeat _not_, built the `pkgsStatic` versions on darwin, although the `pkgs` versions do still work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @basvandijk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70244
+base-commit: 66488f38b9c3acdcfbf20dccb12de6dbb9021901
