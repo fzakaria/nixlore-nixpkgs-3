@@ -1,15 +1,19 @@
-From: "kylewlacy" <kylewlacy@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] plex-media-player: 2.40.0.1007 -> 2.55.0.1069 + update script
-Date: Wed, 02 Oct 2019 00:27:54 +0000
-Message-ID: <68938.c537284774@nixpkgs.nixlore.dev>
-In-Reply-To: <68938@nixpkgs.nixlore.dev>
-References: <68938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudatoolkit: add 10.1.243
+Date: Wed, 02 Oct 2019 02:51:54 +0000
+Message-ID: <68954.r295991345@nixpkgs.nixlore.dev>
+In-Reply-To: <68954@nixpkgs.nixlore.dev>
+References: <68954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68938#issuecomment-537284774
-X-GitHub-Login: kylewlacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68954#pullrequestreview-295991345
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I'd say go for another version bump
+Approved.
+
+I approve. If this is ready, lets merge and cherry pick into 19.09. We're trying to close out all open issues in the milestone this week.
+
+Reviewed-by: disassembler <disassembler@users.noreply.github.com>
