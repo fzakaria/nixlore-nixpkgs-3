@@ -1,30 +1,36 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.trackpy: disable plot tests
-Date: Wed, 02 Oct 2019 05:25:23 +0000
-Message-ID: <70223.patch.1d31babe9b68@nixpkgs.nixlore.dev>
-In-Reply-To: <70223@nixpkgs.nixlore.dev>
-References: <70223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.6 -> 1.3.8
+Date: Wed, 02 Oct 2019 05:39:54 +0000
+Message-ID: <70224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70223/commits/1d31babe9b6885f8043da613dd9f0caa7700fd36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70224
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trackpy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+noticed it was out of date
 
-diff --git a/pkgs/development/python-modules/trackpy/default.nix b/pkgs/development/python-modules/trackpy/default.nix
-index 2e26679ebf2a..32c8c64c68c7 100644
---- a/pkgs/development/python-modules/trackpy/default.nix
-+++ b/pkgs/development/python-modules/trackpy/default.nix
-@@ -45,6 +45,7 @@ buildPythonPackage rec {
-     pytest trackpy --ignore trackpy/tests/test_motion.py \
-                    --ignore trackpy/tests/test_feature_saving.py \
-                    --ignore trackpy/tests/test_feature.py \
-+                   --ignore trackpy/tests/test_plots.py \
-                    --ignore trackpy/tests/test_legacy_linking.py
-   '';
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70224
+base-commit: c79ea99e5ba6706dbe2d3653cd0cd0cdef7e640f
