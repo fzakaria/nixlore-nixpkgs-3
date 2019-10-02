@@ -1,15 +1,29 @@
-From: "servalcatty" <servalcatty@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] v2ray: init at 4.21.3
-Date: Wed, 02 Oct 2019 19:14:00 +0000
-Message-ID: <66089.c537638564@nixpkgs.nixlore.dev>
-In-Reply-To: <66089@nixpkgs.nixlore.dev>
-References: <66089@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2019 19:55:20 +0000
+Message-ID: <66089.rc330740990@nixpkgs.nixlore.dev>
+In-Reply-To: <66089.patch.899d38170cfe@nixpkgs.nixlore.dev>
+References: <66089@nixpkgs.nixlore.dev> <66089.patch.899d38170cfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66089#issuecomment-537638564
-X-GitHub-Login: servalcatty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66089#discussion_r330740990
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed and rebased
+> diff --git a/pkgs/tools/networking/v2ray/generic.nix b/pkgs/tools/networking/v2ray/generic.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    '';
+> +
+> +    installPhase = ''
+> +      install -Dm755 v2ray v2ctl -t $bin/bin
+> +    '';
+> +  };
+> +
+> +in runCommand "v2ray-${version}" {
+
+I feel like this could be put into a `postFixup` phase.
+
+@kalbasit for his go knowledge
