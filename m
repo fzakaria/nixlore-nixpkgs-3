@@ -1,27 +1,30 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] sourcehut.*: 2019.10.02
-Date: Wed, 02 Oct 2019 17:03:06 +0000
-Message-ID: <70255.rc330664914@nixpkgs.nixlore.dev>
-In-Reply-To: <70255.rc330660124@nixpkgs.nixlore.dev>
-References: <70255@nixpkgs.nixlore.dev> <70255.rc330660124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging]freeglut: 3.0.0 -> 3.2.1
+Date: Wed, 02 Oct 2019 17:14:51 +0000
+Message-ID: <70235.c537592272@nixpkgs.nixlore.dev>
+In-Reply-To: <70235@nixpkgs.nixlore.dev>
+References: <70235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70255#discussion_r330664914
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70235#issuecomment-537592272
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
-> @@ -30,9 +31,34 @@ buildPythonPackage rec {
-> [...]
->    doCheck = false;
->  
-> +  checkInputs = [
-> +    pytest
-> +    factory_boy
-> +  ];
-> +
-> +  checkPhase = let
+In your example I don't see `include/GL/glut.h`, but when running it myself I do see it:
 
-There is a separate boolean but I'm assuming those tests should be run since it's just testing the python code.
+```
+$ tree ./result-dev/include/
+./result-dev/include/
+└── GL
+    ├── freeglut_ext.h
+    ├── freeglut.h
+    ├── freeglut_std.h
+    ├── freeglut_ucall.h
+    └── glut.h
+
+1 directory, 5 files
+```
+
+Perhaps you did the same mistake as I (initially): one must run `nix-build -A freeglut.all` to get all outputs.
