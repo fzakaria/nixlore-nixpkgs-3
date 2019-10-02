@@ -1,27 +1,36 @@
 From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Patch kdelibs for CVE-2019-14744
-Date: Wed, 02 Oct 2019 21:35:32 +0000
-Message-ID: <70264.rc330782621@nixpkgs.nixlore.dev>
-In-Reply-To: <70264.patch.9a0674296ee6@nixpkgs.nixlore.dev>
-References: <70264@nixpkgs.nixlore.dev> <70264.patch.9a0674296ee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gst-plugins-base: apply patch for CVE-2019-9928
+Date: Wed, 02 Oct 2019 21:37:06 +0000
+Message-ID: <70283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70264#discussion_r330782621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70283
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pykde4/kdelibs.nix b/pkgs/development/python-modules/pykde4/kdelibs.nix
-> @@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
-> [...]
->      sha256 = "1zn3yb09sd22bm54is0rn98amj0398zybl550dp406419sil7z9p";
->    };
-> +  patches = [
-> +    # https://phabricator.kde.org/D22989
-> +    (fetchpatch {
-> +      url = "https://cgit.kde.org/kdelibs.git/patch/?id=2c3762feddf7e66cf6b64d9058f625a715694a00";
-> +      sha256 = "1wbzywh8lcc66n6y3pxs18h7cwkq6g216faz27san33jpl8ra1i9";
-> +      name = "kdelibs-D22989.patch";
+###### Motivation for this change
 
-CVE-2019-14744.patch (see https://github.com/NixOS/nixpkgs/issues/70102#issuecomment-537679033)
+Refactor the patchPhase management for the package along the way to
+something more standard.
+
+#70097 (security bug)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70283
+base-commit: 612f0525b303119229336a01affba142d026b9e7
