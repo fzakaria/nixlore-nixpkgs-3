@@ -1,12 +1,12 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Victor SENE" <victor@sene.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] grafana: 6.3.6 -> 6.4.0
-Date: Wed, 02 Oct 2019 08:37:54 +0000
-Message-ID: <70233.patch.60da7035dc97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] grafana: 6.4.0 -> 6.4.1
+Date: Wed, 02 Oct 2019 08:37:55 +0000
+Message-ID: <70233.patch.a630e718fe6f@nixpkgs.nixlore.dev>
 In-Reply-To: <70233@nixpkgs.nixlore.dev>
 References: <70233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70233/commits/60da7035dc97c25a698b83cbbf02e52486a7bcde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70233/commits/a630e718fe6f787f96142e5946b4b22be80cd7e4
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 3d61961321d4..3c10ec6f9852 100644
+index 3c10ec6f9852..04ddde004585 100644
 --- a/pkgs/servers/monitoring/grafana/default.nix
 +++ b/pkgs/servers/monitoring/grafana/default.nix
 @@ -2,7 +2,7 @@
  
  buildGoPackage rec {
    pname = "grafana";
--  version = "6.3.6";
-+  version = "6.4.0";
+-  version = "6.4.0";
++  version = "6.4.1";
  
    goPackagePath = "github.com/grafana/grafana";
  
@@ -33,14 +33,14 @@ index 3d61961321d4..3c10ec6f9852 100644
      rev = "v${version}";
      owner = "grafana";
      repo = "grafana";
--    sha256 = "1dxsd32ny7wcpfyhhdf5m6anzgs0mkyvlrha7ps5pfyiix7brrlk";
-+    sha256 = "0rqfgswlq4fs3kb1cdpisvhawxvfirrs5pja6143sm1via3p8y59";
+-    sha256 = "0rqfgswlq4fs3kb1cdpisvhawxvfirrs5pja6143sm1via3p8y59";
++    sha256 = "0z615a885vh92kv9jm6ixhj0i1w0k44wl4rczvp6mcmasbvfb5fb";
    };
  
    srcStatic = fetchurl {
      url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "0cz6bg8q8lxxvqh9nb2b64rr5brkmbvpvvg4x7dykc04vcjivf6n";
-+    sha256 = "1hyawiq7jgdak93ayzxmksbvkvdmfc26ska0n28f4gqppvrvkcqn";
+-    sha256 = "1hyawiq7jgdak93ayzxmksbvkvdmfc26ska0n28f4gqppvrvkcqn";
++    sha256 = "08y2h7c2zavxwmxlajg2qzfd0lhkj00i2azz5ydm184m38b98kk7";
    };
  
    postPatch = ''
