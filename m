@@ -1,18 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
-Date: Wed, 02 Oct 2019 01:31:42 +0000
-Message-ID: <70214.c537297473@nixpkgs.nixlore.dev>
-In-Reply-To: <70214@nixpkgs.nixlore.dev>
-References: <70214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bcachefs: 2019-10-01
+Date: Wed, 02 Oct 2019 01:34:22 +0000
+Message-ID: <70217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214#issuecomment-537297473
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70217
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems fedora gave up on Appcenter
-* https://src.fedoraproject.org/rpms/appcenter/c/fc122bee492d6574f44cae28d2b809afaa043efa?branch=master
+###### Motivation for this change
 
-But I think with flatpak they've given it some future in other distributions.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70217
+base-commit: 4537d0de341f631aea4efc6eb4aa69ca409090d3
