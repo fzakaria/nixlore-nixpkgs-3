@@ -1,19 +1,15 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gitlab: 12.1.6 -> 12.3.5, bundler: 1.17.2 -> 1.17.3
-Date: Wed, 02 Oct 2019 06:15:03 +0000
-Message-ID: <70216.c537352410@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2019 06:20:27 +0000
+Message-ID: <70216.c537353656@nixpkgs.nixlore.dev>
 In-Reply-To: <70216@nixpkgs.nixlore.dev>
 References: <70216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70216#issuecomment-537352410
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70216#issuecomment-537353656
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, false alarm. Simply running
-```
-sudo -u git gitlab-rake gitlab:shell:setup
-```
-resolved the issue. Things appear to be just peachy.
+Yeah, I wasn't able to reproduce it on my end, so that makes sense. :)
