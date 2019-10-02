@@ -1,27 +1,19 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc : improved and cleanup of submitting-changes
-Date: Wed, 02 Oct 2019 08:16:08 +0000
-Message-ID: <70208.rc330421106@nixpkgs.nixlore.dev>
-In-Reply-To: <70208.rc330402622@nixpkgs.nixlore.dev>
-References: <70208@nixpkgs.nixlore.dev> <70208.rc330402622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgmodeler: init at 0.9.1
+Date: Wed, 02 Oct 2019 08:18:08 +0000
+Message-ID: <70203.r296077318@nixpkgs.nixlore.dev>
+In-Reply-To: <70203@nixpkgs.nixlore.dev>
+References: <70203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70208#discussion_r330421106
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70203#pullrequestreview-296077318
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-> @@ -194,36 +187,17 @@ Additional information.
-> [...]
-> +   <listitem>
-> +    <para>
-> +     Follow <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes">the contribution guidelines</link>.
-> +    </para>
-> +   </listitem>
-> +   <listitem>
-> +    <para>
-> +     Notify maintainers of the package. For example add to the message: <command>cc @jagajaga @domenkozar</command>.
+Approved.
 
-Also the cc part is still in the template. I looked at some pull-requests and it seems that ofBorg adds reviewers, but not all maintainers.
+tested with nix-review, opened a good looking graphical frontend where I was overwhelmed by the options I have to design tables and stuff
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
