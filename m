@@ -1,39 +1,36 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_testing_bcachefs: 5.2.2019.09.24 -> 5.2.2019.10.01
-Date: Wed, 02 Oct 2019 01:34:24 +0000
-Message-ID: <70217.patch.24a7e828df01@nixpkgs.nixlore.dev>
-In-Reply-To: <70217@nixpkgs.nixlore.dev>
-References: <70217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: fix cross compilation
+Date: Wed, 02 Oct 2019 01:42:15 +0000
+Message-ID: <70218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70217/commits/24a7e828df01214fbc24bfdd2963dbda030ebc40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70218
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+At least to `aarch64-multiplatform`.
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 38c0ad10ae5f..578cbf318b87 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, fetchgit, fetchpatch, perl, buildLinux, ... } @ args:
- 
- buildLinux (args // {
--  version = "5.2.2019.09.24";
-+  version = "5.2.2019.10.01";
-   modDirVersion = "5.2.0";
- 
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs.git";
--    rev = "5a3a4087af27aa10da5f23cb174a439946153584";
--    sha256 = "1yn40n2iyflbfv1z8l86nixv8wlybg7abz49nq5k6hmf7r9z56mk";
-+    rev = "45920b5139a752bb4f22871b8b916beacc4f9fb9";
-+    sha256 = "1hi98jckzd8d7whivmgl1ywdfdixhq7la37jagwnwbf8lsqsp25i";
-   };
- 
-   extraConfig = "BCACHEFS_FS m";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70218
+base-commit: 49bc1bf44a0e7e1d4eea38d150c4af7cb29b38c4
