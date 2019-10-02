@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corebird: move deprecation warning to aliases and release notes
-Date: Wed, 02 Oct 2019 23:19:36 +0000
-Message-ID: <70293.c537721109@nixpkgs.nixlore.dev>
-In-Reply-To: <70293@nixpkgs.nixlore.dev>
-References: <70293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cawbird: init at 1.0.1, replace corebird
+Date: Wed, 02 Oct 2019 23:19:59 +0000
+Message-ID: <70168.c537721185@nixpkgs.nixlore.dev>
+In-Reply-To: <70168@nixpkgs.nixlore.dev>
+References: <70168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70293#issuecomment-537721109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70168#issuecomment-537721185
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
