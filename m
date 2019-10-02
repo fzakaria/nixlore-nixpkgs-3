@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update spaCy and spaCy models to 2.2.0
-Date: Wed, 02 Oct 2019 23:22:30 +0000
-Message-ID: <70262.c537721735@nixpkgs.nixlore.dev>
-In-Reply-To: <70262@nixpkgs.nixlore.dev>
-References: <70262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodejs-11_x: remove
+Date: Wed, 02 Oct 2019 23:23:47 +0000
+Message-ID: <70256.r296577893@nixpkgs.nixlore.dev>
+In-Reply-To: <70256@nixpkgs.nixlore.dev>
+References: <70256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70262#issuecomment-537721735
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70256#pullrequestreview-296577893
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.preshed python27Packages.thinc python37Packages.preshed python37Packages.spacy python37Packages.textacy python37Packages.thinc
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
