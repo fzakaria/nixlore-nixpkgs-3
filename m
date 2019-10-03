@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-up: 1.4.2 -> 1.6.1
-Date: Wed, 02 Oct 2019 22:19:34 +0000
-Message-ID: <67517.merged.1570054774@nixpkgs.nixlore.dev>
-In-Reply-To: <67517@nixpkgs.nixlore.dev>
-References: <67517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: gitlab: 12.1.6 -> 12.2.0
+Date: Thu, 03 Oct 2019 01:12:49 +0000
+Message-ID: <67364.c537744466@nixpkgs.nixlore.dev>
+In-Reply-To: <67364@nixpkgs.nixlore.dev>
+References: <67364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67517
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67364#issuecomment-537744466
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe24628a26e203e4c94147234b27df81496f6e12.
+Closing in favor of #70216
