@@ -1,29 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/zeronet:_Improved_config,_dynamic_user,_r?= =?utf-8?q?emove_static_UI=E2=80=A6?=
-Date: Thu, 03 Oct 2019 14:10:55 +0000
-Message-ID: <70305.rc331060871@nixpkgs.nixlore.dev>
-In-Reply-To: <70305.patch.5c18c08da9fd@nixpkgs.nixlore.dev>
-References: <70305@nixpkgs.nixlore.dev> <70305.patch.5c18c08da9fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] NetworkManager, ModemManager: move all symlinks to alias, add alias for modem-manager.service
+Date: Thu, 03 Oct 2019 14:12:20 +0000
+Message-ID: <70325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70305#discussion_r331060871
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70325
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/zeronet.nix b/nixos/modules/services/networking/zeronet.nix
-> @@ -63,60 +58,39 @@ in with lib; {
-> [...]
-> +        ExecStart = "${pkgs.zeronet}/bin/zeronet --config_file ${configFile}";
->        };
->      };
->    };
->  
-> +  imports = [
-> +    (mkRemovedOptionModule [ "services" "zeronet" "dataDir" ] "Zeronet will store data by default in /var/lib/zeronet")
-> +    (mkRemovedOptionModule [ "services" "zeronet" "logDir" ] "")
+###### Motivation for this change
+Thinking this fixes #70301
 
-```suggestion
-    (mkRemovedOptionModule [ "services" "zeronet" "logDir" ] "Zeronet will log by default in /var/lib/zeronet")
-```
+I haven't tested this, but we need to make sure there's no issues with NetworkManager and users
+doing `nixos-rebuild switch --upgrade`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70325
+base-commit: 3ba0d9f75ccffd41e32cfea4046805f8bbab12f5
