@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs-11_x: remove
-Date: Thu, 03 Oct 2019 12:36:39 +0000
-Message-ID: <70256.c537926185@nixpkgs.nixlore.dev>
-In-Reply-To: <70256@nixpkgs.nixlore.dev>
-References: <70256@nixpkgs.nixlore.dev>
+Subject: Re: bazel fails to build java-tutorial project
+Date: Thu, 03 Oct 2019 12:37:19 +0000
+Message-ID: <70219.c537926419@nixpkgs.nixlore.dev>
+In-Reply-To: <70219@nixpkgs.nixlore.dev>
+References: <70219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70256#issuecomment-537926185
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70219#issuecomment-537926419
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto latest master and resolved conflicts in the release notes.
+Note that it can be solved with a custom hack as I did in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/bazel/default.nix#L106
+
+I wonder if it may be interesting to force bazel in nixpkgs to set the `--host_javabase` and `--java_toolchain` flags by default.
