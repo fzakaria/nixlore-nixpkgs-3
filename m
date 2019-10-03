@@ -1,34 +1,37 @@
-From: "Shreyansh Khajanchi" <shreyansh_k@live.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: fix icon not displaying
-Date: Thu, 03 Oct 2019 22:09:49 +0000
-Message-ID: <70353.patch.b525bad98a39@nixpkgs.nixlore.dev>
-In-Reply-To: <70353@nixpkgs.nixlore.dev>
-References: <70353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hachoir: init at 3.1.1
+Date: Thu, 03 Oct 2019 22:10:07 +0000
+Message-ID: <70354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70353/commits/b525bad98a39a12aef2bef4128e3b7058703cd42
-X-GitHub-Login: shreyanshk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70354
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/wrapper.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index ec799c0fa49c..ffe597b00db8 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -75,8 +75,9 @@ let
-         ${optionalString withRuby '' --set GEM_HOME ${rubyEnv}/${rubyEnv.ruby.gemPath}'' }
-       ''
-       + optionalString (!stdenv.isDarwin) ''
--        # copy and patch the original neovim.desktop file
--        mkdir -p $out/share/applications
-+        # copy icon and patch the original neovim.desktop file
-+        mkdir -p $out/share/{applications,pixmaps}
-+        ln -s ${neovim}/share/pixmaps/nvim.png $out/share/pixmaps/nvim.png
-         substitute ${neovim}/share/applications/nvim.desktop $out/share/applications/nvim.desktop \
-           --replace 'TryExec=nvim' "TryExec=$out/bin/nvim" \
-           --replace 'Name=Neovim' 'Name=WrappedNeovim'
+This module provides the hachoir, a Python library to view and edit a binary stream field by field.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @vstinner
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70354
+base-commit: ec64627b97a65213d11b05801e4cb08cdf4d158e
