@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [19.09] linux: drop non-LTS versioned kernel attributes
-Date: Thu, 03 Oct 2019 11:19:32 +0000
-Message-ID: <70202.rc330987308@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2019 11:25:05 +0000
+Message-ID: <70202.rc330989216@nixpkgs.nixlore.dev>
 In-Reply-To: <70202.rc330259350@nixpkgs.nixlore.dev>
 References: <70202@nixpkgs.nixlore.dev> <70202.rc330259350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70202#discussion_r330987308
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70202#discussion_r330989216
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,15 @@ Content-Transfer-Encoding: 8bit
 > -  linuxPackages_5_2 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_2);
 > -  linuxPackages_5_3 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_3);
 
-> New kernel versions are of the "to make stuff work" kind. This is because it's been proven in the past that new stuff sometimes doesn't work right with LTS, especially when it "skips" a NixOS upgrade.
+> And with that said, pre-emptively dropping attribute names does not in itself break the codified process of bringing kernel updates to the stable branch.
 
-That is what users could use the `_latest` kernel for. With that attribute we can provide access to the latest kernel for the latest hardware, without guaranteeing/suggesting support for any particular non-lts kernel version. If users just pin at some version that works now and then forget about it, that may lead to security issues that won't be fixed.
+Yeah, exactly!  I’m all for bringing kernel updates to stable.
+
+> what about the introduction of a new LTS? Should it skip having its versioned attribute added to all-packages, and only be the `_latest` in a transient manner until next LTS+1 is released? I figure here that the answer is simple "LTS gets their versioned attribute added".
+
+Yes. I’d propose the following:
+
+- When a non-LTS kernel is released, linux_latest is updated to be that kernel, but no attribute for that kernel is added.
+- When an LTS kernel is released, an attribute is added, and linux_latest is updated to be an alias to that attribute.
+
+That way, we end up with kernel upgrades in stable, which I think we all agree is a good thing, but we don’t end up with people writing configurations that break when they update their stable channel. I think that would also be a very good thing.
