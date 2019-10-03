@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: Prevent network warning when checking config
-Date: Wed, 02 Oct 2019 23:23:09 +0000
-Message-ID: <69868.c537721917@nixpkgs.nixlore.dev>
-In-Reply-To: <69868@nixpkgs.nixlore.dev>
-References: <69868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_rpi1: fix Raspberry Pi Zero device tree file name
+Date: Thu, 03 Oct 2019 00:03:38 +0000
+Message-ID: <69917.merged.1570061018@nixpkgs.nixlore.dev>
+In-Reply-To: <69917@nixpkgs.nixlore.dev>
+References: <69917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69868#issuecomment-537721917
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69917
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure no problem, done in 4f0e6ee51821d42c275426f5aec5a945663e47ab
+Merged into master as 7eace49cc5cd66de17a6c5e791f183e6f9c9541a.
