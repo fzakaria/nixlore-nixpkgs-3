@@ -1,15 +1,16 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] testdisk: deduplicating testdisk/photorec
-Date: Thu, 03 Oct 2019 10:41:39 +0000
-Message-ID: <69945.c537890560@nixpkgs.nixlore.dev>
-In-Reply-To: <69945@nixpkgs.nixlore.dev>
-References: <69945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.topkg: 1.0.0 -> 1.0.1
+Date: Thu, 03 Oct 2019 10:58:38 +0000
+Message-ID: <69725.c537895992@nixpkgs.nixlore.dev>
+In-Reply-To: <69725@nixpkgs.nixlore.dev>
+References: <69725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69945#issuecomment-537890560
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69725#issuecomment-537895992
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fgaz: Alright, thanks for the review and the good pointers. I was not very acquainted with the qt mechanisms. Let me know if I should squash or if merger could do it.
+nixpkgs-update is the source code of the bot. If we blacklist ocamlPackages, the bot will not make PRs for ocamlPackages.
+I think the bot checks if the package builds before making a PR, but it does not build dependent packages.
