@@ -1,53 +1,33 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vimPlugins.vim-pasta: init at 2018-09-08
-Date: Thu, 03 Oct 2019 08:47:55 +0000
-Message-ID: <70309.patch.f60ba3ad7cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <70309@nixpkgs.nixlore.dev>
-References: <70309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fribidi: 1.0.5 -> 1.0.7
+Date: Thu, 03 Oct 2019 09:02:11 +0000
+Message-ID: <70310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70309/commits/f60ba3ad7cc134b04896d083eecf20b0f01d0f8a
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70310
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index bdebbe2b6ea1..c3387f301758 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4260,6 +4260,17 @@ let
-     };
-   };
- 
-+  vim-pasta = buildVimPluginFrom2Nix {
-+    pname = "vim-pasta";
-+    version = "2018-09-08";
-+    src = fetchFromGitHub {
-+      owner = "sickill";
-+      repo = "vim-pasta";
-+      rev = "cb4501a123d74fc7d66ac9f10b80c9d393746c66";
-+      sha256 = "14rswwx24i75xzgkbx1hywan1msn2ki26353ly2pyvznnqss1pwq";
-+    };
-+  };
-+
-   vim-pathogen = buildVimPluginFrom2Nix {
-     pname = "vim-pathogen";
-     version = "2018-12-13";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index a960bb367a30..0a32fff23fe2 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -365,6 +365,7 @@ Shougo/unite.vim
- Shougo/vimproc.vim
- Shougo/vimshell.vim
- shumphrey/fugitive-gitlab.vim
-+sickill/vim-pasta
- SirVer/ultisnips
- sjl/gundo.vim
- sjl/splice.vim
+A certain package I'd like to contribute as well, depends on this version of fribidi.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70310
+base-commit: ba8e6179d87790a58962d9831fb23f3c11f3abce
