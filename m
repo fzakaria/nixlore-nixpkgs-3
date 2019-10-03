@@ -1,163 +1,36 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "derchrisuk" <derchrisuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opera: use autoPatchelfHook, use wrapGAppsHook
-Date: Thu, 03 Oct 2019 14:32:43 +0000
-Message-ID: <70329.patch.68543580f4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <70329@nixpkgs.nixlore.dev>
-References: <70329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] video2midi: 0.3.9.1 > 0.3.9.5
+Date: Thu, 03 Oct 2019 14:36:30 +0000
+Message-ID: <70330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70329/commits/68543580f4e67647cb55b1d06f0fe288c33e3182
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70330
+X-GitHub-Login: derchrisuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #70322
----
- .../networking/browsers/opera/default.nix     | 116 +++++++++---------
- 1 file changed, 55 insertions(+), 61 deletions(-)
+###### Motivation for this change
+Version update
 
-diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-index 062d2e6582b1..b968c4f3d9d1 100644
---- a/pkgs/applications/networking/browsers/opera/default.nix
-+++ b/pkgs/applications/networking/browsers/opera/default.nix
-@@ -36,60 +36,14 @@
- , systemd
- , at-spi2-atk
- , at-spi2-core
-+, autoPatchelfHook
-+, wrapGAppsHook
- }:
- 
- let
- 
-   mirror = "https://get.geo.opera.com/pub/opera/desktop";
- 
--  rpath = lib.makeLibraryPath [
--
--    # These provide shared libraries loaded when starting. If one is missing,
--    # an error is shown in stderr.
--    alsaLib.out
--    atk.out
--    cairo.out
--    cups
--    curl.out
--    dbus.lib
--    expat.out
--    fontconfig.lib
--    freetype.out
--    gdk-pixbuf.out
--    glib.out
--    gnome2.GConf
--    gtk3.out
--    libX11.out
--    libXScrnSaver.out
--    libXcomposite.out
--    libXcursor.out
--    libXdamage.out
--    libXext.out
--    libXfixes.out
--    libXi.out
--    libXrandr.out
--    libXrender.out
--    libXtst.out
--    libxcb.out
--    libnotify.out
--    libuuid.out
--    nspr.out
--    nss.out
--    pango.out
--    stdenv.cc.cc.lib
--
--    # This is a little tricky. Without it the app starts then crashes. Then it
--    # brings up the crash report, which also crashes. `strace -f` hints at a
--    # missing libudev.so.0.
--    systemd.lib
--
--    # Works fine without this except there is no sound.
--    libpulseaudio.out
--
--    at-spi2-atk
--    at-spi2-core
--  ];
--
- in stdenv.mkDerivation rec {
- 
-   pname = "opera";
-@@ -102,23 +56,63 @@ in stdenv.mkDerivation rec {
- 
-   unpackCmd = "${dpkg}/bin/dpkg-deb -x $curSrc .";
- 
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    alsaLib
-+    at-spi2-atk
-+    at-spi2-core
-+    atk
-+    cairo
-+    cups
-+    curl
-+    dbus
-+    expat
-+    fontconfig.lib
-+    freetype
-+    gdk-pixbuf
-+    glib
-+    gnome2.GConf
-+    gtk3
-+    libX11
-+    libXScrnSaver
-+    libXcomposite
-+    libXcursor
-+    libXdamage
-+    libXext
-+    libXfixes
-+    libXi
-+    libXrandr
-+    libXrender
-+    libXtst
-+    libnotify
-+    libuuid
-+    libxcb
-+    nspr
-+    nss
-+    pango
-+    stdenv.cc.cc.lib
-+  ];
-+
-+  runtimeDependencies = [
-+    # Works fine without this except there is no sound.
-+    libpulseaudio.out
-+
-+    # This is a little tricky. Without it the app starts then crashes. Then it
-+    # brings up the crash report, which also crashes. `strace -f` hints at a
-+    # missing libudev.so.0.
-+    systemd.lib
-+  ];
-+
-   installPhase = ''
--    mkdir --parent $out
--    mv * $out/
-+    mkdir -p $out
-+    cp -r . $out/
-     mv $out/lib/*/opera/*.so $out/lib/
-   '';
- 
--  postFixup = ''
--    find $out -executable -type f \
--    | while read f
--      do
--        patchelf \
--          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--          --set-rpath "$out/lib:${rpath}" \
--          "$f"
--      done
--  '';
--
-   meta = with lib; {
-     homepage = "https://www.opera.com";
-     description = "Web browser";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @gnidorah
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70330
+base-commit: d3542aae76de40387691946b0543d46a4b18e6d6
