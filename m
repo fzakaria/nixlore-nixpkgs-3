@@ -1,15 +1,15 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS: blueman does not work: Unable to load plugin module NMDUNSupport, Unit blueman-mechanism.service not found
-Date: Thu, 03 Oct 2019 09:15:07 +0000
-Message-ID: <69555.c537861166@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2019 12:15:05 +0000
+Message-ID: <69555.c537919220@nixpkgs.nixlore.dev>
 In-Reply-To: <69555@nixpkgs.nixlore.dev>
 References: <69555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69555#issuecomment-537861166
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69555#issuecomment-537919220
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirm, I have the same problem.
+blueman 2.1 has introduced the unit blueman-mechanism.service and is stored in ${pkgs.blueman}/lib/systemd/system . dbus is not searching in that folder.
