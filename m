@@ -1,24 +1,37 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HTSeq: init at 0.11.2
-Date: Thu, 03 Oct 2019 13:56:44 +0000
-Message-ID: <70237.rc331053237@nixpkgs.nixlore.dev>
-In-Reply-To: <70237.rc330743400@nixpkgs.nixlore.dev>
-References: <70237@nixpkgs.nixlore.dev> <70237.rc330743400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.SmartComments: init at 1.06
+Date: Thu, 03 Oct 2019 14:09:32 +0000
+Message-ID: <70324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70237#discussion_r331053237
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70324
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/HTSeq/default.nix b/pkgs/development/python-modules/HTSeq/default.nix
-> @@ -0,0 +1,20 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, cython, numpy, pysam, matplotlib
-> +}:
-> +buildPythonPackage rec {
-> +  version = "0.11.2";
-> +  pname = "HTSeq";
-> +  name = "${pname}-${version}";
+###### Motivation for this change
 
-Removed
+Smart::Comments is a module for printing debug, progress meters and assertions trough comments.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70324
+base-commit: 2dfb002a9bcaba0548d780910f2db108008bba2e
