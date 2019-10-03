@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ephem: 3.7.6.0 -> 3.7.7.0
-Date: Thu, 03 Oct 2019 15:55:46 +0000
-Message-ID: <70139.merged.1570118146@nixpkgs.nixlore.dev>
-In-Reply-To: <70139@nixpkgs.nixlore.dev>
-References: <70139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.spacy: 2.2.0 -> 2.2.1
+Date: Thu, 03 Oct 2019 15:59:28 +0000
+Message-ID: <70333.c538009067@nixpkgs.nixlore.dev>
+In-Reply-To: <70333@nixpkgs.nixlore.dev>
+References: <70333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70139
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70333#issuecomment-538009067
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc82e069c1f911db2a50c843ef0a21cbc660dd2b.
+how does this play with the large model update you did?
