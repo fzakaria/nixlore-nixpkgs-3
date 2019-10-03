@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 2 network manager services linked - network manager does not start
-Date: Thu, 03 Oct 2019 17:28:32 +0000
-Message-ID: <69547.c538044633@nixpkgs.nixlore.dev>
-In-Reply-To: <69547@nixpkgs.nixlore.dev>
-References: <69547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
+Date: Thu, 03 Oct 2019 20:25:59 +0000
+Message-ID: <69175.c538113886@nixpkgs.nixlore.dev>
+In-Reply-To: <69175@nixpkgs.nixlore.dev>
+References: <69175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69547#issuecomment-538044633
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#issuecomment-538113886
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the workflow we had to follow for NetworkManager
-* https://github.com/NixOS/rfcs/blob/master/rfcs/0026-staging-workflow.md
-
-That's because it causes a rebuild of so many packages. For release branches we follow a similar format, just without `-next` branches.
+Sorry I've been swamped with a few things lately. I'll try to checkout your branch and look through when I get a chance but in the meantime can you possibly attach the output log including the error? Maybe something will jump out at me.
