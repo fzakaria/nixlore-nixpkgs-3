@@ -1,32 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Okinan" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_nixos/zeronet:_Improved_config,_dynamic_user,_remov?= =?utf-8?q?e_static_UI=E2=80=A6?=
-Date: Thu, 03 Oct 2019 06:21:35 +0000
-Message-ID: <70305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/zeronet: remove static uid and gid
+Date: Thu, 03 Oct 2019 06:21:36 +0000
+Message-ID: <70305.patch.f2fc1b004635@nixpkgs.nixlore.dev>
+In-Reply-To: <70305@nixpkgs.nixlore.dev>
+References: <70305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70305/commits/f2fc1b004635e2bf6e6dd2e672fd09dac6922814
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-One less static UID and GID
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70305
-base-commit: 4d5fae0faa03f3776c812fef4a2e9729c007eee3
+ nixos/modules/misc/ids.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index ac6af1ce8b77..3e8a5b07a5ed 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -328,7 +328,7 @@
+       qemu-libvirtd = 301;
+       # kvm = 302; # unused
+       # render = 303; # unused
+-      zeronet = 304;
++      # zeronet = 304; # removed 2019-01-03
+       lirc = 305;
+       lidarr = 306;
+       slurm = 307;
+@@ -629,7 +629,7 @@
+       qemu-libvirtd = 301;
+       kvm = 302; # default udev rules from systemd requires these
+       render = 303; # default udev rules from systemd requires these
+-      zeronet = 304;
++      # zeronet = 304; # removed 2019-01-03
+       lirc = 305;
+       lidarr = 306;
+       slurm = 307;
