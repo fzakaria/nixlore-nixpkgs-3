@@ -1,36 +1,48 @@
-From: "derchrisuk" <derchrisuk@users.noreply.github.com>
+From: "derchris" <derchris@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Ansible: version bump for 2.6/2.7 and current 2.8
-Date: Thu, 03 Oct 2019 14:14:28 +0000
-Message-ID: <70326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ansible: version bump for 2.6 and 2.7
+Date: Thu, 03 Oct 2019 14:14:29 +0000
+Message-ID: <70326.patch.5d96bdac98d9@nixpkgs.nixlore.dev>
+In-Reply-To: <70326@nixpkgs.nixlore.dev>
+References: <70326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70326/commits/5d96bdac98d97a4ca986007aeae81bf630ee0543
 X-GitHub-Login: derchrisuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version upgrade
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @joamaki @costrouc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70326
-base-commit: 3e39e058ece53afb782e84e23109bd8390bce293
+ pkgs/tools/admin/ansible/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
+index eaba52251509..86bf53d4ffb7 100644
+--- a/pkgs/tools/admin/ansible/default.nix
++++ b/pkgs/tools/admin/ansible/default.nix
+@@ -7,21 +7,21 @@
+ 
+   ansible_2_7 = with python3Packages; toPythonApplication (ansible.overridePythonAttrs(old: rec {
+     pname = "ansible";
+-    version = "2.7.11";
++    version = "2.7.13";
+ 
+     src = fetchurl {
+       url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
+-      sha256 = "0zipzm9al6k74h88b6zkddpcbxqs4cms7lidid6wn1vx3d3dxrp7";
++      sha256 = "1bmff1ynqgl15vya7hafji0g47gdv19986hw3v75b1cypyhqg71k";
+     };
+   }));
+ 
+   ansible_2_6 = with python3Packages; toPythonApplication (ansible.overridePythonAttrs(old: rec {
+     pname = "ansible";
+-    version = "2.6.17";
++    version = "2.6.19";
+ 
+     src = fetchurl {
+       url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
+-      sha256 = "0ixr3g1nb02xblqyk87bzag8sj8phy37m24xflabfl1k2zfh0313";
++      sha256 = "01nafwmyk15xplfb2q3jpqr7r9j5h1ri7ixl8w8mxl10yvfwkkyv";
+     };
+   }));
+ }
