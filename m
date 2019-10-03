@@ -1,19 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/theming: init
-Date: Thu, 03 Oct 2019 01:50:03 +0000
-Message-ID: <70276.c537751906@nixpkgs.nixlore.dev>
-In-Reply-To: <70276@nixpkgs.nixlore.dev>
-References: <70276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtags: 2.16 -> 2.34
+Date: Thu, 03 Oct 2019 01:55:21 +0000
+Message-ID: <70252.r296609729@nixpkgs.nixlore.dev>
+In-Reply-To: <70252@nixpkgs.nixlore.dev>
+References: <70252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70276#issuecomment-537751906
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70252#pullrequestreview-296609729
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace I plan to add support for gtk2 and qt4 (e.g. GIMP still uses gtk2 and we still have qt4 packages), it will be probably simpler to keep it in one place then
+Approved.
 
-We could rename the `qt5` module `qt`.
+`nix-review` passes on NixOS
+diff LGTM
+executables seem to work
+leaf package
 
-I think this module appears cluttered when we're handling different concepts of theming in two different toolkits.
+```
+[3 built, 22 copied (218.9 MiB), 54.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70252
+1 package were build:
+rtags
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
