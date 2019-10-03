@@ -1,15 +1,15 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twisted: 18.9.0 -> 19.7.0
-Date: Thu, 03 Oct 2019 11:56:56 +0000
-Message-ID: <70251.c537913789@nixpkgs.nixlore.dev>
-In-Reply-To: <70251@nixpkgs.nixlore.dev>
-References: <70251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: update fpu patches for 5.3
+Date: Thu, 03 Oct 2019 12:04:13 +0000
+Message-ID: <70316.merged.1570104253@nixpkgs.nixlore.dev>
+In-Reply-To: <70316@nixpkgs.nixlore.dev>
+References: <70316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70251#issuecomment-537913789
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70316
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a lot of tags.  Not sure I understand the workflow for the `staging` branch.
+Merged into master as d4c74084e1e01031133850597698c49cc1620380.
